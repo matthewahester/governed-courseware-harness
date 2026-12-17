@@ -10,7 +10,7 @@
 I built this as a personal project for my own university teaching because ad-hoc AI prompting kept drifting from my syllabus, mixing grading details into student-facing notes, and leaving no clean trail of what changed. I am sharing it openly in case other instructors, or developers building course-authoring tools, find it helpful too. The harness calls no language model itself and never publishes or writes to an LMS: every workflow stops for one plain-English approval from a named instructor and ends at a local folder marked `ready_for_human_review`.
 
 - **See live example courses:** [Intro to Statistics](https://matthewhester.com/intro-stats/) (live Spring 2027), [Introductory Physics I: Mechanics](https://matthewhester.com/intro-physics/), and [General Chemistry I](https://matthewhester.com/general-chemistry/) (details below).
-- **New here?** Start with the [instructor walkthrough](docs/instructor-walkthrough.md): copy-and-paste PowerShell steps from a fresh clone to a local course website, a key-free problem-set PDF, and a weekly teaching guide for a synthetic course.
+- **New here?** Start with the [instructor walkthrough](docs/instructor-walkthrough.md): copy-and-paste PowerShell steps from a fresh clone to a local course website, a problem-set PDF, and a weekly teaching guide for a synthetic course.
 - **Working through an AI coding assistant?** Open your assistant in the clone's root folder: [`AGENTS.md`](AGENTS.md) maps the rules and workflows, and [`docs/using-with-ai-assistants.md`](docs/using-with-ai-assistants.md) covers the settings and habits that keep every approval yours.
 
 ## Workflow at a glance
@@ -36,7 +36,7 @@ Drafting happens outside GCH 1.0, at the top of the diagram. This repository is 
 Three active workflows:
 
 - **Course Draft:** starts from a saved reading of your syllabus and a chosen starting configuration (P1 to P5), derives a plan, and after your approval checks a complete set of written pages against it and stages a local Quarto course website and preview ([model](docs/course-draft-model.md)).
-- **Assessment Draft and Assessment Program:** builds one private, key-free assessment PDF, or a whole term's set of assessments with complete calendar accounting ([Draft](docs/assessment-draft-model.md), [Program](docs/assessment-program-model.md)).
+- **Assessment Draft and Assessment Program:** builds one private student assessment PDF, or a whole term's set of assessments with complete calendar accounting ([Draft](docs/assessment-draft-model.md), [Program](docs/assessment-program-model.md)).
 - **Weekly Instructor Guide and Instructor Guide Program:** builds one private weekly teaching guide and its clean teacher PDF, or a whole term's set of them ([guide](docs/weekly-instructor-guide-model.md), [program](docs/instructor-guide-program-model.md)).
 
 A fourth workflow, Technical Review, sits in the tree as an inactive proposed candidate ([model](docs/technical-review-model.md)).
@@ -88,28 +88,24 @@ Three full-semester public course sites built with GCH are hosted on [`matthewhe
 | **Introductory Physics I: Mechanics** (`SYN-PHYS-1410`) | Full 15-week synthetic STEM reference course built with GCH 1.0: 15 weekly units, 5 ungraded CSV practice labs, 67 SVG figures, and 11 datasets at zero textbook cost | [matthewhester.com/intro-physics/](https://matthewhester.com/intro-physics/) |
 | **General Chemistry I** (`SYN-CHEM-1402`) | Full 15-week synthetic lecture reference course built with GCH 1.0: 15 weekly units, 75 SVG figures, and 58 live-verified OpenStax *Chemistry 2e* section links (`CC BY-NC-SA 4.0`) | [matthewhester.com/general-chemistry/](https://matthewhester.com/general-chemistry/) |
 
-### Sample assessments, weekly guides, and raw packets (`examples/exemplars/`)
+### Sample assessments and weekly guides
 
-Because the hosted websites above only show public student-facing HTML, five compact synthetic packets are committed directly under [`examples/exemplars/`](examples/exemplars/) so you can inspect rendered key-free student assessments, calm-layout weekly teacher PDFs, SHA-256-bound YAML plans, and recorded approvals right inside this repository (and [`intro-biology`](examples/exemplars/intro-biology/) powers the [instructor walkthrough](docs/instructor-walkthrough.md)):
+Because the hosted sites above show only public student-facing pages, sample assessment PDFs and calm-layout weekly instructor guides for Physics and Chemistry are included directly in this repository (click any link below to open the full PDF):
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/exemplar-snippets-dark.png">
-  <img src="docs/assets/exemplar-snippets-light.png" alt="Three unedited pages rendered directly from the committed in-repo exemplar PDFs: Introductory Physics I Midterm 1 page 1 showing the mechanics formula table and question 1, General Chemistry I Cumulative Midterm page 3 showing an embedded vector calorimetry cooling-curve figure and four-part problem, and Introductory Physics I Week 6 Instructor Guide page 7 showing a calm-layout causal diagram with a questioned misconception link above a worked board example.">
+  <img src="docs/assets/exemplar-snippets-light.png" alt="Three unedited pages rendered from the Physics and Chemistry sample PDFs in this repository: Introductory Physics I Midterm 1 page 1 showing the mechanics formula table and question 1, General Chemistry I Cumulative Midterm page 3 showing an embedded vector calorimetry cooling-curve figure and four-part problem, and Introductory Physics I Week 6 Instructor Guide page 7 showing a calm-layout causal diagram with a questioned misconception link above a worked board example.">
 </picture>
 
-| Synthetic packet (`examples/exemplars/`) | Course site sample | Key-free assessment PDF | Weekly teaching guide PDF |
-|---|---|---|---|
-| [Introductory Physics I: Mechanics](examples/exemplars/intro-mechanics/) (`SYN-PHYS-1410`) | P5 (4 units + 2 CSV labs) | [Midterm 1 PDF](examples/exemplars/intro-mechanics/assessment-draft/midterm-1.v07.pdf) (tagged, formula table) | [Week 6 Guide PDF](examples/exemplars/intro-mechanics/weekly-guide/weekly-guide-week06.pdf) (causal diagram) |
-| [General Chemistry I](examples/exemplars/general-chemistry/) (`SYN-CHEM-1402`) | P1 (5 units) | [Cumulative Midterm PDF](examples/exemplars/general-chemistry/assessment-draft/cumulative-midterm.v07.pdf) (tagged, calorimetry plot) | [Week 12 Guide PDF](examples/exemplars/general-chemistry/weekly-guide/weekly-guide-week12.pdf) (calm layout) |
-| [Introductory Quantitative Biology](examples/exemplars/intro-biology/) (`SYN-BIOL-1400`, walkthrough) | 3 units (compat anchor) | [Problem Set PDF](examples/exemplars/intro-biology/assessment-draft/problem-set-units-1-3.v07.pdf) (tagged, v0.7) | [Week 4 Guide PDF](examples/exemplars/intro-biology/weekly-guide/weekly-guide-week04.pdf) (calm layout) |
-| [Introductory Data Science](examples/exemplars/intro-data-science/) (`SYN-DATA-2100`) | P4 lab-led (3 labs + data) | [Problem Set PDF](examples/exemplars/intro-data-science/assessment-draft/problem-set-units-1-3.pdf) (tagged, formula table) | Not included |
-| [Quantitative Environmental Modeling](examples/exemplars/environmental-modeling/) (`SYN-ENVS-2200`) | P1 reference (3 units, undated) | Not included | [Week 10 Guide PDF](examples/exemplars/environmental-modeling/weekly-guide/weekly-guide-week10.pdf) (calm layout) |
+| Course | Assessment PDF | Weekly teaching guide PDF |
+|---|---|---|
+| **Introductory Physics I: Mechanics** (`SYN-PHYS-1410`) | [Midterm 1 PDF](examples/exemplars/intro-mechanics/assessment-draft/midterm-1.v07.pdf) (tagged, formula table) | [Week 6 Instructor Guide PDF](examples/exemplars/intro-mechanics/weekly-guide/weekly-guide-week06.pdf) (calm layout, causal diagram) |
+| **General Chemistry I** (`SYN-CHEM-1402`) | [Cumulative Midterm PDF](examples/exemplars/general-chemistry/assessment-draft/cumulative-midterm.v07.pdf) (tagged, calorimetry plot) | [Week 12 Instructor Guide PDF](examples/exemplars/general-chemistry/weekly-guide/weekly-guide-week12.pdf) (calm layout) |
 
 ## Repository map
 
 | Path | What it holds |
 |---|---|
-| [`examples/exemplars/`](examples/exemplars/) | Five compact in-repo synthetic packets holding raw plans, approvals, sources, rendered previews, and sample PDFs |
 | [`docs/`](docs/) | Workflow models, [requirements](docs/requirements.md), [production profiles](docs/production-profiles.md), [AI assistant guide](docs/using-with-ai-assistants.md), and [instructor walkthrough](docs/instructor-walkthrough.md) |
 | [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), [`GEMINI.md`](GEMINI.md), [`.agents/skills/`](.agents/skills/) | Onboarding map for AI coding assistants, thin tool pointers, and five progressive-disclosure workflow skills |
 | [`scripts/`](scripts/) | The four user commands and the kernels, checks, and validators behind them ([`scripts/README.md`](scripts/README.md)) |
@@ -117,7 +113,7 @@ Because the hosted websites above only show public student-facing HTML, five com
 | `template_profiles/`, `starting_configurations/` | Versioned content, print, and site presentation profiles, plus starting configurations P1 to P5 |
 | `decisions/` | Owner decision records: standing-default epochs, activations, and selectors |
 | `registries/`, `runbooks/` | Repository registries (portfolio, accessibility sources, expected skips) and workflow runbooks |
-| [`examples/`](examples/) | Besides the exemplars, 52 folders of regression fixtures read by the validators ([`examples/README.md`](examples/README.md)) |
+| `examples/` | Sample synthetic course packets and 52 folders of regression fixtures read by the validators |
 | [`handbook/`](handbook/), [`system-map/`](system-map/) | Operator handbook and GCH 1.0 architecture map (both explanatory, never operating authority) |
 | `pyproject.toml`, `gch/` | Optional packaging metadata and the `gch` command dispatcher |
 | `migration/` | Tracked-file provenance ([`provenance.v3.yml`](migration/provenance.v3.yml)), operational run register, and migration audits |

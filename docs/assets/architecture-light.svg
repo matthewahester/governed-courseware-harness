@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 806" width="960" height="806" role="img" aria-labelledby="arch-title" aria-describedby="arch-desc">
   <title id="arch-title">governed-courseware-harness (GCH 1.0): Architecture at a Glance</title>
-  <desc id="arch-desc">Four-band standalone control-plane architecture for governed-courseware-harness (GCH 1.0). Band 1: Drafting outside the harness (untrusted), where all model calls happen: an instructor with any AI coding assistant onboarded via AGENTS.md and five workflow skills, a local or campus OpenAI-compatible model server via loopback or SSH tunnel, or a dashed optional future departmental web interface requiring its own owner activation. Band 2: Explicit versioned seams with zero intent routing: the gch CLI and direct scripts, the read-only Courseware Context Gateway, and the narrow Studio Authoring Bridge. Band 3: governed-courseware-harness (GCH 1.0), deterministic Python calling no model, stopping for one recorded human approval per plan, with two orthogonal artifact-owner lanes (Authoring for public Course Draft websites and private Weekly Instructor Guides; Assessment Production for private key-free Assessment Drafts and Programs) above four shared guard invariants (versioned contracts and epochs, SHA-256 drift refusal, fail-closed checks, and durable provenance receipts). Band 4: A hard ceiling at ready_for_human_review leading to the Instructor as sole approver, reviewer, and publisher, and a locked Live Course Site and LMS box that no software lane can write to.</desc>
+  <desc id="arch-desc">Four-band standalone control-plane architecture for governed-courseware-harness (GCH 1.0). Band 1: Drafting outside the harness (untrusted), where all model calls happen: an instructor with any AI coding assistant onboarded via AGENTS.md and five workflow skills, a local or campus OpenAI-compatible model server via loopback or SSH tunnel, or a dashed optional future departmental web interface requiring its own owner activation. Band 2: Explicit versioned seams with zero intent routing: the gch CLI and direct scripts, the read-only Courseware Context Gateway, and the narrow Studio Authoring Bridge. Band 3: governed-courseware-harness (GCH 1.0), deterministic Python calling no model, stopping for one recorded human approval per plan, with two orthogonal artifact-owner lanes (Authoring for public Course Draft websites and private Weekly Instructor Guides; Assessment Production for private student Assessment Drafts and Programs) above four shared guard invariants (versioned contracts and epochs, SHA-256 drift refusal, fail-closed checks, and durable provenance receipts). Band 4: A hard ceiling at ready_for_human_review leading to the Instructor as sole approver, reviewer, and publisher, and a locked Live Course Site and LMS box that no software lane can write to.</desc>
   <style>
     text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
     .serif { font-family: 'Sitka Heading', Georgia, 'Palatino Linotype', 'Times New Roman', serif; }
@@ -122,10 +122,10 @@
   <rect x="488" y="440" width="430" height="110" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.3"/>
   <text x="502" y="463" class="lane-t">Assessment Production Lane</text>
   <rect x="734" y="447" width="172" height="21" rx="10.5" fill="#FEF3C7" stroke="#B45309" stroke-width="0.9"/>
-  <text x="820" y="461" class="lane-pill" fill="#78350F">Private · Key-Free</text>
+  <text x="820" y="461" class="lane-pill" fill="#78350F">Private · Student PDFs</text>
 
   <text x="502" y="487" class="wf-name">Assessment Draft</text>
-  <text x="502" y="504" class="wf-desc">One private, key-free tagged PDF handout or exam draft</text>
+  <text x="502" y="504" class="wf-desc">One private tagged PDF handout or exam draft</text>
   <text x="502" y="525" class="wf-name">Assessment Program</text>
   <text x="502" y="542" class="wf-desc">Whole-term set of assessments with complete calendar accounting</text>
 
