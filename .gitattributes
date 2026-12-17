@@ -535,3 +535,9 @@ examples/exemplars/general-chemistry/**/*.qmd text eol=lf
 examples/exemplars/general-chemistry/**/*.svg text eol=lf
 examples/exemplars/general-chemistry/**/*.pdf -text !eol
 examples/exemplars/general-chemistry/preview/** -text !eol
+
+# --- GitHub Linguist display rules (2026-12-17) --------------------------------------------------------------------
+# Rendered Quarto exemplar previews and their bundled third-party site_libs are generated/vendored artifacts, not
+# authored source code. These linguist-only attributes leave line endings and file bytes completely unchanged.
+examples/exemplars/*/preview/** linguist-generated=true
+examples/exemplars/*/preview/site_libs/** linguist-vendored=true

@@ -1,19 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="banner-title" aria-describedby="banner-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16">
-  <title id="banner-title">Governed Courseware Harness</title>
-  <desc id="banner-desc">Governed Courseware Harness, the repository governed-courseware-harness. It resolves each plan against versioned contracts and profiles, stops for one recorded approval, and records what it produced. Signature: knowledge with provenance. The drawing at the right shows three stacked documents, the layered contracts; a marker in amber on the thread, the one recorded approval; a panel of validator cells; a closed, tied box; and beneath them a closed ledger strip, joined to the box by a line.</desc>
-  <rect width="1280" height="320" rx="20" fill="#F8F4E9"/>
-  <rect x=".5" y=".5" width="1279" height="319" rx="19.5" fill="none" stroke="#ddd8cc"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="banner-title" aria-describedby="banner-desc">
+  <title id="banner-title">Governed Courseware Harness (GCH 1.0)</title>
+  <desc id="banner-desc">Banner for governed-courseware-harness (GCH 1.0, release 1.0.0): deterministic human-in-the-loop governance for AI-assisted STEM courseware, with one plain-English approval before production and zero autonomous publishing. The right schematic shows layered plans and contracts, a single amber human-approval gate, a validator grid, a sealed local draft package, and a linked provenance ledger strip underneath.</desc>
+  <style>
+    text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: ui-monospace, 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace; }
+    .serif { font-family: 'Sitka Heading', Georgia, 'Palatino Linotype', 'Times New Roman', serif; }
+    .cap { font-family: ui-monospace, 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-anchor: middle; fill: #475569; }
+  </style>
 
-  <!-- Compass backdrop, as the workbench draws it behind its masthead: texture, states nothing -->
-  <g fill="none" stroke="#0B1F33" stroke-opacity=".08">
-    <circle cx="1012" cy="160" r="140"/>
-    <circle cx="1012" cy="160" r="104" stroke-dasharray="3 7"/>
-    <circle cx="1012" cy="160" r="64"/>
-    <path d="M1012 12v296M864 160h296"/>
+  <!-- Outer editorial plate -->
+  <rect x="0.75" y="0.75" width="1278.5" height="318.5" rx="14" fill="#F8F4E9" stroke="#64748B" stroke-width="1.5"/>
+
+  <!-- Subtle compass geometry behind right schematic -->
+  <g fill="none" stroke="#0B1F33" stroke-opacity="0.07">
+    <circle cx="1012" cy="152" r="138"/>
+    <circle cx="1012" cy="152" r="100" stroke-dasharray="3 7"/>
+    <circle cx="1012" cy="152" r="62"/>
+    <path d="M1012 14v276M864 152h296"/>
   </g>
 
-  <!-- The mark: K1, an open book with the amber gate (a bar down its gutter and a ring head), in the accent and amber -->
-  <g transform="translate(56.5 42) scale(2.5)">
+  <!-- K1 Mark: open book (teal) + human gate bar & ring (amber) -->
+  <g transform="translate(56 40) scale(2.4)">
     <g fill="none" stroke="#0F766E" stroke-width="2" stroke-linejoin="round">
       <path d="M10 11C8.5 9.8 5.5 8.6 3 9V20C5.5 19.6 8.5 19.8 10 21"/>
       <path d="M14 11C15.5 9.8 18.5 8.6 21 9V20C18.5 19.6 15.5 19.8 14 21"/>
@@ -21,55 +28,64 @@
     <rect x="11" y="10" width="2" height="12" rx="1" fill="#B45309"/>
     <circle cx="12" cy="5" r="2.5" fill="none" stroke="#B45309" stroke-width="2"/>
   </g>
-  <text x="128" y="77" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'SF Mono', Menlo, 'Liberation Mono', 'Courier New', monospace" fill="#0F766E">governed-courseware-harness</text>
 
-  <text x="64" y="162" font-family="'Sitka Heading', 'Sitka Subheading', Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif" font-size="46" fill="#0B1F33">Governed Courseware Harness</text>
-  <text x="64" y="200" font-size="18" fill="#334155">Resolves each plan against versioned contracts and profiles.</text>
-  <text x="64" y="228" fill="#334155">Stops for one recorded approval, and records what it produced.</text>
+  <!-- Kicker -->
+  <text x="128" y="75" class="mono" font-size="15.5" font-weight="600" fill="#0F766E">GCH 1.0  ·  governed-courseware-harness</text>
 
-  <rect x="64" y="256" width="40" height="2" fill="#0F766E"/>
-  <text x="64" y="282" font-size="13.5" font-weight="600" letter-spacing="0.2em" fill="#334155">KNOWLEDGE WITH PROVENANCE</text>
+  <!-- Title & matched-size 2-line subtitle -->
+  <text x="64" y="156" class="serif" font-size="46" font-weight="700" fill="#0B1F33">Governed Courseware Harness</text>
+  <text x="64" y="196" font-size="17.5" fill="#1E293B">Deterministic human-in-the-loop governance for AI-assisted STEM courseware.</text>
+  <text x="64" y="224" font-size="17.5" fill="#1E293B">One plain-English approval before production; zero autonomous publishing.</text>
 
-  <!-- The thread through the work, and the line down to the ledger -->
-  <path d="M908 126h82M1098 126h22M1172 170v44" fill="none" stroke="#0F766E" stroke-width="2"/>
+  <!-- Signature line -->
+  <rect x="64" y="252" width="44" height="2.5" fill="#0F766E"/>
+  <text x="64" y="280" class="mono" font-size="12.5" font-weight="700" letter-spacing="0.18em" fill="#475569">KNOWLEDGE WITH PROVENANCE  ·  RELEASE 1.0.0</text>
 
-  <!-- Layered contracts: three stacked documents, as the workbench stacks its outlines -->
+  <!-- Right-side schematic: contracts -> approval gate -> checks -> local draft -> ledger -->
+  <path d="M904 128h86M1094 128h26M1168 172v40" fill="none" stroke="#0F766E" stroke-width="2.2"/>
+
+  <!-- 1. Stacked contracts/plans -->
+  <text x="854" y="64" class="cap">PLANS</text>
   <g stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M812 99h48l12 12v62h-60z" fill="#FFFFFF" stroke="#334155"/>
-    <path d="M826 89h48l12 12v62h-60z" fill="#FFFFFF" stroke="#334155"/>
-    <path d="M840 79h48l12 12v62h-60z" fill="#FFFFFF" stroke="#0B1F33"/>
-    <path d="M888 79v12h12M852 109h36M852 121h36M852 133h24" fill="none" stroke="#0B1F33"/>
+    <path d="M810 101h48l12 12v62h-60z" fill="#FFFFFF" stroke="#334155"/>
+    <path d="M824 91h48l12 12v62h-60z" fill="#FFFFFF" stroke="#334155"/>
+    <path d="M838 81h48l12 12v62h-60z" fill="#FFFFFF" stroke="#0B1F33"/>
+    <path d="M886 81v12h12M850 111h36M850 123h36M850 135h24" fill="none" stroke="#0B1F33"/>
   </g>
 
-  <!-- One recorded approval: amber, the workbench's color for a human decision -->
-  <g stroke="#8a5300">
-    <rect x="945" y="109" width="8" height="36" rx="4" fill="#F59E0B" stroke-width="1.25"/>
-    <circle cx="949" cy="97" r="6" fill="#F8F4E9" stroke-width="2.5"/>
+  <!-- 2. Amber human approval gate -->
+  <text x="946" y="64" class="cap" style="fill:#92400E">APPROVAL</text>
+  <g stroke="#8A5300">
+    <rect x="942" y="111" width="8" height="36" rx="4" fill="#F59E0B" stroke-width="1.3"/>
+    <circle cx="946" cy="99" r="6" fill="#F8F4E9" stroke-width="2.5"/>
   </g>
 
-  <!-- The validator grid: a closed panel of cells -->
-  <rect x="998" y="80" width="92" height="92" rx="10" fill="#FFFFFF" stroke="#ddd8cc"/>
+  <!-- 3. Deterministic check grid -->
+  <text x="1042" y="64" class="cap">CHECKS</text>
+  <rect x="996" y="82" width="92" height="92" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.4"/>
   <g fill="none" stroke="#334155" stroke-width="1.5">
-    <rect x="1035" y="91" width="18" height="18" rx="4"/>
-    <rect x="1061" y="91" width="18" height="18" rx="4"/>
-    <rect x="1009" y="117" width="18" height="18" rx="4"/>
-    <rect x="1061" y="117" width="18" height="18" rx="4"/>
-    <rect x="1009" y="143" width="18" height="18" rx="4"/>
-    <rect x="1035" y="143" width="18" height="18" rx="4"/>
+    <rect x="1033" y="93" width="18" height="18" rx="3"/>
+    <rect x="1059" y="93" width="18" height="18" rx="3"/>
+    <rect x="1007" y="119" width="18" height="18" rx="3"/>
+    <rect x="1059" y="119" width="18" height="18" rx="3"/>
+    <rect x="1007" y="145" width="18" height="18" rx="3"/>
+    <rect x="1033" y="145" width="18" height="18" rx="3"/>
   </g>
   <g fill="#0F766E">
-    <rect x="1009" y="91" width="18" height="18" rx="4"/>
-    <rect x="1035" y="117" width="18" height="18" rx="4"/>
-    <rect x="1061" y="143" width="18" height="18" rx="4"/>
+    <rect x="1007" y="93" width="18" height="18" rx="3"/>
+    <rect x="1033" y="119" width="18" height="18" rx="3"/>
+    <rect x="1059" y="145" width="18" height="18" rx="3"/>
   </g>
 
-  <!-- The output: a closed, tied box -->
-  <rect x="1128" y="82" width="88" height="88" rx="10" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
-  <path d="M1128 110h88M1188 82v88" fill="none" stroke="#334155" stroke-width="1.5"/>
-  <rect x="1183" y="105" width="10" height="10" rx="2" fill="#0F766E"/>
+  <!-- 4. Sealed local draft package -->
+  <text x="1168" y="64" class="cap">LOCAL DRAFT</text>
+  <rect x="1124" y="84" width="88" height="88" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <path d="M1124 112h88M1184 84v88" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <rect x="1179" y="107" width="10" height="10" rx="2" fill="#0F766E"/>
 
-  <!-- The ledger: what was approved and produced, kept -->
-  <rect x="812" y="214" width="404" height="40" rx="10" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
-  <line x1="833" y1="234" x2="1197" y2="234" stroke="#334155" stroke-width="12" stroke-dasharray="2 12"/>
-  <circle cx="1172" cy="214" r="4.5" fill="#0F766E"/>
+  <!-- 5. Provenance ledger strip -->
+  <rect x="810" y="212" width="402" height="40" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <line x1="830" y1="232" x2="1192" y2="232" stroke="#334155" stroke-width="10" stroke-dasharray="2 12"/>
+  <circle cx="1168" cy="212" r="4.5" fill="#0F766E"/>
+  <text x="1011" y="274" class="cap">PROVENANCE LEDGER  ·  LOCAL ONLY</text>
 </svg>
