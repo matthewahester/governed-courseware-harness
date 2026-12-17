@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
-  <img src="docs/assets/banner-light.svg" alt="Governed Courseware Harness (GCH 1.0). Deterministic human-in-the-loop governance for AI-assisted STEM courseware. One plain-English approval before production; zero autonomous publishing.">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-o1-dark.png">
+  <img src="docs/assets/banner-o1-light.png" alt="Governed Courseware Harness (GCH 1.0). Deterministic human-in-the-loop governance for AI-assisted STEM courseware. One plain-English approval before production; zero autonomous publishing. Illustrated with an open coursebook held by a golden human-approval gate bar down its binding.">
 </picture>
 
 # governed-courseware-harness
@@ -9,7 +9,7 @@
 
 I built this as a personal project for my own university teaching because ad-hoc AI prompting kept drifting from my syllabus, mixing grading details into student-facing notes, and leaving no clean trail of what changed. I am sharing it openly in case other instructors, or developers building course-authoring tools, find it helpful too. The harness calls no language model itself and never publishes or writes to an LMS: every workflow stops for one plain-English approval from a named instructor and ends at a local folder marked `ready_for_human_review`.
 
-- **See live examples built with GCH:** [Intro to Statistics](https://matthewhester.com/intro-stats/) (live open-source Spring 2027 course, built with GCH and refined from classroom teaching), plus two full 15-week synthetic STEM reference courses built with GCH 1.0: [Introductory Physics I: Mechanics](https://matthewhester.com/intro-physics/) and [General Chemistry I](https://matthewhester.com/general-chemistry/).
+- **See live example courses:** [Intro to Statistics](https://matthewhester.com/intro-stats/) (live Spring 2027), [Introductory Physics I: Mechanics](https://matthewhester.com/intro-physics/), and [General Chemistry I](https://matthewhester.com/general-chemistry/) (details below).
 - **New here?** Start with the [instructor walkthrough](docs/instructor-walkthrough.md): copy-and-paste PowerShell steps from a fresh clone to a local course website, a key-free problem-set PDF, and a weekly teaching guide for a synthetic course.
 - **Working through an AI coding assistant?** Open your assistant in the clone's root folder: [`AGENTS.md`](AGENTS.md) maps the rules and workflows, and [`docs/using-with-ai-assistants.md`](docs/using-with-ai-assistants.md) covers the settings and habits that keep every approval yours.
 
@@ -78,25 +78,38 @@ Without the optional editable install, run `.venv\Scripts\python scripts\validat
 
 **Try the walkthrough:** [`docs/instructor-walkthrough.md`](docs/instructor-walkthrough.md) walks you step by step through copying a synthetic course (`SYN-BIOL-1400`) into a folder outside the clone and producing a Course Draft site preview, an untagged Assessment Draft PDF, and a calm-layout Weekly Instructor Guide. Keep course inputs, plans, approvals, and drafts outside the clone; untracked files left inside the clone fail `gch check` (the harness keeps approval attempt history inside `_state/`, which Git ignores).
 
-## Examples and repository map
+## Example courses
 
-Five worked synthetic exemplars live in [`examples/exemplars/`](examples/exemplars/), each holding its approved plans, authored sources, and rendered draft previews. Four use the neutral `2026-12-12` epoch that new runs inherit; [Introductory Quantitative Biology](examples/exemplars/intro-biology/) stays pinned to its earlier `2026-09-10` presentation records as a pre-1.0 backward-compatibility anchor.
+Three full-semester public course sites built with GCH are hosted on [`matthewhester.com/courses.html`](https://matthewhester.com/courses.html) so you can click directly through real finished outputs:
 
-| Exemplar | Discipline and syllabus format | Drafts it holds |
+| Course | Type & scope | Live hosted site |
 |---|---|---|
-| [Introductory Physics I: Mechanics](examples/exemplars/intro-mechanics/) (`SYN-PHYS-1410`) | Physics; informal Markdown syllabus | Course Draft (P5): four units of lecture notes and two companion labs with data sets; Assessment Draft: tagged, key-free midterm with formula table; Week 6 Weekly Teaching Guide with causal diagram |
-| [Introductory Quantitative Biology](examples/exemplars/intro-biology/) (`SYN-BIOL-1400`) | Biology; Markdown syllabus | Course Draft: three units of lecture notes; Assessment Draft: key-free problem set in an earlier and the current problem-set structure; Week 4 Weekly Teaching Guide |
-| [Introductory Data Science](examples/exemplars/intro-data-science/) (`SYN-DATA-2100`) | Statistics and data science; 3-column grading table and abbreviated dates | Course Draft (P4, lab-led): three computer labs with data sets; Assessment Draft: tagged, key-free problem set with formula table |
-| [Quantitative Environmental Modeling](examples/exemplars/environmental-modeling/) (`SYN-ENVS-2200`) | Environmental science; prose syllabus | Course Draft (P1 reference): three units of lecture notes on a course reference site; Week 10 Weekly Teaching Guide with causal diagram |
-| [General Chemistry I](examples/exemplars/general-chemistry/) (`SYN-CHEM-1402`) | Chemistry; departmental Markdown syllabus | Course Draft (P1): five units of lecture notes; Assessment Draft: tagged, key-free cumulative midterm with formula table and calorimetry graph; Week 12 Weekly Teaching Guide with causal diagram |
+| **Intro to Statistics** (`MATH 21003`) | Live Spring 2027 open-source undergraduate statistics course, initially built under GCH governance and iteratively refined from classroom teaching (graded work stays in the LMS) | [matthewhester.com/intro-stats/](https://matthewhester.com/intro-stats/) |
+| **Introductory Physics I: Mechanics** (`SYN-PHYS-1410`) | Full 15-week synthetic STEM reference course built with GCH 1.0: 15 weekly units, 5 ungraded CSV practice labs, 67 SVG figures, and 11 datasets at zero textbook cost | [matthewhester.com/intro-physics/](https://matthewhester.com/intro-physics/) |
+| **General Chemistry I** (`SYN-CHEM-1402`) | Full 15-week synthetic lecture reference course built with GCH 1.0: 15 weekly units, 75 SVG figures, and 58 live-verified OpenStax *Chemistry 2e* section links (`CC BY-NC-SA 4.0`) | [matthewhester.com/general-chemistry/](https://matthewhester.com/general-chemistry/) |
 
-**Hosted full-semester course sites** (outside this repository): [Intro to Statistics](https://matthewhester.com/intro-stats/) (live Spring 2027 open-source course refined from classroom teaching), [Introductory Physics I: Mechanics](https://matthewhester.com/intro-physics/), and [General Chemistry I](https://matthewhester.com/general-chemistry/) (full 15-week synthetic reference sites built with GCH 1.0).
+### Sample assessments, weekly guides, and raw packets (`examples/exemplars/`)
 
-**Repository map:**
+Because the hosted websites above only show public student-facing HTML, five compact synthetic packets are committed directly under [`examples/exemplars/`](examples/exemplars/) so you can inspect rendered key-free student assessments, calm-layout weekly teacher PDFs, SHA-256-bound YAML plans, and recorded approvals right inside this repository (and [`intro-biology`](examples/exemplars/intro-biology/) powers the [instructor walkthrough](docs/instructor-walkthrough.md)):
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/exemplar-snippets-dark.png">
+  <img src="docs/assets/exemplar-snippets-light.png" alt="Three unedited pages rendered directly from the committed in-repo exemplar PDFs: Introductory Physics I Midterm 1 page 1 showing the mechanics formula table and question 1, General Chemistry I Cumulative Midterm page 3 showing an embedded vector calorimetry cooling-curve figure and four-part problem, and Introductory Physics I Week 6 Instructor Guide page 7 showing a calm-layout causal diagram with a questioned misconception link above a worked board example.">
+</picture>
+
+| Synthetic packet (`examples/exemplars/`) | Course site sample | Key-free assessment PDF | Weekly teaching guide PDF |
+|---|---|---|---|
+| [Introductory Physics I: Mechanics](examples/exemplars/intro-mechanics/) (`SYN-PHYS-1410`) | P5 (4 units + 2 CSV labs) | [Midterm 1 PDF](examples/exemplars/intro-mechanics/assessment-draft/midterm-1.v07.pdf) (tagged, formula table) | [Week 6 Guide PDF](examples/exemplars/intro-mechanics/weekly-guide/weekly-guide-week06.pdf) (causal diagram) |
+| [General Chemistry I](examples/exemplars/general-chemistry/) (`SYN-CHEM-1402`) | P1 (5 units) | [Cumulative Midterm PDF](examples/exemplars/general-chemistry/assessment-draft/cumulative-midterm.v07.pdf) (tagged, calorimetry plot) | [Week 12 Guide PDF](examples/exemplars/general-chemistry/weekly-guide/weekly-guide-week12.pdf) (calm layout) |
+| [Introductory Quantitative Biology](examples/exemplars/intro-biology/) (`SYN-BIOL-1400`, walkthrough) | 3 units (compat anchor) | [Problem Set PDF](examples/exemplars/intro-biology/assessment-draft/problem-set-units-1-3.v07.pdf) (tagged, v0.7) | [Week 4 Guide PDF](examples/exemplars/intro-biology/weekly-guide/weekly-guide-week04.pdf) (calm layout) |
+| [Introductory Data Science](examples/exemplars/intro-data-science/) (`SYN-DATA-2100`) | P4 lab-led (3 labs + data) | [Problem Set PDF](examples/exemplars/intro-data-science/assessment-draft/problem-set-units-1-3.pdf) (tagged, formula table) | Not included |
+| [Quantitative Environmental Modeling](examples/exemplars/environmental-modeling/) (`SYN-ENVS-2200`) | P1 reference (3 units, undated) | Not included | [Week 10 Guide PDF](examples/exemplars/environmental-modeling/weekly-guide/weekly-guide-week10.pdf) (calm layout) |
+
+## Repository map
 
 | Path | What it holds |
 |---|---|
-| [`examples/exemplars/`](examples/exemplars/) | The five worked synthetic courses above, with plans, approvals, sources, and rendered draft previews |
+| [`examples/exemplars/`](examples/exemplars/) | Five compact in-repo synthetic packets holding raw plans, approvals, sources, rendered previews, and sample PDFs |
 | [`docs/`](docs/) | Workflow models, [requirements](docs/requirements.md), [production profiles](docs/production-profiles.md), [AI assistant guide](docs/using-with-ai-assistants.md), and [instructor walkthrough](docs/instructor-walkthrough.md) |
 | [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), [`GEMINI.md`](GEMINI.md), [`.agents/skills/`](.agents/skills/) | Onboarding map for AI coding assistants, thin tool pointers, and five progressive-disclosure workflow skills |
 | [`scripts/`](scripts/) | The four user commands and the kernels, checks, and validators behind them ([`scripts/README.md`](scripts/README.md)) |
