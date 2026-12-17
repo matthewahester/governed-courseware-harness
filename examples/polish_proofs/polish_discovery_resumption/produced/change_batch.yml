@@ -1,0 +1,45 @@
+application_result:
+  applied_at: 2026-07-16 (synthetic)
+  files_written:
+  - postimage_hash: ae21917268bd1067f222c84d61c820f75f687e5c4ec080fe9840b0eb57628213
+    target_file: working/artifact.qmd
+  stale: false
+authorization:
+  date: 2026-07-16 (synthetic)
+  granted_by: Matt (Proof-3 authorization 2026-07-16)
+  value: draft
+baseline_manifest:
+- owner: authoring
+  preimage_hash: 5f650f2c1a089a2198c9e726f285597597df0f0582274026470a967fce58130d
+  size: 723
+  target_file: working/artifact.qmd
+batch_id: B3
+conformance_evidence_ref: check_result_trace.yml
+governed_by: policy:polish_change_envelope
+ledger_ref: L3
+lifecycle: rechecked
+owner_lane: authoring
+preview:
+- body: "--- a/working/artifact.qmd\n+++ b/working/artifact.qmd\n@@ -10,14 +10,14 @@\n \n This page introduces the sampling distribution of the sample mean and how far it spreads.\n \n-### Worked Example\n+## Worked Example\n \n We draw one sample, compute its mean, and describe how that mean would vary across repeated samples.\n \n ## Standard Error\n \n-The standard error (first defined here) measures how much the sample mean varies from sample to sample.\n-In prose we variously write S.E., SEM, and se(x-bar) for this same quantity, which is inconsistent.\n+The standard error $\\sigma/\\sqrt{n}$ (first defined here) measures how much the sample mean varies from sample to sample.\n+In prose we write $SE(\\bar X)$ for this same quantity.\n \n ## Practice\n \n"
+  kind: diff
+  target_file: working/artifact.qmd
+recheck_result:
+- batch_ref: B3
+  check_id: check:template_conformance
+  date: 2026-07-16 (synthetic)
+  gate_status: passed_automated
+- check_id: check:polish_change_batch(owner-scope+boundary)
+  gate_status: passed_automated
+rollback_info:
+  exercised: false
+  method: inverse_patch
+  note: bounded to the batch's own target files; a byte-exact reversal from the on-disk preimages is AVAILABLE but NOT exercised; never a repository-wide reset
+  restores:
+  - working/artifact.qmd
+  verifies_against: recorded per-file preimage_hash (byte-for-byte)
+run_report_ref: run_report.md
+selected_fixes:
+- F1
+- F2
+target_surface: public
+workspace_ref: W3

@@ -1,0 +1,70 @@
+# curriculum-agent-v3 — OWNER ACTIVATION: the Courseware Context Gateway integration seam.
+#
+# WHAT THIS IS. Matt Hester's explicit in-session decision of 2026-09-11 ("yes we can activate it")
+# making the read-only Courseware Context Gateway an ACTIVE integration seam of this harness. It binds
+# the activated contract and check records by exact path and SHA-256, so a later edit to either is
+# visible as drift against this decision. Recorded under mission CURR-GATEWAY-ACTIVATION-V01-001; the
+# recording interface wrote down a decision the owner had already made, and decided nothing.
+#
+# HOW A SEAM IS ACTIVATED (the rule this record applies, from Matt's 2026-09-10 direction "both"): a
+# seam whose versions a plan would inherit is selected through a selector and an immutable epoch, like
+# a profile; a specific seam switched on for a specific consumer is activated by the contract's own
+# lifecycle and status fields plus an owner decision record like this one. The gateway is the second
+# case. The Studio's own gates (its settings and its evaluation-only labels) are the Studio's to change
+# and are untouched by this record.
+#
+# WHAT THIS IS NOT. Not authorization for the first real-course inspection, which is its own owner
+# decision; not model permission; not a widening of the gateway's route posture (cloud inference stays
+# denied, local inference stays human-review); not acceptance of any course, draft, or produced
+# artifact; not a change to the wire protocol, which stays curriculum-agent-courseware-gateway/v0.1.
+schema_type: integration_seam_activation
+activation_id: courseware-gateway-2026-09-11
+seam: contract:courseware_gateway
+decision_maker: Matt Hester
+decision_source: explicit_decision_in_session
+decided_on: "2026-09-11"
+recorded_by: operating assistant session (CURR-GATEWAY-ACTIVATION-V01-001)
+status: recorded
+response_verbatim: yes we can activate it
+activates:
+  contract:
+    id: contract:courseware_gateway
+    version: "0.2.0"
+    record: contracts/integration/courseware_gateway.yml
+    sha256: 88fe7693950b90a35cbf9be9eafa9021b52dfb2b1919835766426e7e910d16a1
+  check:
+    id: check:v3_courseware_gateway
+    version: "0.2.0"
+    record: checks/integration/courseware_gateway.yml
+    sha256: a402f8232035fac06c18cf65749d338e8699b0bcd134f167c605137c9eb9a3c2
+  protocol: curriculum-agent-courseware-gateway/v0.1
+consumer: >
+  The Governed Courseware Studio, the operator surface; its own gates and evaluation-only labels are
+  unchanged by this record.
+evidence_basis: >
+  Synthetic-fixture evidence only: the focused validator (check:v3_courseware_gateway) proves the
+  read-only, discovery-free, no-network transport against a synthetic carrier with planted private
+  sentinels. No real course has been inspected through the gateway. Activation is an owner authority
+  decision and does not relabel that evidence.
+human_reserved:
+  - the first real-course inspection through the gateway, per course
+  - connecting any model or inference route, or widening the route posture
+  - every source-rights and licence determination and every private-content read grant
+  - publication, deployment, LMS action, release, correctness acceptance, accessibility sign-off
+grants_no_authority:
+  real_course_inspection: false
+  model_permission: false
+  route_posture_widening: false
+  studio_authorization: false
+  private_content_read: false
+  publication: false
+  release: false
+  correctness_certification: false
+  accessibility_certification: false
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+limitations: >
+  A recorded decision, not an authorization to inspect any course. It certifies nothing about any
+  course, page, or right, and it changes no gateway code.

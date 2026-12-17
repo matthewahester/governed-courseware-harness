@@ -1,0 +1,44 @@
+id: check:instructor_guide_projection
+kind: check
+version: 0.1.0
+title: Instructor guide closed assessment projection (closure + poison-field containment)
+check_type: structural
+automated_or_reviewer: automated
+blocking: false
+descriptive_only: false
+canonical_path: checks/polish/instructor_guide_projection.yml
+executable: scripts/check_instructor_guide_projection.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only structural check of ONE closed assessment metadata projection
+  (contract:instructor_guide_assessment_projection) — the output of the TRUSTED SELECTIVE READER
+  (scripts/_ap_projection.py), which is the only permitted runtime path from an Instructor Guide operation to
+  a private assessment manifest. It asserts the CLOSURE against the artifact: exactly the nine projected
+  fields, no tenth, none omitted (a projected field the source does not declare is reported ABSENT with its
+  reason, never dropped — a dropped field is indistinguishable from a field nobody looked for); scalars only,
+  so an `items` sequence or a nested block cannot arrive through a projected field name; no PRIVATE_FIELDS key
+  and no private path except in the ONE field designed to carry one; and no `notes`, `items`, or `scenarios`
+  key, because a manifest's free-text prose describes what an item does and is therefore CONTENT rather than
+  metadata. It REUSES the closed field set, the reader itself, and the deny lexicon from the shared boundary
+  core rather than keeping second copies, since a second field list or a second leak lexicon is exactly the
+  parallel divergent scanner the boundary model exists to forbid.
+  It carries the REQUIRED NEGATIVE TEST that policy:instructor_guide and the active profile both name in the
+  same words: a POISON-FIELD FIXTURE whose UNPROJECTED fields carry conspicuous answer-adjacent content, with
+  a two-sided assertion — the manifest must project CLEANLY (a constructive reader has nothing to reject,
+  whereas a reader that had to reject it would be a FILTER that noticed) and no poison token may appear
+  anywhere in the output — PLUS a GUARD-LIVENESS negative, so the containment assertion can never pass against
+  a post-hoc guard that has become dead code. A selective reader without a poison-field test proves only that
+  it returns the right fields, never that it withholds the wrong ones.
+  Evidence, not certification. Exit 0 = clean; writes nothing. `--self-test` runs the reader's own containment
+  and liveness negatives plus the record-level fixtures under examples/instructor_guide_projection_fixtures/.
+limitations: >
+  Governs the projection RECORD's closure and the reader's containment only. It certifies nothing about the
+  assessment any projection names — not that it is correct, appropriate, accepted, or that a meeting will fit
+  any declared band; a declared band is what a manifest declares, and reporting it is not predicting it. It
+  grants no private-content access and authorizes no read beyond the nine keys: the no-grant permission
+  attaches to the MECHANISM, and this check verifies the mechanism's output rather than conferring the
+  permission. Whether the pacing fields should become obtainable is an UPSTREAM assessment-side decision, not
+  something this check or any guide may work around by parsing prose.

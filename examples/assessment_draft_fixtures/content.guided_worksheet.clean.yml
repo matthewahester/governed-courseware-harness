@@ -1,0 +1,102 @@
+# SYNTHETIC Assessment Draft fixture — wholly invented, key-free, no real course content.
+schema_type: assessment_draft_source
+source_id: ads-synthetic-groups-worksheet
+plan_ref: PATCHED-AT-RUN-TIME
+plan_digest: PATCHED-AT-RUN-TIME
+figures_root: figures
+document:
+  directions:
+  - Work in pairs. Record every step on the lines provided; you will compare notes at the end of class.
+  sections:
+  - heading: Reading the display
+    items:
+    - id: item-1
+      intro:
+      - kind: callout
+        callout_kind: scenario
+        title: The setting
+        body:
+        - kind: text
+          text: Two synthetic lab sections finished the same activity; the boxplot below shows minutes
+            to finish for one of them.
+      - kind: figure
+        source: figures/boxplot-minutes.svg
+        format: svg
+        sha256: 9dc7d84bd7b490b99aae78a1ffcf7fc5d5dd8a160fdf334b5e2661756ae53460
+        description: Boxplot of minutes to finish, box roughly between the low sixties and the low eighties
+          of the axis scale.
+        width_fraction: 0.55
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          text: Estimate the median from the display.
+      - id: part-2
+        blocks:
+        - kind: text
+          text: Estimate the interquartile range.
+    - id: item-2
+      intro:
+      - kind: text
+        text: The five-number summaries for both sections are listed below.
+      - kind: table
+        columns:
+        - Section
+        - Least
+        - Lower fourth
+        - Middle
+        - Upper fourth
+        - Greatest
+        rows:
+        - - First
+          - '48'
+          - '61'
+          - '70'
+          - '81'
+          - '96'
+        - - Second
+          - '52'
+          - '58'
+          - '64'
+          - '72'
+          - '88'
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          text: Which section finished faster on the whole? Point at the numbers that say so.
+      - id: part-2
+        blocks:
+        - kind: text
+          text: Which section varied more? Explain briefly.
+  - heading: Checking with the computer
+    items:
+    - id: item-3
+      intro:
+      - kind: text
+        text: The commands below reproduce the summaries for the first section.
+      - kind: code
+        language: python
+        lines:
+        - import statistics
+        - minutes = [48, 61, 70, 81, 96, 66, 74]
+        - statistics.median(minutes)
+        - statistics.quantiles(minutes, n=4)
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          text: 'Run the commands mentally: which line reports the middle value?'
+    - id: item-4
+      intro:
+      - kind: callout
+        callout_kind: data
+        title: Your own comparison
+        body:
+        - kind: text
+          text: 'Synthetic minutes for the second section: 52, 58, 61, 64, 68, 72, 88.'
+      - kind: list
+        entries:
+        - Compute the median.
+        - Compute the interquartile range.
+        - Write one sentence comparing the two sections.

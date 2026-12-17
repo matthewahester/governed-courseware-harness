@@ -1,0 +1,8 @@
+case_id: lesson-digest-newline-one-side
+title: "The receipt records a valid digest and the render evidence the same digest followed by a newline: the evidence value is not a digest, so no rendered page is established"
+synthetic: true
+course_root: world/course
+linked_roots: []
+layout_rule: "inside world/, a directory named __state__ materializes as _state and __site__ as _site; everything else is verbatim"
+notes:
+  - "MW-R2-02: one side is a genuine 64-character digest, the other the same 64 characters plus LF. The pair must be refused as digest-invalid before any comparison, not reported as a mismatch of two valid digests."

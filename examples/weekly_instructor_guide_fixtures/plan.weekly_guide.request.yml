@@ -1,0 +1,104 @@
+# SYNTHETIC request plan - wholly invented (product-reconciled shape, mission V01-003). Digest
+# fields read PATCHED-AT-RUN-TIME; the target root and the clean-PDF delivery path read
+# PATCHED-TARGET-AT-RUN-TIME and PATCHED-DELIVERY-AT-RUN-TIME: the dedicated validator copies this
+# corpus into an isolated temporary world, computes the real byte digests there, and patches them
+# before resolution. No tracked file records another tracked file's raw digest, so no line-ending
+# pin is obliged. Every assessment_inventory fact names its closed family: the syllabus inventory
+# is what every projected assessment must map to. The plan binds ONE ACTUAL COURSE OFFERING, the
+# structured extra-problem reserve target, BOTH profile pins (content shape and print
+# presentation), the internal governed package root, and the separate private clean-PDF target.
+schema_type: weekly_instructor_guide_plan
+plan_id: wigp-stat20100-f2099-week05
+kernel_version: 0.14.0
+course:
+  label: STAT 20100
+  title: Foundations of Statistical Reasoning
+  term: Fall 2099
+  version: course-version-2099
+  offering: "02"
+week:
+  number: 5
+  start_date: '2099-09-21'
+  end_date: '2099-09-25'
+  theme: Comparing two groups
+sources:
+  official_syllabus:
+    path: course_sources/syllabus.md
+    sha256: PATCHED-AT-RUN-TIME
+    # The official syllabus is the COURSE-LEVEL identity authority; it is not asked to invent an
+    # offering, and the canonical schedule owns that.
+    identity:
+      course_label: STAT 20100
+      title: Foundations of Statistical Reasoning
+      term: Fall 2099
+      evidence: 'Course: STAT 20100 - Foundations of Statistical Reasoning'
+    facts:
+    - fact_id: grading-quizzes
+      kind: assessment_inventory
+      statement: Short quizzes are part of the graded work in most weeks.
+      evidence: Graded work includes short quizzes in most weeks.
+      family: quiz
+    - fact_id: exit-tickets
+      kind: assessment_inventory
+      family: exit_ticket
+      statement: Brief exit tickets close many workshop meetings.
+      evidence: Brief exit tickets close many workshop meetings and are read for participation.
+    - fact_id: weights-quizzes
+      kind: assessment_inventory
+      statement: Quizzes together carry twenty percent of the course grade.
+      evidence: Quizzes together count for twenty percent of the course grade.
+      family: quiz
+    - fact_id: outcome-compare
+      kind: learning_outcome
+      statement: Compare two groups with appropriate displays and honest language.
+      evidence: Compare two groups with appropriate displays and honest language.
+    - fact_id: materials-open
+      kind: commitment
+      statement: All course materials are provided at no cost.
+      evidence: All course materials are provided on the public course site at no
+        cost.
+  schedule_calendar:
+    path: course_sources/schedule.yml
+    sha256: PATCHED-AT-RUN-TIME
+  public_course:
+    members:
+    - path: public_course/week05-comparing-groups.md
+      sha256: PATCHED-AT-RUN-TIME
+      role: week_page
+    - path: public_course/index.md
+      sha256: PATCHED-AT-RUN-TIME
+      role: index
+  assessment_projection:
+    status: available
+    path: projections/projection.week05.clean.yml
+    sha256: PATCHED-AT-RUN-TIME
+  instructor_input:
+    path: instructor_input/teaching_decisions.yml
+    sha256: PATCHED-AT-RUN-TIME
+profile:
+  ref: template_profile:instructor_guide_weekly_guide
+  template_kind: weekly_instructor_guide_profile
+  version: 0.6.0
+  record_path: template_profiles/instructor_guide.weekly_guide.yml
+  record_sha256: PATCHED-AT-RUN-TIME
+print_profile:
+  ref: template_profile:instructor_guide_weekly_guide_print
+  template_kind: weekly_instructor_guide_print_profile
+  version: 0.3.0
+  record_path: template_profiles/instructor_guide.weekly_guide_print.yml
+  record_sha256: PATCHED-AT-RUN-TIME
+extra_problem_reserve:
+  min_per_meeting: 2
+target_root: PATCHED-TARGET-AT-RUN-TIME
+delivery:
+  clean_pdf_path: PATCHED-DELIVERY-AT-RUN-TIME
+ceiling:
+  private_only: true
+  draft_only: true
+  no_publication: true
+  no_lms: true
+  no_release: true
+unresolved_blockers: []
+# The request declares the conflicts its author already knows about; the resolver discloses exactly
+# these and claims no general contradiction discovery.
+declared_known_conflicts: []

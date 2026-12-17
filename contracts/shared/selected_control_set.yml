@@ -1,0 +1,19 @@
+id: contract:selected_control_set
+kind: artifact_contract
+version: 0.1.0
+title: Resolved selected control set
+owner: shared
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/contracts/shared/selected_control_set.yml + docs/controls.md section 6
+  disposition: port_with_rewrite
+summary: >
+  The resolver-produced, version-pinned set of controls that bind ONE operation. Every entry pins a control
+  id, its resolved version, and its canonical path. Unknown ids are unacceptable; an override may never
+  lower a human-reserved authority to automated. Produced by the bounded resolver, not hand-authored.
+required_fields_per_entry:
+  - ref
+  - resolved_version
+  - canonical_path
+checked_by: check:run_resolution
+limitations: evidence, not authority; it grants no authorization

@@ -1,0 +1,250 @@
+{
+ "fixture": "SYNTHETIC FIXTURE (CURR-STUDIO-SYLLABUS-START-V01-001): a hand-written reading carrier for the Studio Authoring Bridge's checks, invalid: one quote the text does not hold and one term end its quote does not state. It is not model output and describes no real course, person, institution or term.",
+ "provenance": {
+  "isModelOutput": false,
+  "writtenBy": "the mission's implementer, by hand, as a structural fixture"
+ },
+ "carrier": {
+  "schema": "curriculum-agent-syllabus-reading/v0.1",
+  "facts": [
+   {
+    "field": "course.label",
+    "value": "SYN 4201",
+    "quotes": [
+     "Course: SYN 4201 - Reasoning with Uncertainty"
+    ]
+   },
+   {
+    "field": "course.title",
+    "value": "Reasoning with Uncertainty",
+    "quotes": [
+     "Course: SYN 4201 - Reasoning with Uncertainty"
+    ]
+   },
+   {
+    "field": "offering.term",
+    "value": "Fall 2098",
+    "quotes": [
+     "Term: Spring 2099"
+    ]
+   },
+   {
+    "field": "offering.meeting_pattern",
+    "value": "Monday, Wednesday and Friday, 50 minutes",
+    "quotes": [
+     "Meetings: Monday, Wednesday and Friday, 50 minutes"
+    ]
+   },
+   {
+    "field": "syllabus.statement",
+    "value": "Delivery: in person; three lectures a week with short written work in class",
+    "quotes": [
+     "Delivery: in person; three lectures a week with short written work in class"
+    ]
+   },
+   {
+    "field": "syllabus.statement",
+    "value": "Audience: undergraduates meeting a first statistics requirement; algebra is the only prerequisite.",
+    "quotes": [
+     "Audience: undergraduates meeting a first statistics requirement; algebra is the only prerequisite."
+    ]
+   },
+   {
+    "field": "calendar.term_start",
+    "value": "2098-08-25",
+    "quotes": [
+     "Classes begin August 25, 2098, and the term runs through December 12, 2098."
+    ]
+   },
+   {
+    "field": "calendar.term_end",
+    "value": "2098-12-19",
+    "quotes": [
+     "Classes begin August 25, 2098, and the term runs through December 12, 2098."
+    ]
+   },
+   {
+    "field": "course.description",
+    "value": "Students learn to reason with uncertainty: describing variation, judging what one sample can say about a population, and reporting uncertainty honestly.",
+    "quotes": [
+     "Students learn to reason with uncertainty: describing variation, judging what one sample can say about a population, and reporting uncertainty honestly."
+    ]
+   },
+   {
+    "field": "course.outcome",
+    "value": "Describe the center and spread of a distribution and choose a fitting summary.",
+    "quotes": [
+     "Describe the center and spread of a distribution and choose a fitting summary."
+    ]
+   },
+   {
+    "field": "course.outcome",
+    "value": "Explain how sampling variation limits what one sample can show.",
+    "quotes": [
+     "Explain how sampling variation limits what one sample can show."
+    ]
+   },
+   {
+    "field": "course.outcome",
+    "value": "Interpret an interval estimate in context without overclaiming.",
+    "quotes": [
+     "Interpret an interval estimate in context without overclaiming."
+    ]
+   },
+   {
+    "field": "syllabus.topic",
+    "value": "Unit 1, weeks 1 to 8: Describing and sampling data - distributions, center, spread, sampling variation.",
+    "quotes": [
+     "Unit 1, weeks 1 to 8: Describing and sampling data - distributions, center, spread, sampling variation."
+    ]
+   },
+   {
+    "field": "syllabus.topic",
+    "value": "Unit 2, weeks 9 to 15: Interval estimates - standard errors, interval estimates, honest interpretation.",
+    "quotes": [
+     "Unit 2, weeks 9 to 15: Interval estimates - standard errors, interval estimates, honest interpretation."
+    ]
+   },
+   {
+    "field": "syllabus.statement",
+    "value": "Text: an open statistics text, free online under CC BY-SA 4.0.",
+    "quotes": [
+     "Text: an open statistics text, free online under CC BY-SA 4.0."
+    ]
+   },
+   {
+    "field": "syllabus.statement",
+    "value": "All course materials are on the public course site at no cost; graded work stays in the LMS.",
+    "quotes": [
+     "All course materials are on the public course site at no cost; graded work stays in the LMS."
+    ]
+   }
+  ],
+  "interpretations": [
+   {
+    "field": "offering.delivery_mode",
+    "value": "in_person",
+    "basis": [
+     "fact:5"
+    ],
+    "mode": "reading"
+   },
+   {
+    "field": "course_draft.delivery_pattern",
+    "value": "standard_three_credit",
+    "basis": [
+     "fact:5"
+    ],
+    "mode": "reading"
+   },
+   {
+    "field": "offering.contact_pattern",
+    "value": "three 50-minute lectures per week",
+    "basis": [
+     "fact:4"
+    ],
+    "mode": "reading"
+   },
+   {
+    "field": "course_draft.audience",
+    "value": "undergraduates meeting a first statistics requirement; algebra is the only prerequisite",
+    "basis": [
+     "fact:6"
+    ],
+    "mode": "reading"
+   },
+   {
+    "field": "course_draft.constraints",
+    "value": "Zero student cost; the public course site is the primary source of truth; graded work stays in the LMS, which remains authoritative for section logistics and graded details.",
+    "basis": [
+     "fact:16"
+    ],
+    "mode": "reading"
+   },
+   {
+    "field": "course_draft.unit_plan",
+    "value": [
+     {
+      "unit_id": "unit-01",
+      "title": "Describing and sampling data",
+      "topics": [
+       "distributions",
+       "center and spread",
+       "sampling variation"
+      ]
+     },
+     {
+      "unit_id": "unit-02",
+      "title": "Interval estimates",
+      "topics": [
+       "standard errors",
+       "interval estimates",
+       "honest interpretation"
+      ]
+     }
+    ],
+    "basis": [
+     "fact:13",
+     "fact:14"
+    ],
+    "mode": "proposal"
+   },
+   {
+    "field": "course_draft.source_posture",
+    "value": {
+     "open_sources": [
+      {
+       "source_id": "open-statistics-text",
+       "title": "An open statistics text",
+       "author_or_org": "A synthetic open-textbook collective",
+       "role": "supplemental_reading",
+       "access_status": "open_unverified",
+       "url": "https://example.org/open-statistics-text",
+       "license": {
+        "label": "CC BY-SA 4.0",
+        "status": "unverified"
+       }
+      }
+     ],
+     "supplements_note": "An open text supplements the course-site notes; students never have to buy materials."
+    },
+    "basis": [
+     "fact:15"
+    ],
+    "mode": "reading"
+   }
+  ],
+  "proposals": [
+   {
+    "field": "offering.credit_hours",
+    "value": 3,
+    "words": "3 credit hours",
+    "basis": {
+     "absent": true
+    }
+   },
+   {
+    "field": "course_draft.starting_configuration",
+    "value": {
+     "configuration": "P1",
+     "modifier_reasons": {
+      "stats_visual_intensive": "Quantitative course taught through data displays and graphs: distributions, sampling variation and interval estimates, each shown as a graph before it is computed"
+     }
+    },
+    "words": "P1, a lecture course without labs: three lectures a week with short written work in class, and no lab sections.",
+    "basis": {
+     "quotes": [
+      "Delivery: in person; three lectures a week with short written work in class"
+     ]
+    }
+   }
+  ],
+  "questions": [
+   {
+    "question": "Should unit 2 point students to a free online interval applet as well as the text?",
+    "triage": "non_blocker",
+    "concerns": "course_draft.source_posture"
+   }
+  ]
+ }
+}

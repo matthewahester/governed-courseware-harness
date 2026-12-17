@@ -1,0 +1,99 @@
+id: check:v3_courseware_product_view
+kind: check
+version: 0.1.1
+title: Courseware Product View — conformance, metadata-only reading, and no-write proof over synthetic cases (candidate)
+check_type: behavioral
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/integration/courseware_product_view.yml
+executable: scripts/validate_courseware_product_view.py
+contract: contract:courseware_product_view
+lifecycle: proposed
+status: candidate
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Governed Courseware Studio mission GCS-PRODUCED-MATERIALS-WORKBENCH-001 (2026-09-12). The product
+    view's semantics needed an executable owner in this repository so that a consumer's projection can
+    be held to cases the Curriculum Agent wrote, rather than to the consumer's own reading of the
+    records.
+summary: >
+  The focused synthetic proof of contract:courseware_product_view. For EVERY case under
+  examples/courseware_product_view/cases/ the validator materializes the case's world into an
+  ephemeral scratch directory outside this repository (composed from the ONE tracked base world, the
+  world/ of case course-no-links, and the case's overlay.yml, which names the base and lists the
+  files the case removes, replaces and adds; refused unless it hashes to the overlay's pinned digest;
+  applying the one portable-layout rule: `__state__` -> `_state`, `__site__` -> `_site`), runs the
+  REFERENCE projection over it through an audited reader, and requires the result to equal the
+  case's expected.yml as ordered data — products, representations, issues, locations, units, counts
+  and scope.
+
+  POSITIVE: two produced week-note pages and a declared syllabus among twenty-plus supporting files;
+  a linked homework draft (assessment_family problem_set) with a present preview; a linked Assessment
+  Program with produced, held and deferred children, each child receipt digest-verified against the
+  manifest; the legacy declared-materials fallback over a Quarto declaration with no HTML association;
+  a course with no linked location and NO manufactured homework warning.
+
+  NEGATIVE (each asserted by the projected state and the closed issue code): render not performed;
+  rendered output listed but absent; receipt and render evidence disagreeing on the output digest;
+  the output digest missing from both records, missing from one, empty, null or non-string, or equal
+  but malformed (MW-R1-03: each refused BEFORE comparison as product.render-digest-invalid, never
+  treated as agreement, with the source page as the fallback); a 64-hex digest followed by a newline
+  on both records, and on the evidence record only (MW-R2-02, 2026-09-12: the validity test is a
+  FULL-string match, so a 65-character value is refused as product.render-digest-invalid rather than
+  accepted by an end anchor that tolerates a final newline; the parsed fixture values are asserted to
+  be 65 characters ending in LF so the counterexample cannot be erased by serialization);
+  a standing rerender transaction marker; a rendered file present on disk but absent from the
+  recorded inventory (never associated); a foreign receipt kernel version (one explanation, declared
+  fallback, no lesson); a linked root whose recorded course title contradicts the course (flagged,
+  never matched); a linked folder with no supported metadata whose filenames LOOK like homework (one
+  explanation, no product, no file listing); a linked Course Draft carrier (not linkable); a
+  manifest child whose receipt bytes do not hash to the manifest's digest (conflict); a hostile
+  manifest draft_ref (`../outside/escape`) that is refused by shape and whose target is proved
+  untouched; a standing assessment staging marker (unsettled); an assessment family outside the
+  closed vocabulary; a missing staged source page and a missing declared syllabus; a receipt page for
+  an undeclared unit and a duplicate page for one unit.
+
+  METADATA-ONLY READING, RECORDED: every open and every stat the reference performs is recorded.
+  Every opened path must be one of the contract's enumerated metadata files relative to a declared
+  root (or a program child receipt under the safe draft_ref grammar); no file whose bytes carry a
+  SENTINEL marker is ever opened — the page bodies, the syllabus body, assessment_source.yml,
+  document.tex, figures, superseded receipts, observations, ledgers, run reports, program receipts
+  and the outside/ tree are all planted as sentinels; no stat lands outside a declared root; and the
+  reference class and its reader are proved by AST to contain no directory-enumeration construct,
+  with the detector proved non-vacuous against the validator's own materializer.
+
+  FIXTURE INTEGRITY AND SHAPE: the cases index agrees with the directory; every fixture byte is
+  LF-only (a manifest binds child receipts by raw digest, so CR would drift the identity); every
+  overlay.yml agrees with the base and with the case's world/ (an unlisted, missing, misclassified,
+  contradictory or byte-identical entry is a finding, as is a composed world whose digest differs
+  from the pin); the headline case's receipt and render evidence validate against
+  check:course_draft_runtime_records; and the pinned Course Draft kernel, runbook and schema identity
+  equals that checker's constants.
+
+  NO WRITES: the fixture tree and each materialized world hash identically before and after
+  projection.
+inputs:
+  - examples/courseware_product_view/cases/            # the synthetic cases: the conformance truth
+  - scripts/validate_courseware_product_view.py        # the reference implementation and the proof; read as source for the AST assertion
+  - scripts/check_course_draft_runtime_records.py      # imported; validates the positive receipt and evidence fixtures and owns the identity constants
+  - scripts/_scratch.py                                # imported; allocates the one ephemeral working directory
+  - contracts/integration/courseware_product_view.yml  # the governing rules (not parsed by the validator; the vocabularies are restated in code)
+writes: >
+  The validator allocates ONE ephemeral working directory through scripts/_scratch.py, outside this
+  repository, materializes every case there, and discards it in a finally block. It writes nothing
+  tracked and nothing anywhere inside this repository. The PROJECTION writes nothing at all — the
+  before/after digests of the fixture tree and of each materialized world are the evidence. The
+  focused invocation leaves no bytecode cache in this repository: sys.dont_write_bytecode is set
+  before any repository-local import.
+limitations: >
+  Conformance and reading-discipline evidence over SYNTHETIC fixtures only. It proves that the
+  reference implementation obeys the recorded cases; it does not prove that any consumer does — a
+  consumer proves itself against copies of the same cases in its own suite — and it establishes
+  nothing about any real course, approval, licence, product, or build. Full Course Draft plan and
+  approval validation is the job of their own checkers and is not restated here. A clean run is
+  evidence prepared for a human: it is not acceptance, integration, selection, activation, or
+  release.

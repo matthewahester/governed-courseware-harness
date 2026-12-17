@@ -1,0 +1,14 @@
+# SYNTHETIC bad fixture — INERT. A rubric candidate carries answer assertions. Expected: BLOCK (rubric holds
+# criteria/scoring ONLY; answers are a key candidate).
+schema_type: rubric_key_case
+bad_for: [rubric_key_separation]
+expect_error_contains: "ANSWER assertions"
+artifact_kind: rubric_candidate
+criteria:
+  - {criterion: "correct model setup", descriptor: "identifies the governing relationship"}
+scoring: {points: 10}
+assertions:
+  - {answer_id: a1, asserted_value: "0.058"}
+operation_grant: {operation: rubric_scoring, grant_id: g2}
+acceptance_status: ready_for_human_review
+surface: private

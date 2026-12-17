@@ -1,0 +1,27 @@
+# SYNTHETIC BAD fixture (corrective 002): the declared motivation anchor exists ONLY inside a
+# fenced code block of its page — a byte match a reader never meets as prose. Refused: anchors
+# are verified against the fence-stripped prose. The other bad manifests share bundle.clean's
+# root; this one sweeps bundle/pages, where its single page lives.
+schema_type: course_draft_bundle
+bundle_id: cdb-synthetic-fenced-anchor
+plan_ref: plan.clean.resolved.yml
+plan_digest: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+bundle_root: bundle/pages
+pages:
+- unit_id: unit-94
+  dest: notes/unit-94.qmd
+  source: bundle/pages/unit-94-fenced-anchor.bad.qmd
+  sha256: b49a5c622eb09bcb569d8c6b78aa903b275b30f42b10f16f81f41f6bf9f47886
+  title: Unit 94 — Misleading evidence in a code fence
+  role_evidence:
+    orientation: '## Where this bad fixture starts'
+    motivation: Why this hidden sentence matters for motivation
+    outcomes: '## What you will be able to notice'
+    conceptual_exposition: '## Developing the fixture idea'
+    worked_examples:
+    - '## A worked example of the refusal'
+    misconception_treatment: '## The misreading this fixture refuses'
+    low_stakes_practice: '## Try reading it yourself'
+    source_guidance: '## Where to read more about this'
+    course_navigation: '## Where this fixture goes next'
+assets: []

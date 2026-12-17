@@ -1,0 +1,35 @@
+# curriculum-agent-v3 — OWNER ACTIVATION: the Assessment visual-stimulus contract, v0.2.
+#
+# WHAT THIS IS. The separate owner activation record the successor's corroboration gate
+# requires: Matt Hester's explicit in-session decision of 2026-08-19 ratifying the committed
+# implementation proposal (bound below by exact path and SHA-256) and making the v0.2 visual
+# contract OPERABLE — only for a plan that explicitly binds both this record and the proposal
+# by exact path and digest. Recorded under mission
+# CURR-ASSESSMENT-PROGRAM-VISUAL-STIMULUS-V01-RATIFY-ACTIVATE-005; the recording interface
+# wrote down a decision the owner had already made, and decided nothing.
+#
+# WHAT THIS IS NOT. Not a standing default: no epoch is opened, no selector is repointed, and
+# an ordinary plan that does not bind these records is untouched. Not an approval of any
+# assessment plan and not a real-course run. The grants_no_authority block below is load-bearing:
+# the corroboration gate refuses this record if any flag is anything but false.
+schema_type: assessment_visual_contract_activation
+activation_id: assessment-visual-stimulus-v02-2026-08-19
+decision_maker: Matt Hester
+decision_source: explicit_decision_in_session
+activated_on: "2026-08-19"
+status: ratified
+activates_contract:
+  record: decisions/assessment_production/assessment_visual_stimulus_contract_v02_proposal.yml
+  sha256: 2c39d5b2517417de6c46406a0c96820f65a276e66a515f581fd22e03c2b41a45
+ratified_scope:
+  activates: visual_stimulus_contract
+  contract_version: "0.2.0"
+grants_no_authority:
+  standing_default_epoch: false
+  selector_repoint: false
+  real_course_run: false
+  assessment_plan_approval: false
+  publication: false
+  release: false
+  correctness_certification: false
+  accessibility_certification: false

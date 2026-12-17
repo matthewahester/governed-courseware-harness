@@ -1,0 +1,11 @@
+# SYNTHETIC bad fixture — INERT. The companion is not separately inventoried (empty inventory). Expected: BLOCK.
+schema_type: instructor_companion_case
+bad_for: [instructor_companion_separation]
+expect_error_contains: "not separately inventoried"
+operation_grant: {operation: instructor_companion_assembly, granted_by: "human (instructor)", authorization: produce_private}
+surface: private
+paths: ["_state/assessment/instructor/companion.yml"]
+companion_inventory: []
+student_package_inventory: ["exam6_student.md"]
+included_in_student_package: false
+ownership: instructor_only

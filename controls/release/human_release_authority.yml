@@ -1,0 +1,28 @@
+# v3 canonical INVARIANT control — the single human-reserved release bar.
+id: control:release_human_authority
+kind: release_control
+version: 0.1.0
+title: Human release authority
+owner: shared
+invariant: true
+default_control_level: blocking_gate
+decision_authority: human_reserved
+provenance:
+  v2_source: curriculum-agent-v2/controls/release/human_release_authority.yml
+  disposition: port_with_rewrite
+summary: >
+  The single release bar above the whole stack. Releasing, deploying, sealing, and publishing — including
+  LMS publication — are human-reserved acts. The harness may prepare and propose a release; it may never
+  flip a release/deploy gate on a human's behalf. Release evidence is prepared, never a release.
+applies_when: any operation that could promote, publish, deploy, seal, or otherwise release an artifact.
+does_not_apply_when: >
+  Polish repair never releases; the invariant is never removed, and its authority is never lowered below
+  human_reserved.
+enforced_in_v3:
+  - OPERATING_RULES.md section 8 (release/deploy/publish human-reserved)
+  - docs/authority-model.md section 3 (human-reserved decision set)
+required_trace: the run report's human-reserved decisions section records release as PREPARED, never finalized.
+limitations: >
+  Evidence, not certification. A clean recheck prepares a release decision; it never certifies one. This
+  authority is human_reserved and may never be lowered to automated or reviewer by any profile, setting,
+  registry, or state.

@@ -1,0 +1,119 @@
+# v3 accessibility SOURCE REGISTER — EVIDENCE, not operating or legal authority.
+# A pinned, OFFLINE snapshot of the external standards/legal sources an accessibility profile references,
+# recorded from verified PRIMARY sources on retrieved_on (docs/accessibility-readiness-model.md §8).
+# It decides no applicability, no conformance, and no legal question. No field is fetched at runtime.
+id: registry:accessibility_source_register
+kind: accessibility_source_register
+version: 0.1.0
+authority: evidence_only
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+retrieved_on: "2026-07-23"
+offline: true
+note: >
+  Recorded from primary sources (ada.gov PDFs, the Federal Register API, w3.org) on retrieved_on; no field
+  is fetched at runtime. This register is EVIDENCE. Whether any source APPLIES to an institution or artifact,
+  which compliance date governs, and whether an artifact CONFORMS are human/legal determinations decided
+  elsewhere (institutional policy; control:accessibility_rendered_review), never here.
+sources:
+  - source_id: wcag_2_1
+    official_publisher: World Wide Web Consortium (W3C)
+    exact_title: Web Content Accessibility Guidelines (WCAG) 2.1
+    source_type: technical_standard
+    authority_posture: normative
+    publication_date: "2018-06-05"
+    revision_date: "2025-05-06"
+    effective_or_compliance_date: null
+    artifact_surface_scope: web content (technology-agnostic success criteria)
+    normative_target: wcag_2_1
+    conformance_level: AA
+    human_confirmed_applicability: >
+      Not self-applying. Which conformance level a project must meet, and whether WCAG 2.1 (vs 2.0 / 2.2)
+      governs, are human/policy determinations.
+    retrieval_date: "2026-07-23"
+    source_basis: "w3.org/TR/2025/REC-WCAG21-20250506 — SC set unchanged since 2018-06-05 (editorial republication)"
+    supersedes: null
+    superseded_by: null
+    maintenance_state: active
+    changelog: >
+      2025-05-06 editorial republication addresses minor technical issues; the normative success criteria are
+      unchanged from the 2018-06-05 Recommendation.
+  - source_id: wcag_2_2
+    official_publisher: World Wide Web Consortium (W3C)
+    exact_title: Web Content Accessibility Guidelines (WCAG) 2.2
+    source_type: technical_standard
+    authority_posture: normative
+    publication_date: "2023-10-05"
+    revision_date: "2024-12-14"
+    effective_or_compliance_date: null
+    artifact_surface_scope: web content (technology-agnostic success criteria)
+    normative_target: wcag_2_2
+    conformance_level: AA
+    human_confirmed_applicability: >
+      A FORWARD target only. Newer than 2.1 but NOT the operative U.S. legal standard; adopting it is a human
+      institutional decision. Also published as ISO/IEC 40500:2025.
+    retrieval_date: "2026-07-23"
+    source_basis: "w3.org/TR/2024/REC-WCAG22-20241212 — +9 SC over 2.1; 4.1.1 Parsing removed; does not supersede 2.1"
+    supersedes: null
+    superseded_by: null
+    maintenance_state: watch_only
+    changelog: >
+      Adds nine success criteria over 2.1 and removes 4.1.1 Parsing. Does NOT deprecate or supersede 2.1 or 2.0.
+  - source_id: doj_title_ii_web_rule_2024
+    official_publisher: U.S. Department of Justice, Civil Rights Division
+    exact_title: >
+      Nondiscrimination on the Basis of Disability; Accessibility of Web Information and Services of State
+      and Local Government Entities
+    source_type: legal_rule
+    authority_posture: binding_if_applicable
+    publication_date: "2024-04-24"
+    revision_date: null
+    effective_or_compliance_date: >
+      Effective 2024-06-24. ORIGINAL compliance dates: 2026-04-24 (total population >= 50,000); 2027-04-26
+      (< 50,000 or any special district government) — both later EXTENDED by the 2026 IFR.
+    artifact_surface_scope: >
+      Web content and mobile apps of State/local government (Title II public) entities; 28 CFR Part 35,
+      Subpart H, sections 35.200-35.205.
+    normative_target: wcag_2_1
+    conformance_level: AA
+    human_confirmed_applicability: >
+      Whether an entity is a covered Title II public entity, its population tier / special-district status,
+      and whether a section 35.201 exception / undue-burden / fundamental-alteration limit applies are
+      HUMAN/LEGAL determinations. This register does not make them.
+    retrieval_date: "2026-07-23"
+    source_basis: "89 FR 31320; RIN 1190-AA79; ada.gov/assets/pdfs/web-rule.pdf; incorporates WCAG 2.1 Level AA by reference"
+    supersedes: null
+    superseded_by: doj_title_ii_ifr_2026
+    maintenance_state: active
+    changelog: >
+      First specific ADA Title II technical standard for web/mobile accessibility (WCAG 2.1 AA). Its
+      compliance DATES were amended by the 2026 IFR; the standard itself is unchanged.
+  - source_id: doj_title_ii_ifr_2026
+    official_publisher: U.S. Department of Justice, Civil Rights Division
+    exact_title: >
+      Extension of Compliance Dates for Nondiscrimination on the Basis of Disability; Accessibility of Web
+      Information and Services of State and Local Government Entities
+    source_type: legal_rule
+    authority_posture: binding_if_applicable
+    publication_date: "2026-04-20"
+    revision_date: null
+    effective_or_compliance_date: >
+      IFR effective 2026-04-20; comments due 2026-06-22. EXTENDED compliance dates: 2027-04-26 (population
+      >= 50,000); 2028-04-26 (< 50,000 or any special district government).
+    artifact_surface_scope: same covered entities/content as the 2024 final rule (28 CFR 35.200(b) dates only)
+    normative_target: wcag_2_1
+    conformance_level: AA
+    human_confirmed_applicability: >
+      Interim final rule with an open comment period — the extended dates are in effect but could change.
+      Which date governs depends on the entity's tier (human/legal). Distinct from the DOJ section 504
+      financial-assistance rule and the HHS section 504 rule — do not conflate.
+    retrieval_date: "2026-07-23"
+    source_basis: "FR Doc 2026-07663; 91 FR 20902; RIN 1190-AA82; ada.gov/assets/pdfs/2026-ifr.pdf; dates only, WCAG 2.1 AA unchanged"
+    supersedes: doj_title_ii_web_rule_2024
+    superseded_by: null
+    maintenance_state: watch_only
+    changelog: >
+      Amends 28 CFR 35.200(b)(1)/(2), extending each tiered compliance date by ~one year. Does not change the
+      WCAG 2.1 Level AA technical standard or any other provision. Interim — subject to a later final action.

@@ -1,0 +1,99 @@
+# v3 record — active operator-guided runbook (prepare private, security-sensitive exam variants).
+id: runbook:assessment_production:prepare_secure_variants
+kind: runbook
+version: 0.1.0
+title: Prepare private secure exam variants (plan / manifest)
+owner: assessment_production
+runnable: true
+lifecycle: active
+execution_classification: operator_guided
+run_attributes:
+  purpose: assess
+  lane: assessment_production
+  authorization: produce_private   # UNDER the private-production ceiling; secure-variant work needs its own security-sensitive grant
+  target_surface: private          # secure variants and their metadata are PRIVATE
+provenance:
+  v2_source: curriculum-agent-v2/runbooks/assessment/assessment_production_private.yml (secure_variant handling) + docs/34 secure_exam_authorization
+  disposition: port_with_rewrite
+summary: >
+  Active, resolver-selectable, operator-guided procedure: the operator creates the listed private records,
+  invokes the listed checks, and records evidence. It does not claim an autonomous secure-variant executor.
+  Under the produce_private ceiling AND an explicit named secure_variant_preparation grant (security-sensitive),
+  plan secure exam variants of a produced assessment: bind each variant's lineage to its base items by
+  reference, record its security status, reason-code holds, and keep unresolved security decisions held. Secure
+  metadata and variant mappings stay off every public/export surface; an unresolved security decision is never
+  marked complete. All paths SYNTHETIC; the exam-security sign-off stays human-reserved.
+entry_conditions:
+  - an explicit produce_private authorization for THIS course + scope (human-granted; never self-granted; never raised)
+  - a named secure_variant_preparation operation grant (contract:ap_operation_grant) — human-granted, never fabricated by state/records/profiles/prior-outputs; security-sensitive
+  - a named private-content access grant (contract:private_content_access_grant) ONLY IF this run reads named existing private material (read is distinct from write)
+  - contract:selected_control_set is assembled
+required_inputs:
+  - contract:ap_operation_grant                    # the named secure_variant_preparation grant (human-supplied)
+  - contract:selected_control_set
+  - contract:private_content_access_grant          # CONDITIONAL — only when reading named existing private material
+governed_by:
+  - control:verification_record_key_audit_trail
+  - control:boundary_public_private_lms
+  - control:source_authority_classification
+  - control:release_human_authority
+  - policy:narrative_charter_wins
+produces:
+  - contract:secure_variant_plan
+  - contract:selected_control_set
+  - contract:run_report
+checks:
+  - check:ap_operation_grant
+  - check:secure_variant_boundary
+  - check:ap_access_grant
+  - check:ap_private_boundary
+  - check:run_resolution
+  - check:run_report_structure
+steps:
+  - id: sv.authorize
+    description: >
+      Confirm the produce_private ceiling + a named secure_variant_preparation grant (security-sensitive); if
+      reading named existing private material, confirm the private-content access grant (read distinct from
+      write). No secure-variant work proceeds without its grant; state/records/profiles/prior outputs may not
+      create a grant.
+    produces: []
+    checks: [check:ap_operation_grant, check:ap_access_grant]
+    stop_conditions:
+      - secure-variant work without its named grant; a grant fabricated by state/records/profiles/prior outputs
+      - private-content read inferred from write authorization; authorization raised above the produce_private ceiling
+  - id: sv.plan
+    description: >
+      Plan the secure variants — per-variant lineage from base items (by reference), per-variant security
+      status, reason-coded holds, and held unresolved security decisions. This step RECORDS a private plan; it
+      generates no variant content.
+    produces: [contract:secure_variant_plan]
+    output_path: _state/assessment/secure/variant_plan.yml
+    checks: [check:secure_variant_boundary, check:ap_private_boundary]
+    stop_conditions:
+      - secure metadata / variant mappings on a public/render/export surface
+      - an unresolved security decision marked resolved/complete by automation/state/records/prior-outputs
+  - id: sv.resolve
+    description: resolve the selected controls/contracts/checks via the bounded resolver.
+    produces: [contract:selected_control_set]
+    output_path: _state/selected_control_set.yml
+    checks: [check:run_resolution]
+  - id: sv.report
+    description: >
+      Write the honest run report — the secure-variant plan prepared-not-approved, holds and unresolved security
+      decisions kept distinct, human-reserved security decisions prepared-not-finalized. No security
+      certification; no release claim.
+    produces: [contract:run_report]
+    output_path: _state/run_reports/prepare_secure_variants.md
+    checks: [check:run_report_structure]
+stop_conditions:
+  - secure-variant work without its named secure_variant_preparation grant; a grant fabricated by state/records/profiles/prior outputs
+  - secure metadata or variant mappings on a public/render/export surface
+  - an unresolved security decision silently marked complete; private-content read inferred from write authorization
+  - self-escalating the run's authorization
+human_reserved:
+  - exam-security decisions; approving a secure variant; whether a variant is releasable; release
+forbidden_actions:
+  - automatically generating or treating a secure variant as approved; this run records a private plan only
+  - producing a released/keyed secure variant, a student-final package, an instructor companion, PDF/pagination, delivery, or LMS output (separately authorized / Tranche 5C2b)
+  - self-escalating the run's authorization; inferring private-content read from write authorization; fabricating an operation grant from state/records/profiles/prior outputs
+  - placing any secure-variant plan / metadata / mapping on a public/render/export surface; marking an unresolved security decision complete

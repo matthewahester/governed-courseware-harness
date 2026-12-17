@@ -1,0 +1,184 @@
+# v3 canonical template-profile record — a SYNTHETIC contrasting course-family page-anatomy profile.
+#
+# Purpose: deterministic fixture coverage proving the Format and Course Consistency engine is GENERIC and
+# not an Integral Transforms checker wearing a profile. This family is deliberately the OPPOSITE of that
+# one on every axis the engine exposes:
+#
+#   * a visible Markdown H1 is REQUIRED here (there, an H1 is prohibited as a duplicate)
+#   * the YAML title is OPTIONAL here (there, required)
+#   * a completely different section vocabulary and preferred labels
+#   * an OPTIONAL practice section whose absence is not a difference
+#   * a TOPIC-DEPENDENT data-note section
+#   * one role whose aliases are equal (no preferred-label enforcement) and one where it is enforced
+#   * NO orientation-unit exception; the second variant is NON-relaxing and is selected by trusted page
+#     metadata, exercising the other half of the variant-selection rule
+#   * strict relative role ORDER (there, advisory)
+#   * lifecycle `active` with a recorded human approval, so its required roles are GROUNDED and blocking —
+#     exercising the branch the proposed Integral Transforms profile deliberately does not
+#
+# It describes NO real course and shapes NO real artifact. It is a validator fixture that happens to live
+# in the canonical profile directory because it is a real, resolvable, registered profile record.
+id: template_profile:course_family_page_anatomy_synthetic_contrast_family
+kind: template_profile
+template_kind: course_family_page_anatomy
+version: 0.1.0
+title: Synthetic contrasting page family (validator fixture)
+surface: public
+lifecycle: active
+# NOTE: this profile records NO approval of itself — it cannot. The GROUNDED branch of the authority
+# model is exercised by an INDEPENDENT human decision record,
+# examples/course_family_profile_fixtures/decisions/contrast_family_decision.yml, which binds to this
+# profile's id and version and names the expectation groups declared below. Deleting or staling that
+# record silently returns every expectation here to advisory — which is the property under test.
+intended_artifact_family: >
+  Synthetic public lesson pages used only by scripts/validate_v3_format_consistency.py to prove the
+  page-anatomy analyzer evaluates materially different page families through profile data alone.
+selection_evidence: >
+  Chosen for maximum contrast with the first real family profile: an H1-titled, differently-vocabularied,
+  strictly-ordered family with an optional section, a topic-dependent section, and a non-relaxing metadata-
+  selected variant. If one engine can evaluate both families correctly, the family semantics are in the
+  profiles, not the code.
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+overrides_controls: false
+does_not_override:
+  - boundary
+  - release
+  - correctness
+  - source
+  - security
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+inherited_controls:
+  - control:boundary_public_private_lms
+  - control:course_site_family_profile
+  - policy:polish_format_consistency
+
+title_policy:
+  expectation_group: unit_structural_spine
+  yaml_title: optional
+  markdown_h1: required
+  authority_basis:
+    kind: human_profile_decision
+    evidence: "The fixture family is active and human-approved, so its title model is grounded and blocking."
+
+match_policy:
+  default_mode: normalized
+  prefix_separators: [":"]
+
+trusted_metadata_fields:
+  - lesson_kind
+variants:
+  - variant_id: standard_lesson
+    default: true
+    title: Standard lesson
+    selection_rules: []
+    evidence: "The baseline page shape for this synthetic family."
+  - variant_id: capstone_lesson
+    title: Capstone lesson
+    selection_rules:
+      - source: artifact_metadata
+        field: lesson_kind
+        equals: capstone
+        role: decisive
+    evidence: >
+      A NON-relaxing variant: it tightens nothing away and relaxes nothing, so trusted page metadata is a
+      legitimate decisive selector for it. (A relaxing variant selected this way is refused by the engine.)
+unresolved_variant_behavior: review_required
+order_policy: strict_relative
+
+structural_roles:
+  - role_id: orientation
+    expectation_group: unit_structural_spine
+    preferred_label: "Why this matters"
+    accepted_labels: ["Why this matters", "Motivation"]
+    label_policy: aliases_equal
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 10
+    applicability:
+      default: required
+    authority_basis:
+      kind: human_profile_decision
+      evidence: "Fixture family: the opener is a grounded requirement, and BOTH labels are equally acceptable."
+    rationale: "Proves aliases_equal: a page using the alias conforms with no preferred-label finding."
+    evidence: "Synthetic fixture role."
+
+  - role_id: method
+    preferred_label: "How it works"
+    accepted_labels: ["How it works", "Mechanics"]
+    label_policy: preferred_enforced
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 20
+    applicability:
+      default: required
+    authority_basis:
+      kind: inherited_control
+      ref: policy:polish_format_consistency
+      evidence: "Grounded in the tool-family control so the inherited_control branch is exercised by a positive case."
+    rationale: "Proves preferred_enforced: the alias satisfies the role but raises a low-severity label difference."
+    evidence: "Synthetic fixture role."
+
+  - role_id: practice
+    preferred_label: "Try it yourself"
+    accepted_labels: ["Try it yourself"]
+    label_policy: preferred_enforced
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 30
+    applicability:
+      default: optional
+    rationale: "Proves that an OPTIONAL section's absence is not a difference and never a finding."
+    evidence: "Synthetic fixture role."
+
+  - role_id: data_note
+    preferred_label: "About the data"
+    accepted_labels: ["About the data"]
+    label_policy: preferred_enforced
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 40
+    applicability:
+      default: topic_dependent
+    rationale: "Proves a TOPIC-DEPENDENT section is evaluated only where it applies and is not_applicable otherwise."
+    evidence: "Synthetic fixture role."
+
+  - role_id: wrap_up
+    expectation_group: unit_structural_spine
+    preferred_label: "Wrap-up"
+    accepted_labels: ["Wrap-up"]
+    label_policy: preferred_enforced
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 50
+    applicability:
+      default: required
+      capstone_lesson: required
+    authority_basis:
+      kind: human_profile_decision
+      evidence: "Fixture family: the closer is a grounded requirement in both variants (so the variant is non-relaxing)."
+    rationale: "Proves a grounded required role's absence IS a probable inconsistency."
+    evidence: "Synthetic fixture role."
+
+optional_patterns:
+  - pattern_id: opt_summary_callout
+    kind: callout_class
+    value: summary
+    posture: advisory
+    evidence: "Synthetic fixture pattern: advisory, so its absence is recorded and never blocking."
+  - pattern_id: opt_worked_code
+    kind: code_block
+    posture: topic_dependent
+    evidence: "Synthetic fixture pattern: topic-dependent, so its absence is not_applicable."
+
+permitted_exceptions: []
+
+limitations: >
+  A synthetic validator fixture. It describes no real course, certifies nothing, and confers no authority.

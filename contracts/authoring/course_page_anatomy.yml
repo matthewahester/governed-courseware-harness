@@ -1,0 +1,25 @@
+# v3 record — Authoring-owned artifact contract. The MINIMUM page-anatomy contract the
+# public-course-repair Polish proof needs. NON-EXECUTABLE specification (shape + conformance rule).
+id: contract:course_page_anatomy
+kind: artifact_contract
+version: 0.1.0
+title: Public course page anatomy
+owner: authoring
+target_surface: public
+provenance:
+  v2_source: docs/contracts.md public_course_page and page_standard concept
+  disposition: port_with_rewrite
+summary: >
+  The minimum page-anatomy expectation for a public course page: a single H1 title followed by the
+  required sections at their expected heading levels, in order. A conforming page carries each required
+  section at its expected level. This is the Authoring-owned contract a Polish repair aligns a page to.
+required_fields:
+  - title_level          # the H1 title level (1)
+  - required_sections    # each: name + expected level, in order
+conformance:
+  checked_by: check:template_conformance
+  rule: every required section is present at its expected heading level, in order
+private_public_boundary: >
+  A public course page carries no graded prompts, keys, rubrics, points, dates, or other private content.
+limitations: >
+  Structural anatomy only. Never certifies pedagogy, correctness, accessibility conformance, or release.

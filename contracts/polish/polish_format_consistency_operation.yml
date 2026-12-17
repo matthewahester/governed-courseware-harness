@@ -1,0 +1,54 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape). v3-native.
+id: contract:polish_format_consistency_operation
+kind: artifact_contract
+version: 0.1.0
+title: Format and course consistency operation (read-only inspection spec)
+owner: polish
+target_surface: public
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  The file-supplied spec for one bounded Format and Course Consistency inspection. A DISTINCT entry type
+  from both a proof scenario and an external write operation: it is proof-neutral (never carries a
+  proof_id), read-only toward the course by construction (it has no writable scope and no write-grant
+  reference at all), and it names a course-family profile rather than a repair.
+entry_type: format_consistency_operation
+record_fields:
+  - schema_type                 # polish_format_consistency_operation
+  - entry_type                  # format_consistency_operation
+  - operation_id
+  - human_authorization         # authorized_by (a named human), authorization_kind, authorization_ref, date, scope_statement
+  - artifact_root               # the course/artifact root; every scope path resolves inside it
+  - readable_scope              # glob patterns naming the PUBLIC corpus to inspect
+  - excluded_paths              # patterns never opened (private dirs, keys, secure items, LMS material)
+  - operation                   # purpose, owner_lane, target_surface, authorization_ceiling
+  - analyzers                   # the Format/Consistency analyzers to run (this tranche: [page_anatomy])
+  - course_family_profile       # the template_profile id this inspection evaluates against
+  - resolver_selection_request  # the resolver request that pins the runbook/controls/profile at versions
+  - workspace_location
+  - permitted_checks
+  - inspection_depth            # normal | detailed | audit — how much observation evidence is retained
+authorization_kinds: [read_only_inspection]
+forbidden:
+  - a writable_scope, a write_authorization_ref, or write_authorized in any form — this entry type has NO
+    write path at all, so a spec edit can never convert an inspection into a writer
+  - a proof_id, or a resolver request naming a proof-gated pilot runbook
+  - a private_content_grant (a format/consistency inspection reads PUBLIC pages only)
+  - an authorization_ceiling above `diagnose`
+  - an excluded_paths list that omits the private markers, or a readable_scope reaching a private path
+  - an artifact_root-escaping scope path
+relationship_to_repair: >
+  Repairing something this inspection finds is a SEPARATE, separately-authorized owner-scoped operation
+  (contract:polish_external_operation plus a human-authored, preview-bound write authorization), with its
+  own preview, approval, apply, and recheck. The two are deliberately not the same record and not the same
+  run: read-only inspection has no writer, and a repair has exactly one owner.
+invariants: >
+  Findings, questions, exceptions, and no-change evidence are written into the ordinary Polish workspace
+  and findings ledger — there is no parallel report object. Every inspected artifact is re-hashed after
+  inspection to prove it was not modified. The course working tree is reported and never touched.
+checked_by: check:polish_workspace_structure
+limitations: >
+  Evidence, not certification. An inspection prepares a human decision about a course's own conventions; it
+  certifies no pedagogy, correctness, accessibility, source legality, or release readiness.

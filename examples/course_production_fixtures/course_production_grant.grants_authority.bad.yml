@@ -1,0 +1,57 @@
+# SYNTHETIC BAD Course Production grant — INERT. ONE mutation away from course_production_grant.clean:
+# the negative-authority block asserts `promotion: true`. MUST be rejected: grants_no_authority is
+# required ON the record with every value false, so the negative space is part of what the human signed
+# rather than an inference from silence — and a grant asserting any of these true is malformed, because
+# there is no path from this record to apply, promotion, publication, deployment, release, LMS write, or
+# private assessment access. The four verbs stop at Prepare.
+schema_type: course_production_grant
+fixture_kind: bad
+bad_for: [course_production_grant_structure]
+expect_error_contains: grants_no_authority.promotion
+grant_id: cpg-2026-08-04-stat-inference-demo
+authorized_by: Dana Whitfield
+decision_maker: Dana Whitfield
+recorded_by: grant editor interface
+decision_source: explicit_grant_file
+issued_on: "2026-08-04"
+course: statistical-inference-demo
+charter_ref: intake/course_charter.statistical-inference-demo.yml
+charter_digest: 9c7f16e92ce10c0e66d01001e5478e97eb8dba8bc7c64c2180c3eb93906000d6
+charter_confirmation:
+  value: human_confirmed
+  confirmation_ref: decisions/intake/charter_confirmation.statistical-inference-demo.yml
+  source: "owner confirmation recorded in the named decision record (synthetic)"
+  scope: "the full charter as digested above"
+  confirmed_by: Dana Whitfield
+artifact_families:
+  - family_id: weekly_notes
+    class_structure_basis: "the course runs on one concept note per week; every week publishes one (synthetic statement)"
+    composition:
+      anatomy_profile: {profile: "template_profile:course_family_page_anatomy_weekly_course_note", version: "0.1.0"}
+      control_profile: {profile: "control_profile:authoring_weekly_course_page", version: "0.1.0"}
+      site_layout: {profile: "template_profile:site_layout_quarto_public_course", version: "0.1.0"}
+units:
+  - unit_id: week-01
+    families: [weekly_notes]
+target_root: _state/authoring_production/staging/stat-inference-demo
+staging_parent: _state/authoring_production/staging
+prose_authority:
+  model_drafted_under_grant: true
+  human_review_reserved: true
+visual_production:
+  mode: session_rendered
+  executor_role: verify_and_stage
+purpose: author
+lane: authoring
+target_surface: public
+authorization: draft
+single_use: true
+grants_no_authority:
+  apply_to_accepted_course: false
+  # BAD: an asserted authority inside the block that exists to deny it
+  promotion: true
+  publication: false
+  deployment: false
+  release_authority: false
+  lms_write: false
+  private_assessment_access: false

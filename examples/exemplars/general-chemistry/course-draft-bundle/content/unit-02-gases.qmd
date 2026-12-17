@@ -1,0 +1,251 @@
+# Unit 2: Gases and Kinetic Theory
+
+::: {.callout-note}
+These notes belong to a synthetic demonstration course. An AI model wrote them. The situations, samples and measurements in them are invented for teaching; constants such as molar masses, the gas constant and standard enthalpies are ordinary reference values, and no text is copied from a published book or website.
+:::
+
+## The question this unit answers
+
+A respiratory therapist is sending a patient home with a small aluminum cylinder of medical oxygen. It holds 2.80 liters inside, its gauge reads 13,700 kilopascals, and the patient will breathe from it at 2.0 liters per minute. The family asks sensible questions. How much oxygen can something that small hold? How long will it last? What happens to the pressure inside if the cylinder is left in a hot car?
+
+All three questions are settled the same way. A gas sample is described by its pressure, volume, temperature and amount in moles, and knowing any three fixes the fourth. This unit builds that connection, first as simple laws you could test with a syringe and a thermometer, then as one equation, the ideal gas law. Along the way it asks what pressure and temperature mean for the molecules, and how to handle mixtures such as air.
+
+### Why gases are the easiest state of matter to predict
+
+Water and ethanol at the same temperature have different densities, and no single rule predicts both. Gases are different. A mole of oxygen, of helium or of carbon dioxide at 25 °C and 1 atm fills almost exactly the same volume, about 24.5 liters. Gas molecules are far apart, roughly ten molecular diameters at room conditions, so their own size and their attractions hardly matter; what remains is how many there are and how fast they move. That is why one equation with one constant serves every gas, and why the stoichiometry of [Unit 1](unit-01.qmd) extends so easily to reactions that make or use gases.
+
+## What you will be able to do
+
+By the end of this unit you should be able to:
+
+- convert pressures among atmospheres, kilopascals and torr, and tell a gauge reading from an absolute pressure;
+- describe pressure and temperature in terms of moving molecules, and read a distribution of molecular speeds;
+- predict how pressure, volume, temperature or amount changes when the others are held fixed, working in kelvins;
+- use $PV = nRT$ to find any one quantity from the other three, with a value of $R$ whose units match;
+- apply Dalton's law of partial pressures to air, to breathing gases and to a gas collected over water;
+- combine the ideal gas law with mole ratios to find a reactant mass or a gas volume in a reaction.
+
+## Words we will use carefully
+
+- **Pressure.** The force a gas exerts on each unit of area of a surface. The SI unit is the pascal, one newton per square meter.
+- **Absolute and gauge pressure.** Absolute pressure is the full pressure of a gas; gauge pressure, which tire and cylinder gauges show, is the excess above the atmosphere.
+- **Absolute temperature.** Temperature on the Kelvin scale, which starts at absolute zero: $T(\mathrm{K}) = T(^\circ\mathrm{C}) + 273.15$.
+- **Ideal gas.** A model gas whose molecules take up no space and neither attract nor repel one another. Real gases come close at low pressure and high temperature.
+- **Kinetic molecular theory.** The model that explains gas behavior through the motion of many tiny colliding particles.
+- **Molar volume.** The volume one mole of gas fills at stated conditions: for an ideal gas, 22.41 liters at 0 °C and 1 atm, and 24.47 liters at 25 °C and 1 atm.
+- **Partial pressure.** The pressure one gas in a mixture would exert if it filled the container alone.
+- **Mole fraction.** The moles of one component divided by the total moles of a mixture, written $x$; a mixture's mole fractions add up to 1.
+
+## What a gas is doing
+
+### Pressure and the units it comes in
+
+A liter of room air holds about $2.5 \times 10^{22}$ molecules moving at hundreds of meters per second. Each time one strikes a wall and bounces back, it gives the wall a tiny push. At 25 °C and 1 atm, every square centimeter of wall takes roughly $3 \times 10^{23}$ hits each second, so the pushes blur into a steady force. Pressure is that force divided by the area, $P = F/A$.
+
+In the seventeenth century Evangelista Torricelli showed that air pressure near sea level holds up a column of mercury about 760 millimeters tall in a tube sealed at the top. That experiment left several units still in use:
+
+$$1\ \mathrm{atm} = 101.325\ \mathrm{kPa} = 760\ \mathrm{mmHg} = 760\ \mathrm{torr} \approx 14.7\ \mathrm{psi}.$$
+
+Converting means multiplying by a ratio equal to one. A barometer reading of 752.0 torr becomes
+
+$$752.0\ \mathrm{torr} \times \frac{1\ \mathrm{atm}}{760\ \mathrm{torr}} = 0.9895\ \mathrm{atm}, \qquad 0.9895\ \mathrm{atm} \times \frac{101.325\ \mathrm{kPa}}{1\ \mathrm{atm}} = 100.3\ \mathrm{kPa}.$$
+
+One trap catches many people. A tire or cylinder gauge reads zero when open to the air, although the air presses on it at about 1 atm, because it shows gauge pressure. Air in a bicycle tire whose gauge reads 50 psi is really at about 50 + 14.7 = 64.7 psi. The gas laws need absolute pressure, so add the atmospheric pressure to a gauge reading first.
+
+### The kinetic molecular picture
+
+To explain why gases behave so simply, chemists use a model with five assumptions:
+
+1. The molecules' own volume is tiny compared with the empty space between them.
+2. The molecules move constantly, in straight lines and random directions, until they collide.
+3. Collisions are elastic: energy passes between molecules, but none of the total is lost.
+4. Between collisions the molecules neither attract nor repel one another.
+5. The average kinetic energy of the molecules depends only on the absolute temperature.
+
+Pressure follows from them. A molecule of mass $m$ striking a wall head on at speed $u$ arrives with momentum $mu$ and leaves with $-mu$; that change of $2mu$ is its push. A faster molecule pushes harder on each hit and also hits more often. Adding the pushes from $N$ molecules moving in all directions in a volume $V$ gives
+
+$$PV = \tfrac{1}{3} N m \overline{u^2} = \tfrac{2}{3} N \left( \tfrac{1}{2} m \overline{u^2} \right),$$
+
+where $\overline{u^2}$ is the average squared speed. The quantity in parentheses is the average kinetic energy of one molecule, so pressure times volume measures the energy of motion the molecules carry.
+
+The picture also explains the separate gas laws. Squeeze a gas into half the volume at the same temperature, and twice as many molecules strike each square centimeter of wall every second, so the pressure doubles. Warm the gas, and each molecule hits harder and more often.
+
+### Temperature is average kinetic energy
+
+The fifth assumption gives temperature a molecular meaning. For any gas, the average kinetic energy per mole of molecules is
+
+$$\overline{E}_k = \tfrac{3}{2} R T,$$
+
+with $R = 8.314\ \mathrm{J/(mol\,K)}$ and $T$ in kelvins. At 25 °C, or 298.15 K, this is $\tfrac{3}{2} \times 8.314 \times 298.15 = 3718\ \mathrm{J/mol}$, or $6.17 \times 10^{-21}$ J per molecule. Two features matter more than the numbers. The energy is proportional to absolute temperature, so doubling the kelvins doubles it, and it would reach zero at 0 K, although every real gas condenses long before. And the molar mass does not appear: at the same temperature, the molecules of every gas carry the same average kinetic energy. Putting $n \times \tfrac{3}{2}RT$ for the total kinetic energy into the pressure result gives $PV = \tfrac{2}{3} \times \tfrac{3}{2} nRT = nRT$, the ideal gas law of the next section.
+
+Equal energy does not mean equal speed. Because kinetic energy is $\tfrac{1}{2} m u^2$, a heavier molecule moves more slowly. The root-mean-square speed is $u_{\mathrm{rms}} = \sqrt{3RT/M}$, with the molar mass $M$ in kilograms per mole. At 25 °C it is 1921 m/s for hydrogen, 515 m/s for nitrogen and 411 m/s for carbon dioxide.
+
+No molecule keeps one speed for long: a nitrogen molecule in room air collides several billion times a second, trading energy each time. The Maxwell-Boltzmann distribution gives the fraction of molecules at each speed,
+
+$$f(u) = 4\pi \left( \frac{M}{2\pi RT} \right)^{3/2} u^2 \, e^{-Mu^2/(2RT)}.$$
+
+You will not need to evaluate it by hand; the figure plots it for nitrogen.
+
+![Speed distributions of nitrogen molecules at 300 K and 1200 K](../assets/figures/unit-02/maxwell-boltzmann-n2.svg){fig-alt="Computed Maxwell-Boltzmann curves for N2: at 300 K a tall narrow curve peaking at 422 m/s; at 1200 K a lower, wider dashed curve peaking at 844 m/s. About 1% of molecules exceed 1000 m/s at 300 K, about 42% at 1200 K."}
+
+Read the figure in three steps. The most probable speed, at the top of each curve, moves from 422 m/s at 300 K to 844 m/s at 1200 K: four times the absolute temperature doubles the speeds, because speed grows with the square root of temperature. The hot curve is lower and wider, because each curve encloses the same area, all of the molecules. And right of the dotted line, about 1 percent of the molecules are faster than 1000 m/s at 300 K, but about 42 percent at 1200 K. Warming changes the fast minority far more than the average, and that tail holds the molecules energetic enough to react when they collide.
+
+## The gas laws
+
+### Boyle, Charles and Avogadro: one variable at a time
+
+Experimenters found the gas laws by changing one quantity while holding the others fixed. Robert Boyle studied pressure and volume. In a modern version, a syringe holding 20.0 mL of air at 22 °C is sealed to a pressure sensor and the plunger is moved slowly, so the temperature stays constant. These readings are invented.
+
+| Volume (mL) | Pressure (kPa) | Pressure × volume (kPa mL) |
+|---|---|---|
+| 10.0 | 201.8 | 2018 |
+| 12.5 | 162.8 | 2035 |
+| 15.0 | 134.6 | 2019 |
+| 17.5 | 116.1 | 2032 |
+| 20.0 | 101.3 | 2026 |
+| 22.5 | 89.6 | 2016 |
+| 25.0 | 81.2 | 2030 |
+
+The last column holds Boyle's pattern: the product stays the same to within 1 percent while the volume changes by a factor of two and a half. For a fixed amount of gas at constant temperature, $P_1 V_1 = P_2 V_2$.
+
+![Invented syringe readings of air on the computed Boyle curve](../assets/figures/unit-02/boyle-syringe.svg){fig-alt="Pressure in kPa against volume in mL for air sealed in a syringe at 22 °C: seven invented readings from 10.0 to 25.0 mL lie on the modeled curve P = 2026 kPa mL / V; 20.0 mL gives 101.3 kPa and 10.0 mL gives 201.8 kPa."}
+
+The curve is computed from the starting reading, $P = 2026\ \mathrm{kPa\,mL}/V$, and the dots are the table's readings. Pressure falls steeply at small volumes and gently at large ones, not along a straight line. Follow the dashed guides: halving the volume from 20.0 to 10.0 mL about doubles the pressure. That is inverse proportion.
+
+Jacques Charles studied volume and temperature at constant pressure. The next figure shows modeled lines for two amounts of gas at 1.00 atm, with invented readings from 0 °C to 100 °C.
+
+![Volume against Celsius temperature for two amounts of gas at constant pressure](../assets/figures/unit-02/charles-volume-temperature.svg){fig-alt="Volume at 1.00 atm against temperature in °C for 0.0100 mol and 0.0200 mol of gas: modeled lines with invented readings from 0 to 100 °C, 224 to 306 mL and twice that; dashed extensions reach zero volume at −273.15 °C."}
+
+Both lines are straight, but neither passes through zero on the Celsius axis: at 0 °C the smaller sample still fills 224 mL. Extended backward, as the dashed segments show, both reach zero volume at −273.15 °C, whatever the amount. No real gas gets there, because each condenses first, but the shared intercept marks absolute zero. Measured from it, volume is proportional to temperature, so for a fixed amount at constant pressure
+
+$$\frac{V_1}{T_1} = \frac{V_2}{T_2} \qquad (T \text{ in kelvins}).$$
+
+Warming either sample from 0 °C to 100 °C multiplies its volume by $373.15/273.15 = 1.366$. The same reasoning for a sealed rigid container gives the pressure-temperature law, often credited to Amontons or to Gay-Lussac: $P_1/T_1 = P_2/T_2$ at constant volume.
+
+Now compare the two lines at any one temperature: the 0.0200 mol line is exactly twice as high. That is Avogadro's law: at the same temperature and pressure, volume is proportional to moles, so equal volumes of different gases hold equal numbers of molecules, and one molar volume serves every ideal gas.
+
+### The ideal gas law
+
+These laws are views of one relationship,
+
+$$PV = nRT.$$
+
+The gas constant is the same for every gas, but its value depends on the units. With pressure in atmospheres and volume in liters, $R = 0.08206\ \mathrm{L\,atm/(mol\,K)}$. In SI units $R = 8.314\ \mathrm{J/(mol\,K)}$, and because one kilopascal times one liter is one joule, that value also works with kilopascals and liters. Temperature is always in kelvins.
+
+When one sample changes conditions and none escapes, $n$ is fixed, and comparing the two states gives the combined gas law,
+
+$$\frac{P_1 V_1}{T_1} = \frac{P_2 V_2}{T_2}.$$
+
+A sealed snack bag packed at 1.00 atm and 25 °C and carried to a mountain pass at 0.70 atm and 10 °C needs $(1.00/0.70) \times (283.15/298.15) = 1.36$ times its original volume. The lower pressure outweighs the cooling, so the bag arrives puffed tight.
+
+The ideal gas law also counts moles you cannot weigh: measure $P$, $V$ and $T$, and $n = PV/RT$. With moles in hand, every mole ratio from Unit 1 applies, as both worked examples show. The law fails at high pressure, where the molecules' own volume and attractions matter, and near condensation; for common gases near 1 atm and room temperature its error is usually well under 1 percent.
+
+### Mixtures and Dalton's law
+
+Because ideal-gas molecules ignore one another, each gas in a mixture behaves as if it were alone, and Dalton's law of partial pressures follows:
+
+$$P_{\text{total}} = P_A + P_B + P_C + \cdots, \qquad P_A = \frac{n_A RT}{V}.$$
+
+Dividing one partial pressure by the total cancels $RT/V$ and leaves $P_A = x_A P_{\text{total}}$: each gas carries its mole fraction's share. Dry air is about 0.7808 nitrogen, 0.2095 oxygen and 0.0093 argon by mole fraction, with about 0.0004 carbon dioxide. At 760 torr, oxygen's partial pressure is $0.2095 \times 760 = 159$ torr. Your lungs respond to that partial pressure, not to the fraction. On a mountain the fraction is unchanged, but the total pressure is lower, so each breath delivers less oxygen.
+
+A gas collected by bubbling it into an upside-down bottle of water picks up water vapor until the vapor reaches its vapor pressure, which depends only on temperature: 23.8 torr at 25 °C. Only part of the pressure in the bottle then belongs to the gas you made.
+
+## Worked example: how much oxygen is in a home oxygen cylinder
+
+The cylinder from the start of the unit has an inside volume of 2.80 L, and at 20 °C its gauge reads 13,700 kPa. How many moles and grams of oxygen does it hold, what volume would that oxygen fill at 1.00 atm and 20 °C, and how long will it last at 2.0 L/min? What happens to the pressure if the cylinder warms to 50 °C in a parked car?
+
+**Step 1: absolute pressure.** Add the atmosphere to the gauge reading, then convert to atmospheres to match $R = 0.08206\ \mathrm{L\,atm/(mol\,K)}$:
+
+$$P = 13{,}700\ \mathrm{kPa} + 101.3\ \mathrm{kPa} = 13{,}801\ \mathrm{kPa}, \qquad 13{,}801\ \mathrm{kPa} \times \frac{1\ \mathrm{atm}}{101.325\ \mathrm{kPa}} = 136.2\ \mathrm{atm}.$$
+
+**Step 2: absolute temperature.** $T = 20 + 273.15 = 293.15\ \mathrm{K}$.
+
+**Step 3: moles of oxygen.**
+
+$$n = \frac{PV}{RT} = \frac{(136.2\ \mathrm{atm})(2.80\ \mathrm{L})}{(0.08206\ \mathrm{L\,atm/(mol\,K)})(293.15\ \mathrm{K})} = \frac{381.4\ \mathrm{L\,atm}}{24.06\ \mathrm{L\,atm/mol}} = 15.9\ \mathrm{mol}.$$
+
+**Step 4: mass of oxygen.** The molar mass of $\mathrm{O_2}$ is $2 \times 15.999 = 31.998$ g/mol. Keeping one extra digit from step 3,
+
+$$m = 15.85\ \mathrm{mol} \times 31.998\ \mathrm{g/mol} = 507\ \mathrm{g}.$$
+
+**Step 5: volume at 1.00 atm.** The amount and temperature do not change, so Boyle's law gives
+
+$$V_2 = \frac{P_1 V_1}{P_2} = \frac{(136.2\ \mathrm{atm})(2.80\ \mathrm{L})}{1.00\ \mathrm{atm}} = 381\ \mathrm{L}.$$
+
+**Step 6: how long it lasts.** $381\ \mathrm{L} \div 2.0\ \mathrm{L/min} = 190$ minutes, a little over three hours.
+
+**Step 7: the hot car.** Volume and amount are fixed, so pressure follows absolute temperature:
+
+$$P_2 = P_1 \times \frac{T_2}{T_1} = 13{,}800\ \mathrm{kPa} \times \frac{323.15\ \mathrm{K}}{293.15\ \mathrm{K}} = 15{,}200\ \mathrm{kPa}.$$
+
+The pressure rises by about 10 percent, not the factor of two and a half that the Celsius numbers 50 and 20 might suggest.
+
+**Checking the result.** A mole of gas near room conditions fills about 24 liters at 1 atm, and 381 liters divided by 24 liters per mole is about 16 moles, matching step 3; 16 moles at about 32 g/mol is about 510 g, matching step 4. Two refinements: when the gauge reads zero, 2.80 L of oxygen at 1 atm is still inside, so slightly less than 381 L is usable; and at 136 atm real oxygen departs from ideal behavior by a few percent. For estimating a patient's supply, the ideal gas law is good enough.
+
+## Worked example: hydrogen collected over water
+
+A strip of magnesium ribbon with a mass of 0.0365 g reacts completely with excess hydrochloric acid:
+
+$$\mathrm{Mg(s) + 2\,HCl(aq) \longrightarrow MgCl_2(aq) + H_2(g)}$$
+
+The hydrogen is collected in an upside-down bottle over water at 25.0 °C. With the water level inside the bottle brought even with the level outside, the barometer reads 752.0 torr. What volume of gas does the bottle hold?
+
+**Step 1: moles of magnesium.**
+
+$$n_{\mathrm{Mg}} = \frac{0.0365\ \mathrm{g}}{24.305\ \mathrm{g/mol}} = 1.502 \times 10^{-3}\ \mathrm{mol}.$$
+
+**Step 2: moles of hydrogen.** One mole of $\mathrm{H_2}$ forms per mole of Mg, so $n_{\mathrm{H_2}} = 1.502 \times 10^{-3}$ mol.
+
+**Step 3: the hydrogen's partial pressure.** With the levels matched, the gas in the bottle is at the barometric pressure, 752.0 torr, and water vapor supplies 23.8 torr of it. By Dalton's law,
+
+$$P_{\mathrm{H_2}} = 752.0\ \mathrm{torr} - 23.8\ \mathrm{torr} = 728.2\ \mathrm{torr}, \qquad 728.2\ \mathrm{torr} \times \frac{1\ \mathrm{atm}}{760\ \mathrm{torr}} = 0.9582\ \mathrm{atm}.$$
+
+**Step 4: volume.** The hydrogen fills the whole bottle at its own partial pressure. Keeping two extra digits from step 1,
+
+$$V = \frac{nRT}{P_{\mathrm{H_2}}} = \frac{(1.5017 \times 10^{-3}\ \mathrm{mol})(0.08206\ \mathrm{L\,atm/(mol\,K)})(298.15\ \mathrm{K})}{0.9582\ \mathrm{atm}} = 0.03834\ \mathrm{L} = 38.3\ \mathrm{mL}.$$
+
+![Partial pressures in hydrogen collected over water](../assets/figures/unit-02/gas-over-water.svg){fig-alt="Collecting bottle over water with matched water levels at a barometric pressure of 752.0 torr, beside a stacked bar of that total: hydrogen 728.2 torr, mole fraction 0.968, and water vapor 23.8 torr, mole fraction 0.032, at 25.0 °C."}
+
+The figure shows why step 3 subtracts. On the left, matching the water levels makes the gas pressure in the bottle equal the barometric pressure. On the right, that total is split between the two gases sharing the bottle: hydrogen, with a mole fraction of $728.2/752.0 = 0.968$, and a thin band of water vapor that belongs to the water, not to the reaction.
+
+**Checking the result.** At 25 °C and exactly 1 atm, 1.50 millimoles of gas would fill $1.50 \times 10^{-3}\ \mathrm{mol} \times 24.47\ \mathrm{L/mol} = 36.7$ mL. The hydrogen here is a little under 1 atm, so it should fill a little more, and 38.3 mL fits. Using the full 752.0 torr for the hydrogen would predict 37.1 mL, about 3 percent too little: the error made by forgetting the water vapor.
+
+### The same reasoning in a new setting: oxygen for a scuba diver
+
+The last example rested on Dalton's law: each gas carries its share of the total pressure, $P_A = x_A P_{\text{total}}$. The same reasoning tells a diver how much oxygen she breathes at depth.
+
+Every 10 meters of seawater adds about 1 atm to the 1 atm of air above, so at 30 meters a diver's regulator delivers air at about 4.0 atm. The oxygen mole fraction is unchanged, but its partial pressure is not:
+
+$$P_{\mathrm{O_2}} = x_{\mathrm{O_2}} P_{\text{total}} = 0.21 \times 4.0\ \mathrm{atm} = 0.84\ \mathrm{atm},$$
+
+four times the 0.21 atm she breathes at the surface. Nitrogen rises to $0.79 \times 4.0 = 3.2$ atm, and more of it dissolves in her blood, which is why divers surface slowly.
+
+Too much oxygen is harmful too; recreational diving guidelines commonly cap its partial pressure at about 1.4 atm. A diver breathing enriched air with an oxygen mole fraction of 0.32 has $0.32 \times 4.0 = 1.28$ atm at 30 meters, under the cap, and reaches the cap when $P_{\text{total}} = 1.4/0.32 = 4.4$ atm, about 34 meters down. On ordinary air the cap is not reached until roughly 57 meters.
+
+Two simplifications are built in: seawater adds about 0.99 atm per 10 meters, not exactly 1, and in the lungs water vapor and exhaled carbon dioxide dilute the inhaled gas, so the oxygen partial pressure in the air sacs is lower. The main idea stands: depth changes the total pressure, the mole fraction stays fixed, and the partial pressure follows the total.
+
+## A misreading to avoid
+
+The most common error with gases is putting Celsius temperatures into a gas-law ratio. A student who reasons that warming a balloon from 10 °C to 20 °C doubles its volume has doubled a number, not a temperature. Volume is proportional to absolute temperature. In kelvins the balloon goes from 283.15 K to 293.15 K, a ratio of 1.035, so a 20.0 liter balloon grows to about 20.7 liters, an increase of 3.5 percent, not 100 percent.
+
+The Charles's law figure shows where the error comes from. On a Celsius axis the line does not pass through zero, because 0 °C is only the freezing temperature of water; at 0 °C the gas still fills 224 mL. Only on the Kelvin scale, which starts where the dashed lines meet the axis, is volume proportional to temperature. A quick test exposes the error: by Celsius ratios, cooling a gas from 10 °C to −10 °C would give it a negative volume. So convert to kelvins before any ratio and every use of $PV = nRT$. Temperature differences are the same on both scales, which is why Unit 3 can use Celsius for temperature changes; ratios cannot.
+
+A second misreading is that heavier molecules push harder, so a heavier gas exerts more pressure. A carbon dioxide molecule is about 11 times as massive as a helium atom, but at the same temperature it moves about $\sqrt{11} = 3.3$ times more slowly. Each of its hits delivers about 3.3 times the push, but helium atoms hit 3.3 times as often. The effects cancel, which is why molar mass appears nowhere in $PV = nRT$.
+
+## Try it yourself
+
+These are for practice; nothing here is handed in. Carry units on every line.
+
+1. A weather report gives a barometric pressure of 1021 hPa. Express it in kilopascals, atmospheres and torr; each value should come out slightly above the value for 1 atm. Then find the absolute pressure, in atmospheres, of air in a road-bike tire whose gauge reads 90 psi.
+2. A weather balloon is filled with 1.50 cubic meters of helium at 1.00 atm and 15 °C and rises to where the pressure is 0.30 atm and the temperature is −40 °C. Find its new volume, assuming it stretches freely. It should grow, but by less than the pressure ratio alone suggests; say why.
+3. A car airbag inflates with nitrogen from $\mathrm{2\,NaN_3(s) \longrightarrow 2\,Na(s) + 3\,N_2(g)}$. What mass of sodium azide fills a 60.0 L bag at 1.05 atm and 30 °C? Expect a little over 100 grams.
+4. Near the summit of Mount Everest the barometric pressure is about 253 torr. Using an oxygen mole fraction of 0.2095, find the oxygen partial pressure there and compare it with 159 torr at sea level; it should be roughly a third. Then find the seawater depth at which a diver breathing air has twice the sea-level oxygen partial pressure.
+5. Rank hydrogen, helium (4.003 g/mol), nitrogen and carbon dioxide at 25 °C by average kinetic energy and then by root-mean-square speed. Find the ratio of the helium speed to the carbon dioxide speed, which should be a bit more than 3, and suggest why a helium party balloon goes soft sooner than one filled with air.
+
+## Where to read more
+
+These notes are the course text. For a second explanation with more diagrams and practice, read Chapter 9, Gases, in [OpenStax Chemistry 2e](https://openstax.org/books/chemistry-2e/pages/1-introduction). It covers pressure, the simple gas laws and the ideal gas law, gas stoichiometry and mixtures, the kinetic molecular theory and real gases; its treatment of effusion and diffusion goes a little beyond this unit. The [syllabus](../syllabus.qmd) shows where this unit sits in the course, and the [resources page](../resources/index.qmd) lists the free tools the course uses.
+
+## Where this goes next
+
+This unit treated temperature as the average energy of molecular motion. [Unit 3](unit-03.qmd) follows that energy as it moves from hot to cold, and uses the temperature change of a known mass of water to measure the heat a reaction releases or absorbs. [Unit 4](unit-04.qmd) returns to partial pressures. In a gas-phase equilibrium such as $\mathrm{N_2O_4(g) \rightleftharpoons 2\,NO_2(g)}$, squeezing the mixture into a smaller volume raises every partial pressure at once and shifts the equilibrium toward the side with fewer moles of gas, an example of Le Chatelier's principle. Both units build on the mole bookkeeping of [Unit 1](unit-01.qmd).

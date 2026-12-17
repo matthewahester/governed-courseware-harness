@@ -1,0 +1,19 @@
+# DECLARATIVE findings seed for the write op: one SELECTED mechanical finding (repaired) + one DEFERRED finding
+# (must stay deferred; never silently marked repaired).
+schema_type: polish_findings_seed
+findings:
+  - finding_id: EXT-WF1
+    tool_family: T_external_operation
+    finding_class: mechanical
+    evidence: "prose names the widget as W(alpha, beta) but the definition writes W(beta, alpha) — the argument order differs"
+    decision_authority: reviewer
+    priority: medium
+    disposition: selected
+  - finding_id: EXT-WF2
+    tool_family: T_external_operation
+    finding_class: interpretive
+    evidence: "the page could add a second worked example for spaced practice — a pedagogical enhancement, not a mechanical fix"
+    decision_authority: reviewer
+    priority: low
+    disposition: deferred
+    disposition_reason: "a legitimate enhancement reserved for the owner; deferred without loss, never silently repaired"

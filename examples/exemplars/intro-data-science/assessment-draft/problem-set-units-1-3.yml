@@ -1,0 +1,79 @@
+# SYNTHETIC Assessment Draft plan for the synthetic exemplar SYN-DATA-2100 (Introductory Data Science), written by
+# Claude Code (Opus 5.5) on 2026-12-12 for mission CURR-HARNESS-V1-EXEMPLARS-3-4-001. It is resolved under the
+# 2026-12-09 epoch, whose standing defaults fill the PDF appearance (tagged, set by LuaLaTeX), the problem-set
+# structure (v0.7, which pads each formula row and refuses two adjacent formulas closer than 1.5 pt), the response
+# location and the visual-stimulus contract; none is overridden here.
+# No real course, person or student. It holds no question text, no answers, no solutions, no key, no rubric and no
+# points. Input root: the exemplar folder (examples/exemplars/intro-data-science/).
+#
+# The private folder (target_root) sits OUTSIDE the repository: the Assessment Draft kernel refuses, at production,
+# any target inside this repository or the input root.
+schema_type: assessment_draft_plan
+plan_id: adp-syn-data-2100-units-1-3-problem-set
+kernel_version: 0.1.0
+course:
+  title: Introductory Data Science
+  label: SYN-DATA-2100
+  term: Spring 2027
+public_sources:
+- source_id: syllabus
+  title: Course syllabus (synthetic)
+  role: coverage_basis
+  access: local_file
+  path: syllabus.md
+  sha256: 61a24bc77f0489aa0d120171ef5b97e1c0524e34195ebc0a2cdbc9079d548063
+assessment:
+  family: problem_set
+  title: Units 1 to 3 Problem Set
+  purpose: A 45-minute practice problem set over Units 1 to 3, as a student handout with no answers on it - the mean
+    and the median when one value is extreme, interpreting a fitted line and a residual, a confidence interval for a
+    proportion with a formula table, and what a confidence level does and does not promise.
+coverage:
+  units:
+  - 'Unit 1: Exploring and summarizing data'
+  - 'Unit 2: Relationships and fitted lines'
+  - 'Unit 3: Sampling variability and confidence intervals'
+  topics:
+  - Center and spread of a skewed distribution
+  - How one extreme value moves the mean and the median
+  - Interpreting the slope and intercept of a least-squares line
+  - Predictions, residuals and extrapolation
+  - The standard error of a sample proportion
+  - A confidence interval for a proportion with a critical value
+  - What a confidence level promises and how sample size changes an interval
+  outcomes:
+  - Summarize a quantitative variable and choose the summary that suits its shape (from course outcome 1).
+  - Interpret a least-squares line, a prediction and a residual in context (from course outcome 2).
+  - Estimate a proportion with a confidence interval by formula and explain what the confidence level does and does
+    not promise (from course outcome 3).
+expectations:
+  student_time_minutes: 45
+  item_count: 4
+  item_types:
+  - multi-part
+  - short calculation
+  - interpretation in context
+  - short written explanation
+balance:
+  interpretation: moderate
+  computation: moderate
+  visual_reasoning: none
+  explanation: moderate
+  transfer: light
+allowed_resources:
+- Non-programmable scientific calculator
+response:
+  medium: on_paper
+  response_space_policy: inherit
+adjustments: []
+target_root: D:/gcs-exemplars-private/intro-data-science/problem-set-units-1-3
+ceiling:
+  draft_only: true
+  no_publication: true
+  no_lms: true
+  no_release: true
+  no_answer_material: true
+unresolved_assumptions:
+- The set's coverage rests on the syllabus's unit descriptions and outcomes; the three lab pages are not bound as a
+  source, so the set does not reuse their datasets or numbers.
+unresolved_blockers: []

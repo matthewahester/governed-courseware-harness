@@ -1,0 +1,54 @@
+# v3 record — Assessment Production artifact contract. NON-EXECUTABLE (the private package inventory/manifest).
+id: contract:ap_package_manifest
+kind: artifact_contract
+version: 0.1.0
+title: AP Package Manifest / Inventory
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/contracts/assessment/assessment_package_inventory.yml + assessment_hold_deferral_ledger.yml + checks/shared/assessment_package_manifest.yml
+  disposition: port_with_rewrite
+summary: >
+  The PRIVATE package inventory: PRODUCED, HELD (reason-coded), and DEFERRED (reason-coded) kept DISTINCT, and
+  reconciled against the plan. Every produced card has a member on disk; every planned card is produced or
+  reason-coded held/deferred; a produced card missing from the inventory, or a planned card that is neither
+  produced nor reason-coded held, is a SILENT GAP and a failure. No item/key content.
+required_fields:
+  - manifest_id                            # synthetic id
+  - planned                                # the planned card_ids (from the production plan)
+  - produced                               # produced card_ids (each has a draft member)
+  - held                                   # [{card_ref, hold_reason}] — reason-coded
+  - deferred                               # [{card_ref, reason}] — reason-coded (distinct from held)
+  - boundary_statement                     # private; off the render allow-list
+doctrine_sections:                         # OPTIONAL member-binding + outcome-coverage accounting (Tranche 5E),
+                                           # present WHEN the package declares a coverage_ledger; structure-only, no item/key content.
+  - member_binding                         # LIST, one per PRODUCED member: {card_ref, blueprint_or_plan_ref, spec_ref (an artifact_spec.spec_id),
+                                           #   coverage_entry_ref}  — every produced member is bound to an artifact spec AND a coverage entry
+  - coverage_ledger                        # {ledger_id, outcomes:[{outcome_id, label}],
+                                           #   coverage_rows:[{outcome_id, assessment_family, blueprint_ref, coverage_status: covered|partially_covered|uncovered, evidence_role: primary|supporting}],
+                                           #   families_accounted:[family_name], orphans:{outcomes_without_assessment:[...], assessments_without_outcome:[...]}}
+binding_rule: >
+  WHEN a coverage_ledger is declared, every PRODUCED member carries a member_binding row that resolves to an
+  artifact_spec (spec_ref) AND a coverage_entry; a produced member with no spec_ref or no coverage_entry is a
+  SILENT MEMBER GAP; an outcome/assessment_family present with no resolvable coverage_row is a COVERAGE GAP;
+  either fails (check:ap_coverage_binding). Absent a coverage_ledger, the package is legacy/back-compat (skipped).
+reconciliation_rule: >
+  planned == produced UNION held UNION deferred (as card refs) — kept DISTINCT. Every produced card is present
+  in the inventory; every held/deferred card carries a reason; a planned card absent from all three is a silent
+  gap (failure); a produced card missing its member is a failure. A declared hold is complete accounting.
+checked_by: check:ap_package_structure
+also_checked_by:
+  - check:ap_private_boundary
+  - check:ap_coverage_binding
+control_traces:
+  - control:assessment_before_lessons
+  - control:boundary_public_private_lms
+private_public_boundary: >
+  PRIVATE accounting record — off the render allow-list, never under _site/. It references artifacts by id; it
+  copies no content.
+gate_effect: >
+  Accounting honesty only — produced/held/deferred distinct, no silent gap, produced-has-a-member. It lifts no
+  hold and certifies no validity/correctness.
+human_reserved: acceptance of the package for use; lifting a hold (verification / AP authorization); release.
+limitations: >
+  EVIDENCE + ACCOUNTING, not authority. It records the package state honestly; it produces and verifies nothing.

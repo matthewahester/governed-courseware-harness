@@ -1,0 +1,66 @@
+# contract:course_charter_revision — the bounded, human-confirmed record of a charter that evolved
+# BEFORE grant issuance.
+#
+# WHY THIS RECORD EXISTS. A charter is a human-confirmed BASELINE, not a rigid "syllabus in, course out"
+# command (owner decision, Matt Hester, 2026-08-04). When diagnostic intake or review changes what the
+# course should be, the change is recorded HERE — base digest, effective digest, named human,
+# confirmation — and the Course Production grant then binds the revision's EFFECTIVE charter. What this
+# record refuses to become: an interactive intake system, an automatic confirmation, a post-grant
+# override channel, or a way for a request to change charter-governed content. Production never
+# consults a revision to loosen anything; the loader verifies lineage and fails closed.
+#
+# Evidence, not certification. A revision record is evidence that a named human confirmed a changed
+# charter. It certifies no pedagogy, no correctness, and no production authority — a revised charter is
+# still not an authorization (a CONFIRMED CHARTER is not an AUTHORIZATION).
+
+id: contract:course_charter_revision
+kind: artifact_contract
+version: 0.1.0
+owner: authoring
+target_surface: private
+schema_type_of_instances: course_charter_revision
+
+required_fields:
+  - schema_type                      # course_charter_revision
+  - revision_id
+  - revised_by                       # the human who revised (never a machine/model/state/report)
+  - revised_on
+  - rationale                        # why the charter evolved, in the human's words
+  - base_charter_ref                 # the charter record the revision started from
+  - base_charter_digest              # canonical digest of the base AS THE HUMAN SAW IT
+  - effective_charter_ref            # the human-confirmed charter this revision produced
+  - effective_charter_digest         # canonical digest of the effective charter — what a grant binds
+  - confirmation                     # {value: human_confirmed, confirmed_by: <named human>,
+                                     #  confirmation_ref, source, scope} — same vocabulary as the
+                                     #  grant's charter_confirmation; confirming is a human act
+
+binding_rules: >
+  A Course Production grant that names this record (charter_revision_ref) must bind the revision's
+  EFFECTIVE charter exactly: grant.charter_digest equals effective_charter_digest and
+  grant.charter_ref resolves to effective_charter_ref. EVERY required field above is enforced, not
+  documented: an omitted field refuses. Timestamps are unambiguous (YYYY-MM-DD or
+  YYYY-MM-DDTHH:MM:SS), and the chronology claim is EXACT: revised_on must be PROVEN to precede the
+  grant's issued_on, never presumed to. A strictly earlier calendar day proves precedence at any
+  precision; on the same day, only a pair of full timestamps with revised_on strictly earlier proves
+  it — equal timestamps, a later same-day timestamp, or same-day date-only values (on either record)
+  leave the order unprovable and refuse. A revision dated AFTER issuance refuses outright — a charter
+  evolves only BEFORE grant issuance, and a later revision under an earlier grant is a post-grant
+  override wearing a lineage record. The base lineage is verified whenever the base
+  record is still on disk (an archived base is recorded circumstance, not drift; an existing base whose
+  digest moved is REVISION LINEAGE DRIFT and refuses). Verification lives in
+  scripts/course_production_grant.py (load_revision + the revision block of match_problems); there is
+  no minting path for revisions in the harness, exactly as there is none for grants.
+
+what_this_contract_refuses: >
+  No interactive intake questioning, no automatic confirmation, no revision-of-a-revision chains the
+  loader would follow silently (each grant names at most ONE revision record), no post-grant override
+  of any charter-governed fact, and no production authority of any kind — the four verbs still stop at
+  Prepare, and a revised charter still needs its own explicitly issued grant.
+
+provenance:
+  origin: v3_native
+  introduced: "2026-08-04"
+  basis: >
+    CURR-AW2-CORRECTIVE-HARDENING-001, required work item 1, under Matt Hester's in-session decision
+    that a charter may evolve through an explicit diagnostic intake/revision before grant issuance and
+    that production must never silently let a request override the effective charter.

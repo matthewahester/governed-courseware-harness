@@ -1,0 +1,69 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape). v3-native.
+id: contract:polish_repair_handoff
+kind: artifact_contract
+version: 0.2.0
+title: Polish repair handoff
+owner: polish
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+version_note: >
+  `version` is the CANONICAL RECORD (shape) version of this contract, reconciled to 0.2.0 with the closure
+  protocol. It is a DIFFERENT thing from the `protocol_version` field an instance carries, which is the
+  RUNTIME closure-protocol version it was produced under (polish_closure.PROTOCOL_VERSION, currently 0.2.0).
+  They are aligned at 0.2.0 today and move together, but a record-shape change and a protocol change are
+  distinct events. Structural validation and runtime re-derivation accept only the current protocol_version;
+  a record at a historical version (e.g. 0.1.0) is preserved as history and does not re-derive a current
+  verified_closed until a real operation re-records it.
+summary: >
+  The typed edge from a SELECTED, repairable inspection finding to the owner-scoped repair operation that
+  will address it. It replaces a bare shared finding_id string with a record that binds which finding, on
+  which artifact under which root, under which profile and VERSION, with which trusted checks required, and
+  what outcome the originating analyzer is expected to observe afterwards.
+what_it_is_not: >
+  It is NOT an authorization. It carries no writable_scope, no authorized_preview_id, no grant, and no
+  authorization ceiling, and any such field is refused outright. A repair still needs a separate,
+  human-approved, preview-bound write authorization; the handoff only says what a legitimate repair would
+  be about. Constraining is not permitting.
+required_fields:
+  - schema_type                 # polish_repair_handoff
+  - protocol_version
+  - source_operation_id         # the inspection that raised the finding
+  - source_finding_ref          # the finding identity, carried unchanged
+  - analyzer_id                 # which analyzer raised it
+  - artifact_root_id            # the course this is about
+  - target                      # the single artifact to be repaired, repo-relative to the artifact root
+  - owner_lane
+  - target_surface
+  - required_checks             # trusted check ids; at least one
+  - grants                      # all four keys exactly false
+  - handoff_digest              # recomputed on load; an edited handoff is caught, not believed
+optional_fields:
+  - profile_ref                 # the pinned course-family profile, when the analyzer uses one
+  - profile_version             # the VERSION it was made against; a stale version binds nothing
+  - source_finding_class
+  - baseline_ref                # the artifact state the finding was raised against
+  - expected_role_id            # the semantic role the repair must preserve
+  - expected_outcome            # what the analyzer should observe after the repair
+  - expected_mismatch_absent    # the mismatch kind that must no longer appear
+  - observation_evidence        # the originating observation, retained as history
+  - date
+  - limitations
+grants_keys: [write_authorization, private_content, release_authority, operating_authorization]
+forbidden:
+  - writable_scope, write_authorized, authorized_preview_id, write_authorization, grants_write
+  - private_content_grant, authorization_ceiling, release_authority, proof_id
+  - requiring zero checks (a repair that requires no check could never be verified, only asserted)
+  - naming a check that is not in the trusted registry
+binding_rule: >
+  A handoff binds only when its digest recomputes AND it names this run's artifact root, the finding under
+  repair, and — when a profile is pinned — that profile's id and exact version. A handoff from a different
+  course, a different finding, or a superseded profile version grounds nothing, and the refusal is
+  disclosed rather than silent.
+checked_by: check:polish_repair_closure
+governed_by: policy:polish_recheck_and_closure
+limitations: >
+  Scope and expectation only. It certifies nothing about the artifact, the finding, or the repair, and it
+  confers no authority of any kind.

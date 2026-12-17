@@ -1,0 +1,18 @@
+# SYNTHETIC bad fixture — INERT. A full-course visual_decision_summary that drops week-03 (weeks 1,2,4). A
+# non-contiguous schedule is a dropped week. Expected: BLOCK.
+schema_type: visual_decision_summary
+bad_for: [visual_decision_summary]
+warn_for: []
+summary_scope: full_course
+weeks:
+  - week_id: week-01
+    visual_need_decision: required
+    rationale: "the convergence idea is text-only and must be shown"
+    proposed_visual_artifact_id: syn01_convergence
+    planned_status: rendered_and_inserted
+  - week_id: week-02
+    visual_need_decision: optional
+    rationale: "the worked table already carries the counting; a tree is elegant not essential"
+  - week_id: week-04
+    visual_need_decision: not_needed
+    rationale: "a synthesis week that reviews via prose and the anchor-numbers table"

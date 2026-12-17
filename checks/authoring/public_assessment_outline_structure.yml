@@ -1,0 +1,23 @@
+id: check:public_assessment_outline_structure
+kind: check
+version: 0.1.0
+title: Public assessment-outline structure (Authoring-owned, shape only)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/public_assessment_outline_structure.yml
+executable: scripts/check_public_assessment_outline_structure.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/shared/assessment_outline_structure.yml
+  disposition: port_with_rewrite
+summary: >
+  Read-only structural check of the public assessment outline: it is AUTHORING-owned (owner authoring, never
+  assessment_production), covers every outcome with a category/cadence, states the public prep path and the
+  LMS-authoritative boundary note, and carries NO private item content (no answer key, item text, points, due
+  date, rubric detail, bank item, or secure variant). It satisfies the assessments-before-lessons sequencing
+  gate but authorizes no Assessment Production. Its --self-test runs over examples/authoring_fixtures/ (clean
+  -> 0; a record claiming AP ownership and a record with private item content -> rejected).
+limitations: >
+  Structural + ownership + boundary only — it certifies nothing about assessment validity, difficulty, or
+  correctness. Public promotion and any Assessment Production authorization are human-reserved.

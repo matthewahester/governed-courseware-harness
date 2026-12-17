@@ -1,0 +1,33 @@
+assessment_validity:
+  mode: required
+bad_for:
+- ap_assessment_validity
+expect_error_contains: entity-count mismatch
+members:
+- card_ref: fig1
+  delivery:
+    delivery_mode: take_home
+    response_medium: typed_prose
+  item_sufficiency:
+  - domain: s_plane
+    entities_in_givens:
+      poles: 3
+    governing_operator_or_equation: L
+    item: 1
+    requested_outputs:
+    - roc
+  stimulus_semantics:
+  - domain_geometry: s_plane
+    relied_on_by: '1'
+    stimulus_id: f1
+    stimulus_role: geometry
+    visible_entities:
+      poles: 2
+rendered_semantic_review:
+  covers_produced:
+  - fig1
+  review_id: rr1
+  reviews:
+  - artifact_ref: fig1
+    evidence_note: Inspected rendered prompt+figure; consistent.
+schema_type: ap_validity

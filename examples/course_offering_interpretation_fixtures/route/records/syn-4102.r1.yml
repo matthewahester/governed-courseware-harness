@@ -1,0 +1,228 @@
+# SYNTHETIC ordinary-scope course offering interpretation record (route fixture, grammar 0.2.0), written by
+# worker/tools/make_route_fixtures.py of CURR-SYLLABUS-TO-PLAN-V01-001. Wholly synthetic: no real course,
+# person, or decision. Input root: the repository root.
+schema_type: course_offering_interpretation
+grammar_version: 0.2.0
+record_id: coi-syn-4102-fall-2099
+revision: 1
+supersedes: null
+scope: ordinary
+sources:
+  syllabus:
+    role: official
+    path: examples/course_offering_interpretation_fixtures/route/inputs/syllabus.syn-4102-hybrid.md
+    sha256: 0c37ed4ec96fe2567ecc1d58e7db3d4d855f3d5992de289c18e989ec00526907
+    encoding: utf-8
+  schedule_calendar: null
+facts:
+- fact_id: F-label
+  field: course.label
+  value: SYN 4102
+  evidence:
+  - 'Course: SYN 4102 - Applied Regression Thinking'
+  classification: public_eligible
+- fact_id: F-title
+  field: course.title
+  value: Applied Regression Thinking
+  evidence:
+  - 'Course: SYN 4102 - Applied Regression Thinking'
+  classification: public_eligible
+- fact_id: F-section
+  field: offering.section
+  value: '02'
+  evidence:
+  - 'Section: 02'
+  classification: public_eligible
+- fact_id: F-credits
+  field: offering.credit_hours
+  value: 3
+  evidence:
+  - 'Credits: 3 credit hours'
+  classification: public_eligible
+- fact_id: F-term
+  field: offering.term
+  value: Fall 2099
+  evidence:
+  - 'Term: Fall 2099'
+  classification: public_eligible
+- fact_id: F-meetings
+  field: offering.meeting_pattern
+  value: Monday, two hours in person, with online work through the week
+  evidence:
+  - 'Meetings: Monday, two hours in person, with online work through the week'
+  classification: public_eligible
+- fact_id: F-delivery
+  field: syllabus.statement
+  value: 'Delivery: two-hour hybrid; the class meets in person for two hours each Monday and works online the rest
+    of the week'
+  evidence:
+  - 'Delivery: two-hour hybrid; the class meets in person for two hours each Monday and works online the rest of
+    the week'
+  classification: public_eligible
+- fact_id: F-audience
+  field: syllabus.statement
+  value: 'Audience: undergraduates who have completed a first statistics course.'
+  evidence:
+  - 'Audience: undergraduates who have completed a first statistics course.'
+  classification: public_eligible
+- fact_id: F-start
+  field: calendar.term_start
+  value: '2099-08-24'
+  evidence:
+  - Classes begin Monday, August 24, 2099, and the term runs through Friday, December 11, 2099.
+  classification: public_eligible
+- fact_id: F-end
+  field: calendar.term_end
+  value: '2099-12-11'
+  evidence:
+  - Classes begin Monday, August 24, 2099, and the term runs through Friday, December 11, 2099.
+  classification: public_eligible
+- fact_id: F-purpose
+  field: course.description
+  value: Students learn to model how one quantity depends on others, to check whether a model fits, and to say what
+    a fitted line does and does not show.
+  evidence:
+  - Students learn to model how one quantity depends on others, to check whether a model fits, and to say what a
+    fitted line does and does not show.
+  classification: public_eligible
+- fact_id: F-materials
+  field: syllabus.statement
+  value: 'Text: an open regression text, free online under CC BY 4.0.'
+  evidence:
+  - 'Text: an open regression text, free online under CC BY 4.0.'
+  classification: public_eligible
+- fact_id: F-access
+  field: syllabus.statement
+  value: All course materials are on the public course site at no cost; graded work stays in the LMS.
+  evidence:
+  - All course materials are on the public course site at no cost; graded work stays in the LMS.
+  classification: public_eligible
+- fact_id: F-out-1
+  field: course.outcome
+  value: Fit a simple linear regression and interpret its slope in context.
+  evidence:
+  - Fit a simple linear regression and interpret its slope in context.
+  classification: public_eligible
+- fact_id: F-out-2
+  field: course.outcome
+  value: Use residual plots to judge whether a linear model fits.
+  evidence:
+  - Use residual plots to judge whether a linear model fits.
+  classification: public_eligible
+- fact_id: F-unit-1
+  field: syllabus.topic
+  value: 'Unit 1 (weeks 1-8): Fitting lines - least squares, slope and intercept, prediction.'
+  evidence:
+  - 'Unit 1 (weeks 1-8): Fitting lines - least squares, slope and intercept, prediction.'
+  classification: public_eligible
+- fact_id: F-unit-2
+  field: syllabus.topic
+  value: 'Unit 2 (weeks 9-15): Checking models - residuals, leverage, transformations.'
+  evidence:
+  - 'Unit 2 (weeks 9-15): Checking models - residuals, leverage, transformations.'
+  classification: public_eligible
+interpretations:
+- interpretation_id: I-delivery-mode
+  field: offering.delivery_mode
+  value: hybrid
+  basis:
+  - F-delivery
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-pattern
+  field: course_draft.delivery_pattern
+  value: two_hour_hybrid
+  basis:
+  - F-delivery
+  - F-credits
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-contact
+  field: offering.contact_pattern
+  value: one two-hour in-person session a week, with online work
+  basis:
+  - F-meetings
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-audience
+  field: course_draft.audience
+  value: undergraduates who have completed a first statistics course
+  basis:
+  - F-audience
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-constraints
+  field: course_draft.constraints
+  value: Zero student cost; the public course site is the primary source of truth; graded work stays in the LMS,
+    which remains authoritative for section logistics and graded details.
+  basis:
+  - F-access
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-units
+  field: course_draft.unit_plan
+  value:
+  - unit_id: unit-01
+    title: Fitting lines
+    topics:
+    - least squares
+    - slope and intercept
+    - prediction
+  - unit_id: unit-02
+    title: Checking models
+    topics:
+    - residuals
+    - leverage
+    - transformations
+  basis:
+  - F-unit-1
+  - F-unit-2
+  mode: proposal
+  classification: public_eligible
+- interpretation_id: I-sources
+  field: course_draft.source_posture
+  value:
+    open_sources:
+    - source_id: open-regression-text
+      title: An open regression text
+      author_or_org: A synthetic open-textbook collective
+      role: supplemental_reading
+      access_status: open_unverified
+      url: https://example.org/open-regression-text
+      license:
+        label: CC BY 4.0
+        status: unverified
+    supplements_note: An open text supplements the course-site notes; students never have to buy materials.
+  basis:
+  - F-materials
+  mode: reading
+  classification: public_eligible
+defaults: []
+decisions:
+- decision_id: D-config
+  field: course_draft.starting_configuration
+  value:
+    configuration: starting_configurations/course_draft_p2_lecture_three_credit_hybrid.0.1.0.yml
+    sha256: 67b2926f86a93fd6ed29498e727d8c7ae32c23555df11f7b1b0a7b1de9b4cdca
+    modifier_reasons:
+      stats_visual_intensive: 'Quantitative course taught through data displays and graphs: scatterplots, fitted
+        lines and residual plots, each shown as a graph before it is computed'
+      hybrid_studio_supported: 'Hybrid or studio delivery in which class time carries part of the instruction: the
+        Monday session works through each unit''s examples, so the notes carry less of the teaching'
+  statement: Use the three-credit hybrid lecture configuration for this course.
+  words: 'P2, yes: it is a three-credit hybrid.'
+  decided_by: Casey Human Owner
+  decided_on: '2099-08-01'
+  status: passed_by_human
+  classification: public_eligible
+questions: []
+capability_gaps: []
+grants_no_authority:
+  approval: false
+  write_authorization: false
+  private_content_access: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  declassification: false
+notes: SYNTHETIC route fixture for starting configuration P2 (three-credit hybrid).

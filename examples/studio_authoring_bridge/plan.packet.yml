@@ -1,0 +1,87 @@
+# SYNTHETIC prepared Course Draft PLAN PACKET for the Studio Authoring Bridge candidate (kernel v0.2).
+#
+# This is the draft-plan INPUT shape. The operating session authored it from
+# syllabus.synthetic_two_unit.md; site_presentation, instructional_baseline and production_scope are
+# deliberately ABSENT so the kernel's own resolver fills them from the current standing defaults for
+# the ordinary base case. Wholly synthetic: no real course, human, source, or target.
+#
+# `syllabus.sha256` and `target_root` are PLACEHOLDERS the evaluation harness fills in when it
+# materializes this packet into its own isolated evaluation root. The packet is never resolved in
+# place, and the repository is never a target.
+schema_type: course_draft_plan
+plan_id: cdp-studio-bridge-synthetic-meas-21400-s2098
+kernel_version: "0.2.0"
+course:
+  title: Reading Measurement Error
+  course_id: MEAS-21400
+  credits: 3
+  contact_pattern: three 50-minute lectures per week
+  delivery_mode: in_person
+syllabus:
+  path: syllabus.synthetic_two_unit.md
+  sha256: "<EVALUATION_SYLLABUS_SHA256>"
+  status: syllabus_like
+syllabus_facts:
+  credit_hours: 3
+  delivery_pattern: standard_three_credit
+  meeting_pattern: Tuesday/Thursday/Friday, 50 minutes
+  term: Spring 2098
+  calendar:
+    start_date: "2098-01-13"
+    end_date: "2098-05-01"
+    unit_count: 2
+course_intent: >
+  Students learn to read a reported measurement as a claim with a stated uncertainty: what the number
+  is, what the stated error means, and what the two together do and do not license.
+audience: undergraduate students meeting a first quantitative-reasoning requirement; no prerequisite beyond algebra
+outcomes:
+  - {id: OUT_01, outcome: State what a reported measurement and its stated error together claim.}
+  - {id: OUT_02, outcome: Explain how repeated measurement changes what a single reading can support.}
+  - {id: OUT_03, outcome: Read a reported interval in context without overclaiming.}
+constraints: >
+  Zero student cost; the public course site is the primary source of truth; graded work stays in the
+  LMS, which remains authoritative for section logistics and graded details.
+units:
+  - unit_id: unit-01
+    title: Reading a single measurement
+    topics: [resolution and rounding, stated error, what one reading licenses]
+    families: [weekly_notes]
+    exception: null
+  - unit_id: unit-02
+    title: Repeating a measurement
+    topics: [spread across repeats, averaging, reading a reported interval]
+    families: [weekly_notes]
+    exception: null
+artifact_families:
+  - family_id: weekly_notes
+    basis: >
+      The synthetic syllabus describes lecture-based units taught through course-site notes; it names
+      no labs and no projects, so weekly notes are the one family this synthetic course actually has.
+source_posture:
+  student_cost: zero_cost_required
+  primary_source_of_truth: course_site
+  open_sources:
+    - source_id: synthetic-measurement-notes
+      title: Synthetic open notes on reading measurement error
+      author_or_org: A synthetic open-courseware collective
+      edition_or_version: 1st synthetic edition
+      role: supplemental_reading
+      access_status: open_verified
+      url: https://example.org/synthetic-measurement-notes
+      license:
+        label: CC BY 4.0
+        status: verified
+        verified_on: "2098-01-02"
+  supplements_note: >
+    Open primary sources and supplements support the original synthesis; students never have to
+    assemble the course from scattered or paywalled materials.
+target_root: "<EVALUATION_TARGET_ROOT>"
+local_preview:
+  intent: true
+  mode: disabled_execution_quarto
+ceiling:
+  draft_only: true
+  no_publish: true
+  no_lms: true
+  no_release: true
+unresolved_blockers: []

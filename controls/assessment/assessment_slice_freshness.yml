@@ -1,0 +1,47 @@
+# v3 canonical control — an assessment_control: assessment SLICE FRESHNESS / internal reuse. Advisory by default.
+id: control:assessment_slice_freshness
+kind: assessment_control
+version: 0.1.0
+title: Assessment slice freshness
+owner: assessment_production           # the assessment-DOCTRINE owner (a PRIVATE AP draft-flow control)
+default_control_level: advisory        # read + relabel, WARN-only by default; a package-level slice_policy.mode: enforce raises undeclared reuse to blocking (a DECLARED reviewable decision), never a release gate
+decision_authority: reviewer           # a reviewer confirms a declared continuation/reapplication is apt; the fresh-variant call and any release stay human-reserved (authority-model 3)
+provenance:
+  v2_source: curriculum-agent-v2/controls/assessment/assessment_slice_freshness.yml
+  disposition: port_with_rewrite
+summary: >
+  A private AP run gives each produced graded artifact a machine-readable slice identity/inventory (family /
+  slice_id / variant_id / generated_for / freshness_scope / source_role) plus a per-member reuse declaration
+  (fresh_required | reapplication_declared | continuation_declared | synthesis_reuse), under a package-level slice
+  policy. Slice freshness / internal reuse is DECLARED and CHECKED: the SHARED course world (recurring datasets)
+  is ALLOWED — the risk is reusing an EXACT numeric slice / declared slice identity across INDEPENDENT graded
+  artifacts, or a cumulative final that recycles earlier graded exact slices instead of fresh variants. A
+  cumulative final defaults to fresh_variant_required; a human-authorized waiver may allow reapplication but must
+  RELABEL the final as cumulative review / reapplication, never as fresh cumulative transfer. SHAPE + accounting
+  only — it certifies NO pedagogy/difficulty/validity/correctness/accessibility/release, produces no
+  keys/points/rubrics, and never bans the recurring course world.
+applies_when: >
+  A private AP run carrying an assessment_slice_policy section on contract:ap_production_plan (mode: enforce — the
+  undeclared-reuse gate; mode: advisory — read + relabel, never gates) and produced graded members carrying
+  slice_inventory / slice_reuse declarations on contract:assessment_production_card. The default posture is
+  advisory (WARN-only); the doctrine default for a new full-course, exam-bearing package is mode: enforce with
+  the cumulative final fresh_variant_required.
+does_not_apply_when: >
+  A legacy run declaring no assessment_slice_policy and carrying no slice_inventory / slice_reuse (back-compat; a
+  numeric-fingerprint inventory still runs WARN-only, unchanged). It never authorizes producing any graded
+  artifact, freshens no slice, and changes no ecology count or intensity floor.
+required_trace: >
+  a package-level assessment_slice_policy section on contract:ap_production_plan (mode + final_default +
+  slice_reuse_waivers + the public separation axis) with per-member slice_inventory + slice_reuse on
+  contract:assessment_production_card, reconciled by check:ap_slice_policy (declared identity + numeric
+  fingerprint; advisory WARN-only, enforce-mode ERROR) and, for the private->public axis, the advisory
+  check:ap_content_leakage, and a run-report "slice_policy" line stating the mode + the count of produced members
+  with a declared slice inventory + any declared reapplication / continuation. (docs/trace-reporting.md.)
+limitations: >
+  A slice-independence + cumulative-final-freshness reconciliation over a PRIVATE draft package. It compares the
+  AUTHOR-DECLARED slice identity AND the machine-extracted numeric fingerprint; it opens no PDF, runs no code, and
+  performs no semantic/NLP or code-shingle similarity. Whether a declared continuation / reapplication is
+  pedagogically apt, and whether a slice is truly fresh, are human-reserved. It is NOT human release authority,
+  does NOT authorize private item/key/rubric generation, certifies nothing about validity/difficulty/correctness,
+  and never bans a recurring course world. Its findings are advisory (WARN) unless the package's slice_policy.mode
+  is enforce, and even then they are a DECLARE-or-relabel gate on the draft, never a release gate.

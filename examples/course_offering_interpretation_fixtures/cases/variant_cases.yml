@@ -1,0 +1,77 @@
+# SYNTHETIC positive variant cases for check:course_offering_interpretation (mission
+# CURR-OFFERING-INTERPRETATION-RECORD-V01-001). Each is an in-memory mutation of a committed positive record that
+# must VALIDATE (expect_codes is empty). The focused validator also derives from each and asserts what the
+# derivations must show. Nothing here is written anywhere.
+- schema_type: course_offering_interpretation_case
+  case_id: OV01
+  title: a legitimate hyphenated catalog label, corroborated through the DECLARED separator conversion
+  base: records/hist-3190.r2.yml
+  source_patches:
+    schedule: [{find: "course_label: HIST 3190", replace: "course_label: HIST-3190"}]
+  mutations:
+    - {op: set, target: F-label, key: value, value: HIST-3190}
+    - {op: set, target: F-label, key: conversion, value: subject_number_separator}
+  expect_codes: []
+  note: all three derivations carry HIST-3190, the offering 01 appears only in the guide, and the composed guide line is HIST-3190-01
+- schema_type: course_offering_interpretation_case
+  case_id: OV02
+  title: the syllabus's named instructor, supplied as a fact, is carried by the guide
+  base: records/hist-3190.r2.yml
+  mutations:
+    - {op: append, section: facts, entry: {fact_id: F-instructor, field: offering.instructor, value: Dr. R. Sample, evidence: ["Instructor: Dr. R. Sample (office hours are posted in the learning management system)."], classification: public_eligible}}
+  expect_codes: []
+- schema_type: course_offering_interpretation_case
+  case_id: OV03
+  title: missing credit hours - still a valid (incomplete) reading
+  base: records/hist-3190.r2.yml
+  mutations: [{op: remove, target: F-credits}]
+  expect_codes: []
+  note: the Course Draft derivation blocks on offering.credit_hours; the Assessment Program and guide derivations complete
+- schema_type: course_offering_interpretation_case
+  case_id: OV04
+  title: THE STATED LIMIT - a restatement that contradicts its fact in meaning is not discovered
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: interpretations, entry: {interpretation_id: I-statement-contradiction, field: guide.fact_statement, about: F-no-lectures, value: Weekly lectures introduce each reading., basis: [F-no-lectures], mode: restatement, classification: public_eligible}}
+  expect_codes: []
+  note: free-text semantic conflict discovery is outside the guarantee; this passes on purpose and documents the boundary
+- schema_type: course_offering_interpretation_case
+  case_id: OV05
+  title: a PRIVATE interpretation of private material is admitted, and stays private
+  base: records/hist-3190.r2.yml
+  mutations:
+    - {op: append, section: interpretations, entry: {interpretation_id: I-grade-shape-private, field: guide.fact_statement, about: F-no-lectures, value: "Papers and presentations carry the grade; there are no lectures and no exams.", basis: [F-no-lectures, W-paper, W-presentation], mode: restatement, classification: private_lms}}
+  expect_codes: []
+  note: the guide derivation must then refuse to emit the statement of F-no-lectures (PRIVATE_DEPENDENCY)
+- schema_type: course_offering_interpretation_case
+  case_id: OV06
+  title: an approved decision resting on a private due entry is admitted when it stays private
+  base: records/hist-3190.r2.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-contact-private, field: offering.contact_pattern, value: one seminar meeting per week until the final paper is due, basis: [X-final-paper-due], statement: Describe the contact pattern by the paper deadline., words: Say the seminar meets weekly until the final paper is due., decided_by: Casey Human Owner, decided_on: "2099-01-04", status: passed_by_human, classification: private_lms}}
+  expect_codes: []
+  note: the Course Draft derivation must then refuse to emit course.contact_pattern (PRIVATE_DEPENDENCY); the approval is not declassification authority
+- schema_type: course_offering_interpretation_case
+  case_id: OV07
+  title: outcomes the syllabus does not state, proposed from supplied topics
+  base: records/hist-3190.r2.yml
+  mutations:
+    - {op: remove, target: F-out-1}
+    - {op: remove, target: F-out-2}
+    - {op: remove, target: F-out-3}
+    - {op: remove, target: F-out-4}
+    - {op: remove, target: F-out-5}
+    - {op: append, section: facts, entry: {fact_id: F-topic-monuments, field: syllabus.topic, value: Monuments and their builders, evidence: ["Monuments and their builders"], classification: public_eligible}}
+    - {op: append, section: facts, entry: {fact_id: F-topic-museums, field: syllabus.topic, value: Museums as arguments, evidence: ["Museums as arguments"], classification: public_eligible}}
+    - {op: append, section: interpretations, entry: {interpretation_id: I-proposal-monuments, field: course.outcome, value: Read a monument as evidence about the people who built it., basis: [F-topic-monuments], mode: proposal, classification: public_eligible}}
+    - {op: append, section: interpretations, entry: {interpretation_id: I-proposal-museums, field: course.outcome, value: Explain the argument a museum exhibit makes., basis: [F-topic-museums], mode: proposal, classification: public_eligible}}
+  expect_codes: []
+  note: the Course Draft carries the two proposals as outcomes, marked proposals in provenance; the guide carries no learning outcome, because a proposal is not a syllabus fact
+- schema_type: course_offering_interpretation_case
+  case_id: OV08
+  title: a decision displaces a proposed default, deterministically and visibly
+  base: records/stat-20100-igp.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-reserve, field: guide.extra_problem_reserve_min, value: 3, statement: Keep three extra problems per meeting in reserve., words: Keep at least 3 extra problems in reserve for every meeting., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+  note: the guide derivation carries 3, and D-reserve is listed as not applied, displaced by M-reserve

@@ -1,0 +1,34 @@
+id: check:visual_decision_summary
+kind: check
+version: 0.1.0
+title: Full-course visual-decision-summary completeness (structural)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/visual_decision_summary.yml
+executable: scripts/check_visual_decision_summary.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/authoring/visual_decision_summary_completeness.yml + scripts/check_visual_decision_summary_completeness.py (Patch 42)
+  disposition: port_with_rewrite
+summary: >
+  Read-only structural guard for the full-course visual_decision_summary projection carried in the governed
+  run report (contract:run_report). It makes the express-build visual SKIP impossible to repeat silently: a
+  full_course / express run report with NO summary — or one omitting a scheduled week, dropping a decision or
+  rationale, or counting an eval:false SOURCE chunk as a rendered figure — is rejected. A week-slice run may
+  carry only the relevant week. It renders nothing and certifies nothing.
+severity_model:
+  block:                                # ERROR — gates the run report artifact, never release
+    - an authoring run report whose scope is NOT an explicit week-slice scope (a recognized full-course scope OR an unrecognized/mislabeled one) carrying no visual_decision_summary (or only a reference, no inline rows) — FAIL-CLOSED on scope
+    - a summary with zero decisions, a non-contiguous / missing scheduled week, or a declared count / totals tally that disagrees with the rows
+    - a row missing its visual_need_decision, or missing/placeholder rationale (not_needed included)
+    - a required/recommended row that names no asset, or that treats an eval:false SOURCE chunk as rendered visual evidence
+    - a per-row release_status that finalizes a human-reserved release decision
+  warn:
+    - an unrecognized authoring_run_scope (the summary is STILL required — fail-closed); lowest week number is not 1 (module offset); an unknown planned_status token
+  never_automated:
+    - visual quality, pedagogy, correctness, accessibility conformance, source legality, release
+limitations: >
+  STRUCTURAL completeness only. It never requires an optional visual or a rendered figure for every week, and
+  certifies no quality/correctness/accessibility/release. Self-tests over examples/authoring_fixtures/ (a
+  clean full-course summary -> 0; a missing week / missing rationale / eval:false-as-rendered -> rejected).

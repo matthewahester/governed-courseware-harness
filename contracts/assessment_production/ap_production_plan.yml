@@ -1,0 +1,89 @@
+# v3 record — Assessment Production artifact contract. NON-EXECUTABLE (PRIVATE AP run plan). AP is explicit +
+# private by construction; it CONSUMES the Authoring-owned public outline and produces none.
+id: contract:ap_production_plan
+kind: artifact_contract
+version: 0.1.0
+title: AP Production Plan
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/runbooks/assessment/assessment_production_private.yml (ap.plan; PRODUCE/HELD list) + contracts/assessment/assessment_blueprint.yml
+  disposition: port_with_rewrite
+summary: >
+  The PRIVATE Assessment-Production run plan: the PRODUCE list (cards to draft, with private output paths) and
+  the reason-coded HELD list (everything not produced), derived from the Authoring-owned public assessment
+  outline (consumed BY REFERENCE) and the selected cards. A named private-content access grant is required
+  only when this run actually reads named existing private material; a newly authored, key-free draft run
+  declares private_reads: [] and does not synthesize a grant. AP is explicitly invoked
+  (authorization: produce_private) and private by construction; nothing is produced without that authorization
+  (default posture is held). No item/key content lives in the plan.
+required_fields:
+  - plan_id                                # synthetic id (AP produced artifacts carry no canonical id)
+  - authorization                          # must be produce_private (AP is explicit-authorization-only)
+  - private_reads                          # explicit list of existing private paths read; [] means no existing private material was read
+  - access_grant_ref                       # CONDITIONAL: named private-content grant required only when private_reads is non-empty
+  - consumed_public_outline_ref            # the Authoring-owned public outline, BY REFERENCE (AP consumes, never owns)
+  - selected_cards                         # the card_ids in scope
+  - produce_list                           # card_ids to produce (each with a private output_path)
+  - held_list                              # [{card_ref, hold_reason}] — every non-produced card, reason-coded
+  - boundary_statement                     # private; off the render allow-list; no item/key content
+doctrine_sections:                         # OPTIONAL plan-level assessment-DOCTRINE declarations (Tranche 5E), each
+                                           # present WHEN its mode is declared; absent = legacy/back-compat skip.
+                                           # Ecology and cadence are PLANNED here, never inferred from generated drafts.
+  - assessment_ecology                     # {mode: full_course|unit|intentionally_light, course_length_weeks,
+                                           #   deep_practice_floor, homework_equivalent_count, consecutive_light_weeks_max,
+                                           #   per_artifact:[{card_ref, depth_level, assessment_role, produced_status, week}],
+                                           #   exam_support:[{exam_ref, supported_by_practice:[...]}], ecology_waivers:[{target, rationale}]}
+                                           #   -> control:assessment_ecology; check:ap_assessment_ecology (full_course ERROR, unit WARN)
+  - deep_practice_intensity                # {mode: full_course|unit|intentionally_light, intensity_waivers:[{target, rationale}],
+                                           #   recomputed:[{card_ref, authored_question_count, authored_code_task_count}]}
+                                           #   per-artifact intensity records live on the card -> control:assessment_deep_practice_intensity; check:ap_deep_practice_intensity
+  - assessment_slice_policy                # {mode: enforce|advisory|legacy, final_default, slice_reuse_waivers:[{target, disposition, rationale}],
+                                           #   public_prep_default, public_overlap_waivers:[{target, rationale}]}
+                                           #   per-member slice_inventory/slice_reuse live on the card -> control:assessment_slice_freshness; check:ap_slice_policy + check:ap_content_leakage
+  - assessment_delivery                    # PACKAGE-DEFAULT {delivery_mode, permitted_resources, response_medium,
+                                           #   nominal_duration_minutes, items_required, items_choice, per_item_estimate_minutes, time_buffer_minutes}
+                                           #   per-member overrides live on the card -> control:assessment_validity; check:ap_assessment_validity
+  - assessment_validity                    # {mode: required|optional|intentionally_absent, rationale}  (omitted mode normalizes to required;
+                                           #   optional/intentionally_absent REQUIRE a substantive rationale — a missing/placeholder rationale is a config ERROR)
+                                           #   -> control:assessment_validity; check:ap_assessment_validity
+accounting_rule: >
+  Every selected card appears on the produce_list OR the held_list (reason-coded) — a declared hold is complete
+  accounting; a card that is neither produced nor reason-coded held is a SILENT GAP and a failure. The public
+  outline stays Authoring-owned; a plan that reassigns its ownership to AP is rejected. The doctrine_sections are
+  plan-time DECLARATIONS reconciled against the produced members by their named checks; they authorize no
+  production and certify no validity/difficulty/correctness.
+private_read_rule: >
+  Reading existing private content is distinct from writing a private draft. The plan declares private_reads
+  explicitly. When that list is non-empty, access_grant_ref must name a human-granted
+  contract:private_content_access_grant covering every named path and purpose and records the grant-matched
+  private_root_identity and canonical private_root_fingerprint. When the list is empty, no
+  access grant is required or implied.
+checked_by: check:ap_package_structure
+also_checked_by:
+  - check:ap_access_grant
+  - check:ap_private_boundary
+  - check:ap_assessment_ecology
+  - check:ap_deep_practice_intensity
+  - check:ap_slice_policy
+  - check:ap_content_leakage
+  - check:ap_assessment_validity
+control_traces:
+  - control:assessment_before_lessons
+  - control:assessment_ecology
+  - control:assessment_deep_practice_intensity
+  - control:assessment_slice_freshness
+  - control:assessment_validity
+  - control:boundary_public_private_lms
+  - control:source_authority_classification
+private_public_boundary: >
+  PRIVATE planning artifact — off every public render/export surface, never under _site/. It references the
+  public outline + cards by id; it copies no item content, keys, rubrics, points, dates, secure variants, or
+  LMS mechanics.
+gate_effect: >
+  Planning + accounting only — it authorizes no production and certifies no validity/difficulty/correctness.
+  Structural completeness (explicit authorization, a resolvable grant, no silent gap) gates the artifact.
+human_reserved: the AP-private authorization decision; which cards/scope to produce; assessment security; release.
+limitations: >
+  EVIDENCE + PLANNING, not authority. It records the produce/held decision honestly; it grants nothing. Keys,
+  answers, rubrics, secure variants, delivery, and LMS mechanics are out of the AP core (Tranche 5C).

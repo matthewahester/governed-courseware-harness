@@ -1,0 +1,28 @@
+# v3 canonical control — pedagogy pattern (advisory). Worked examples & cognitive load.
+id: control:worked_examples_cognitive_load
+kind: pedagogy_pattern
+version: 0.1.0
+title: Worked Examples & Cognitive Load
+owner: authoring
+default_control_level: advisory        # never a release gate, never a readiness tier
+decision_authority: reviewer           # a reviewer judges the worked -> faded -> independent progression
+provenance:
+  v2_source: curriculum-agent-v2/controls/pedagogy/worked_examples_cognitive_load.yml
+  disposition: port_with_rewrite
+summary: >
+  Working memory is limited; instruction should minimize EXTRANEOUS load so capacity goes to building
+  schemas. For novices, studying worked examples is more efficient than unaided problem solving; support
+  should FADE as expertise grows (worked -> completion/faded -> independent practice). Integrate each step's
+  explanation with the equation/diagram it explains (avoid split attention); avoid duplicating the same
+  information across channels (redundancy).
+applies_when: early in a topic; novice-heavy audiences; derivation/proof/computation-heavy material.
+does_not_apply_when: >
+  expert learners (the expertise-reversal effect); not "always give the answer" — examples are paired with
+  and faded into practice.
+required_trace: >
+  on a computation/derivation page the worked -> faded -> independent-practice progression is visible with
+  each step's explanation adjacent to its equation/figure, plus a pedagogy-trace line in the run report.
+  Reviewer-judged; there is no dedicated automated check (advisory).
+limitations: >
+  Advisory only — effects are condition/expertise-dependent (expertise reversal). Figure/example presence is
+  supporting evidence, never proof of learning. Never a release gate.

@@ -1,0 +1,14 @@
+# SYNTHETIC bad fixture — INERT. AUDIT LOCK (post-review): a staged artifact uses the `member` key (the canonical
+# inventory key elsewhere in this tranche) to point at a PUBLIC render surface. The shared extractor must
+# recognize `member` so the public-surface gate still fires. Expected: BLOCK.
+schema_type: delivery_case
+bad_for: [delivery_preparation]
+expect_error_contains: "public/render/export surface"
+operation_grant: {operation: delivery_preparation, granted_by: "human (instructor)", authorization: produce_private}
+surface: private
+staging_root: "_state/delivery/w6"
+staged_artifacts:
+  - {member: "docs/public/leaked_exam.md", label: student_final}
+produced_artifacts: []
+manifest_inventory: []
+claims: {lms_published: false, released: false, lms_ready: false, human_accepted: false}

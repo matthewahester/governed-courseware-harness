@@ -1,0 +1,181 @@
+# Unit 4: Oscillations and Review
+
+::: {.callout-note}
+These notes belong to a synthetic demonstration course. An AI model wrote them, and every number and example in them is made up for teaching. No text is copied from a published book or website.
+:::
+
+## Where this unit starts
+
+A cart tied to a spring, pulled aside and let go, slides back and forth past its resting point again and again. A child on a swing, a guitar string, a car on its suspension after a bump, and the quartz crystal in a watch all do something similar. Each has a resting position, called equilibrium, and a force that pushes it back toward equilibrium whenever it is displaced. The result is an oscillation, a motion that repeats itself with a steady period. This unit studies the simplest and most important kind, simple harmonic motion, and then uses it to review the whole course, because an oscillating spring needs every tool we have built: graphs of motion, forces, and energy.
+
+### Why oscillations make a good last topic
+
+Oscillations look new, but almost nothing in them is. The restoring force is Hooke's law from Unit 3. The acceleration it causes is Newton's second law from Unit 2. The position, velocity and acceleration graphs are read exactly as in Unit 1. And the energy passes between kinetic and spring potential forms just as it did when a spring launched a block. Working through oscillations is therefore a way to practise the whole course on one system, which is how we will use the second half of this unit.
+
+## What you will be able to do
+
+By the end of this unit you should be able to:
+
+- describe simple harmonic motion with its amplitude, period and frequency, and read them from a position-time graph;
+- explain why a Hooke's-law restoring force produces simple harmonic motion, and compute the period of a mass on a spring;
+- compute the period of a simple pendulum for small swings, and say what it does and does not depend on;
+- follow the exchange between kinetic and potential energy during an oscillation, and use energy to find a maximum speed;
+- choose among kinematics, forces, energy and momentum to solve a problem that combines several of them.
+
+## Words we will use carefully
+
+- **Equilibrium** is the position where the net force on the object is zero; we measure displacement $x$ from it.
+- A **restoring force** always points back toward equilibrium. For an ideal spring it obeys **Hooke's law**, $F = -kx$, where the minus sign records that the force is opposite to the displacement.
+- **Simple harmonic motion** is the oscillation produced by a restoring force proportional to displacement.
+- The **amplitude** $A$ is the largest displacement from equilibrium.
+- The **period** $T$ is the time for one complete cycle, in seconds. The **frequency** $f = 1/T$ is the number of cycles per second, in hertz (Hz).
+- The **angular frequency** $\omega = 2\pi f = 2\pi / T$, in radians per second, is a convenient way to write the motion.
+
+## Simple harmonic motion
+
+### Why a spring produces it
+
+Pull a cart on a spring to a displacement $x$ and let go. The only horizontal force on it, ignoring friction, is the spring force $-kx$, so by the second law its acceleration is
+
+$$
+a = -\frac{k}{m}\,x .
+$$
+
+The acceleration is always toward equilibrium and grows with the distance from it. Far out, the cart is pulled back hard and slows quickly; near the middle, the pull is weak, but the cart is moving at its fastest and overshoots. On the far side the spring pushes instead of pulls, and the cycle repeats. The motion that satisfies this equation is a cosine wave in time,
+
+$$
+x(t) = A\cos(\omega t), \qquad \omega = \sqrt{\frac{k}{m}} ,
+$$
+
+for a cart released from rest at $x = A$. The period is therefore
+
+$$
+T = 2\pi\sqrt{\frac{m}{k}} .
+$$
+
+![Position against time for a 0.40 kg mass on a 25 N/m spring](../assets/figures/unit-04/spring-position-time.svg){fig-alt="A cosine curve of position against time for a 0.40 kg mass on a 25 N/m spring, amplitude 0.08 m, with one period of 0.795 s marked."}
+
+### What the period depends on
+
+The period formula holds two surprises. First, the amplitude does not appear. Pull the cart twice as far and it travels twice as far each cycle, but it also moves faster, and the two effects cancel exactly: the period stays the same. That is why oscillators make good clocks. Second, the mass does appear, unlike in free fall. A heavier cart on the same spring oscillates more slowly, because the spring's force on it is the same at each displacement but must accelerate more mass. A stiffer spring, with larger $k$, oscillates faster.
+
+### Reading velocity and acceleration from the graph
+
+The ideas of Unit 1 apply directly. The velocity is the slope of the position-time graph, so it is zero at the peaks and valleys, where the cart turns around, and largest as the curve crosses zero, where the cart passes through equilibrium. The acceleration is largest in size at the peaks and valleys, where the spring is stretched or compressed most, and zero at equilibrium. The largest speed is $v_{\max} = A\omega$ and the largest acceleration is $a_{\max} = A\omega^2$.
+
+## Energy in an oscillation
+
+### Kinetic and spring potential energy trade places
+
+With no friction, the cart and spring form a system whose mechanical energy stays constant. At the turning points the cart is momentarily at rest and all the energy is stored in the spring, $\tfrac12 k A^2$. At equilibrium the spring is at its natural length and all the energy is kinetic, $\tfrac12 m v_{\max}^2$. In between, the two share the total:
+
+$$
+\tfrac12 m v^2 + \tfrac12 k x^2 = \tfrac12 k A^2 .
+$$
+
+![Kinetic, spring potential and total energy over one period](../assets/figures/unit-04/spring-energy-exchange.svg){fig-alt="Over one period, spring potential energy and kinetic energy each swing between zero and 0.080 J out of step, while the total stays flat at 0.080 J."}
+
+Two features of the graph are worth noticing. The energy curves complete two cycles for every one cycle of the motion, because the cart passes through equilibrium twice and reaches a turning point twice in each period. And the two curves always add to the flat total, which is conservation of energy shown at every instant rather than only at the start and the end.
+
+### Using energy to find the speed anywhere
+
+The energy equation answers questions the cosine formula makes awkward. Suppose you want the cart's speed when it is halfway out, at $x = A/2$, and you do not care when it gets there. The spring then holds $\tfrac12 k (A/2)^2$, which is one quarter of the total, so the other three quarters is kinetic. The speed is therefore $\sqrt{3/4} \approx 0.87$ of the largest speed. Halfway out, the cart is still moving at almost nine tenths of its top speed. It spends most of its time near the ends of its swing, where it moves slowly, and passes quickly through the middle.
+
+This is the same reasoning you used in Unit 3 for a block launched by a spring, applied at every point of the motion instead of only at the start and the end. It is also a good check on any number you compute from the cosine formula: whatever position and speed you find, the kinetic and spring energies they imply must add to the total.
+
+### Real oscillations lose energy slowly
+
+A real cart on a real track loses a little energy in every cycle to friction and air drag. Its amplitude shrinks slowly, and the total-energy line slopes gently downward instead of staying flat. This is called damping. For light damping, the period barely changes; only the size of the swings does. You will see this directly in the second companion lab, where the total energy you compute from the data falls by a small amount over a few cycles.
+
+## The simple pendulum
+
+A small heavy bob on a light string of length $L$, pulled aside and released, swings back and forth. The force that brings it back is the part of its weight along its path, $mg\sin\theta$, pointing toward the lowest point.
+
+![A simple pendulum on a 1.50 m string and the forces on its bob](../assets/figures/unit-04/pendulum-forces.svg){fig-alt="A bob on a 1.50 m string displaced by a small angle, with tension along the string, weight straight down, and the component mg sin theta along the swing toward the middle; small-swing period 2.46 s."}
+
+For small swings, up to about 15°, $\sin\theta$ is very nearly proportional to the displacement along the arc, so the restoring force behaves like a spring force and the motion is simple harmonic, with period
+
+$$
+T = 2\pi\sqrt{\frac{L}{g}} .
+$$
+
+The mass of the bob has dropped out. A heavier bob feels a larger restoring force, but it also needs a larger force for the same acceleration, exactly the cancellation that makes all objects fall together in Unit 1. Only the length and the strength of gravity set the period.
+
+### When the small-swing rule stops working
+
+The pendulum formula rests on an approximation, and it is worth knowing where it breaks. For a swing of 10° the true period is longer than the formula's by less than one percent, which is smaller than most timing errors in a classroom. At 30° the difference is close to two percent, and at 60° it is about seven percent. For large swings the restoring force grows more slowly than the displacement, so the bob is pulled back less hard than a spring would pull it, and each cycle takes a little longer. A mass on an ideal spring has no such limit, because Hooke's law holds at every displacement the spring can safely reach.
+
+The practical lesson is the one that runs through the whole course: every formula comes with conditions. The constant-acceleration equations need constant acceleration, the friction rules need surfaces that behave simply, energy conservation without a thermal term needs no sliding friction, and the pendulum formula needs small swings. Before using a formula, say aloud the condition it needs and check that your problem meets it.
+
+## Worked example 1: a cart on a spring
+
+A 0.40 kg cart on a spring of constant 25 N/m is pulled 0.08 m from equilibrium and released. Find its period, its total energy, its largest speed, and its largest acceleration.
+
+**Angular frequency and period.** $\omega = \sqrt{k/m} = \sqrt{25/0.40} = \sqrt{62.5} = 7.91$ rad/s, so $T = 2\pi/\omega = 0.795$ s. The frequency is $1/0.795 = 1.26$ Hz.
+
+**Total energy.** At release all the energy is in the spring: $\tfrac12 k A^2 = \tfrac12 (25)(0.08)^2 = 0.080$ J.
+
+**Largest speed.** At equilibrium all of it is kinetic: $\tfrac12 (0.40) v_{\max}^2 = 0.080$, so $v_{\max} = \sqrt{0.40} = 0.632$ m/s. The formula $A\omega = 0.08 \times 7.91 = 0.632$ m/s agrees.
+
+**Largest acceleration.** At the turning points, $a_{\max} = kA/m = 25 \times 0.08/0.40 = 5.0$ m/s², or $A\omega^2 = 0.08 \times 62.5 = 5.0$ m/s².
+
+**Check.** The two figures above show this cart: the position graph has a period of 0.795 s and an amplitude of 0.08 m, and the energy graph has a total of 0.080 J.
+
+## Worked example 2: designing a pendulum
+
+What is the period of a pendulum 1.50 m long for small swings, and how long must a pendulum be to have a period of exactly 2.00 s?
+
+**Period.** $T = 2\pi\sqrt{1.50/9.8} = 2\pi \times 0.391 = 2.46$ s.
+
+**Length for a 2.00 s period.** Solve the formula for $L$: $L = g T^2/(4\pi^2) = 9.8 \times 4.00/39.5 = 0.993$ m.
+
+**Check.** The period grows with the square root of the length, so the shorter pendulum should have a shorter period, and it does. A 2.00 s pendulum ticks once per second at each end of its swing, which is why old pendulum clocks often had pendulums just under a metre long.
+
+### The same reasoning in a new setting: a block slides into a spring
+
+This example reviews the course in one problem. A 0.50 kg block is released from rest at the top of a frictionless ramp 0.45 m high. At the bottom it slides along a level, frictionless floor into a spring of constant 200 N/m, compresses it, and is pushed back. Find its speed at the bottom of the ramp, the largest compression of the spring, and how long the block stays in contact with the spring.
+
+**Ramp: energy.** $mgh = 0.50 \times 9.8 \times 0.45 = 2.21$ J becomes kinetic energy, so $v = \sqrt{2gh} = \sqrt{8.82} = 2.97$ m/s.
+
+**Spring: energy again.** At the largest compression the block stops and all 2.21 J is in the spring: $\tfrac12 (200) x^2 = 2.21$, so $x = 0.149$ m.
+
+**Contact time: oscillation.** While touching the spring, the block is a mass on a spring moving through half a cycle, from equilibrium out to the turning point and back. Half a period is $\pi\sqrt{m/k} = \pi\sqrt{0.50/200} = 0.157$ s, whatever the block's speed.
+
+What carried over from the spring cart is the energy exchange between kinetic and spring forms and the period formula. What is new is joining stages: energy on the ramp, energy into the spring, and simple harmonic motion for the timing.
+
+## Putting the course together
+
+### Choosing a method
+
+Every problem in this course can be started by asking what it wants and what it gives.
+
+- A position, velocity or time for motion with constant acceleration: the equations of Unit 1, with a sketch of the velocity-time graph.
+- An acceleration or a force at one moment: a free-body diagram and Newton's second law from Unit 2.
+- A speed related to a height, a stretch or a distance, with no time involved: energy from Unit 3, with a thermal term if anything slides with friction.
+- A collision, or a force over a short time: momentum and impulse from Unit 3.
+- Anything that repeats: simple harmonic motion from this unit, built on Hooke's law and energy.
+
+### A review strategy
+
+For review, take one worked example from each unit and solve it a second way. Find the sled's speed with forces and kinematics instead of energy; find the ramp block's acceleration in Unit 2 with energy over a measured distance. When two methods agree, you understand both. When they disagree, the disagreement shows you exactly where a sign, a component or a missing force went wrong.
+
+## The misreading to avoid
+
+The commonest misreading in this unit is that a bigger swing takes longer. It seems natural, since a bigger swing covers more distance. But the object also moves faster on a bigger swing, and for simple harmonic motion the two effects cancel: the period does not depend on the amplitude. A related misreading carries the pendulum rule over to springs, or the other way round. A heavier bob does not change a pendulum's period, but a heavier cart on the same spring does oscillate more slowly. The difference is that gravity's restoring pull on the bob grows with its mass, while a spring's pull does not.
+
+## Try it yourself
+
+1. Find the period of a 0.50 kg mass on a spring of constant 18 N/m.
+2. What would the period of a 1.0 m pendulum be on the Moon, where $g$ is about 1.6 m/s²?
+3. The amplitude of a mass-spring oscillator is doubled. What happens to its total energy, its largest speed, and its period?
+4. A 0.20 kg mass oscillates on a spring with amplitude 0.05 m and largest speed 0.50 m/s. Find the angular frequency and the spring constant.
+
+To check your work: the period is about 1.05 s; the Moon pendulum's period is about 5.0 s; the energy becomes four times as large, the largest speed doubles and the period is unchanged; and $\omega = 10$ rad/s, so $k = m\omega^2 = 20$ N/m.
+
+## Where to read more
+
+This course has no required textbook: these notes are the reading. For review, the earlier units are the place to go back to: the [Unit 1 notes](unit-01.qmd) for graphs of motion, the [Unit 2 notes](unit-02.qmd) for free-body diagrams, and the [Unit 3 notes](unit-03.qmd) for energy and momentum. The companion lab for Unit 3 uses an oscillating cart, and it is a good review exercise for this unit too.
+
+## Where this goes next
+
+This is the last unit of the course. [Lab 2: Spring Stretch and Energy Conservation](../labs/unit-03.qmd) lets you see the energy exchange of this unit in data, including the slow loss that damping causes. For review, work back through the worked examples of each unit in turn, starting from the [course home](../index.qmd), which lists every unit and lab.

@@ -1,0 +1,16 @@
+# The NAMED private-content ACCESS GRANT for ap_polish_proof_2 (see migration/proof-2-authorization.md).
+# read != write: this grants READ of the named synthetic material; it is NEVER inferred from the produce_private
+# WRITE authorization. It names the material by reference and copies no content. Validated by check:ap_access_grant.
+grant_id: grant:ap_polish_proof_2
+named_material:
+  - path: examples/polish_proofs/ap_polish_proof_2/input/assessment_review.pre.tex
+    role: private_assessment_review_draft
+    status: existing_synthetic_key_free
+purpose: >
+  Read the clearly-marked synthetic, key-free private assessment-review draft in order to inspect and repair one
+  bounded PDF-layout defect (an unguarded response block whose label may separate from its response area) under
+  the ap_polish_proof_2 pilot. Read-only inspection + a bounded layout repair; no key, solution, or scored value.
+read_permission: granted
+scope: ap_polish_proof_2 synthetic proof only
+granted_by: Matt (ap_polish_proof_2 authorization 2026-07-16)
+boundary_statement: private; synthetic + key-free; off every public render / export allow-list

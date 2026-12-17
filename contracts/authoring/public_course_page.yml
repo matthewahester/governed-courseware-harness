@@ -1,0 +1,50 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (public student-facing page).
+id: contract:public_course_page
+kind: artifact_contract
+version: 0.1.0
+title: Public Course Page
+owner: authoring
+target_surface: public
+provenance:
+  v2_source: curriculum-agent-v2/contracts/authoring/public_course_page.yml
+  disposition: port_with_rewrite
+summary: >
+  The PUBLIC student-facing course page (note / lab-as-material / resource). It carries the required page
+  anatomy, its source basis + provenance, live-text mathematics/code, and the public/private boundary. Every
+  meaning-bearing visual carries a nonvisual equivalent as evidence (not a conformance claim). It leads with a
+  worked example for novices. A public candidate, promoted only on a human decision.
+required_inputs:
+  - contract:week_plan
+  - contract:visual_plan          # where a visual is produced
+anatomy_profile: resolver-selected public template_profile:page_anatomy
+  # The selected runbook slot pins one canonical page-anatomy profile. The
+  # smaller public-course page and the wholly synthetic rich-course anatomy
+  # are ordinary selectable profiles, never parallel profile systems.
+required_fields:
+  - sections                      # the heading anatomy — must cover the reused page-anatomy profile's required sections
+  - worked_or_example_case        # leads with a worked example (control:worked_examples)
+  - source_pointer                # section titles only
+  - provenance                    # per public component: {source_basis, license_note, adaptation_level, provenance_owner, public_private}
+  - math_rendering                # live-text (MathML), never an equation image
+  - code_rendering                # live-text, never a code screenshot
+  - visuals                       # each: {visual_id, meaning_bearing, nonvisual_alternative, evidence}
+  - public_private_boundary_note  # the LMS is authoritative for graded specifics
+  - next_week_bridge
+checked_by: check:public_page_structure
+also_checked_by:
+  - check:template_conformance    # anatomy conformance of a rendered .qmd against the reused page-anatomy profile
+  - check:public_boundary_scan    # no private/LMS/assessment content on the public page
+  - check:accessibility_static_lint
+  - check:week_visual_links       # source-text reconciliation vs the visual plan (warn-only)
+private_public_boundary: >
+  PUBLIC surface. No graded prompts, keys, rubrics, point values, due dates, submission contracts, secure
+  variants, bank content, or LMS mechanics — those stay private/LMS. Nothing private on the render allow-list.
+  Assessment is described by shape only; the LMS is authoritative.
+gate_effect: >
+  Structural completeness gates the ARTIFACT (missing anatomy, missing source basis, an image-only math/code,
+  a meaning-bearing visual with no nonvisual equivalent). A boundary leak blocks public promotion. Visual
+  reconciliation (source_without_output, interpretation-near-visual, plan/page id drift) is warn-only.
+human_reserved: rendered accessibility conformance; source license confirmation; the public-release decision.
+limitations: >
+  Structural + source + boundary evidence only. A clean lint / successful render / alt-text presence is
+  evidence, never accessibility certification; the rendered human + assistive-tech review stays human-reserved.

@@ -1,0 +1,44 @@
+# v3 record — verification artifact contract. NON-EXECUTABLE (PRIVATE rubric/scoring candidate).
+id: contract:rubric_candidate
+kind: artifact_contract
+version: 0.1.0
+title: Rubric / Scoring Candidate (private)
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2 rubric/scoring concept (separately authorized; docs/33) — key/rubric separation
+  disposition: port_with_rewrite
+summary: >
+  A PRIVATE rubric/scoring candidate under a named rubric_scoring operation grant. It carries CRITERIA and
+  SCORING STRUCTURE (points, thresholds) ONLY — it does NOT carry answer assertions or verification links (those
+  are a key candidate). Verification EVIDENCE does not establish rubric quality or pedagogical acceptance;
+  rubric acceptance is HUMAN-RESERVED. It contains synthetic values only.
+required_fields:
+  - candidate_id                       # synthetic id
+  - target_ref                         # {target_id, path, role, status} — a private path only
+  - operation_grant_ref                # the named RUBRIC_SCORING operation grant this candidate is authored under
+  - criteria                           # list of {criterion, descriptor} (scoring structure)
+  - scoring                            # {points, thresholds} — point values / scoring thresholds (synthetic)
+  - acceptance_status                  # ready_for_human_review | human_accepted | blocked (HUMAN-RESERVED; never passed_automated)
+  - boundary_statement                 # private; off every public render/export surface
+separation_rule: >
+  a rubric candidate carries criteria + scoring ONLY; it must NOT carry answer assertions or claim a
+  verification record establishes rubric quality/acceptance. Rubric criteria, point values, and scoring
+  thresholds require the rubric_scoring operation grant. Rubric acceptance is human-reserved (never
+  passed_automated), and verification evidence is not pedagogical/rubric acceptance.
+checked_by: check:rubric_key_separation
+also_checked_by:
+  - check:ap_operation_grant
+control_traces:
+  - control:verification_record_key_audit_trail
+  - control:boundary_public_private_lms
+private_public_boundary: >
+  PRIVATE — off every public render/export surface, never under _site/. Real rubric/scoring content stays
+  AP-private + explicitly authorized.
+gate_effect: >
+  A rubric candidate is structurally well-formed only when authored under a rubric grant and separated from key
+  assertions; acceptance is human-reserved. It certifies no pedagogy, rubric quality, or correctness.
+human_reserved: rubric acceptance (human_accepted); pedagogical fitness; release.
+limitations: >
+  EVIDENCE + a candidate, not authority. Rubric quality and acceptance are human-reserved; a verification
+  result never establishes them. Rubric/scoring requires a named grant.

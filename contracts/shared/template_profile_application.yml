@@ -1,0 +1,55 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape).
+id: contract:template_profile_application
+kind: artifact_contract
+version: 0.1.0
+title: Template-profile application evidence
+owner: shared
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Private, durable evidence that an executor materially consumed one or more resolver-pinned
+  template profiles. It cross-references the resolved run plan and records each exact canonical pin,
+  profile-file digest, named profile fields actually consumed, and the bounded output paths those
+  fields shaped. It is evidence of bounded materialization only; it grants no authority and certifies
+  no correctness, pedagogy, accessibility, source rights, security, delivery, LMS readiness, or release.
+schema_type: template_profile_application
+required_top_fields:
+  - schema_type
+  - operation
+  - runbook_ref
+  - resolved_plan_ref
+  - template_profiles
+required_fields_per_template_profile:
+  - ref
+  - resolved_version
+  - canonical_path
+  - profile_sha256
+  - template_kind
+  - surface
+  - consumed_fields
+  - output_paths
+required_fields_per_consumed_field:
+  - profile_field
+  - value
+  - output_paths
+binding_rule: >
+  A vertical-specific consumer MUST verify that each entry exactly matches a template profile pinned
+  in its persisted resolved run plan, that the canonical file still has the recorded digest, and that
+  every named output path is materially shaped by the recorded consumed field. A resolver selection
+  without a profile-application record is not proof of consumption.
+scope_rule: >
+  Only artifact-shape fields may appear in consumed_fields. Authority, boundary, release, correctness,
+  source, security, control, authorization, private-content, assessment-projection, delivery, and LMS
+  fields remain governed by canonical controls/policy/closed readers and are never layout customization
+  inputs. A vertical may impose a stricter allow-list for its supported profile grammar.
+path_rule: >
+  canonical_path must be a canonical record below template_profiles/. Output paths and resolved_plan_ref
+  are bounded relative references; no absolute path, traversal, course-source escape, or publication/LMS
+  destination is implied by this evidence.
+checked_by: check:template_profile_application
+limitations: >
+  Structural traceability only. The generic check validates record shape and protected-field posture;
+  each executor/checker remains responsible for exact plan/profile/output reconciliation.

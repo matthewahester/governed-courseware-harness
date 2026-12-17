@@ -1,0 +1,28 @@
+# SYNTHETIC BAD derived course model — a PROVISIONAL model (charter not human-confirmed) that self-unblocks
+# and self-authorizes production. The checker MUST reject: a derived _state record may never raise
+# authorization (production stays blocked until a human confirms the charter; state does not self-escalate).
+schema_type: derived_course_model
+fixture_kind: bad
+course: "EXMP 200"
+subordinate_to_charter: true
+human_confirmed_authority_status: provisional
+outcomes:
+  - {id: OUT_1, statement_ref: "<outcome_1_ref>"}
+grading_categories_and_weights:
+  weights_complete: true
+  categories:
+    - {name: problem_sets, weight: 60}
+    - {name: final_exam, weight: 40}
+outcome_assessment_alignment:
+  - {outcome_id: OUT_1, assessment_families: [problem_set]}
+boundary_explicit:
+  public: [syllabus_stub]
+  private: [keys]
+  lms: [graded_submission]
+explicit_unknowns: []
+open_decisions: []
+contradiction_resolution: none
+production_gate:
+  status: open                            # BAD: provisional charter -> production_gate must be blocked
+  reason: "(bad fixture) self-unblocked"
+production_authorized: true               # BAD: a provisional derived record may not self-authorize production

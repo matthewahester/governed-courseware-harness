@@ -1,0 +1,132 @@
+# v3 record — active runbook (whole-package Release Review: gather + reconcile evidence).
+id: runbook:review:release_review
+kind: runbook
+version: 0.1.0
+title: Prepare a whole-package release review (evidence + checklist; releases nothing)
+owner: shared
+runnable: true
+lifecycle: active
+execution_classification: operator_guided
+run_attributes:
+  purpose: review                  # a read-only verification/audit phase (vocabulary.md)
+  lane: none                       # LANE-LESS — Release Review is not a production lane; it owns no course/assessment domain
+  authorization: draft             # prepares DRAFT release evidence privately; release is NOT a run authorization (human-reserved)
+  target_surface: private          # writes only PRIVATE evidence, findings, state, and reports
+provenance:
+  v2_source: curriculum-agent-v2/runbooks/shared/release_review.yml (lane shared -> v3 lane-less review phase; no shared production lane, no release owner domain)
+  disposition: port_with_rewrite
+summary: >
+  Under a review (lane-less) phase, identify the package under review (contract:release_review_evidence_bundle,
+  by path/role/status), gather the lanes' run reports + gate status + decisions + boundary/source/accessibility
+  evidence (READ-ONLY, by path), and reconcile them into a QA report, accessibility report, and release checklist
+  over the SINGLE release bar. Automated structural evidence, reviewer findings, and human-reserved decisions
+  stay in DISTINCT streams; a clean automated suite moves a human-reserved gate only to ready_for_human_review,
+  never passed_by_human. The final release decision rides a human_decision_trace (decision_maker + scope + date),
+  which automation may never fabricate. Then write the honest run report and STOP. All private evidence paths
+  must be explicitly declared; this run never creates a public, deployed, or LMS artifact.
+entry_conditions:
+  - a completed, reviewed package identified BY REFERENCE (Build site + optional accepted AP/delivery/student-final/private-review evidence)
+  - the lanes' run reports + gate status + decisions available READ-ONLY, by path (EVIDENCE only; no private content inspected)
+  - boundary / source-license / accessibility statuses available as evidence, by path
+  - contract:selected_control_set is assembled
+required_inputs:
+  - contract:release_review_evidence_bundle        # identifies the package under review (by path/role/status; reference-only)
+  - contract:selected_control_set
+governed_by:
+  - control:release_human_authority
+  - control:boundary_public_private_lms
+  - control:source_authority_classification
+  - control:accessibility_rendered_review
+  - policy:narrative_charter_wins
+produces:
+  - contract:release_review_evidence_bundle
+  - contract:qa_report
+  - contract:accessibility_report
+  - contract:release_checklist
+  - contract:human_decision_trace
+  - contract:selected_control_set
+  - contract:run_report
+checks:
+  - check:release_review_evidence_bundle
+  - check:qa_report_structure
+  - check:accessibility_report_structure
+  - check:accessibility_static_lint
+  - check:release_checklist_structure
+  - check:release_gate_status_consistency
+  - check:trace_evidence_structure
+  - check:public_boundary_scan
+  - check:run_resolution
+  - check:run_report_structure
+steps:
+  - id: rr.identify
+    description: >
+      Identify the package under review — the Build site + any accepted AP/delivery/student-final/private-review
+      artifacts — BY PATH / ROLE / STATUS + permitted metadata only. Nothing is inspected; nothing is published;
+      no artifact is referenced as public or placed on a public/export surface; a delivery/student-final/LMS-
+      staging record is EVIDENCE, never publication.
+    produces: [contract:release_review_evidence_bundle]
+    output_path: _state/release/evidence_bundle.yml
+    checks: [check:release_review_evidence_bundle, check:public_boundary_scan]
+    stop_conditions:
+      - an AP/private artifact referenced as public or on a public/render/export surface; private-content inspection inferred from review authority
+      - a delivery/student-final/LMS-staging record treated as LMS publication; a claim of a production lane or artifact ownership
+  - id: rr.qa_rollup
+    description: >
+      Produce the release-bar QA report + accessibility report — every required evidence family in a SEPARATE
+      stream (boundary, source provenance/public-use, structural/render, math/stat correctness reviewer, pedagogy
+      reviewer, accessibility evidence + assistive-tech, assessment security where private/LMS, unresolved
+      issues/warnings/holds/deferred). EVIDENCE only: no gate is satisfied; static lint / render / PDF layout /
+      alt-text presence is never accessibility conformance; source legality is never inferred from citation/
+      availability/unknown-license; correctness is never inferred from render/lint/generation/reproduction;
+      verification evidence is never pedagogical/rubric acceptance.
+    produces: [contract:qa_report, contract:accessibility_report]
+    output_path: _state/release/qa_report.yml
+    checks: [check:qa_report_structure, check:accessibility_report_structure, check:accessibility_static_lint]
+    stop_conditions:
+      - a required evidence family omitted; collapsing automated evidence / reviewer findings / human-reserved decisions into one stream
+      - accessibility conformance claimed from lint/render/PDF/alt; a human-reserved verdict inferred from automated evidence
+  - id: rr.checklist
+    description: >
+      Assemble the release checklist over the SINGLE release bar — every gate + evidence source + the automated /
+      reviewer / human-reserved status kept distinct + a final-release-decision that rides a human_decision_trace
+      automation cannot set. Surface every blocker/hold/warning/deferred item; hide none. NO self-release; the
+      checklist STAGES the decision for a human.
+    produces: [contract:release_checklist, contract:human_decision_trace]
+    output_path: _state/release/release_checklist.yml
+    checks: [check:release_checklist_structure, check:release_gate_status_consistency, check:trace_evidence_structure]
+    stop_conditions:
+      - a passed_automated on a human-reserved gate (release / accessibility conformance / correctness / source legality)
+      - a final release decision set by automation / state / a report / a check result / a profile / a delivery record / a prior output
+      - a hidden blocker/hold/warning/deferred item; release claimed without a valid human_decision_trace (decision_maker + scope + date)
+  - id: rr.resolve
+    description: resolve the selected controls/contracts/checks via the bounded resolver.
+    produces: [contract:selected_control_set]
+    output_path: _state/selected_control_set.yml
+    checks: [check:run_resolution]
+  - id: rr.report
+    description: >
+      Write the honest run report — every gate's typed status (single owner), what is human-reserved and still
+      pending (the four sign-offs + the final release decision), and an honest readiness label. A draft is NEVER
+      release-ready; no release/promotion/deploy occurred. Then STOP for human review.
+    produces: [contract:run_report]
+    output_path: _state/run_reports/release_review.md
+    checks: [check:run_report_structure]
+    stop_conditions:
+      - claiming a release / promotion / deploy / publish / seal occurred (none does); reporting a draft as release-ready
+      - claiming passed_automated for a human-reserved gate; leaking _state paths or gate-BLOCKED prose to a public surface
+stop_conditions:
+  - performing any release / promotion / deploy / publish / seal / LMS write (human-reserved; the run only prepares + stages)
+  - claiming a production lane or artifact ownership; the review runbook claiming publish/deploy/LMS-write capability
+  - a passed_automated on any human-reserved gate; a final release decision fabricated by state/automation/reports/checks/profiles/delivery/prior-outputs
+  - a QA report omitting a required evidence family; accessibility conformance claimed from lint/render/PDF/alt; accessibility complete without human + assistive-technology evidence
+  - source legality inferred from citation/availability/unknown-license; correctness inferred from render/lint/generation/reproduction; verification evidence treated as pedagogical/rubric acceptance
+  - a checklist hiding an unresolved blocker/hold/warning/deferred item; disagreement among QA report / accessibility report / checklist / human-decision trace / run report / gate status
+  - an AP/private artifact referenced as public or on a public/export surface; private-content inspection inferred from review authority; delivery/student-final treated as LMS publication
+human_reserved:
+  - the four sign-offs — pedagogy; math/stat correctness; source legality/IP + public-use; accessibility conformance (human + assistive-technology review)
+  - an ambiguous public/private/LMS or assessment-security decision; the final release decision (passed_by_human with decision_maker + scope + date)
+forbidden_actions:
+  - performing any release / promotion / deploy / publish / seal / LMS write (human-reserved; the run only prepares + stages)
+  - editing course content / producing Assessment Production / rendering / exporting / staging / committing / inspecting private item/key/rubric/secure/LMS/student content
+  - claiming passed_automated for any human-reserved gate; setting or inheriting the final release decision from automation/state/reports/checks/profiles/delivery/prior-outputs
+  - claiming a production lane or artifact ownership; self-escalating the run's authorization; reporting a draft as release-ready

@@ -1,0 +1,12 @@
+# SYNTHETIC bad fixture — INERT. A release control declaring decision_authority: automated — a
+# human-reserved-by-nature control may never be automated. Expected: BLOCK.
+schema_type: control_model_case
+bad_for: [control_model]
+expect_error_contains: "may never be automated"
+id: control:synthetic_auto_release
+kind: release_control
+version: 0.1.0
+default_control_level: blocking_gate
+decision_authority: automated
+provenance:
+  v3_native: true

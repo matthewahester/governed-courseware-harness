@@ -1,0 +1,122 @@
+# SYNTHETIC Assessment Draft fixture -- wholly invented, key-free, no real course content.
+#
+# HISTORICAL RESOLVED-PLAN TEMPLATE. This is the v0.1 resolved-plan SHAPE exactly as the committed
+# base kernel (d20574b) emitted it when resolving plan.problem_set.clean.yml against the immutable
+# 2026-08-10 standing-default epoch -- BEFORE the response-location vocabulary existed. Its
+# response block therefore carries NO location / location_resolution field.
+#
+# It is a TEMPLATE, not a byte-frozen artifact: exactly two fields -- the profile record_sha256
+# digests under document_structure and pdf_appearance -- are replaced by the explicit placeholder
+# below and are completed at test time from the currently resolved canonical v0.1 profile records,
+# byte-for-byte the derivation the v0.1 resolver performed. They are environment-dependent (those
+# two profile records carry no explicit line-ending policy, and their working-tree bytes are what
+# every real plan measured, including a real standing approval outside this repository), so
+# freezing them as raw hex would demand an eol repin that renormalizes the records and voids that
+# approval's recorded digests.
+#
+# What holds on EVERY checkout, and is asserted by the historical-compatibility regression: the
+# completed plan validates as a resolved plan; re-resolving it reproduces it canonically
+# unchanged, digest included (the material-drift measurement); response.location is never written
+# into it; and its produce / revise / rerender lifecycle continues under one unchanged approval.
+# On a checkout whose profile bytes match the CRLF generation environment, the completed plan's
+# canonical digest equals the digest originally recorded at generation
+# (a59a6ed0c833cb4dcd999afd8693fdb0dae150e94d93f204f30adeffcf496166); that value is emitted as a
+# NOTE only and never decides pass or fail, because it is machine-environment evidence, not
+# portable evidence. The target_root is fictional and never created; lifecycle tests re-target a
+# copy (which is a NEW plan identity) before producing anything.
+schema_type: assessment_draft_plan
+plan_id: adp-synthetic-unit2-practice
+kernel_version: 0.1.0
+course:
+  title: Introductory Statistics (synthetic)
+  label: STAT 20100
+  term: Fall 2026
+public_sources:
+- source_id: syllabus
+  title: Synthetic course outline
+  role: coverage_basis
+  access: local_file
+  path: course_sources/syllabus.md
+  sha256: b0a9749492cd5a21357cd49d3616b026f704dd41d0a495874732eb11aa8da67c
+  verification: byte_bound
+- source_id: unit-notes
+  title: Synthetic public unit notes
+  role: outcome_basis
+  access: local_manifest
+  manifest_path: course_sources/unit-notes.manifest.yml
+  manifest_sha256: 6d6ade542c40d1b17bf34af805f16d92dce453cc96a53d4fde84aa1e55eaf2a3
+  verification: byte_bound
+- source_id: department-page
+  title: Synthetic department course page
+  role: topic_reference
+  access: public_url_reference
+  url: https://example.edu/synthetic/stat-20100
+  verification: unverified_reference
+assessment:
+  family: problem_set
+  title: Unit 2 Practice Set
+  purpose: Ordinary synthetic practice over one unit of descriptive work.
+coverage:
+  units:
+  - Unit 2
+  topics:
+  - Center and spread
+  - Displays
+  - Association
+  outcomes:
+  - Compute and interpret summary measures.
+  - Read ordinary statistical displays.
+  - Reason from a scatterplot without fitting anything.
+expectations:
+  student_time_minutes: 50
+  item_count: 6
+  item_types:
+  - short_answer
+  - multi_part
+  - computation
+balance:
+  interpretation: moderate
+  computation: heavy
+  visual_reasoning: moderate
+  explanation: moderate
+  transfer: light
+allowed_resources:
+- Calculator
+response:
+  medium: on_paper
+  response_space_policy: per_item
+  response_space_resolution: standing_default
+adjustments: []
+target_root: D:/synthetic-assessment-draft-home/problem_set
+ceiling:
+  draft_only: true
+  no_publication: true
+  no_lms: true
+  no_release: true
+  no_answer_material: true
+unresolved_assumptions: []
+unresolved_blockers: []
+document_structure:
+  profile: template_profile:assessment_document_anatomy_problem_set
+  version: 0.1.0
+  resolution: standing_default
+  record_sha256: derived-at-test-time-from-the-canonical-record
+pdf_appearance:
+  profile: template_profile:assessment_pdf_style_course_handout_standard
+  version: 0.1.0
+  resolution: standing_default
+  record_sha256: derived-at-test-time-from-the-canonical-record
+structure_description: 'a homework-style problem set: a Name and Date line, a short Instructions block,
+  plainly numbered questions with lettered parts where needed, and open working room after every question'
+appearance_description: 'a restrained black-and-white course handout: Times type at twelve points on US
+  Letter paper with one-inch margins, a centered title, a clean Name and Date line where the assessment
+  uses one, a short bold Instructions heading, plainly numbered questions, well-spaced tables and mathematics,
+  a centered page number, and a small draft note in the footer'
+spacing_description: generous room between questions so students work directly on the page
+resolution:
+  standing_defaults_source: decisions/assessment_production/assessment_draft_default_epoch.2026-08-10.yml
+  decision_record_sha256: 29eb86c0c3e8ba4a0d880f21ec6112685c550999b018d6a7a812f1061840290b
+  family_pairing: standing_default
+  appearance_selection: standing_default
+  note: standing defaults are versioned; this plan re-measures the exact epoch record it resolved from,
+    so repointing the selector can never invalidate this approval

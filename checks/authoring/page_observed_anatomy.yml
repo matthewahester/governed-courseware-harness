@@ -1,0 +1,69 @@
+id: check:page_observed_anatomy
+kind: check
+version: 0.1.0
+title: Observed page anatomy, extent, worked examples, practice, and learning outcomes
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/page_observed_anatomy.yml
+executable: scripts/check_page_observed_anatomy.py
+provenance:
+  v2_source: >
+    curriculum-agent-v2/templates/authoring/page_standards/week_contract.yml required_sections and
+    expected_depth, plus scripts/check_week_plan_structure.py's requirement that `learning_outcomes` carry
+    CONTENT rather than merely be present.
+  disposition: port_with_rewrite
+  artifact_evidence: migration/v2-course-quality-model.2026-07-29.yml
+  restores: >
+    migration/v2-v3-enforcement-comparison.2026-07-29.yml rows
+    `week_plan_learning_outcomes_weakened` (WEAKENED) and `minimum_instructional_extent_not_carried`
+    (DELIBERATELY_DEFERRED — now carried as an OBSERVED, advisory measure rather than as a numeric gate).
+summary: >
+  Reconciles a course page's instructional structure, as INDEPENDENTLY OBSERVED from the artifact's own bytes
+  by scripts/_artifact_observation.py, against the expectations resolved from the selected control-profile
+  composition. Reports six properties, each with its own gate_status disposition and an evidence reference:
+  page anatomy (every required profile role bound to a real heading), instructional extent, worked examples,
+  practice, learning outcomes (including the declared-versus-observed reconciliation), and cross-week
+  consistency. The observed side is derived from the artifact only; an authoring request may establish intent
+  but can no longer establish that the page contains it.
+posture_model: >
+  Posture comes from the control-profile composition, not from this checker. A `structural` expectation the
+  artifact misses is recorded `blocked`; an `advisory` one is recorded `warning`. An expectation the
+  composition does not supply is recorded `not_started` WITH its reason — never defaulted to a code-side
+  constant, and never rounded up into a pass.
+unratified_profile_posture: >
+  ADDED 2026-07-30. Every property whose evidence comes from the anatomy profile's ROLE BINDINGS —
+  page_anatomy, worked_examples, practice, learning_outcomes, cross_week_consistency — is reported at ADVISORY
+  posture while the selected anatomy profile is not `lifecycle: active`. The row carries
+  `posture_downgraded_because_profile_unratified: true` and the reason; the finding TEXT is preserved exactly,
+  so the evidence a reviewer sees is identical and only its authority to stop a run changes.
+  control_profile:authoring_weekly_course_page and the weekly-note anatomy profile both already STATED this
+  behaviour and nothing implemented it: preflighting the published, taught, human-reviewed intro-stats Week 5
+  against the default returned four BLOCKING findings, including "0 worked examples" on a page whose fifth
+  section is headed "A worked example: meat consumption and life expectancy" — a label the unratified
+  profile's vocabulary does not contain. A standard nobody has approved may not reject a course that already
+  exists, and a label vocabulary nobody has approved may not define a missing beat. Ratifying the profile is a
+  human act recorded outside it, and it is what turns these findings blocking.
+severity_model:
+  block:
+    - a role the selected anatomy profile marks `required` is absent from the artifact
+    - no worked-example instance is observed where the composition requires one
+    - no independent practice is observed where the composition requires it
+    - no learning outcomes are observed on the artifact where the composition requires them
+    - the declared outcome list promises more capabilities than the artifact states
+  warning:
+    - observed instructional extent below an advisory profile expectation
+    - worked-example or practice or outcome COUNTS below an advisory target
+    - a heading matching two roles, which is reported and never silently assigned
+  not_started:
+    - the composition supplies no expectation for a property, so it was measured but not compared
+    - the anatomy profile's variant could not be resolved for this artifact
+  not_applicable:
+    - cross-week consistency when only one artifact was observed
+limitations: >
+  Structural and quantitative observation only. It certifies no pedagogy, no mathematical or statistical
+  correctness, no accessibility conformance, no source legality, and no release readiness. It counts
+  enumerated outcome and practice items; it does not judge whether an outcome is well written or whether a
+  worked example teaches, both of which stay reviewer-owned (OPERATING_RULES.md sections 8-9). Cross-week
+  consistency is observable only over a corpus and is reported `not_applicable` for a single page.

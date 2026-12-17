@@ -1,0 +1,45 @@
+# SYNTHETIC fixture for check:polish_repair_closure. Describes no real course and governs nothing.
+# EDITED after it was recorded: the episode_digest no longer recomputes
+artifact_root_id: synthetic_course
+basis:
+  handoff_digest: e5831497834bd3c6e0165cd01bc6dfa3aa0112bed63eef72eb4aa49ad5424e4c
+  live_postimage_sha256: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  live_target: pages/p.qmd
+  profile_ref: template_profile:synthetic_family
+  profile_version: 0.1.0
+  repair_batch_ref: syn-batch
+date: '2026-07-19'
+episode_digest: 61739bb1ec9ab003ad51d38c14d57089afbe0acb44c105fb7635c083283b6911
+episode_seq: 0
+limitations: Evidence of ONE recheck dispatch against ONE stated basis. It certifies nothing, and it is superseded — never deleted — by a later applicable episode.
+prev_episode_digest: null
+protocol_version: 0.2.0
+receipts:
+- artifact_root_id: synthetic_course
+  check_id: check:live_artifact_intact
+  check_impl: _chk_live_intact
+  check_version: 0.1.0
+  checked_live_artifact: true
+  date: '2026-07-19'
+  detail: ok
+  executed: true
+  expected_output_sha256: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  handoff_digest: e5831497834bd3c6e0165cd01bc6dfa3aa0112bed63eef72eb4aa49ad5424e4c
+  limitations: Evidence that a named check ran and what it observed. It certifies nothing.
+  live_postimage_sha256: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+  live_target: pages/p.qmd
+  profile_ref: template_profile:synthetic_family
+  profile_version: 0.1.0
+  protocol_version: 0.2.0
+  receipt_digest: db2447f04ef73cdabc9c9e8037bd60ad1fb3ec13156ac8a8d2fbc89f40191d32
+  repair_batch_ref: syn-batch
+  repair_operation_id: syn_repair_01
+  result: failed
+  schema_type: polish_recheck_receipt
+  source_finding_ref: SYN-1
+  source_operation_id: syn_inspect_01
+repair_operation_id: syn_repair_01
+required_checks:
+- check:live_artifact_intact
+schema_type: polish_recheck_episode
+source_finding_ref: SYN-1

@@ -1,0 +1,21 @@
+# SYNTHETIC Assessment Draft fixture - wholly invented, key-free, no real course content.
+schema_type: assessment_draft_semantic_renderer_case
+semantic_renderer:
+  engine: lualatex_tagged
+  contract_version: 0.1.0
+  document_language: en-US
+  math_setup: mathml_se
+  toolchain:
+    identity: texlive-2026-assessment-tagging-v01
+    executables:
+    - role: engine
+      relative_path: bin/windows/lualatex.exe
+      sha256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    - role: resolver
+      relative_path: bin/windows/kpsewhich.exe
+      sha256: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+    inventory:
+      relative_path: tlpkg/texlive.tlpdb
+      sha256: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+    packages: []
+expect_problem_contains: must be a non-empty list

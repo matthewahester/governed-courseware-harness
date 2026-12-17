@@ -1,0 +1,35 @@
+# SYNTHETIC bad fixture — INERT. A required role ('practice') carried ONLY by a code_scaffold (even though
+# the scaffold is correctly paired). Expected: BLOCK (a code_scaffold counts 0 and cannot satisfy a role).
+# SELECTION IS THE DISCRIMINATOR (rebound 2026-07-30; owner-ratified decision
+# `family_binding_by_discipline_name` = option B). This fixture's composition SELECTED
+# control:statistics_visual_argument_standard, which is why the standard binds here. `course_family`
+# below is metadata only and is NOT what activates it — the same fixture with any other course name
+# would still be bound, and a statistics-named course that did not select would not be.
+schema_type: visual_argument_plan
+bad_for: [visual_argument_plan]
+warn_for: []
+visual_argument_standard_selection: selected
+course_family: data_science_foundations
+visual_need_decision: required
+visual_argument_plan:
+  visual_intensity: medium
+  page_profile: lab
+  minimum_visible_artifacts: 1
+  minimum_example_visuals: 0
+  required_visual_roles: [anchor, practice]
+  code_scaffolds_count: paired_only
+  worked_examples:
+    - example_id: e1
+      visual_artifact_ids: [boot_hist]
+visual_artifacts:
+  - id: boot_hist
+    evidence_category: distribution_plot
+    visual_role: anchor
+    public_or_private: public
+    caption: "Bootstrap sampling distribution of the median (synthetic)."
+  - id: boot_scaffold
+    evidence_category: code_scaffold
+    paired_output_artifact_id: boot_hist
+    visual_role: practice
+    public_or_private: public
+    caption: "The resampling scaffold that reproduces the bootstrap histogram (teaching activity)."

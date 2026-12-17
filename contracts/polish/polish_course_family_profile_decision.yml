@@ -1,0 +1,72 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape). v3-native.
+# It introduces NO parallel authorization system: this is a HUMAN DECISION record, recorded through the
+# existing human-answer path and persisted in the existing contract:human_decision_trace. It confers no
+# write authority, and it is not a route to one.
+id: contract:polish_course_family_profile_decision
+kind: artifact_contract
+version: 0.1.0
+title: Course-family profile decision (selection and posture)
+owner: polish
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  The INDEPENDENT human decision that a course-family page profile applies to a course (selection), and
+  that a named group of its profile-only expectations is blocking or advisory (posture). It exists because
+  a profile that records its own approval is not an independent authority: the reviewed artifact would be
+  writing its own licence. This record lives outside the profile, is authored by a human, and binds to the
+  course, the profile id, and the profile VERSION.
+why_the_profile_cannot_carry_this: >
+  contract:course_family_page_profile forbids approved_by, approval_ref, human_approved, profile_approved,
+  and selected_for_course. `lifecycle` is descriptive metadata and grounds nothing. Nothing else can
+  substitute either: not an operation spec, a report, durable state, a fixture, an observation record, or
+  analyzer output. Only a verified record of this shape grounds a profile-only expectation.
+schema_type: polish_course_family_profile_decision
+required_fields:
+  - schema_type                 # polish_course_family_profile_decision
+  - decision_type               # course_family_profile_decision
+  - decision_maker              # a named HUMAN; a model-authored decider is refused
+  - decision_source             # direct_human_response | explicit_decision_file
+  - date
+  - course_identity             # the course this decision was made FOR
+  - profile_ref                 # the profile id it binds to
+  - profile_version             # the profile VERSION it was made against; a stale version grounds nothing
+  - selection                   # {selected: bool, rationale}
+optional_fields:
+  - posture_decisions           # each: scope_kind, scope_ref, posture, selected_option_id, rationale
+  - limitations
+scope_kinds: [expectation_group, profile_decision]
+scope_rule: >
+  A posture decision may name ONLY a scope the profile itself declares — an `expectation_group` written on
+  the profile's own expectations, or one of the profile's own `unresolved_decisions[].decision_id`s. A
+  decision therefore cannot invent a scope, and cannot reach an expectation the profile never placed in
+  the scope it names. When it answers one of the profile's open decisions it must select one of the
+  `decision_options` that decision actually offered.
+binding_rule: >
+  A decision grounds an expectation only when EVERY binding holds: schema_type, decision_type, a governed
+  decision_source, a human decision_maker, a date, course_identity == the run's course, profile_ref == the
+  pinned profile id, profile_version == the pinned profile version, selection.selected == true, a
+  profile-declared scope, and a governed posture. Any failure is fail-closed AND DISCLOSED — a decision
+  that does not bind is reported with its reasons, never silently ignored.
+what_a_decision_may_not_do:
+  - weaken an expectation grounded in an inherited control (that is the department's to relax, not the
+    family's)
+  - invent a requirement where the profile declares an expectation advisory, optional, or not-applicable
+  - confer write authorization, name a writable scope, or carry an authorized preview id
+  - certify correctness, accessibility conformance, source legality, or release readiness
+  - set a gate status, or leave its own posture `human_decision_pending`
+recorded_via: >
+  For a real run the only route in is a human answer through the workbench (contract:polish_findings_ledger
+  human_answers, notation.profile_decision), which refuses a non-human answerer, refuses an answer that
+  precedes its question, requires the scope to name the finding, and refuses a silent overwrite. The
+  decision is re-verified against the pinned profile on every load, so a record planted directly into
+  durable state grounds nothing. An operation may also POINT AT a human-authored decision file
+  (`profile_decision_refs`); it never authors one.
+persisted_in: contract:human_decision_trace
+consumed_by: runbook:polish:polish_format_consistency
+limitations: >
+  Binds profile selection and profile posture only. Evidence for a human decision about REVIEW SHAPE — it
+  certifies no pedagogy, correctness, accessibility, source legality, or release readiness, and it grants
+  no operating or write authority of any kind.

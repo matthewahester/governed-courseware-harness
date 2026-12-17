@@ -1,0 +1,32 @@
+# v3 record — Authoring-intake artifact contract. NON-EXECUTABLE specification (narrative production diagnosis).
+id: contract:production_strategy
+kind: artifact_contract
+version: 0.1.0
+title: Production Strategy
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/contracts/intake/production_strategy.yml
+  disposition: port_with_rewrite
+summary: >
+  A narrative-first production diagnosis — an analyzed paragraph (build order + how this course is produced)
+  plus a first safe slice, with the v1 route triple surviving only as OPTIONAL compression tags. The
+  analyzed paragraph governs; tags are subordinate compression. LOW/UNKNOWN confidence raises CLARIFYING
+  QUESTIONS, not a guessed production path.
+required_fields:
+  - production_strategy_paragraph       # the analyzed prose: build order + production approach
+  - first_safe_slice                    # the smallest safe unit of work to start with
+  - confidence                          # high | medium | low | unknown (low/unknown -> questions, not guesses)
+  - risks                               # production / source-copyright / accessibility risk flags
+  - open_questions                      # required non-empty when confidence is low/unknown (a question, not a label)
+  - optional_route_tags                 # OPTIONAL compression only (content_model x assessment_engine x production_recipe)
+reconciliation_rule: >
+  The analyzed paragraph is narrative-first and subordinate to the charter; a strategy contradicting the
+  charter is recompiled. Route tags compress the narrative and never override it or become an identity.
+checked_by: check:derived_model_charter_consistency
+private_public_boundary: >
+  PRIVATE diagnosis — off the render allow-list, never under _site/. Carries no graded content or student data.
+human_reserved: confirmation of the production approach (part of charter confirmation); the diagnostic-grade vs course-grade promotion call.
+limitations: >
+  Narrative-first: the analyzed paragraph governs; route tags are optional compression, never a menu
+  identity. Low/Unknown confidence is a legitimate output — a question, not a forced label. No guessing.

@@ -1,0 +1,50 @@
+id: check:instructor_guide_output
+kind: check
+version: 0.1.0
+title: Produced instructor guide — register attribution enforced against the guide and its render
+check_type: structural
+automated_or_reviewer: automated
+blocking: false
+descriptive_only: false
+canonical_path: checks/polish/instructor_guide_output.yml
+executable: scripts/check_instructor_guide_output.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only structural check of a PRODUCED instructor meeting guide (contract:instructor_meeting_guide) and of
+  the document it renders to. It discharges the obligation docs/instructor-guide-model.md §12 deferred to the
+  implementation tranche: enforce attribution against a produced guide, not only against the profile record.
+  check:instructor_guide_profile can enforce the DECLARATION and never sees a guide; this check sees one, and
+  it sees BOTH halves — the record, where attribution is decidable, and the RENDERED document, which is what a
+  colleague actually reads. Checking only the record would leave a guide free to satisfy every structural
+  assertion while rendering a `mixed` role as one undifferentiated paragraph or printing a drafted claim
+  wearing a course fact's mark, which would defeat the entire model with every gate green.
+  It enforces that every ATOMIC CLAIM carries exactly one register (attribution TOTAL and EXCLUSIVE) and that
+  no claim wears `mixed`, which is a role-level CONTAINER and never a register; that a `mixed` role names two
+  or more contributing registers, requires child-claim attribution, and that each child actually renders with
+  its own mark; that the legend prints ONCE and carries all five registers by DISPLAY label, with `common`
+  reading as a COURSE COMMITMENT and `guide_suggestion` reading as draft/unreviewed at the point of use; that
+  every section-variable slot is present AND EMPTY, since a value carried from the producing instructor's
+  section is specific, plausible, and wrong for the recipient, while a silently omitted slot is the more
+  dangerous failure; that a `derived` or `common` claim names the artifact it was read from and a `selected`
+  claim names the control a recorded selection covers; that a role whose control is UNSELECTED is reported
+  unsatisfied WITH a reason and carries no claims, never defaulted and never filled by a draft; that a drafted
+  claim never renders as `derived`, `selected`, or `common`, carries a per-claim `unverified` mark wherever it
+  asserts anything mathematical, and stands beside an open question that is still OPEN; and that a guide
+  carrying drafted content states in its own provenance that it CONTAINS MACHINE-DRAFTED, UNREVIEWED CONTENT
+  and that NO REVIEW EVENT WILL OCCUR INSIDE THE HARNESS.
+  The deny side is the shared boundary core, not a second lexicon. Evidence, not certification. Exit 0 =
+  clean; writes nothing. `--self-test` validates the clean and bad fixtures under
+  examples/instructor_guide_output_fixtures/, each bad fixture carrying a single intended defect and the
+  substring its rejection must contain, so a checker that drifts is caught rather than staying green.
+limitations: >
+  Governs ATTRIBUTION, structure, and the boundary of a produced guide. It raises NOTHING for a source line
+  count and NOTHING for a rendered page count: the profile's output_extent is a PREFERRED target and never a
+  validity ceiling, and measuring a preference does not convert it into one. It certifies no pedagogy, no
+  teaching quality, no statistical or mathematical correctness, no pacing, no completeness, no accessibility
+  conformance, and no release readiness — in particular it never checks whether a drafted claim's arithmetic
+  is right, which is exactly why such claims are marked unverified and cap at ready_for_human_review. Whether
+  to teach this way, whether a colleague adopts any of it, and whether to hand a guide over remain human, and
+  no clean result here advances any of them.

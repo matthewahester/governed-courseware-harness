@@ -1,0 +1,87 @@
+# The FIRST REAL read-only Curriculum Sweep: course shell and profile health across the active public
+# course portfolio. It resolves against v3 canonical records only.
+#
+# READ-ONLY BY CONSTRUCTION, in four independent layers: this spec carries no write-shaped field (any such
+# field is REFUSED, not ignored); `authorization_kind` and `authorization_ceiling` are restricted to the
+# read-only pair; the target surface is public; and `preview` / `approve` / `apply` raise unconditionally
+# on this entry type regardless of what any spec says.
+#
+# It also carries NO COURSE LIST. The portfolio comes from the named registry below and nowhere else —
+# an inline list here would be a second, drifting definition of who is in the portfolio.
+schema_type: polish_curriculum_sweep_operation
+entry_type: curriculum_sweep_operation
+operation_id: sweep_portfolio_shell_health_01
+title: Curriculum sweep — course shell and profile health (active public portfolio)
+
+human_authorization:
+  authorized_by: Matt Hester
+  date: '2026-07-19'
+  authorization_kind: read_only_portfolio_sweep
+  scope_statement: >
+    One bounded read-only pass over the public shells of the courses the canonical portfolio registry marks
+    active. Read published course surfaces only; no private assessment content, no writes to any course
+    repository, no deep scan of lesson pages, and no repair. Integral Transforms remains a
+    development/regression course and is excluded from portfolio totals. Profile authoring is deferred, so
+    absent profile coverage is to be aggregated rather than raised per course.
+
+# The NAMED authoritative registry. This is the only enumeration of the portfolio the sweep will accept.
+portfolio_registry: registries/course_portfolio.v3.yml
+
+# MACHINE-LOCAL checkout bindings, deliberately in a SEPARATE file. Course identity lives in the registry
+# and means the same thing everywhere; where a checkout happens to sit is a per-machine fact and is never
+# canonical. Another machine supplies a different binding file against the same registry.
+checkout_binding_ref: local_checkouts.yml
+
+# The TOP-LEVEL public shell only. These are filename patterns, not paths: a pattern containing a
+# separator is refused, because descending into a course is the deep all-course scan this scope forbids.
+readable_scope:
+  - "index.qmd"
+  - "syllabus.qmd"
+  - "schedule.qmd"
+
+# BOTH SHAPES are declared, and the bare-name half is the load-bearing one. The shell scan iterates a
+# directory listing and tests a BARE FILENAME, so a directory-bearing glob like `**/secure_*` can never
+# match there — a list of only nested patterns would read as thorough while protecting nothing at the one
+# place exclusions are applied. `verify_exclusions` probes both shapes and refuses a spec that covers only
+# the nested one.
+excluded_paths:
+  # nested shapes
+  - "assessment_production/**"
+  - "**/assessment_production/**"
+  - "**/*_key.*"
+  - "**/*key*.md"
+  - "**/secure_*"
+  - "**/*secure*"
+  - "lms/**"
+  - "**/lms/**"
+  - "holds/**"
+  - "**/holds/**"
+  - "_state/**"
+  - "**/private/**"
+  # top-level (bare-name) shapes — what the shell scan actually tests
+  - "*_key.*"
+  - "*key*.md"
+  - "secure_*"
+  - "*secure*"
+  - "lms_*"
+  - "*_lms.*"
+  - "holds*"
+  - "assessment_production*"
+  - "private*"
+  - "_state*"
+
+operation:
+  purpose: polish
+  owner_lane: authoring
+  authorization_ceiling: diagnose
+  target_surface: public
+
+resolver_selection_request: selection_request.yml
+workspace_location: _state/polish/sweep_portfolio_shell_health_01
+permitted_checks:
+  - check:curriculum_sweep_summary
+sweep_depth: audit
+
+limitations: >
+  Public shell structure and profile-binding health only. Evidence, not certification. A clean pass means
+  each active course's shell resolved and its profile binding, if any, held — nothing more.

@@ -1,0 +1,406 @@
+# v3 record — active runbook (Course Draft kernel v0.2: the normal course-production path; draft + local preview only).
+id: runbook:authoring:course_draft
+kind: runbook
+version: 0.2.0
+title: Course draft — plan, one approval, local draft, local preview
+owner: authoring
+runnable: true
+lifecycle: active
+execution_classification: autonomous_executor
+executor_script: scripts/authoring_cli.py    # the bounded draft-plan / draft-approve / draft-produce / draft-revise / draft-render subcommands
+run_attributes:
+  purpose: author
+  lane: authoring
+  authorization: draft            # the approval covers local draft + preview and may never raise it
+  target_surface: public          # the draft is a public-surface DRAFT confined to the approved target root
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Course Draft kernel v0.2 was decided by Matt Hester in-session on 2026-08-05 (decision_source:
+    explicit_decision_in_session; recorded at decisions/authoring/course_draft_kernel_v02.yml). It is a
+    production-model correction of the Course Production path, returning it to the successful v2
+    division of labor: the model authors complete, flexibly structured QMD lesson pages and their
+    assets; structured records govern the plan, profiles, sources, targets, approval, manifest,
+    receipts, and provenance; the harness constrains, validates, observes, stages, and renders. Like
+    every bounded production path, the four verbs stop at Prepare.
+summary: >
+  Produce ONE local course draft and its local preview from a syllabus, under ONE plan-bound human
+  approval. Since 2026-09-27 the ordinary entry is a saved reading of that syllabus (saved_reading_route
+  below); a plan written directly remains the compatible and custom route. The plan
+  (contract:course_draft_plan) derives from the syllabus and resolves the standing
+  site presentation and instructional baseline for the ordinary base case — both overridable in the
+  plan, every adjustment visible. The ONE approval question — "Approve this Course draft plan and create
+  the local draft and preview?" — covers charter confirmation, local draft generation, internal checking
+  and repair, and a disabled-execution local render. The real production input is a manifest-bound
+  artifact bundle (contract:course_draft_bundle) of complete model-authored QMD pages and local assets,
+  staged BYTE-PRESERVED after verification. Technical retries and rerenders under the unchanged approved
+  plan and target need no new approval; material drift refuses. Publication, deployment, LMS writes,
+  release, correctness acceptance, accessibility sign-off, and rights determinations remain separate and
+  human-reserved.
+entry_conditions:
+  - a resolved contract:course_draft_plan exists with no unresolved blockers, bound to its syllabus by digest
+  - a contract:course_draft_approval exists, names a genuine human approver distinct from its recorder, and binds the resolved plan by canonical digest, the shown summary by byte digest, and the exact target root
+  - the plan's site presentation and instructional baseline resolve at their exact pinned ids and versions
+  - the bundle binds the same resolved plan by digest and verifies completely before the target boundary
+  - the approved target root resolves, is lineage-clean, and is disjoint from every accepted or public tree and from this repository
+required_inputs:
+  - contract:course_draft_plan
+  - contract:course_draft_approval
+  - contract:course_draft_bundle
+  - the syllabus file the plan binds (identity and digest; source of course facts)
+required_template_profiles:
+  # The PLAN pins the exact profile ids and versions; this runbook binds the presentation slots. Layout
+  # and theme are swappable via template profiles, never hardcoded.
+  - template_kind: site_layout
+    surface: public
+  # COURSE IDENTITY is a SEPARATE, OPTIONAL slot (contract:presentation_identity): the course mark, the
+  # responsive banner, their alt text, and the footer attribution. It is never a standing default, so
+  # selecting the reusable family shell can never make an unrelated course display another course's
+  # artwork; a plan selecting no identity renders the same shell with a text banner and no mark.
+  - template_kind: presentation_identity
+    surface: public
+    optional: true
+governed_by:
+  - control:course_site_family_profile
+  - control:multiple_representations_visual_reasoning
+  - control:worked_examples_cognitive_load
+  - control:source_authority_classification
+  - control:boundary_public_private_lms
+  - control:accessibility_rendered_review
+  - control:release_human_authority
+  - policy:narrative_charter_wins
+produces:
+  - contract:course_draft_plan
+  - contract:course_draft_approval
+  - contract:course_draft_bundle
+  - contract:course_draft_runtime_records
+  - contract:public_course_page
+  - contract:run_report
+checks:
+  - check:course_draft_plan_structure
+  - check:course_draft_approval_structure
+  - check:course_draft_bundle
+  - check:course_draft_public_separation
+  # The kernel validates its OWN runtime output (receipt, render evidence, unit records, observations,
+  # attempt history) against the governed shapes before writing it — a malformed record refuses rather
+  # than persisting.
+  - check:course_draft_runtime_records
+  # Observed-artifact evidence: applicability derives from the resolved instructional baseline. The
+  # standing baseline deliberately selects no page anatomy (semantic obligations are verified from the
+  # bundle manifest's role evidence against the staged bytes), so under it each observed property is
+  # recorded not_started WITH that reason rather than dropped; a plan overriding the baseline with an
+  # anatomy-bearing composition gets the observers run for real over the staged bytes.
+  - check:page_observed_anatomy
+  - check:page_observed_visual_evidence
+  - check:run_report_structure
+one_meaningful_authorization: >
+  The normal user experience has exactly ONE authorization: "Approve this Course draft plan and create
+  the local draft and preview?" It is ALWAYS preceded by the summary's "Current setup — change anything
+  below before I build" section, so the human sees the concrete resolved settings — appearance, course
+  organization, teaching depth, sources and access, output behaviour — and can change any of them before
+  answering. That approval covers charter confirmation, local draft generation,
+  internal checking and repair, and a disabled-execution local render. No user is asked to edit YAML,
+  run PowerShell, propagate digests, sign an unsigned grant, invoke finalize.py, perform a separate dry
+  run, approve rendering separately, or interpret ledger state — after the human answers the one
+  question, the `draft-approve` interface RECORDS the decision already given (the response, the
+  identity, the date, and the plan/summary digests; contract:course_draft_approval distinguishes
+  approver from recorder, and the interface never decides, infers, mints, or auto-confirms an
+  approval; declining or requesting changes records nothing). Plan artifacts are digest-scoped and
+  immutable (approval_summary.<digest>.md, approval_template.<digest>.yml, approval.<digest>.yml);
+  no fixed artifact name is ever overwritten. The kernel's attempt history is implementation
+  evidence, never a user-facing ceremony.
+retry_and_idempotency: >
+  Technical retries, repairs, revisions, recoveries, and rerenders under an unchanged approved plan
+  and target require no new approval. Production stages the COMPLETE draft in an owned same-volume
+  staging directory, validates it there, and promotes it atomically: a failed attempt before promotion
+  removes only its own staging and remains retryable; a successful matching run is recognized
+  idempotently rather than spending another authorization; a hard interruption is settled
+  deterministically on the next invocation (stale owned staging reclaimed; a completed tree whose
+  terminal event was never recorded is re-verified and settled); a LOST draft tree is reconstructed
+  under the same approval only when the rebuild verifies byte-identical to what was produced; and a
+  bundle REVISION (revised prose, examples, visuals, tables, navigation details) swaps a complete
+  revised tree in atomically with receipt lineage preserved. A material change to the syllabus
+  interpretation, source posture, instructional baseline, site profile, unit plan, or target refuses
+  and requires a revised plan and fresh approval. The kernel keeps a hash-chained per-approval attempt
+  history under the harness repository's _state/course_draft/approval_exercises/ (schema_type
+  course_draft_approval_exercise, ledger_version 0.4.0, chain seed
+  'course_draft_approval_exercise/0.4.0', events attempt_started / produced / attempt_failed /
+  recognized_prior_success / rerendered with lifecycle modes initial / revision / recovery), written by
+  atomic whole-file replacement under an exclusive per-approval local lock; corrupt or foreign-version
+  history is reported and left byte-identical, never repaired, normalized, or obeyed. A crashed run's
+  lock file is never auto-released: a human reads it and removes it — the one manual step in the
+  crash-recovery story, documented rather than hidden.
+production_scope: >
+  The resolved plan carries the production-scope ranges the approval covers (prose words,
+  meaning-bearing visuals, worked examples per ordinary unit, with recognized modifiers and per-unit
+  exceptions recorded visibly). The kernel measures the staged bundle against those ranges: output below
+  its approved production scope is repaired before promotion or refuses, and is never reported as a
+  clean complete Course Draft. This is a production-completeness rule against the approved plan; the
+  observed-evidence density/extent/visual-sufficiency doctrine stays advisory exactly as ratified.
+saved_reading_route: >
+  ACTIVE since 2026-09-27 by Matt Hester's owner record decisions/authoring/course_draft_offering_route_activation.yml
+  (mission CURR-SYLLABUS-TO-PLAN-INTEGRATION-ACTIVATION-V01-001; built by CURR-SYLLABUS-TO-PLAN-V01-001;
+  docs/course-draft-model.md section 13; decisions/authoring/course_draft_offering_route_v01_proposal.yml). The
+  ordinary entry for a Course Draft, from a saved syllabus reading: (1) the session saves the syllabus's reading
+  first, as one course offering interpretation record (scope ordinary, grammar 0.2.0) quoted against the syllabus's
+  .tex when one exists, never a PDF; or, grammar 0.3.0 (CURR-STUDIO-SYLLABUS-START-V01-001, Matt Hester's ruling CF5
+  of 2026-10-24), against the syllabus's CONVERTED text, recorded with its converter and its output by the record's
+  conversion block (a PDF or Word file is never itself the evidence text and enters only through a recorded
+  conversion; the Studio Authoring Bridge's syllabus start converts in v3 and records it), where each reading's
+  proposal is kept as proposed or changed by the decider (his ruling CF3) before a plan request; (2) Matt's curation - his choice of a starting configuration, its completed
+  reasons, every adjustment, unit-plan changes, and answers to open questions - becomes decisions in his own words,
+  and a starting configuration is chosen per course and never standing; (3) `authoring_cli.py offering-check` checks
+  the record, and `offering-plan-request` derives one complete plan request (with private provenance beside it) or
+  refuses naming what is open; (4) draft-plan, draft-approve and draft-produce then run unchanged under the ONE
+  approval, and the kernel re-derives the plan's offering_binding at resolution, production, revision and rerender,
+  refusing any drift or disagreement: drift already present when an operation starts is refused before any write (at
+  rerender, before the per-approval lock), and a change landing during an operation is refused by the authoritative
+  re-measurement under the lock, after only the lock file's own transient write. A real offering's records live, by
+  convention only, in a private folder per course and term under Teaching\offering-records\ (for example
+  MATH-21003\2026-fall\), which is that offering's input root: never a class folder, a course site, this repository,
+  or a public output. The plan-only route remains for compatibility and for the custom route when no configuration
+  fits. The activation approves no plan and makes no configuration a default: each real course takes its own reading,
+  configuration choice, plan and one approval, and keeps its input artifacts regular files. A course chooses how the
+  site presents it through that same configuration choice (candidate, 2026-09-29, CURR-COURSE-DRAFT-PRESENTATION-V01-001
+  with its corrective 001, awaiting review): the 0.2.0 successors of P1 to P5 pin the offering presentation (the
+  delivery mode and dates in words, source access and licence stated separately, and no meeting days, times, or number
+  or length of meetings, since one site can serve several sections: students are pointed to their section's syllabus
+  and Blackboard), and the reference variants of P1, P4 and P5 pin the course reference presentation (no term, dates,
+  meeting times or year on any student page, and a plain statement that the site is a reference); both declare
+  Quarto's contents-rail setting (toc-expand 2), which on the synthetic pages measured changes nothing a reader sees;
+  the plan keeps its calendar and meeting pattern either way, and the summary names the presentation
+  (docs/production-profiles.md, "Student presentations"). Since 2026-12-12 (CURR-HARNESS-V1-AUDIT-FIX-001, Matt
+  Hester's approval recorded in decisions/authoring/course_draft_default_epoch.2026-12-12.yml) the neutral v1.0
+  successors, P1 to P5 0.3.0 and the reference variants of P1, P4 and P5 0.2.0, pin the same two presentations with
+  presentation wording changed only: the family label reads "Governed Courseware live course-site family", and an
+  offering points students to their section's syllabus and the course's learning management system rather than to
+  one named product. The earlier configurations stay unchanged and chosen per course, and none of them is a default.
+steps:
+  - id: plan.resolve_and_summarize
+    description: >
+      resolve the syllabus-derived plan: verify the syllabus digest, derive the base-case verdict from
+      the plan's syllabus facts, fill the standing site presentation and instructional baseline when the
+      base case holds (decisions/authoring/course_draft_kernel_v02.yml; both overridable in the plan),
+      apply recognized baseline modifiers and per-unit exceptions with their reasons, refuse silent
+      weakening, refuse the synthetic-fixture profiles, and compute the resolved production scope. Emit
+      the resolved plan, the plain-language approval summary (no internal profile ids, hashes, ledger or
+      grant terminology; complete with outcomes, constraints, delivery form, resolution provenance,
+      structured source and licence posture, and every unresolved qualification), and an approval
+      TEMPLATE whose human-authority fields are deliberately unfilled — all under DIGEST-SCOPED
+      IMMUTABLE names, so nothing a human may already have read is ever overwritten. Writes nothing
+      under _state and creates no approval or production state.
+    produces: [contract:course_draft_plan]
+    output_path: <input_root>/<plan>.resolved.<plan_digest_prefix>.yml
+    checks: [check:course_draft_plan_structure]
+    stop_conditions:
+      - a syllabus digest mismatch; a plan whose facts do not support the base case and record no explicit selection
+      - a production-scope reduction with no recognized modifier or per-unit exception and reason (silent weakening)
+      - a plan selecting the generated-draft control profile or the synthetic rich-course-notes-labs anatomy
+      - unresolved blockers on the plan — a blocked plan is never summarized for approval
+  - id: present.current_setup
+    description: >
+      BEFORE asking anything, the operating agent SHOWS the human the summary's "Current setup — change
+      anything below before I build" section: the resolved site appearance (its recognizable name, colour
+      and type, navigation and reading aids, course mark and banner treatment with their alt text, footer
+      treatment, and the style reference it is modelled on), the course organization (unit count, calendar
+      pattern, the public sections the site will carry, and the optional sections deliberately absent with
+      why), the teaching depth (prose range, worked-example floor and normal target, figure range, and any
+      course-specific adjustment in ordinary language), the sources and access posture (each source with
+      its CURRENT verification state, the zero-cost posture, and the LMS-authoritative posture), and the
+      output behaviour (the exact local folder, the local preview, code execution off, nothing published).
+      These are settings, not decisions already taken: the human may change any of them, and a change
+      re-resolves the plan and re-emits this section before anything is created. The section states
+      CONCRETE RESOLVED VALUES, never profile titles alone, and it carries no profile id, control id,
+      modifier id, digest, receipt terminology, kernel version, or governance vocabulary — that provenance
+      lives in the plan record and the private sidecars, not in a conversation with the course owner.
+    produces: [contract:course_draft_plan]
+    checks: [check:course_draft_plan_structure]
+    stop_conditions:
+      - asking the approval question before the current setup has been shown
+      - a setup section naming a profile/control/modifier id, a digest, a kernel version, or governance vocabulary
+      - a setup section that shows profile titles instead of the values actually resolved
+  - id: approve.one_question
+    description: >
+      the HUMAN answers the one approval question against the plain-language summary; the
+      `draft-approve` interface then RECORDS that already-given decision as
+      contract:course_draft_approval — serializing the response, the approver's identity, the date,
+      and the plan/summary digests; binding the resolved plan by canonical digest, the summary the
+      human read by name and byte digest (summary_ref + summary_sha256), the target root, and the
+      local-draft-and-preview scope; and naming the approver and the recorder as distinct roles. The
+      recorded approval is digest-scoped and immutable; recording twice refuses and points at the
+      existing record. Declining or requesting changes records nothing — no approval, no production,
+      and no lifecycle state (the plan step's resolved plan, summary, and unfilled template remain in
+      the input root as inert working files). The harness never decides an approval:
+      scripts/_course_draft.py loads, measures, records what a human already decided, and refuses.
+    produces: [contract:course_draft_approval]
+    output_path: <input_root>/approval.<plan_digest_prefix>.yml
+    checks: [check:course_draft_approval_structure]
+    stop_conditions:
+      - a non-human approver; a recorder equal to the approver; an unfilled approval template presented as a decision
+      - any response other than the exact affirmative — nothing is recorded and nothing is created
+      - an approval asserting publication, deployment, LMS, release, private-content, correctness-acceptance, accessibility-sign-off, or rights authority
+  - id: produce.verify_bundle
+    description: >
+      verify the manifest-bound artifact bundle BEFORE the target boundary: plan-digest binding, page and
+      asset hashes, path safety (no traversal, absolute paths, symlinks/reparse points), the closed
+      destination vocabulary, two-way asset reconciliation, alt text and captions, size bounds, the v0.2
+      QMD grammar (front matter, includes/filters, raw HTML, execution enablement, and active remote
+      content refused; HTTPS source links admitted), the private/graded lexicons, the machine/governance
+      terminology scan, role-evidence anchors, and the approved production scope. A refused bundle
+      mutates no target and no lifecycle state and remains retryable after repair.
+    produces: [contract:course_draft_bundle]
+    output_path: <input_root>/<bundle>.yml
+    checks: [check:course_draft_bundle, check:course_draft_public_separation]
+    stop_conditions:
+      - any bundle verification finding — refuse before any reservation, target creation, or ledger write
+  - id: produce.stage_and_observe
+    description: >
+      under the per-approval lock, re-measure the COMPLETE approved world from fresh reads — plan,
+      approval, summary, syllabus, bundle, decision record, digest-bound profile records, stylesheet,
+      and target lineage (material drift on any of them refuses) — settle any interrupted earlier
+      attempt deterministically, record the attempt, then build the ENTIRE draft in an owned
+      same-volume staging directory: materialize the pinned site presentation (emitted _quarto.yml and
+      shell pages passing the same Course Draft-safe grammar as authored pages, the repository-owned
+      stylesheet verified by content hash, landing page with hero and structured sections, schedule
+      and resources pages with structured source listings, navigation with conditional sections only
+      for families actually present), stage every bundle page BYTE-PRESERVED and every asset
+      hash-verified, verify structural role and worked-example evidence (distinct meaningful spans in
+      distinct parsed sections; decorative assets not counted) and production scope against the staged
+      bytes, run the observed checks per their derived applicability, write and self-validate the
+      private records — plan copy, per-unit records, observations, the six-section run report, and the
+      production receipt — and only then PROMOTE the fully validated staging to the approved target in
+      one atomic rename. A failure before promotion removes only this run's own staging and settles
+      the attempt as failed; the approval remains usable.
+    produces: [contract:public_course_page, contract:course_draft_runtime_records, contract:run_report]
+    output_path: <target_root>/notes/<unit-id>.qmd
+    checks: [check:page_observed_anatomy, check:page_observed_visual_evidence,
+             check:course_draft_runtime_records, check:run_report_structure]
+    stop_conditions:
+      - any write outside the approved target root and its owned sibling staging (boundary STOP)
+      - material drift on any re-measured world surface under the lock
+      - staged bytes differing from their verified bundle sources; a role anchor absent from the staged page's prose
+      - output below its approved production scope — repaired before promotion or refused, never reported clean
+      - machine/governance terminology on any student-visible surface
+      - a runtime record that fails its own governed shape — refused before it persists
+  - id: revise.same_approval
+    description: >
+      swap a COMPLETE revised bundle into a produced draft under the UNCHANGED approved plan and
+      approval: revised prose, examples, visuals, tables, navigation details, and other bundle content
+      are permitted while the plan digest — which binds course identity, outcomes, unit/schedule
+      structure, source posture, baseline and site profile pins by record digest, and the target —
+      stays exactly what the human approved. The revised draft is staged and fully validated beside
+      the target, the current tree must first verify as this approval's recorded draft, the swap is
+      atomic with the displaced good tree retained as rollback state until the operation completes,
+      and the superseded receipt is preserved inside the new tree as recorded lineage. Because a
+      revision rewrites the receipt — and with it the canonical authority binding every later
+      rerender rests on — it runs only from the bound canonical authority source: a copied or
+      relocated packet may not be revised into the record and cannot re-home the binding on itself.
+      That check runs BEFORE any write — before restoration, transaction recovery, dangling
+      settlement, or staging reclamation — and resolves the binding from whichever tree actually
+      holds the governed draft: the target normally, or, after a revision interrupted between its two
+      moves (which leaves no target at all), the displaced tree beside it, link-swept before a byte
+      of it is read. So a cloned packet cannot buy even a restoration write and refuses with the
+      target, displaced tree, ledger, transaction state, and locks byte-identical.
+      Exact recovery
+      of a LOST draft tree likewise reuses the approval (reconstruction only when the rebuilt source
+      tree and private governed records verify byte-identical to the recorded digests; the receipt's
+      own timestamp, the render evidence, and a revised draft's receipt-lineage archive sit honestly
+      outside that guarantee, exactly as they sit outside the digests), and
+      rerender is itself a GOVERNED ATTEMPT under the lock: it re-reads the LIVE recorded approval
+      from THE CANONICAL AUTHORITY SOURCE the production receipt bound (input-root identity plus the
+      exact approval, resolved-plan, and summary filenames), so a copied or relocated packet — a
+      stale clone that still says "approved" after the canonical record was revoked — is not the
+      live record; it refuses unless that live record validates, is not revoked, agrees with the
+      frozen copy and the produced history on approval id, plan digest, target, human attribution,
+      course, scope, and the summary binding, and unless the live resolved plan, opened only as the
+      regular file at its permitted path (the exact name the canonical authority source records,
+      beside the live approval, with no symbolic link or junction at it or on the way to it, whatever
+      a link points at), parses and digests to exactly the approval's plan digest; it verifies the
+      tree's _site and render evidence against the binding the latest
+      production or rerender event recorded (a preview mutated outside the lifecycle refuses for
+      human inspection); it scans the staged site BEFORE it replaces the previous preview; and it
+      terminates in history — rerendered on success, attempt_failed otherwise. The preview swap is
+      two renames bracketed by an OWNED transaction marker written atomically before the first and
+      removed after the last, with deterministic draft-private staged and displaced-preview paths, so
+      an interrupted swap — including one caused by actual process death, where no except/finally
+      block runs — is explained from on-disk state alone by the next invocation: under the lock and
+      after the canonical live authority is verified, it settles an already-promoted preview,
+      restores the previous good preview, removes the owned remnants of a recovery whose terminal is
+      ALREADY recorded (recovery records before it cleans up, so a death between those steps is
+      lifecycle-produced, not impossible; it is settled by cleanup alone with no second terminal
+      appended, which makes the seam idempotent under repeated interruption), or refuses
+      STOP-AND-FLAG when the state is not uniquely
+      explainable, and never follows, removes, or overwrites an unowned or link-backed tree. On
+      Windows, a move of the earlier draft aside (revision) or of the earlier _site (rerender) that
+      fails on a root carrying the ReadOnly attribute Google Drive stamps on synced folders clears that
+      root's attribute alone, verified, retries once, and puts it back after a failed retry or a
+      rollback (CURR-STUDIO-THREE-STEPS-V01-001). A
+      material plan change refuses at every one of
+      these seams and requires a revised plan and fresh approval.
+    produces: [contract:course_draft_runtime_records, contract:run_report]
+    output_path: <target_root>/notes/<unit-id>.qmd
+    checks: [check:course_draft_bundle, check:course_draft_public_separation,
+             check:course_draft_runtime_records]
+    stop_conditions:
+      - a plan digest differing from the approval's (MATERIAL DRIFT) — a revision never re-decides the plan
+      - a target tree that does not verify as this approval's recorded current draft
+      - a revision driven from anywhere but the bound canonical authority source — a clone is never revised into the record, and it refuses before any recovery, settlement, or reclamation write
+      - a recovery rebuild that is not byte-identical to the recorded produced draft
+  - id: produce.local_render
+    description: >
+      complete the SAME approved operation with a bounded local Quarto render: disabled code execution
+      (--no-execute against a project config that itself disables execution), staged from a copy inside
+      the draft's own private state, writing only the draft tree's _site output and private render
+      evidence. The render is part of the approved Course Draft operation, not a successor requiring
+      another approval; rerenders under the unchanged plan and target re-verify the receipt and
+      source digests, re-read the LIVE approval (validated, unrevoked, agreeing with the frozen copy
+      and history), and never need a fresh approval. The rendered output is scanned for the same
+      prohibited machine/governance terminology as the source.
+    produces: [contract:run_report]
+    output_path: <target_root>/_site/
+    checks: [check:course_draft_public_separation]
+    stop_conditions:
+      - code execution enabled in any form; a render hook, filter, or include in the project configuration
+      - a fabricated or drifted receipt at rerender (source digest or attempt history not corroborating) — including an edited receipt that would re-point the canonical authority source, refused before the substituted authority is measured or recovery writes
+      - a live approval that is missing, unverifiable, revoked, resolved from anywhere but the bound canonical authority source, or in disagreement with the frozen copy and history
+      - a live resolved plan that is not the regular file at its permitted path (a symbolic link or junction at the approved name or on the way to it, whatever it points at, or a live plan_ref that is not exactly the recorded name) — refused under the lock before anything behind it is opened, for bound and unbound plans alike
+      - a live resolved plan that does not parse or whose canonical digest is not the approval's plan digest
+      - interrupted preview state that is not uniquely explainable — STOP AND FLAG, with nothing restored, removed, or settled
+      - a _site or render-evidence state that does not match the binding the latest history event recorded
+      - prohibited terminology in rendered student-visible output
+stop_conditions:
+  - an approval refusal at any point (malformed shape, non-human approver, recorder equal to approver, digest or target mismatch, revoked) — a refusal, never a downgrade
+  - any boundary finding — a write outside the approved target root, a target overlapping an accepted or public tree or this repository, a private/graded leak, prohibited machine/governance terminology on a student-visible surface
+  - a granted or planned lab/workshop page family — needs_owner_decision_unhomed_artifact_family; stop and raise lab_workshop_page_family_is_unhomed, do not route to the closest fit
+  - the instructional_labs family (docs/course-draft-instructional-labs.md) with no admitting lab authority — refused at plan resolution before any write; Matt Hester's owner activation of 2026-09-26 stands in this repository and is read first, an invalid owner record never falls through, and a synthetic evaluation authority, present only in disposable validation worlds, admits only its named synthetic syllabi
+  - a plan that binds a saved syllabus reading (offering_binding) whose record, starting configuration, route authority, or syllabus has drifted or disagrees with the plan, or an ordinary reading with no owner activation of that route — refused at resolution, production, revision, and rerender: before any write when present as the operation starts (at rerender, before the per-approval lock), and under the lock, after only the lock file's own transient write, when it lands during the operation (docs/course-draft-model.md section 13); Matt Hester's owner activation of the route (2026-09-27) stands in this repository and is read first, an invalid owner record never falls through, and a synthetic evaluation authority, present only in disposable validation worlds, admits only its named synthetic syllabi
+  - a plan selecting the generated-draft control profile or the synthetic rich-course-notes-labs anatomy — refused before any target or lifecycle-state mutation
+  - output below its approved production scope reported as complete — it is repaired before promotion or refused, never reported clean
+material_change_limitation: >
+  HONEST LIMITATION (2026-08-08). A material change to the syllabus interpretation, source posture,
+  instructional baseline, site presentation, course identity, unit plan, or target requires a fresh human
+  approval — and this kernel can create that newly approved plan AT A NEW TARGET. What it cannot yet do is
+  REPLACE an existing governed draft at the SAME target: draft-produce refuses a target that belongs to
+  another approval, and draft-revise admits only the unchanged original plan and approval. Governed
+  same-target material-plan succession IS NOT IMPLEMENTED and refuses, so a fresh approval is necessary
+  but NOT presently sufficient to replace a draft in place. No operator is ever instructed to delete a
+  target by hand, and no path here deletes or overwrites one. What REMAINS available under the existing
+  approval is unchanged-plan content revision (draft-revise), rerender (draft-render), exact recovery of a
+  lost tree, and deterministic interruption settlement.
+human_reserved:
+  - answering the one approval question; revoking an approval; whether the draft is any good
+  - deciding how to proceed when a materially changed plan needs the SAME target a governed draft occupies
+  - publication, deployment, LMS writes, release, correctness acceptance, accessibility sign-off, rights determinations
+  - promoting, applying, or releasing anything this runbook produces
+  - amending or withdrawing the instructional-lab family's owner activation (Matt Hester activated it on 2026-09-26), and approving any real plan that declares labs
+  - amending or withdrawing the owner activation of the ordinary path from a saved syllabus reading (Matt Hester activated it on 2026-09-27); every real offering's reading, each decision in it, and the starting configuration each course uses (chosen per course, never a default)
+forbidden_actions:
+  - deciding, forging, upgrading, or self-signing an approval however phrased (scripts/_course_draft.py LOADS, MEASURES, and REFUSES; scripts/validate_v3_course_draft.py discharges the absence of a deciding path by source inspection)
+  - applying anything to an accepted course; promotion; publication; deployment; release; any LMS write; any read of private assessment material
+  - flattening or rebuilding bundle QMD pages through one-flat-field-per-heading templates — staged pages are byte-identical to their verified sources
+  - writing AW-2, grant, ledger, hash, _state, receipt-terminology, provenance-label, or approver-name text onto any student-visible surface (complete provenance lives in private sidecars and receipts)
+  - asking the user to run PowerShell, propagate digests, sign an unsigned grant, invoke finalize.py, perform a separate dry run, approve rendering separately, or interpret ledger state
+  - spending a second authorization for a technical retry, repair, or rerender under an unchanged approved plan and target — and equally, honouring a materially changed plan under an old approval
+  - exporting, deploying, pushing, git-staging, or committing

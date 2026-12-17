@@ -1,0 +1,119 @@
+# curriculum-agent-v3 - RECORDED owner decision: Assessment Draft default epoch, 2026-11-02.
+# The seventh immutable epoch. Earlier epochs and every existing profile keep their exact bytes.
+# Once recorded, this file's bytes do not change; a resolved plan binds its own epoch by SHA-256.
+schema_type: assessment_draft_owner_decision
+decision_id: assessment_draft_default_epoch_2026_11_02
+decision_maker: Matt Hester
+decision_source: explicit_decision_in_session
+decided_on: "2026-11-02"
+recorded_by: operating assistant session (CURR-ASSESSMENT-WORDING-TUNE-DEFAULT-V01-001)
+status: recorded
+
+decision: >
+  Matt Hester's in-session instruction "ok yes make this default", about the problem-set
+  structure v0.5 and the tagged appearance v0.3 (merged and inactive at 26fa69b), followed by his
+  answer "3-tune first" to the question "Default: go with v0.5 as it is now, and save the tuning
+  for v0.6? Or tune first?", selects two standing defaults for newly resolved Assessment Draft
+  plans and Assessment Program children: the tagged course-handout appearance v0.3 for every
+  family, and the tuned problem-set structure v0.6 for the problem_set family. A request that
+  supplies no appearance or structure now resolves to the records below with resolution
+  standing_default. An explicit override remains visible and binds its own profile. Every plan
+  still requires its own direct human approval, or the established projection from its approved
+  program.
+
+  The predecessor is decisions/assessment_production/assessment_draft_default_epoch.2026-09-07.yml,
+  SHA-256 5693ae3f630d34fb4cf82ed9026cc28c3bf4b7d086321b33ab6ecf3d3e53110b. Only the standing
+  appearance and the problem_set pairing change from it. The quiz_exam, guided_worksheet,
+  analytic_project_brief and exit_ticket pairings and the ratified visual-stimulus contract and
+  activation bindings below are copied from it unchanged.
+
+  This owner decision supersedes, for default selection only, the dormant, inactive,
+  override-only and not-selected-by-an-epoch comments in
+  template_profiles/assessment_pdf_style.course_handout_standard_tagged_v3.yml (SHA-256
+  7499f678791372442f9e86be5aa638ea2a7641cec4a7aeac2be64e0c8e3466ed),
+  template_profiles/assessment_document_anatomy.problem_set_v6.yml (SHA-256
+  c6567eb7e5b48f63093b697f4377e0c16b72e163c636de71fbd8473cd9354f1f), and
+  template_profiles/assessment_document_anatomy.problem_set_v5.yml (SHA-256
+  69ecdec6bcc4f4bdc321592db4f0b507d2f8ece3467bacc5420bbb110ef7fbcf), which stays an explicit
+  alternative and is not selected here. No profile's bytes are edited. Rendering still requires
+  the explicitly supplied, digest-matching toolchain root; the semantic source grammar still
+  requires document_language and informative-figure alternatives; there is no untagged fallback.
+
+  New plans resolved under this epoch meet refusals that the 2026-09-07 defaults did not apply:
+  in every family, the tagged appearance v0.3 refuses a table whose rendered right edge passes the
+  margin and ANY overfull line in the compiled document (under tagged v0.2 such lines were only
+  recorded); and in the problem_set family, the v0.6 structure refuses a setup of more than 120
+  words, a part of more than 70 words, a part with more than 4 tasks, and a hyphen between two
+  digits inside text(...), where a range is written with "to". Its other wording measures warn
+  in the run report and never refuse.
+
+  Previously resolved plans keep their own recorded epochs, profile pins, summaries, approvals,
+  and governed revision, recovery, and rerender behavior. An existing approved plan is never
+  upgraded by this default change. Re-planning an original request, or a program request whose
+  children were never approved, resolves under this epoch and yields new plan identities. The
+  existing private draft appearance, including its draft footer, remains the appearance the
+  profile specifies; this is not student-final promotion.
+
+standing_defaults:
+  pdf_appearance:
+    profile: template_profile:assessment_pdf_style_course_handout_standard_tagged_v3
+    version: "0.3.0"
+  family_pairings:
+    problem_set:
+      profile: template_profile:assessment_document_anatomy_problem_set_v6
+      version: "0.6.0"
+    quiz_exam:
+      profile: template_profile:assessment_document_anatomy_quiz_exam
+      version: "0.1.0"
+    guided_worksheet:
+      profile: template_profile:assessment_document_anatomy_guided_worksheet
+      version: "0.1.0"
+    analytic_project_brief:
+      profile: template_profile:assessment_document_anatomy_analytic_project_brief
+      version: "0.1.0"
+    exit_ticket:
+      profile: template_profile:assessment_document_anatomy_exit_ticket
+      version: "0.1.0"
+  visual_contract:
+    version: "0.2.0"
+    contract_record: decisions/assessment_production/assessment_visual_stimulus_contract_v02_proposal.yml
+    contract_sha256: 2c39d5b2517417de6c46406a0c96820f65a276e66a515f581fd22e03c2b41a45
+    activation_record: decisions/assessment_production/assessment_visual_stimulus_contract_v02_activation.2026-08-19.yml
+    activation_sha256: ad0e9e3981dfbb4be0eea7e0dd63a016c768f1bb17b9537875bc5aa38e8c2d36
+
+human_reserved:
+  - approving each new Assessment Draft or Assessment Program plan
+  - reviewing content, layout, reading order, figure alternatives, and mathematical transcriptions
+  - the wording of the separate-paper line and every wording budget, cap and watch list
+  - assistive-technology testing and any accessibility or PDF/UA conformance determination
+  - real-course production, private-content access grants, and existing-source doctrine activation
+  - any future change to decorative-figure authoring or the standing visual contract
+  - student-final design and promotion, keys, solutions, scoring, secure variants, and delivery
+  - Blackboard upload, Ally observation, publication, and release
+  - opening another immutable default epoch and repointing the selector
+
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+  profile_activation: false
+
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Matt Hester's explicit default-selection decision on 2026-11-02, recorded by mission
+    CURR-ASSESSMENT-WORDING-TUNE-DEFAULT-V01-001 after the problem-set structure v0.5 and the
+    tagged appearance v0.3 were integrated (126787a) and the v0.5 wording measures were tuned, as
+    the v0.6 record, on the real Fall 2026 MATH 21003 sets. The owner choice is recorded here;
+    consumers receive no authority to make further choices.
+
+limitations: >
+  Consuming this recorded decision fills standing presentation and structure data; it grants no
+  operational authority and approves no plan. Mechanical tagging, formula-alternative evidence,
+  layout gates and wording measures establish no correctness, accessibility or PDF/UA
+  conformance, Ally score, assistive-technology usability, pedagogical quality, student-final
+  readiness, delivery authority, or release readiness.

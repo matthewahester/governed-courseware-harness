@@ -1,0 +1,109 @@
+schema_type: assessment_draft_plan
+plan_id: adp-syn-data-2100-units-1-3-problem-set
+kernel_version: 0.1.0
+course:
+  title: Introductory Data Science
+  label: SYN-DATA-2100
+  term: Spring 2027
+public_sources:
+- source_id: syllabus
+  title: Course syllabus (synthetic)
+  role: coverage_basis
+  access: local_file
+  path: syllabus.md
+  sha256: 61a24bc77f0489aa0d120171ef5b97e1c0524e34195ebc0a2cdbc9079d548063
+  verification: byte_bound
+assessment:
+  family: problem_set
+  title: Units 1 to 3 Problem Set
+  purpose: A 45-minute practice problem set over Units 1 to 3, as a student handout with no answers on
+    it - the mean and the median when one value is extreme, interpreting a fitted line and a residual,
+    a confidence interval for a proportion with a formula table, and what a confidence level does and
+    does not promise.
+coverage:
+  units:
+  - 'Unit 1: Exploring and summarizing data'
+  - 'Unit 2: Relationships and fitted lines'
+  - 'Unit 3: Sampling variability and confidence intervals'
+  topics:
+  - Center and spread of a skewed distribution
+  - How one extreme value moves the mean and the median
+  - Interpreting the slope and intercept of a least-squares line
+  - Predictions, residuals and extrapolation
+  - The standard error of a sample proportion
+  - A confidence interval for a proportion with a critical value
+  - What a confidence level promises and how sample size changes an interval
+  outcomes:
+  - Summarize a quantitative variable and choose the summary that suits its shape (from course outcome
+    1).
+  - Interpret a least-squares line, a prediction and a residual in context (from course outcome 2).
+  - Estimate a proportion with a confidence interval by formula and explain what the confidence level
+    does and does not promise (from course outcome 3).
+expectations:
+  student_time_minutes: 45
+  item_count: 4
+  item_types:
+  - multi-part
+  - short calculation
+  - interpretation in context
+  - short written explanation
+balance:
+  interpretation: moderate
+  computation: moderate
+  visual_reasoning: none
+  explanation: moderate
+  transfer: light
+allowed_resources:
+- Non-programmable scientific calculator
+response:
+  medium: on_paper
+  response_space_policy: declared_only
+  location: separate_paper
+  location_resolution: standing_default
+  response_space_resolution: standing_default
+adjustments: []
+target_root: D:/gcs-exemplars-private/intro-data-science/problem-set-units-1-3
+ceiling:
+  draft_only: true
+  no_publication: true
+  no_lms: true
+  no_release: true
+  no_answer_material: true
+unresolved_assumptions:
+- The set's coverage rests on the syllabus's unit descriptions and outcomes; the three lab pages are not
+  bound as a source, so the set does not reuse their datasets or numbers.
+unresolved_blockers: []
+visual_contract:
+  version: 0.2.0
+  contract_record: decisions/assessment_production/assessment_visual_stimulus_contract_v02_proposal.yml
+  contract_sha256: 2c39d5b2517417de6c46406a0c96820f65a276e66a515f581fd22e03c2b41a45
+  activation_record: decisions/assessment_production/assessment_visual_stimulus_contract_v02_activation.2026-08-19.yml
+  activation_sha256: ad0e9e3981dfbb4be0eea7e0dd63a016c768f1bb17b9537875bc5aa38e8c2d36
+document_structure:
+  profile: template_profile:assessment_document_anatomy_problem_set_v7
+  version: 0.7.0
+  resolution: standing_default
+  record_sha256: aca50b3b847520dac559846994ecfa9052ec825761721d39e4e789e062c6cb2f
+pdf_appearance:
+  profile: template_profile:assessment_pdf_style_course_handout_standard_tagged_v3
+  version: 0.3.0
+  resolution: standing_default
+  record_sha256: 7499f678791372442f9e86be5aa638ea2a7641cec4a7aeac2be64e0c8e3466ed
+structure_description: 'a homework-style problem set: a Name and Date line, one short instructions paragraph,
+  and numbered questions with lettered parts, set close together for work on separate paper; a stem stays
+  with its table or figure, and each part stays whole. Its wording is measured: a setup over 120 words,
+  a part over 70 words, or a part with more than 4 tasks is refused, and the other limits only warn'
+appearance_description: 'a restrained black-and-white course handout: twelve-point Times type on US Letter
+  paper with one-inch margins, a centered three-line title naming the course, assessment, and term, a
+  clean Name and Date line where used, a short bold Instructions heading, plainly numbered questions,
+  well-spaced tables and mathematics, a centered page number, and document structure for reading software'
+spacing_description: compact spacing between questions, so the whole set reads as few pages rather than
+  a stack of blank working areas, at the cost of a gap at the foot of a page wherever a question's stem
+  and display moved to the next one
+resolution:
+  standing_defaults_source: decisions/assessment_production/assessment_draft_default_epoch.2026-12-09.yml
+  decision_record_sha256: 1bce037a492ed1ae3a048d8e277ae2087d686eb682dfb6d43c719070485168ea
+  family_pairing: standing_default
+  appearance_selection: standing_default
+  note: standing defaults are versioned; this plan re-measures the exact epoch record it resolved from,
+    so repointing the selector can never invalidate this approval

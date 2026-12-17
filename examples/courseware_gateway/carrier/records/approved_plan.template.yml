@@ -1,0 +1,114 @@
+# WHOLLY SYNTHETIC Course Draft resolved-plan TEMPLATE (the draft's frozen private copy). Not a real
+# plan. The course, the term, the outcomes, the units, and every declared source are invented; the two
+# source records below name real public destinations ONLY so the gateway's link-correspondence rule can
+# be exercised, and this file determines nothing about either one's licence or availability.
+#
+# {{COURSE_ROOT}} is substituted by the validator after it materializes the carrier.
+schema_type: course_draft_plan
+plan_id: cdp-synthetic-gateway-fixture
+kernel_version: 0.2.0
+course:
+  title: Synthetic Gateway Fixture Statistics
+  course_id: SYNTH-0000
+  credits: 3
+  contact_pattern: two 75-minute meetings per week
+  delivery_mode: in_person
+syllabus:
+  path: syllabus.synthetic.md
+  sha256: 4b8d2f6a0c4e8a2c6e0a4c8e2a6c0e4a8c2e6a0c4e8a2c6e0a4c8e2a6c0e4a8c
+  status: syllabus
+syllabus_facts:
+  credit_hours: 3
+  delivery_pattern: standard_three_credit
+  meeting_pattern: Tuesday and Thursday
+  term: Synthetic Term 2099
+  calendar:
+    start_date: '2099-01-12'
+    end_date: '2099-01-26'
+    unit_count: 2
+course_intent: >
+  A wholly synthetic two-unit fixture course used to validate a read-only context gateway. It teaches
+  nothing and is not offered to anyone.
+audience: synthetic fixture readers; no real cohort exists
+outcomes:
+  - id: SO-1
+    outcome: Describe a sampling distribution as a distribution over samples.
+  - id: SO-2
+    outcome: State the frequency interpretation of an interval estimate defensibly.
+constraints: >
+  Synthetic fixture constraints only. No real scheduling, accessibility, or resource constraint is
+  recorded or implied.
+units:
+  - unit_id: unit-01
+    title: Sampling distributions
+    topics: [sampling distribution, standard error, sample size]
+    families: [weekly_notes]
+    exception: null
+  - unit_id: unit-02
+    title: Confidence intervals
+    topics: [interval estimate, confidence level, assumptions]
+    families: [weekly_notes]
+    exception: null
+artifact_families:
+  - family_id: weekly_notes
+    basis: the syllabus describes one notes page per unit
+site_presentation:
+  profile: template_profile:site_layout_course_family_sections
+  version: 0.4.0
+  resolution: standing_default
+  record_path: template_profiles/site_layout.course_family_sections.yml
+  record_sha256: 7c1e3a5b9d0f2a4c6e8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b6d8f0a2c
+instructional_baseline:
+  profile: control_profile:course_draft_baseline
+  version: 0.2.0
+  resolution: standing_default
+  modifiers: []
+  record_path: control_profiles/course_draft_baseline.yml
+  record_sha256: 2c4e6a8c0e2a4c6e8a0c2e4a6c8e0a2c4e6a8c0e2a4c6e8a0c2e4a6c8e0a2c4e
+production_scope:
+  default:
+    prose_words: [400, 4800]
+    meaning_bearing_visuals: [0, 5]
+    worked_examples_floor: 1
+  per_unit_exceptions: {}
+source_posture:
+  student_cost: zero_cost_required
+  primary_source_of_truth: course_site
+  open_sources:
+    - source_id: openintro-os
+      title: OpenIntro Statistics
+      author_or_org: OpenIntro
+      role: sequence
+      access_status: open_verified
+      url: https://www.openintro.org/book/os/
+      license:
+        label: CC BY-SA 3.0
+        status: verified
+        verified_on: '2099-01-05'
+    - source_id: synthetic-local-notes
+      title: Synthetic local supplementary notes
+      author_or_org: Synthetic Fixture Author
+      role: example_ecology
+      access_status: local_only
+      license:
+        label: not determined
+        status: unverified
+  supplements_note: >
+    Availability and licence of the local supplementary notes are not yet confirmed. This is recorded
+    as an open qualification and is never restated as verified, open, or release-ready.
+target_root: '{{COURSE_ROOT}}'
+local_preview:
+  intent: true
+  mode: disabled_execution_quarto
+ceiling:
+  draft_only: true
+  no_publish: true
+  no_lms: true
+  no_release: true
+unresolved_blockers: []
+resolution:
+  standing_defaults_source: SYNTHETIC FIXTURE — no owner decision record was consulted or is implied
+  base_case: synthetic
+  notes: >
+    This plan was hand-authored as a validation fixture. It was not produced by the Course Draft
+    resolver, it binds no real syllabus, and it authorizes nothing.

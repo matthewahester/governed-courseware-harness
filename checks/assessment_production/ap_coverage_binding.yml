@@ -1,0 +1,34 @@
+id: check:ap_coverage_binding
+kind: check
+version: 0.1.0
+title: AP coverage binding — member to artifact-spec to coverage entry (no silent gap)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/assessment_production/ap_coverage_binding.yml
+executable: scripts/check_ap_coverage_binding.py
+provenance:
+  v2_source: curriculum-agent-v2/contracts/assessment/{assessment_coverage_ledger,assessment_artifact_spec}.yml + checks/shared/assessment_production_substrate_structure.yml
+  disposition: port_with_rewrite
+summary: >
+  Read-only reconciliation that every PRODUCED package member (on contract:ap_package_manifest) is bound to an
+  artifact specification (an artifact_spec scaffold on contract:assessment_production_card) AND a coverage-ledger
+  entry, and that the outcome-to-assessment coverage ledger is honest. DECLARED FACTS only — no PDF, no code, no
+  NLP, no real item/key content. Absent a coverage_ledger the package is legacy/back-compat (SKIP).
+severity_model:
+  block:                                 # ERROR
+    - a produced member with no member_binding (SILENT MEMBER GAP)
+    - a produced member not bound to an artifact specification, or a spec_ref resolving to no artifact_spec
+    - a produced member not bound to a coverage entry, or a coverage_entry_ref resolving to no coverage_row (COVERAGE GAP)
+    - a declared outcome with no coverage_row that is not declared an orphan (COVERAGE GAP)
+    - a coverage_row with an invalid coverage_status / evidence_role
+    - a produced member's artifact_spec carrying a true boundary_flag (key/solution/rubric/point/date/secure) or not marked artifact_spec_scaffold
+  skip:
+    - legacy (no coverage_ledger declared)
+  never_automated:
+    - assessment validity, difficulty, correctness, pedagogy, security, release
+limitations: >
+  Structure + binding accounting only — every produced member bound to a spec + a coverage entry, coverage-ledger
+  honesty, no silent member/coverage gap. It authorizes no production, produces no key/solution/rubric, and
+  certifies nothing about validity, difficulty, or correctness.

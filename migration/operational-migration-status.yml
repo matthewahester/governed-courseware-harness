@@ -1,0 +1,933 @@
+# Current operational-migration status.  This is the current source of truth for
+# execution posture; it does not grant authority or revise historical audit verdicts.
+# REDACTION (2026-12-01, release preparation). Every real-course `root:` below, and every machine-local working
+# path in the evidence text, reads `<withheld>/<its last folder name>`: the leading folders named a machine-local
+# location and are withheld. Nothing else changed: no run was added or removed; no course id, term, approval id,
+# date or count changed; and no execution classification, authority flag, capability-matrix value or schema
+# vocabulary changed. version and as_of are unchanged.
+status_type: operational_migration_status
+version: 0.5.0
+as_of: 2026-09-13
+current_source_of_truth: true
+
+# DESCRIPTIVE REFRESH ONLY (2026-09-08, CURR-CURRICULUM-CONSOLIDATION-V01-001). No execution
+# classification, capability-matrix field, authority flag, or schema vocabulary changed. What
+# changed is the as-of date and the current-state summary below, which now names the three normal
+# drafting paths and records the 2026-09-07 standing Assessment Draft appearance.
+# CORRECTIVE REFRESH (2026-09-09, CURR-CURRICULUM-CONSOLIDATION-V01-002). Same scope: the summary's
+# run-posture sentence was reworded so it reports the capability matrix rather than restating it as
+# an exhaustive count or absence. version stays 0.5.0 and every classification, authority flag and
+# capability-matrix value is unchanged.
+# RECORD REFRESH (2026-09-10, CURR-PROGRAM-BOARD-V01-001). Two capability-matrix values changed and
+# nothing else: the weekly_instructor_guide and instructor_guide_program rows' tested_on_math_stats
+# now record the dated FIRST real-course pilot (introductory statistics course A, Fall 2026, weeks 1 to 4,
+# approved by Matt Hester and produced 2026-08-30 in roots outside this repository), in the form the
+# assessment_program row already uses for its first run; their evidence text and the summary say the
+# same. A first run is a dated operational example, not a count, and it accepts no produced guide. No
+# execution classification, authority flag, or schema vocabulary changed; version stays 0.5.0.
+# RUN REGISTER (2026-09-10, CURR-RUN-REGISTER-V01-001). On Matt Hester's direction, every capability row
+# now carries `real_course_runs`: a hand-maintained
+# register of the governed real-course runs whose records stand on disk, one entry per target or
+# program root, each naming the approval it ran under. Rows with entries carry
+# `tested_on_math_stats: real_course_runs_recorded`; the field keeps its historical name because the
+# checker requires the key, but it now has ONE meaning across rows: a summary of real-course posture,
+# with the register holding the facts. The register is complete as of `as_of` and is maintained at
+# each run's closeout by whoever returns it; it is derived from governance records only (plans,
+# approvals, receipts), never from inspecting a produced product. No execution classification,
+# authority flag, or schema vocabulary changed; version stays 0.5.0.
+# DESCRIPTIVE REFRESH (2026-09-13, CURR-ASSESSMENT-GUIDE-METADATA-INTEGRATION-V01-001). One sentence of the
+# assessment_program capability's evidence text changed and nothing else: the guide planning export
+# seam's posture word moves from CANDIDATE to INTEGRATED, INACTIVE, because the reviewed V01-001 to
+# V01-003 chain was merged into canonical main on Matt's direction. Its lifecycle is unchanged:
+# proposed, no activation record, the command and its --verify still refuse before opening anything.
+# No execution classification, authority flag, capability-matrix value, or schema vocabulary changed;
+# version stays 0.5.0.
+# ACTIVATION REFRESH (2026-09-23, CURR-ASSESSMENT-GUIDE-TIMING-INTEGRATION-ACTIVATION-V01-001). Evidence
+# text only: the assessment_program capability's guide planning export sentence moves from INTEGRATED,
+# INACTIVE to ACTIVATED by Matt Hester's owner record of 2026-09-23 for the ordinary Weekly Instructor
+# Guide and Instructor Guide Program planning paths, and the weekly_instructor_guide and
+# instructor_guide_program rows each gain one sentence on consuming it (the accepted
+# CURR-ASSESSMENT-GUIDE-PROGRAM-TIMING-V01-001/-002 chain lets a Program week carry its allocations).
+# No real-course run is added: none has used the export, and every piece of its evidence is
+# synthetic. as_of stays 2026-09-13 because this refresh adds no run and does not re-verify the run
+# register. No execution classification, authority flag, capability-matrix field value, or schema
+# vocabulary changed; version stays 0.5.0.
+# ACTIVATION REFRESH (2026-09-26, CURR-OFFERING-LAB-INTEGRATION-ACTIVATION-V01-001). Evidence text only: the
+# course_draft_kernel_v02 capability gains two sentences. The public instructional_labs Course Draft family,
+# integrated with its accepted chain, is ACTIVATED for ordinary Course Draft plans by Matt Hester's owner record of
+# 2026-09-26 (decisions/authoring/course_draft_instructional_lab_activation.yml); its evidence is synthetic, and no
+# real-course run is added because no real course has used it. The course offering interpretation record
+# integrated with the same chain stays proposed, admits only synthetic fixture records and has no consumer, so no
+# capability row changes for it. as_of stays 2026-09-13 because this refresh adds no run and does not re-verify
+# the run register. No execution classification, authority flag, capability-matrix field value, or schema
+# vocabulary changed; version stays 0.5.0.
+# CANDIDATE NOTE (2026-09-26, CURR-SYLLABUS-TO-PLAN-V01-001). Comment only: the candidate adds the ordinary Course
+# Draft path from a saved syllabus reading (course offering interpretation grammar 0.2.0, starting configurations,
+# the plan binding) behind an owner activation of the route that does not exist, so no capability row changes and
+# no run is added; the course_draft_kernel_v02 row is re-described only if that route is integrated and activated.
+# as_of stays 2026-09-13; version stays 0.5.0.
+# ACTIVATION REFRESH (2026-09-27, CURR-SYLLABUS-TO-PLAN-INTEGRATION-ACTIVATION-V01-001). Evidence text only: the
+# course_draft_kernel_v02 capability's closing sentence about the course offering interpretation record is replaced.
+# The ordinary Course Draft path from a saved syllabus reading, integrated with its accepted chain and the reviewed
+# linked-plan repair, is ACTIVATED by Matt Hester's owner record of 2026-09-27
+# (decisions/authoring/course_draft_offering_route_activation.yml); the offering record (0.2.0) and the starting
+# configurations (0.1.0) are active with it. Its evidence is synthetic, and no real-course run is added because no real
+# offering record exists yet. as_of stays 2026-09-13 because this refresh adds no run and does not re-verify the run
+# register. No execution classification, authority flag, capability-matrix field value, or schema vocabulary changed;
+# version stays 0.5.0.
+# NEUTRALIZING REFRESH (2026-12-12, CURR-HARNESS-V1-AUDIT-FIX-001, decision D7d, for the public release). Each
+# run's course code is replaced by a neutral label that keeps the course's level and kind (for example
+# 'introductory statistics course A'); the evidence prose names the course by the same label and a source commit
+# by its hash alone; and the one verbatim chat quote is dropped. Every run's root, term, approval id, dates and
+# counts, every approver name, and every execution classification, authority flag, capability-matrix value and
+# schema vocabulary are unchanged; no run is added or removed. The current-state summary is reconciled with the
+# register: its counts are now the register's own as of its latest entry (2026-11-02), where they had not been
+# updated as later runs were added, and its standing epochs are the current ones (Course Draft
+# 2026-12-12, Assessment 2026-12-09, Instructor Guide 2026-12-09). version stays 0.5.0; as_of stays 2026-09-13,
+# the date this register was last verified complete, because this refresh re-verifies nothing.
+current_state_summary: >
+  Three normal drafting workflows are selected and reachable, each plan-bound, each stopping at one
+  named human's recorded approval, each capping at ready_for_human_review: Course Draft kernel v0.2
+  (runbook:authoring:course_draft, autonomous_executor); Assessment Draft v0.1 and Assessment
+  Program v0.1 (assessment_production_cli.py, autonomous_executor); and the Weekly Instructor Guide
+  with the Instructor Guide Program (authoring_cli.py, operator_guided). Standing selections are
+  reached through per-workflow current-default selectors pointing at immutable epochs: Course Draft
+  at the 2026-12-12 epoch (the neutral v1.0 standing site presentation), Assessment at the
+  2026-12-09 epoch (the tagged v0.3 appearance and the problem-set structure v0.7 for newly
+  resolved Draft plans and Program children; prior approvals keep their own epochs and pins), and
+  the Instructor Guide pair at the 2026-12-09 epoch (the teaching format's second edition). The
+  human-readable catalog of those selections is docs/production-profiles.md. Real-run posture is
+  unchanged from what the capability matrix already records per capability, and this summary adds
+  nothing to it: since 2026-09-10 each row carries a real_course_runs register listing the governed
+  real-course runs whose records stand on disk (as of its latest entry, 2026-11-02: fourteen Course
+  Draft targets since 2026-08-08, eight Assessment Programs with 302 child drafts, two standalone
+  Assessment Drafts, and seven Instructor Guide Program runs since 2026-08-30 whose twenty-seven
+  weekly guides ran through the weekly kernel), each entry naming its approval. The Instructor Guide profiles still
+  declare validation_scope synthetic_fixture_only, which states the lifecycle-validation scope
+  rather than an execution history. The register is maintained by hand at each run's closeout and
+  is derived from governance records only, never from inspecting any produced product. Selection is an owner authority decision, not validation, and this record
+  certifies nothing.
+
+semantic_control_plane:
+  status: complete
+  evidence:
+    - migration/followup-semantic-migration-audit.yml
+    - migration/SEMANTIC-MIGRATION-CLOSURE.md
+  historical_note: >
+    The failed final audit remains historical evidence of the F1 omission. Its verdict is not rewritten;
+    the follow-up audit supplies the later passing semantic verdict.
+
+runnable_semantics: >
+  runnable: true means resolver-selectable. It does not, by itself, claim that a command executes the
+  procedure. execution_classification below states whether a bounded executor exists.
+execution_classifications:
+  operator_guided: >
+    A human operator carries out the resolved procedure and records its evidence; no autonomous executor
+    is asserted for that runbook.
+  autonomous_executor: >
+    A bounded local v3 command dispatches the runbook's approved operation with explicit roots and retains
+    all authorization, boundary, and human-reserved limits.
+
+runbook_execution:
+  - runbook: runbook:intake:intake_diagnose
+    execution_classification: autonomous_executor
+    executor_script: scripts/authoring_cli.py
+  - runbook: runbook:authoring:author_course_shell
+    execution_classification: autonomous_executor
+    executor_script: scripts/authoring_cli.py
+  - runbook: runbook:authoring:author_public_assessment_outline
+    execution_classification: autonomous_executor
+    executor_script: scripts/authoring_cli.py
+  - runbook: runbook:authoring:author_week_slice
+    execution_classification: autonomous_executor
+    executor_script: scripts/authoring_cli.py
+  - runbook: runbook:authoring:produce_course_draft
+    execution_classification: autonomous_executor
+    executor_script: scripts/authoring_cli.py
+  - runbook: runbook:authoring:course_draft
+    execution_classification: autonomous_executor
+    executor_script: scripts/authoring_cli.py
+  # ADDED 2026-08-28 (CURR-WEEKLY-INSTRUCTOR-GUIDE-NORMAL-PATH-ACTIVATION-V01-019). Classified
+  # OPERATOR_GUIDED, not autonomous: a human deliberately selects one of five explicit
+  # weekly-guide-* subcommands, nothing routes intent to this runbook, no command records an
+  # approval on its own, and no command produces as a side effect of planning.
+  - runbook: runbook:authoring:weekly_instructor_guide
+    execution_classification: operator_guided
+    executor_script: scripts/authoring_cli.py
+  - runbook: runbook:authoring:instructor_guide_program
+    execution_classification: operator_guided
+    executor_script: scripts/authoring_cli.py
+  - runbook: runbook:assessment_production:produce_private_package
+    execution_classification: operator_guided
+  - runbook: runbook:assessment_production:produce_private_drafts_core
+    execution_classification: autonomous_executor
+    executor_script: scripts/assessment_production_cli.py
+  - runbook: runbook:assessment_production:render_synthetic_private_review_pdf
+    execution_classification: autonomous_executor
+    executor_script: scripts/assessment_production_cli.py
+  - runbook: runbook:assessment_production:assessment_draft
+    execution_classification: autonomous_executor
+    executor_script: scripts/assessment_production_cli.py
+  - runbook: runbook:assessment_production:assessment_program
+    execution_classification: autonomous_executor
+    executor_script: scripts/assessment_production_cli.py
+  - runbook: runbook:assessment_production:verify_and_key
+    execution_classification: operator_guided
+  - runbook: runbook:assessment_production:prepare_secure_variants
+    execution_classification: operator_guided
+  - runbook: runbook:assessment_production:prepare_student_final
+    execution_classification: operator_guided
+  - runbook: runbook:assessment_production:assemble_instructor_companion
+    execution_classification: operator_guided
+  - runbook: runbook:assessment_production:prepare_delivery
+    execution_classification: operator_guided
+  - runbook: runbook:review:release_review
+    execution_classification: operator_guided
+
+capability_matrix:
+  - capability: assessment_program_kernel_v01
+    semantic_homed: true
+    operator_guided: false
+    executor_implemented: true
+    tested_synthetically: true
+    tested_on_math_stats: real_course_runs_recorded
+    real_course_runs:
+      - root: '<withheld>/f26-math-21003-program'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: apa-f26-math-21003-01-03e3d537
+        approved_on: '2026-08-18'
+        produced_on: '2026-08-18'
+        child_drafts_produced: 49
+      - root: '<withheld>/f26-math-21003-program-v02'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: apa-f26-math-21003-01-v02-3a11a771
+        approved_on: '2026-08-21'
+        produced_on: '2026-08-21'
+        child_drafts_produced: 51
+      - root: '<withheld>/f26-math-21003-program-v03'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: apa-f26-math-21003-01-v03-9657f916
+        approved_on: '2026-08-22'
+        produced_on: '2026-08-22'
+        child_drafts_produced: 51
+      - root: '<withheld>/f26-math-21003-program-v04'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: apa-f26-math-21003-01-v04-9065682a
+        approved_on: '2026-08-22'
+        produced_on: '2026-08-22'
+        child_drafts_produced: 51
+      - root: '<withheld>/f26-math-21003-homework-tagged-comparison-v02'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: apa-f26-math-21003-homework-tagged-comparison-v02-2c10c177
+        approved_on: '2026-09-06'
+        produced_on: '2026-09-06'
+        child_drafts_produced: 8
+      - root: '<withheld>/f26-math-21003-exit-tickets-quizzes-tagged-v01'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: apa-f26-math-21003-exit-tickets-quizzes-tagged-v01-fa8b1be1
+        approved_on: '2026-09-11'
+        produced_on: '2026-09-11'
+        child_drafts_produced: 40
+      - root: '<withheld>/s27-math-21003-mwf0900-program-v01'
+        course_id: 'introductory statistics course A'
+        term: Spring 2027
+        approval_id: apa-s27-math-21003-mwf0900-program-v01-d5a98a1f
+        approved_on: '2026-09-29'
+        produced_on: '2026-09-30'
+        child_drafts_produced: 49
+      - root: '<withheld>/f26-math-21003-homework-06-08-v02'
+        course_id: 'introductory statistics course A'
+        term: Fall 2026
+        approval_id: apa-f26-math-21003-homework-06-08-v02-4a3223d7
+        approved_on: '2026-11-01'
+        produced_on: '2026-11-01'
+        child_drafts_produced: 3
+    real_course_runs_note: >
+      every entry is one governed program root whose parent records stand under
+      _state/assessment_program/records; each produced child carries its own Assessment Draft
+      receipt; all approvals by Matt Hester (written Matthew Hester in the records of
+      2026-09-11 and 2026-09-29)
+    deferred: false
+    executor_script: scripts/assessment_production_cli.py
+    status: ratified_normal_whole_course_path
+    evidence_emitted_per_operation: >
+      Assessment Program v0.1, RATIFIED by Matt Hester in-session on 2026-08-18
+      (decisions/assessment_production/assessment_program_kernel_v01.yml) as the normal whole-course
+      Assessment Production path. The ratification settles what the path IS; it does NOT authorize
+      integration and does NOT authorize a real-course run, which stays a separate, still-unauthorized
+      decision. program-plan emits a digest-scoped resolved program plan (whose identity includes
+      the byte-bound official syllabus, its digest-bound deterministic extraction, the structured
+      cadence declarations, the derived occurrence universe, and the human-declared retained
+      doctrine), one compact plain-language summary listing every planned assessment, and an
+      unfilled approval template; program-approve records one named human's affirmative answer;
+      program-produce derives per-document child approvals as projections of that one decision,
+      produces each child through the established Assessment Draft path, and writes an owned
+      incompleteness marker, a staged-then-promoted records subtree, a manifest reconciling
+      planned == produced + held + deferred with recomputable doctrine evidence, a receipt, and a
+      run report. The retained course-level doctrine is REUSED through a deterministic projection
+      (ecology and deep practice at plan time and on remeasurement; coverage binding and package
+      accounting at package time). Assessment validity is DELIBERATELY NOT PERFORMED — it needs a
+      reviewer's reading of a rendered assessment — and is recorded as a labelled absence, never a
+      pass, until a reviewer vertical supplies rendered-semantic-review evidence. The commands are
+      selected explicitly by an operator; there is no intent router and no automatic selection.
+      The synthetic fixtures' doctrine floors and depth roles are test inputs, not ratified
+      real-course pedagogy. The FIRST real-course run (introductory statistics course A, Fall 2026) was separately
+      approved in-session and produced on 2026-08-18; review of every produced draft stays
+      human-reserved. This path holds NO keying,
+      scoring, verification, secure-variant, student-final, delivery, LMS, publication, or release
+      capability.
+      Standing visual arrangement (2026-08-20, CURR-ASSESSMENT-VISUAL-STIMULUS-STANDING-
+      DEFAULT-V01-001): a newly resolved program inherits the ratified visual-stimulus contract
+      pair from the 2026-08-20 standing epoch when it declares none (null, empty, and replaced
+      pairs refuse; an identical declaration resolves to the same program), copies it verbatim
+      into every derived child, RECORDS the exact epoch it measured in its resolution block, and
+      threads that epoch into every child resolution — so repointing the current-default selector
+      can never invalidate an approved program. The produced 2026-08-18 program keeps its
+      recorded two-field resolution shape: its epoch is recovered from its own bound children,
+      corroborated against the closed pre-visual list, and it re-measures byte-for-byte.
+      INTEGRATED 2026-09-13, ACTIVATED 2026-09-23 (2026-09-12, CURR-ASSESSMENT-GUIDE-METADATA-V01-001,
+      corrected at V01-002 the same day and at V01-003 on 2026-09-13 — the weekly consumer's
+      displayed-pacing scan now reads every printed text of the guide and its run report names what
+      was read; merged into canonical main on Matt's 2026-09-13 direction by
+      CURR-ASSESSMENT-GUIDE-METADATA-INTEGRATION-V01-001 as engineering integration only; activated
+      for the ordinary Weekly Instructor Guide and Instructor Guide Program planning paths by Matt
+      Hester's owner record of 2026-09-23,
+      decisions/assessment_production/assessment_program_guide_planning_export_activation.2026-09-23.yml,
+      recorded by CURR-ASSESSMENT-GUIDE-TIMING-INTEGRATION-ACTIVATION-V01-001): the
+      program-guide-planning-export command reads a resolved
+      program plan under its recorded approval, the bound summary, and the guide's canonical
+      calendar — four files, nothing else — and writes the grammar 0.3.0 Weekly Instructor
+      Guide assessment projection for one teaching week (identity, public label, family,
+      placement from the occurrence date, the program's DECLARED setting, PLANNED duration,
+      execution scope, verification provenance), or verifies a standing one by byte-exact
+      re-derivation of raw bytes. It produces nothing, approves nothing, implies no PDF, and has
+      run on NO real program: the activation made the command and its --verify available on an
+      operator's explicit command (they corroborate the producer contract's lifecycle and the
+      owner record first, and refuse before opening anything wherever the seam is not active);
+      the in-process synthetic evaluation path is unchanged and still admits a program only when
+      its bound syllabus status is the one the ordinary program surface refuses; and each real
+      program's export stays its own operator run.
+  - capability: assessment_draft_kernel_v01
+    semantic_homed: true
+    operator_guided: false
+    executor_implemented: true
+    tested_synthetically: true
+    tested_on_math_stats: real_course_runs_recorded
+    real_course_runs:
+      - root: '<withheld>/f26-midterm-review'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: ada-math21003-f26-midterm-review-b4b61ef1
+        approved_on: '2026-08-13'
+        produced_on: '2026-08-13'
+        revision_seq: 3
+      - root: '<withheld>/f26-midterm-review-02'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: ada-math21003-f26-midterm-review-02-41315e9c
+        approved_on: '2026-08-14'
+        produced_on: '2026-08-14'
+        revision_seq: 2
+    real_course_runs_note: >
+      standalone drafts only; the 302 child drafts produced inside the eight programs above are
+      counted on the assessment_program_kernel_v01 row; all approvals by Matt Hester
+    deferred: false
+    executor_script: scripts/assessment_production_cli.py
+    evidence_emitted_per_operation: >
+      Assessment Draft v0.1 (2026-08-10): a digest-scoped resolved plan, plain-language summary, and
+      recorded human approval in the session input root; a private draft tree holding one key-free
+      PDF preview plus frozen plan/approval/source, composed TeX, staged figures, layout evidence,
+      receipt, and run report; and a hash-chained per-approval attempt history in the harness
+      repository's own private state. Each compile owns its working directory's cleanup from
+      allocation onward, so a produced receipt records zero retained working directories and a
+      directory that cannot be safely removed is a flagged failure rather than a promoted draft.
+      No key, scoring, secure, student-final, delivery, LMS, publication, or release artifact
+      exists on this path.
+      Response-presentation v0.2 successor (2026-08-13, CURR-ASSESSMENT-DRAFT-RESPONSE-
+      PRESENTATION-V02-001): additive successor profile records and epoch beside the untouched
+      v0.1 records — the resolved plan now carries WHERE students write (on_handout or
+      separate_paper, distinct from the physical medium; separate-paper drafts lay out no working
+      areas, refuse authored response-space blocks, and print one compiler-owned instruction), the
+      successor appearance titles the page with the course label, assessment title, and term, and
+      the RESOLVED plan's response decisions govern normalization, layout marks, recomposition,
+      and package validation. A plan resolved under the recorded pre-v0.2 epoch keeps its
+      location-free response block and original digest (recognized by the exact epoch
+      path-and-digest pair and independently corroborated by the package check), so every earlier
+      approval stays valid. The plan contract, plan-structure check, and normal runbook records
+      are semantic version 0.2.0; the runtime kernel version, ledger version and chain seed,
+      runtime record shapes, and existing approval/receipt interpretation remain 0.1.0.
+      Drive-revision repair + concise-directions v0.3 (2026-08-14, CURR-ASSESSMENT-DRAFT-DRIVE-
+      REVISION-AND-DIRECTIONS-007): one assessment-owned governed-directory move seam now carries
+      the revision displacement, rollback, and interrupted-revision restoration — link-swept and
+      foreign-destination-refusing before any attribute change, clearing ONLY the source root's
+      Windows ReadOnly bit on the observed Drive-mirror failure, retrying the same atomic rename
+      exactly once, restoring the original attribute wherever the tree comes to rest, refusing
+      unrelated permission failures untouched, and naming an unresolved rollback honestly in the
+      attempt history — so same-plan draft-revise works on Drive-mirrored folders without manual
+      attribute clearing. The concise-directions successor adds the v0.3 problem-set anatomy (one
+      short compiler-owned separate-paper sentence; authored directions held to one paragraph and
+      240 normalized visible characters through two closed optional anatomy keys whose absence
+      resolves to the exact historical limits) and the 2026-08-14 epoch pairing it with the
+      unchanged v0.2 appearance. Every v0.1 and v0.2 plan re-resolves canonically unchanged, and
+      moving to the new arrangement is a new plan identity requiring a fresh approval.
+      Independent-review corrective (2026-08-15, ...-CORRECTIVE-008): a corroborated target no
+      longer authorizes removal of an uncorroborated displaced sibling — settlement removes only
+      the exact recorded superseded lineage (receipt digest equal to the recorded revision_of,
+      that digest recorded by an earlier produced event of the same approval, receipt agreement
+      on approval, plan, and target root, link-free) and everything else is STOP AND FLAG with
+      both trees byte-identical; the two diagnostic event fields the first candidate minted were
+      removed so the historical ledger vocabulary is unwidened; and the v0.3 portability case
+      executes in both tracked and untracked candidate states instead of skipping.
+      Standing visual arrangement (2026-08-20, CURR-ASSESSMENT-VISUAL-STIMULUS-STANDING-
+      DEFAULT-V01-001): the 2026-08-20 epoch — Matt Hester's explicit in-session decision —
+      selects the ratified visual-stimulus contract v0.2 as the sole standing visual arrangement,
+      and the resolver inherits the pair (proposal and owner activation, each pinned by exact
+      path and SHA-256) into every newly resolved plan before final validation and identity
+      calculation. Omission inherits; null, empty, and replaced pairs refuse; an identical
+      declaration resolves to the same plan; the activation gate corroborates inherited pairs at
+      every resolution, production, revision, rerender, and package seam; and the approval
+      summary discloses the standing arrangement, every planned figure, and every waiver. Plans
+      recorded under the four pre-visual epochs — recognized only by exact path-and-digest —
+      re-resolve, produce, revise, and rerender byte-for-byte under their unchanged approvals.
+      The plan contract is semantic version 0.4.0 and the normal runbook 0.3.0; the runtime
+      kernel version, ledger version and chain seed, runtime record shapes, and existing
+      approval/receipt interpretation remain unchanged.
+      Standing tagged appearance (2026-09-07, CURR-ASSESSMENT-TAGGED-DEFAULT-V01-001): the
+      2026-09-07 epoch - Matt Hester's explicit in-session selection - makes the tagged-v2
+      course-handout appearance 0.2.0 the standing PDF appearance for newly resolved Draft plans
+      and Program children, with source-derived text alternatives on Formula elements beside
+      MathML. Family pairings and the visual-contract bindings are unchanged; an explicit
+      appearance override remains visible and binds its own profile; previously resolved plans
+      keep their recorded epochs, pins, approvals, and governed revision, recovery and rerender
+      behavior, and are never upgraded by the default change. Rendering still requires the
+      explicitly supplied, digest-matching toolchain root, and the semantic source grammar still
+      requires document_language and informative-figure alternatives; there is no untagged
+      fallback. Mechanical tagging and formula alternatives establish no accessibility or PDF/UA
+      conformance, Ally result, assistive-technology usability, student-final readiness, or
+      release readiness, and they extend no evidence to the separate Instructor Guide renderer.
+  - capability: semantic_control_plane
+    semantic_homed: true
+    operator_guided: false
+    executor_implemented: false
+    tested_synthetically: true
+    tested_on_math_stats: not_run_user_directed_out_of_scope
+    real_course_runs: []
+    deferred: false
+  - capability: grant_bound_course_production
+    semantic_homed: true
+    operator_guided: false
+    executor_implemented: true
+    tested_synthetically: true
+    tested_on_math_stats: not_run_user_directed_out_of_scope
+    real_course_runs: []
+    deferred: false
+    executor_script: scripts/authoring_cli.py
+    evidence_emitted_per_operation: >
+      AW-2 (2026-08-04): course-scoped single-use grant validated and spent in the hash-chained ledger;
+      per-unit plans, pages, observer records, and a run report naming every advisory shortfall; a
+      draft candidate below the authorized target root and nothing anywhere else.
+  - capability: weekly_instructor_guide
+    semantic_homed: true
+    operator_guided: true
+    executor_implemented: true
+    tested_synthetically: true
+    tested_on_math_stats: real_course_runs_recorded
+    real_course_runs:
+      - root: '<withheld>/weeks'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: igpa-math21003-01-f2026-b04396ad
+        approved_on: '2026-08-30'
+        produced_on: '2026-08-30'
+        guides_produced_as_program_children: 4
+      - root: '<withheld>/weeks'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: igpa-math21003-01-f2026-v02-43d93f31
+        approved_on: '2026-08-30'
+        produced_on: '2026-08-30'
+        guides_produced_as_program_children: 4
+      - root: '<withheld>/weeks'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: igpa-math21003-01-f2026-w04-w08-4ac404d2
+        approved_on: '2026-09-11'
+        produced_on: '2026-09-11'
+        guides_produced_as_program_children: 5
+      - root: '<withheld>/weeks'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: igpa-math21003-01-f2026-w07-w15-d0bdf530
+        approved_on: '2026-10-02'
+        produced_on: '2026-10-03'
+        guides_produced_as_program_children: 9
+      - root: '<withheld>/weeks'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: igpa-math21003-01-f2026-w11-v02-e76d7bfe
+        approved_on: '2026-11-02'
+        produced_on: '2026-11-02'
+        guides_produced_as_program_children: 1
+      - root: '<withheld>/weeks'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: igpa-math21003-01-f2026-w12-w14-v02-34849289
+        approved_on: '2026-11-02'
+        produced_on: '2026-11-02'
+        guides_produced_as_program_children: 3
+      - root: '<withheld>/weeks'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: igpa-math21003-01-f2026-w15-v02-d4a5cc17
+        approved_on: '2026-11-02'
+        produced_on: '2026-11-02'
+        guides_produced_as_program_children: 1
+    real_course_runs_note: >
+      no standalone weekly-guide-* run on a real course is recorded; the twenty-seven guides ran through
+      this kernel as the projected children of the two weeks-1-to-4 Program pilots, the
+      weeks-4-to-8 Program run of 2026-09-11, the weeks-7-to-15 Program run of 2026-10-03, whose nine
+      guides are the first real-course guides in the teaching format (the 2026-10-02 epoch), and the
+      three Programs of 2026-11-02 that rebound weeks 11 to 15 to the course notes at commit 33816fc
+    deferred: false
+    executor_script: scripts/authoring_cli.py
+    evidence_emitted_per_operation: >
+      Weekly Instructor Guide, normal-path activation V01-019 (2026-08-28): a resolved
+      offering-bound plan binding five byte-bound source authorities, the current-default
+      selector by identity, the immutable owner epoch by path and digest, and both SELECTED
+      profile pins by id, version, path, and digest; one recorded named-human approval; a
+      staged, validated, atomically promoted private package; one delivered clean teacher PDF
+      and nothing else on the delivery surface; and a hash-chained attempt ledger. ALL
+      evidence to date is SYNTHETIC-FIXTURE evidence from the dedicated validator's isolated
+      temporary worlds. The first real-course production of this kernel's guides was the four
+      projected children of the Instructor Guide Program pilot of 2026-08-30 (introductory
+      statistics course A, Fall 2026, weeks 1 to 4, approved by Matt Hester); no standalone weekly-guide run on a real course is
+      recorded, and the separate private product pilot remains human product evidence for the
+      presentation direction only.
+      V01-019A repair: the projection freeze is binary-exact (a CRLF or LF projection freezes
+      as supplied), each standing profile is pinned by governed path and raw SHA-256 with the
+      digest checked before parsing, and the owner epoch records its activation effects in a
+      closed mapping beside the closed statement of what stays unauthorized — including that
+      resolving a default yields a plan and never a write.
+      Planning metadata (2026-09-23): since Matt Hester's owner activation of the Assessment
+      Program guide planning export, the ordinary plan, approve, produce, revise, and rerender
+      seams admit an ORDINARY export and derive checked per-meeting time plans from its planned
+      durations; a synthetic evaluation export still enters only in process. Its evidence is
+      synthetic; no real-course guide has bound an export.
+  - capability: instructor_guide_program
+    semantic_homed: true
+    operator_guided: true
+    executor_implemented: true
+    tested_synthetically: true
+    tested_on_math_stats: real_course_runs_recorded
+    real_course_runs:
+      - root: '<withheld>/math-21003-f26-igp-w01-w04-program-v01'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: igpa-math21003-01-f2026-b04396ad
+        approved_on: '2026-08-30'
+        produced_on: '2026-08-30'
+        weekly_guides_produced: 4
+      - root: '<withheld>/math-21003-f26-igp-w01-w04-program-v02'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: igpa-math21003-01-f2026-v02-43d93f31
+        approved_on: '2026-08-30'
+        produced_on: '2026-08-30'
+        weekly_guides_produced: 4
+      - root: '<withheld>/math-21003-f26-igp-w04-w08-program-v01'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: igpa-math21003-01-f2026-w04-w08-4ac404d2
+        approved_on: '2026-09-11'
+        produced_on: '2026-09-11'
+        weekly_guides_produced: 5
+      - root: '<withheld>/math-21003-f26-igp-w07-w15-program-v01'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: igpa-math21003-01-f2026-w07-w15-d0bdf530
+        approved_on: '2026-10-02'
+        produced_on: '2026-10-03'
+        weekly_guides_produced: 9
+      - root: '<withheld>/math-21003-f26-igp-w11-program-v02'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: igpa-math21003-01-f2026-w11-v02-e76d7bfe
+        approved_on: '2026-11-02'
+        produced_on: '2026-11-02'
+        weekly_guides_produced: 1
+      - root: '<withheld>/math-21003-f26-igp-w12-w14-program-v02'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: igpa-math21003-01-f2026-w12-w14-v02-34849289
+        approved_on: '2026-11-02'
+        produced_on: '2026-11-02'
+        weekly_guides_produced: 3
+      - root: '<withheld>/math-21003-f26-igp-w15-program-v02'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: igpa-math21003-01-f2026-w15-v02-d4a5cc17
+        approved_on: '2026-11-02'
+        produced_on: '2026-11-02'
+        weekly_guides_produced: 1
+    real_course_runs_note: >
+      the two weeks-1-to-4 pilot runs of 2026-08-30 over the real Fall 2026 syllabus of introductory
+      statistics course A,
+      both settled with all five gates clean and four clean teacher PDFs delivered; approvals by
+      Matt Hester (response verbatim: approved by matt). The weeks-4-to-8 run of 2026-09-11
+      (program igpp-math21003-01-f2026-w04-w08, plan 4ac404d2cefb) bound the current syllabus
+      source and the live course site at commit f6c66f2, settled with all five gates clean, and
+      delivered five clean teacher PDFs; approval by Matthew Hester (response verbatim:
+      Approved (Recommended)). Weeks 1 to 3 and 9 to 15 were deferred by directive in that plan.
+      The weeks-7-to-15 run of 2026-10-03 (program igpp-math21003-01-f2026-w07-w15, plan d0bdf5307fc0),
+      the first real-course Program run in the teaching format, bound the current syllabus source
+      and the committed course site pages at commit f6c66f2, produced nine weekly teaching guides
+      under the 2026-10-02 epoch with no assessment projection and no instructor decision, settled
+      with all five parent gates clean and every week intact, and delivered nine clean teacher PDFs;
+      approval by Matthew Hester (response verbatim: Approved (Recommended)). Weeks 1 to 6 were
+      deferred by directive in that plan.
+      The weeks-11-to-15 rebind of 2026-11-02 (CURR-IGP-W11-W14-NOTES-REBIND-V01-001) ran three
+      teaching-format Programs under the 2026-10-02 epoch from the execution clone
+      <withheld>/curr-igp-w11-w14-exec-v01: igpp-math21003-01-f2026-w11-v02 (plan e76d7bfe0db4, week 11),
+      igpp-math21003-01-f2026-w12-w14-v02 (plan 34849289f7d3, weeks 12 to 14) and
+      igpp-math21003-01-f2026-w15-v02 (plan d4a5cc17c330, week 15), each bound to the course notes at
+      commit 33816fc with every other week deferred by directive; each settled with every week
+      intact and clean package checks, and together they delivered five clean teacher PDFs to
+      <withheld>/math-21003-f26-igp-w11-delivery-v02, <withheld>/math-21003-f26-igp-w12-w14-delivery-v02 and
+      <withheld>/math-21003-f26-igp-w15-delivery-v02; approvals by Matthew Hester (response verbatim:
+      Approved (Recommended)).
+    deferred: false
+    executor_script: scripts/authoring_cli.py
+    evidence_emitted_per_operation: >
+      Instructor Guide Program activation (2026-08-29): one quote-evidenced complete term
+      inventory, one resolved Program plan and named-human approval, strict projected weekly child
+      approvals, serial production through the selected Weekly Instructor Guide kernel, per-week
+      private delivery directories, and closed parent accounting. The successor owner epoch pins
+      the Program kernel, runbook, and policy and explicitly withholds Program-plan approval and
+      real-course execution. Lifecycle evidence remains synthetic-fixture-only by declaration; the
+      first real-course pilot, two governed program runs of 2026-08-30 over the real Fall 2026 syllabus
+      of introductory statistics course A for weeks 1 to 4 (approvals igpa-math21003-01-f2026-b04396ad and
+      igpa-math21003-01-f2026-v02-43d93f31, each under direct human approval), is recorded in
+      tested_on_math_stats and accepts no produced guide.
+      Assessment time allocations (2026-09-23): the accepted CURR-ASSESSMENT-GUIDE-PROGRAM-TIMING-
+      V01-001/-002 chain lets a Program week bind its week's planning export and carry the weekly
+      allocation list into its child, disclosed without naming any assessment before the one
+      approval; with the export's owner activation of the same day the ordinary Program commands
+      admit an ORDINARY export at each child. Its evidence is synthetic; no real-course Program
+      has used it.
+  - capability: course_draft_kernel_v02
+    semantic_homed: true
+    operator_guided: false
+    executor_implemented: true
+    tested_synthetically: true
+    tested_on_math_stats: real_course_runs_recorded
+    real_course_runs:
+      - root: '<withheld>/math-21003-f26-course'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: cda-math-21003-f26-f6dd16dd
+        approved_on: '2026-08-08'
+        produced_on: '2026-08-08'
+        revision_seq: 1
+      - root: '<withheld>/course'
+        course_id: 'graduate mathematical statistics course B'
+        term: Fall 2027
+        approval_id: cda-math-stats-2-8c1f3a62
+        approved_on: '2026-08-15'
+        produced_on: '2026-08-15'
+        revision_seq: 2
+      - root: '<withheld>/course-draft'
+        course_id: 'graduate mathematics course C'
+        term: Fall 2026
+        approval_id: cda-math-75063-f26-a4c42dad
+        approved_on: '2026-08-15'
+        produced_on: '2026-08-15'
+        revision_seq: 1
+      - root: '<withheld>/course'
+        course_id: 'graduate Bayesian workflow course D, number pending'
+        term: Spring 2028
+        approval_id: cda-bayesian-workflow-58b1e67d
+        approved_on: '2026-08-18'
+        produced_on: '2026-08-19'
+        revision_seq: 1
+      - root: '<withheld>/course'
+        course_id: 'graduate Bayesian modeling course E, number pending'
+        term: Spring 2028
+        approval_id: cda-bayes-modeling-67c17158
+        approved_on: '2026-08-18'
+        produced_on: '2026-08-19'
+        revision_seq: 2
+      - root: '<withheld>/course'
+        course_id: 'graduate mathematics course F'
+        term: Spring 2027
+        approval_id: cda-math-7311-f6965a4d
+        approved_on: '2026-08-25'
+        produced_on: '2026-08-25'
+        revision_seq: 1
+      - root: '<withheld>/full-course'
+        course_id: 'graduate mathematics course F'
+        term: Spring 2027
+        approval_id: cda-math-7311-full-e73ecb44
+        approved_on: '2026-08-25'
+        produced_on: '2026-08-26'
+        revision_seq: 1
+      - root: '<withheld>/course'
+        course_id: 'intermediate undergraduate mathematics course G'
+        term: Fall 2026
+        approval_id: cda-math-31103-f26-de94b751
+        approved_on: '2026-08-31'
+        produced_on: '2026-08-31'
+        revision_seq: 1
+      - root: '<withheld>/course-r2'
+        course_id: 'intermediate undergraduate mathematics course G'
+        term: Fall 2026
+        approval_id: cda-math-31103-f26-r2-875ab128
+        approved_on: '2026-08-31'
+        produced_on: '2026-08-31'
+        revision_seq: 1
+      - root: '<withheld>/course'
+        course_id: 'upper-level undergraduate Bayesian statistics course H, number pending'
+        term: Fall 2027
+        approval_id: cda-bayesian-statistics-f723be5b
+        approved_on: '2026-08-31'
+        produced_on: '2026-09-01'
+        revision_seq: 2
+      - root: '<withheld>/course'
+        course_id: 'introductory statistics course A, section 01'
+        term: Fall 2026
+        approval_id: cda-math-21003-f26-03e65d98
+        approved_on: '2026-09-02'
+        produced_on: '2026-09-02'
+        revision_seq: 1
+      - root: '<withheld>/course'
+        course_id: 'first-year mathematics course I'
+        term: Fall 2026
+        approval_id: cda-math-12362-2026-fall-858617bf
+        approved_on: '2026-09-28'
+        produced_on: '2026-09-28'
+        revision_seq: 1
+      - root: '<withheld>/course'
+        course_id: 'introductory statistics course A'
+        term: Fall 2026
+        approval_id: cda-math-21003-2026-fall-0c3e3cca
+        approved_on: '2026-09-28'
+        produced_on: '2026-09-28'
+        revision_seq: 2
+      - root: '<withheld>/course'
+        course_id: 'BAYES-DRAFT'
+        term: Spring 2027
+        approval_id: cda-bayesian-statistics-ug-draft-v2-247dc6ea
+        approved_on: '2026-09-28'
+        produced_on: '2026-09-28'
+        revision_seq: 1
+    real_course_runs_note: >
+      every entry is one governed target root whose _state/course_draft records (approved plan,
+      approval record, production receipt) stand on disk; revision_seq is the receipt's; all
+      approvals by Matthew Hester (written Matt Hester in the three records of 2026-09-28)
+    deferred: false
+    executor_script: scripts/authoring_cli.py
+    evidence_emitted_per_operation: >
+      Course Draft kernel v0.2, displaced-revision authority 006 (2026-08-08): a syllabus-derived resolved plan with
+      typed digest-bound profile pins and a complete plain-language summary under digest-scoped
+      immutable names; one plan-bound human approval RECORDED through the draft-approve interface
+      (approver distinguished from recorder; declining records nothing); a manifest-bound
+      model-authored QMD bundle verified structurally (distinct meaningful role/example spans in
+      distinct parsed sections; purposeful non-decorative visuals) and staged BYTE-PRESERVED;
+      production built in an owned same-volume staging directory, fully validated, and promoted
+      atomically, with deterministic settlement after hard interruption, same-approval revision with
+      preserved receipt lineage, exact recovery of a lost tree, and staged-scan-before-swap
+      rerenders. The preview swap is two renames bracketed by an owned transaction marker with
+      deterministic draft-private staged and displaced paths, so recovery does not depend on any
+      except/finally block running — exercised against REAL process death (a subprocess terminated
+      with os._exit at the mid-swap seams), with one honest manual step: a dead run's lock file is
+      never auto-released and a human removes it. RECOVERY IS ITSELF INTERRUPTIBLE and is idempotent
+      about it: it records its terminal before removing the remnants, so a death between those steps
+      leaves a lifecycle-produced state (terminal recorded, marker standing) that the next invocation
+      recognizes and settles by cleanup alone — no duplicate terminal — while a run with no terminal,
+      several, or any digest disagreement still refuses STOP-AND-FLAG with nothing removed.
+      Rerender authority is bound to the CANONICAL source
+      the production recorded (input-root identity plus the exact approval, resolved-plan, and summary
+      filenames), corroborated against the hash-chained history before it is believed, so neither a
+      cloned packet, an edited receipt, nor a clone-driven revision can re-point it — the revision
+      check running before any recovery, restoration, settlement, or reclamation write and resolving
+      the binding from whichever tree holds the governed draft (the target, or the displaced tree
+      beside it after a revision interrupted between its two moves, link-swept before it is read), so
+      a clone refuses with the target, displaced tree, ledger, transaction state, and locks
+      byte-identical; the live resolved
+      plan is parsed and its canonical digest proven equal to the approval's. A six-section run report, per-unit records, observations, and a production receipt —
+      all self-validated against check:course_draft_runtime_records — in the draft's own private
+      state; an integrated disabled-execution local Quarto preview; and a hash-chained per-approval
+      attempt history (ledger_version 0.4.0; rerenders are governed attempts with bound previews)
+      under _state/course_draft/approval_exercises/ that makes
+      technical retries, revisions, recoveries, and rerenders approval-free and matching success
+      idempotent. Student-visible surfaces carry no machine/governance terminology; the AW-2 grant
+      ceremony is retired from the normal path, its runbook refuses ordinary selection (resolver gate
+      + CLI acknowledgment), and its historical records remain byte-identical. Since 2026-09-26
+      (CURR-OFFERING-LAB-INTEGRATION-ACTIVATION-V01-001) a plan may also declare the public, ungraded
+      instructional_labs family (lab-led or mixed courses; text-only student downloads copied into the
+      preview and never executed), ACTIVATED for ordinary plans by Matt Hester's owner record; its evidence
+      is synthetic and no real course has produced a lab, so real_course_runs is unchanged. Since
+      2026-09-27 (CURR-SYLLABUS-TO-PLAN-INTEGRATION-ACTIVATION-V01-001) the ordinary entry is a saved
+      syllabus reading: a course offering interpretation record (contract:course_offering_interpretation
+      0.2.0, active) and a starting configuration chosen per course derive one complete plan request
+      (offering-check, offering-plan-request), and the kernel re-derives the plan's offering_binding at
+      resolution, production, revision and rerender. The route is ACTIVATED by Matt Hester's owner record;
+      its evidence is synthetic and no real offering record exists yet, so real_course_runs is unchanged.
+      Plans without the binding resolve exactly as before.
+  - capability: intake_and_authoring_draft_generation
+    semantic_homed: true
+    operator_guided: false
+    executor_implemented: true
+    tested_synthetically: true
+    tested_on_math_stats: not_run_user_directed_out_of_scope
+    real_course_runs: []
+    deferred: false
+    executor_script: scripts/authoring_cli.py
+    evidence_emitted_per_operation: >
+      Resolver-selected control set, resolved run plan, six-section run report, runtime receipt, and generated
+      draft-scoped structured records; intake remains diagnose-only and shell/week drafting requires the supplied
+      human confirmation rather than inferred authority.
+  - capability: authoring_local_quarto_render
+    semantic_homed: true
+    operator_guided: false
+    executor_implemented: true
+    tested_synthetically: true
+    tested_on_math_stats: not_run_user_directed_out_of_scope
+    real_course_runs: []
+    deferred: false
+    executor_script: scripts/authoring_cli.py
+    note: >
+      Bounded local evidence only: source and _site stay separate, code execution is disabled-only, user-supplied
+      embeds/directives are refused, and the fixed discovered system Quarto path/SHA-256 are recorded. A sandboxed
+      code-execution evidence workflow and any publication/deployment remain deferred.
+  - capability: authoring_synthetic_rich_course_parity_fixture
+    semantic_homed: true
+    operator_guided: false
+    executor_implemented: true
+    tested_synthetically: true
+    tested_on_math_stats: not_run_user_directed_out_of_scope
+    real_course_runs: []
+    deferred: false
+    executor_script: scripts/authoring_cli.py
+    note: >
+      A wholly synthetic representative course fixture exercises the existing public site and assessment-layout
+      profiles plus a resolver-selected rich page anatomy. It copies only hash-checked inert local SVGs named in
+      a bounded manifest, generates compiler-owned notes/labs/resources routes, requires public source linkage,
+      and renders with execution disabled. It does not read a real course/private assessment, certify quality,
+      or broaden publication, LMS, or code-execution authority.
+  - capability: assessment_production_private_drafts_core
+    semantic_homed: true
+    operator_guided: false
+    executor_implemented: true
+    tested_synthetically: true
+    tested_on_math_stats: not_run_user_directed_out_of_scope
+    real_course_runs: []
+    deferred: false
+    executor_script: scripts/assessment_production_cli.py
+    note: >
+      Bounded v3-native core only: explicit produce_private authorization, conditional named private-read grants,
+      canonical private-root fingerprints, opaque student-visible identifiers, key-free private student drafts,
+      reason-coded holds, manifest/accounting, transactional writes, selected controls/resolved plan/six-section
+      report evidence, and local checks. No real private assessment content was read or generated during validation.
+  - capability: assessment_production_synthetic_private_review_render
+    semantic_homed: true
+    operator_guided: false
+    executor_implemented: true
+    tested_synthetically: true
+    tested_on_math_stats: not_run_user_directed_out_of_scope
+    real_course_runs: []
+    deferred: false
+    executor_script: scripts/assessment_production_cli.py
+    note: >
+      Deliberately narrower than real assessment rendering: the command accepts only the canonical wholly
+      synthetic key-free body, resolver-pins one private assessment_pdf_style profile, emits a confined private
+      PDF plus profile-application/page-layout/hash evidence, and refuses caller-supplied bodies, packages,
+      private reads, delivery, LMS, student-final, and release. Validation proves alternate retained styles
+      materially change output and that profile/evidence/target tampering fails closed.
+  - capability: assessment_production_broader_package_verticals
+    semantic_homed: true
+    operator_guided: true
+    executor_implemented: false
+    tested_synthetically: true
+    synthetic_test_scope: record_layer_contract_and_check_fixtures
+    tested_on_math_stats: not_run_user_directed_out_of_scope
+    real_course_runs: []
+    deferred: true
+    note: >
+      Existing AP runbooks remain operator-guided. The frozen v2 draft generator is behavioral reference only;
+      the bounded v3-native private-drafts core is its explicit ported successor and never reads v2 at runtime.
+  - capability: verification_keying_secure_studentfinal_delivery
+    semantic_homed: true
+    operator_guided: true
+    executor_implemented: false
+    tested_synthetically: true
+    synthetic_test_scope: record_layer_contract_and_check_fixtures
+    tested_on_math_stats: not_run_user_directed_out_of_scope
+    real_course_runs: []
+    deferred: true
+  - capability: release_review
+    semantic_homed: true
+    operator_guided: true
+    executor_implemented: false
+    tested_synthetically: true
+    synthetic_test_scope: record_layer_contract_and_check_fixtures
+    tested_on_math_stats: not_run_user_directed_out_of_scope
+    real_course_runs: []
+    deferred: true
+
+frozen_v2_ap_generator:
+  source: curriculum-agent-v2/scripts/ap_generate_drafts.py
+  runtime_dependency: never
+  current_classification: v3_native_private_drafts_core_ported
+  ported_behavior: >
+    The v3-native bounded core rewrites useful behavior: deterministic numbered prompts and starter code,
+    key-free private drafts, reason-coded holds, manifest/accounting, a neutral checklist, and failure cleanup.
+  still_deferred: >
+    Verification/keying, secure variants, student-final, instructor companion, real-assessment PDF/render,
+    delivery, LMS, and release are separate gated verticals. The frozen v2 script remains read-only behavioral
+    reference only.
+
+runtime_limits_and_residuals:
+  synthetic_evidence_interpretation: >
+    tested_synthetically in the capability matrix means that deterministic marked-synthetic positive and
+    negative fixtures exercise the bounded command and its checks. It is not a claim that a current canonical
+    suite has passed; the independent audit records that current-tree result separately.
+  authoring_quarto:
+    scope: >
+      The local render command stages generated public source and candidate _site output under separate explicit
+      roots, forces code execution off, and records the discovered local Quarto executable and SHA-256.
+    limitation: >
+      Path/hash recording improves reproducibility but does not establish toolchain supply-chain trust, a sandbox,
+      mathematical correctness, accessibility conformance, source rights, or authority to publish. Enabling code
+      requires a separately evidenced execution workflow and human decision.
+  assessment_private_target:
+    scope: >
+      The core rejects public/_site/LMS/render/export markers, requires canonical containment and disjoint roots,
+      and writes only beneath the explicit private target root after authorization and any required named grant.
+    residual_human_decision: >
+      Filesystem shape cannot prove that an otherwise neutral directory is an authorized private-content root.
+      The operator must provide the named scope and private-root classification; the runtime neither infers that
+      classification nor inspects real private material to establish it.
+
+historical_records:
+  records:
+    - migration/SEMANTIC-MIGRATION-CLOSURE.md
+    - migration/v2-v3-completeness-audit.md
+    - migration/final-semantic-migration-audit.yml
+    - migration/followup-semantic-migration-audit.yml
+  note: >
+    These records preserve their original audit/closure scope and verdicts. This file is the current operational
+    execution-status source and does not revise historical findings.
+
+deferred_human_decisions:
+  - private assessment content and named private-content access grants
+  - mathematical or statistical correctness review
+  - accessibility conformance review
+  - source rights and legality
+  - trust decision for the locally installed Quarto toolchain and any future sandboxed code-execution evidence workflow
+  - promotion, release, deployment, and LMS activity

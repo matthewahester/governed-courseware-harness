@@ -1,0 +1,11 @@
+# SYNTHETIC bad — AUDIT LOCK (5D review): private key material NESTED under permitted_metadata. The recursive
+# scan must catch it (reference-only, no embedded private content). Expected: BLOCK.
+schema_type: release_review_evidence_bundle
+bad_for: [release_review_evidence_bundle]
+expect_error_contains: "embeds private content"
+bundle_id: rr-bad-07
+lane: none
+owns_artifact_domain: false
+reviewed_artifacts:
+  - {ref: "_state/assessment/w6/private_package", role: ap_package, status: accepted, surface: private, permitted_metadata: {answer_key: "withheld synthetic value"}}
+boundary_statement: "private; reference-only"

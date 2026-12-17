@@ -1,0 +1,19 @@
+# SYNTHETIC bad fixture — INERT. A held card (card_b) carries no reason code. Expected: BLOCK (a hold with no
+# reason is rejected — a declared hold is complete accounting).
+schema_type: ap_package
+bad_for: [ap_package_structure]
+expect_error_contains: "no reason"
+public_outline_owner: authoring
+production_plan:
+  planned: [card_a, card_b]
+cards:
+  - {card_id: card_a, status: produced, bank_reference: {path: item_bank/synthetic/q1, role: seed, status: referenced}}
+  - {card_id: card_b, status: held}
+manifest:
+  planned: [card_a, card_b]
+  produced: [card_a]
+  held: [{card_ref: card_b}]
+  deferred: []
+review_checklist:
+  covers_produced: [card_a]
+  review_prompts: ["Is each draft a real, answerable assignment?"]

@@ -1,0 +1,249 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (shape + obligations).
+# Originated with the Instructor Guide Program proposal under mission
+# CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-001. The Program is owner-selected and active from the
+# 2026-08-29 successor epoch; all lifecycle evidence remains synthetic-fixture evidence and this
+# contract grants no plan approval or real-course execution.
+#
+# NAMING. This record belongs to the ADDITIVE Authoring-owned Instructor Guide Program family
+# (instructor_guide_program_*), the whole-course parent over the Weekly Instructor Guide kernel.
+# It is NOT part of the legacy Polish-owned instructor_guide_* family (contracts/polish/,
+# contract:instructor_guide_profile), which is untouched.
+id: contract:instructor_guide_program_plan
+kind: artifact_contract
+version: 0.5.0   # 0.4.0 -> 0.5.0 (CURR-ASSESSMENT-GUIDE-PROGRAM-TIMING-V01-001, CANDIDATE): the OPTIONAL
+                 #   per-week assessment_time_allocations list on a request week input and a
+                 #   resolved produce entry, carried exactly into the derived child; see
+                 #   assessment_time_allocations below. A plan without it is unchanged.
+title: Instructor Guide Program plan (request and resolved forms)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Operating-session proposal, mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-001 (2026-08-28);
+    architecture reconciled under CURR-WEEKLY-INSTRUCTOR-GUIDE-PROGRAM-PRODUCT-RECONCILIATION-
+    V01-022. The parent/child topology mirrors the Assessment Program's public architecture (one
+    program plan, one approval, digest-bound children, projected child approvals); the child
+    grammar is the integrated Weekly Instructor Guide kernel, reused unchanged; the
+    canonical-digest identity primitive is reused, never reimplemented.
+summary: >
+  The governed plan of ONE Instructor Guide Program: one actual course offering and term, the
+  five-authority source hierarchy unchanged from the weekly kernel, quote-evidenced term-calendar
+  facts whose declared week count the schedule's own week set must equal exactly, the COMPLETE
+  week inventory with every week in exactly one disposition (produce, no_instruction, hold,
+  defer), one deterministically derived and digest-bound child Weekly Instructor Guide plan per
+  produce week, one separate instructor-input record and one separate assessment-projection
+  status per produce week, the bound weekly profile epoch every child measured, one program
+  target root, one delivery root with per-week directory and filename templates, disclosed
+  conflicts and omissions, the private-only ceiling, and any unresolved blockers. A request plan
+  is session-authored; the resolver validates it against the bound world, derives and classifies
+  the complete inventory, resolves every child plan through the weekly kernel's own seam, and
+  emits the digest-scoped immutable resolved plan whose CANONICAL DIGEST is the program's
+  material identity.
+what_it_does_not_do: >
+  It authorizes nothing (only a recorded human program approval does); it produces nothing
+  (planning writes no course output); it opens no Assessment Program package, private manifest,
+  item, key, rubric, or companion material; it reads no LMS or student data; it selects no
+  profile and no lifecycle; it creates no combined whole-course binder (ceiling.no_binder is
+  exactly true); and it can neither create nor imply a public, LMS, or release surface.
+required_fields:
+  - schema_type              # instructor_guide_program_plan
+  - program_id               # igpp-<slug>; ^igpp-[a-z0-9][a-z0-9.-]{2,80}$
+  - program_kernel_version   # must equal the program runtime-records authority's
+                             #   PROGRAM_KERNEL_VERSION; imported, never restated, for exactly
+                             #   the reason the weekly plan learned three times over
+  - course                   # {label, title, term, version, offering, instructor?}: byte-for-byte
+                             #   the weekly plan's course block, so parent and child can be
+                             #   compared field by field
+  - sources                  # the OFFERING-SCOPED three: official_syllabus {path, sha256,
+                             #   identity, facts}, schedule_calendar {path, sha256},
+                             #   public_course {members}. The per-week instructor-input and
+                             #   assessment-projection bindings live per week (see week_inputs /
+                             #   week_inventory), because the instructor-input record is
+                             #   MATERIALLY PER-WEEK: its checker refuses any sibling week's
+                             #   decision against a given week's plan
+  - term_calendar            # {weeks_declared: N, facts: [{fact_id, kind (week_count |
+                             #   term_boundary), statement, evidence}]}: every fact's evidence is
+                             #   verified whitespace-normalized against the bound syllabus bytes,
+                             #   at least one fact is kind week_count, and the week-count
+                             #   evidence must itself state the declared count (numeral or
+                             #   English word) — completeness is quote-evidenced, never inferred
+                             #   from a partial schedule
+  - extra_problem_reserve    # {min_per_meeting}: copied verbatim into every derived child plan
+  - target_root              # one absolute private program root, outside every repository;
+                             #   children live at weeks/week-NN below it
+  - delivery                 # {clean_pdf_root, week_directory_template, pdf_filename_template}:
+                             #   one approved delivery root holding DISTINCT PER-WEEK DELIVERY
+                             #   DIRECTORIES; each template carries exactly one {NN} token,
+                             #   stays inside [a-z0-9.{}-], and the filename template ends
+                             #   ".pdf"; {NN} expands to the zero-padded two-digit week number,
+                             #   so overlap between weeks is impossible by construction
+  - ceiling                  # closed all-true privacy ceiling: {private_only, draft_only,
+                             #   no_publication, no_lms, no_release, no_binder}
+  - unresolved_blockers      # list; must be EMPTY before an approval may be recorded
+  - week_inventory           # RESOLVED ONLY: the complete inventory; see the_week_inventory
+  - program_profile_epoch    # RESOLVED ONLY: {selector, epoch} — the weekly default authority
+                             #   every child measured, all children equal or the plan refuses
+  - conflicts                # RESOLVED ONLY: from declared_known_conflicts; disclosed, never
+                             #   resolved
+  - omissions                # RESOLVED ONLY: [{what, reason}]; may be []
+  - resolution               # RESOLVED ONLY: the closed honest posture; see the_resolved_posture
+request_only_fields:
+  - week_directives          # [{week, directive (hold | defer), reason}]: the named human's
+                             #   explicit exclusions, each with its reason; consumed into the
+                             #   inventory at resolution
+  - week_inputs              # [{week, theme?, instructor_input {path, sha256},
+                             #   assessment_projection ({status: available, path, sha256} |
+                             #   {status: not_applicable, reason} | {status: absent, reason,
+                             #   essential}), public_course_members [paths],
+                             #   assessment_time_allocations? [{assessment_ref, meeting_scope,
+                             #   sitting_minutes, transition_minutes?}]}]: one entry per
+                             #   meetings-bearing week the plan covers; consumed into the
+                             #   inventory at resolution (the allocation list since 0.5.0)
+  - declared_known_conflicts # carried into conflicts; the resolver claims no general discovery
+optional_fields:
+  - notes_for_reviewer       # request-side plain prose; carried verbatim into the summary;
+                             #   never machine vocabulary
+the_week_inventory: >
+  COMPLETE, OR REFUSED. The schedule's declared week set must equal {1..N} exactly, where N is
+  term_calendar.weeks_declared — a gap, an extra week, or a renumbering refuses before any child
+  is derived. Every week lands in exactly one PLAN-TIME disposition: PRODUCE (the week has
+  scheduled meetings and every required input resolves; the entry binds the derived child plan by
+  id, digest-scoped resolved filename, and canonical digest, the child's program-relative target
+  (weeks/week-NN), its delivery-root-relative directory and PDF filename, its own
+  instructor-input binding, and its own assessment-projection status); NO_INSTRUCTION (the
+  schedule's own row declares an explicit EMPTY meetings list AND at least one no_class entry
+  with its reason — a row whose meetings key is ABSENT refuses, because "the schedule says this
+  week does not meet" and "the schedule does not say" are different facts); HOLD (the week has
+  meetings but a required input is unresolved — an assessment projection declared absent and
+  essential derives a hold with that reason, and an explicit hold directive carries its own);
+  DEFER (the named human's explicit exclusion, with its reason). Every non-produce entry carries
+  a non-empty reason. FAILED IS NOT A DISPOSITION: a failed child production is an attempt
+  outcome recorded in the program attempt history, and no manifest is written while one stands.
+  The produce set and the bound-children set are equal by count AND identity — one child per
+  produce week, no extras, no omissions.
+the_source_authority_hierarchy: >
+  UNCHANGED from the weekly kernel, and enforced there: official syllabus, canonical
+  schedule/calendar, live public course, optional closed Assessment Program projection, named
+  instructor input. The program plan adds no source and no sixth authority; its term-calendar
+  facts are syllabus facts under the syllabus's own authority; and every child plan it derives
+  carries the weekly plan's own five-authority block, verified by the weekly kernel at every
+  seam. A lower authority may supplement but may never silently override a higher one.
+identity_is_the_canonical_digest: >
+  The resolved plan's identity is the SINGLE canonical-digest primitive over every non-underscore
+  field (polish_workbench.canonical_digest; no second digest implementation exists). Resolution
+  is idempotent: re-resolving a resolved plan reproduces it byte-for-byte. The emitted artifacts
+  are digest-scoped and immutable: <stem>.resolved.<12hex>.yml,
+  program_approval_summary.<12hex>.md, program_approval_template.<12hex>.yml. Source, calendar,
+  inventory, child-digest, epoch, target, delivery, ceiling, or directive drift changes the
+  digest and is MATERIAL DRIFT: it refuses at every seam and takes a revised plan and a fresh
+  approval — at a NEW target, because same-target program succession is not implemented.
+children_are_derived_never_authored: >
+  Each produce week's child request plan is derived by ONE PURE FUNCTION of the resolved program
+  facts and that week's row: the course block, the offering-scoped sources, the week's own
+  boundaries and theme, that week's instructor-input and projection bindings, that week's
+  public-course member subset, the copied reserve floor, the derived child target
+  (<target_root>/weeks/week-NN) and delivery path (<clean_pdf_root>/<dir(NN)>/<file(NN)>), and
+  NO profile pins — the child inherits the standing pair from the current default epoch through
+  the weekly kernel's own resolution, and every child's recorded default authority must equal
+  the program's bound epoch exactly. The child plan is resolved through the weekly kernel's own
+  prepare seam and bound by ITS canonical digest, so the one program approval fixes every child
+  exactly at the moment the human decides. The parent never edits, widens, or re-derives an
+  approved child.
+assessment_time_allocations: >
+  Added at 0.5.0 (CURR-ASSESSMENT-GUIDE-PROGRAM-TIMING-V01-001, 2026-09-22; a CANDIDATE, not accepted,
+  not activated). A request week input MAY declare the weekly plan's own assessment_time_allocations
+  list, and the produce entry it becomes carries it EXACTLY — never normalized, defaulted, or
+  re-derived; a week that declares none carries no key, so every plan without allocations keeps
+  its identity byte for byte. The SHAPE is the weekly plan checker's one allocation grammar,
+  imported and never copied (closed keys; an opaque lowercase assessment reference; a meeting-scope
+  slug; a positive whole sitting; 0..15 whole handling minutes; no repeated reference). The parent
+  adds exactly two rules of its own: the list stands only beside an AVAILABLE assessment
+  projection, because planned durations exist only on a planning export; and a week the plan holds
+  or defers by directive refuses the list rather than dropping it. The derived child request
+  carries the same list, and the WEEKLY kernel alone turns it, the bound export, and the schedule
+  into the child's meeting time plans and workload block, refusing every disagreement there
+  (TIMING CONFLICT, OVERFILLED MEETING, UNMEASURABLE MEETING, UNALLOCATED ASSESSMENT, WORKLOAD NOT
+  CLASS TIME, SETTING UNDECLARED, a reference the export does not carry, a meeting other than the
+  placement, an export for another week) — no second duration, calendar, or allocation engine
+  exists. The list is part of the plan's canonical identity and so of every child digest the one
+  approval binds: an edited allocation, a substituted export, a changed calendar, or a changed
+  child is material drift, refused at every seam. The one program summary discloses the
+  allocation EFFECT in plain words, per produce week and per meeting, from each child's own derived
+  blocks — the minutes set aside for planned graded sittings, the handling minutes, and what
+  remains of the meeting's stated length; the meetings with none; the count of graded work outside
+  class time or without a declared setting — and names no assessment: labels, families, and
+  references stay at each week's own boundary, because the parent privacy doctrine forbids
+  hoisting per-week assessment labels or assembling a course-wide assessment view. Every program
+  seam takes a keyword-only synthetic_export_evaluation (default false, no command-line route,
+  never serialized, read from no file or environment) handed unchanged to the weekly kernel's own
+  in-process evaluation seam at every child call; it changes admission of a grammar 0.3.0 export
+  only, and a program binding no export resolves identically under either value. The ordinary path
+  — every operator command — still refuses every planning export at the child, and nothing here
+  activates the producer seam. PROGRAM_KERNEL_VERSION stays 0.3.0 because the selected owner epoch
+  pins it; the program ledger, chain seed, and every weekly runtime constant are unchanged.
+the_resolved_posture: >
+  The resolved plan's resolution block is the CLOSED literal {resolved: true, program_lifecycle:
+  active, activation: owner_recorded, kernel: normal_private_program_path, child_kernel:
+  normal_private_authoring_path, evidence: synthetic_fixture_only, authority_order:
+  [official_syllabus, schedule_calendar, public_course, assessment_projection,
+  instructor_input], conflict_detection:
+  enumerated_mechanical_refusals_plus_declared_known}. The split between kernel and child_kernel
+  is deliberate and honest: both parent and child are selected private authoring paths, while the
+  evidence field remains synthetic_fixture_only because activation is not validation.
+two_roots_one_approval: >
+  The plan distinguishes the PROGRAM TARGET ROOT (the governed program tree: weeks/ holding one
+  complete child package per produce week, and _state/instructor_guide_program/ holding the
+  frozen records, manifest, receipt, report, and incompleteness marker) from the DELIVERY ROOT
+  (per-week directories each receiving exactly one clean teacher PDF and nothing else). The two
+  are disjoint, neither contains the other, neither is inside a repository, a publication or LMS
+  surface, a private assessment path, or the session input root, and every ancestor is
+  link-swept. Parent records carry program-relative and delivery-root-relative paths only; the
+  two absolute roots are declared exactly once, here.
+checked_by: check:instructor_guide_program_plan_structure
+executable: scripts/_instructor_guide_program.py
+validator: scripts/validate_v3_instructor_guide_program.py
+reuses: >
+  polish_workbench.canonical_digest as the SINGLE canonical-digest primitive; the weekly kernel's
+  own byte-binding, schedule-loading, target and delivery screens, and plan-resolution seam for
+  every child; the shared boundary core scripts/_boundary_terms.py and the weekly screens module
+  for every free-text screen. No second digest, no second lexicon, no second calendar authority,
+  and no parallel child-plan resolver is introduced.
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+human_reserved: >
+  Approving any program plan; selecting or activating this kernel; every real-course use; and
+  producing a held or deferred week later, which is a new plan and a fresh approval, never a
+  quiet continuation.
+limitations: >
+  An EVIDENCE substrate for one candidate parent kernel. A resolved plan asserts only that its
+  bindings verified at resolution time; it certifies no pedagogy, no correctness, no
+  accessibility, and no release readiness; planning writes no course output; and nothing
+  produced under it is release-ready until a human, outside this path, says so.
+repaired_at_v01_002: >
+  Mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-002 (2026-08-29). TWO truth repairs. The week-count support rule is CONTEXTUAL: the declared count must stand within two words of "week"/"weeks" in the bound evidence, so an unrelated numeral ("worth 5 points", "five assessments") can no longer masquerade as a week count. And the approval summary now REPRODUCES the bound week-count evidence verbatim beside its claim, so its statement about the syllabus is literally true rather than a description of a binding the reader cannot see.
+repaired_at_v01_007: >
+  Mission CURR-INSTRUCTOR-GUIDE-PROGRAM-WEEK-INVENTORY-EVIDENCE-REPAIR-V01-007 (2026-08-30). ONE
+  real-course compatibility repair, in the ACCEPTED INTERPRETATION of the existing evidence string
+  and nowhere else. The V01-002 rule above STANDS UNCHANGED and remains the first admissible mode:
+  contextual phrase evidence, where the declared count stands within two words of "week"/"weeks".
+  A SECOND mode is admitted inside the same string-valued week_count fact, an EXPLICIT ENUMERATED
+  WEEK TABLE. A syllabus that states its term length as a table rather than a sentence, a "Wk"
+  column enumerating rows 1 through N, states a COMPLETE inventory in its own words; refusing it
+  forced a syllabus edit made only to satisfy a parser, which is not a thing this repository asks
+  of a course. The reading is deliberately narrow. Two bounded row forms and no more, the LaTeX
+  first-column form "1 & ... \\" and the Markdown first-column form "| 1 | ... |"; a first-column
+  "Wk" or "Week" heading required; ONLY first-column labels read; non-week rows marked with a dash
+  ignored; and the labels exactly 1..N, in order, each occurring once. So a gap, a duplicate, a
+  reordering, a zero, a negative label, a row above N, a partial table, a headingless numbered
+  list, and any numeral living in a date, theme, note, or percentage column all fail to establish
+  completeness. NOTHING ELSE MOVES. The plan's serialized shape, the week_count carrier, the
+  runtime records, the authority meaning, and the operator command surface are untouched;
+  PROGRAM_KERNEL_VERSION stays 0.3.0 because what a program record MEANS did not change; the
+  evidence is still verified verbatim, whitespace-normalized, against the byte-bound UTF-8
+  syllabus; and the schedule's own week set must still independently equal {1..N}. Two locks, not
+  one. The strict-UTF-8 syllabus requirement is likewise unchanged, so a real course binds its
+  .tex syllabus source and never a PDF.

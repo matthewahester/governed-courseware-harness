@@ -1,0 +1,27 @@
+# v3 foundation skeleton — keep the tree clean of runtime/transient artifacts.
+__pycache__/
+*.pyc
+# Durable per-course runtime state is written by (future) runs, never by the foundation.
+_state/
+
+/.quarto/
+**/*.quarto_ipynb
+# Quarto RENDER OUTPUT is generated, never source. `_site/` is Quarto's output directory, so this covers
+# a render staged anywhere in the tree — including a debug/staging root — rather than naming one folder
+# that the next staging run would sidestep. scripts/validate_v3_bootstrap.py reads THIS file to decide
+# what is source, so a render dump can no longer fail the provenance walk (it still may not hide a
+# provenance-declared file; that direction is guarded in the validator).
+_site/
+# PER-MACHINE scratch configuration, never governance: one line naming a directory on unsynced local disk
+# where ephemeral validator/staging work is allocated (scripts/_scratch.py). Machine-specific by nature, so
+# it is not committed; absent it, the system temp directory is used. `$CURRICULUM_AGENT_V3_SCRATCH`
+# overrides both.
+/.scratch-root
+# A Python VIRTUAL ENVIRONMENT made inside the clone (docs/requirements.md) is local tooling, never source.
+.venv/
+venv/
+# What `python -m pip install -e .` (pyproject.toml) or a package build writes into the clone: the package's
+# metadata folder, setuptools' build folder and a built distribution. Generated, never source.
+*.egg-info/
+/build/
+/dist/

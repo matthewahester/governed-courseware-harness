@@ -1,0 +1,29 @@
+id: check:assessment_private_review_render
+kind: check
+version: 0.1.0
+title: Synthetic Assessment private-review render runtime
+check_type: structural_and_rendered_layout
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/assessment_production/assessment_private_review_render.yml
+executable: scripts/check_assessment_private_review_render.py
+provenance:
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only validation of one completed synthetic-only Assessment private-review render root. It verifies the
+  fixed fixture hash, exact resolver-pinned assessment_pdf_style/private selection, profile-application evidence,
+  actual PDF hash and rendered page evidence, confined artifact inventory, receipt digest, and explicit deferred
+  delivery/LMS/release boundary. It never opens real assessment content.
+severity_model:
+  block:
+    - missing, non-canonical, or body-hash-mismatched synthetic input evidence
+    - a missing, wrong, duplicate, literal-path, or unconsumed assessment_pdf_style/private profile
+    - profile-application evidence that does not exactly bind the resolved plan and named PDF output
+    - PDF hash, page evidence, profile identity, artifact digest, or private-review draft-marking mismatch
+    - an unexpected artifact or delivery/LMS/release/student-final/real-content claim
+limitations: >
+  Structural and rendered-layout evidence over the fixed synthetic fixture only. A clean result certifies no
+  assessment correctness, pedagogy, accessibility conformance, source rights, security, acceptance, delivery,
+  LMS readiness, student-final fitness, or release.

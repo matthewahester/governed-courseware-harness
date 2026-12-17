@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>unit-03 – Quantitative Environmental Modeling</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-ea57450cf74576ca82fdc8fc810d29ae.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../styles/course_family_sections.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Quantitative Environmental Modeling</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../syllabus.html"> 
+<span class="menu-text">Syllabus</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../schedule.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../notes/unit-03.html">3 — Causal pathways in watersheds</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../notes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 — Stocks, flows and box models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 — Rates, decay and feedback</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-03.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">3 — Causal pathways in watersheds</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Resources</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="2">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#unit-3-causal-pathways-in-watersheds" id="toc-unit-3-causal-pathways-in-watersheds" class="nav-link active" data-scroll-target="#unit-3-causal-pathways-in-watersheds">Unit 3: Causal pathways in watersheds</a>
+  <ul class="collapse">
+  <li><a href="#the-question-this-unit-answers" id="toc-the-question-this-unit-answers" class="nav-link" data-scroll-target="#the-question-this-unit-answers">The question this unit answers</a>
+  <ul class="collapse">
+  <li><a href="#why-a-chain-of-causes-needs-a-diagram" id="toc-why-a-chain-of-causes-needs-a-diagram" class="nav-link" data-scroll-target="#why-a-chain-of-causes-needs-a-diagram">Why a chain of causes needs a diagram</a></li>
+  </ul></li>
+  <li><a href="#what-you-will-be-able-to-do" id="toc-what-you-will-be-able-to-do" class="nav-link" data-scroll-target="#what-you-will-be-able-to-do">What you will be able to do</a></li>
+  <li><a href="#words-we-will-use-carefully" id="toc-words-we-will-use-carefully" class="nav-link" data-scroll-target="#words-we-will-use-carefully">Words we will use carefully</a></li>
+  <li><a href="#from-land-to-lake-a-causal-pathway" id="toc-from-land-to-lake-a-causal-pathway" class="nav-link" data-scroll-target="#from-land-to-lake-a-causal-pathway">From land to lake: a causal pathway</a>
+  <ul class="collapse">
+  <li><a href="#reading-a-causal-diagram" id="toc-reading-a-causal-diagram" class="nav-link" data-scroll-target="#reading-a-causal-diagram">Reading a causal diagram</a></li>
+  <li><a href="#export-coefficients-and-the-nitrogen-load" id="toc-export-coefficients-and-the-nitrogen-load" class="nav-link" data-scroll-target="#export-coefficients-and-the-nitrogen-load">Export coefficients and the nitrogen load</a></li>
+  <li><a href="#when-a-comparison-can-mislead" id="toc-when-a-comparison-can-mislead" class="nav-link" data-scroll-target="#when-a-comparison-can-mislead">When a comparison can mislead</a></li>
+  </ul></li>
+  <li><a href="#worked-example-the-yearly-nitrogen-load-of-the-willow-creek-watershed" id="toc-worked-example-the-yearly-nitrogen-load-of-the-willow-creek-watershed" class="nav-link" data-scroll-target="#worked-example-the-yearly-nitrogen-load-of-the-willow-creek-watershed">Worked example: the yearly nitrogen load of the Willow Creek watershed</a></li>
+  <li><a href="#worked-example-how-much-of-the-oxygen-drop-do-the-algae-explain" id="toc-worked-example-how-much-of-the-oxygen-drop-do-the-algae-explain" class="nav-link" data-scroll-target="#worked-example-how-much-of-the-oxygen-drop-do-the-algae-explain">Worked example: how much of the oxygen drop do the algae explain?</a>
+  <ul class="collapse">
+  <li><a href="#the-same-reasoning-in-a-new-setting-roads-and-mayflies" id="toc-the-same-reasoning-in-a-new-setting-roads-and-mayflies" class="nav-link" data-scroll-target="#the-same-reasoning-in-a-new-setting-roads-and-mayflies">The same reasoning in a new setting: roads and mayflies</a></li>
+  </ul></li>
+  <li><a href="#a-misreading-to-avoid" id="toc-a-misreading-to-avoid" class="nav-link" data-scroll-target="#a-misreading-to-avoid">A misreading to avoid</a></li>
+  <li><a href="#try-it-yourself" id="toc-try-it-yourself" class="nav-link" data-scroll-target="#try-it-yourself">Try it yourself</a></li>
+  <li><a href="#where-to-read-more" id="toc-where-to-read-more" class="nav-link" data-scroll-target="#where-to-read-more">Where to read more</a></li>
+  <li><a href="#where-this-goes-next" id="toc-where-this-goes-next" class="nav-link" data-scroll-target="#where-this-goes-next">Where this goes next</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../notes/unit-03.html">3 — Causal pathways in watersheds</a></li></ol></nav></header>
+
+
+
+
+<section id="unit-3-causal-pathways-in-watersheds" class="level1">
+<h1>Unit 3: Causal pathways in watersheds</h1>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>These notes belong to a synthetic demonstration course. An AI model wrote them. Every watershed, lake and number in them is invented for teaching, and no text is copied from a published book or website.</p>
+</div>
+</div>
+<section id="the-question-this-unit-answers" class="level2">
+<h2 class="anchored" data-anchor-id="the-question-this-unit-answers">The question this unit answers</h2>
+<p>After a wet spring, a lake downstream of farmland and a growing town turns green by midsummer. By late summer, fishers find dead fish along the shore, and a water sample from near the bottom shows almost no dissolved oxygen. Everyone has an explanation. Farmers point to the town’s lawns and storm drains. Town residents point to the fields. A local paper blames the heat wave. Who is right?</p>
+<p>Probably all of them, in part. This unit gives you two tools for sorting the explanations out. The first is arithmetic: export coefficients, which turn a map of land cover into an estimate of how much nitrogen a watershed sends to its lake each year. The second is a way of drawing and reading chains of causes: the causal diagram, which shows how rain on a field can lead, step by step, to low oxygen at the bottom of a lake, and which warns you when a comparison in the data could mislead because something else drives both of the things being compared.</p>
+<section id="why-a-chain-of-causes-needs-a-diagram" class="level3">
+<h3 class="anchored" data-anchor-id="why-a-chain-of-causes-needs-a-diagram">Why a chain of causes needs a diagram</h3>
+<p>The story from field to fish kill has at least five links: rain, runoff, nutrient load, algal growth and oxygen loss. Each link is ordinary science. The trouble starts when people reason about the chain as a whole using data that cover only part of it. A town might notice that its greenest summers are also its summers with the lowest oxygen and conclude that algae explain everything. Another town might cut its fertilizer use and see no change in its lake for years and conclude that fertilizer never mattered. Both conclusions can be wrong, and a causal diagram shows why: it makes every link, and every outside influence, visible at once, so you can ask which comparison actually tests which link.</p>
+</section>
+</section>
+<section id="what-you-will-be-able-to-do" class="level2">
+<h2 class="anchored" data-anchor-id="what-you-will-be-able-to-do">What you will be able to do</h2>
+<p>By the end of this unit you should be able to:</p>
+<ul>
+<li>Estimate a watershed’s yearly nitrogen load from land-cover areas and export coefficients.</li>
+<li>Trace a causal pathway from storm runoff to low bottom-water oxygen and name a confounder that could imitate it.</li>
+<li>Read a causal diagram, follow a path through it, and identify the mediators along a path.</li>
+<li>Explain why a strong correlation between two variables on a pathway can overstate the effect of one on the other, and describe a comparison that would reduce the problem.</li>
+<li>Judge which land-cover change would reduce a watershed’s load the most, and say what the export-coefficient method leaves out.</li>
+</ul>
+</section>
+<section id="words-we-will-use-carefully" class="level2">
+<h2 class="anchored" data-anchor-id="words-we-will-use-carefully">Words we will use carefully</h2>
+<ul>
+<li><strong>Watershed.</strong> All the land that drains to one point on a stream or one lake. Rain falling anywhere in the watershed can end up at that point.</li>
+<li><strong>Land cover.</strong> What covers the ground: forest, pasture, row crops, pavement and roofs, wetland.</li>
+<li><strong>Export coefficient.</strong> The average amount of a nutrient that one hectare of a land-cover type sends to streams each year, in kilograms per hectare per year. A hectare is 10,000 square metres, a square 100 metres on a side, a little larger than a soccer field.</li>
+<li><strong>Nutrient load.</strong> The total mass of a nutrient delivered to a lake in a year, in kilograms per year.</li>
+<li><strong>Eutrophication.</strong> The over-enrichment of a water body with nutrients, leading to dense algal growth.</li>
+<li><strong>Hypoxia.</strong> Dissolved oxygen low enough, usually below about 2 milligrams per litre, to stress or kill fish.</li>
+<li><strong>Causal diagram.</strong> A drawing in which each arrow means “a change here causes a change there”, with no arrow going in a circle.</li>
+<li><strong>Mediator.</strong> A variable on a path between a cause and its effect, through which the cause works: runoff mediates the effect of rain on the nitrogen load.</li>
+<li><strong>Confounder.</strong> A common cause of two variables, which can make them move together even if neither affects the other. Also called a common cause.</li>
+</ul>
+</section>
+<section id="from-land-to-lake-a-causal-pathway" class="level2">
+<h2 class="anchored" data-anchor-id="from-land-to-lake-a-causal-pathway">From land to lake: a causal pathway</h2>
+<section id="reading-a-causal-diagram" class="level3">
+<h3 class="anchored" data-anchor-id="reading-a-causal-diagram">Reading a causal diagram</h3>
+<p>The figure draws the story as a causal diagram. Read each arrow as “more of this causes more, or less, of that”.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-03/causal-pathway.svg" class="img-fluid figure-img" alt="Causal diagram: heavy rain and paved or farmed land raise storm runoff, which carries nitrogen to the lake; nitrogen feeds algae; decaying algae use up bottom-water oxygen. Warm, calm water has dashed arrows to both algae and low oxygen."></p>
+<figcaption>A causal pathway from rain and land cover to low oxygen</figcaption>
+</figure>
+</div>
+<p>Start at the left. Heavy rain and paved or farmed land both increase storm runoff: rain supplies the water, and pavement, roofs and bare cropland let it run off rather than soak in. Runoff carries nitrogen, from fertilizer, manure, lawns and pet waste, into streams and on to the lake, raising the nitrogen load. The nitrogen feeds algal growth. When the algae die, they sink, and bacteria decomposing them near the bottom use up dissolved oxygen faster than it can be replaced. The result is low oxygen in the bottom water.</p>
+<p>That chain is a single causal path: rain, runoff, nitrogen load, algae, low oxygen. Every variable in the middle is a mediator. Rain affects oxygen only through runoff, the load and the algae; block any link, and rain stops mattering to the oxygen.</p>
+<p>Now look at the box in the lower left, warm, calm water, with its dashed arrows. Warm weather speeds the growth of algae, so it points to algal biomass. It also points directly to low oxygen, by two physical routes. Warm water holds less dissolved oxygen than cold water: at 25 degrees Celsius, fully saturated water holds about 8 milligrams per litre, against about 11 at 10 degrees. And calm, hot weather lets the lake stratify, with a warm surface layer floating on cold bottom water, so wind and waves can no longer mix oxygen from the air down to the bottom. Warm, calm water is a confounder of the link between algae and low oxygen: it causes both.</p>
+</section>
+<section id="export-coefficients-and-the-nitrogen-load" class="level3">
+<h3 class="anchored" data-anchor-id="export-coefficients-and-the-nitrogen-load">Export coefficients and the nitrogen load</h3>
+<p>How much nitrogen a watershed sends to its lake depends mostly on what covers its land. Decades of stream measurements have been summarized as export coefficients: typical yearly losses of a nutrient per hectare of each land-cover type. The figure shows a set of invented coefficients in the range that real studies report for nitrogen.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-03/export-coefficients.svg" class="img-fluid figure-img" alt="Bar chart of nitrogen export in kilograms per hectare per year: forest 2.5, pasture 9, urban 11, row crops 22."></p>
+<figcaption>Yearly nitrogen export by land cover</figcaption>
+</figure>
+</div>
+<p>Forest loses little: its soil holds water and its plants take up nitrogen through a long growing season. Pasture and urban land lose several times more. Row crops, fertilized heavily and bare for part of the year, lose the most, nearly nine times as much as forest.</p>
+<p>The estimate of a watershed’s yearly load is a sum over land-cover types:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">load</mtext><mo>=</mo><munder><mo>∑</mo><mtext mathvariant="normal">cover types</mtext></munder><mtext mathvariant="normal">area</mtext><mo>×</mo><mtext mathvariant="normal">export coefficient</mtext><mi>.</mi></mrow><annotation encoding="application/x-tex">\text{load} = \sum_{\text{cover types}} \text{area} \times \text{export coefficient}.</annotation></semantics></math></p>
+<p>With areas in hectares and coefficients in kilograms per hectare per year, the load comes out in kilograms per year. That load is the inflow <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> of the box model in Unit 1, so export coefficients are the link between a land-use map and the lake model you already know.</p>
+</section>
+<section id="when-a-comparison-can-mislead" class="level3">
+<h3 class="anchored" data-anchor-id="when-a-comparison-can-mislead">When a comparison can mislead</h3>
+<p>The causal diagram also tells you when data could mislead. Suppose you collect, for twenty summers across several lakes in one region, the average summer chlorophyll, a measure of algal biomass, and the bottom-water oxygen in late summer. The figure plots them.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-03/bloom-oxygen-by-summer.svg" class="img-fluid figure-img" alt="Scatter plot of bottom-water oxygen against chlorophyll for 20 lake-summers. Ten cool summers cluster at low chlorophyll and high oxygen, ten warm summers at high chlorophyll and low oxygen; within each group oxygen falls more gently."></p>
+<figcaption>Algal biomass and bottom-water oxygen in twenty lake-summers</figcaption>
+</figure>
+</div>
+<p>Taken together, the twenty summers show a very strong negative relationship: more chlorophyll, less oxygen. But the points fall into two clusters. The cool summers sit at the upper left, with less algae and more oxygen. The warm summers sit at the lower right, with more algae and less oxygen. Warm, calm weather moves a summer down and to the right at once, by speeding algal growth and by lowering oxygen directly. Part of the pattern in the pooled data is the confounder at work, not the algae.</p>
+</section>
+</section>
+<section id="worked-example-the-yearly-nitrogen-load-of-the-willow-creek-watershed" class="level2">
+<h2 class="anchored" data-anchor-id="worked-example-the-yearly-nitrogen-load-of-the-willow-creek-watershed">Worked example: the yearly nitrogen load of the Willow Creek watershed</h2>
+<p>Willow Creek drains 4,000 hectares into Willow Lake. A land-cover map shows 1,200 hectares of forest, 800 of pasture, 300 of urban land and 1,700 of row crops. Using the export coefficients in the figure, estimate the creek’s yearly nitrogen load, and find which land-cover type contributes most.</p>
+<p><strong>Step 1: one product per cover type.</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>land cover</th>
+<th>area (ha)</th>
+<th>coefficient (kg/ha/yr)</th>
+<th>load (kg/yr)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>forest</td>
+<td>1,200</td>
+<td>2.5</td>
+<td>3,000</td>
+</tr>
+<tr class="even">
+<td>pasture</td>
+<td>800</td>
+<td>9</td>
+<td>7,200</td>
+</tr>
+<tr class="odd">
+<td>urban</td>
+<td>300</td>
+<td>11</td>
+<td>3,300</td>
+</tr>
+<tr class="even">
+<td>row crops</td>
+<td>1,700</td>
+<td>22</td>
+<td>37,400</td>
+</tr>
+<tr class="odd">
+<td>total</td>
+<td>4,000</td>
+<td></td>
+<td>50,900</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2: the total.</strong> Adding the column gives about 50,900 kilograms of nitrogen a year, roughly 51 tonnes.</p>
+<p><strong>Step 3: the shares.</strong> Row crops cover <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1700</mn><mi>/</mi><mn>4000</mn><mo>=</mo><mn>42.5</mn></mrow><annotation encoding="application/x-tex">1700/4000 = 42.5</annotation></semantics></math> percent of the watershed but send <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>37400</mn><mi>/</mi><mn>50900</mn><mo>≈</mo><mn>73</mn></mrow><annotation encoding="application/x-tex">37400/50900 \approx 73</annotation></semantics></math> percent of the nitrogen. Forest covers 30 percent of the land and sends about 6 percent of the nitrogen. Shares of load and shares of area can be very different, and the difference is where management attention pays off.</p>
+<p><strong>Step 4: a land-use change.</strong> Suppose a conservation program converts 500 hectares of row crops to pasture. Each converted hectare changes from 22 to 9 kilograms a year, a drop of 13, so the load falls by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>500</mn><mo>×</mo><mn>13</mn><mo>=</mo><mn>6</mn><mo>,</mo><mn>500</mn></mrow><annotation encoding="application/x-tex">500 \times 13 = 6{,}500</annotation></semantics></math> kilograms, to 44,400, about 13 percent less. Converting the same 500 hectares of row crops to forest would cut <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>500</mn><mo>×</mo><mn>19.5</mn><mo>=</mo><mn>9</mn><mo>,</mo><mn>750</mn></mrow><annotation encoding="application/x-tex">500 \times 19.5 = 9{,}750</annotation></semantics></math> kilograms instead.</p>
+<p><strong>Step 5: what the estimate is and is not.</strong> Export coefficients are averages over many watersheds and many years. A wet year can send two or three times the average load, a dry year much less, because the load travels with runoff. Soils, slopes, distance to the stream and conservation practices such as buffer strips change the real numbers. The method gives a defensible first estimate and a fair comparison of options, not a measurement. Before spending money on a program, a watershed group would want stream samples to check it.</p>
+</section>
+<section id="worked-example-how-much-of-the-oxygen-drop-do-the-algae-explain" class="level2">
+<h2 class="anchored" data-anchor-id="worked-example-how-much-of-the-oxygen-drop-do-the-algae-explain">Worked example: how much of the oxygen drop do the algae explain?</h2>
+<p>Return to the twenty lake-summers. Lake managers want to know how much bottom-water oxygen would improve if they could reduce algae, for example by cutting the nitrogen load. A tempting approach is to fit one line to all twenty summers and read its slope.</p>
+<p><strong>Step 1: the pooled comparison.</strong> Across all twenty summers the correlation is about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.94</mn></mrow><annotation encoding="application/x-tex">-0.94</annotation></semantics></math>, and the least-squares slope is about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.080</mn></mrow><annotation encoding="application/x-tex">-0.080</annotation></semantics></math> milligrams per litre of oxygen for each microgram per litre of chlorophyll. Taken at face value, cutting chlorophyll by 10 micrograms per litre would raise bottom oxygen by about 0.8 milligrams per litre.</p>
+<p><strong>Step 2: compare like with like.</strong> The diagram says warm, calm weather is a common cause of more algae and less oxygen, so a fairer comparison holds the weather roughly fixed by looking within each kind of summer. Within the ten cool summers the slope is about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.046</mn></mrow><annotation encoding="application/x-tex">-0.046</annotation></semantics></math>, and within the ten warm summers about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.028</mn></mrow><annotation encoding="application/x-tex">-0.028</annotation></semantics></math>. The correlations within groups are weaker too, about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.61</mn></mrow><annotation encoding="application/x-tex">-0.61</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.72</mn></mrow><annotation encoding="application/x-tex">-0.72</annotation></semantics></math>.</p>
+<p><strong>Step 3: interpret the gap.</strong> Within a kind of summer, 10 more micrograms per litre of chlorophyll goes with roughly 0.3 to 0.5 milligrams per litre less oxygen, about a third to a half of what the pooled slope suggested. The pooled line credited the algae with oxygen losses that the warm, calm weather caused directly. Between the two groups, the average chlorophyll differs by about 38 micrograms per litre and the average oxygen by about 3.5 milligrams per litre; the within-group slopes attribute only something like 1 to 2 milligrams per litre of that oxygen gap to the algae.</p>
+<p><strong>Step 4: state the conclusion honestly.</strong> The data support a real link between algae and low oxygen: within each kind of summer, greener lakes still have less oxygen at the bottom, as the decay pathway predicts. But the pooled slope overstates how much cutting algae would help, because part of it belongs to the weather. Even the within-group comparison is still observational. Lakes differ in depth and shape too, and those could confound the comparison further. An experiment, or a study that follows the same lakes as their nitrogen loads change, would be a stronger test.</p>
+<section id="the-same-reasoning-in-a-new-setting-roads-and-mayflies" class="level3">
+<h3 class="anchored" data-anchor-id="the-same-reasoning-in-a-new-setting-roads-and-mayflies">The same reasoning in a new setting: roads and mayflies</h3>
+<p>A survey of thirty streams finds that streams whose watersheds have many roads have far fewer kinds of mayflies, insects that need cool, clean, oxygen-rich water. A causal story is easy to tell: roads add runoff, salt and sediment, which harm mayflies. That pathway is real. But think about where roads are built. They follow valleys, and lowland valley streams are naturally warmer, slower and siltier than mountain streams, so they would host fewer mayfly species even without roads.</p>
+<p>Draw the diagram. Roads point to runoff and salt, which point to fewer mayflies: the pathway. Valley position points to more roads and also, directly, to warmer, slower water and fewer mayflies: the confounder. The fair comparison holds valley position roughly fixed, comparing lowland streams with many roads against lowland streams with few, and upland against upland. If the gap in mayfly species shrinks a lot within those groups, much of the pooled difference was the valley, not the roads. The setting has changed from lakes and algae to streams and insects, but the reasoning is the same: find the common cause, then compare like with like.</p>
+</section>
+</section>
+<section id="a-misreading-to-avoid" class="level2">
+<h2 class="anchored" data-anchor-id="a-misreading-to-avoid">A misreading to avoid</h2>
+<p>A common misreading is that a strong correlation between two variables on a causal pathway measures how strongly one causes the other. The twenty lake-summers show how this goes wrong. The pooled correlation between chlorophyll and oxygen is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.94</mn></mrow><annotation encoding="application/x-tex">-0.94</annotation></semantics></math>, very strong, and the pooled slope looks like a precise measure of the algae’s effect. Yet a good part of that relationship comes from a common cause, warm, calm weather, that pushes both variables at once.</p>
+<p>The correction is not to discard the correlation. It does carry information: it is what the decay pathway predicts, and the relationship persists, more weakly, within each kind of summer. The correction is to ask, before reading a slope as an effect, what else could move both variables, and to look for a comparison that holds that common cause roughly fixed. A causal diagram is how you ask that question systematically. If an arrow from some third variable points to both ends of the link you care about, the raw comparison is confounded.</p>
+<p>The reverse mistake is just as tempting: concluding from a weak or absent correlation that a link does not exist. A lake that receives less nitrogen after farmers change their practices may show no improvement for several years, because nutrients stored in its sediment keep feeding algae. The link from load to algae is real; the delay, which the box model of Unit 1 predicts, hides it in short records.</p>
+</section>
+<section id="try-it-yourself" class="level2">
+<h2 class="anchored" data-anchor-id="try-it-yourself">Try it yourself</h2>
+<p>These are for practice; nothing here is handed in. Work them on paper, then compare your reasoning with a classmate.</p>
+<ol type="1">
+<li>The Alder Brook watershed has 2,600 hectares of forest, 400 of pasture, 150 of urban land and 350 of row crops. Using the export coefficients in the figure, estimate its yearly nitrogen load. Compare its load per hectare with Willow Creek’s, and explain the difference in one sentence.</li>
+<li>A developer proposes converting 200 hectares of forest in the Alder Brook watershed to housing. By how much would the yearly load change? Which other single change of 200 hectares in that watershed would offset it?</li>
+<li>In a coastal bay, summers with more boat traffic also have murkier water. Draw a causal diagram with at least one pathway from boats to murky water and at least one confounder. Describe a comparison that would hold your confounder roughly fixed.</li>
+<li>A lake association finds that years with more spring rain are followed by summers with lower bottom-water oxygen. Using the causal pathway figure, list the mediators between rain and oxygen, and name one way rain could affect oxygen without going through nitrogen.</li>
+</ol>
+</section>
+<section id="where-to-read-more" class="level2">
+<h2 class="anchored" data-anchor-id="where-to-read-more">Where to read more</h2>
+<p>These notes are the course text, and every example in them is invented to keep the arithmetic clear. The <a href="../syllabus.html">syllabus</a> shows where this unit sits in the course, and the <a href="../resources/index.html">resources page</a> lists the free tools the course uses. When you read a report that links land use to water quality, look for two things from this unit: how the nutrient load was estimated, and whether the comparisons it relies on could be confounded by weather, geography or the shape of the lakes.</p>
+</section>
+<section id="where-this-goes-next" class="level2">
+<h2 class="anchored" data-anchor-id="where-this-goes-next">Where this goes next</h2>
+<p>This unit closes the course by joining its pieces. The load you estimate with export coefficients is the inflow of the box model in <a href="../notes/unit-01.html">Unit 1</a>. The algae it feeds grow and level off as the logistic model of <a href="../notes/unit-02.html">Unit 2</a> describes, and the feedback loops there return in the lake’s oxygen budget. A watershed management plan, at its simplest, is all three units together: estimate the load, predict the lake’s response, and check the comparisons before you believe them.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Quantitative Environmental Modeling</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Draft course reference · Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,111 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape). v3-native.
+# The file-supplied spec for one bounded Instructor Guide PREPARE operation. A DISTINCT entry type from a proof
+# scenario, from an external write operation, and from the three read-only inspection entry types: it is
+# proof-neutral (never carries a proof_id), it is OWNER-SCOPED (lane: authoring) rather than lane-less, and its
+# only permitted output location is its own run directory under _state/.
+#
+# WHAT MAKES THIS SAFE IS NOT THAT IT PROMISES NOT TO WRITE A COURSE. It is that it carries no writable_scope,
+# no write_authorization_ref, and no private_content_grants FIELD AT ALL, so no edit to a spec can hand it a
+# course target; and that the adapter builds no change batch, so there is nothing for an apply to apply.
+id: contract:polish_instructor_guide_operation
+kind: artifact_contract
+version: 0.2.0
+title: Instructor Guide Prepare operation (guide-assembly spec)
+owner: polish
+target_surface: private        # the OPERATION's OUTPUT surface: the assembled guide + records under _state/.
+                               # It READS a PUBLIC course page (the public repository) and PRIVATE course
+                               # planning (sealed syllabus, term calendar) plus ONE closed AP projection.
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  The file-supplied spec for one bounded Instructor Guide PREPARE operation: assemble ONE compact PRIVATE
+  instructor meeting guide for ONE meeting of a course that already exists, shaped by the ACTIVE
+  instructor_guide_profile and filled from (a) derived observations of the course's own public page, sealed
+  syllabus, and term calendar, (b) a named human's recorded teaching and presentation selections, and (c) the
+  CLOSED assessment metadata projection — then render a PRIVATE REVIEW PDF of it. It prepares EVIDENCE that
+  supports a human's teaching decision. It certifies nothing, and it stops at Prepare.
+entry_type: instructor_guide_prepare_operation
+record_fields:
+  - schema_type                 # polish_instructor_guide_operation
+  - entry_type                  # instructor_guide_prepare_operation
+  - operation_id
+  - human_authorization         # authorized_by (a named human), authorization_kind, authorization_ref, date, scope_statement
+  - public_artifact_root        # the PUBLIC course repository root; every public scope path resolves inside it
+  - private_artifact_root       # the PRIVATE course workspace root; every private scope path resolves inside it
+  - meeting                     # the ONE meeting this guide is for: course_ref, term, week, weekday, slot
+  - derivation_sources          # the named, bounded read set (see derivation_source_kinds below)
+  - excluded_paths              # patterns never opened (item banks, scenarios, keys, secure items, LMS material)
+  - operation                   # purpose, owner_lane (authoring), target_surface (private), authorization_ceiling
+  - instructor_guide_profile    # ASSERTION ONLY: unversioned id expected from the resolver pin; never a selector
+  - control_selection_ref       # the SIGNED human control selection bound to that profile id AND version
+  - assessment_projection       # which assessment manifests this meeting's projection reads, by path
+  - resolver_selection_request  # the SOLE profile selector: pins the runbook/controls/profile at versions
+  - workspace_location
+  - permitted_checks
+  - render                      # review_pdf (bool) + the private review output name; never a public render path
+authorization_kinds: [prepare_private_guide]
+derivation_source_kinds:
+  - public_course_page          # the week's own public page, read through the shared page extraction
+  - sealed_syllabus             # the sealed syllabus, read for COMMON course commitments by reference
+  - term_calendar               # the term/content calendar, read for placement and irregularity
+  - assessment_manifest         # read ONLY through the trusted selective reader (scripts/_ap_projection.py)
+forbidden:
+  - a writable_scope, a write_authorization_ref, or write_authorized in any form — this entry type has NO
+    course-write path at all, so a spec edit can never convert a Prepare into an applier
+  - a private_content_grants field — this operation holds no named private-content grant and needs none; the
+    only private assessment artifact it touches is read key-selectively by the trusted selective reader, and
+    opening one IN FULL would require a grant this entry type cannot carry
+  - a proof_id, or a resolver request naming a proof-gated pilot runbook (this adds no fourth proof)
+  - an authorization_ceiling above `produce_private`
+  - an output path outside the operation's own run directory under _state/ — no course repository path, no
+    public render/export directory, no LMS target
+  - a derivation source outside derivation_source_kinds, or a scope path escaping its declared artifact root
+  - an excluded_paths list that omits the private item/scenario/key/secure/LMS markers
+  - an artifact_accessibility_profile or a course_family_profile (this operation names an instructor_guide_profile)
+profile_requirement: >
+  resolver_selection_request is the SOLE selector of exactly one private instructor_guide_profile declared by
+  the runbook's required_template_profiles slot. instructor_guide_profile is retained only as an unversioned
+  ASSERTION that the resolver pin has the expected id; it neither selects a profile nor supplies a version.
+  The resolved profile must be ACTIVE (lifecycle: active with a resolvable selection_decision_ref), and
+  control_selection_ref must be the SIGNED selection naming that resolver-pinned profile id AND its exact
+  version, with the profile pointing back. The binding is verified from BOTH ends at runtime, not merely
+  declared: a stale-version signature binds nothing, and a proposed profile is refused, so an unselected
+  teaching control can never be treated as chosen.
+profile_application_evidence: >
+  After the private review render, the operation writes contract:template_profile_application at
+  `template_profile_application.yml` inside its run directory. It records the resolver pin (id, version,
+  canonical path, digest), only artifact-shape profile fields actually consumed, and the bounded private guide,
+  Markdown, render evidence, and review-PDF paths those fields shaped. It MUST reconcile exactly to the
+  persisted resolved_run_plan; its fields may not include controls, authority, boundary, source, security,
+  release, delivery, LMS, or assessment-projection data. This is traceability evidence, not a certification.
+selection_completeness_rule: >
+  A control the signed selection does NOT cover is UNSELECTED. The operation may not default it, may not carry
+  it forward from a sibling meeting or week, and may not infer it from the course. It OMITS the value, raises a
+  TARGETED QUESTION, and leaves the question open. A `guide_suggestion` draft may sit BESIDE that question and
+  never in place of it. A required role whose control is unselected is reported UNSATISFIED — never quietly
+  filled, and never satisfied by a draft.
+relationship_to_apply: >
+  There is no apply. Prepare is the last verb this entry type has (docs/polish-change-authorization-model.md
+  section 8). The assembled guide is a PRIVATE artifact in the run directory; whether it is ever placed
+  anywhere else, handed to a colleague, committed, published, deployed, or put in an LMS is a separate,
+  human-reserved act under control:release_human_authority, and no clean check, complete profile, or recorded
+  selection advances it.
+zero_write_obligation: >
+  "We intended not to write" and "we did not write" are separate claims and only the second is evidence. Every
+  declared artifact root is hashed BEFORE the first read and re-verified after inspection AND after render; a
+  changed or vanished file fails the run closed. This matters asymmetrically: the public root is a git
+  repository and the private course workspace is NOT version-controlled, so hashing is the only safety net
+  there. The public root's git HEAD is additionally recorded and re-checked, read-only.
+invariants: >
+  Findings, targeted questions, and negative evidence ride the ordinary polish_workspace and
+  polish_findings_ledger (ledger_mode: inspection) — there is no rival instructor-guide report object. The
+  operation caps at ready_for_human_review, emits no pedagogy/correctness/accessibility/completeness/release
+  claim, and records control:release_human_authority as PREPARED, never advanced.
+checked_by: check:polish_workspace_structure
+limitations: >
+  Evidence, not certification. A prepared guide supports a human's teaching decision; it certifies no
+  pedagogy, no teaching quality, no statistical or mathematical correctness, no pacing, no completeness, no
+  accessibility conformance, no source legality, and no release readiness. It is a proposal between colleagues
+  and never an instruction. Handing it over remains human-reserved.

@@ -1,0 +1,118 @@
+# curriculum-agent-v3 — the Assessment Draft CURRENT-DEFAULT SELECTOR.
+#
+# WHAT THIS IS. A small pointer naming which IMMUTABLE default epoch a NEW Assessment Draft plan
+# resolves from. It carries no defaults of its own: every standing selection lives in the epoch
+# record it points at, and that record's bytes are what a resolved plan binds by SHA-256.
+#
+# WHY THE INDIRECTION. Standing defaults are versioned, not mutated. Changing the default is
+# repointing THIS file at a new epoch record — an operation that affects plans resolved from now on
+# and CANNOT invalidate an existing approval, because a resolved plan records the epoch it actually
+# used and the kernel re-measures THAT record, never whichever epoch happens to be current today.
+#
+# THIS FILE IS MUTABLE AND IS NEVER BOUND INTO A PLAN. It is deliberately not part of any plan
+# digest: if it were, moving the default would once again invalidate every prior approval, which is
+# the defect this structure exists to prevent.
+#
+# Repointing this selector is human-reserved. It grants no authority of any kind.
+schema_type: assessment_draft_default_selector
+selector_version: "0.1.0"
+recorded_by: >-
+  operating assistant session (CURR-ASSESSMENT-DRAFT-KERNEL-V01-001; repointed at the 2026-08-13
+  epoch by CURR-ASSESSMENT-DRAFT-RESPONSE-PRESENTATION-V02-001; repointed at the 2026-08-14 epoch
+  by CURR-ASSESSMENT-DRAFT-DRIVE-REVISION-AND-DIRECTIONS-007; repointed at the 2026-08-16 epoch
+  by CURR-ASSESSMENT-PROGRAM-PRODUCTION-V01-001; repointed at the 2026-08-20 epoch by
+  CURR-ASSESSMENT-VISUAL-STIMULUS-STANDING-DEFAULT-V01-001; repointed at the 2026-09-07
+  epoch by CURR-ASSESSMENT-TAGGED-DEFAULT-V01-001; repointed at the 2026-11-02 epoch by
+  CURR-ASSESSMENT-WORDING-TUNE-DEFAULT-V01-001; repointed at the 2026-12-09 epoch by
+  CURR-GUIDE-V02-ASSESSMENT-HARDEN-001)
+recorded_on: "2026-12-09"
+
+current_epoch:
+  decision_id: assessment_draft_default_epoch_2026_12_09
+  record: decisions/assessment_production/assessment_draft_default_epoch.2026-12-09.yml
+  sha256: 1bce037a492ed1ae3a048d8e277ae2087d686eb682dfb6d43c719070485168ea
+
+# Every epoch this repository has recorded, newest first. A superseded epoch stays listed, stays on
+# disk, and stays the resolution authority for every plan that recorded it.
+known_epochs:
+  - decision_id: assessment_draft_default_epoch_2026_12_09
+    record: decisions/assessment_production/assessment_draft_default_epoch.2026-12-09.yml
+    sha256: 1bce037a492ed1ae3a048d8e277ae2087d686eb682dfb6d43c719070485168ea
+    status: current
+    note: >
+      the problem-set structure v0.7 (formula-row clearance) becomes the problem_set pairing; the
+      standing appearance, the other four pairings, the visual-contract bindings, and historical
+      plans are unchanged
+  - decision_id: assessment_draft_default_epoch_2026_11_02
+    record: decisions/assessment_production/assessment_draft_default_epoch.2026-11-02.yml
+    sha256: 1bc584249b9ad5a7bfee66fb4f975332d7942c72fea02666ddbebc4370452f60
+    status: superseded
+    note: >
+      tagged v0.3 becomes the standing PDF appearance for every family (wide tables wrap; a table
+      past the margin or any overfull line refuses), and the tuned problem-set structure v0.6
+      becomes the problem_set pairing; the other four pairings, the visual-contract bindings, and
+      historical plans are unchanged
+  - decision_id: assessment_draft_default_epoch_2026_09_07
+    record: decisions/assessment_production/assessment_draft_default_epoch.2026-09-07.yml
+    sha256: 5693ae3f630d34fb4cf82ed9026cc28c3bf4b7d086321b33ab6ecf3d3e53110b
+    status: superseded
+    note: >
+      tagged-v2 becomes the standing PDF appearance, with formula text alternatives beside
+      MathML; family pairings, visual-contract bindings, and historical plans are unchanged
+  - decision_id: assessment_draft_default_epoch_2026_08_20
+    record: decisions/assessment_production/assessment_draft_default_epoch.2026-08-20.yml
+    sha256: 983aff05e1682f5045443a106bc5e4bfa9bde9dff61e456ad7b1d54c8badd3a6
+    status: superseded
+    note: >
+      the standing-visual successor: the ratified visual-stimulus contract v0.2 becomes the sole
+      standing visual arrangement — every newly resolved plan binds the contract and its owner
+      activation by exact path and digest, with no silent omission or replacement — while every
+      family pairing and the term-bearing appearance are unchanged
+  - decision_id: assessment_draft_default_epoch_2026_08_16
+    record: decisions/assessment_production/assessment_draft_default_epoch.2026-08-16.yml
+    sha256: 2c63f39f65c406243b477144e49cf8d022898897f4f4a99d45cd23952e249ca6
+    status: superseded
+    note: >
+      the exit-ticket successor: a dedicated exit-ticket document family with its own compact
+      on-handout anatomy, added for the course-program Assessment Production workflow; every
+      earlier family pairing and the term-bearing appearance are unchanged
+  - decision_id: assessment_draft_default_epoch_2026_08_14
+    record: decisions/assessment_production/assessment_draft_default_epoch.2026-08-14.yml
+    sha256: 94bb5ee013c34118741dce08fd7ca6e00a303b3fc143655fcdfb156d7157581f
+    status: superseded
+    note: >
+      the concise-directions successor: the separate-paper problem-set arrangement keeps its
+      compact spacing, but the compiler-owned instruction shortens to one sentence and the
+      authored directions are held to one concise paragraph
+  - decision_id: assessment_draft_default_epoch_2026_08_13
+    record: decisions/assessment_production/assessment_draft_default_epoch.2026-08-13.yml
+    sha256: 2e8b450d874698ccc8290430667654118cf002364a0e7f78b1f8a7eef9f46c91
+    status: superseded
+    note: >
+      the response-presentation successor: a centered three-line title carrying the course term,
+      and an explicit on-handout / separate-paper choice whose ordinary problem-set and
+      practice-review answer is separate paper with compact question spacing
+  - decision_id: assessment_draft_default_epoch_2026_08_10
+    record: decisions/assessment_production/assessment_draft_default_epoch.2026-08-10.yml
+    sha256: 29eb86c0c3e8ba4a0d880f21ec6112685c550999b018d6a7a812f1061840290b
+    status: superseded
+    note: >
+      the first Assessment Draft epoch: the course-handout standard appearance measured from the
+      Spring 2026 midterm review handout, and the ordinary family-to-structure pairings for the
+      problem set, quiz or exam, guided worksheet, and analytic or project brief families
+
+human_reserved:
+  - opening a new default epoch and repointing this selector at it
+  - retiring or removing any epoch record a previously approved plan may still bind
+
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+  profile_activation: false
+
+limitations: >
+  A pointer, not a decision and not an authorization. It selects which recorded epoch a new plan
+  reads; it changes nothing about any plan already resolved, and it certifies nothing.

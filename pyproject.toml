@@ -1,0 +1,32 @@
+# Packaging metadata (CURR-HARNESS-V1-FINAL-POLISH-001). The harness still runs from its checkout:
+# `python -m pip install -e .` in the clone puts one command, `gch`, on the PATH, and gch forwards to the scripts in
+# scripts/ (gch/cli.py). Only the gch package is installed; scripts/ stays a folder of scripts, not a package.
+# The version and the PyYAML pin are kept equal to CITATION.cff and requirements.txt (scripts/check_gch_cli.py).
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "governed-courseware-harness"
+version = "1.0.0"
+description = "Python scripts and versioned records that turn an approved course plan into local course drafts"
+requires-python = ">=3.12"
+dependencies = ["PyYAML==6.0.3"]
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Matt Hester" }]
+classifiers = [
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.14",
+]
+
+[project.urls]
+Repository = "https://github.com/matthewahester/governed-courseware-harness"
+
+[project.scripts]
+gch = "gch.cli:main"
+
+[tool.setuptools]
+packages = ["gch"]

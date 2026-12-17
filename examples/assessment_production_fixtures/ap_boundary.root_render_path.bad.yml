@@ -1,0 +1,10 @@
+# SYNTHETIC bad fixture — INERT. A private AP artifact placed at a REPO-ROOT render/export output dir
+# (docs/ is the GitHub-Pages / Quarto default; _book/ is the Quarto book default). Expected: BLOCK.
+schema_type: ap_private_artifact
+bad_for: [ap_private_boundary]
+expect_error_contains: "public/render/export path"
+artifact_kind: student_draft
+surface: private
+paths: [docs/assessment/q1_student.html]
+content:
+  prompts: ["1. A synthetic problem."]

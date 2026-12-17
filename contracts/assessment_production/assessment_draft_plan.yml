@@ -1,0 +1,159 @@
+# v3 record — Assessment Production artifact contract. NON-EXECUTABLE specification (the Assessment
+# Draft plan; semantic version 0.5.0 adds the PROPOSED, DORMANT existing-governed-source block
+# `content_origin` — reachable only under a separate owner activation that does not exist — over
+# the 0.4.0 standing visual arrangement, the 0.3.0 opt-in successor vocabulary, and the 0.2.0
+# response-presentation vocabulary, while the runtime kernel remains 0.1.0).
+id: contract:assessment_draft_plan
+kind: artifact_contract
+version: 0.5.0
+title: Assessment Draft plan (colloquial request resolved into a governed, digest-bound identity)
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-DRAFT-KERNEL-V01-001 (authorized by Matt Hester, 2026-08-10): the normal
+    Assessment Draft path interprets a colloquial assessment request and public course sources into
+    one plain-language setup summary, one approval question, and one private key-free PDF preview.
+summary: >
+  The material identity of ONE Assessment Draft: course identity and the BYTE-BOUND public
+  source set; assessment
+  family, title, and purpose; coverage (units, topics, outcomes); expectations (student time, item
+  count, item-type mixture); the intended balance of interpretation, computation, visual reasoning,
+  explanation, and transfer; allowed resources; the response medium, the response-space policy, and
+  the response LOCATION — where the student writes (on_handout or separate_paper), a deliberate
+  choice kept distinct from the physical medium and never inferred from a title string; the
+  pinned document-structure and PDF-appearance selections (standing defaults resolved from the
+  recorded epoch, or explicit plan overrides — each digest-bound by record_sha256), including the
+  term-bearing title presentation where the pinned appearance carries one; recorded
+  adjustments with reasons; the one private target root; the draft-only ceiling; and the resolution
+  provenance naming the exact immutable standing-default epoch by path and SHA-256. The canonical
+  digest over the whole resolved plan is the approval's binding: ANY material change — course
+  identity or source set, family or purpose, coverage or outcomes, item-count/time/resource
+  expectations, response medium, response location, the course term the page shows, target root,
+  or a profile pin — changes the digest and therefore
+  requires a revised plan and a fresh approval.
+historical_compatibility: >
+  A resolved plan carries response.location and response.location_resolution — EXCEPT a plan whose
+  resolution block binds a recorded pre-v0.2 standing-default epoch by its EXACT path-and-digest
+  pair (the closed list in
+  the plan-structure checker, currently the 2026-08-10 epoch alone; the old digest under another
+  path, or the old path with another digest, gains nothing, and the independent package check
+  corroborates the claim against the nominated record's bytes on disk). Such a plan was resolved and
+  approved before the location vocabulary existed: it legitimately carries neither field, both must
+  be absent together, re-resolution reproduces it canonically unchanged at its original digest, and
+  every runtime consumer derives its effective location as on_handout internally without ever
+  writing that derivation back. This is recognition of specific recorded history, not a permissive
+  fallback: a plan resolved from any later epoch that lacks the fields refuses.
+public_sources_are_bound_by_their_bytes: >
+  A source is recorded as USED only when the plan carries evidence identifying exactly what was
+  used. `local_file` names one safe relative file inside the session input packet and binds its
+  SHA-256; `local_manifest` names a closed manifest whose OWN bytes are bound and whose listed safe
+  relative files and digests are re-derived from it. Every such read resolves under the input root,
+  is link/junction swept before any byte is read, and is RE-MEASURED under the approval lock before
+  any target, ledger, staging, or recovery write — so a source that drifted between approval and
+  production refuses instead of being silently produced against. `public_url_reference` and
+  `described_only` are honest labels for material nothing was measured about: they are recorded as
+  unverified_reference, are shown to the human as unchecked, and may NEVER carry an alignment role
+  (coverage_basis or outcome_basis), because a claim about what an assessment covers may only rest
+  on bytes that were actually read. At least one byte-bound alignment source is required, so an
+  ordinary production always has real course material behind its coverage claim. Traversal,
+  absolute and UNC paths, missing files, manifest omission, duplicate ids, two entries bound to one
+  file, link-backed files, hash drift, and source substitution all refuse in a controlled way.
+  Because every declared path and digest sits inside the plan, any material source change alters
+  the plan identity and takes a fresh approval.
+what_it_does_not_do: >
+  It reads no private material: the plan grammar refuses private banks, keys, rubrics, prior
+  assessments, and private source access with an honest explanation that the separately authorized
+  private-material path is not implemented on the normal route. It grants nothing: a resolved plan
+  authorizes no production until a named human's approval binds its digest.
+limitations: >
+  Structure, not quality: a clean plan is a well-formed request and certifies no pedagogy, coverage
+  adequacy, difficulty calibration, or readiness of any kind.
+visual_stimulus_successor: >
+  Proposed 2026-08-19, RATIFIED 2026-08-19 by the owner's separate activation record
+  (decisions/assessment_production/assessment_visual_stimulus_contract_v02_activation.2026-08-19.yml),
+  and STANDING since 2026-08-20: the standing-default epoch of that date selects the
+  ratified pair, so every NEWLY resolved plan carries visual_contract binding the
+  technical proposal record AND the owner activation record, each by safe decisions/
+  path and SHA-256. A plan that declares no arrangement inherits the standing pair
+  before final validation and identity calculation; an explicit declaration identical
+  to the standing pair resolves to the same plan; and a null declaration, an empty
+  mapping, a different contract, a different digest, or a different activation refuses
+  plainly — a different arrangement is a new owner decision and a new default epoch,
+  never a plan-level substitution. Every seam still refuses unless both records
+  corroborate and the activation — closed to a constrained id, a human decision_maker,
+  the explicit_decision_in_session owner-decision source, a dated ratification not
+  before the proposal, a scope limited to exactly this contract, and eight explicit
+  no-authority declarations — authorizes exactly that contract digest. Under the
+  contract, visual_stimuli are closed records (opaque id, display kind, construct role,
+  fresh-vs-direct-reuse relationship, description, format, byte digest, print
+  constraints, and an exact question placement) or ONE substantive visible visual_waiver;
+  a non-none commitment resolves to stimuli or the waiver; an interpretation target under
+  a none balance refuses; a decorative role refuses by name; every realized figure names
+  its stimulus_id and must match digest, format, description, width, and placement
+  exactly, question-locally. The arrangement is construct-driven, never quota-driven: a
+  none commitment with no display demand legitimately carries zero stimuli. A plan
+  resolved from one of the four recorded pre-visual epochs — recognized ONLY by its
+  exact (path, digest) pair — carries no such block and validates and remeasures
+  byte-for-byte exactly as recorded. Model: docs/assessment-visual-stimulus-model.md.
+existing_source_successor: >
+  PROPOSED AND DORMANT (0.5.0, CURR-ASSESSMENT-DRAFT-EXISTING-SOURCE-ORIGIN-V01-002; proposal
+  record decisions/assessment_production/assessment_draft_existing_source_contract_v01_proposal.yml,
+  status proposed, no activation record in this repository). A plan MAY carry ONE optional closed
+  block, `content_origin`, whose only mode is `existing_governed_source`: the content of an
+  EXISTING governed draft is carried forward under THIS new plan. The block joins the canonical
+  digest, so declaring it is a new plan identity that takes its own fresh approval.
+
+  WHAT THE BLOCK CARRIES — identities and digests only: `access_grant_ref` and `access_grant_sha256`
+  (the human-supplied contract:private_content_access_grant FILE, bound by relative ref inside the
+  session input packet and by SHA-256); `proposal_ref`/`proposal_sha256` and
+  `activation_ref`/`activation_sha256` (the technical proposal and the SEPARATE owner activation,
+  each directly beneath decisions/assessment_production/ and bound by SHA-256, exactly the visual
+  contract's discipline); `private_root_identity` (the grant's root identity, echoed as linkage);
+  `prior_source_ref` (always the frozen source of a produced draft,
+  _state/assessment_draft/assessment_source.yml — never a loose file), `prior_source_sha256`,
+  `prior_source_id`, `prior_plan_digest` (the prior frozen plan's canonical digest),
+  `prior_approval_id`, `prior_approval_sha256`, `prior_receipt_sha256`, `prior_pdf_sha256`; the
+  conditional pair `prior_program_approval_id` + `prior_program_plan_digest`, present exactly when
+  the prior approval was a program projection (recording that lineage claims NO projection for the
+  new plan); `permitted_changes`, a non-empty list drawn from the CLOSED vocabulary plan_binding
+  (always required), document_language, and figure_alt_text — no prompt, answer, scenario, table,
+  caption, figure-description, figure-byte, workload, coverage, resource, or grading change is
+  admissible; and `origin_description`, DERIVED from that vocabulary at resolution and re-derived
+  and compared at every seam, never freely authored.
+
+  WHAT THE BLOCK MAY NEVER CARRY, refused BY NAME: authorized_by, authorized_on, granted_by,
+  read_permission, purpose, prior_draft_root, any absolute path, and any unknown field. A plan
+  never attests to its own private-content authority (the human grant carries who granted, when,
+  and why) and never names an absolute prior location (the prior root is supplied per run,
+  reconciled with the grant's identity and canonical fingerprint, and recorded only as run-local
+  observation).
+
+  WHAT MUST STAY EQUAL. Apart from plan_id, target_root, pdf_appearance (with its lifted
+  appearance_description and the appearance_selection provenance), and the block itself, the
+  resolved plan must equal the prior frozen plan field for field — course, sources and digests,
+  family, purpose, coverage, expectations, balance, resources, response, structure pin, standing
+  epoch, visual contract, and every planned stimulus including every asset digest. The stored
+  stimulus relationship fresh_course_grammar keeps its ratified meaning (drawn in the course
+  grammar, not direct reuse of a bound public teaching source); assessment lineage is expressed
+  and verified through this block, and the intake summary never calls a carried-over figure newly
+  drawn.
+
+  ORDER OF VERIFICATION, FIXED: proposal and activation corroborate at resolution → the grant file
+  is loaded without following links, digest-bound, strictly validated (dated form, union
+  human-authorship gate, explicit_decision_in_session, a recorder distinct from the grantor,
+  unrevoked) → the run-supplied prior root reconciles with the grant's identity and fingerprint →
+  every prior record is inside the grant's named material → only then are the prior records opened
+  and hashed, the lineage reconciled, the plan material compared, and (at production and revision)
+  the canonical source difference judged against the permitted vocabulary with source_id unchanged.
+
+  DORMANT MEANS DORMANT. Every plan carrying the block refuses while the activation record is
+  absent, non-ratified, malformed, non-human, drifted, or scoped elsewhere; a program-derived child
+  plan may never carry it; a program projection may never approve one. Plans without the block
+  resolve, summarize, approve, produce, revise, rerender, reconstruct, and validate byte-for-byte
+  exactly as before; the approval contract, its question, its covers list, and its
+  grants_no_authority block are untouched, and `private_content_access: false` stays truthful
+  because the approval itself grants no read — the separate human grant does.

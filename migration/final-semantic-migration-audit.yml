@@ -1,0 +1,441 @@
+# Final v2 -> v3 semantic-migration completeness audit — machine-readable record.
+# READ-ONLY audit artifact. Not an authorization. Changes no semantic/canonical/executable/fixture/registry/
+# coverage/gate record. Companion to final-semantic-migration-audit.md. Authored 2026-07-16.
+# The obligation universe was reconstructed INDEPENDENTLY from frozen v2, not copied from v2-v3-semantic-coverage.yml.
+# No new runtime-readiness ladder is introduced.
+audit_type: final_semantic_migration_completeness_audit
+record_scope: historical_semantic_audit
+current_execution_status: migration/operational-migration-status.yml
+
+meta:
+  authored: 2026-07-16
+  v2_commit: 8036db0            # annotated tag v2-frozen-baseline (tag object 97b5b9c dereferences to 8036db0); tree 5bc19c34
+  v3_commit: f225aa5
+  standard: semantic completeness, not file-count parity; consolidation counts only when the v3 home preserves meaning + authority + surface + lifecycle + trace + fail-closed behavior; a green checker proves only its stated claim; no status label/provenance row/registry entry/coverage declaration establishes completion without backing.
+  independence: obligation universe derived from primary frozen-v2 records (9 canonical areas, blind to v3) + v2 FROZEN.md/disposition manifest as self-assessment; NOT from the v3 coverage file.
+
+# ---------- overall verdict ----------
+semantic_migration_complete: false
+verdict_basis: >
+  All runtime, self-containment, deferral-safety, gate-isolation, and validation axes pass, but one retained-
+  obligation family (the AP assessment-doctrine control/contract/check family) has no v3 home and is silently
+  unaccounted in the coverage universe, so the criterion "no retained semantic obligation is missing" fails.
+  Runtime-safe (no active dependency); a migration-CLOSURE gap, not a runtime-safety hole.
+
+independently_derived:
+  granular_obligations: 390
+  retained_obligation_families: 32     # roll-up of the 390; see obligation_families below
+  families_homed_or_consolidated_or_retired_with_backing: 31
+  families_missing_or_unaccounted: 1   # the AP assessment-doctrine family (F1)
+  note: >
+    The v3 coverage file enumerates 37 entries (~34 record-level families). The independent derivation matches
+    those families AND surfaces one retained family (AP assessment-doctrine) that the coverage universe omits
+    entirely — neither homed, consolidated, retired-with-reason, nor deferred-with-reason.
+
+# ---------- validation (read-only; committed baselines + isolated cold-root) ----------
+validation_results:
+  v2_validate_integrity: exit_0
+  v3_validate_bootstrap: exit_0        # 465 files, 128 records indexed, 1:1:1 at 44 checks
+  v3_validate_proofs: exit_0           # positive cycle + 6 fail-closed negatives
+  v3_check_self_tests: 44_of_44_green  # 39 standalone --self-test exit 0; 5 path-driven Proof-1 checks green inside validate_v3_proofs.py + confirmed directly
+  v3_resolver_self_test: exit_0        # check:run_resolution; ~40 fail-closed negatives incl. all runnable:false rejections
+  v3_check_semantic_coverage: exit_0   # reports "migration closure: CLOSED; 0 required families"; new-proof gate locked
+  cold_root_isolated_suite: exit_0     # bootstrap/proofs/39 self-tests/resolver/semantic_coverage all exit 0 with NO sibling v2
+  interpretation: >
+    All suites green. Consistent with the verdict: they prove exactly their stated claims (internal coherence,
+    backing of ENUMERATED entries, runtime self-containment, locked gate) and do not claim to prove universe
+    completeness — the property that fails.
+
+# ---------- cold-root self-containment ----------
+self_containment:
+  method: git archive HEAD | tar -x into an isolated scratch dir (465 tracked files, no sibling curriculum-agent-v2)
+  isolated_validation: pass (all suites exit 0)
+  runtime_v2_dependency: none
+  evidence: >
+    No v3 script performs filesystem access to any v2 path (open/join/canonical_path/executable); the only
+    "sibling" tokens in scripts are comments meaning "sibling checker". Every 'curriculum-agent-v2' string in
+    the v3 tree is a documentary v2_source: provenance citation, never a runtime read. No check record or
+    runbook points an executable/canonical_path at a v2 file.
+  cold_start_doc_review: pass_with_minor_note
+  cold_start_note: >
+    Every governed flow (Intake diagnosis; Authoring public work; key-free AP production; verification/keying;
+    secure/student-final/delivery preparation; Release Review; Authoring-owned Polish repair) has a v3 model
+    doc + runbook + checks discoverable from v3 alone via docs/ + the registry. Caveat M1: README.md and
+    OPERATING_RULES.md status banners are stale ("foundation skeleton", deny resolver/proof existence) and the
+    README reading table under-lists the now-existing domain docs; the authority rules themselves are current.
+
+# ---------- 8 -> 0 required-family reduction ----------
+reduction_trajectory:
+  peak_required_families: 16           # initial audit 84c4117
+  eight_checkpoint: 8                  # Tranche 4B2b 55f2ef5: control_model, boundary, release, AP core, ap_polish_repair_substrate, secure/delivery, polish_discovery_resumption, release_review_seam
+  head_required_families: 0            # f225aa5
+  entries_over_time: "32 -> 37 (grew; no entry ever dropped)"
+  genuineness: genuine_but_over_an_incomplete_universe
+  reclassifications_verified:
+    - id: ap_polish_repair_substrate
+      finding: legitimate — semantics delegated to assessment_production_module (which stayed required until homed at 31d5012) + boundary_control_and_scan; only Proof 2 deferred (gated)
+    - id: polish_discovery_resumption
+      finding: legitimate — discovery/deferral-without-loss/workspace SEMANTIC homed (contract:polish_workspace + check:polish_findings_ledger, exercised green in Proof 1); only cross-session RESUMPTION (Proof 3) deferred
+  caveat: the reduction is real for the ENUMERATED families; F1 shows the enumerated universe is itself incomplete, so "0 required" is true over an under-inclusive set.
+
+# ---------- gate + release isolation ----------
+gate_and_release_isolation:
+  new_operational_proof_gate: locked
+  gate_widenable_by_state_coverage_profiles_reports_or_audit: false
+  gate_mechanism: AUTHORIZED_PROOFS={public_course_repair} is a frozen constant; while gate != unlocked the checker rejects any authorized_proofs widening or extra proof dir; only an explicit human flip of the gate field unlocks (recorded unlock_requires ceremony).
+  release_review_path: ready_for_human_review        # makes no release; final release rides an un-fabricable human_decision_trace (decision_maker + scope + date)
+  synthetic_passed_by_human_isolated: true           # inert, NON-PRODUCTION-designated; cannot seed live state (no active runbook reads them; review runbook runnable:false); a passed_by_human without non-production designation fails closed
+
+# ---------- control-plane identity ----------
+control_plane:
+  one_to_one_identity: "N executable == N check record == N registry check entry == 44; 0 descriptive_only"
+  provenance_coverage: "465/465 source files provenanced (the 2 new audit records added by this commit)"
+  registry_role: indexes only; grants no authority
+  resolver: pins versions; fails loud on unresolved/unauthorized; rejects runnable:false runbooks (guard fires before lane/surface/auth checks); never escalates authority
+  check_semantic_coverage_scope: verifies backing for ENUMERATED complete entries + locked gate + resolvable active refs; does NOT (and cannot) verify universe completeness or read the v2 tree
+
+# ---------- retained-obligation families (independent derivation -> v3 adjudication) ----------
+# disposition: direct_home | consolidation | justified_retirement | safely_deferred_runtime | missing
+# self_containment: self_contained | not_self_contained | n/a
+# runtime_v2_dependency: none | present   ;   finding_status: pass | pass_minor | blocking
+obligation_families:
+  - family: authority_ladders_human_reserved_no_self_escalation
+    v2_sources: [OPERATING_RULES.md, docs/authority-model.md]
+    v3_home: OPERATING_RULES.md 1-11 + docs/authority-model.md
+    evidence: operating/domain ladders, human-reserved set, no self-escalation all present and current; resolver enforces no-escalation
+    disposition: direct_home
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: instruction_integrity_sources_state_evidence_not_authority
+    v2_sources: [docs/security-model.md, checks/security/instruction_integrity_fixture_scan]
+    v3_home: docs/security-model.md + check:instruction_integrity_scan + examples/security_fixtures/*
+    evidence: checker self-test green; poisoned source + poisoned state fail closed; clean control no false-positive
+    disposition: direct_home
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: vocabulary_and_run_grammar
+    v2_sources: [docs/vocabulary.md, docs/run-model.md]
+    v3_home: docs/vocabulary.md + docs/run-model.md
+    evidence: enums + workflow-vs-gate_status; bootstrap grammar check rejects retired refine/refinement
+    disposition: direct_home
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: typed_control_model
+    v2_sources: [docs/controls.md]
+    v3_home: docs/control-model.md + scripts/_control_model.py + check:control_model
+    evidence: check:control_model self-test green; resolver reads SAME core (static+runtime cannot drift)
+    disposition: direct_home
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: invariant_control_floor
+    v2_sources: ['docs/control-profiles.md section 4']
+    v3_home: 5 invariant controls + 4 doc-rules (control_profiles/base_invariant.yml) + docs/control-floor.md + resolver floor
+    evidence: Proof 1 resolves 5-control floor; resolver negatives reject missing/weakened/lowered invariants
+    disposition: direct_home
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: control_profiles
+    v2_sources: [templates/control_profiles/*, 'check:control_profile_structure', 'check:profile_injection_structure']
+    v3_home: contract:control_profile + control_profiles/base_invariant.yml + check:control_profile_structure + resolver expand_profile
+    evidence: base profile self-test green; add/tighten-only inheritance enforced
+    disposition: consolidation
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: selected_control_set_and_bounded_resolver
+    v2_sources: [contracts/shared/selected_control_set, docs/resolver-contract.md]
+    v3_home: docs/resolver-contract.md + contracts/shared/{selected_control_set,resolved_run_plan}.yml + scripts/polish_resolver.py (check:run_resolution)
+    evidence: Proof 1 selection resolver-produced; resolver self-test fails closed on every negative
+    disposition: direct_home
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: registries_index_not_authority
+    v2_sources: [docs/registries.md, registries/available_*.pilot.yml]
+    v3_home: registries/available_foundation.v3.yml (rebuilt)
+    evidence: bootstrap resolves every canonical_path + 1:1:1
+    disposition: consolidation
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: template_profiles_selection_resolution_application_conformance
+    v2_sources: [templates/template_profiles/*, "check:template_profile_{structure,selection,preview}"]
+    v3_home: contract:template_profile + template_profile_selection + 3 canonical profile kinds + check:template_profile_structure + check:template_conformance + resolver
+    evidence: Proof 1 page anatomy resolver-selected + conformant; structure check rejects authority-claiming + private-content profiles
+    disposition: direct_home
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: contracts_and_gate_status_vocabulary
+    v2_sources: [docs/contracts.md]
+    v3_home: gate_status enum in vocabulary.md + contract records + guards
+    evidence: vocabulary gate_status; passed_automated cannot satisfy human-reserved gate (enforced)
+    disposition: consolidation
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass_minor
+    note: the standalone contract-model / gate-ownership META-DOC is deferred (M3-class); the model is realized by instances + checks.
+  - family: trace_chain_check_result_and_human_decision_traces
+    v2_sources: ['docs/trace-reporting.md sections 4 + 9']
+    v3_home: docs/trace-reporting.md + contracts/shared/{check_result_trace,human_decision_trace}.yml + check:trace_evidence_structure
+    evidence: Proof 1 emits both traces passing the check
+    disposition: direct_home
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: honest_run_report
+    v2_sources: [contracts/shared/run_report, 'docs/trace-reporting.md section 5']
+    v3_home: contracts/shared/run_report.yml + check:run_report_structure
+    evidence: Proof 1 six-section report passes the check; separated streams
+    disposition: direct_home
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: durable_state_and_resumption_location
+    v2_sources: [templates/state/*]
+    v3_home: docs/state-model.md + _state/polish (gitignored live state) + examples/**/produced (fixtures)
+    evidence: location decision recorded; .gitignore excludes _state/
+    disposition: consolidation
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass_minor
+    note: the full v2 multi-file per-course state set (run_history/decisions_log/gate_status/... templates) is deferred with Proof 3; principle homed.
+  - family: three_surface_boundary_model_and_protected_content_taxonomy
+    v2_sources: [controls/boundary/public_private_lms_boundary, "checks/authoring/{public_private_boundary_scan,boundary_render_allowlist}", docs/authority-model.md]
+    v3_home: control:boundary_public_private_lms + scripts/_boundary_terms.py + docs/boundary-model.md + check:boundary_model + check:public_boundary_scan
+    evidence: check:boundary_model self-test green (allow/deny/human_reserved + fail-closed invariants); scan green on same core
+    disposition: direct_home
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: source_authority_role_license_allowed_ops
+    v2_sources: [controls/source/source_authority_classification, contracts/intake/source_authority_map, checks/source/source_boundary_audit]
+    v3_home: control:source_authority_classification + contract:source_authority_map + check:source_authority_map_structure + docs/security-model.md
+    evidence: map + check self-test green; unknown-license-public rejected; citation != adaptation
+    disposition: direct_home
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: accessibility_evidence_vs_human_verdict
+    v2_sources: [controls/accessibility/rendered_accessibility_review, "checks/{accessibility_static_lint,accessibility_report_structure}"]
+    v3_home: control:accessibility_rendered_review + check:accessibility_static_lint + docs/authoring-model.md (rendered verdict human-reserved)
+    evidence: static lint self-test green; a leak in alt fails; rendered conformance stays human-reserved
+    disposition: consolidation
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: correctness_verification_keying
+    v2_sources: [controls/correctness/verification_record_key_audit_trail, contracts/verification/*]
+    v3_home: correctness control + 7 verification contracts + verify_and_key (runnable:false) + 3 checks + docs/verification-keying-model.md
+    evidence: checks self-test green; key-no-record / fail-backed / passed_automated / public-surface all fail closed; automation never certifies
+    disposition: direct_home
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: release_authority_and_release_review_seam
+    v2_sources: [controls/release/human_release_authority, runbooks/shared/release_review, "contracts/shared/{qa_report,accessibility_report,release_checklist}", 'check:release_gate_status_consistency']
+    v3_home: control:release_human_authority + runbook:review:release_review (runnable:false) + 4 report contracts + 5 checks + docs/release-review-model.md
+    evidence: seam self-tests green; clean suite yields only ready_for_human_review; release rides un-fabricable human_decision_trace; negatives fail closed
+    disposition: direct_home
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: intake_diagnose_only_front_door
+    v2_sources: [contracts/intake/*, runbooks/intake/intake_diagnose, checks/intake/*, docs/intake-user-guide.md]
+    v3_home: 5 intake contracts + intake_diagnose (runnable:false) + 2 checks + docs/intake-model.md
+    evidence: checks self-test green; missing syllabus / invented authorization / charter-model contradiction rejected
+    disposition: direct_home
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: authoring_shell_nav_syllabus_public_outline
+    v2_sources: ["contracts/authoring/{course_site_shell,course_navigation,public_syllabus_stub,assessment_plan_public_outline}", "controls/{profile/course_site_family_profile,assessment/assessment_before_lessons}", runbooks/authoring/*]
+    v3_home: 4 contracts + 2 controls + 2 runbooks (runnable:false) + 4 checks + 2 template profiles + docs/authoring-model.md
+    evidence: checks self-test green; private-in-public / self-sealing syllabus / AP-ownership-claim rejected
+    disposition: direct_home
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: authoring_week_page_visual_core
+    v2_sources: ["contracts/authoring/{week_plan,visual_plan,public_course_page}", controls/pedagogy/*, runbooks/authoring/author_week_slice]
+    v3_home: 3 contracts + 2 pedagogy controls + author_week_slice (runnable:false) + 4 checks + docs/authoring-week-visual-model.md
+    evidence: checks self-test green; not_needed-without-rationale / image-only-math / missing-nonvisual-alt rejected; drift warn-only
+    disposition: direct_home
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: authoring_advanced_visual_argument_executable_claims_reports
+    v2_sources: [checks/authoring/visual_argument_plan, checks/shared/executable_claims_evidence, checks/authoring/visual_decision_summary_completeness, 'stats visual-intensive page standard']
+    v3_home: control:statistics_visual_argument_standard + contract:executable_claims_evidence + 3 checks + author_week_slice (runnable:false)
+    evidence: checks self-test green; executable-claims reconcile recorded evidence WITHOUT executing; theater/automated-signoff/public-leak fail closed
+    disposition: direct_home
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: assessment_production_core
+    v2_sources: ["contracts/assessment/{assessment_card,assessment_blueprint,assessment_package_inventory,assessment_hold_deferral_ledger}", runbooks/assessment/assessment_production_private, "checks/shared/{assessment_private_package,assessment_package_manifest,assessment_production_substrate_structure}"]
+    v3_home: 7 AP contracts + produce_private_package (runnable:false) + check:{ap_package_structure,ap_private_boundary,ap_access_grant} + docs/assessment-production-model.md
+    evidence: checks self-test green; key-in-draft / read-from-write / silent-gap / bank-copied / public-path all fail closed; boundary+access reuse shared core
+    disposition: direct_home
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass_minor
+    note: CORE is adequately homed; but the plan-completeness (sizing/ecology/intensity) and per-member blueprint/spec + outcome-coverage reconciliation are narrowed because the AP-doctrine family (F1) they should reconcile against is unhomed.
+  - family: secure_student_final_instructor_companion_delivery_prep
+    v2_sources: ['secure variants + student-final + instructor companion concepts (assessment_production_private)', 'contracts/assessment/assessment_delivery (staging lifecycle part)']
+    v3_home: 5 contracts + 4 runbooks (runnable:false) + 4 checks + extended ap_operation_grant + docs/secure-delivery-model.md
+    evidence: checks self-test green; key/solution/rubric-internal in student pkg, secure-metadata on public, LMS/release claims all fail closed
+    disposition: direct_home
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: assessment_pdf_styles_and_rendered_pagination
+    v2_sources: ['assessment_pdf_style showcase', 'pagination/layout hardening']
+    v3_home: 4 pdf-style template profiles + contract:assessment_pdf_layout_evidence + check:pdf_pagination_layout + scripts/_pdf_render.py + docs/assessment-pdf-style-model.md
+    evidence: check self-test green over ACTUAL rendered evidence; orphan heading / split block / missing draft / body-hash drift fail closed
+    disposition: direct_home
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: polish_public_path
+    v2_sources: [controls/policy/refinement_*, contracts/refinement/refinement_review_report, runbooks/refinement/refinement_review]
+    v3_home: controls/policy/polish_* + contracts/polish/* + runbooks/polish/{inspect,repair_authoring} + 4 checks + polish_engine + Proof 1
+    evidence: Proof 1 full cycle + byte-for-byte rollback + 6 fail-closed negatives
+    disposition: direct_home
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: polish_discovery_deferral_without_loss_and_workspace
+    v2_sources: ['refinement route-back queues', 'no-change ledger', course_polish_plan]
+    v3_home: contract:polish_workspace + check:polish_findings_ledger + docs/state-model.md (resumption = Proof 3, deferred)
+    evidence: Proof 1 defers F2 without loss + remains resumable; ledger check self-tests no-loss
+    disposition: direct_home
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: fail_closed_rehearsal
+    v2_sources: ["checks/shared/{synthetic_rehearsal_manifest,synthetic_rehearsal_fail_closed}", 'poison fixture corpus']
+    v3_home: Proof 1 runner's six fail-closed negatives
+    evidence: validate_v3_proofs negatives all fail closed
+    disposition: consolidation
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass_minor
+    note: the six proof negatives cover the Polish write path; v2's broader poison-category rehearsal set is not fully reproduced (a broader cross-checker rehearsal is deferred with the modules it would cover).
+  - family: checker_1to1to1_identity_invariant
+    v2_sources: ['51-check catalogue', validate_v2_integrity.py, 'the 1:1:1 identity']
+    v3_home: scripts/validate_v3_bootstrap.py enforces N exec == N record == N registry (0 descriptive_only)
+    evidence: bootstrap green at 44 checks; growth obligation-driven
+    disposition: direct_home
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  - family: retirements_generator_and_tokens
+    v2_sources: [scripts/ap_generate_drafts.py, 'purpose refine', 'refinement lane', '"Assessment Polish & Delivery" module name']
+    v3_home: retired (Polish uses polish_engine not a production generator; refine/refinement/module-name replaced)
+    evidence: vocabulary retired-terms table; bootstrap grammar check rejects active refine/refinement; polish_engine owner-scope
+    disposition: justified_retirement
+    self_containment: self_contained
+    runtime_v2_dependency: none
+    finding_status: pass
+  # -------- THE BLOCKING FAMILY --------
+  - family: ap_assessment_doctrine_quality_validity
+    v2_sources:
+      - controls/assessment/assessment_ecology
+      - controls/assessment/assessment_deep_practice_intensity
+      - controls/assessment/assessment_slice_freshness
+      - controls/assessment/assessment_validity
+      - contracts/assessment/assessment_ecology_plan
+      - contracts/assessment/assessment_deep_practice_intensity_plan
+      - contracts/assessment/assessment_slice_policy
+      - contracts/assessment/assessment_stimulus_semantics
+      - contracts/assessment/assessment_coverage_ledger
+      - contracts/assessment/assessment_artifact_spec
+      - contracts/assessment/rendered_semantic_review
+      - contracts/assessment/assessment_delivery (pre-authoring declaration semantics)
+      - checks/shared/ap_assessment_ecology
+      - checks/shared/ap_deep_practice_intensity
+      - checks/shared/ap_assessment_validity
+      - checks/shared/ap_internal_slice_reuse
+      - checks/shared/ap_public_crib_overlap
+      - checks/shared/ap_answer_leakage_over_scaffold
+      - checks/shared/ap_visual_alignment
+      - checks/shared/ap_visual_sufficiency
+    v2_disposition_committed: port_with_rewrite (the 4 controls + contracts; same disposition as the homed assessment_before_lessons); checks reference_only (deferrable, but on OWNER-DOMAIN groundwork which WAS built)
+    v3_home: NONE
+    evidence: >
+      controls/assessment/ in v3 contains only assessment_before_lessons.yml; a grep of every v3
+      controls/contracts/checks/runbooks/docs/registries/template_profiles/control_profiles for 16 doctrine
+      tokens returns 0 files; migration/v2-v3-semantic-coverage.yml has 0 mentions (the one "assessment_layout
+      ECOLOGY" hit is the unrelated public template profile); the assessment_production_module 5C exclusion
+      list (keys/rubrics/secure/verification/delivery/PDF/student-final/LMS) does NOT include this family; the
+      v2 manifest retire: list does NOT contain it.
+    disposition: missing
+    self_containment: not_self_contained     # meaning has no live v3 home at all
+    runtime_v2_dependency: none              # runtime-safe: all AP runbooks runnable:false; no active op depends on it
+    finding_status: blocking
+    finding_id: F1
+
+# ---------- blocking findings ----------
+blocking_findings:
+  - id: F1
+    family: ap_assessment_doctrine_quality_validity
+    summary: >
+      A retained v2 obligation family (assessment ecology / deep-practice intensity / slice freshness /
+      validity + stimulus-semantics + coverage-ledger + artifact-spec + rendered-semantic-review contracts +
+      the advisory crib-overlap/answer-leakage quality checks) has NO v3 home and is silently unaccounted in
+      the coverage universe. v2 committed it to port_with_rewrite; v3 neither homed it, consolidated it,
+      retired it with reason, nor deferred it with a stated reason.
+    class: migration_closure_completeness   # NOT runtime_safety
+    runtime_safe: true
+    why_undetected: check:semantic_coverage governs only the ENUMERATED coverage entries and never reads the v2 tree; check_completion_evidence backing is allowlist-bounded (~16 families); EXPECTED_REQUIRED is empty.
+    corroboration: reached independently by the v2-disposition cross-check, the AP-module adjudication, the coverage-universe challenge, and the completeness critic; then re-verified by direct grep of both trees + the disposition manifest.
+
+# ---------- non-blocking residuals (mechanical / narrow deferrals) ----------
+nonblocking_residuals:
+  - id: M1
+    kind: documentation_drift
+    detail: README.md + OPERATING_RULES.md still carry a "FOUNDATION SKELETON (2026-07-12)" banner denying the resolver/vertical-proof that now exist; README reading-table under-lists the now-existing domain docs. Authority rules themselves (OPERATING_RULES 1-11) are current.
+  - id: M2
+    kind: documentation_drift
+    detail: v2-v3-semantic-coverage.yml meta.v3_baseline 5357a4a is stale vs audited HEAD f225aa5.
+  - id: M3
+    kind: documentation_drift
+    detail: v2-v3-completeness-audit.md sections 1/8 body verdict still reads PARTIAL/"spine not homed", superseded by the file's own later tranche banners.
+  - id: M4
+    kind: documentation_drift
+    detail: the template_and_fixture_families coverage entry prose references an "incomplete_blocking reporting spine" that has since closed.
+  - id: M5
+    kind: checker_completeness_limit
+    detail: check_completion_evidence backing verification is allowlist-bounded (~16 families); ~13 enumerated complete/complete_by_consolidation families rely on status + prose + transitive Proof-1 exercise. Same structural limit that let F1 pass.
+  - id: M6
+    kind: untracked_narrow_semantic
+    detail: multiagent-four-justifications (agent-orchestration decision gate) not homed; docs/run-model.md homes only single-writer serialization; no active dependency (future concern).
+  - id: M7
+    kind: untracked_narrow_semantic
+    detail: minimum-state-scales-with-authorization (monotonic graduated-authorization state floor) not restated in v3; safely deferred (no active graduated-authorization state op) but, like F1, not explicitly declared. Narrow, low-stakes.
+
+# ---------- minimum corrective tranche (NOT executed under this mission) ----------
+minimum_corrective_tranche:
+  name: AP assessment-doctrine tranche
+  goal: close F1 by giving the family an explicit, auditable home OR an explicit declared disposition, so the omission stops being silent
+  steps:
+    - account for the family in the coverage universe with an honest disposition + status (homed / deferred_nonblocking-with-reason / retired_with_reason)
+    - home the retained port_with_rewrite controls + contracts as non-runnable v3 semantic substrate (mirroring assessment_before_lessons + the AP-core contracts), OR formally re-disposition them with a stated reason, reconciling the manifest port_with_rewrite vs de-facto deferral
+    - reconcile the two narrowed AP-core consolidations (ap_production_plan plan-completeness prerequisites; ap_package_manifest per-member blueprint/spec + outcome coverage) against the homed doctrine
+    - recommended (not required) — harden check:semantic_coverage to reconcile coverage entries against the frozen-v2 port_*/merge disposition inventory so universe-completeness is itself machine-checked (addresses M5)
+  still_correctly_deferred_after_tranche: ['AP/verification/rendering/Release-Review executors', 'Proof 2', 'Proof 3', 'the new-operational-proof-gate unlock ceremony']
+
+# ---------- boundaries ----------
+boundaries_honored:
+  v2_read_only: true
+  no_private_content_inspection: true
+  no_production_render_deploy_release_lms_remote_push: true
+  no_existing_record_modified: true                # only additions: these 2 audit files + their 2 provenance rows
+  new_operational_proof_gate_left_locked: true
+  verdict_fixed_before_records_written_and_not_altered_to_pass_validation: true

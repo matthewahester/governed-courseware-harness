@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>unit-01 – Introductory Physics I: Mechanics</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-ea57450cf74576ca82fdc8fc810d29ae.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../styles/course_family_sections.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Introductory Physics I: Mechanics</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../syllabus.html"> 
+<span class="menu-text">Syllabus</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../schedule.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../notes/unit-01.html">1 — Motion in One and Two Dimensions</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../notes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-01.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">1 — Motion in One and Two Dimensions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 — Forces and Newton’s Laws</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 — Work, Energy and Momentum</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 — Oscillations and Review</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../labs/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Labs</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../labs/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../labs/unit-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 1: Cart on an Inclined Track</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../labs/unit-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 2: Spring Stretch and Energy Conservation</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Resources</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="2">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#unit-1-motion-in-one-and-two-dimensions" id="toc-unit-1-motion-in-one-and-two-dimensions" class="nav-link active" data-scroll-target="#unit-1-motion-in-one-and-two-dimensions">Unit 1: Motion in One and Two Dimensions</a>
+  <ul class="collapse">
+  <li><a href="#where-this-unit-starts" id="toc-where-this-unit-starts" class="nav-link" data-scroll-target="#where-this-unit-starts">Where this unit starts</a>
+  <ul class="collapse">
+  <li><a href="#why-a-careful-description-comes-first" id="toc-why-a-careful-description-comes-first" class="nav-link" data-scroll-target="#why-a-careful-description-comes-first">Why a careful description comes first</a></li>
+  </ul></li>
+  <li><a href="#what-you-will-be-able-to-do" id="toc-what-you-will-be-able-to-do" class="nav-link" data-scroll-target="#what-you-will-be-able-to-do">What you will be able to do</a></li>
+  <li><a href="#words-we-will-use-carefully" id="toc-words-we-will-use-carefully" class="nav-link" data-scroll-target="#words-we-will-use-carefully">Words we will use carefully</a></li>
+  <li><a href="#describing-motion-along-a-line" id="toc-describing-motion-along-a-line" class="nav-link" data-scroll-target="#describing-motion-along-a-line">Describing motion along a line</a>
+  <ul class="collapse">
+  <li><a href="#choosing-an-origin-and-a-positive-direction" id="toc-choosing-an-origin-and-a-positive-direction" class="nav-link" data-scroll-target="#choosing-an-origin-and-a-positive-direction">Choosing an origin and a positive direction</a></li>
+  <li><a href="#velocity-as-the-slope-of-a-position-time-graph" id="toc-velocity-as-the-slope-of-a-position-time-graph" class="nav-link" data-scroll-target="#velocity-as-the-slope-of-a-position-time-graph">Velocity as the slope of a position-time graph</a></li>
+  <li><a href="#acceleration-and-the-velocity-time-graph" id="toc-acceleration-and-the-velocity-time-graph" class="nav-link" data-scroll-target="#acceleration-and-the-velocity-time-graph">Acceleration and the velocity-time graph</a></li>
+  <li><a href="#the-constant-acceleration-equations" id="toc-the-constant-acceleration-equations" class="nav-link" data-scroll-target="#the-constant-acceleration-equations">The constant-acceleration equations</a></li>
+  </ul></li>
+  <li><a href="#free-fall" id="toc-free-fall" class="nav-link" data-scroll-target="#free-fall">Free fall</a>
+  <ul class="collapse">
+  <li><a href="#every-object-falls-with-the-same-acceleration" id="toc-every-object-falls-with-the-same-acceleration" class="nav-link" data-scroll-target="#every-object-falls-with-the-same-acceleration">Every object falls with the same acceleration</a></li>
+  <li><a href="#throwing-upward" id="toc-throwing-upward" class="nav-link" data-scroll-target="#throwing-upward">Throwing upward</a></li>
+  </ul></li>
+  <li><a href="#motion-in-two-dimensions" id="toc-motion-in-two-dimensions" class="nav-link" data-scroll-target="#motion-in-two-dimensions">Motion in two dimensions</a>
+  <ul class="collapse">
+  <li><a href="#independent-horizontal-and-vertical-motions" id="toc-independent-horizontal-and-vertical-motions" class="nav-link" data-scroll-target="#independent-horizontal-and-vertical-motions">Independent horizontal and vertical motions</a></li>
+  <li><a href="#splitting-a-launch-velocity-into-components" id="toc-splitting-a-launch-velocity-into-components" class="nav-link" data-scroll-target="#splitting-a-launch-velocity-into-components">Splitting a launch velocity into components</a></li>
+  </ul></li>
+  <li><a href="#worked-example-1-a-bus-between-two-stops" id="toc-worked-example-1-a-bus-between-two-stops" class="nav-link" data-scroll-target="#worked-example-1-a-bus-between-two-stops">Worked example 1: a bus between two stops</a></li>
+  <li><a href="#worked-example-2-a-ball-launched-at-an-angle" id="toc-worked-example-2-a-ball-launched-at-an-angle" class="nav-link" data-scroll-target="#worked-example-2-a-ball-launched-at-an-angle">Worked example 2: a ball launched at an angle</a>
+  <ul class="collapse">
+  <li><a href="#the-same-reasoning-in-a-new-setting-a-marble-rolling-off-a-table" id="toc-the-same-reasoning-in-a-new-setting-a-marble-rolling-off-a-table" class="nav-link" data-scroll-target="#the-same-reasoning-in-a-new-setting-a-marble-rolling-off-a-table">The same reasoning in a new setting: a marble rolling off a table</a></li>
+  </ul></li>
+  <li><a href="#the-misreading-to-avoid" id="toc-the-misreading-to-avoid" class="nav-link" data-scroll-target="#the-misreading-to-avoid">The misreading to avoid</a></li>
+  <li><a href="#try-it-yourself" id="toc-try-it-yourself" class="nav-link" data-scroll-target="#try-it-yourself">Try it yourself</a></li>
+  <li><a href="#where-to-read-more" id="toc-where-to-read-more" class="nav-link" data-scroll-target="#where-to-read-more">Where to read more</a></li>
+  <li><a href="#where-this-goes-next" id="toc-where-this-goes-next" class="nav-link" data-scroll-target="#where-this-goes-next">Where this goes next</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../notes/unit-01.html">1 — Motion in One and Two Dimensions</a></li></ol></nav></header>
+
+
+
+
+<section id="unit-1-motion-in-one-and-two-dimensions" class="level1">
+<h1>Unit 1: Motion in One and Two Dimensions</h1>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>These notes belong to a synthetic demonstration course. An AI model wrote them, and every number and example in them is made up for teaching. No text is copied from a published book or website.</p>
+</div>
+</div>
+<section id="where-this-unit-starts" class="level2">
+<h2 class="anchored" data-anchor-id="where-this-unit-starts">Where this unit starts</h2>
+<p>Before we can explain why things move the way they do, we need a precise way to say how they move. A bus pulls away from a stop, cruises, and brakes at the next corner. A ball leaves a player’s foot, rises, slows, and comes back down some distance away. A dropped phone falls faster and faster until it hits the floor. In everyday speech we describe these with words like fast, slow, speeding up and far. In physics we describe them with three quantities that change with time, position, velocity and acceleration, and with graphs and equations that connect them.</p>
+<section id="why-a-careful-description-comes-first" class="level3">
+<h3 class="anchored" data-anchor-id="why-a-careful-description-comes-first">Why a careful description comes first</h3>
+<p>Every later unit in this course leans on this one. When we study forces in Unit 2, the thing a force changes is an object’s velocity, so we must already know what velocity and acceleration mean and how to read them from a graph. When we study energy in Unit 3, the kinetic energy of an object depends on its speed, which we will often get from the motion equations of this unit. Students who skim the description of motion usually struggle later, not because forces or energy are hard, but because they are unsure which quantity a number refers to. So we go slowly here, and we insist on units, signs and graphs from the start.</p>
+</section>
+</section>
+<section id="what-you-will-be-able-to-do" class="level2">
+<h2 class="anchored" data-anchor-id="what-you-will-be-able-to-do">What you will be able to do</h2>
+<p>By the end of this unit you should be able to:</p>
+<ul>
+<li>describe one-dimensional motion with position, displacement, velocity and acceleration, keeping track of sign and unit;</li>
+<li>read velocity from the slope of a position-time graph, acceleration from the slope of a velocity-time graph, and displacement from the area under a velocity-time graph;</li>
+<li>choose and use the constant-acceleration equations to find an unknown time, distance or velocity;</li>
+<li>treat free fall as motion with a constant downward acceleration of about 9.8 m/s², the same for every object when air resistance is small;</li>
+<li>split a projectile’s motion into an unchanging horizontal motion and a free-fall vertical motion, and combine them to find a range, a flight time or a landing speed.</li>
+</ul>
+</section>
+<section id="words-we-will-use-carefully" class="level2">
+<h2 class="anchored" data-anchor-id="words-we-will-use-carefully">Words we will use carefully</h2>
+<ul>
+<li><strong>Position</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> is where an object is, measured from a chosen origin along a chosen axis, in metres. Position can be negative: it only means the object is on the negative side of the origin.</li>
+<li><strong>Displacement</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>x</mi><mo>=</mo><msub><mi>x</mi><mi>f</mi></msub><mo>−</mo><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\Delta x = x_f - x_i</annotation></semantics></math> is the change in position. It is not the same as distance travelled: a runner who completes one lap of a track has run 400 m but has zero displacement.</li>
+<li><strong>Average velocity</strong> over an interval is the displacement divided by the time taken, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>v</mi><mo accent="true">‾</mo></mover><mo>=</mo><mi>Δ</mi><mi>x</mi><mi>/</mi><mi>Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\bar v = \Delta x / \Delta t</annotation></semantics></math>, in metres per second. Its sign tells you the direction.</li>
+<li><strong>Instantaneous velocity</strong> is the velocity at one moment, the limit of the average velocity over shorter and shorter intervals around that moment. Its size is the <strong>speed</strong>.</li>
+<li><strong>Acceleration</strong> is the rate at which velocity changes, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>Δ</mi><mi>v</mi><mi>/</mi><mi>Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">a = \Delta v / \Delta t</annotation></semantics></math>, in metres per second per second (m/s²). An object can be moving forward while accelerating backward; that is what braking is.</li>
+<li><strong>Free fall</strong> is motion under gravity alone, with air resistance small enough to ignore. Near Earth’s surface its acceleration has size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>9.8</mn></mrow><annotation encoding="application/x-tex">g = 9.8</annotation></semantics></math> m/s² and points down.</li>
+<li>A <strong>projectile</strong> is an object launched into the air and then left to move under gravity alone.</li>
+</ul>
+</section>
+<section id="describing-motion-along-a-line" class="level2">
+<h2 class="anchored" data-anchor-id="describing-motion-along-a-line">Describing motion along a line</h2>
+<section id="choosing-an-origin-and-a-positive-direction" class="level3">
+<h3 class="anchored" data-anchor-id="choosing-an-origin-and-a-positive-direction">Choosing an origin and a positive direction</h3>
+<p>Every motion problem starts with two choices that are yours to make: where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math> is, and which direction counts as positive. Neither choice changes the physics, but it fixes the signs of every number that follows, so write both down. For a bus on a straight road, a natural choice puts the origin at the bus stop and makes the direction of travel positive. For a dropped phone, you might put the origin at the hand that drops it and make downward positive, so that every quantity in the problem comes out positive. Other choices are also correct. What is not correct is changing your mind halfway through a problem.</p>
+</section>
+<section id="velocity-as-the-slope-of-a-position-time-graph" class="level3">
+<h3 class="anchored" data-anchor-id="velocity-as-the-slope-of-a-position-time-graph">Velocity as the slope of a position-time graph</h3>
+<p>Plot an object’s position on the vertical axis against time on the horizontal axis. Over any interval, the average velocity is the rise of the graph divided by the run, which is the slope of the straight line joining the two ends of that interval. If the graph is itself a straight line, the slope is the same over every interval and the velocity is constant. If the graph curves upward, the slope grows with time and the object is speeding up in the positive direction. The instantaneous velocity at a moment is the slope of the line that just touches the graph there, its tangent.</p>
+<p>A useful habit is to read a position-time graph in words before you calculate anything: where does the object start, which way does it go, does it go faster or slower as time passes, and does it ever stop or turn around? A turning point shows as a peak or a valley, where the tangent is flat and the velocity is momentarily zero.</p>
+</section>
+<section id="acceleration-and-the-velocity-time-graph" class="level3">
+<h3 class="anchored" data-anchor-id="acceleration-and-the-velocity-time-graph">Acceleration and the velocity-time graph</h3>
+<p>Now plot velocity against time. The slope of this graph is the acceleration, and the area between the graph and the time axis is the displacement. The area rule is worth understanding rather than memorising. Over a short time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\Delta t</annotation></semantics></math>, an object moving at velocity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> moves <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mspace width="0.167em"></mspace><mi>Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">v\,\Delta t</annotation></semantics></math>, which is the area of a thin rectangle of height <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> and width <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\Delta t</annotation></semantics></math>. Adding up all such thin rectangles gives the whole area under the graph. Area below the time axis counts as negative displacement, because the velocity there is negative.</p>
+<p>The graph below follows a city bus between two stops. It speeds up steadily from rest for 8.0 s, cruises at 12 m/s for 6.0 s, and then brakes steadily to a stop over another 6.0 s.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-01/bus-velocity-time.svg" class="img-fluid figure-img" alt="A velocity-time graph shaped like a trapezoid: velocity rises from zero to 12 m/s over 8 s, stays at 12 m/s until 14 s, then falls to zero at 20 s; the three regions under it are shaded and labelled 48 m, 72 m and 36 m."></p>
+<figcaption>Velocity against time for a bus that speeds up, cruises and brakes</figcaption>
+</figure>
+</div>
+<p>The rising segment has slope <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi>/</mi><mn>8.0</mn><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">12/8.0 = 1.5</annotation></semantics></math> m/s², the flat segment has slope zero, and the falling segment has slope <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>12</mn><mi>/</mi><mn>6.0</mn><mo>=</mo><mi>−</mi><mn>2.0</mn></mrow><annotation encoding="application/x-tex">-12/6.0 = -2.0</annotation></semantics></math> m/s². The three shaded areas are the distances covered in each phase, and they add to the distance between the stops.</p>
+</section>
+<section id="the-constant-acceleration-equations" class="level3">
+<h3 class="anchored" data-anchor-id="the-constant-acceleration-equations">The constant-acceleration equations</h3>
+<p>When the acceleration is constant, the velocity-time graph is a straight line, and its slope and area give three equations that connect the five quantities of the motion: the displacement <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\Delta x</annotation></semantics></math>, the initial velocity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mn>0</mn></msub><annotation encoding="application/x-tex">v_0</annotation></semantics></math>, the final velocity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>, the acceleration <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> and the time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mo>+</mo><mi>a</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">
+v = v_0 + a t
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>x</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mi>t</mi><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mi>a</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">
+\Delta x = v_0 t + \tfrac{1}{2} a t^2
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup><mo>+</mo><mn>2</mn><mi>a</mi><mspace width="0.167em"></mspace><mi>Δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">
+v^2 = v_0^2 + 2 a \,\Delta x
+</annotation></semantics></math></p>
+<p>The first is the slope rule written as an equation. The second is the area of the trapezoid under a straight velocity-time line. The third comes from eliminating the time between the first two, and it is the one to reach for when a problem says nothing about time. Each equation leaves out one of the five quantities, so a good strategy is to list the quantities you know, name the one you want, and pick the equation that leaves out the one you neither know nor want.</p>
+<p>These equations hold only while the acceleration is constant. When it changes, as it does for the bus at 8 s and again at 14 s, split the motion into phases, each with its own constant acceleration, and use the final velocity of one phase as the initial velocity of the next.</p>
+</section>
+</section>
+<section id="free-fall" class="level2">
+<h2 class="anchored" data-anchor-id="free-fall">Free fall</h2>
+<section id="every-object-falls-with-the-same-acceleration" class="level3">
+<h3 class="anchored" data-anchor-id="every-object-falls-with-the-same-acceleration">Every object falls with the same acceleration</h3>
+<p>Drop a heavy ball and a light ball from the same height at the same time, and, as long as air resistance is small, they land together. Their positions match at every instant. The acceleration of a freely falling object does not depend on its mass: it is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>9.8</mn></mrow><annotation encoding="application/x-tex">g = 9.8</annotation></semantics></math> m/s² downward for a pebble, a bowling ball or a person, near Earth’s surface. Unit 2 explains why. The pull of gravity on the heavier ball is larger, but so is its resistance to changing its motion, and the two grow in exactly the same proportion.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-01/free-fall-two-masses.svg" class="img-fluid figure-img" alt="Distance fallen against time for a 0.5 kg ball and a 5.0 kg ball; the two sets of points coincide on one upward-curving curve reaching about 11 m at 1.5 s."></p>
+<figcaption>Distance fallen against time for two balls of different mass</figcaption>
+</figure>
+</div>
+<p>With downward taken as positive and the object released from rest, the constant-acceleration equations give the distance fallen and the speed after a time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>v</mi><mo>=</mo><mi>g</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+d = \tfrac{1}{2} g t^2, \qquad v = g t.
+</annotation></semantics></math></p>
+<p>After 1.0 s a dropped object has fallen 4.9 m and is moving at 9.8 m/s. After 1.5 s it has fallen about 11.0 m and is moving at 14.7 m/s. The distance grows with the square of the time, which is why the graph curves upward: in the second half-second the object covers three times the distance it covered in the first.</p>
+</section>
+<section id="throwing-upward" class="level3">
+<h3 class="anchored" data-anchor-id="throwing-upward">Throwing upward</h3>
+<p>An object thrown straight up is in free fall from the moment it leaves the hand, on the way up as well as on the way down. Its acceleration is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> downward the whole time, including at the very top, where its velocity is momentarily zero. A common slip is to say that the acceleration is zero at the top. If it were, the velocity would stay at zero and the object would hang in the air. Instead the velocity passes through zero and keeps changing, from upward to downward, at the same steady rate.</p>
+</section>
+</section>
+<section id="motion-in-two-dimensions" class="level2">
+<h2 class="anchored" data-anchor-id="motion-in-two-dimensions">Motion in two dimensions</h2>
+<section id="independent-horizontal-and-vertical-motions" class="level3">
+<h3 class="anchored" data-anchor-id="independent-horizontal-and-vertical-motions">Independent horizontal and vertical motions</h3>
+<p>A ball kicked across a field moves both sideways and up and down. The key idea of two-dimensional motion is that, for a projectile, these two motions do not affect each other. Gravity pulls only downward, so it changes only the vertical part of the velocity. Nothing pushes the ball sideways once it is in the air, if we ignore air resistance, so the horizontal part of the velocity stays the same for the whole flight. A projectile is therefore two simple motions running side by side on one clock: steady motion across, and free fall up and down.</p>
+</section>
+<section id="splitting-a-launch-velocity-into-components" class="level3">
+<h3 class="anchored" data-anchor-id="splitting-a-launch-velocity-into-components">Splitting a launch velocity into components</h3>
+<p>If a ball is launched at speed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mn>0</mn></msub><annotation encoding="application/x-tex">v_0</annotation></semantics></math> at an angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> above the horizontal, its horizontal and vertical velocity components at launch are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>x</mi></msub><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mo>cos</mo><mi>θ</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>v</mi><mrow><mi>y</mi><mn>0</mn></mrow></msub><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mo>sin</mo><mi>θ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+v_x = v_0 \cos\theta, \qquad v_{y0} = v_0 \sin\theta .
+</annotation></semantics></math></p>
+<p>From then on, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>x</mi></msub><annotation encoding="application/x-tex">v_x</annotation></semantics></math> stays fixed and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>y</mi></msub><annotation encoding="application/x-tex">v_y</annotation></semantics></math> falls by 9.8 m/s every second. The time is shared: whatever time the vertical motion takes to bring the ball back to the ground is also the time the horizontal motion has to carry it forward.</p>
+</section>
+</section>
+<section id="worked-example-1-a-bus-between-two-stops" class="level2">
+<h2 class="anchored" data-anchor-id="worked-example-1-a-bus-between-two-stops">Worked example 1: a bus between two stops</h2>
+<p>Use the bus graph above. How far apart are the two stops, and what is the bus’s average velocity over the trip?</p>
+<p><strong>Plan.</strong> The motion has three phases with constant acceleration in each. The distance in each phase is the area under its piece of the velocity-time graph.</p>
+<p><strong>Speeding up.</strong> The bus starts from rest and reaches 12 m/s in 8.0 s, so its acceleration is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>12</mn><mo>−</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>8.0</mn><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">a = (12 - 0)/8.0 = 1.5</annotation></semantics></math> m/s². The area of the first triangle is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>8.0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>12</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>48</mn></mrow><annotation encoding="application/x-tex">\tfrac{1}{2}(8.0)(12) = 48</annotation></semantics></math> m. As a check, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>x</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mi>t</mi><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mi>a</mi><msup><mi>t</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>1.5</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>8.0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>48</mn></mrow><annotation encoding="application/x-tex">\Delta x = v_0 t + \tfrac12 a t^2 = 0 + \tfrac12(1.5)(8.0)^2 = 48</annotation></semantics></math> m.</p>
+<p><strong>Cruising.</strong> At a steady 12 m/s for 6.0 s the bus covers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>×</mo><mn>6.0</mn><mo>=</mo><mn>72</mn></mrow><annotation encoding="application/x-tex">12 \times 6.0 = 72</annotation></semantics></math> m, the rectangle in the middle.</p>
+<p><strong>Braking.</strong> The bus slows from 12 m/s to rest in 6.0 s, an acceleration of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2.0</mn></mrow><annotation encoding="application/x-tex">-2.0</annotation></semantics></math> m/s². The triangle’s area is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>6.0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>12</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>36</mn></mrow><annotation encoding="application/x-tex">\tfrac12(6.0)(12) = 36</annotation></semantics></math> m. The third equation agrees: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>=</mo><msup><mn>12</mn><mn>2</mn></msup><mo>+</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>2.0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>Δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">0 = 12^2 + 2(-2.0)\Delta x</annotation></semantics></math> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>x</mi><mo>=</mo><mn>144</mn><mi>/</mi><mn>4.0</mn><mo>=</mo><mn>36</mn></mrow><annotation encoding="application/x-tex">\Delta x = 144/4.0 = 36</annotation></semantics></math> m.</p>
+<p><strong>Answer.</strong> The stops are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>48</mn><mo>+</mo><mn>72</mn><mo>+</mo><mn>36</mn><mo>=</mo><mn>156</mn></mrow><annotation encoding="application/x-tex">48 + 72 + 36 = 156</annotation></semantics></math> m apart. The whole trip takes 20 s, so the average velocity is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>156</mn><mi>/</mi><mn>20</mn><mo>=</mo><mn>7.8</mn></mrow><annotation encoding="application/x-tex">156/20 = 7.8</annotation></semantics></math> m/s in the direction of travel. Notice that the average is not the cruising speed, and it is not half the cruising speed either: it depends on how long the bus spends in each phase.</p>
+</section>
+<section id="worked-example-2-a-ball-launched-at-an-angle" class="level2">
+<h2 class="anchored" data-anchor-id="worked-example-2-a-ball-launched-at-an-angle">Worked example 2: a ball launched at an angle</h2>
+<p>A ball leaves level ground at 15.0 m/s, 40° above the horizontal. How high does it rise, how long is it in the air, and how far away does it land?</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-01/projectile-components.svg" class="img-fluid figure-img" alt="A symmetric arc rising to 4.74 m and landing 22.6 m away; equal horizontal arrows of 11.5 m/s at launch, top and landing, and vertical arrows of 9.6 m/s up at launch and 9.6 m/s down at landing."></p>
+<figcaption>The path of a ball launched at 15 m/s and 40 degrees, with its velocity components</figcaption>
+</figure>
+</div>
+<p><strong>Components.</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>x</mi></msub><mo>=</mo><mn>15.0</mn><mo>cos</mo><msup><mn>40</mn><mo>∘</mo></msup><mo>=</mo><mn>11.5</mn></mrow><annotation encoding="application/x-tex">v_x = 15.0\cos 40^\circ = 11.5</annotation></semantics></math> m/s and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>y</mi><mn>0</mn></mrow></msub><mo>=</mo><mn>15.0</mn><mo>sin</mo><msup><mn>40</mn><mo>∘</mo></msup><mo>=</mo><mn>9.64</mn></mrow><annotation encoding="application/x-tex">v_{y0} = 15.0\sin 40^\circ = 9.64</annotation></semantics></math> m/s.</p>
+<p><strong>Highest point.</strong> At the top the vertical velocity is zero. From <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>v</mi><mi>y</mi><mn>2</mn></msubsup><mo>=</mo><msubsup><mi>v</mi><mrow><mi>y</mi><mn>0</mn></mrow><mn>2</mn></msubsup><mo>−</mo><mn>2</mn><mi>g</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">v_y^2 = v_{y0}^2 - 2 g h</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>y</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v_y = 0</annotation></semantics></math>, the greatest height is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><msubsup><mi>v</mi><mrow><mi>y</mi><mn>0</mn></mrow><mn>2</mn></msubsup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>9.64</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>/</mi><mn>19.6</mn><mo>=</mo><mn>4.74</mn></mrow><annotation encoding="application/x-tex">h = v_{y0}^2/(2g) = (9.64)^2/19.6 = 4.74</annotation></semantics></math> m.</p>
+<p><strong>Time in the air.</strong> The vertical velocity falls from 9.64 m/s to zero in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.64</mn><mi>/</mi><mn>9.8</mn><mo>=</mo><mn>0.984</mn></mrow><annotation encoding="application/x-tex">9.64/9.8 = 0.984</annotation></semantics></math> s. On level ground the fall back down takes the same time, so the flight lasts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>0.984</mn><mo>=</mo><mn>1.97</mn></mrow><annotation encoding="application/x-tex">2 \times 0.984 = 1.97</annotation></semantics></math> s.</p>
+<p><strong>Range.</strong> During those 1.97 s the ball moves across at a steady 11.5 m/s, so it lands <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11.5</mn><mo>×</mo><mn>1.97</mn><mo>=</mo><mn>22.6</mn></mrow><annotation encoding="application/x-tex">11.5 \times 1.97 = 22.6</annotation></semantics></math> m away.</p>
+<p><strong>Check.</strong> The figure shows the ball arriving with the same speed it left with, 9.64 m/s downward and 11.5 m/s across, which is what we expect when it lands at its launch height. The horizontal arrows are all the same length, because nothing changed the horizontal velocity.</p>
+<section id="the-same-reasoning-in-a-new-setting-a-marble-rolling-off-a-table" class="level3">
+<h3 class="anchored" data-anchor-id="the-same-reasoning-in-a-new-setting-a-marble-rolling-off-a-table">The same reasoning in a new setting: a marble rolling off a table</h3>
+<p>A marble rolls off the edge of a table 1.20 m high at 2.50 m/s. Where does it land, and how fast is it going when it gets there?</p>
+<p>This looks different, since there is no launch angle, but the method is the same. The marble leaves the table moving horizontally, so its vertical velocity starts at zero. The vertical motion is a drop from rest through 1.20 m, which takes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><msqrt><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1.20</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>9.8</mn></mrow></msqrt><mo>=</mo><mn>0.495</mn></mrow><annotation encoding="application/x-tex">t = \sqrt{2(1.20)/9.8} = 0.495</annotation></semantics></math> s. In that time the horizontal motion carries the marble <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.50</mn><mo>×</mo><mn>0.495</mn><mo>=</mo><mn>1.24</mn></mrow><annotation encoding="application/x-tex">2.50 \times 0.495 = 1.24</annotation></semantics></math> m from the foot of the table. At landing its vertical velocity is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.8</mn><mo>×</mo><mn>0.495</mn><mo>=</mo><mn>4.85</mn></mrow><annotation encoding="application/x-tex">9.8 \times 0.495 = 4.85</annotation></semantics></math> m/s downward and its horizontal velocity is still 2.50 m/s, so its speed is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><msup><mn>2.50</mn><mn>2</mn></msup><mo>+</mo><msup><mn>4.85</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>5.46</mn></mrow><annotation encoding="application/x-tex">\sqrt{2.50^2 + 4.85^2} = 5.46</annotation></semantics></math> m/s.</p>
+<p>What carried over is the decision to treat the two directions separately and to let the vertical motion set the clock. What changed is only which vertical motion we had: a throw up and back down before, a drop from rest now.</p>
+</section>
+</section>
+<section id="the-misreading-to-avoid" class="level2">
+<h2 class="anchored" data-anchor-id="the-misreading-to-avoid">The misreading to avoid</h2>
+<p>The most persistent misreading in this unit is that heavier objects fall faster. It feels right, because a feather drifts down while a stone drops, and because a heavy object seems to need more effort to hold up. But the feather is slowed by the air, not by its small mass. In a vacuum tube, or for any pair of compact objects where air resistance is small, a light object and a heavy object dropped together land together, as the free-fall graph above shows. The heavier one is pulled harder, but it also needs a larger force to reach the same acceleration, and Unit 2 shows that these two effects cancel exactly.</p>
+<p>A second misreading is to treat velocity and acceleration as if they must point the same way. A braking bus moves forward with a backward acceleration. A ball at the top of its flight has zero vertical velocity but a full downward acceleration. Whenever you write down an acceleration, ask separately which way the object is moving and which way its velocity is changing.</p>
+</section>
+<section id="try-it-yourself" class="level2">
+<h2 class="anchored" data-anchor-id="try-it-yourself">Try it yourself</h2>
+<ol type="1">
+<li>A car starts from rest and reaches 24 m/s in 8.0 s with steady acceleration. Find its acceleration and the distance it covers in that time.</li>
+<li>A stone dropped from a footbridge hits the water 2.0 s later. Ignoring air resistance, how high is the bridge above the water, and how fast is the stone moving when it hits?</li>
+<li>Using the bus graph, find the bus’s velocity 17 s after it leaves the first stop, and the distance it has covered by then.</li>
+<li>A ball is thrown horizontally at 8.0 m/s from a ledge 5.0 m above level ground. How far from the foot of the ledge does it land?</li>
+</ol>
+<p>To check your work: the car’s acceleration is 3.0 m/s² and it covers 96 m; the bridge is about 19.6 m high and the stone hits at 19.6 m/s; at 17 s the bus is moving at 6.0 m/s and has covered 147 m; and the ball lands about 8.1 m from the foot of the ledge after a fall of about 1.01 s.</p>
+</section>
+<section id="where-to-read-more" class="level2">
+<h2 class="anchored" data-anchor-id="where-to-read-more">Where to read more</h2>
+<p>This course has no required textbook: these notes and the lab pages on this site are the reading. Read the companion lab page for this unit next, then come back to the sections above on the velocity-time graph and its slope, which the lab puts to work on real-looking data. If a step in a worked example feels too quick, redo it with your own numbers before moving on.</p>
+</section>
+<section id="where-this-goes-next" class="level2">
+<h2 class="anchored" data-anchor-id="where-this-goes-next">Where this goes next</h2>
+<p>The companion lab, <a href="../labs/unit-01.html">Lab 1: Cart on an Inclined Track</a>, gives you motion-sensor readings from a cart rolling down a tilted track and asks you to read its acceleration from the slope of a velocity-time graph and compare it with what the tilt alone predicts. <a href="../notes/unit-02.html">Unit 2</a> then asks why objects accelerate at all. It introduces forces, and Newton’s second law connects the net force on an object to the acceleration you have learned to measure here. The <a href="../index.html">course home</a> lists every unit and lab.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2027 Introductory Physics I: Mechanics</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Draft course site · Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

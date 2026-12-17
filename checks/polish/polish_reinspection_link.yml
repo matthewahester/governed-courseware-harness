@@ -1,0 +1,38 @@
+id: check:polish_reinspection_link
+kind: check
+version: 0.1.0
+title: Reinspection link and append-only link index structure
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/polish/polish_reinspection_link.yml
+executable: scripts/check_polish_reinspection_link.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only structural and authority-safety check of the two reinspection records. For a LINK
+  (contract:polish_reinspection_link) it requires the schema and every required field, a link_digest that
+  recomputes, a supersession state of exactly `superseded`, a generation of at least two with a
+  predecessor digest present beyond the first, two DIFFERENT runs and two DIFFERENT operation identities
+  of the SAME entry type, both run directories present and holding the workspaces the link names, and a
+  historical evidence digest that still matches the historical run on disk — a link whose whole claim is
+  that the earlier operation was carried forward intact does not verify once that operation has changed.
+  It refuses outright any field that would turn a binding into a grant (a write authorization, a writable
+  scope, a private-content grant, a proof id, a control override, a repin, a reactivation) and requires
+  the all-false grants block, so a link can neither confer authority nor revive a superseded control. Each
+  decision-carry row must name a governed carry mode and be internally honest: a row claiming to BIND
+  while recording basis failures, or demoted to historical context with no stated reason, is rejected. For
+  the INDEX it re-walks the append-only chain unconditionally, including for an index of one, because an
+  index truncated to its final entry would otherwise make the truncation permanent and undetectable. The
+  self-test builds its own world in a unique temporary directory: a linkage record is a statement ABOUT
+  two run directories and cannot be validated as a detached file, so a static fixture corpus would be
+  checked for the wrong reasons.
+limitations: >
+  Record structure, chain integrity, and authority safety only; evidence, not certification. It does not
+  re-run either operation, re-derive any plan, read any course, or judge whether reinspecting was the
+  right thing to do. A clean link means the two operations are bound as claimed and the historical one is
+  unchanged; it certifies no correctness, pedagogy, accessibility conformance, source legality, or
+  release readiness.

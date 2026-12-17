@@ -1,0 +1,41 @@
+# BAD fixture — an `assisted` check claims satisfied_by: automation. Automation may NEVER satisfy an assisted
+# review (whatever its posture); it is satisfied by a human. evidence_class and posture stay independent.
+id: template_profile:artifact_accessibility_bad_automation_satisfies_assisted
+kind: template_profile
+template_kind: artifact_accessibility_profile
+version: 0.1.0
+title: BAD — automation claims to satisfy an assisted review
+surface: public
+lifecycle: proposed
+provenance: {v2_source: none, v3_native: true, disposition: v3_native}
+intended_artifact_family: public course pages authored as Markdown/Quarto source
+selection_evidence: bad fixture — one intended defect (an assisted check satisfied_by automation)
+artifact_type: public_course_page
+technology: markdown_quarto
+selected_technical_target: wcag_2_1_AA
+forward_targets:
+  - {target: wcag_2_2_AA, posture: advisory, note: advisory forward target}
+overrides_controls: false
+does_not_override: [boundary, release, correctness, source, security]
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+inherited_controls: [control:accessibility_rendered_review, control:boundary_public_private_lms]
+source_register_ref: registries/accessibility_source_register.v3.yml
+conformance:
+  verdict_authority: control:accessibility_rendered_review
+  claim_ceiling: ready_for_human_review
+  human_review_required: true
+  assistive_technology_review_required: true
+checks:
+  - {check_id: page_title_present, condition: title present, wcag_basis: "2.4.2", posture: required, evidence_class: automated, satisfied_by: automation, claim_ceiling: a title is present, non_claim: not descriptive}
+  - {check_id: document_language_declared, condition: lang declared, wcag_basis: "3.1.1", posture: required, evidence_class: automated, satisfied_by: automation, claim_ceiling: a language is declared, non_claim: not proven correct}
+  - {check_id: heading_structure, condition: one H1 no skips, wcag_basis: "1.3.1", posture: required, evidence_class: automated, satisfied_by: automation, claim_ceiling: outline well-formed, non_claim: not reading order}
+  - {check_id: image_text_alternative_present, condition: alt present, wcag_basis: "1.1.1", posture: required, evidence_class: automated, satisfied_by: automation, claim_ceiling: alt present, non_claim: not adequate}
+  - {check_id: math_live_text, condition: live math, wcag_basis: "1.1.1", posture: required, evidence_class: automated, satisfied_by: automation, claim_ceiling: live text, non_claim: not verbalized correctly}
+  - {check_id: boundary_safety, condition: no leak, wcag_basis: boundary invariant, posture: required, evidence_class: automated, satisfied_by: automation, claim_ceiling: no leak found, non_claim: not boundary-clean overall}
+  - {check_id: link_text_discernible, condition: non-generic link text, wcag_basis: "2.4.4", posture: required, evidence_class: assisted, satisfied_by: automation, claim_ceiling: present and non-generic, non_claim: purpose in context not proven}
+  - {check_id: media_review_routing, condition: caption ref, wcag_basis: "1.2.2", posture: advisory, evidence_class: assisted, satisfied_by: human, claim_ceiling: reference present, non_claim: accuracy not proven}

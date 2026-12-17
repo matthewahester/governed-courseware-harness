@@ -1,0 +1,253 @@
+# v3 record — template profile of the NEW closed kind weekly_instructor_guide_print_profile.
+#
+# ACTIVE AND SELECTED (2026-08-28) — VALIDATION EVIDENCE REMAINS SYNTHETIC. Selected as the standing
+# PRINT authority by Matt Hester's recorded owner decision
+# decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-08-28.yml, which this record
+# names back in `selection_decision_ref`; the binding is TWO-WAY. HISTORY, kept as history: this
+# record was PROPOSED and unselected until the activation mission
+# CURR-WEEKLY-INSTRUCTOR-GUIDE-NORMAL-PATH-ACTIVATION-V01-019. This is the PRINT-PRESENTATION
+# authority of the Weekly Instructor Guide (product-reconciliation mission
+# CURR-WEEKLY-INSTRUCTOR-GUIDE-PRODUCT-RECONCILIATION-V01-003; typography categories, palette
+# closure, card cardinality, and render-time font verification repaired under the
+# independent-review repair V01-004). It is deliberately SEPARATE from the
+# content profile (template_profile:instructor_guide_weekly_guide): the content profile owns WHAT the
+# guide says (roles, registers, controls, problem coverage); this record owns HOW the teacher-facing
+# artifact looks and prints. The kernel pins BOTH by identity, kind, version, path, and digest.
+#
+# MATERIALITY: the HTML/PDF composer reads its stylesheet tokens, page geometry, palette, type
+# floors, primitive vocabulary, and clean-output boundary FROM HERE — never from document fields —
+# and the print-native visual language expresses the successful teacher-facing prototype's visual
+# system as GENERAL primitives, without hard-coding any week's content.
+id: template_profile:instructor_guide_weekly_guide_print
+kind: template_profile
+template_kind: weekly_instructor_guide_print_profile
+version: 0.3.0
+title: Weekly Instructor Guide print presentation (stone/neutral, one accent; SELECTED)
+surface: private
+lifecycle: active
+# The recorded owner decision that SELECTED this record. Two-way: that epoch pins this profile by
+# exact id AND version, and this field names it back.
+selection_decision_ref: decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-08-28.yml
+validation_scope: synthetic_fixture_only   # UNCHANGED, AND DELIBERATELY SO: the print evidence
+                                           # behind this record is synthetic-fixture evidence,
+                                           # including its real local prints in isolated temporary
+                                           # worlds. Selection is not validation, and no
+                                           # accessibility or grayscale conformance is certified.
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Product-reconciliation mission CURR-WEEKLY-INSTRUCTOR-GUIDE-PRODUCT-RECONCILIATION-V01-003
+    (2026-08-23). The visual system generalizes the structural and presentation requirements of the
+    successful Week 1 teacher-facing prototype (read as external product evidence, bound by digest
+    in the mission record): a compact stone/neutral palette with one restrained accent, print-native
+    semantic visuals whose labels are real selectable text at stated point sizes, word- or
+    rule-carried distinctions that survive grayscale, and a clean teacher-facing surface with no
+    internal language. No prototype prose, data, or course identity is carried here. No human has
+    selected anything on this record, and no selection record exists.
+intended_artifact_family: weekly_instructor_guide
+artifact_type: weekly_instructor_guide_print
+selection_evidence: >
+  SELECTED on 2026-08-28 by Matt Hester, recorded in the EXTERNAL owner decision named in
+  selection_decision_ref above, which pins this profile by exact id AND exact version (0.3.0) and
+  which this record names back. The selection lives in that record, not in this one. It establishes
+  which paper appearance a new plan inherits, and nothing about accessibility conformance, grayscale
+  legibility for any particular reader, print fidelity on any particular device, or readiness to
+  hand to anyone.
+overrides_controls: false
+does_not_override:
+  - boundary
+  - release
+  - correctness
+  - source
+  - security
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+inherited_controls:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+  - policy:instructor_guide
+  - policy:weekly_instructor_guide
+
+# --- page geometry: US Letter, printable margins ------------------------------------------------------
+page:
+  size: letter
+  width_pt: 612
+  height_pt: 792
+  margin_vertical_in: 0.45
+  margin_horizontal_in: 0.5
+
+# --- the compact stone/neutral palette with ONE restrained accent -------------------------------------
+palette:
+  neutrals:
+    paper: "#ffffff"
+    stone_50: "#f6f5f3"
+    stone_100: "#ecebe7"
+    stone_200: "#d8d6d0"
+    stone_300: "#c3c0b8"
+    stone_700: "#3a3935"
+    stone_900: "#1c1b19"
+    muted: "#605d56"
+    rule_strong: "#444444"      # the one heavy table rule
+    wash: "#ececec"             # the one table-header wash
+  accent:
+    name: iron
+    value: "#8a4a2b"
+  accent_rule: >
+    Exactly one restrained accent. Every distinction the accent carries is duplicated by a word or a
+    rule, never by hue alone, so the document survives grayscale printing unchanged in meaning.
+
+# --- typography: FOUR declared categories, each with its own floor and its own scope ------------------
+# Every information-bearing size in the composed stylesheet derives from a token here. A size that is
+# not declared here does not exist in the output, and the checker proves each category against its own
+# floor rather than letting one floor stand in for all four.
+typography:
+  family_stack: system_sans   # a local system sans stack; the renderer embeds and subsets what it uses
+  # (1) PROSE — the reading text of the document
+  body_pt: 9.8
+  body_min_pt: 9.5            # prose is never smaller than 9.5 pt
+  prose_scope: >
+    ordinary prose and list items on every page, the week and meeting content, the appendix
+    introduction, the chooser table, and EVERY extra-practice problem's student-facing prompt,
+    expected reasoning or answer cue, common wrong turn, and optional follow-up. Problem prose is
+    prose, never chrome.
+  # (2) INFORMATION-BEARING VISUAL TEXT — labels and values inside a print-native primitive
+  visual_text_min_pt: 8.0     # information-bearing visual text is never smaller than 8 pt
+  visual_label_pt: 8.2
+  visual_value_pt: 8.6
+  visual_title_pt: 9.6
+  visual_lead_pt: 9.2
+  visual_scope: >
+    every label, value, axis tick, card line, rung, key line, and caption inside a print-native
+    visual — that is, every glyph whose removal would lose information the figure carries.
+  # (3) COMPACT CHROME — running identification and field labels whose value prints at prose size
+  chrome_min_pt: 7.0
+  chrome_pt: 7.2
+  chrome_scope: >
+    NON-information-bearing furniture only: the running page identification strip, the uppercase
+    eyebrow label above a field whose value is printed at prose size, the review-copy banner's own
+    eyebrow, the notes-area label, and the problem-card identity chip. Nothing whose removal would
+    lose information is set at chrome size, and problem prose is never classified as chrome.
+  # (4) FOOTER / DISCLAIMER
+  footer_pt: 8.2
+  footer_scope: >
+    the one governed footer disclaimer that closes the document, and the drafted point-of-use cue
+    and unresolved-question lead that ride beside the prose they qualify.
+  heading_h1_pt: 15.5
+  heading_h2_pt: 11.8
+  heading_h3_pt: 10.1
+  caption_pt: 8.4
+
+legibility:
+  selectable_text: required        # meaning-bearing labels and values are real text, never images
+  color_independence: required     # every distinction word- or rule-carried; grayscale survival
+  layout_integrity: >
+    No clipping, overlap, orphaned heading, unexpected blank page, or margin escape. The composed
+    print stylesheet carries the keep-together and break rules that defend this; the rendered pages
+    are inspected by a human against it, and no automated pass certifies it.
+
+dependencies:
+  external_assets: forbidden   # no external font, image, script, stylesheet, or network dependency
+  scripts: forbidden           # the self-contained HTML carries no script of any kind
+  embedded_fonts: renderer_subset   # the PDF embeds/subsets the system faces the renderer used
+  embedded_fonts_verified_at_render: true
+  embedded_fonts_verification: >
+    The produced PDF's own font table is READ at render time and every face it lists must be both
+    embedded and subset. This is a runtime invariant of every render, not a one-time manual
+    observation: a render whose fonts cannot be read, or which lists a face that is not embedded and
+    subset, FAILS rather than being reported as measured.
+
+# --- the GENERAL print-native visual primitives (closed vocabulary) -----------------------------------
+visual_primitives:
+  - primitive_id: ordered_card_flow
+    cardinality: "2-6"
+    gloss: an ordered flow of labelled cards with separators and an optional habit strip — a weekly
+      arc or any ordered sequence of stages. The composed layout is generated from the ACTUAL card
+      count, so every admitted cardinality is laid out rather than only the ones a fixed rule
+      happened to cover.
+  - primitive_id: semantic_table
+    gloss: a compact data table whose emphasis is word-labelled (a tagged row, a marked cell, a
+      labelled column) with a key of real text, never hue alone
+  - primitive_id: card_grid
+    gloss: a small classification grid of labelled cards (an eyebrow word, a term, a cue line, an
+      example line)
+  - primitive_id: comparison_plot
+    gloss: a labelled dot-track comparison — named tracks of values on one shared axis with a
+      marked reference line and printed values beneath
+  - primitive_id: reasoning_ladder
+    gloss: a claim or reasoning ladder — numbered rungs joined by arrows, each a step from a claim
+      toward what the data support
+
+# --- adapting a source visual (never blindly shrinking one) -------------------------------------------
+adapted_visual_record:
+  rule: >
+    A source visual (for example a figure on the public course site) is never copied or shrunk into
+    the PDF. It may be adapted into a print-native semantic representation ONLY when the visual's
+    own record states what follows; a visual without an adaptation block is guide-native.
+  required_fields:
+    - source_concept          # the source concept or reference being adapted
+    - preserved_information   # the information the adaptation must preserve
+  carried_by_every_visual:
+    - primitive               # the print representation kind, from the closed vocabulary above
+    - placement               # where it renders (scope and role)
+    - description             # a textual/semantic description of what the visual shows
+  optional_fields:
+    - posture                 # projection/use posture where relevant
+
+# --- extent posture -----------------------------------------------------------------------------------
+extent:
+  core_pages: >
+    one overview page plus one page per scheduled meeting, held by per-section page breaks — a
+    presentation preference the print rules defend, not an absolute validity ceiling
+  appendix_pages: >
+    the instructor-only extra-practice appendix has a SEPARATE extent posture: it flows in columns,
+    may add pages, and no universal total-page count is imposed
+  no_universal_total_page_ceiling: true
+  no_dedicated_feedback_page: true   # post-use observations live in an internal human-authored
+                                     # record outside the teacher-facing artifact
+
+# --- the clean teacher-facing output boundary ---------------------------------------------------------
+clean_output:
+  identification_strip: >
+    each fixed core page opens with a one-line identification strip — course offering, term, week —
+    and a right-aligned page role word; appendix continuation pages flow without one
+  title_rule: >
+    the document title is "Week <week number> Instructor Guide — <theme>", followed by the date
+    span and the meeting pattern read from the plan's schedule-derived instances
+  footer_disclaimer_required: true
+  forbidden_language: >
+    no agent, generation, repository, schema, validator, pipeline, machine-state, digest, or
+    local-path language anywhere in the visible document; the composed text and the extracted PDF
+    text are both screened against the kernel's closed clean-output lexicon
+  page_number_limitation: >
+    the local renderer's paged-media support carries no page-number counters and no script
+    workaround is introduced; the identification strip stands in for running page numbers on the
+    fixed core pages, and this is recorded as an honest limitation rather than styled around
+
+renderer_reality: >
+  The private render is the locally installed Edge, run headless with an isolated user-data
+  directory, printing the composed self-contained HTML to PDF with browser headers and footers
+  disabled. Fonts are embedded and subset by the renderer. Byte reproducibility is MEASURED by two
+  independent renders and recorded honestly; no cross-machine or cross-version byte claim is made,
+  and the browser's own Creator/Producer metadata strings are an accepted, recorded residue.
+
+non_claims:
+  - universal accessibility conformance of the rendered artifact; the floors and the
+    color-independence rule are legibility obligations, not a conformance standard
+  - that a declared floor makes a page legible to any particular reader; a floor is a measurable
+    minimum, and whether the result reads well is a human judgment nothing here performs
+  - cross-machine or cross-version PDF byte reproducibility; the measurement is local evidence
+  - that any page count is proof of quality; the core preference and the appendix's freedom are
+    presentation posture, never a verdict
+  - that a passing screen proves the visible document is pedagogically apt; a human reads it
+
+limitations: >
+  A PROPOSED print-presentation profile for a synthetic-only kernel candidate. It supports
+  explicitly synthetic validation only and authorizes no real production; no guide may claim a
+  selected presentation under it until a named human's selection record binds this profile id and
+  exact version; and nothing about it is established, normal, accepted, or production-ready.

@@ -1,0 +1,143 @@
+# v3 record — active operator-guided runbook (verify computed answers + prepare private key/rubric candidates).
+id: runbook:assessment_production:verify_and_key
+kind: runbook
+version: 0.1.0
+title: Verify computed answers and prepare private key / rubric candidates
+owner: assessment_production
+runnable: true
+lifecycle: active
+execution_classification: operator_guided
+run_attributes:
+  purpose: assess
+  lane: assessment_production
+  authorization: produce_private   # UNDER the existing private-production ceiling; each operation additionally needs its named grant
+  target_surface: private          # every verification / key / rubric / batch / queue artifact is PRIVATE
+provenance:
+  v2_source: curriculum-agent-v2/runbooks/assessment/assessment_production_private.yml (ap.verify) + contracts/verification/* + controls/correctness/*
+  disposition: port_with_rewrite
+summary: >
+  Active, resolver-selectable, operator-guided procedure: the operator creates the listed private records,
+  invokes the listed checks, and records evidence. It does not claim an autonomous verification/keying executor.
+  Under the produce_private ceiling AND an explicit per-operation grant (verification_execution / keying /
+  rubric_scoring), reconcile recorded reproduction EVIDENCE: a verification record binds the target + script/
+  tool provenance + inputs + environment/version + captured output + asserted-subset-of-captured; a key
+  candidate audit-links a PASSING record (asserted values ⊆ captured); a batch/queue accounts for many targets
+  without overstating; a rubric/scoring candidate is authored separately under its own grant. render/lint/
+  generation is not correctness; the math/stat sign-off + rubric acceptance stay human-reserved. All paths SYNTHETIC.
+entry_conditions:
+  - an explicit produce_private authorization for THIS course + scope (human-granted; never self-granted; never raised)
+  - a named operation grant (contract:ap_operation_grant) for EACH operation performed (verification_execution / keying / rubric_scoring) — human-granted, never fabricated by state/records/profiles/prior-outputs
+  - a named private-content access grant (contract:private_content_access_grant) ONLY IF this run reads named existing private material (read is distinct from write)
+  - contract:selected_control_set is assembled
+required_inputs:
+  - contract:ap_operation_grant                    # per-operation named grant(s) (human-supplied)
+  - contract:selected_control_set
+  - contract:private_content_access_grant          # CONDITIONAL — only when reading named existing private material
+governed_by:
+  - control:verification_record_key_audit_trail
+  - control:boundary_public_private_lms
+  - control:source_authority_classification
+  - control:release_human_authority
+  - policy:narrative_charter_wins
+produces:
+  - contract:verification_record
+  - contract:verification_key_audit_trail
+  - contract:verification_batch
+  - contract:verification_queue
+  - contract:answer_key_candidate
+  - contract:rubric_candidate
+  - contract:selected_control_set
+  - contract:run_report
+checks:
+  - check:ap_operation_grant
+  - check:verification_record_integrity
+  - check:rubric_key_separation
+  - check:ap_access_grant
+  - check:ap_private_boundary
+  - check:run_resolution
+  - check:run_report_structure
+steps:
+  - id: vk.authorize
+    description: >
+      Confirm the produce_private ceiling + a named operation grant for EACH operation (verification_execution /
+      keying / rubric_scoring); if reading named existing private material, confirm the private-content access
+      grant (read distinct from write). No operation proceeds without its grant; state/records/profiles/prior
+      outputs may not create a grant.
+    produces: []
+    checks: [check:ap_operation_grant, check:ap_access_grant]
+    stop_conditions:
+      - a verification/keying/rubric operation without its named grant; a grant fabricated by state/records/profiles/prior outputs
+      - private-content read inferred from write authorization; authorization raised above the produce_private ceiling
+  - id: vk.verify
+    description: >
+      Reproduce a computed answer into a verification RECORD — target by path/role/status, script/tool
+      provenance + inputs + environment/version + captured output + asserted-subset-of-captured + faithfulness
+      review; set computed_evidence_status honestly (computed_and_reproduced only with substantive captured
+      evidence). This step RECORDS evidence; the check runs no assessment computation.
+    produces: [contract:verification_record]
+    output_path: _state/verification/target.record.yml
+    checks: [check:verification_record_integrity, check:ap_private_boundary]
+    stop_conditions:
+      - a record claiming reproduction with no substantive captured evidence; missing provenance/inputs/environment/faithfulness
+      - a superseded record not archived + linked; correctness sign-off set to passed_automated
+  - id: vk.key
+    description: >
+      Audit-link a PASSING verification record into a key candidate (contract:answer_key_candidate +
+      contract:verification_key_audit_trail): every asserted key value is backed by a passing record and is a
+      subset of that record's captured values. No key without a passing record; a failed/held/stale/superseded/
+      incomplete record cannot back a verified key.
+    produces: [contract:answer_key_candidate, contract:verification_key_audit_trail]
+    output_path: _state/verification/target.key.yml
+    checks: [check:verification_record_integrity, check:rubric_key_separation, check:ap_private_boundary]
+    stop_conditions:
+      - a key assertion with no verification record; a key backed by a failed/held/stale/superseded/incomplete record
+      - a key value absent from or inconsistent with the record's captured output; a key carrying rubric criteria/scoring
+  - id: vk.account
+    description: >
+      Account for many targets in a verification BATCH + durable QUEUE without overstating: a batch rollup
+      'verified' requires every member to have a passing record and none held; a queue 'complete' requires no
+      unresolved pending/blocked work. Read-only-first; nothing is executed here.
+    produces: [contract:verification_batch, contract:verification_queue]
+    output_path: _state/verification/_batch/batch.yml
+    checks: [check:verification_record_integrity, check:ap_private_boundary]
+    stop_conditions:
+      - a batch claiming pass while a member remains held/failed; a queue claiming completion while unresolved work remains
+  - id: vk.rubric
+    description: >
+      Author a rubric/scoring candidate SEPARATELY under a rubric_scoring grant (criteria + scoring only; no
+      answer assertions). Verification evidence does not establish rubric quality/acceptance; rubric acceptance
+      is human-reserved.
+    produces: [contract:rubric_candidate]
+    output_path: _state/verification/target.rubric.yml
+    checks: [check:rubric_key_separation, check:ap_operation_grant, check:ap_private_boundary]
+    stop_conditions:
+      - rubric criteria/points/thresholds authored without a rubric_scoring grant; a verification result treated as rubric acceptance
+      - rubric acceptance claimed as passed_automated
+  - id: vk.resolve
+    description: resolve the selected controls/contracts/checks via the bounded resolver.
+    produces: [contract:selected_control_set]
+    output_path: _state/selected_control_set.yml
+    checks: [check:run_resolution]
+  - id: vk.report
+    description: >
+      Write the honest run report — the correctness line (evidence status per target; held/deferred unverified
+      answers), key/rubric candidates prepared-not-accepted, human-reserved decisions prepared-not-finalized.
+      No correctness/rubric certification; no release claim.
+    produces: [contract:run_report]
+    output_path: _state/run_reports/verify_and_key.md
+    checks: [check:run_report_structure]
+stop_conditions:
+  - a correctness_control (or a sign-off) claiming automated authority; a human correctness/rubric decision fabricated as passed_automated
+  - a verification/keying/rubric operation without its named grant; a grant fabricated by state/records/profiles/prior outputs
+  - private-content read inferred from write authorization; a key assertion with no passing verification record; a key value inconsistent with captured output
+  - a record claiming reproduction with no substantive captured evidence; missing provenance/inputs/environment/faithfulness; a superseded record not archived + linked
+  - a batch overstating members; a queue claiming completion with unresolved work; rubric criteria/scoring without a rubric grant; a verification result treated as rubric acceptance
+  - any verification / key / rubric / batch / queue / audit artifact on a public/render/export surface
+human_reserved:
+  - the mathematical/statistical correctness sign-off (passed_by_human); whether an asserted value may back a key; rubric acceptance; acceptance; release
+forbidden_actions:
+  - automated correctness or rubric acceptance; an authorized reproduction must be captured in a verification record
+  - producing a released/keyed examination posture, a scored/accepted rubric, a secure variant, a student-final package, PDF/pagination, delivery, or LMS output (Tranche 5C2 / separately authorized)
+  - self-escalating the run's authorization; inferring private-content read from write authorization; fabricating an operation grant from state/records/profiles/prior outputs
+  - claiming passed_automated for any human-reserved correctness or rubric decision; backing a key with a non-passing record; letting a batch/queue overstate its members
+  - placing any verification / key / rubric / batch / queue / audit artifact on a public/render/export surface

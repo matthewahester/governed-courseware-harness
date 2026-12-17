@@ -1,0 +1,16 @@
+sessions:
+- date: 2026-07-16 (synthetic)
+  note: read-only inspection; F1 selected, F2 awaiting_human, F3 deferred; asked Q1
+  phase: discover
+  pid: <pid>
+  session: 1
+- date: 2026-07-16 (synthetic)
+  note: loaded durable state from disk; recorded a human answer scoped to F2; F3 still deferred
+  phase: resume
+  pid: <pid>
+  session: 2
+- date: 2026-07-16 (synthetic)
+  note: resolver-produced plan; owner-scoped hash-gated write of F1+F2; rechecked clean; F3 deferred; artifact LEFT REPAIRED
+  phase: repair
+  pid: <pid>
+  session: 3

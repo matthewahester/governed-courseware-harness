@@ -1,0 +1,165 @@
+# SYNTHETIC course offering interpretation record (fixture), mission CURR-OFFERING-INTERPRETATION-RECORD-V01-001.
+# One reading of the COMMITTED Assessment Program full-term fixture syllabus (SYN 201, Fall 2099), bound by
+# repository-relative path and digest and not copied (input root: the repository root). Wholly synthetic.
+# Purpose: reproduce the calendar the Assessment Program validator's full-term session declares from this
+# syllabus (quote-evidenced term boundaries, arithmetic weeks, dated no-class exceptions), with the course block
+# read from the syllabus's own header. The weights are read so the program's grading-scheme requirement is met;
+# they are private and no derivation maps them.
+schema_type: course_offering_interpretation
+grammar_version: "0.1.0"
+record_id: coi-syn-201-f2099
+revision: 1
+supersedes: null
+scope: synthetic_fixture
+sources:
+  syllabus:
+    role: official
+    path: examples/assessment_program_fixtures/syllabus.synthetic_full_term.md
+    sha256: d4353d4cee5e8091febb771306af15c5a77e98b5a35db6b88d35a31b685a518a
+    encoding: utf-8
+  schedule_calendar: null
+facts:
+  - fact_id: F-label
+    field: course.label
+    value: SYN 201
+    evidence: ["SYN 201 — Synthetic Statistics, Full Term (Fall 2099)"]
+    classification: public_eligible
+  - fact_id: F-title
+    field: course.title
+    value: Synthetic Statistics, Full Term
+    evidence: ["SYN 201 — Synthetic Statistics, Full Term (Fall 2099)"]
+    classification: public_eligible
+  - fact_id: F-term
+    field: offering.term
+    value: Fall 2099
+    evidence: ["SYN 201 — Synthetic Statistics, Full Term (Fall 2099)"]
+    classification: public_eligible
+  - fact_id: F-weeks
+    field: calendar.week_count
+    value: 15
+    evidence: ["a fifteen-week course whose declared rhythms expand into a realistic fifty-plus assessment inventory."]
+    classification: public_eligible
+  - fact_id: F-term-start
+    field: calendar.term_start
+    value: "2099-08-24"
+    evidence: ["Classes begin 2099-08-24."]
+    classification: public_eligible
+  - fact_id: F-term-end
+    field: calendar.term_end
+    value: "2099-12-04"
+    evidence: ["Classes end 2099-12-04."]
+    classification: public_eligible
+  - fact_id: F-meetings
+    field: offering.meeting_pattern
+    value: three times each week
+    evidence: ["The course meets three times each week."]
+    classification: public_eligible
+  - fact_id: F-no-class-1
+    field: calendar.no_class_date
+    value: "2099-09-07"
+    evidence: ["There is no class on 2099-09-07."]
+    classification: public_eligible
+  - fact_id: F-no-class-2
+    field: calendar.no_class_date
+    value: "2099-11-26"
+    evidence: ["There is no class on 2099-11-26."]
+    classification: public_eligible
+  - fact_id: F-no-class-3
+    field: calendar.no_class_date
+    value: "2099-11-27"
+    evidence: ["There is no class on 2099-11-27."]
+    classification: public_eligible
+  - fact_id: C-exit-tickets
+    field: assessment.component
+    value: Exit tickets
+    evidence: ["Exit tickets are worth 10 percent of the course grade."]
+    classification: private_lms
+  - fact_id: W-exit-tickets
+    field: assessment.weight
+    about: C-exit-tickets
+    value: 10
+    evidence: ["Exit tickets are worth 10 percent of the course grade."]
+    classification: private_lms
+  - fact_id: C-quizzes
+    field: assessment.component
+    value: Weekly quizzes
+    evidence: ["Weekly quizzes are worth 10 percent of the course grade."]
+    classification: private_lms
+  - fact_id: W-quizzes
+    field: assessment.weight
+    about: C-quizzes
+    value: 10
+    evidence: ["Weekly quizzes are worth 10 percent of the course grade."]
+    classification: private_lms
+  - fact_id: C-homework
+    field: assessment.component
+    value: Homework
+    evidence: ["Homework is worth 30 percent of the course grade."]
+    classification: private_lms
+  - fact_id: W-homework
+    field: assessment.weight
+    about: C-homework
+    value: 30
+    evidence: ["Homework is worth 30 percent of the course grade."]
+    classification: private_lms
+  - fact_id: C-midterm
+    field: assessment.component
+    value: midterm exam
+    evidence: ["The midterm exam is worth 15 percent of the course grade."]
+    classification: private_lms
+  - fact_id: W-midterm
+    field: assessment.weight
+    about: C-midterm
+    value: 15
+    evidence: ["The midterm exam is worth 15 percent of the course grade."]
+    classification: private_lms
+  - fact_id: C-project
+    field: assessment.component
+    value: project
+    evidence: ["The project is worth 15 percent of the course grade."]
+    classification: private_lms
+  - fact_id: W-project
+    field: assessment.weight
+    about: C-project
+    value: 15
+    evidence: ["The project is worth 15 percent of the course grade."]
+    classification: private_lms
+  - fact_id: C-final
+    field: assessment.component
+    value: final exam
+    evidence: ["The final exam is worth 20 percent of the course grade."]
+    classification: private_lms
+  - fact_id: W-final
+    field: assessment.weight
+    about: C-final
+    value: 20
+    evidence: ["The final exam is worth 20 percent of the course grade."]
+    classification: private_lms
+interpretations: []
+defaults: []
+decisions: []
+questions:
+  - question_id: Q-credits
+    question: The syllabus states no credit hours. How many does SYN 201 carry?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {fields: [offering.credit_hours]}
+  - question_id: Q-course-draft-shape
+    question: The syllabus states no delivery mode, contact pattern, or Course Draft delivery pattern. What are they?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {fields: [offering.delivery_mode, offering.contact_pattern, course_draft.delivery_pattern]}
+  - question_id: Q-guide-offering
+    question: No schedule record, section, or course version exists for the guides. What are they?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {fields: [sources.schedule_calendar, offering.section, offering.course_version]}
+capability_gaps: []
+grants_no_authority:
+  approval: false
+  write_authorization: false
+  private_content_access: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  declassification: false

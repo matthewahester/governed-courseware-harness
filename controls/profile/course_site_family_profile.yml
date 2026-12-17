@@ -1,0 +1,27 @@
+# v3 canonical control — a course_profile instance governing public course-SITE family layout/house-style.
+id: control:course_site_family_profile
+kind: course_profile
+version: 0.1.0
+title: Course site family profile
+owner: authoring
+default_control_level: advisory        # layout/house-style consistency is a nudge, never a release gate
+decision_authority: reviewer           # a reviewer judges family consistency; the section-menu + promotion call stay human-reserved
+provenance:
+  v2_source: curriculum-agent-v2/controls/profile/course_site_family_profile.yml
+  disposition: port_with_rewrite
+summary: >
+  Stabilizes the public course-site FAMILY — the canonical Quarto shell (navbar + floating sidebar +
+  theme/footer), the house-style palette, and layout/navigation consistency across courses — WITHOUT
+  overfitting to any one prior course. Prior public courses are READ-ONLY anchors for layout/house-style
+  only; reusing an anchor's expression, prose, examples, or structure requires explicit human authorization.
+applies_when: building or reviewing a public course shell / navigation, or any public page that must match the family layout + house style.
+does_not_apply_when: >
+  a pure diagnostic/private run with no public surface; lesson/assessment CONTENT decisions (those are
+  pedagogy / assessment controls, not this layout-family control).
+required_trace: >
+  the shell carries the family shell files + house-style stylesheet + the family navbar/sidebar pattern, and
+  the run report notes the profile as a layout-consistency lever (any deliberate departure recorded).
+limitations: >
+  Advisory layout/house-style consistency only — it governs the SHELL and navigation family, NOT pedagogy,
+  correctness, depth, or course quality; depth/sufficiency never gates by default. Template profiles shape
+  artifacts; they grant no authority.

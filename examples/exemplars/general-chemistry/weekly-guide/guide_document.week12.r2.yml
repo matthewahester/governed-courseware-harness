@@ -1,0 +1,781 @@
+# SYNTHETIC Weekly Teaching Guide document for the synthetic course SYN-CHEM-1402 (General Chemistry I),
+# Spring 2027, Week 12 "Chemical equilibrium and Le Chatelier perturbations", drafted by Claude Code (Opus 5.5)
+# on 2026-12-14 under the approved plan c9f26648cc8d and the Weekly Teaching Guide 0.2.0 content profile.
+# ONE GUIDE FOR THE WHOLE WEEK, organized by the last two learning objectives the Unit 4 notes page states. The
+# causal diagram keeps an equilibrium shift separate from a change in rate and marks the catalyst-to-shift arrow
+# as the link in question. It carries no graded work and no assessment content: its practice is ungraded teaching
+# examples and reserve problems written for this guide. Every object and measurement is invented for teaching;
+# reaction enthalpies and equilibrium constants quoted as reference values are rounded.
+# REVISION 2, same day, after reading every page of the first PDF: the causal diagram now fits beside the text that
+# introduces it, the ester flasks are told apart by catalyst (both hold acetic acid) with data that follow one rate
+# law, the first warm-up says which tube is darker, and several statements are more exact.
+schema_type: weekly_instructor_guide_document
+guide_id: wig-syn-chem-1402-s2027-01-week12
+plan_ref: plan.week12.request.resolved.c9f26648cc8d.yml
+plan_digest: c9f26648cc8d8763f9de656a9e7812898847edcf454c29281831c387154b8ea8
+course:
+  label: SYN-CHEM-1402
+  title: General Chemistry I
+  term: Spring 2027
+  offering: "01"
+week:
+  number: 12
+  theme: Chemical equilibrium and Le Chatelier perturbations
+meeting_scopes:
+  - {scope_id: tuesday, label: Tuesday, order_index: 1}
+  - {scope_id: thursday, label: Thursday, order_index: 2}
+dropped_meetings: []
+objective_scopes:
+  - {scope_id: o1, order_index: 1, objective_claim: lg-1, stopping_points: [e1]}
+  - {scope_id: o2, order_index: 2, objective_claim: lg-2, stopping_points: [lecture]}
+open_questions: []
+roles:
+  # ======================== the week overview ========================
+  - role_id: week_arc
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: arc-goal
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/unit-04-equilibrium.qmd
+        text: >-
+          This unit asks where a reaction ends up and how fast it gets there. Keeping the two parts apart,
+          and knowing which changes touch which, is its main skill.
+      - claim_id: arc-build
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          This week builds on writing K and comparing Q with K. Students now use that comparison to predict
+          what a disturbance does, and they meet the change they most often misread: adding a catalyst.
+      - claim_id: arc-shape
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          The first objective treats every shift as Q and K falling out of step, and ends with temperature,
+          the one change that moves K. The second takes up the catalyst, which changes how soon equilibrium
+          comes and not where it settles. One sealed syringe of brown gas runs through both objectives.
+  - role_id: week_learning_goals
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: lg-1
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/unit-04-equilibrium.qmd
+        text: Predict how changing a concentration, a gas volume or the temperature shifts an equilibrium, and name the one change that alters K.
+      - claim_id: lg-2
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/unit-04-equilibrium.qmd
+        text: Explain why a catalyst shortens the time to reach equilibrium but leaves K and the equilibrium composition unchanged.
+  - role_id: shared_example
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: sx-syringe
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          The sealed syringe, an invented object, holds brown nitrogen dioxide and colorless dinitrogen
+          tetroxide at equilibrium: N₂O₄(g) ⇌ 2 NO₂(g). At room temperature take Kc = 0.0040, a value of the
+          size measured for this reaction, with 0.0250 mol/L N₂O₄ and 0.0100 mol/L NO₂. The forward reaction
+          absorbs heat. The concentrations are made up for the board.
+  - role_id: week_materials
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: wm-figures
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/unit-04-equilibrium.qmd
+        text: The course page draws six figures for this unit, among them a number line that compares Q with K, a graph of a mixture settling after hydrogen is added, an energy profile with and without a catalyst, two runs that end at the same concentrations, and a diagram of what shifts an equilibrium and what changes only its speed.
+      - claim_id: wm-tubes
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: If your department keeps sealed tubes of nitrogen dioxide, bring two, with a beaker of ice water and one of hot water, so students can watch the color change. Never open a tube; the gas is toxic.
+      - claim_id: wm-colors
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Have two marker colors ready, one for Q and one for K, so every shift on the board shows which one moved.
+  - role_id: accessibility_preparation
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: acc-color
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Say every color change aloud in words, such as darker brown means more NO₂, so nobody depends on seeing the tube or the marker colors.
+      - claim_id: acc-table
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Read each reaction table aloud row by row, naming the substance before each number.
+  - role_id: homework_questions
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: hw-week
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          Take questions on the earlier parts of the unit. If nobody asks, the idea most worth revisiting is
+          that a flat line on a concentration graph means equal rates, not a stopped reaction. Every shift
+          this week starts from that flat line.
+  - role_id: provenance_and_limits
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: pl-footer
+        register: derived
+        presentation: body
+        source_ref: profile
+        text: An instructor review copy of private planning material for this course offering. Drafted suggestions and worked numbers are unreviewed and no review event occurs before this document reaches you, so check them before teaching. Pedagogy, pacing, examples, accessibility provisions, and any use with anyone remain the instructor's decisions.
+  # ======================== Objective 1: what shifts an equilibrium ========================
+  - role_id: objective_takeaways
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: tk-1-compare
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Every shift carries Q back to K; compare the two to find its direction.
+      - claim_id: tk-1-moves
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Changing an amount or a gas volume can move Q; only a temperature change moves K.
+      - claim_id: tk-1-partial
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: A shift usually undoes only part of the disturbance that caused it.
+  - role_id: objective_warm_up
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: wu-1-q
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        topic: Two tubes of brown gas
+        text: "Put this question on the board as the class settles:"
+        board: >-
+          Two identical sealed tubes hold the same brown gas. One sits in ice water, the other in hot water.
+          Which is darker, and will they match again at room temperature?
+      - claim_id: wu-1-listen
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          The hot tube is darker, because warming makes more brown NO₂. Nothing entered or left either tube, so
+          at the same temperature they match again.
+  - role_id: objective_lecture
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: lc-1-page
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/unit-04-equilibrium.qmd
+        text: Concentration and volume changes move Q away from a fixed K. A temperature change moves K itself, so a mixture that was at equilibrium suddenly is not.
+      - claim_id: lc-1-why
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: Why a mixture shifts
+        text: >-
+          A disturbance knocks Q and K apart, and net reaction runs until they match again. Keep two columns
+          on the board all week, one for what moved Q and one for what moved K.
+        board: |-
+          Q < K: runs forward
+          Q > K: runs in reverse
+          Q = K: at equilibrium
+      - claim_id: lc-1-amount
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: Changing an amount
+        text: >-
+          Adding a reactant enlarges the bottom of Q, so Q falls below K and net reaction runs forward, using
+          up only part of what was added. A pure solid is not in Q, so adding more of it changes nothing.
+      - claim_id: lc-1-volume
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: Squeezing a gas mixture
+        text: >-
+          Halving the volume doubles every concentration at once. When the two sides have different moles of
+          gas, that moves Q, and the mixture shifts toward the side with fewer. With equal moles, the factors
+          cancel and nothing shifts.
+      - claim_id: lc-1-temp
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: The one change that moves K
+        text: >-
+          Warming raises K for an endothermic reaction and lowers it for an exothermic one. Right after
+          warming, Q still equals the old K, so the mixture must shift to reach the new one.
+        board: |-
+          Absorbs heat (endothermic): warming raises K
+          Releases heat (exothermic): warming lowers K
+  - role_id: objective_worked_examples
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: we-1
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Work both examples at the board with the syringe, writing what moved, Q or K, before any arithmetic.
+  - role_id: objective_confusions
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: cf-1-always
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: Squeezing always shifts a gas mixture.
+        text: Only when the two sides have different moles of gas. In H₂(g) + I₂(g) ⇌ 2 HI(g) both sides have two, so nothing shifts.
+      - claim_id: cf-1-argon
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: Adding argon raises the pressure, so the mixture shifts toward fewer moles.
+        text: At a fixed volume argon changes no concentration in Q, so nothing shifts; only the total pressure rises.
+      - claim_id: cf-1-k
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: Adding a reactant raises K, because more product forms.
+        text: More product forms, but more of the added reactant is left too. Q returns to the same K; only a temperature change moves K.
+      - claim_id: cf-1-whole
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: The shift undoes the whole disturbance.
+        text: Usually only part of it. After the squeeze, the brown fades but ends darker than it began.
+  - role_id: objective_quick_check
+    scope: o1
+    status: satisfied
+    claims: []
+  - role_id: objective_notes_space
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: nt-1
+        register: derived
+        presentation: record_only
+        source_ref: profile
+        text: The rendered writable lines are unnamed blank space belonging to whoever holds the paper; nothing else is asserted.
+  # ======================== Objective 2: what a catalyst changes ========================
+  - role_id: objective_takeaways
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: tk-2-barrier
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: A catalyst lowers the barrier for the forward and the reverse reaction by the same amount.
+      - claim_id: tk-2-factor
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Both rates rise by one factor, so K and the final mixture stay the same.
+      - claim_id: tk-2-look
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: When a mixture shifts, look for a changed amount, gas volume or temperature, never the catalyst.
+  - role_id: objective_warm_up
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: wu-2-q
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        topic: Two flasks, one catalyst
+        text: "Put this question on the board as the class settles:"
+        board: >-
+          Two flasks start with the same mixture; one also gets a catalyst. Once both settle, which holds more
+          product?
+      - claim_id: wu-2-listen
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          Expect votes for the catalyst. Neither holds more; the flask with the catalyst only got there sooner.
+  - role_id: objective_lecture
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: lc-2-page
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/unit-04-equilibrium.qmd
+        text: A catalyst lowers the barrier for the forward and the reverse reaction alike, by the same amount, because it lowers the one hilltop they share.
+      - claim_id: lc-2-hill
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: One hilltop, two climbs
+        text: >-
+          Sketch the hill: reactants in one valley, products in the other, the top between. The catalyst lowers
+          the top and leaves both valleys alone, so both climbs shrink by the same amount and ΔH is unchanged.
+      - claim_id: lc-2-rates
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: Why K cannot move
+        text: >-
+          Equal drops multiply both rate constants by one factor. For a single step K = kf / kr, so the factor
+          cancels.
+        board: |-
+          K = kf / kr
+          (40 kf) / (40 kr) = kf / kr
+      - claim_id: lc-2-wait
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: "What does change: the wait"
+        text: >-
+          Both reactions run faster, so the curves on a concentration graph reach the same flat lines sooner.
+      - claim_id: lc-2-diagram
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: Which arrow to question
+        text: >-
+          Solid arrows separate what moves Q or K from what only changes the speed. Ask whether the dashed
+          arrow belongs. It would hold only if the catalyst sped the two directions unequally, as warming does.
+  - role_id: objective_worked_examples
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: we-2
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: "Work the rate example first, so rates can explain the flasks. Its constants are invented: the real reaction settles in far less than a second with no catalyst."
+  - role_id: objective_confusions
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: cf-2-shift
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: The catalyst shifts the equilibrium toward products.
+        text: It speeds both directions by the same factor, so Q and K stay in step. It changes how soon the mixture settles, not where.
+      - claim_id: cf-2-forward
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: The catalyst only helps the forward reaction.
+        text: Forward and reverse cross the same hilltop from opposite sides, so lowering it helps both by the same amount.
+      - claim_id: cf-2-k
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: A catalyst makes K larger.
+        text: K depends on the reactants, the products and the temperature. A catalyst only changes the path between them.
+  - role_id: objective_quick_check
+    scope: o2
+    status: satisfied
+    claims: []
+  - role_id: objective_notes_space
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: nt-2
+        register: derived
+        presentation: record_only
+        source_ref: profile
+        text: The rendered writable lines are unnamed blank space belonging to whoever holds the paper; nothing else is asserted.
+visuals:
+  - visual_id: v-moves
+    primitive: semantic_table
+    placement: {scope: o1, role_id: objective_lecture}
+    description: What each change does to Q or K, and which way net reaction runs.
+    payload:
+      header: [Change, What moves, Net reaction]
+      rows:
+        - [Add a reactant, Q falls below K, Forward]
+        - [Add a product, Q rises above K, In reverse]
+        - [Halve a gas volume, "Q, unless both sides have equal moles of gas", Toward fewer moles of gas]
+        - [Warm an endothermic reaction, K rises above Q, Forward]
+        - [Warm an exothermic reaction, K falls below Q, In reverse]
+        - [Add argon at a fixed volume, Neither, None]
+  - visual_id: v-catalyst
+    primitive: causal_diagram
+    placement: {scope: o2, role_id: objective_lecture}
+    description: What moves an equilibrium, what changes only the speed, and the arrow to question.
+    payload:
+      nodes:
+        - {node_id: conc, label: Change a concentration or a gas volume}
+        - {node_id: temp, label: Raise the temperature}
+        - {node_id: cat, label: Add a catalyst}
+        - {node_id: qk, label: Q no longer equals K}
+        - {node_id: rates, label: "Both rates rise: equilibrium comes sooner"}
+        - {node_id: shift, label: Equilibrium shift}
+      edges:
+        - {from: conc, to: qk, label: moves Q}
+        - {from: temp, to: qk, label: moves K}
+        - {from: temp, to: rates, label: unequally}
+        - {from: cat, to: rates, label: equally}
+        - {from: qk, to: shift, label: net reaction until Q = K}
+        - {from: cat, to: shift, label: "shifts toward products?", in_question: true}
+worked_examples:
+  - example_id: e1
+    order_index: 1
+    objective_scope: o1
+    title: Squeezing the syringe
+    setting: The sealed syringe, squeezed to half its volume
+    statement: >-
+      A sealed syringe holds 0.0250 mol/L N₂O₄ and 0.0100 mol/L NO₂ at equilibrium. For N₂O₄(g) ⇌ 2 NO₂(g),
+      Kc = 0.0040. The plunger is pushed in until the volume halves, at a fixed temperature. Which way does net
+      reaction run, and what happens to the brown color?
+    steps:
+      - title: Check the start
+        text: Q = 0.0100² / 0.0250 = 0.0040, equal to K, so the syringe starts at equilibrium.
+      - title: Halve the volume
+        text: Both concentrations double at once, to 0.0500 mol/L N₂O₄ and 0.0200 mol/L NO₂.
+      - title: Compare Q with K
+        text: Q = 0.0200² / 0.0500 = 0.0080, twice K, so net reaction runs in reverse, toward N₂O₄, the side with fewer moles of gas.
+      - title: Settle
+        text: >-
+          Solving (0.0200 − 2x)² / (0.0500 + x) = 0.0040 gives x = 0.00274. That leaves 0.0527 mol/L N₂O₄ and
+          0.0145 mol/L NO₂, and 0.0145² / 0.0527 = 0.0040 again.
+        table:
+          header: [Moment, N₂O₄ (mol/L), NO₂ (mol/L)]
+          rows:
+            - ["Before", "0.0250", "0.0100"]
+            - ["Just after the squeeze", "0.0500", "0.0200"]
+            - ["Change", "+x", "−2x"]
+            - ["New equilibrium", "0.0527", "0.0145"]
+      - title: Read the color
+        text: NO₂ jumps to 0.0200 and falls to 0.0145 mol/L. Seen from the side, the brown deepens at once, then fades partway, ending darker than it began.
+    ask_the_class:
+      - question: After the squeeze, did K change?
+        expected_answer: No. The temperature did not change, so K is still 0.0040. Only Q moved, to 0.0080.
+        at_step: 3
+    answer: Net reaction runs in reverse, toward N₂O₄. The brown deepens the moment the plunger moves, then fades partway, ending darker than it began.
+    emphasize: Halving the volume doubles every concentration, and the exponents in Q decide whether Q moves.
+    common_error: Predicting that the color only fades, because the reaction runs toward colorless N₂O₄.
+    arithmetic_evidence:
+      - {expression: "0.0100*0.0100/0.0250", equals: 0.004}
+      - {expression: "0.0250*2", equals: 0.05}
+      - {expression: "0.0100*2", equals: 0.02}
+      - {expression: "0.0200*0.0200/0.0500", equals: 0.008}
+      - {expression: "0.0500+0.00274", approx: 0.0527}
+      - {expression: "0.0200-2*0.00274", approx: 0.0145}
+      - {expression: "0.0145*0.0145/0.0527", approx: 0.004}
+  - example_id: e2
+    order_index: 2
+    objective_scope: o1
+    title: The syringe in hot water
+    setting: The sealed syringe, moved into hot water at a fixed volume
+    statement: >-
+      A sealed syringe at room temperature, where Kc = 0.0040, holds 0.0250 mol/L N₂O₄ and 0.0100 mol/L NO₂ at
+      equilibrium. It goes into hot water, where Kc = 0.0220, with its volume fixed. For N₂O₄(g) ⇌ 2 NO₂(g) the
+      forward reaction absorbs heat. Which way does net reaction run, and what happens to the color?
+    steps:
+      - title: What moved
+        text: Only the temperature changed, so K moved, from 0.0040 to 0.0220. Warming raises K for a reaction that absorbs heat.
+      - title: Compare Q with the new K
+        text: The concentrations have not changed yet, so Q is still 0.0100² / 0.0250 = 0.0040, below the new K. Net reaction runs forward.
+      - title: Settle
+        text: Solving (0.0100 + 2x)² / (0.0250 − x) = 0.0220 gives x = 0.005386. That leaves 0.01961 mol/L N₂O₄ and 0.02077 mol/L NO₂, and 0.02077² / 0.01961 = 0.0220.
+      - title: Read the color
+        text: NO₂ has roughly doubled, from 0.0100 to 0.02077 mol/L, so the brown deepens and stays deeper.
+    ask_the_class:
+      - question: In ice water instead, which way would net reaction run?
+        expected_answer: In reverse. K would fall below Q, the mixture would make N₂O₄, and the brown would pale.
+        at_step: 2
+    answer: Net reaction runs forward. Warming raised K, and the mixture makes NO₂ until Q reaches the new K, so the brown deepens and stays deeper.
+    emphasize: Squeezing changed Q while K held still; warming changed K while Q held still. Either way the mixture had to move.
+    common_error: Saying warming always favors products. The sign of ΔH decides, and this forward reaction absorbs heat.
+    arithmetic_evidence:
+      - {expression: "0.0100*0.0100/0.0250", equals: 0.004}
+      - {expression: "0.0250-0.005386", approx: 0.01961}
+      - {expression: "0.0100+2*0.005386", approx: 0.02077}
+      - {expression: "0.02077*0.02077/0.01961", approx: 0.022}
+  - example_id: e3
+    order_index: 3
+    objective_scope: o2
+    title: Equal rates, before and after
+    setting: The sealed syringe, with a catalyst added
+    statement: >-
+      In a sealed syringe at equilibrium, N₂O₄(g) ⇌ 2 NO₂(g), the forward rate is kf[N₂O₄] and the reverse rate
+      kr[NO₂]². Take kf = 2,000 per second and kr = 500,000 L/(mol·s), invented values, with 0.0250 mol/L N₂O₄
+      and 0.0100 mol/L NO₂. Suppose a catalyst multiplies both constants by 40. What happens to K, to the rates,
+      and to the color?
+    steps:
+      - title: K from the constants
+        text: K = kf / kr = 2,000 / 500,000 = 0.0040, the same K the concentrations give.
+      - title: The rates at equilibrium
+        text: Forward, 2,000 × 0.0250 = 50 mol/(L·s). Reverse, 500,000 × 0.0100² = 50 mol/(L·s). They are equal, so nothing changes.
+      - title: Add the catalyst
+        text: Multiply both constants by 40 and work each rate again. Every row of the table grows 40 times larger except K.
+        table:
+          header: [Quantity, Without the catalyst, With the catalyst]
+          rows:
+            - ["kf, per second", "2,000", "80,000"]
+            - ["kr, L/(mol·s)", "500,000", "20,000,000"]
+            - ["Forward rate, mol/(L·s)", "50", "2,000"]
+            - ["Reverse rate, mol/(L·s)", "50", "2,000"]
+            - ["K = kf / kr", "0.0040", "0.0040"]
+      - title: K again
+        text: K = 80,000 / 20,000,000 = 0.0040, unchanged. The rates are still equal, now at 2,000 mol/(L·s), so there is no net reaction and the color stays.
+    ask_the_class:
+      - question: What would happen if a catalyst multiplied only kf by 40?
+        expected_answer: K would become 0.16 and the mixture would shift forward. No catalyst does this, because both reactions cross the same hilltop.
+        at_step: 4
+    answer: K stays 0.0040 and the color stays the same. Both rates become 40 times larger, from 50 to 2,000 mol/(L·s), and still cancel.
+    emphasize: Faster and equal is still equal. A catalyst changes the traffic in both directions, not the balance.
+    common_error: Multiplying kf but not kr, which makes the catalyst look as if it moves K.
+    arithmetic_evidence:
+      - {expression: "2000/500000", equals: 0.004}
+      - {expression: "2000*0.0250", equals: 50}
+      - {expression: "500000*0.0100*0.0100", equals: 50}
+      - {expression: "2000*40", equals: 80000}
+      - {expression: "500000*40", equals: 20000000}
+      - {expression: "80000*0.0250", equals: 2000}
+      - {expression: "80000/20000000", equals: 0.004}
+      - {expression: "2000*40/500000", equals: 0.16}
+  - example_id: e4
+    order_index: 4
+    objective_scope: o2
+    title: Making ethyl acetate
+    setting: Ethyl acetate made with and without a catalyst
+    statement: >-
+      Acetic acid and ethanol react to form ethyl acetate and water. Two flasks each start with 1.00 mol of acetic
+      acid and 1.00 mol of ethanol; one also holds a little sulfuric acid as a catalyst. The table gives the ethyl
+      acetate in each flask over time (invented data). What did the catalyst change, and what did it leave alone?
+    table:
+      kind: data
+      header: [Time (h), With the catalyst (mol), Without it (mol)]
+      rows:
+        - ["1", "0.629", "0.010"]
+        - ["10", "0.667", "0.091"]
+        - ["100", "0.667", "0.480"]
+        - ["1,000", "0.667", "0.667"]
+    steps:
+      - title: Read the ends
+        text: Both flasks end with 0.667 mol of ethyl acetate, so both reached the same mixture.
+      - title: Find K
+        text: Water also ends at 0.667 mol and each reactant at 1.00 − 0.667 = 0.333 mol. The volume cancels, so K = 0.667² / 0.333² = 4.0 in both flasks.
+      - title: Read the middle
+        text: At 10 hours the flask with the catalyst has finished, while the other holds only 0.091 mol. The catalyst changed when, not where.
+      - title: Explain it
+        text: The catalyst opens a lower path between the same reactants and products, so both directions speed up by one factor and K stays 4.0.
+    ask_the_class:
+      - question: Why does water appear in K here?
+        expected_answer: Water is a product of this mixture, not its solvent, so its amount changes as the reaction runs and it belongs in K.
+        at_step: 2
+      - question: A classmate reads the 10-hour row and says the catalyst raised the yield. What is wrong?
+        expected_answer: At that moment the other flask had not finished. Once both stop changing, both hold 0.667 mol.
+        at_step: 3
+    answer: "The catalyst changed only the time: its flask finished within 10 hours, the other only by 1,000. Both end with 0.667 mol of ethyl acetate and K = 4.0."
+    emphasize: Compare flasks only after both stop changing. Before then, the difference is speed, not where the reaction ends.
+    common_error: Reading one early row of the table and concluding that the catalyst made more product.
+    arithmetic_evidence:
+      - {expression: "1.00-0.667", equals: 0.333}
+      - {expression: "0.667*0.667/(0.333*0.333)", approx: 4.0}
+quick_checks:
+  - objective_scope: o1
+    topic: Making methanol
+    question: >-
+      Methanol forms by CO(g) + 2 H₂(g) ⇌ CH₃OH(g), which releases heat. Which way does an equilibrium mixture
+      shift if you (a) add CO, (b) double the volume, (c) raise the temperature? Which change alters K?
+    expected_answer: >-
+      (a) Forward. (b) In reverse, toward more gas, 3 mol on the left against 1 mol. (c) In reverse; K falls
+      because the reaction releases heat. Only (c) alters K.
+    arithmetic_evidence:
+      - {expression: "1+2", equals: 3}
+  - objective_scope: o2
+    topic: Fifteen times faster, both ways
+    question: >-
+      A reaction at equilibrium runs forward and in reverse at 3.0 mol/(L·s) each. A catalyst raises the forward
+      rate to 45 mol/(L·s). What is the reverse rate, and does the mixture shift?
+    expected_answer: >-
+      It is multiplied by the same factor, 45 / 3.0 = 15, so it is also 45 mol/(L·s). The two rates still match,
+      so there is no net reaction and nothing shifts.
+    arithmetic_evidence:
+      - {expression: "45/3.0", equals: 15}
+      - {expression: "3.0*15", equals: 45}
+extra_problems:
+  - problem_id: x1
+    order_index: 1
+    title: More carbon dioxide in the reactor
+    setting: A reactor making hydrogen from steam
+    task_type: compute
+    level: standard
+    objectives: [o1]
+    prompt: >-
+      For CO(g) + H₂O(g) ⇌ CO₂(g) + H₂(g), Kc = 5.0 at the reactor's temperature. The reactor holds 0.12 mol/L
+      CO, 0.25 mol/L H₂O, 0.30 mol/L CO₂ and 0.50 mol/L H₂. Then CO₂ is added until it reaches 0.60 mol/L at a
+      fixed volume.
+    parts:
+      - label: a
+        prompt: Show that the reactor starts at equilibrium.
+        walkthrough: Q = (0.30 × 0.50) / (0.12 × 0.25) = 5.0, equal to K.
+      - label: b
+        prompt: Find Q just after the CO₂ is added. Which way does net reaction run?
+        walkthrough: Q = (0.60 × 0.50) / (0.12 × 0.25) = 10, twice K, so net reaction runs in reverse.
+      - label: c
+        prompt: When it settles, is H₂ more or less than 0.50 mol/L? Did K change?
+        walkthrough: Less, because the reverse reaction uses up H₂. K is still 5.0, because the temperature did not change.
+    walkthrough: Adding a product enlarges the top of Q, so the mixture runs in reverse and uses up part of what was added.
+    wrong_turn: Saying K rises to 10 because Q did.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: "0.30*0.50/(0.12*0.25)", equals: 5}
+      - {expression: "0.60*0.50/(0.12*0.25)", equals: 10}
+  - problem_id: x2
+    order_index: 2
+    title: Four changes to a closed kiln
+    setting: A closed kiln turning limestone into quicklime
+    task_type: classify
+    level: quick
+    objectives: [o1]
+    prompt: |-
+      In a closed kiln, CaCO₃(s) ⇌ CaO(s) + CO₂(g) is at equilibrium, and the forward reaction absorbs heat. For each change, say whether Q moves, K moves, or neither, and which way net reaction runs.
+      (a) More limestone is added.
+      (b) Some CO₂ is pumped out.
+      (c) The kiln is made hotter.
+      (d) Argon is pumped in at a fixed volume.
+    walkthrough: |-
+      Only CO₂ is in Q, since the solids are left out.
+      (a) Neither. Limestone is a solid, so nothing shifts.
+      (b) Q falls below K, so net reaction runs forward. CO₂ is alone in Q, so while limestone lasts it climbs all the way back.
+      (c) K rises, because the forward reaction absorbs heat, so net reaction runs forward.
+      (d) Neither. Argon changes no concentration in Q, so nothing shifts.
+    wrong_turn: Saying more limestone pushes the reaction forward, as if the amount of a solid appeared in Q.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+  - problem_id: x3
+    order_index: 3
+    title: Nitric oxide in a hot engine
+    setting: A car engine's cylinder just after ignition
+    task_type: interpret
+    level: harder
+    objectives: [o1]
+    prompt: >-
+      Hot engine gas can make nitric oxide: N₂(g) + O₂(g) ⇌ 2 NO(g). Take Kc = 0.00040 at 2,000 kelvin and 0.0035
+      at 2,500 kelvin. At 2,000 kelvin a cylinder holds 0.040 mol/L N₂, 0.010 mol/L O₂ and 0.00040 mol/L NO.
+    parts:
+      - label: a
+        prompt: Is the cylinder at equilibrium?
+        walkthrough: Q = 0.00040² / (0.040 × 0.010) = 0.00040, equal to K, so yes.
+      - label: b
+        prompt: The gas heats to 2,500 kelvin. Which way does net reaction run, and does making NO absorb or release heat?
+        walkthrough: Q is still 0.00040, below the new K of 0.0035, so net reaction runs forward. K rose with temperature, so making NO absorbs heat.
+      - label: c
+        prompt: The piston then squeezes the gas. Does that shift the equilibrium?
+        walkthrough: No. Each side has 2 mol of gas, so the factors cancel in Q.
+    walkthrough: Two values of K at two temperatures are enough to tell whether a reaction absorbs heat. A hotter engine holds more nitric oxide at equilibrium, and squeezing cannot undo that.
+    wrong_turn: Expecting the squeeze to favor NO, as if the product side had fewer moles.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: "0.00040*0.00040/(0.040*0.010)", equals: 0.0004}
+      - {expression: "1+1", equals: 2}
+  - problem_id: x4
+    order_index: 4
+    title: An enzyme in a sugar tank
+    setting: Two sugar tanks, one with an enzyme
+    task_type: critique
+    level: standard
+    objectives: [o2]
+    prompt: >-
+      Two tanks start with 0.036 mol/L of one sugar phosphate, G6P, which changes into another, F6P, with K = 0.50.
+      One tank also holds an enzyme, a biological catalyst. After 5 minutes the enzyme tank holds 0.012 mol/L F6P
+      and the other 0.001 mol/L. A report says the enzyme moved the equilibrium toward F6P. Critique the report
+      using Q for each tank.
+    walkthrough: >-
+      In the enzyme tank Q = 0.012 / (0.036 − 0.012) = 0.012 / 0.024 = 0.50, equal to K, so it has reached
+      equilibrium. In the other, Q = 0.001 / (0.036 − 0.001) = 0.001 / 0.035 = 0.029, far below K, so it is still
+      making F6P and will also settle at 0.012 mol/L. The report compared a finished tank with an unfinished one.
+      The enzyme changed only how soon the tank settled.
+    wrong_turn: Comparing the two tanks at 5 minutes as if both had finished.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: "0.036-0.012", equals: 0.024}
+      - {expression: "0.012/0.024", equals: 0.5}
+      - {expression: "0.036-0.001", equals: 0.035}
+      - {expression: "0.001/0.035", approx: 0.029}
+  - problem_id: x5
+    order_index: 5
+    title: What a catalytic converter does
+    setting: A car's catalytic converter cleaning its exhaust
+    task_type: explain
+    level: harder
+    objectives: [o2]
+    prompt: >-
+      In a catalytic converter, CO(g) + NO(g) → CO₂(g) + ½ N₂(g) has ΔH = −373 kJ, so the products sit 373 kJ/mol
+      below the reactants. In a sketch with invented barriers, the forward barrier is 145 kJ/mol without the metal
+      catalyst and 80 kJ/mol with it. A driver says the converter works by shifting this equilibrium toward clean
+      gases. Find the two reverse barriers, then use all four to explain what the converter does and does not do.
+    walkthrough: >-
+      The reverse barrier is the forward one plus 373, so 145 + 373 = 518 kJ/mol without the metal and
+      80 + 373 = 453 kJ/mol with it. Each barrier falls by 65 kJ/mol, so both rates rise by one factor and K does
+      not change. K already favors the clean gases, but without the metal the exhaust leaves before much of it
+      reacts. The converter makes the favored reaction fast enough to matter. It shifts nothing.
+    wrong_turn: Lowering only the forward barrier, which would change ΔH as well.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: "145+373", equals: 518}
+      - {expression: "80+373", equals: 453}
+      - {expression: "145-80", equals: 65}
+      - {expression: "518-453", equals: 65}
+  - problem_id: x6
+    order_index: 6
+    title: Testing K with a red solution
+    setting: A beaker of red iron thiocyanate solution
+    task_type: design
+    level: stretch
+    objectives: [o1]
+    prompt: >-
+      Iron(III) and thiocyanate ions form a red ion, Fe³⁺ + SCN⁻ ⇌ FeSCN²⁺, and a colorimeter turns the depth of the
+      red into a FeSCN²⁺ concentration. Design an experiment showing that adding iron(III) moves Q but leaves K
+      alone, while warming moves K itself. Say what you would measure, calculate and compare.
+    walkthrough: >-
+      Mix the solutions so each ion starts at 0.0020 mol/L, read the red, and subtract to find what is left. A
+      reading of 0.00040 mol/L leaves 0.0016 mol/L of each, so K = 0.00040 / (0.0016 × 0.0016) = 156.25, about 160.
+      Add a little more iron(III). The red deepens, and K from the new readings comes out about the same, within the
+      scatter. Then warm the beaker and let it settle. The red fades and K comes out smaller, so this reaction
+      releases heat. Keep the temperature fixed in the first part, or the two effects mix.
+    wrong_turn: Calling the deeper red after adding iron(III) a change in K.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: "0.0020-0.00040", equals: 0.0016}
+      - {expression: "0.00040/(0.0016*0.0016)", equals: 156.25}
+  - problem_id: x7
+    order_index: 7
+    title: Drawing a shift
+    setting: A sealed flask of phosphorus pentachloride
+    task_type: construct
+    level: quick
+    objectives: [o1]
+    prompt: >-
+      In a sealed flask at a fixed temperature, PCl₅(g) ⇌ PCl₃(g) + Cl₂(g) is at equilibrium. At one moment more
+      Cl₂ is injected. Sketch the three concentrations against time, from before the injection until the flask
+      settles, and mark where Q equals K.
+    walkthrough: >-
+      Before the injection all three lines are flat, and Q equals K. At the injection only Cl₂ jumps, so Q rises
+      above K and net reaction runs in reverse. Cl₂ then falls partway, PCl₃ falls and PCl₅ rises, each line
+      leveling off. Where all three are flat again, Q equals K, and Cl₂ sits higher than it began but lower than just
+      after the injection.
+    wrong_turn: Drawing Cl₂ all the way back to its first level, as if the shift undid the whole injection.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+provenance_and_limits: An instructor review copy of private planning material for this course offering. Drafted suggestions and worked numbers are unreviewed and no review event occurs before this document reaches you, so check them before teaching. Pedagogy, pacing, examples, accessibility provisions, and any use with anyone remain the instructor's decisions.

@@ -1,0 +1,210 @@
+# curriculum-agent-v3 — SIGNED human control selection (Instructor Guide — WEEKLY PACKET).
+#
+# THIS RECORD IS OPERATIVE. Matt Hester made the governing PRODUCT decision on 2026-07-28, after reading the
+# first real one-meeting guide and judging it unusable as an instructor-facing product, so
+# `status: passed_by_human` and `selection.selected: true`, and
+# template_profile:instructor_guide_weekly_packet v0.1.0 is ACTIVE.
+#
+# WHAT ACTIVATION DOES AND DOES NOT DO. It grounds the profile's required roles. It authorizes NO write,
+# certifies nothing, endorses no drafted content, and is NOT a claim that any generated week guide has been
+# read or reviewed by anybody. No pedagogical approval is recorded here and none should be inferred.
+#
+# THE BINDING IS TWO-WAY AND VALIDATED, exactly as the first selection's was: this record names the profile id
+# and its EXACT version; the profile names this record in selection_decision_ref; and
+# check:instructor_guide_control_selection refuses a signed selection unless both hold and the profile is
+# lifecycle:active.
+#
+# WHERE EACH VALUE COMES FROM — AND THE ONE THING A READER SHOULD CHECK. Every value carries an
+# `evidence_basis`, and there are two kinds here.
+#   * The PRESENTATION values are Matt's DIRECTIONS of 2026-07-28, given in the product-correction brief and
+#     transcribed verbatim in substance: one instructional week; no section specificity; the audience is any
+#     instructor teaching the shared course version; the ordinary output is practical teaching support rather
+#     than governance explanation; attribution retained internally and checked but not printed throughout the
+#     instructor-facing PDF; missing metadata and unresolved control details disclosed in the run report rather
+#     than narrated in the guide; a compact weekly packet with substantial teaching help, examples, and
+#     writable notes.
+#   * The TERM-SCOPE TEACHING values are CARRIED FORWARD, unchanged, from Matt's own signed selection of
+#     2026-07-27 for the SAME course version and the SAME term
+#     (decisions/instructor_guide/instructor_guide_control_selection.yml). They are term-scope, they were not
+#     re-opened by the product correction, and each says so below. THAT CARRY-FORWARD IS THE ONE THING WORTH
+#     A HUMAN'S EYE ON THIS RECORD: it is a same-human, same-term, same-course-version re-transcription rather
+#     than a fresh decision, and it is stated rather than blended in so it can be confirmed or changed.
+# `site_role` additionally CONFLICTS with the sealed syllabus; its conflicts_with block records both positions
+# and resolves neither.
+schema_type: instructor_guide_control_selection
+decisions:
+  - decision_id: instructor_guide_controls_weekly_packet
+    decision_type: instructor_guide_control_selection
+    decision_maker: Matt Hester
+    decision_source: explicit_decision_file
+    date: "2026-07-28"
+    status: passed_by_human               # SIGNED 2026-07-28; this record is operative
+    profile_ref: template_profile:instructor_guide_weekly_packet
+    profile_version: "0.1.0"
+    course_identity: course:intro-stats
+    term_identity: Fall 2026
+    selection:
+      selected: true                      # OPERATIVE; the profile is ACTIVE at the version named above
+      teaching_controls:
+        # --- term-scope: chosen once, holds across meetings ---
+        interaction_model:
+          proposed_value: quiet_class_fallback
+          evidence_basis: >
+            CARRIED FORWARD UNCHANGED from the same decider's signed selection of 2026-07-27 for this course
+            version and term; term-scope, and not re-opened by the 2026-07-28 product correction. The basis
+            recorded there stands: do not assume students will talk; every prompt works as silent individual
+            work; pose a short prompt, take 60-90 seconds of silent individual writing, optionally compare with
+            a neighbour, and if no one responds work the answer at the board and give a parallel problem.
+        class_time_stance:
+          proposed_value: do_not_re_narrate_the_page
+          evidence_basis: >
+            CARRIED FORWARD UNCHANGED from the signed selection of 2026-07-27; term-scope, not re-opened by the
+            product correction. The rule recorded there stands: the textbook page is the reading and class time
+            is for doing, not re-narrating; do not read the page aloud.
+        site_role:
+          proposed_value: shared_instructional_spine
+          evidence_basis: >
+            CARRIED FORWARD UNCHANGED from the signed selection of 2026-07-27; term-scope, not re-opened by the
+            product correction. It remains a DIRECTIVE about what the public site IS for the term rather than
+            an observation, which is why it can only be carried as `selected`.
+          conflicts_with:
+            source: the sealed Fall 2026 syllabus for MATH 21003
+            what_the_source_records: >
+              The sealed syllabus names Blackboard as the operational course home and records the public
+              Quarto site as existing in scaffold form and INTENTIONALLY NOT PROMOTED as a student-facing
+              surface for F26, to be reconsidered in a later term.
+            status: unresolved
+            carried_with_the_conflict_preserved: >
+              The conflict is carried forward exactly as recorded on 2026-07-27 and is resolved in neither
+              direction here. Signing this selection makes the DIRECTION operative for guide shaping; it does
+              not make the syllabus agree, and it is not evidence that anything has been reconciled.
+            reconciliation_owner: authoring
+            reconciliation_note: >
+              Reconciliation is an AUTHORING act: amending and re-sealing a syllabus is course-material work
+              under the Authoring owner, and this family neither performs nor schedules it.
+            required_disclosure: >
+              A guide AFFECTED by this direction discloses BOTH positions. At the weekly packet no body claim
+              carries the direction — the week's public page is named as material the course version publishes,
+              and nothing is asserted about what role the site plays for a term — so the packet is not affected
+              and owes no on-page disclosure. Both positions are carried in the guide RECORD and stated in the
+              RUN REPORT instead. An assembler that DID emit a body claim whose control_ref is `site_role`
+              while the conflict stands must fail closed rather than print one position; suppressing a
+              disclosure the guide owes is not the same act as not owing one, and only the second is permitted.
+        fallback_depth:
+          proposed_value: embedded_example_plus_reference
+          evidence_basis: >
+            CARRIED FORWARD UNCHANGED from the signed selection of 2026-07-27; term-scope, not re-opened by the
+            product correction, and reinforced by it. At least ONE alternate/fallback example is EMBEDDED, now
+            per meeting page rather than once per guide, with deeper practice permitted ADDITIONALLY BY
+            REFERENCE. The existing instructor-use extra-practice bank continues to be routed to by reference
+            and never carried, so the closed projection stays unwidened.
+          presence_not_endorsement: >
+            The embedded example is a PRESENCE requirement on the slot, not an endorsement of whatever fills
+            it. A `guide_suggestion` draft may fill it and is then marked at the point of use.
+      presentation_controls:
+        granularity:
+          proposed_value: one_week
+          evidence_basis: >
+            DIRECTION OF 2026-07-28, and the centre of the product correction. The unit an instructor actually
+            prepares in is the week, and it is the unit this course version's own artifacts are organised in:
+            one public page, one calendar row, one theme, one driving question per week. Three separate meeting
+            guides repeat the week's shared context three times and still never state the week's shape.
+        audience:
+          proposed_value: course_version_instructor
+          evidence_basis: >
+            DIRECTION OF 2026-07-28. The guide is for ANY instructor teaching this course version. It must not
+            name a section number, an instructor of record, a second instructor, a room, office hours, an LMS
+            shell, or section-specific dates and logistics, and it carries no section fill-in fields. Removing
+            the section removes the whole class of "specific, plausible, and wrong for the recipient" failures
+            rather than managing it with empty slots.
+        register_legend:
+          proposed_value: hidden
+          evidence_basis: >
+            DIRECTION OF 2026-07-28: attribution and provenance are RETAINED INTERNALLY AND CHECKED, but not
+            printed throughout the instructor-facing PDF. The rendered packet carries no register mark, no
+            register display label, and no legend. Attribution stays TOTAL and EXCLUSIVE in the machine-readable
+            record and check:instructor_guide_output still enforces it there, while its rendered half asserts
+            the complementary property — that no mark or label is printed, that every body claim appears, and
+            that no record-only claim leaks onto the page. The three compensating obligations on drafted content
+            are discharged as policy:instructor_guide v0.4.0 records: a POINT-OF-USE cue in ordinary instructor
+            language on every drafted claim asserting anything mathematical, plus ONE restrained footer stating
+            the packet is an instructor-use draft generated from course materials and that worked examples
+            should be reviewed before teaching.
+        output_extent:
+          proposed_value: >
+            a four-page weekly packet — one week-overview page plus one teaching page per scheduled meeting
+          evidence_basis: >
+            DIRECTION OF 2026-07-28: a compact weekly packet with substantial teaching help, examples, and
+            writable notes, preferring four pages WITHOUT making page count a validity gate. The target counts
+            what an instructor holds, blank instructor-notes space is part of the product rather than overflow,
+            and source length remains advisory guidance so no finding is raised for a line count.
+          approved_as_a_preference: >
+            A PREFERENCE, explicitly NOT a validity ceiling. Rendered extent is measured and reported as
+            evidence in the run report; nothing is rejected for exceeding or undershooting it, and no finding
+            is raised for extent.
+        role_set:
+          proposed_value: >
+            all required roles at both scopes, plus calendar_irregularity where it applies, plus the advisory
+            drafting roles (preparation_checklist, meeting_warm_up, meeting_questions_to_ask,
+            meeting_compression_and_extension, meeting_software_or_data_route)
+          evidence_basis: >
+            DIRECTION OF 2026-07-28: the ordinary output is practical teaching support rather than governance
+            explanation, so the advisory drafting roles are IN by default — they are where the practical help
+            lives. The roles that narrated harness state in the earlier profile (the register legend and the
+            named section-variable slots) are not carried into this profile at all, and unresolved control
+            detail moves to the run report.
+    unselected_controls:
+      # UNCHANGED IN SUBSTANCE from 2026-07-27 and re-stated here because a selection record stands alone:
+      # these stay OPTIONAL, MEETING-SPECIFIC and NON-INHERITING. What the 2026-07-28 correction changed is
+      # only how their absence is PRESENTED — the packet drafts ordinary teaching support in their place and
+      # does not print an empty slot or ask the instructor to complete the control system. Each targeted
+      # question is still raised as a finding, still open, and still reported in the run report.
+      - control_id: meeting_emphasis
+        reason: >
+          meeting-scope. The single move a meeting must land differs by meeting; a term-level value would be
+          carried forward into meetings it was never chosen for. Drafted support stands beside the open
+          question and never becomes the selection.
+      - control_id: named_confusion
+        reason: >
+          meeting-scope. The likely error is specific to the material in front of the room that day. Where the
+          course page itself names a common mistake that claim is DERIVED, which is a different thing from a
+          human having named the confusion for this meeting.
+      - control_id: scope_boundary
+        reason: >
+          meeting-scope. Which adjacent topic to warn an instructor off changes with the week's neighbours, and
+          sequence alone does not say which detour tempts.
+    scope_statement: >
+      A PRODUCT, TEACHING and PRESENTATION selection, at TERM scope. It selects the granularity, the audience,
+      the presentation of attribution, the preferred extent, the role set, how a room is run, what class time is
+      for, and whether spare work is held. It does NOT authorize a write, grant private-content access, certify
+      pedagogy, correctness, accessibility, or release, decide who receives a packet, or supply any
+      meeting-scope teaching value. It records NO pedagogical approval of any generated packet and is not
+      evidence that any generated packet has been read.
+    prepared_evidence: >
+      The first real Instructor Guide PREPARE run of 2026-07-27 and the rendered PDF it produced, read as a
+      product; template_profiles/instructor_guide.weekly_packet.yml v0.1.0 (the profile this selection binds
+      to); controls/policy/instructor_guide.yml v0.4.0 (the closed control sets, the section-neutral audience,
+      the ordinary-output rule, and how the three compensating obligations are discharged at body_marks none);
+      contracts/authoring/instructor_guide_profile.yml v0.3.0 (the widened audience vocabulary and the meeting
+      axis); and the decider's own signed term-scope selection of 2026-07-27, from which the teaching values
+      here are carried forward unchanged.
+    evidence_read_scope: >
+      No private assessment content was opened for this selection. The teaching values are carried from the
+      decider's own prior signed record rather than re-read from any packet, and the product values come from
+      the decider's written direction. No private-content grant was held and none was needed.
+    rationale: >
+      The profile cannot carry these choices itself: a profile that recorded its own selections would be the
+      shaped artifact writing its own licence. They are recorded here, outside it, bound to the profile id and
+      version, so that a profile version change forces a fresh human look rather than silently inheriting
+      yesterday's answer.
+    grants_no_authority:
+      write_authorization: false
+      correctness_certification: false
+      accessibility_certification: false
+      release_authority: false
+      operating_authorization: false
+    limitations: >
+      Evidence about PRODUCT SHAPE, DOCUMENT SHAPE, and TEACHING CONDUCT. It certifies no pedagogy, no
+      correctness, no accessibility conformance, and no release readiness; it grants no operating, write, or
+      private-content authority; and it does not assert that any packet built to this profile has been
+      reviewed, checked, or approved by anyone.

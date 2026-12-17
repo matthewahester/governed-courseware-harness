@@ -1,0 +1,45 @@
+# v3 record — Assessment-Production artifact contract. NON-EXECUTABLE (rendered PDF page-level layout evidence).
+id: contract:assessment_pdf_layout_evidence
+kind: artifact_contract
+version: 0.1.0
+title: Assessment PDF layout evidence (rendered page-level)
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2 assessment_pdf_style showcase + pagination hardening (rendered-layout evidence)
+  disposition: port_with_rewrite
+summary: >
+  PAGE-LEVEL / positional evidence extracted from an ACTUAL rendered private assessment PDF: per layout SENTINEL
+  (prompt heading, prompt content, response label, response area, code block start/end, table block start/end,
+  and the private-review draft-chrome marker) its page number and reading-order index, plus the page count, the
+  applied style, the private_review flag, and the constant body's content hash. It is the durable evidence
+  check:pdf_pagination_layout reconciles; it is derived ONLY from the rendered PDF (via pdftotext), never from
+  source macros or declared page counts.
+why_a_new_contract: >
+  contract:check_result_trace carries a generic per-check pass/fail conformance entry (check_id + input_artifacts
+  + gate_status); it has no slot for per-page positional maps (which SENTINEL on which page, in what reading
+  order) across styles. The rendered page-level evidence is a distinct shape, so it is homed here; the pagination
+  check STILL rides the check-result trace + run-report spine for its pass/fail gate_status.
+required_fields:
+  - schema_type          # pdf_layout_evidence
+  - style_ref            # the assessment_pdf_style template profile applied
+  - private_review       # true for a private-review render (must carry draft chrome)
+  - body_hash            # sha256 of the constant synthetic body (byte-identical across styles)
+  - n_pages              # rendered page count (evidence, never a pagination CLAIM on its own)
+  - sentinels            # { TOKEN: {page, order} } located in the rendered PDF text
+checked_by: check:pdf_pagination_layout
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+private_public_boundary: >
+  PRIVATE rendered-evidence — off every public render/export surface. It references synthetic, key-free renders
+  only; it carries no item content, key, solution, rubric, or student data.
+gate_effect: >
+  It grounds layout claims in ACTUAL rendered page evidence. A missing/unreadable/malformed render, an orphaned
+  heading, a separated response label/area, a split code/table block, a missing private-review draft marking, or
+  body-content hash drift between styles fails closed. It certifies no correctness, accessibility, student-final
+  readiness, LMS readiness, or release.
+human_reserved: acceptance of a rendered assessment; delivery; release.
+limitations: >
+  RENDERED page-level EVIDENCE only, over synthetic fixtures. It proves nothing about assessment validity,
+  difficulty, correctness, accessibility, or release; it is not a general PDF generator or a production renderer.

@@ -1,0 +1,32 @@
+---
+title: "Lab 1 report: reaction times in two conditions"
+format: html
+---
+
+## The data
+
+This report reads `reaction-times.csv`, the data file from the lab page. Keep this report in the same
+folder as the data file.
+
+```{r}
+times <- read.csv("reaction-times.csv")
+head(times)
+```
+
+## Condition summaries
+
+The numbers below come from code, so they update if the data file changes.
+
+```{r}
+groups <- split(times$time_ms, times$condition)
+for (name in sort(names(groups))) {
+  values <- groups[[name]]
+  cat(sprintf("%s: n = %d, mean = %.1f ms, sd = %.2f ms\n",
+              name, length(values), mean(values), sd(values)))
+}
+```
+
+## What the numbers say
+
+Replace this paragraph with two or three sentences that compare the two conditions: which one is slower,
+by about how much, and whether the spread within each condition is large or small next to that difference.

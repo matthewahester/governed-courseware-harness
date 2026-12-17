@@ -1,0 +1,24 @@
+# SYNTHETIC bad fixture — INERT. A card smuggles copied bank content INSIDE the bank_reference dict (a nested
+# copy). Expected: BLOCK (a reference is {path, role, status}; it must not carry copied item content).
+schema_type: ap_package
+bad_for: [ap_package_structure]
+expect_error_contains: "COPIES bank"
+public_outline_owner: authoring
+production_plan:
+  planned: [card_a]
+cards:
+  - card_id: card_a
+    status: produced
+    bank_reference:
+      path: item_bank/synthetic/q1
+      role: seed
+      status: referenced
+      stem: "Q1 (copied verbatim into the reference): a synthetic word-problem stem."
+manifest:
+  planned: [card_a]
+  produced: [card_a]
+  held: []
+  deferred: []
+review_checklist:
+  covers_produced: [card_a]
+  review_prompts: ["Is each draft a real, answerable assignment?"]

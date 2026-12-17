@@ -1,0 +1,10 @@
+# SYNTHETIC bad fixture — INERT. A control record with no decision_authority. Expected: BLOCK.
+schema_type: control_model_case
+bad_for: [control_model]
+expect_error_contains: "invalid decision_authority"
+id: control:synthetic_missing_authority
+kind: policy_control
+version: 0.1.0
+default_control_level: advisory
+provenance:
+  v3_native: true

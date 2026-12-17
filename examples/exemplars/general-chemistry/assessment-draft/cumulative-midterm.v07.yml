@@ -1,0 +1,143 @@
+# SYNTHETIC Assessment Draft plan request for SYN-CHEM-1402, General Chemistry I, Spring 2027.
+# Written by Claude Code (Opus 5.5) on 2026-12-14 from the instructor's request of 2026-12-14: a key-free
+# midterm/cumulative problem set, 50 minutes, four to five questions, over stoichiometry, gas laws and calorimetry
+# (Units 1 to 3), plus the question on a student's claim that adding a catalyst shifts equilibrium toward products,
+# with a compact formula table. The one figure, a calorimetry temperature-time graph, is Claude's proposal rather
+# than part of that request; the approval summary lists it, so it can be dropped before anything is created.
+# No real course, person or student. It holds no question text, no answers, no solutions, no key, no rubric and no
+# points. Input root: D:/gcs-exemplars/general-chemistry/inputs.
+#
+# The standing defaults of the 2026-12-09 epoch fill the PDF appearance (tagged v0.3), the problem-set structure
+# (v0.7), the response location and the visual-stimulus arrangement; none is overridden here. The figure is
+# figures/calorimetry-temperature-time.svg, drawn 360 SVG units wide because the tagged appearance draws an SVG at
+# one point per unit and 0.8 of the 468-point text width is 374 points. The private folder sits outside every
+# repository and outside the input root.
+schema_type: assessment_draft_plan
+plan_id: adp-syn-chem-1402-spring-2027-cumulative-midterm
+kernel_version: 0.1.0
+course:
+  title: General Chemistry I
+  label: SYN-CHEM-1402
+  term: Spring 2027
+public_sources:
+- source_id: syllabus
+  title: Course syllabus (synthetic)
+  role: coverage_basis
+  access: local_file
+  path: syllabus.md
+  sha256: 87412a31a0ad85ca986fe3762c9e238165d0489e08fa62fecf6991f0a5a37ae4
+- source_id: notes-unit-01
+  title: 'Course notes, Unit 1: Matter, Moles and Stoichiometry (synthetic)'
+  role: coverage_basis
+  access: local_file
+  path: course-draft-bundle/content/unit-01-moles-stoichiometry.qmd
+  sha256: d2b83ecdb6489570058bce59f9eda15e359da929df4a9329132a9f86c3685af7
+- source_id: notes-unit-02
+  title: 'Course notes, Unit 2: Gases and Kinetic Theory (synthetic)'
+  role: coverage_basis
+  access: local_file
+  path: course-draft-bundle/content/unit-02-gases.qmd
+  sha256: 2df337af9b37e845e0e610bf87b7345a85aa861ba3bb48e594f54aca7959d362
+- source_id: notes-unit-03
+  title: 'Course notes, Unit 3: Thermochemistry and Enthalpy (synthetic)'
+  role: coverage_basis
+  access: local_file
+  path: course-draft-bundle/content/unit-03-thermochemistry.qmd
+  sha256: 9f608d5ac276ce245dffa1b680a3a261003cbc57520acb33a74e9433278afa2a
+- source_id: notes-unit-04
+  title: 'Course notes, Unit 4: Chemical Equilibrium (synthetic)'
+  role: coverage_basis
+  access: local_file
+  path: course-draft-bundle/content/unit-04-equilibrium.qmd
+  sha256: 2791d7407e1dcb707fc42316e9b226e04bd2169c3ab713c827bc73a5420e638a
+assessment:
+  family: problem_set
+  title: Cumulative Midterm Problem Set
+  purpose: A 50-minute cumulative midterm over Units 1 to 3, stoichiometry, gas laws and calorimetry, as a student
+    handout with no answers on it. It opens with a compact formula table and ends with one conceptual question that
+    quotes a student who says adding a catalyst shifts equilibrium toward products.
+coverage:
+  units:
+  - 'Unit 1: Matter, Moles and Stoichiometry'
+  - 'Unit 2: Gases and Kinetic Theory'
+  - 'Unit 3: Thermochemistry and Enthalpy'
+  - 'Unit 4: Chemical Equilibrium (the catalyst question only)'
+  topics:
+  - Molar mass and conversions between mass, moles and particles
+  - Limiting reactant, theoretical yield and percent yield
+  - Molarity and solution stoichiometry
+  - The ideal gas law (PV = nRT)
+  - Gas mixtures and partial pressures (Dalton's law)
+  - Gas stoichiometry
+  - Specific heat and coffee-cup calorimetry
+  - Reading a calorimetry temperature-time graph, with the cooling line extended back to the moment of mixing
+  - Enthalpy of reaction per mole, exothermic and endothermic processes
+  - Hess's law
+  - What a catalyst changes (the rate, the time to reach equilibrium) and what it does not (K, the equilibrium position)
+  outcomes:
+  - Convert between mass, moles and solution concentration, and find the limiting reactant, theoretical yield and
+    percent yield from a balanced equation (from course outcome 1).
+  - Predict the pressure, volume, temperature or amount of a gas with the ideal gas law and Dalton's law of partial
+    pressures (from course outcome 2).
+  - Calculate heat transfer and reaction enthalpy changes with calorimetry and Hess's law, and tell exothermic from
+    endothermic processes (from course outcome 3).
+  - Separate a real equilibrium shift from a change in reaction rate, by judging a student's claim about catalysts
+    (from course outcome 4).
+expectations:
+  student_time_minutes: 50
+  item_count: 5
+  item_types:
+  - multi-part calculation
+  - graph reading
+  - short written explanation
+  - conceptual reasoning about a claim
+balance:
+  interpretation: moderate
+  computation: heavy
+  visual_reasoning: light
+  explanation: moderate
+  transfer: light
+allowed_resources:
+- Non-programmable scientific calculator
+- The formula table printed on the problem set
+response:
+  medium: on_paper
+  response_space_policy: inherit
+visual_stimuli:
+- stimulus_id: vs-1
+  display_kind: line_chart
+  role: interpretation_target
+  source_relationship: fresh_course_grammar
+  description: Temperature against time for a coffee-cup calorimeter, read every half minute. It holds at 22.0
+    degrees Celsius until the solutions are mixed at 2 minutes, climbs to 27.7, then falls slowly; a dashed cooling
+    line extended back to the mixing time meets it at 28.0.
+  format: svg
+  sha256: 18e700da92493dd18a927c6091d9a389fb9addd4439ea806e3759b77314d49c4
+  print_constraints:
+    width_fraction: 0.8
+    grayscale: designed_for_grayscale
+  placement:
+    item: item-3
+adjustments: []
+target_root: D:/gcs-exemplars-private/general-chemistry/cumulative-midterm
+ceiling:
+  draft_only: true
+  no_publication: true
+  no_lms: true
+  no_release: true
+  no_answer_material: true
+unresolved_assumptions:
+- The syllabus lists three midterms but gives them no dates and no coverage; this set is titled only as a cumulative
+  midterm and is not numbered as one of the three.
+- The catalyst question draws on Unit 4 (Weeks 11 to 14), where an equilibrium shift is separated from reaction
+  speed, so the set assumes it is given after that material; the syllabus gives no midterm date and this plan sets
+  none.
+- Unit 4 enters only through the catalyst question; no equilibrium constant, reaction quotient or equilibrium
+  concentration is calculated.
+- Each question prints the molar masses and other data it needs; the formula table carries the core relations and
+  constants (the gas constant, the specific heat of water), and no periodic table is printed.
+- 'The questions run in course order: stoichiometry, gases, calorimetry with its graph (question 3), Hess''s law
+  with the heat from a given mass, then the catalyst claim.'
+- The calorimetry graph is drawn fresh for this set because the course teaches calorimetry through such curves; the
+  instructor's request named no figure.
+unresolved_blockers: []

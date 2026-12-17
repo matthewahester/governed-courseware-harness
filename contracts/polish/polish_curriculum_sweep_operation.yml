@@ -1,0 +1,101 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape). v3-native.
+id: contract:polish_curriculum_sweep_operation
+kind: artifact_contract
+version: 0.1.0
+title: Curriculum Sweep operation (read-only portfolio pass)
+owner: polish
+target_surface: public
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  The file-supplied spec for a READ-ONLY Curriculum Sweep — the portfolio scope of the Format and Course
+  Consistency family (policy:polish_format_consistency §scopes.curriculum_sweep). One bounded pass over
+  the courses a NAMED authoritative registry marks active, producing PORTFOLIO-NATIVE findings and a
+  per-course shell summary. It has no lane, no writable scope, and no repair path.
+entry_type: curriculum_sweep_operation
+authorization_kinds: [read_only_portfolio_sweep]
+authorization_ceilings: [diagnose]
+record_fields:
+  - schema_type                 # polish_curriculum_sweep_operation
+  - entry_type                  # curriculum_sweep_operation
+  - operation_id
+  - human_authorization         # who authorized this pass, when, and with what scope statement
+  - portfolio_registry          # the NAMED authoritative registry; repo-relative, never a directory scan
+  - checkout_binding_ref        # machine-local course_id -> path bindings; see §identity_vs_binding
+  - readable_scope              # the top-level PUBLIC shell globs; never a whole-course glob
+  - excluded_paths              # private/assessment/LMS shapes, behaviourally probed
+  - operation                   # purpose / authorization_ceiling / target_surface
+  - resolver_selection_request
+  - workspace_location
+  - permitted_checks
+  - sweep_depth                 # normal | detailed | audit
+forbidden:
+  # A spec carrying ANY of these is trying to grow authority this entry type does not have. It is REFUSED,
+  # never ignored — a silently-ignored write field is a trap.
+  - writable_scope
+  - write_authorization_ref
+  - write_authorized
+  - repair_record
+  - repair_handoff              # a sweep ROUTES to a Course Review; it never opens a repair
+  - private_content_grants
+  - proof_id                    # a sweep is never a proof; the ceiling stays frozen at three
+  - adapter
+  - findings_seed
+  - courses                     # an inline course list would be a SECOND, drifting portfolio definition
+  - course_list
+  - portfolio_members
+  - profile_decisions           # a spec points at human decisions; it never restates or re-aims one
+  - profile_posture
+  - profile_approval
+  - selection
+identity_vs_binding: >
+  A course's IDENTITY is `course_id` in the portfolio registry — stable, machine-independent, and the same
+  on every machine. A course's LOCAL CHECKOUT is a path on one filesystem, supplied separately through
+  `checkout_binding_ref` and never canonical. The two are kept apart so the registry means the same thing
+  everywhere and a machine-specific path can never become the identity a decision or a finding binds to.
+  A binding is EXPLICIT (no directory scanning: a sweep never discovers a course by finding something that
+  looks like one) and FAIL-CLOSED (an active course with no binding, an unreadable path, or a path whose
+  `site-url` does not match the registry's is reported, never silently skipped). The `site-url` cross-check
+  is what stops a mis-aimed binding from reviewing one course under another's identity.
+finding_kinds:
+  # The COMPLETE set. Every one is portfolio-native: its subject is the portfolio's coverage and the
+  # resolvability of a course's shell, never the content of a page.
+  - source_unavailable          # an active course could not be read at all
+  - shell_unresolved            # read, but it is not identifiably this course, or has no landing page
+  - discoverability_gap         # a promised top-level surface is not discoverable
+  - top_level_link_failure      # a top-level local link/asset does not resolve on disk
+  - currentness_conflict        # two currentness signals DISAGREE (absence is not conflict)
+  - profile_binding_invalid     # a binding that is PRESENT and broken, stale, or of the wrong kind
+not_findings: >
+  Ordinary profile ABSENCE is aggregated as one portfolio coverage figure, never emitted as one finding per
+  course — ten identical urgent findings for a deferred decision is noise that would bury the six real
+  kinds. A STALE CACHE is recomputed, never emitted: staleness is a fact about a cache, not about a course.
+routing_not_repair: >
+  A finding MAY carry `recommended_deep_review` naming a course and the question a Course Review would have
+  to settle. That recommendation creates nothing: no repair handoff, no preview, no authorization, no
+  selection, no write. A Course Review is a separate, separately-authorized operation, and a sweep that
+  opened one would be doing the deep review it declined to do.
+invariants:
+  read_only: >
+    No lane, no writable scope, no write path. `preview`, `approve`, and `apply` fail closed on this entry
+    type unconditionally, and no course file is opened for writing at any point.
+  registry_is_the_enumeration: >
+    The portfolio comes from the named registry and nowhere else. No directory scan, no inline list, no
+    inference from state, history, or profile coverage. Absent a registry, the sweep reports it absent and
+    stops rather than assembling one.
+  public_surfaces_only: >
+    Only top-level public shell files are opened. Private/assessment/LMS shapes are excluded before descent
+    so their names are never enumerated, and the exclusion is verified behaviourally per course.
+  no_deep_scan: >
+    A sweep reads the shell, not the course. It does not walk every lesson page; a question that needs one
+    is routed, not answered.
+  portfolio_native_only: >
+    No finding may assert a fact about the contents of a page. That claim requires a Course Review.
+checked_by: check:curriculum_sweep_summary
+governed_by: policy:polish_format_consistency
+limitations: >
+  One bounded read-only pass over a declared portfolio. EVIDENCE, NOT CERTIFICATION. It certifies no
+  correctness, pedagogy, accessibility conformance, source legality, or release readiness, and a clean
+  sweep means only that each active course's public shell resolved and its profile binding, if any, held.

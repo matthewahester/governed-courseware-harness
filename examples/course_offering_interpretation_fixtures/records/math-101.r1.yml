@@ -1,0 +1,159 @@
+# SYNTHETIC course offering interpretation record (fixture), mission CURR-OFFERING-INTERPRETATION-RECORD-V01-002 (the
+# corrective of V01-001). One reading of the NEW synthetic MATH 101 syllabus and schedule in ../inputs/. Wholly
+# synthetic: no real course, institution, person, or decision. Purpose: the positive base of the corrected rules.
+#  - R3: the sourced catalog label "MATH 101" and the separately sourced section "101" coincide; the label is a
+#    complete SUBJECT NUMBER identifier, so it is admitted, every output carries the complete catalog identity, the
+#    offering appears only in the guide, and the composed guide line is "MATH 101-101".
+#  - R1: the grading scheme is stated for two components in ONE prose passage and again in ONE two-row table; each
+#    weight cites both passages (duplicate supporting evidence, coalesced) and binds only its own component's
+#    percentage. One resolved weight per declared component, 20 + 80 = 100.
+# All three derivations complete.
+schema_type: course_offering_interpretation
+grammar_version: "0.1.0"
+record_id: coi-math-101-su2099-101
+revision: 1
+supersedes: null
+scope: synthetic_fixture
+sources:
+  syllabus:
+    role: official
+    path: examples/course_offering_interpretation_fixtures/inputs/math-101-syllabus.md
+    sha256: 45a8569718a1a2f7e044965332d9ca35521040c55453407182cc67aa35767be8
+    encoding: utf-8
+  schedule_calendar:
+    path: examples/course_offering_interpretation_fixtures/inputs/math-101-schedule.yml
+    sha256: 2b034bdfc092bcab1e29dd3840df5b90cf0f112804fabd521322f083f2a13831
+facts:
+  # --- catalog course identity and the one offering (section 101 is sourced separately from the label) ---
+  - fact_id: F-label
+    field: course.label
+    value: MATH 101
+    evidence: ["MATH 101: Synthetic Quantitative Reasoning"]
+    classification: public_eligible
+  - fact_id: F-title
+    field: course.title
+    value: Synthetic Quantitative Reasoning
+    evidence: ["MATH 101: Synthetic Quantitative Reasoning"]
+    classification: public_eligible
+  - fact_id: F-term
+    field: offering.term
+    value: Summer 2099
+    evidence: ["Summer 2099, Section 101."]
+    classification: public_eligible
+  - fact_id: F-section
+    field: offering.section
+    value: "101"
+    evidence: ["Summer 2099, Section 101."]
+    classification: public_eligible
+  - fact_id: F-section-schedule
+    field: offering.section
+    value: "101"
+    record_field: {source: schedule_calendar, field: offering}
+    classification: public_eligible
+  - fact_id: F-version
+    field: offering.course_version
+    value: math-101-su2099-v1
+    record_field: {source: schedule_calendar, field: course_version}
+    classification: public_eligible
+  - fact_id: F-credits
+    field: offering.credit_hours
+    value: 3
+    evidence: ["Credit hours: 3"]
+    classification: public_eligible
+  - fact_id: F-meetings
+    field: offering.meeting_pattern
+    value: Monday, Wednesday, and Friday, 9:00–10:50 AM
+    evidence: ["Meetings: Monday, Wednesday, and Friday, 9:00–10:50 AM, in person."]
+    classification: public_eligible
+  - fact_id: F-description
+    field: course.description
+    value: Students practice reading, summarizing, and questioning the quantitative claims that appear in everyday sources.
+    evidence: ["Students practice reading, summarizing, and questioning the quantitative claims that appear in everyday sources."]
+    classification: public_eligible
+  - fact_id: F-out-1
+    field: course.outcome
+    value: Summarize a small dataset with one well-chosen number and one plain sentence.
+    evidence: ["Summarize a small dataset with one well-chosen number and one plain sentence."]
+    classification: public_eligible
+  - fact_id: F-out-2
+    field: course.outcome
+    value: Judge whether a reported rate supports the claim made with it.
+    evidence: ["Judge whether a reported rate supports the claim made with it."]
+    classification: public_eligible
+  # --- calendar ---
+  - fact_id: F-term-start
+    field: calendar.term_start
+    value: "2099-06-01"
+    evidence: ["Classes begin Monday, June 1, 2099, and end Friday, July 3, 2099."]
+    classification: public_eligible
+  - fact_id: F-term-end
+    field: calendar.term_end
+    value: "2099-07-03"
+    evidence: ["Classes begin Monday, June 1, 2099, and end Friday, July 3, 2099."]
+    classification: public_eligible
+  - fact_id: F-weeks
+    field: calendar.week_count
+    value: 5
+    evidence: ["The course runs five instructional weeks."]
+    classification: public_eligible
+  - fact_id: F-no-class
+    field: calendar.no_class_date
+    value: "2099-06-19"
+    evidence: ["There is no class on 2099-06-19."]
+    classification: public_eligible
+  # --- the grading scheme: PRIVATE by kind. Each weight cites the two-component prose passage AND the two-row table,
+  # and each passage binds its percentage to its own component only (the swapped reading is refused, case ON87). ---
+  - fact_id: C-quizzes
+    field: assessment.component
+    value: Quizzes
+    evidence: ["Quizzes count for 20%. Homework counts for 80%."]
+    classification: private_lms
+  - fact_id: W-quizzes
+    field: assessment.weight
+    about: C-quizzes
+    value: 20
+    evidence: ["Quizzes count for 20%. Homework counts for 80%.", "| Quizzes | 20% | | Homework | 80% |"]
+    classification: private_lms
+  - fact_id: C-homework
+    field: assessment.component
+    value: Homework
+    evidence: ["Quizzes count for 20%. Homework counts for 80%."]
+    classification: private_lms
+  - fact_id: W-homework
+    field: assessment.weight
+    about: C-homework
+    value: 80
+    evidence: ["Quizzes count for 20%. Homework counts for 80%.", "| Quizzes | 20% | | Homework | 80% |"]
+    classification: private_lms
+interpretations:
+  - interpretation_id: I-delivery-mode
+    field: offering.delivery_mode
+    value: in_person
+    basis: [F-meetings]
+    mode: reading
+    classification: public_eligible
+  - interpretation_id: I-contact
+    field: offering.contact_pattern
+    value: three 110-minute class meetings per week for five weeks
+    basis: [F-meetings, F-weeks]
+    mode: reading
+    classification: public_eligible
+  - interpretation_id: I-cd-pattern
+    field: course_draft.delivery_pattern
+    value: other
+    basis: [F-meetings, F-weeks]
+    mode: reading
+    classification: public_eligible
+    note: a five-week summer session; standard_three_credit assumes a full term
+defaults: []
+decisions: []
+questions: []
+capability_gaps: []
+grants_no_authority:
+  approval: false
+  write_authorization: false
+  private_content_access: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  declassification: false

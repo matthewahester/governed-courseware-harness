@@ -1,0 +1,10 @@
+# SYNTHETIC bad fixture — INERT. An AP private package that is NOT render_excluded. Expected: BLOCK (the whole
+# tree must be excluded from every render/export allow-list).
+schema_type: ap_private_artifact
+bad_for: [ap_private_boundary]
+expect_error_contains: "not render_excluded"
+artifact_kind: private_package
+surface: private
+render_excluded: false
+paths: [course_build/assessment_production/]
+content: {}

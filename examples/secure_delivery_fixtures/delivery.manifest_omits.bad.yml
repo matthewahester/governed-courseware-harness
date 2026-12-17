@@ -1,0 +1,14 @@
+# SYNTHETIC bad fixture — INERT. A produced artifact is missing from the delivery manifest. Expected: BLOCK.
+schema_type: delivery_case
+bad_for: [delivery_preparation]
+expect_error_contains: "omitted from the delivery manifest"
+operation_grant: {operation: delivery_preparation, granted_by: "human (instructor)", authorization: produce_private}
+surface: private
+staging_root: "_state/delivery/w6"
+staged_artifacts:
+  - {path: "_state/delivery/w6/exam6_student.md", label: student_final, validation_status: valid}
+produced_artifacts:
+  - "_state/delivery/w6/exam6_student.md"
+  - "_state/delivery/w6/exam6_companion.md"
+manifest_inventory: []
+claims: {lms_published: false, released: false, lms_ready: false, human_accepted: false}

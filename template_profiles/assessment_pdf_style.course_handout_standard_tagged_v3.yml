@@ -1,0 +1,160 @@
+# v3 record — Assessment Draft PDF appearance (semantic-tagged successor that keeps wide tables
+# inside the margin, CURR-ASSESSMENT-FORMULAS-WORDING-V01-001, 2026-11-01, version 0.3.0).
+#
+# SUCCESSOR, NOT AN EDIT. The tagged v0.2 record is UNTOUCHED and stays the resolution authority
+# for every plan that bound it, including the standing 2026-09-07 epoch. This record copies it
+# byte for byte in every field but its id, version, title, note and provenance, and adds ONE
+# handout parameter: table_overflow wrap_columns, the existing kernel behavior the compact-header
+# record already selects. (Its intake appearance_summary is unchanged; only the comment above it
+# differs, to say what is true for v0.3.) A table (or a formula table) whose columns would run
+# past the text width is set with wrapping paragraph columns, and the rendered right edge of
+# every table is then checked against the margin, so a table that cannot be wrapped to fit
+# refuses rather than printing into the margin. The semantic renderer block, its observation
+# contract 0.2.0 and its toolchain binding are unchanged, so every formula still carries its text
+# alternative.
+#
+# DORMANT BY CONSTRUCTION. No epoch pairs this profile and the current-default selector is
+# unchanged. It is reachable only when a plan names it as a visible plan_override; it is inactive
+# until an owner decision.
+id: template_profile:assessment_pdf_style_course_handout_standard_tagged_v3
+kind: template_profile
+template_kind: assessment_pdf_style
+version: 0.3.0
+title: Assessment PDF appearance — course handout standard, semantically tagged, wide tables wrapped (v0.3)
+surface: private
+lifecycle: active
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-FORMULAS-WORDING-V01-001: in the Fall 2026 MATH 21003 Homework 6-8
+    redraft (revision 3), a formula table under the tagged v0.2 record ran about 0.25 in past
+    the right margin, and no layout gate caught it, because that record does not wrap tables.
+    This successor is the tagged v0.2 record plus table_overflow wrap_columns. The tagged v0.2
+    doctrine follows unchanged.
+    Mission CURR-ASSESSMENT-FORMULA-ALT-HARNESS-V01-001: drafts rendered under the tagged v0.1
+    record carried MathML on every Formula element but no text alternative, so a consumer without
+    MathML support met a formula with nothing to read. This successor renders the SAME visual
+    handout through the SAME pinned toolchain and additionally places a mechanically generated
+    transcription of the author's own notation on each Formula, alongside the MathML. The
+    measured appearance is unchanged from the tagged v0.1 record.
+overrides_controls: false
+does_not_override: [boundary, release, correctness, source, security]
+handout_params:
+  typeface_request: times_new_roman
+  fontsize_pt: 12
+  margin_in: 1.0
+  line_spacing: 1.0
+  title_treatment: centered_large
+  name_date_rule: full_width
+  directions_heading_text: Instructions
+  monochrome: true
+  question_numbering: arabic_period
+  footer_page_number: centered
+  draft_note_text: "Draft — instructor review only."
+  response_rule_spacing_pt: 22.0
+  table_rules: booktabs
+  code_presentation: plain_indent
+  callout_presentation: outline_box
+  list_marker: bullet
+  overflow_guard: true
+  title_layout: stacked_with_term
+  # v0.3 (CURR-ASSESSMENT-FORMULAS-WORDING-V01-001): wide tables wrap, and every table's rendered
+  # right edge is checked against the margin.
+  table_overflow: wrap_columns
+# The closed renderer block. Its PRESENCE is what selects the tagged renderer; its absence, on
+# every other profile, is the historical XeLaTeX path exactly. `identity` names the toolchain the
+# digests below were measured against; the ABSOLUTE root is supplied per run and is deliberately
+# not part of plan identity, because where a tree sits on a disk is not a property of the
+# approved assessment.
+#
+# `contract_version: 0.2.0` is the observation contract, and it is what the package checker reads
+# to decide which checks a package owes. Under 0.2.0 the rendered PDF must carry one non-blank
+# alternative on every Formula element, matching the transcription the frozen source produces, in
+# order. Under 0.1.0 it must not be asked for one. `math_alt` names HOW the alternative is
+# obtained, and the only admissible answer is that it is transcribed from the source's own
+# validated notation.
+semantic_renderer:
+  engine: lualatex_tagged
+  contract_version: 0.2.0
+  document_language: en-US
+  math_setup: mathml_se
+  math_alt: source_transcription
+  toolchain:
+    identity: texlive-2026-assessment-tagging-v01
+    # Executables carry an explicit CLOSED ROLE. Nothing here is identified by list position, so
+    # reordering or extending this list can never change which programme is run.
+    executables:
+      - role: engine
+        relative_path: bin/windows/lualatex.exe
+        sha256: cc944a1db010b47fcf5ccb5d1b184cba208fe7fea9f18bec414940e6fd3e24a6
+      - role: resolver
+        relative_path: bin/windows/kpsewhich.exe
+        sha256: 90e5bd3477fb1af7f9d1f8c858de31137aab4df57b29928ba82b7d00b2dd85db
+    # The installed-tree record, verified before anything is compiled.
+    inventory:
+      relative_path: tlpkg/texlive.tlpdb
+      sha256: 60dc45b3cd3a82cc399b55c32d1a1521fea9612f6e7af581a8529954ba96eecf
+    # Each package names what the RESOLVER is asked for, so a run can prove that the file the
+    # engine will actually load is this contained file — not merely that a file with this digest
+    # exists somewhere under the root.
+    #
+    # latex-lab-math.ltx is bound HERE and not in the tagged v0.1 record, and the reason is
+    # specific to this contract. The per-formula alternative is placed through that package's own
+    # math content template, and the package's documentation states plainly that it provides no
+    # user interface for a formula's alternative text yet. This renderer therefore depends
+    # directly on an internal seam of that exact file, so that exact file is pinned: if a future
+    # toolchain moves the seam, this pin refuses before anything is rendered, and the composed
+    # document additionally stops the compile outright rather than silently emitting no
+    # alternatives. The tagged v0.1 record does not depend on the seam and is not repinned.
+    packages:
+      - kpse_name: tagpdf.sty
+        relative_path: texmf-dist/tex/latex/tagpdf/tagpdf.sty
+        sha256: 6392301f5ef785e468eef9ea5285f8cc2fc1602145690d79e56d5dde65b53b83
+      - kpse_name: pdfmanagement-init.sty
+        relative_path: texmf-dist/tex/latex/pdfmanagement/pdfmanagement-init.sty
+        sha256: e1a020a39f90384abd8aaa32abf0be862cd279117b46d97347ae92513ffb6928
+      - kpse_name: documentmetadata-support.ltx
+        relative_path: texmf-dist/tex/latex/latex-lab/documentmetadata-support.ltx
+        sha256: 14ae7fe0fb63e05bf57313be3eaadadd75e774aa7e83ee8d0b5e972c85ff27e3
+      - kpse_name: latex-lab-math.ltx
+        relative_path: texmf-dist/tex/latex/latex-lab/latex-lab-math.ltx
+        sha256: c4f42e2dd9a404a8452442ceaef4ee1a33c5fde319c30923c348dfe4524cef07
+      - kpse_name: luamml.sty
+        relative_path: texmf-dist/tex/lualatex/luamml/luamml.sty
+        sha256: 8159bf3b1ef55f814defa767f11e4254313f7a8f4ac37a3cb7f8106e7772971c
+      - kpse_name: tikz.sty
+        relative_path: texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+        sha256: 6e39ff4fdf9f126aff28880a7dd59fccc0e6735409d92ca455cdd2a4f2b4db53
+      - kpse_name: hyperref.sty
+        relative_path: texmf-dist/tex/latex/hyperref/hyperref.sty
+        sha256: da65dca8a44a4946284e6344ed731c9c1c6629bf7bd636b176a0cb2ea50af0cb
+intake:
+  # UNCHANGED from the tagged v0.1 and v0.2 summaries, deliberately: this field describes what
+  # the handout LOOKS like, and its words still describe it. The only visible change in v0.3 is
+  # that a table too wide for the text width wraps inside the margin instead of running past
+  # it, which the summary's "one-inch margins" and "well-spaced tables" already cover; the
+  # text alternatives v0.2 added are not visible on the page at all. What v0.2 and v0.3 add is
+  # stated in `note` below and in the model documentation.
+  appearance_summary: >
+    a restrained black-and-white course handout: twelve-point Times type on US Letter
+    paper with one-inch margins, a centered three-line title naming the course,
+    assessment, and term, a clean Name and Date line where used, a short bold
+    Instructions heading, plainly numbered questions, well-spaced tables and
+    mathematics, a centered page number, and document structure for reading software
+note: >
+  The tagged v0.2 appearance with one addition (v0.3): table_overflow wrap_columns. A table or
+  formula table whose natural width exceeds the text width is set with wrapping columns, and
+  every table's right edge is checked in the rendered layout, so a table that cannot be wrapped
+  to fit refuses instead of printing into the margin. Inactive until an owner decision.
+  The shared visual identity of every Assessment Draft family: page geometry, type, restraint,
+  and chrome only — never item content and never answer material. This record adds MECHANICAL
+  document structure to the rendered PDF and a MECHANICALLY GENERATED transcription of each
+  formula's notation. It makes no accessibility claim of any kind: it does not establish PDF/UA
+  conformance, accessibility conformance or certification, any Blackboard Ally outcome,
+  screen-reader or keyboard usability, human reading-order quality, mathematical accessibility
+  for any particular assistive-technology stack, or readiness of any sort. In particular, that a
+  transcription is present and matches the source is a mechanical fact; whether it reads
+  correctly and helpfully as mathematics to a person is a separate human judgement, and it is
+  not performed here.

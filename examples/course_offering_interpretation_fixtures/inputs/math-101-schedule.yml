@@ -1,0 +1,48 @@
+# SYNTHETIC canonical course schedule record - wholly invented, written for mission
+# CURR-OFFERING-INTERPRETATION-RECORD-V01-002 beside the synthetic MATH 101 syllabus. No real course,
+# institution, or person. A five-week summer session, June 1 to July 3, 2099, meeting Monday, Wednesday, and
+# Friday. The syllabus's one no-class date, Friday 2099-06-19, is declared in week 3. The offering (section
+# 101) happens to equal the catalog number of MATH 101; the two stay separate structured fields here, as the
+# schedule grammar requires. Every declared weekday equals its date's weekday.
+schema_type: course_schedule
+course_label: MATH 101
+term: Summer 2099
+course_version: math-101-su2099-v1
+offering: "101"
+weeks:
+  - week: 1
+    start_date: "2099-06-01"
+    end_date: "2099-06-05"
+    meetings:
+      - {label: Monday class, weekday: monday, date: "2099-06-01", slot: morning class, time: "9:00-10:50 AM"}
+      - {label: Wednesday class, weekday: wednesday, date: "2099-06-03", slot: morning class, time: "9:00-10:50 AM"}
+      - {label: Friday class, weekday: friday, date: "2099-06-05", slot: morning class, time: "9:00-10:50 AM"}
+  - week: 2
+    start_date: "2099-06-08"
+    end_date: "2099-06-12"
+    meetings:
+      - {label: Monday class, weekday: monday, date: "2099-06-08", slot: morning class, time: "9:00-10:50 AM"}
+      - {label: Wednesday class, weekday: wednesday, date: "2099-06-10", slot: morning class, time: "9:00-10:50 AM"}
+      - {label: Friday class, weekday: friday, date: "2099-06-12", slot: morning class, time: "9:00-10:50 AM"}
+  - week: 3
+    start_date: "2099-06-15"
+    end_date: "2099-06-19"
+    meetings:
+      - {label: Monday class, weekday: monday, date: "2099-06-15", slot: morning class, time: "9:00-10:50 AM"}
+      - {label: Wednesday class, weekday: wednesday, date: "2099-06-17", slot: morning class, time: "9:00-10:50 AM"}
+    no_class:
+      - {weekday: friday, date: "2099-06-19", reason: "no class - the syllabus names this date"}
+  - week: 4
+    start_date: "2099-06-22"
+    end_date: "2099-06-26"
+    meetings:
+      - {label: Monday class, weekday: monday, date: "2099-06-22", slot: morning class, time: "9:00-10:50 AM"}
+      - {label: Wednesday class, weekday: wednesday, date: "2099-06-24", slot: morning class, time: "9:00-10:50 AM"}
+      - {label: Friday class, weekday: friday, date: "2099-06-26", slot: morning class, time: "9:00-10:50 AM"}
+  - week: 5
+    start_date: "2099-06-29"
+    end_date: "2099-07-03"
+    meetings:
+      - {label: Monday class, weekday: monday, date: "2099-06-29", slot: morning class, time: "9:00-10:50 AM"}
+      - {label: Wednesday class, weekday: wednesday, date: "2099-07-01", slot: morning class, time: "9:00-10:50 AM"}
+      - {label: Friday class, weekday: friday, date: "2099-07-03", slot: morning class, time: "9:00-10:50 AM"}

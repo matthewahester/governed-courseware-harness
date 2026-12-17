@@ -1,0 +1,80 @@
+# SYNTHETIC Assessment Draft fixture — wholly invented, key-free, no real course content.
+schema_type: assessment_draft_source
+source_id: ads-synthetic-unit2-quiz
+plan_ref: PATCHED-AT-RUN-TIME
+plan_digest: PATCHED-AT-RUN-TIME
+figures_root: figures
+document:
+  directions:
+  - Answer every question. Show any formula you use. Calculators allowed.
+  sections:
+  - items:
+    - id: item-1
+      intro:
+      - kind: text
+        runs:
+        - text: 'Given the data set '
+        - math: x = 7 , 11 , 9 , 14 , 9
+        - text: ', compute the sample mean and the sample median.'
+    - id: item-2
+      intro:
+      - kind: text
+        text: A synthetic study assigns volunteers at random to one of two practice routines and compares
+          finishing times, as diagrammed below.
+      - kind: figure
+        source: figures/design-diagram.svg
+        format: svg
+        sha256: 2a59a71b9b97c096be73552e6e81019d43561028caa8432f17f662aa4eed18d0
+        description: Diagram showing volunteers split at random into two routine groups whose results
+          are compared.
+        width_fraction: 0.65
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          text: Is this an observational study or an experiment? Say why in one sentence.
+      - id: part-2
+        blocks:
+        - kind: text
+          text: Name the response variable.
+    - id: item-3
+      intro:
+      - kind: text
+        runs:
+        - text: 'Let '
+        - math: E(X) = 4
+        - text: ' and '
+        - math: Var(X) = 9
+        - text: '. Give the standard deviation of '
+        - math: X
+        - text: ' and the value of '
+        - math: E(2 X + 1)
+        - text: .
+    - id: item-4
+      intro:
+      - kind: callout
+        callout_kind: note
+        title: One sentence each
+        body:
+        - kind: text
+          text: Keep both explanations to a single clear sentence.
+      - kind: text
+        text: A histogram of 200 synthetic readings is strongly skewed to the right.
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          text: Which is likely larger, the mean or the median?
+      - id: part-2
+        blocks:
+        - kind: text
+          text: Which summary pair would you report, and why?
+        - kind: list
+          entries:
+          - Name the pair.
+          - Give the reason in one sentence.
+        # a working area separated from its prompt by a list must arrive LABELLED, and an explicit
+        # style must survive under an on-handout arrangement
+        - kind: response_space
+          height_cm: 4.0
+          style: ruled_lines

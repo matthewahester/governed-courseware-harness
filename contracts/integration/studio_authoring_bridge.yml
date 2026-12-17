@@ -1,0 +1,1231 @@
+# v3 record — INTEGRATION artifact contract. NON-EXECUTABLE specification (the Studio Authoring
+# Bridge, protocol v0.1). Version 0.16.0 (Studio Authoring Bridge Wave 1, commit A, 2026-12-07) adds four
+# workflows beside the Course Draft, each driving its UNCHANGED kernel under the same discipline (`workflows` below):
+# the Assessment Draft and the Assessment Program (key-free private assessment drafts and their local previews) and
+# the Weekly Instructor Guide and the Instructor Guide Program (private instructor guides and their clean PDFs). The
+# sixteen Course Draft operations, their records and their ledger are unchanged. Its commit A2 (2026-12-07, on Matt
+# Hester's answers to commit A's questions) states amendment 5 to the source-use posture (source_use.workflows): the
+# five workflows, on routes A, B and C, for each installation's own owner, in the standalone local Studio, from public
+# or instructor-selected course sources only, and a current activation record names the same five (scope.workflows).
+# It is ACTIVE for routes A, B and C, for each installation's own owner in the standalone local Studio, across the five
+# workflows, by Matt Hester's own decision of 2026-12-07, "Bridge 0.16.0 activation (2026-12-07): I activate the
+# bridge contract 0.16.0 (source-use amendment 5) for each installation's own owner in the standalone local Studio on
+# routes A, B and C across Course Draft, Assessment Draft, Assessment Program, Weekly Instructor Guide and Instructor
+# Guide Program." (decisions/integration/studio_authoring_bridge_activation.2026-12-07.yml, Wave 1, commit B); his
+# activations of 2026-10-24 (version 0.9.0), 2026-10-27 (version 0.11.0: the syllabus start, which version 0.10.0
+# added, with its addenda 01 and 02), 2026-10-30 (version 0.12.0: the PDF stand-ins), 2026-11-06 (version 0.13.0:
+# routes A and C, for his own use), 2026-12-02 (version 0.14.0: routes A and C, for each installation's own owner)
+# and 2026-12-05 (version 0.15.0: routes A, B and C, for each installation's own owner in the standalone local
+# Studio) stand below as history (activation_history). The bridge is connected to no model.
+id: contract:studio_authoring_bridge
+kind: artifact_contract
+version: 0.16.0
+title: Studio Authoring Bridge (write-capable, job-bound, v3-owned)
+owner: authoring
+target_surface: private
+lifecycle: active
+status: active
+
+# --- THE ACTIVATION FIELD ---------------------------------------------------------------------------
+# This is the field the transport resolves on every ordinary request, and the only one: the runtime
+# gate is this line, read by `contract_activation`. While it is anything but "active", the normal
+# production entry refuses `contract_inactive` BEFORE any root is read, any source is opened, any
+# kernel call is made, and any process is started. Changing it is a human disposition, recorded as
+# `activation_record` below states, and never an implementation step.
+activation: active
+activation_note: >
+  Activation is reserved to Matthew. It requires a review of the source-use posture in section
+  "source_use" below, not merely a green test run. No setting, environment variable, webview control,
+  model reply, or command-line flag anywhere in the Studio or this repository can substitute for it.
+activation_record:
+  activated_state: >
+    The activated state is two things together. FIRST, this record's own lines in their active form:
+    `activation: active`, `lifecycle: active` and `status: active` (the gateway contract's own active
+    form), `source_use.status: accepted_for_routes_a_b_and_c` (since 0.15.0;
+    `accepted_for_routes_a_and_c` before it), and `version: 0.16.0`, the version this
+    record stated while inactive and its activation of 2026-12-07 kept (as 0.12.0 was kept since
+    CURR-STUDIO-THREE-STEPS-V01-001, 0.13.0 since CURR-STUDIO-ROUTE-C-V01-001, 0.14.0 since GCS-REL-G1, and
+    0.15.0 since GCS-REL-G1B; before them, the version moved with the activation lines, as the gateway's did: 0.10.0 was inactive and
+    its activation stated 0.11.0). SECOND, EXACTLY ONE CURRENT owner decision
+    record, decisions/integration/studio_authoring_bridge_activation.<YYYY-MM-DD>.yml, in the form of
+    decisions/integration/courseware_gateway_activation.2026-09-11.yml: every activation record of this
+    seam under decisions/ that activation_history below does not list. It pins this record and its
+    check by id, version, record path and SHA-256 over each record's bytes; it names its decision
+    maker, who must pass v3's name screen, and records the decision maker's own words verbatim (for
+    0.16.0, decisions/integration/studio_authoring_bridge_activation.2026-12-07.yml, the record of Matt
+    Hester's own activation sentence of 2026-12-07, which he gave after his review of this version's
+    commit A and recorded after its commit A2); and it activates routes A, B and C only, for drafting and the syllabus reading, for
+    each installation's own owner (source_use.users, since 0.14.0) in that owner's standalone local
+    Studio (source_use.surface, since 0.15.0), across exactly the five workflows amendment 5 names
+    (source_use.workflows and the record's scope.workflows, since 0.16.0's commit A2), granting nothing
+    else: route A, the owner's own local
+    official command-line subscription; route B, the owner's own key for a cloud HTTPS API; and route C,
+    the owner's own model connections at a loopback address, as amendments 2 and 4 to the source-use
+    posture describe them (source_use.route_a, route_b and route_c below). The form is written out in
+    docs/studio-authoring-bridge-model.md section 5b, and
+    examples/studio_authoring_bridge/activation_record.template.yml is its template and the test
+    fixture of it.
+  inactive_state: >
+    While inactive, this record states `activation: inactive`, `lifecycle: proposed`, `status:
+    candidate` and `source_use.status: proposed_and_inactive`, and no CURRENT activation record of this
+    seam exists anywhere under decisions/: the only activation records there are the ones
+    activation_history lists, each at its pinned bytes.
+  enforcement: >
+    The runtime gate stays the `activation` line: the bridge never reads the decision record at run
+    time. The record is enforced by the check (check:v3_studio_authoring_bridge), which fails when the
+    two halves of either state disagree: an active line without exactly one valid current record, a
+    record that pins other bytes or another version, a decision maker the name screen refuses, a
+    record that activates more than routes A, B and C, or not all three, or for anyone but each
+    installation's own owner, or anywhere but the standalone local Studio, or for any workflows but
+    exactly the five amendment 5 names (ACT-SCOPE-WORKFLOWS, since 0.16.0's commit A2), or grants any
+    other authority, an unfilled template, an
+    active line without the rest of the active form, an inactive contract with a current record, and a
+    record activation_history lists whose bytes are no longer the bytes it pins. The Studio runs only
+    a sealed export of a v3 commit whose checks passed, so an activation the check refuses never
+    reaches an installed Studio.
+
+# --- THE ACTIVATION'S HISTORY (CURR-STUDIO-SYLLABUS-START-V01-001, Matt Hester's S2) ------------------
+# A listed record whose bytes equal its pin is HISTORY: it activates nothing, and its pins are not
+# compared with today's contract and check, which have moved on. It is never edited, moved or removed.
+# Any other activation record of this seam under decisions/ is the one CURRENT record (none while this
+# record is inactive, exactly one, pinning today's contract and check, while it is active). A listed
+# record whose bytes differ, or that is missing, and an unlisted second record each fail the check.
+activation_history:
+  - record: decisions/integration/studio_authoring_bridge_activation.2026-10-24.yml
+    sha256: e5e2b565432d6a028d9062cb1835d7dce9066db90621b00b74dd94cdeb332be1
+    activated_version: "0.9.0"
+    superseded_by: "0.10.0"
+    note: >
+      Matt Hester's decision of 2026-10-24, "Bridge activation: I activate route A for my own use",
+      which activated contract 0.9.0 (sha256 bbe31a21…) and check 0.9.0 (sha256 ec4479a8…) for route A
+      only. Superseded by this record's version 0.10.0, which is inactive until a later decision of his
+      activates it; the installed Studio keeps running its own sealed engine of v3 6bb3266.
+  - record: decisions/integration/studio_authoring_bridge_activation.2026-10-27.yml
+    sha256: b29bbcc3da2dbcc7bb8b2e9f416d0e588fc5c5a7efa355d255bafb57638f4aa9
+    activated_version: "0.11.0"
+    superseded_by: "0.12.0"
+    note: >
+      Matt Hester's decision of 2026-10-27, "Syllabus start activation: I activate the syllabus reading
+      and the new bridge contract for my own use on route A", which activated contract 0.11.0 (sha256
+      d67a7b1e…) and check 0.11.0 (sha256 1f863ea2…) for route A only, the syllabus start included.
+      Superseded by this record's version 0.12.0 (CURR-STUDIO-THREE-STEPS-V01-001, Matt Hester's T3),
+      which is inactive until a later decision of his activates it; the installed Studio keeps running
+      its own sealed engine of v3 11404cf.
+  - record: decisions/integration/studio_authoring_bridge_activation.2026-10-30.yml
+    sha256: 3d7b8975b497a9b0cfb36cc80a29be9be33896e046c7068fba3b067e64184496
+    activated_version: "0.12.0"
+    superseded_by: "0.13.0"
+    note: >
+      Matt Hester's decision of 2026-10-30, "Three steps activation: I activate the bridge contract 0.12.0
+      for my own use on route A", which activated contract 0.12.0 (sha256 bda97c19…) and check 0.12.0
+      (sha256 3cfd5111…) for route A only, the syllabus start with the PDF stand-ins included. Superseded
+      by this record's version 0.13.0 (CURR-STUDIO-ROUTE-C-V01-001, Matt Hester's VC5), which is inactive
+      until a later decision of his activates it; the installed Studio keeps running its own sealed
+      engine of v3 2ff96ba.
+  - record: decisions/integration/studio_authoring_bridge_activation.2026-11-06.yml
+    sha256: 86f75b6b2c380d92b47735f1ba37fefd6b66c0ac6bf3b649eb165e3e2367fefb
+    activated_version: "0.13.0"
+    superseded_by: "0.14.0"
+    note: >
+      Matt Hester's decision of 2026-11-06, "Route C activation: I activate the bridge contract 0.13.0 for my
+      own use on routes A and C", which activated contract 0.13.0 (sha256 80d7faf9…) and check 0.13.0 (sha256
+      4264cf00…) for routes A and C, for his own use in the installed Studio. Superseded by this record's
+      version 0.14.0 (GCS-REL-G1, Matt Hester's D13: each installation's own owner), which is inactive until a
+      later decision of his activates it; the installed Studio keeps running its own sealed engine of v3
+      7200414.
+  - record: decisions/integration/studio_authoring_bridge_activation.2026-12-02.yml
+    sha256: eaeee4b225083d9b29e2443a84e855d07cfb539928978229cfab9a50bf2b4ac7
+    activated_version: "0.14.0"
+    superseded_by: "0.15.0"
+    note: >
+      Matt Hester's decision of 2026-12-02, after the independent review of packet G1, "G1 activation
+      (2026-12-02): I activate the bridge contract 0.14.0 for each installation's own owner on routes A and C.",
+      which activated contract 0.14.0 (sha256 3387657a…) and check 0.14.0 (sha256 f39f8f24…) for routes A and
+      C, for each installation's own owner in the installed Studio. Superseded by this record's version 0.15.0
+      (GCS-REL-G1B, Matt Hester's Gate 3: amendment 4, routes A, B and C in the standalone local Studio), which
+      is inactive until a later decision of his activates it; the Studio keeps running its own sealed engine,
+      which carries 0.14.0.
+  - record: decisions/integration/studio_authoring_bridge_activation.2026-12-05.yml
+    sha256: 1bbdec2850059c511aac9f036d01a4877bd47b9066e85b6f5af195d36f26ffc2
+    activated_version: "0.15.0"
+    superseded_by: "0.16.0"
+    note: >
+      Matt Hester's decision of 2026-12-05, after his review of packet G1b's commit A, "G1b activation
+      (2026-12-05): I activate the bridge contract 0.15.0 for each installation's own owner in the standalone
+      local Studio on routes A, B and C.", which activated contract 0.15.0 (sha256 a44fe1b7…) and check 0.15.0
+      (sha256 ef291390…) for routes A, B and C, for each installation's own owner in the standalone local
+      Studio. Superseded by this record's version 0.16.0 (Wave 1, commit A: four more workflows beside the
+      Course Draft), which is inactive until a later decision of his activates it; an installed Studio keeps
+      running the sealed engine it was exported with.
+
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Governed Courseware Studio M3 tranche A (mission GCS-M3A-SYNTHETIC-AUTHORING-BRIDGE-001,
+    2026-09-07), implementing the design recorded at
+    PRODUCT/evidence/m3-authoring-bridge-handoff/AUTHORING_BRIDGE_DESIGN.md. Matthew approved moving
+    from the installed M2D workbench toward a governed drafting workflow and approved preparing this
+    bounded implementation; he approved neither activation nor any real-course or live-model use.
+    This record is the governed home of the protocol the candidate speaks. It authorizes nothing.
+
+summary: >
+  ONE versioned, one-request-per-process, WRITE-CAPABLE protocol by which a Governed Courseware
+  Studio client may drive the UNCHANGED Course Draft kernel v0.2 through a complete drafting loop for
+  ONE job bound to ONE course. Since 0.10.0 a job may begin from a syllabus file (the syllabus start):
+  convert the one file the Studio copied into the input root, record the instructor's consent to one
+  reading of exactly that text, reserve the reading's attempt, record the reading as an offering
+  record that the offering kernel has checked, record the instructor's answers as decisions, and
+  derive the plan request; or it begins from a prepared plan packet, as before. Then: resolve the
+  plan, bind a bounded set of selected local text sources (possibly none) into an explicit source-use
+  permit, record a decision a human already made, stage one immutable versioned artifact bundle,
+  produce the approved local draft and its local preview, revise that draft under the same unchanged
+  approval, re-render it, and report one job's own metadata. The bridge owns records, conversion of
+  the one syllabus file, and kernel invocation, and owns nothing else.
+
+what_it_does_not_do: >
+  It is not an agent, not a model route, not a general command runner, and not a filesystem browser.
+  It calls no model and opens no network connection. It selects no provider, builds no prompt,
+  authors no content, and parses no model reply: the Studio sends the reading and parses its reply,
+  and the reading reaches the bridge as a carrier in a closed grammar, which is DATA. It MAKES no
+  approval — it records one a named human already gave, through the kernel's existing recorder,
+  preserving the kernel's distinction between the approver and the recording interface. It publishes
+  nothing, deploys nothing, writes no LMS, releases nothing, accepts no correctness, signs off no
+  accessibility, and determines no rights. It reimplements no part of the Course Draft kernel or of
+  the offering record's kernel and changes no existing v3 default, profile, decision, or check. It
+  does not extend, reuse, repurpose, or weaken the read-only Courseware Context Gateway, and it is not
+  advertised through that gateway's capabilities response. It reads no private assessment, key,
+  rubric, bank, secure, LMS, student, or instructor material, except the ONE syllabus file a
+  `prepare_syllabus` request names, which it converts and hashes, and the offering kernel then checks
+  every quote of the reading against that converted text. No credential or native model conversation
+  is ever an input to it.
+
+# --- protocol identity -----------------------------------------------------------------------------
+protocol:
+  identity: curriculum-agent-studio-authoring-bridge/v0.1
+  implementation_version: 0.16.0
+  identity_note: >
+    The protocol identity stays v0.1 at 0.16.0: the envelope (one strict JSON request with schema,
+    requestId, operation, authorization, job and params; one response with protocol, requestId,
+    outcome and result or refusal) and the closed refusal codes are unchanged. Version 0.10.0 added
+    six operations to the closed vocabulary, which `capabilities` reports; version 0.12.0 adds one
+    result key and two refusal details to `prepare_syllabus` and one key to `job_status`'s
+    `syllabusStart`; version 0.13.0 adds `routes` to `capabilities`' `contract` and puts `routes` in
+    place of `route` in its `reading`, and admits a second route, with its own setting rule, to
+    `record_reading_consent`; version 0.14.0 changes no operation, key, refusal or behaviour, only who may use
+    routes A and C (source_use.users). Version 0.15.0 changes these things at run time, and nothing else: the
+    admitted routes are A, B and C (`capabilities`' `contract.routes` and `reading.routes`, and the routes
+    `record_reading_consent` admits; a route outside them is refused by the rule routes_a_and_b_and_c_only,
+    and the refusal's message names the routes in plain words); route B's setting rule (on route B the setting
+    is exactly the API connection's identity, api:<16 hex>@<12 hex>, refused otherwise by the rule
+    route_b_setting_api_connection_identity, and on route A a setting that begins with api: is refused as one
+    that begins with endpoint: is, since its commit A2 in any letter case); the consent's words for routes A
+    and B; and, since its commit A2 (GCS-REL-G1B-B, before its activation), the active sentence
+    (`capabilities`' `activated`), which names routes A, B and C for each installation's own owner in the
+    standalone local Studio, and one key, `capabilities`' `contract.surface`, this record's own
+    source_use.surface line as the record states it ("unknown" when the record or the line cannot be read).
+    No operation or refusal code is added or removed, no other key is added, and nothing else the bridge does
+    changes. Version 0.16.0 adds the four workflows `workflows` below lists, with their thirty-two operations
+    (each its own workflow's, under the same envelope, refusal codes and activation boundary), and five keys to
+    `capabilities` (`workflows`, `workflowOperations`, `workflowDeadlines`, `workflowLimits` and `toolchains`). No
+    refusal code is added. The sixteen Course Draft operations keep their parameters, results, records and
+    ledger; each of them now refuses `job_conflict` (rule job_belongs_to_another_workflow) for a job id that
+    another workflow's ledger holds, before it reads its own. Since its commit A2 (before its activation) the
+    active sentence (`capabilities`' `activated`) also names the five workflows and amendment 5's sources (public
+    or instructor-selected course sources only; no private assessment bank, answer key, rubric or student
+    record); nothing else changes at run time.
+  transport: >
+    ONE strict JSON request object on stdin; exactly ONE strict JSON response object on stdout;
+    diagnostics on stderr only. One request per process. No daemon, socket, HTTP listener, shell, or
+    interactive prompt exists or may be added under this identity.
+  arguments: >
+    NONE. No root, path, job id, source, content, operation name, or token is ever conveyed in a
+    command argument. The transport refuses any command line before it reads stdin. Exactly ONE
+    environment variable is read, and only as an activation-boundary fact:
+    V3_STUDIO_BRIDGE_SYNTHETIC_EVALUATION. No path and no request content is ever conveyed in the
+    environment. Since 0.16.0 a workflow's toolchain (a tagged TeX toolchain root, an XeLaTeX folder, or the
+    pdftotext, pdfinfo, pdffonts or Edge program) is named only in the request's `params.toolchain` on stdin,
+    and reaches the one kernel process it is named for as that kernel's own option or environment.
+  strictness: >
+    The request decoder refuses a duplicate object key, NaN and the infinities, and a trailing second
+    value, so two readers of the same bytes cannot disagree about what was asked for. An unknown
+    top-level key or an unknown parameter key refuses; nothing is ignored.
+  network: >
+    A process audit hook installed BEFORE the request is read refuses every network syscall for the
+    whole request window. Subprocess and filesystem writes are deliberately NOT blocked, because the
+    kernel legitimately writes a draft and runs Quarto. The claim this transport makes is therefore
+    narrower than the read-only gateway's and is stated exactly: it opens no network connection.
+  ceilings:
+    request_bytes: 2097152
+    response_bytes: 2097152
+    stderr_bytes: 65536
+    metadata_deadline_seconds: 30
+    kernel_deadline_seconds: 300
+  stderr: >
+    Counted against its ceiling and DISCARDED. Raw stderr never becomes a user-facing explanation and
+    never appears in a response.
+
+# --- the closed operation vocabulary ---------------------------------------------------------------
+# Each operation's DEADLINE GROUP is `deadline_seconds`: 30 for an operation that reads and writes the
+# bridge's own small records and runs no kernel or converter, 300 for one that runs the kernel or a
+# converter. The caller applies the deadline; `capabilities` reports every operation's group.
+operations:
+  - name: capabilities
+    kernel_call: none
+    authorization_required: false
+    deadline_seconds: 30
+    summary: >
+      static protocol and limits, this record's own lifecycle, status and activation as the record
+      states them, read the way the runtime gate reads them, each operation's deadline group, the
+      routes this record admits (`contract.routes`, source_use.routes: since 0.15.0 ["A", "B", "C"],
+      and ["A", "C"] from 0.13.0), the surface this record names (`contract.surface`, this record's own
+      source_use.surface line as the record states it, since 0.15.0's commit A2; "unknown" when the record
+      or the line cannot be read), and the syllabus start's bounds (`reading`, with the routes a reading's
+      consent admits,
+      `reading.routes`, the same list, in place of 0.12.0's `reading.route`). Both lists and the surface are
+      the same in either state, so only `activation` says whether anything runs. It carries no root, job,
+      or course, and still declares `callsNoModel: true`. Since 0.16.0 it also reports the five workflows
+      (`workflows`: course_draft and the four `workflows` below lists), each workflow's closed operation list
+      (`workflowOperations`, the Course Draft's being `operations`), the deadline group of each of the
+      thirty-two workflow operations (`workflowDeadlines`), the staged-document and program-entry bounds
+      (`workflowLimits`), and yes or no for each program the workflow kernels look for, as they look for it
+      (`toolchains`: xelatexOnPath, pdftotextFound, pdfinfoFound, pdffontsOnPath, edgeFound, and
+      taggedToolchainRoot, which is always named_per_request), with no path, version or identity.
+  # --- the syllabus start (0.10.0): from the syllabus file to the plan request -------------------------
+  - name: prepare_syllabus
+    kernel_call: none (the Assessment Program's syllabus reading for a PDF, scripts/_docx_text.py for Word)
+    authorization_required: true
+    deadline_seconds: 300
+    params: "{inputRoot: absolute folder, syllabusFile: a bare name of a file the Studio copied into it}"
+    result: >
+      {textFile, conversionFile (bare names), text: {bytes, sha256}, format, converter: {name, version},
+      byteOrderMarkRemoved, pdfStandIns, screens: {passed: true, checked: [...]}, jobState:
+      syllabus_prepared}. No text. pdfStandIns (0.12.0) is {u0088ReadAsU2022, u200bRemoved}, the PDF
+      stand-ins' two counts, zeros included, for a PDF, and null for every other format.
+    refusals: >
+      source_rejected (reason format, not_utf8, conversion_failed, converter_absent,
+      converter_unidentified, or a Word reader reason; or screen invisible_character, control_character,
+      replacement_character, hidden_message_word, empty_text), limit_exceeded (maxSyllabusFileBytes,
+      maxTextBytes), path_rejected, scope_drift (the file changed while it was converted, or another input
+      root than the job's), job_conflict (a job that holds a plan, a checked reading or a reservation in
+      flight), authorization_mismatch (another kind), and the transport's own. A screen refusal's detail
+      is {where, screen}; since 0.12.0 the three character screens (invisible_character,
+      control_character, replacement_character) add codePoint, the first refused character's code point
+      as an integer, and occurrences, how many times that code point occurs in the converted text after
+      the PDF stand-ins: no position, no neighbouring text and no words. Its message points to no text,
+      since nothing is written or kept on a refusal.
+    summary: >
+      create the job for its course in a state before any plan (or prepare it again before its reading
+      is recorded), convert the one syllabus file deterministically (a PDF's text with the PDF stand-ins
+      applied right after the conversion, source_use.reading.pdf_stand_ins), bound and screen the
+      converted text, and write the text and its conversion record into the input root, immutably and
+      named by digest.
+  - name: record_reading_consent
+    kernel_call: none
+    authorization_required: true
+    deadline_seconds: 30
+    params: >
+      {inputRoot, textSha256, syllabusRole: official | working, route: "A" | "B" | "C"
+      (source_use.reading.routes; "C" since 0.13.0, "B" since 0.15.0), setting: on route A the saved
+      drafting setting's label, which begins with neither "endpoint:" nor "api:" in any letter case (since
+      0.15.0; "endpoint:" alone, in lower case only, before it); on route B exactly the API connection's identity, api:<16 hex>@<12 hex> (the API
+      connection's id and its revision, lower-case); on route C exactly the connection's identity,
+      endpoint:<16 hex>@<12 hex> (the connection's id and its revision, lower-case), attemptCap: 1 | 2,
+      decision: {approvedBy, approvedOn: YYYY-MM-DD, response, recordedBy, verbatim?}}
+    result: >
+      {recorded: true, consentId, consentFile, expiresAt, attemptCap, attemptsUsed, jobState:
+      reading_consented}; any response but `approved` answers {recorded: false, jobState} and records
+      nothing.
+    refusals: >
+      scope_drift (another text than the prepared one, a prepared file that changed, another input root),
+      authorization_mismatch (a route other than A, B or C, detail {where, rule: routes_a_and_b_and_c_only}
+      since 0.15.0, routes_a_and_c_only from 0.13.0; a name
+      v3's name screen refuses; on the synthetic path a name that is not a declared fixture person; a name
+      other than the job's one person; another kind), malformed_request (the recorder is the approver;
+      since 0.13.0, a setting that does not belong to its route, refused right after the route and before
+      anything is written, with detail {where, rule: route_c_setting_connection_identity |
+      route_b_setting_api_connection_identity (since 0.15.0) | route_a_setting_not_connection_identity} and
+      never the setting), job_conflict (the job's state), job_unknown.
+    summary: >
+      record the instructor's consent to ONE reading of exactly the prepared text (RC1): an immutable
+      consent record binding the text's digest, the conversion record's digest, the route, the setting,
+      the cap, the name and the date, expiring 24 hours after it is recorded. On route C the setting is
+      the connection's identity, so a changed connection (a new revision) takes a new consent (CC3), and
+      on route B (since 0.15.0) the API connection's identity, likewise. On every route the consent's words
+      name its route in plain words, with no address, no key and no identity. The syllabus's
+      role is the instructor's own statement, carried into the record's syllabus binding; v3 never infers
+      it.
+  - name: reserve_reading
+    kernel_call: none
+    authorization_required: true
+    deadline_seconds: 30
+    params: "{inputRoot}"
+    result: >
+      {reservationId, attempt, attemptCap, attemptsRemaining, textSha256, route, setting, jobState:
+      reading_reserved}
+    refusals: >
+      authorization_absent (no standing consent), scope_drift (an expired consent; a text, conversion
+      record, original or consent record that changed), limit_exceeded (the attempts are spent),
+      job_conflict (a reading is already recorded), authorization_mismatch (another kind).
+    summary: >
+      re-hash the text and the files it rests on, and charge one reading attempt at reservation, as a
+      generation is charged, before the Studio sends anything; the count lives on the job and only rises.
+  - name: record_reading
+    kernel_call: authoring_cli offering-check
+    authorization_required: true
+    deadline_seconds: 300
+    params: "{inputRoot, reservationId, reading: the carrier (source_use.reading.carrier)}"
+    result: >
+      valid: {recorded: true, attempt, attemptsRemaining, recordFile, recordSha256, routeAdmitted, card:
+      {course: {title, label, term, termStart, termEnd, meetingPattern, creditHours}, units: [{unitId,
+      title}], outcomes: [at most 32 of at most 400 characters], outcomesOmitted, proposals: [{proposalId,
+      field, words, fromSyllabus, answersQuestion}], questions: [{questionId, question, triage, field}]},
+      jobState: reading_recorded}. Not valid: {recorded: false, attempt, attemptsRemaining, findingCodes,
+      jobState: reading_refused}, the codes from source_use.reading.carrier_finding_codes and the offering
+      record's finding codes, and nothing else.
+    refusals: >
+      authorization_absent (no standing reservation), authorization_mismatch (another reservation, a
+      consumed one, another kind), kernel_refused (offering-check could not run), scope_drift (another
+      input root), job_conflict (a reading is already recorded).
+    summary: >
+      consume the reservation, keep the carrier immutably in the job's private area for diagnosis (never
+      returned), compose revision 1 of an ordinary edition-0.3.0 offering record from it, check that record
+      with offering-check through the bridge's own handling of the kernel's exits (0 valid, 1 findings, 2 a
+      refusal), and write it into the input root only when it is valid.
+  - name: record_answers
+    kernel_call: authoring_cli offering-check
+    authorization_required: true
+    deadline_seconds: 300
+    params: >
+      {inputRoot, recordFile, recordSha256 (revision 1), answers: [{id: P-nnn | Q-nnn, disposition:
+      kept_as_proposed | changed_by_decider (a proposal) | answered (a blocking question), value, words}],
+      decision: {decidedBy, decidedOn: YYYY-MM-DD, recordedBy}}
+    result: "{recorded: true, recordFile, recordSha256, revision: 2, decisions, jobState: answers_recorded}"
+    refusals: >
+      kernel_refused with detail.findingCodes (the composed revision does not check), malformed_request
+      (not one answer per proposal and per blocking question no proposal answers, a disposition of the
+      wrong kind, a configuration that is not P1, P2 or P3; and, since addendum 01, an answer whose words,
+      or a string inside whose value, keys included, fails the syllabus text's screens, refused before
+      anything is read or written with detail {where, answer: the answer's id, part: words | value,
+      screen} and none of its content; a character of Unicode category Cf, Co, Cn or Cs, Cs being a lone
+      surrogate since addendum 02, is screen invisible_character), source_rejected (rule
+      lab_configuration: P4 or P5),
+      authorization_mismatch (a name other than the job's one person, the name screen, another kind),
+      scope_drift (another record or a changed one), job_conflict (the job's state).
+    summary: >
+      write revision 2, superseding revision 1 by its digest, with each answer a decision under the CF3
+      ruling (the words shown, in the instructor's name, kept as proposed or changed by the decider), and
+      only after offering-check passes it.
+  - name: request_plan
+    kernel_call: authoring_cli offering-plan-request
+    authorization_required: true
+    deadline_seconds: 300
+    params: "{inputRoot, recordFile, recordSha256 (revision 2), targetRoot: an absolute folder that does not exist yet}"
+    result: "{planFile, planId, jobState: plan_requested}"
+    refusals: >
+      path_rejected (rule: the kernel's own target rule's label, or existing_target with targetState; a
+      target outside the evaluation root or inside this engine), source_rejected (rule lab_configuration:
+      P4 and P5 refuse, because the bridge carries no labs), kernel_refused with detail.blockerCodes (the
+      derivation is blocked; the codes come from the CLI's structured `blockers`), scope_drift, job_conflict.
+    summary: >
+      write the run choices (a plan id derived from the job and the record's revision, since a plan id
+      allows one try; and the target) and run offering-plan-request; return the plan request's file
+      name, which resolve_plan then resolves on the same job.
+  # --- from the plan to the draft ----------------------------------------------------------------------
+  - name: resolve_plan
+    kernel_call: authoring_cli draft-plan
+    authorization_required: true
+    deadline_seconds: 300
+    summary: >
+      resolve a prepared plan packet, or the plan a syllabus-start job requested (exactly that plan
+      file, from the job's own input root, once request_plan has written it); emit plan digest, summary
+      identity and safe display metadata.
+      While the job has not produced a draft, a target the kernel's own target rule refuses, or one
+      that already exists, refuses `path_rejected` (jobs.first_draft_target).
+  - name: bind_sources
+    kernel_call: none
+    authorization_required: true
+    deadline_seconds: 30
+    summary: >
+      hash and bind selected UTF-8 text sources into one explicit source-use permit. An empty list binds
+      a permit with no sources, so a unit can draft from the plan alone. A syllabus-start job binds only
+      once its plan is resolved.
+  - name: record_decision
+    kernel_call: authoring_cli draft-approve
+    authorization_required: true
+    deadline_seconds: 300
+    summary: >
+      record a decision a named human already made, bound to the PROPOSAL THAT WAS ACTUALLY SHOWN.
+      The request names that proposal by the identity `bind_sources` minted for it; the decision is
+      applied only if that proposal is still the one standing, checked under the job lock both
+      before the kernel is asked for anything and again when the answer settles.
+  - name: reserve_generation
+    kernel_call: none
+    authorization_required: true
+    deadline_seconds: 30
+    summary: >
+      re-read this job's evidence FILES, recompute the COMPLETE current scope, refuse unless the
+      affirmative decision was bound to exactly that scope, and reserve one generation before any
+      provider call; answer with the source digests that reservation permits to be delivered.
+      It verifies local files and writes reservation state. It calls NO provider and NO kernel
+      production step. While the job has not produced a draft, a target the kernel's own target rule
+      refuses, or one that already exists, refuses `path_rejected` before anything is reserved
+      (jobs.first_draft_target).
+  - name: stage_bundle
+    kernel_call: none
+    authorization_required: true
+    deadline_seconds: 300
+    summary: >
+      write ONE immutable versioned bundle into the job's OWN private area, transactionally: a
+      complete bundle is validated in a job-owned staging directory and published atomically. The
+      answer reports every staged page AND every staged figure BY IDENTITY (unit, destination,
+      digest, and the bounded labels the kernel screened), and the job record keeps the same, so a
+      later text revision can carry the produced figures forward verified rather than by count.
+  - name: produce
+    kernel_call: authoring_cli draft-produce
+    authorization_required: true
+    deadline_seconds: 300
+    summary: create the approved local draft and its local preview.
+  - name: revise
+    kernel_call: authoring_cli draft-revise
+    authorization_required: true
+    deadline_seconds: 300
+    summary: swap a revised complete bundle under the SAME unchanged approval.
+  - name: render
+    kernel_call: authoring_cli draft-render
+    authorization_required: true
+    deadline_seconds: 300
+    summary: >
+      re-render the local preview under the LIVE approval, and report its provenance as a
+      CORROBORATED BINDING or as UNKNOWN (R5), with THIS render identified by bracketing rather
+      than by output equality (R6). BEFORE the kernel is started, under the job lock, the bridge
+      observes the kernel's own append-only attempt history for this job's approval - its event
+      count and its chain head - and records that observation in the render's start marker. AFTER
+      the kernel finishes it reads the history again: the observed prefix must still stand (the
+      event at the observed count still carries the observed chain head), and the events appended
+      since must hold EXACTLY ONE rerender attempt. That attempt is this render's - this call's
+      successful kernel run is known to have appended exactly one rerender attempt after the
+      observation, so a count of one identifies it by count, whatever its output digest; the
+      kernel's in-process result carries no run identity, and two renders of one source promote
+      the same digest, so "the last rerendered event carrying this digest" identifies nothing and
+      is no longer consulted for identity (R5 did, and so could report another operation's run and
+      event as this call's). The identified attempt must close with a single `rerendered` terminal
+      carrying the in-process output digest (corroboration, checked only after identification),
+      that terminal must be the LAST event of the history, and the `produced` event immediately
+      before the attempt - the production the kernel verified the target against under its lock
+      before rendering - must carry the receipt AND source digests that exactly one of this job's
+      settled productions recorded. Only then is `renderedProducedVersion` named, with the binding
+      it rests on beside it (`renderProvenance.binding`: the history event identities, the settled
+      production, AND the bracket - `historyEventCountAtStart`, `historyChainHeadAtStart`,
+      `historyEventCountAtSettlement`, `rerenderAttemptsAfterStart`, which is 1; its
+      `historySha256` is the SHA-256 of the very bytes those events were parsed from, R7); otherwise it is
+      null and `renderProvenance.reason` names the failed link from a closed vocabulary
+      (`render_output_unreported`, `approval_unrecorded`, `history_absent`, `history_unreadable`,
+      `render_event_unbound`, `render_event_ambiguous`, `production_event_absent`,
+      `production_unrecorded`, `production_ambiguous`). Two or more rerender attempts appended
+      after the observation are `render_event_ambiguous`: the bridge names NONE of them as this
+      call's, attributes no version, and reports their sequence numbers only as observations. A
+      later act after an identified render is `render_event_unbound`, with the identified event
+      reported as an observation and no version attributed. The receipt and render evidence the
+      target holds NOW are reported as observations (`renderProvenance.observations`,
+      `targetConsistent`) and never decide the attribution: a receipt put back from another
+      version after the kernel rendered is reported as target drift beside the verified version,
+      not as its provenance. The observation made before the kernel started is reported beside it
+      as `producedVersionAtStart` and the version the job now holds as `currentProducedVersion`;
+      neither is the provenance.
+  - name: job_status
+    kernel_call: none
+    authorization_required: true
+    deadline_seconds: 30
+    summary: >
+      report ONE job's own metadata and an honest reconciliation verdict over its records and over
+      the PRODUCED ARTIFACTS THEMSELVES - pages AND figures; recover the identities a restored host
+      needs to reopen a draft, diff it, and revise it in scope, including the produced figures by
+      identity (`producedAssets`, null when that version recorded none, which is UNKNOWN and not
+      "no figures"); and, for a syllabus-start job, the front half's file names, digests, labels and
+      counts (`syllabusStart`). Reads only, and launches no provider, render, or production call.
+
+# --- THE FOUR MORE WORKFLOWS (0.16.0, Wave 1, commit A) ---------------------------------------------
+# Beside the Course Draft (the sixteen operations above), four workflows, each driving its UNCHANGED kernel
+# through that kernel's own command-line entry. Each takes the same envelope, refusal codes, activation
+# boundary, authorization kinds and kind binding as the sixteen, and the same discipline: confined roots,
+# evidence digests, a bounded source-use permit, an affirmative decision bound to one complete scope, the
+# allowance spent at reservation, staged content written once, and a settlement fence. Whether any of them
+# runs is the `activation` line alone, as for the sixteen. The `workflows` list below is the closed set;
+# `capabilities` reports the same names, operations and deadline groups.
+workflow_discipline:
+  engine: scripts/_studio_workflow_core.py
+  parameters: >
+    Every workflow operation takes the same `authorization` and `job` as the sixteen. Its `params` are closed
+    as each operation lists them, and an unknown key refuses `unknown_key`. inputRoot is an absolute folder
+    inside the caller's declared roots, and every file a request names is a bare name inside it. toolchain,
+    on produce, revise and render, is optional and holds only the keys its workflow lists, each an absolute
+    existing path that is not a link: a folder (texToolchainRoot, xelatexFolder) or a file whose name is the
+    program it names (pdftotextPath, pdfinfoPath, pdffontsPath, edgePath). It is read from the request on stdin
+    only and never reported back.
+  lifecycle: >
+    resolve_plan (the bridge screens the plan as requested, then the kernel prepares it and its approval
+    summary) -> bind_sources (a bounded permit over selected local text sources, which proposes a scope and
+    authorizes nothing) -> record_decision (the kernel's own recorder writes the approval, and the bridge binds
+    the affirmative to the complete scope and verifies the approval's own scope and its grants_no_authority)
+    -> reserve_generation (the allowance is spent here) -> stage_source (the drafted content, screened, bound
+    to its plan and written once under the input root) -> produce, and where a workflow lists them revise and
+    render -> job_status (reads only, and launches nothing).
+  results: >
+    Display metadata, file names, digests, byte counts, counts and states only: no drafted content, no
+    stderr, and no path but the caller's own declared roots (job_status reports the job's inputRoot and
+    targetRoot). A kernel's refusal is `kernel_refused` with its bounded reason, every root and toolchain path
+    in it replaced by a label. Kernel success is structural completeness, not content acceptance,
+    correctness, accessibility sign-off or release readiness.
+  surfaces: >
+    THE ASSESSMENT AND GUIDE SURFACES ARE SEPARATE. A plan or staged document that names private material (a
+    bank, a key, a rubric, a solution, a scoring guide, a secure variant, a prior assessment, a private read
+    or a private-content grant) is refused `source_rejected` (rule private_material), and a source on such a
+    path is refused likewise (rule private_path). A guide destination that names an assessment or companion
+    folder is refused `path_rejected` (rule assessment_path); a destination that overlaps another workflow
+    surface's recorded destination is refused `path_rejected` (rule assessment_path_collision or
+    guide_path_collision), before any kernel runs.
+  source_use: >
+    Since commit A2, amendment 5 to the source-use posture (source_use.workflows, workflows_scope and
+    workflows_basis) states what may leave the Studio for each of the five workflows: on routes A, B and
+    C, for each installation's own owner in the standalone local Studio, the Studio's fixed drafting
+    rules, the approved plan's listed fields and the selected public or instructor-selected course
+    sources, and nothing else; private assessment material and student records never. The bridge sends
+    nothing anywhere; a workflow's staged content reaches it as DATA, which it screens and binds.
+  limits:
+    max_staged_document_bytes: 524288
+    max_program_entries: 64
+workflows:
+  - name: course_draft
+    operations: the sixteen `operations` above, unchanged
+  - name: assessment_draft
+    module: scripts/_studio_assessment_bridge.py
+    kernel: scripts/_assessment_draft.py
+    entry: scripts/assessment_production_cli.py (draft-plan, draft-approve, source-check, draft-produce, draft-revise, draft-render)
+    ledger: _state/studio_authoring_bridge/workflows/assessment_draft/jobs/
+    approval_scope: private_assessment_draft_and_preview
+    ceiling: [draft_only, no_publication, no_lms, no_release, no_answer_material]
+    toolchain_keys: [texToolchainRoot, xelatexFolder, pdftotextPath, pdfinfoPath, pdffontsPath]
+    appearance: >
+      NO SILENT FALLBACK. A plan whose resolved pdf_appearance is a tagged profile is produced, revised and
+      rendered only with toolchain.texToolchainRoot, passed to the kernel as its own --tex-toolchain-root;
+      without it the step is refused `malformed_request` (rule tagged_toolchain_root_required) before the
+      reservation is consumed and before the kernel runs. An untagged plan takes no tagged toolchain root
+      (rule untagged_plan_takes_no_tagged_toolchain). The bridge never changes a plan's appearance.
+    staged: assessment_source.<job12>.v<N>.yml, checked by the kernel's own source-check before it is kept
+    operations:
+      - {name: assessment_resolve_plan, deadline_seconds: 300, params: "{inputRoot, planFile}"}
+      - {name: assessment_bind_sources, deadline_seconds: 30, params: "{inputRoot, sources: [{sourceId, relativePath}], route, purpose, expiresAt, generationAllowance}"}
+      - {name: assessment_record_decision, deadline_seconds: 300, params: "{inputRoot, resolvedPlanFile, planDigest, shownSummaryDigest, proposalId, decision: {approvedBy, response, approvedOn, recordedBy, verbatim?, affirmative}}"}
+      - {name: assessment_reserve_generation, deadline_seconds: 30, params: "{inputRoot, step: produce | revise}"}
+      - {name: assessment_stage_source, deadline_seconds: 300, params: "{inputRoot, resolvedPlanFile, planDigest, reservationId, source: {sourceId, document}}"}
+      - {name: assessment_produce, deadline_seconds: 300, params: "{inputRoot, resolvedPlanFile, approvalFile, reservationId, sourceFile, toolchain?}"}
+      - {name: assessment_revise, deadline_seconds: 300, params: "{inputRoot, resolvedPlanFile, approvalFile, reservationId, sourceFile, toolchain?}"}
+      - {name: assessment_render, deadline_seconds: 300, params: "{inputRoot, approvalFile, toolchain?}"}
+      - {name: assessment_job_status, deadline_seconds: 30, params: "{}"}
+  - name: assessment_program
+    module: scripts/_studio_assessment_bridge.py
+    kernel: scripts/_assessment_program.py
+    entry: scripts/assessment_production_cli.py (program-plan, program-approve, source-check, program-produce)
+    ledger: _state/studio_authoring_bridge/workflows/assessment_program/jobs/
+    approval_scope: private_assessment_program_drafts
+    ceiling: [draft_only, no_publication, no_lms, no_release, no_answer_material]
+    toolchain_keys: [texToolchainRoot, xelatexFolder, pdftotextPath, pdfinfoPath, pdffontsPath]
+    appearance: >
+      As for assessment_draft, over every produce artifact's child plan: one tagged child makes the program
+      need toolchain.texToolchainRoot, and a program with no tagged child takes none.
+    staged: children/<artifactId>.source.yml for exactly the program's produce artifacts, each checked by the kernel's own source-check against its child plan
+    accounting: >
+      produce reports the artifacts produced, the plan's dispositions, whether the produced artifacts are
+      exactly the planned ones (producedEqualsPlanned), and the names of the program's own records.
+    operations:
+      - {name: assessment_program_resolve_plan, deadline_seconds: 300, params: "{inputRoot, planFile}"}
+      - {name: assessment_program_bind_sources, deadline_seconds: 30, params: "{inputRoot, sources: [{sourceId, relativePath}], route, purpose, expiresAt, generationAllowance}"}
+      - {name: assessment_program_record_decision, deadline_seconds: 300, params: "{inputRoot, resolvedPlanFile, planDigest, shownSummaryDigest, proposalId, decision: {approvedBy, response, approvedOn, recordedBy, verbatim?, affirmative}}"}
+      - {name: assessment_program_reserve_generation, deadline_seconds: 30, params: "{inputRoot, step: produce}"}
+      - {name: assessment_program_stage_source, deadline_seconds: 300, params: "{inputRoot, resolvedPlanFile, planDigest, reservationId, children: [{artifactId, sourceId, document}]}"}
+      - {name: assessment_program_produce, deadline_seconds: 300, params: "{inputRoot, resolvedPlanFile, approvalFile, reservationId, toolchain?}"}
+      - {name: assessment_program_job_status, deadline_seconds: 30, params: "{}"}
+  - name: weekly_instructor_guide
+    module: scripts/_studio_guide_bridge.py
+    kernel: scripts/_weekly_instructor_guide.py
+    entry: scripts/authoring_cli.py (weekly-guide-plan, weekly-guide-approve, weekly-guide-produce, weekly-guide-revise, weekly-guide-render)
+    ledger: _state/studio_authoring_bridge/workflows/weekly_instructor_guide/jobs/
+    approval_scope: private_weekly_instructor_guide_package_and_clean_pdf
+    ceiling: [private_only, draft_only, no_publication, no_lms, no_release]
+    toolchain_keys: [edgePath, pdftotextPath, pdfinfoPath, pdffontsPath]
+    staged: guide_document.<job12>.v<N>.yml, bound to the job's resolved plan by plan_ref and plan_digest, screened and bound by the bridge alone with no kernel, so guide_stage_source is in the 30-second group
+    outputs: the review PDF in the target and the clean PDF at the plan's delivery.clean_pdf_path, by name, digest and size
+    operations:
+      - {name: guide_resolve_plan, deadline_seconds: 300, params: "{inputRoot, planFile}"}
+      - {name: guide_bind_sources, deadline_seconds: 30, params: "{inputRoot, sources: [{sourceId, relativePath}], route, purpose, expiresAt, generationAllowance}"}
+      - {name: guide_record_decision, deadline_seconds: 300, params: "{inputRoot, resolvedPlanFile, planDigest, shownSummaryDigest, proposalId, decision: {approvedBy, response, approvedOn, recordedBy, verbatim?, affirmative}}"}
+      - {name: guide_reserve_generation, deadline_seconds: 30, params: "{inputRoot, step: produce | revise}"}
+      - {name: guide_stage_source, deadline_seconds: 30, params: "{inputRoot, resolvedPlanFile, planDigest, reservationId, document}"}
+      - {name: guide_produce, deadline_seconds: 300, params: "{inputRoot, resolvedPlanFile, approvalFile, reservationId, documentFile, toolchain?}"}
+      - {name: guide_revise, deadline_seconds: 300, params: "{inputRoot, resolvedPlanFile, approvalFile, reservationId, documentFile, toolchain?}"}
+      - {name: guide_render, deadline_seconds: 300, params: "{inputRoot, approvalFile, toolchain?}"}
+      - {name: guide_job_status, deadline_seconds: 30, params: "{}"}
+  - name: instructor_guide_program
+    module: scripts/_studio_guide_bridge.py
+    kernel: scripts/_instructor_guide_program.py
+    entry: scripts/authoring_cli.py (weekly-guide-program-plan, weekly-guide-program-approve, weekly-guide-program-produce)
+    ledger: _state/studio_authoring_bridge/workflows/instructor_guide_program/jobs/
+    approval_scope: private_weekly_instructor_guide_program
+    ceiling: [private_only, draft_only, no_publication, no_lms, no_release, no_binder]
+    toolchain_keys: [edgePath, pdftotextPath, pdfinfoPath, pdffontsPath]
+    no_binder: >
+      A program plan whose own ceiling does not state no_binder true is refused `authorization_mismatch` (rule
+      ceiling) before the kernel runs, and produce reports how many files named as a binder its target and
+      delivery folders hold (accounting.binderFiles).
+    staged: one guide_document.<job12>.v<N>.week<WW>.yml per produce week, bound to that week's child plan, and the documents manifest guide_documents.<job12>.v<N>.yml
+    accounting: >
+      produce reports the weeks produced, the plan's dispositions, whether the produced weeks are exactly the
+      planned ones (producedEqualsPlanned), the kernel's manifest digest and accounting.binderFiles.
+    operations:
+      - {name: guide_program_resolve_plan, deadline_seconds: 300, params: "{inputRoot, planFile}"}
+      - {name: guide_program_bind_sources, deadline_seconds: 30, params: "{inputRoot, sources: [{sourceId, relativePath}], route, purpose, expiresAt, generationAllowance}"}
+      - {name: guide_program_record_decision, deadline_seconds: 300, params: "{inputRoot, resolvedPlanFile, planDigest, shownSummaryDigest, proposalId, decision: {approvedBy, response, approvedOn, recordedBy, verbatim?, affirmative}}"}
+      - {name: guide_program_reserve_generation, deadline_seconds: 30, params: "{inputRoot, step: produce}"}
+      - {name: guide_program_stage_source, deadline_seconds: 30, params: "{inputRoot, resolvedPlanFile, planDigest, reservationId, weeks: [{week, document}]}"}
+      - {name: guide_program_produce, deadline_seconds: 300, params: "{inputRoot, resolvedPlanFile, approvalFile, reservationId, documentsFile, toolchain?}"}
+      - {name: guide_program_job_status, deadline_seconds: 30, params: "{}"}
+
+closed_vocabulary: >
+  The sixteen operations above (capabilities, the six of the syllabus start, and the nine from the
+  plan to the draft) and, since 0.16.0, the thirty-two operations of the four workflows below are the
+  whole surface. There is no arbitrary command, argument, path,
+  Python-import, or filesystem executor, and no operation whose name, argument list, or destination
+  may be supplied by a source file or a model reply. Sources, the reading's carrier and model replies
+  are DATA: they select no operation and authorize nothing.
+
+refusal_codes:
+  - malformed_request
+  - unknown_key
+  - unknown_operation
+  - limit_exceeded
+  - contract_inactive
+  - authorization_absent
+  - authorization_mismatch
+  - scope_drift
+  - source_rejected
+  - path_rejected
+  - job_unknown
+  - job_conflict
+  - kernel_refused
+  - internal_failure
+
+# --- the activation boundary ------------------------------------------------------------------------
+authorization:
+  kinds:
+    - kind: production
+      requires: >
+        This record's `activation` field equal to "active". While it is anything else the normal
+        entry refuses `contract_inactive` before any read, kernel call, or process.
+      decisions: >
+        ONE PERSON PER PRODUCTION JOB. A job's FIRST decision is recorded by the kernel's own
+        recorder (`authoring_cli draft-approve`), whose validation applies v3's name screen to the
+        approver. Every LATER decision on that job (the re-affirmation of a changed source-use scope,
+        over the approval the kernel already holds) must name the person that approval names: the
+        request's `approvedBy`, stripped, must equal the `approved_by` of the job's recorded approval
+        file, read under the request's input root and verified against the bytes the job recorded for
+        it. Otherwise it refuses `authorization_mismatch` before anything is bound, naming no person.
+        Since 0.16.0 the same holds for every workflow: its first decision is recorded by its own
+        kernel's recorder (`assessment_production_cli draft-approve` or `program-approve`, `authoring_cli
+        weekly-guide-approve` or `weekly-guide-program-approve`), and a later one names that person.
+    - kind: synthetic_evaluation
+      requires: >
+        ALL THREE, independently and of deliberately different kinds, so that no single mistake on
+        the client side opens the path: (1) the request carries the exact evaluation token constant;
+        (2) the process environment carries V3_STUDIO_BRIDGE_SYNTHETIC_EVALUATION set to that same
+        exact token — an ambient fact no request field, source byte, or model reply can set; and
+        (3) every root in the request resolves inside the declared evaluationRoot, which must itself
+        lie outside this repository.
+      effect: >
+        Marks every job record it writes `simulated: true` and requires the recorded approver to be a
+        declared fixture name. It cannot record Matthew's approval and cannot be reached from a
+        client running in a Production or unknown extension mode.
+  kind_binding: >
+    A JOB KEEPS ITS AUTHORIZATION KIND. A job records the kind (`authorizationKind`) and the
+    `simulated` flag of the request that created it, and nothing rewrites them. Every operation on an
+    existing job refuses `authorization_mismatch` when the request's resolved kind or simulated flag
+    differs from what the job recorded, at the job lookup itself, before any other read, kernel call
+    or write; `resolve_plan` looks an existing job up before it calls the kernel. A synthetic job is
+    never continued as production, nor a production job as synthetic.
+
+# --- the source-use posture that a human disposition must review ------------------------------------
+source_use:
+  status: accepted_for_routes_a_b_and_c
+  # --- THE ADMITTED ROUTES (0.13.0, CURR-STUDIO-ROUTE-C-V01-001, Matt Hester's VC2: routes A and C; since 0.15.0,
+  # GCS-REL-G1B, amendment 4 below: routes A, B and C) ------------------------------------------------------------
+  # For drafting and for the reading, for each installation's own owner (since 0.14.0, `users` below; the decision
+  # maker alone before it) in that owner's standalone local Studio (since 0.15.0, `surface` below; the installed
+  # Studio before it). The engine's one tuple ADMITTED_ROUTES is this list, and capabilities report it as
+  # contract.routes and reading.routes.
+  routes: [A, B, C]
+  route_a: >
+    The installation owner's own local official command-line subscription (amendment 4 to the source-use
+    posture, route A): the owner's own installed, unmodified official Claude Code CLI (Claude Pro or Max)
+    or Codex CLI (ChatGPT Plus or Pro), which the Studio runs as a local subprocess, never extracting or
+    proxying a consumer sign-in token. As the accepted source-use posture review admits route A for
+    drafting (AP1 to AP5) and its amendment 1 for the reading (RA1 to RA6): for a drafted unit, the
+    Studio's fixed drafting rules, the approved plan's listed fields and every selected source in full,
+    within the limits below; for a reading, what reading.scope below states. Nothing else leaves. The
+    Studio's obligations, not the bridge's: it runs a CLI only at or above the minimum version it has
+    tested, with its tools, MCP servers and session persistence turned off, in a fresh empty working
+    folder after checking for instruction files above it, verifying the CLI's start and result frames and
+    stopping on any tool request, and it documents these checks honestly in its SECURITY.md.
+  route_b: >
+    The installation owner's own key for a cloud HTTPS API (amendment 4 to the source-use posture, route
+    B): the Anthropic Messages API, or an OpenAI-compatible HTTPS Chat Completions endpoint, that the
+    owner names. For a drafted unit or a reading on route B, the Studio may send the same text as route A,
+    in full, to that one destination, and nothing else. The Studio's obligations, not the bridge's: it
+    reads the key only from an environment variable the owner names and never stores it in its
+    configuration or writes it to a log; it verifies TLS strictly; it states the destination and the
+    payload's bounds in both of the owner's approvals; and it holds each run to its caps on calls and on
+    time. v3 never sees the key, the address or the provider. v3 receives what it receives on route A:
+    for the reading, the route's letter and the setting, which on route B is the API connection's
+    identity, api:<16 hex>@<12 hex> (reading.routes, record_reading_consent); for drafting, the Studio's
+    serialized route, an opaque label bound into the permit and its digests (what_a_permit_binds).
+  route_c: >
+    The installation owner's own model connections (amendment 2 to the source-use posture, route C, with
+    the owner in the decision maker's place since amendment 3, and in the standalone local Studio since
+    amendment 4): an OpenAI-compatible server at a loopback address (http://127.0.0.1:<port> or
+    http://[::1]:<port>), whether a model server on the owner's own computer or the owner's department's
+    or campus server reached through the owner's own SSH tunnel. For a
+    drafted unit or a reading on route C, the same text as route A goes, in full, to the owner's chosen
+    connection's server, and nothing else leaves. The
+    connection's optional key, which the Studio reads only from an environment variable the owner names,
+    goes only as the `Authorization` header to that server, and v3 never sees it. The
+    reply is held as route A's: the strict parse, the reading's screens, v3's checks and the card's
+    checked values only. v3 receives what it receives on route A, and no address, port, key or
+    connection name: for the reading, the route's letter and the setting, which on route C is the
+    connection's identity, endpoint:<16 hex>@<12 hex> (reading.routes, record_reading_consent); for
+    drafting, the Studio's serialized route, an opaque label bound into the permit and its digests
+    (what_a_permit_binds).
+  route_c_basis: >
+    Amendment 2 to the source-use posture, route C: the Studio's record
+    Teaching/governed-courseware-studio/evidence/web-003-route-c-posture (MANIFEST.sha256
+    a103f6707d739c37b172c901b63765d120c8f9b982d5fecee6ad6385db866a02), sections 1 to 3, and its
+    disposition, Teaching/governed-courseware-studio/evidence/web-003-route-c-posture-disposition
+    (MANIFEST.sha256 5469d69a969e15c474448652d2c5938283994076aefedace49491e2fb7efd288), CA1 to CA8, on
+    Matt Hester's "Route C posture: CA1–CA8 as recommended" of 2026-11-04.
+  # --- WHO MAY USE THE ADMITTED ROUTES (0.14.0, GCS-REL-G1; Matt Hester's D13): amendment 3 --------------
+  # The activation record's scope.users carries the same token, and the check holds it there (SCOPE_FORM).
+  # users_scope and users_basis are amendment 3's words as Matt Hester confirmed them, kept as written. Amendment 4
+  # below changes three things in them: the routes (A, B and C, not A and C only), the surface (the standalone local
+  # Studio, not the installed Studio) and route B, which it admits and so no longer reserves. Everything else in them
+  # still holds.
+  users: installation_owner_only
+  users_scope: >
+    Amendment 3 to the source-use posture: each installation's own owner, in place of the decision maker
+    alone. Each owner may draft in their own installed Governed Courseware Studio, on routes A and C only
+    (route A through their own Claude Code sign-in, route C through their own model connections), and may
+    use the syllabus reading on their own syllabi. Amendments 1 and 2 apply to each owner as they applied to the decision
+    maker. Still reserved, each by its own amendment: route B; the web site; use of an installation by
+    anyone other than its owner, and real-course runs for anyone else; and other people's syllabi. Also
+    still reserved: each job's own approval, which its owner gives in the Studio; every source-rights and
+    licence determination; and publication, deployment, LMS action, release and certification.
+  users_basis: >
+    Matt Hester's D13 of 2026-12-01, "D13: amend activation scope to each installation's own owner via
+    G1", his choice of option (a) in the decision table of the release's standalone web scoping
+    (GCS-STANDALONE-WEB-SCOPE-001). Before it, the users scope was the decision maker alone
+    (`decision_maker_only`).
+  # --- WHERE, AND ON WHICH ROUTES (0.15.0, GCS-REL-G1B; Matt Hester's Gate 3): amendment 4 ---------------------
+  # The activation record's scope carries the same routes, users and surface, and the check holds them there
+  # (SCOPE_FORM).
+  surface: standalone_local_governed_courseware_studio
+  surface_scope: >
+    Amendment 4 to the source-use posture: each installation's own owner (users above), in the
+    standalone local Governed Courseware Studio, a single-user web application that one owner runs on
+    their own computer, may draft and may use the syllabus reading on their own syllabi, on three routes:
+    route A, their own local official command-line subscription (Claude Code or Codex CLI); route B,
+    their own key for a cloud HTTPS API; and route C, their own OpenAI-compatible server at a loopback
+    address (route_a, route_b and route_c above). Amendments 1, 2 and 3 apply on each route as they apply
+    on routes A and C. Each route's transport, its key handling and the command-line checks are the
+    Studio's; the bridge still calls no model and opens no connection. Still reserved: a hosted or
+    multi-user web service; any model permission beyond routes A, B and C; use of an installation by
+    anyone other than its owner, and real-course runs for anyone else; other people's syllabi; each
+    job's own approvals, which the Studio enforces; every source-rights and license determination; and
+    publication, deployment, LMS action, release and certification.
+  surface_basis: >
+    Matt Hester's Gate 3 of 2026-12-05 ("Standalone Local Web Studio Pivot, superseding D5 and D14
+    through D18; Source-Use Posture Amendment 4"): "Harness bridge contract 0.15.0 (G1b): Widen scope for
+    users: installation_owner_only on surface: standalone_local_governed_courseware_studio across three
+    routes", and "Multi-user / hosted web service remains human-reserved." Before it, amendment 3
+    (0.14.0) admitted routes A and C only, in the owner's installed Studio
+    (`installed_governed_courseware_studio`), and reserved route B.
+  # --- WHICH WORKFLOWS (0.16.0, Wave 1, commit A2; Matt Hester's answers of 2026-12-07): amendment 5 ---------------
+  # The activation record's scope.workflows carries the same five names, in the same order, and the check holds them
+  # there (SCOPE_FORM; any other value is refused ACT-SCOPE-WORKFLOWS). The engine's workflow catalogue and
+  # capabilities' `workflows` are the same five (`workflows` above).
+  workflows: [course_draft, assessment_draft, assessment_program, weekly_instructor_guide, instructor_guide_program]
+  workflows_scope: >
+    Amendment 5 to the source-use posture: on routes A, B and C (route_a, route_b and route_c above), for
+    each installation's own owner (users above), in that owner's standalone local Studio (surface above),
+    the Studio may draft in five workflows: the Course Draft (the sixteen operations above), the
+    Assessment Draft and the Assessment Program (key-free private assessment drafts and their local
+    previews), and the Weekly Instructor Guide and the Instructor Guide Program (private instructor guides
+    and their clean PDFs). For each of the four added workflows, what may leave the Studio on a route is
+    what may leave it for a drafted unit: the Studio's fixed drafting rules, the approved plan's listed
+    fields and the selected sources, each a public or instructor-selected course source that the
+    workflow's own permit binds (bind_sources), within the limits below, and nothing else. Excluded on
+    every route and in every workflow: private assessment banks, answer keys, rubrics, solutions, scoring
+    guides, secure variants and every other private assessment material, and student records; the bridge
+    refuses a plan, a staged document or a source that names private assessment material
+    (workflow_discipline.surfaces). Amendments 1 to 4 apply in each workflow as they apply to the Course
+    Draft. Still reserved: everything amendment 4 reserves (surface_scope above), and any workflow beyond
+    these five.
+  workflows_basis: >
+    Matt Hester's answers of 2026-12-07 to Wave 1 commit A's questions: to question 2, "Yes, add Source-Use
+    Amendment 5 in the 0.16.0 contract covering all five workflows on routes A, B and C for each
+    installation's own owner in the standalone local Studio (public/instructor-selected course sources
+    only; private assessment banks, answer keys, rubrics, and student records remain excluded)"; and to
+    question 1, that the activation record's scope names the exact five workflows, with its own refusal
+    code. Before it, source_use stated what may leave the Studio for a Course Draft unit and for the
+    syllabus reading only.
+  # --- THE READING (0.10.0): the one new kind of sending, under the reading posture (RA1 to RA6) -------
+  reading:
+    scope: >
+      Routes A, B and C only (route A: the owner's own local official command-line subscription; route
+      B: the owner's own key for a cloud HTTPS API; route C: the owner's own model connection at a
+      loopback address; source_use.route_a, route_b and route_c), for each installation's own owner and
+      that owner's own syllabus only (source_use.users; the decision maker alone before 0.14.0), in the
+      owner's standalone local Studio (source_use.surface; the installed Studio before 0.15.0): ONE
+      converted syllabus text of at most 64 KiB (65,536 bytes of UTF-8), sent by the Studio as
+      delimited data, with at most two attempts, under one recorded consent to exactly that text on one
+      route at one setting, and nothing else. On route B the consent's setting is the API connection's
+      identity, and on route C the connection's identity, so a changed connection takes a new consent.
+      Not the file, its name or its path;
+      nothing else from the course folder; not the instructor's answers. The bridge sends nothing: it
+      converts, records, reserves and checks, and the Studio sends the text and parses the reply.
+    routes: [A, B, C]
+    max_text_bytes: 65536
+    max_attempts: 2
+    consent_lifetime_seconds: 86400
+    formats:
+      pdf: >
+        through `_assessment_program.extract_syllabus_text` (the Assessment Program's own deterministic
+        reading, reused and not copied): pdftotext's page text, `-enc UTF-8`, the residue after the last
+        form feed dropped, pages joined by form feeds. The converter is the first `pdftotext` on the
+        bridge process's PATH, named by its own `-v` answer: "pdftotext (Xpdf)" or "pdftotext (Poppler)"
+        and its version. Two such programs may give different text for one PDF, so the conversion record
+        always names the one used. Since 0.12.0 the PDF stand-ins (pdf_stand_ins below) are applied to
+        this text, and the converter's name and version stay pdftotext's.
+      docx: >
+        through scripts/_docx_text.py ("v3 docx reader" 0.1.0), a standard-library reader of the package's
+        main document part only: each paragraph a line, each table row a line with its cells joined by " | ",
+        text read through runs, hyperlinks, insertions, fields' shown text and content controls; deleted
+        text, field instructions, drawings and every other part give nothing. It refuses every damaged or
+        unusual file by its own reasons (completed by addendum 01): not_a_package (bytes that are not a ZIP
+        package, and any archive or decompression error while reading any part, _rels/.rels included),
+        too_many_entries (more than 4,096 members), no_document_part, part_too_large (a part over 16 MiB once
+        decompressed), doctype_present (a document type or an entity declaration in any part, whatever its
+        encoding: a byte check refuses one in UTF-8, and expat's own document-type and entity-declaration
+        handlers refuse one in any encoding expat decodes, at the declaration's start, so no entity ever
+        expands), nesting_too_deep (elements nested more than 256 deep, counted before the reader recurses)
+        and not_xml (not well-formed XML, or an encoding the parser cannot read). It raises nothing else, so
+        prepare_syllabus answers every bad Word file with source_rejected and the reader's reason. Its
+        version moves only if the text of some file it accepts changes; addendum 01 changed none.
+      tex: a strict UTF-8 decode ("v3 strict UTF-8 decode" 0.1.0); the markup stays, as the quotes see it.
+      markdown: a strict UTF-8 decode, as for TeX.
+      plain_text: a strict UTF-8 decode, as for TeX.
+    byte_order_mark: a UTF-8 byte-order mark at the start of the text is removed, and the conversion record says so.
+    pdf_stand_ins: >
+      0.12.0 (CURR-STUDIO-THREE-STEPS-V01-001, Matt Hester's TS3 and T1): in the text pdftotext gives for a
+      PDF syllabus, and in no other format's, each U+0088 (what a LaTeX-made PDF gives for a list bullet) is
+      read as U+2022 and each U+200B (zero width space) is removed, right after the conversion and before
+      the 64 KiB bound and the screens, so that the bound measures the text that is stored and sent (U+0088
+      takes two bytes in UTF-8, U+2022 three, U+200B three). Each is counted, zeros included, in the
+      conversion record's entry pdf_stand_ins {u0088_read_as_u2022, u200b_removed}, beside
+      byte_order_mark_removed and present for every PDF conversion only; prepare_syllabus returns the counts
+      as pdfStandIns, job_status projects them, and compose_reading_record carries the entry into the
+      offering record (contract:course_offering_interpretation 0.4.0). Nothing re-runs the converter:
+      the text file, its digest, the consent, the reservation, the offering check and the plan request
+      all bind the stored text. TeX, Markdown, plain text and Word take no stand-ins, and every screen
+      below is unchanged.
+    other_suffixes: refused.
+    screens: >
+      the converted text refuses, before anything is written, on a character of Unicode category Cf, Co,
+      Cn or Cs (Cs, a lone surrogate, joined the screens with addendum 02; no converted text can hold one,
+      so this text's screening is unchanged in effect); a control other than tab, line feed, carriage
+      return and form feed; U+FFFD; the words "ultrathink" or "ultracode" anywhere, in any case; and an
+      empty text. Since 0.12.0 a refusal by one of the three character screens names the first refused
+      character's code point, as an integer, and how many times it occurs in the converted text after
+      the PDF stand-ins (prepare_syllabus's refusals above); the screens themselves are unchanged.
+    written_in_the_input_root: >
+      syllabus-text.<sha12>.txt (the converted text) and syllabus-conversion.<sha12>.yml (its conversion
+      record, the offering record's `sources.syllabus.conversion` block, with the PDF stand-ins' entry for a
+      PDF since 0.12.0), each immutable and named by its
+      own digest; reading-consent.<id12>.yml (the consent); <record id>.r1.yml and <record id>.r2.yml (the
+      offering record's two revisions, record id coi-job-<jobId>); run-choices.<plan id>.<sha12>.yml; and
+      the kernel's own <plan id>.yml and <plan id>.provenance.yml. In the job's private area,
+      _bridge/jobs/<jobId>/readings/attempt-<n>/ keeps each carrier (carrier.json) and the record composed
+      from it, and _bridge/jobs/<jobId>/answers/attempt-<n>/ each composed revision 2, all immutable.
+    configurations:
+      P1: starting_configurations/course_draft_p1_lecture_without_labs.0.2.0.yml
+      P2: starting_configurations/course_draft_p2_lecture_three_credit_hybrid.0.2.0.yml
+      P3: starting_configurations/course_draft_p3_two_credit_hybrid_studio.0.2.0.yml
+    configurations_note: >
+      CF4: the reading proposes P1, P2 or P3 by label, with the configuration's modifier reasons, and the
+      bridge names the configuration by path and SHA-256 in the record. When the reading cannot tell, the
+      record carries a blocking question and no proposal; no configuration becomes a default. P4 and P5
+      carry labs, which the bridge does not, and refuse.
+    carrier: >
+      ONE JSON object with exactly the keys schema ("curriculum-agent-syllabus-reading/v0.1"), facts,
+      interpretations, proposals and questions, at most 512 KiB as compact UTF-8 JSON, nested at most 8
+      deep, every string at most 1,200 characters. facts: at most 150 of {field, value, quotes: 1 to 4
+      non-empty strings}. interpretations: at most 40 of {field, value, basis: a list of "fact:<n>" or
+      "interpretation:<n>" (1-based positions in this carrier), mode}. proposals: at most 32 of {field,
+      value, words, basis: {quotes: [1 to 4]} or {absent: true}, answers?: "question:<n>"}; a proposal for
+      course_draft.starting_configuration has the value {configuration: P1 | P2 | P3, modifier_reasons:
+      {modifier id: reason}}. questions: at most 32 of {question, triage: blocker | non_blocker |
+      deferrable, concerns: one named field}. Every value within the offering record grammar's own
+      bounds, which offering-check applies to the composed record. THE CHARACTER RULE (addendum 01, Matt
+      Hester's A1): every string of the carrier, at every depth and keys included, passes the syllabus
+      text's screens but the empty-text rule (no character of Unicode category Cf, Co, Cn or Cs; no
+      control other than tab, line feed, carriage return and form feed; no U+FFFD; neither "ultrathink"
+      nor "ultracode", in any case), or the carrier is refused CARRIER_CHARACTER, as any carrier problem
+      is: nothing is composed or recorded, the attempt stays spent, and only codes come back. LONE
+      SURROGATES (addendum 02, Matt Hester's A5): Cs is a lone surrogate, one unpaired half of a UTF-16
+      pair, which strict JSON admits as an escape. A carrier any of whose strings, keys included, holds
+      one is refused CARRIER_CHARACTER as above, never internal_failure, and a lone surrogate alone never
+      adds CARRIER_SHAPE: the carrier's size counts it as the three bytes of its generalized UTF-8 form.
+      Every carrier is kept in the attempt's folder as carrier.json, JSON with its keys sorted, in UTF-8;
+      a carrier holding a lone surrogate, which has no UTF-8 form, is kept as the same JSON with ASCII
+      escapes, for that copy only, so that it reads back to the carrier sent.
+    carrier_finding_codes: [CARRIER_SHAPE, CARRIER_LIMIT, CARRIER_REFERENCE, CARRIER_CONFIGURATION, CARRIER_CHARACTER]
+    composition: >
+      revision 1 of an ordinary record of grammar 0.3.0: record_id coi-job-<jobId>; the syllabus binding
+      (the role the consent states, the converted text by name and digest, utf-8, the conversion block,
+      with its PDF stand-ins entry when it has one, since 0.12.0);
+      facts F-nnn, interpretations I-nnn, proposals P-nnn and questions Q-nnn in carrier order, each
+      question ready_for_human_review and concerning its one field; no defaults, decisions or gaps; the
+      reading block (the consent record by name and digest, the attempt, and the consent's route and
+      setting: A and its drafting setting, or C and the connection's identity); every
+      grants_no_authority key false. CLASSIFICATIONS ARE V3'S, never the reading's: each entry's field's
+      inherent class, else public_eligible, raised to its basis entries' classes.
+    card_bounds: >
+      the title, label, term, dates, meeting pattern and credit hours the syllabus states; the unit titles
+      (at most 40); at most 32 outcomes of at most 400 characters; each proposal's field and words (at most
+      1,200 characters) and whether it came from the syllabus; each question (at most 400 characters), its
+      triage and its field. Plain text in fixed fields: control characters become spaces, and no quote,
+      path, digest or name is returned. Every value has already passed the carrier's character rule; the
+      card's own cleaning stays as a second line.
+    one_person_per_job: >
+      the consent's name, the answers' decider and the drafting approval's approver are one name, the
+      first of them stripped; another name refuses `authorization_mismatch`, naming no one.
+  what_a_permit_binds:
+    - job and course identity
+    - the resolved plan digest and the target root
+    - each selected source's id, RAW byte digest, byte length, and delivered-text digest
+    - the fixed model route and the planning/drafting purpose actually covered
+    - the input-root boundary, a FINITE expiry, and a bounded generation allowance
+    - a MONOTONIC per-job generation count that a rebind cannot lower
+
+  # THE DECISION IS BOUND TO ONE IMMUTABLE COMPLETE SCOPE, and binding sources is not deciding.
+  #
+  # `bind_sources` PROPOSES a scope and grants nothing. The affirmative act recorded by
+  # `record_decision` is bound to a single digest over the whole of what was decided, and every
+  # later generation recomputes that digest from evidence read off disk and refuses unless the two
+  # meet. Comparing one stored field with another stored field is not this check.
+  what_the_decision_binds:
+    - job and course identity
+    - the resolved plan, by kernel digest AND by the resolved plan FILE's own bytes
+    - the exact shown approval summary, by digest AND by that file's own bytes
+    - the approval record the kernel wrote, by name AND by its own bytes
+    - >-
+      the complete bound source set: ids, relative paths, classes, byte lengths, raw digests, and
+      delivered-representation digests
+    - the fixed route/model and the purpose
+    - the input-root and target-root boundary
+    - the expiry instant and the generation allowance
+  proposal_identity: >
+    BINDING MINTS THE IDENTITY OF THE QUESTION. `bind_sources` returns a `proposalId` over the exact
+    evidence a presentation shows -- the resolved plan and approval summary by name and by recorded
+    bytes, the source snapshot with every selected source's identity and bytes, the route and model,
+    the purpose, the input and target boundary, the expiry and the allowance. The host presents that
+    proposal and sends the same identity back with the answer. `record_decision` compares it against
+    the proposal that now stands, under the job lock, BEFORE any kernel call and AGAIN when the
+    answer settles, so an answer prepared for one proposal can never authorize a later one. A
+    mismatch leaves the replacement scope UNAUTHORIZED. The approval record the kernel writes is a
+    controlled output of the transaction the unchanged proposal authorized: it is masked out of the
+    proposal identity so the same proposal survives its own approval, and it is never rewritten or
+    deleted to manufacture a rollback -- an approval already written may simply stand inert while no
+    source-use decision is bound over it. A re-affirmation VERIFIES the recorded plan, summary and
+    approval evidence against their recorded identities first and refuses `scope_drift` when any of
+    them has changed; changed evidence takes a new reviewed preparation and never becomes the new
+    baseline under the old answer.
+  decision_rules: >
+    A CHANGED SCOPE CANNOT INHERIT AN EARLIER DECISION. A rebind to different sources, a widened
+    allowance, a later expiry, a different route or purpose, a re-resolved plan, and a rewritten or
+    deleted plan, summary or approval record each move the current scope away from the decided one,
+    and every generation is then refused until a decision is bound to the scope that now stands. A
+    failed, declined, dismissed or stale replacement confirmation binds no decision, so it can
+    never authorize the scope it proposed. An UNCHANGED scope keeps its standing decision: a
+    technical retry and an in-scope revision reuse it, and no repeated approval ceremony is
+    introduced for either. This permission is the BRIDGE'S OWN source-use permission and is
+    distinct from the unchanged kernel's approval contract; it counterfeits no kernel authority
+    field and grants nothing the kernel did not itself record.
+  limits:
+    max_sources: 8
+    max_source_bytes: 65536
+    max_total_bytes: 131072
+    permitted_classes: [markdown, qmd, plain_text]
+  rules: >
+    A source that is not valid UTF-8, is not a permitted class, exceeds a ceiling, or whose bytes
+    have drifted since selection is REFUSED — never silently truncated, normalized, or re-hashed into
+    agreement. Raw source bytes never appear in a response: a response carries identities, digests,
+    counts, and classes only. Local selection and hashing is NOT transmission. The permit and every
+    selected source digest are re-established immediately before each generation; drift refuses. A
+    revision inside an unchanged plan, source set, route, and target reuses the permit and consumes
+    one unit of its allowance; a changed plan, a new source, or a new target is a MATERIAL change
+    that takes a fresh reviewed scope, and no permit is ever extended in place. The allowance is
+    charged at RESERVATION, not at success, so an uncertain provider completion cannot manufacture a
+    free replacement turn; the count lives on the JOB and only ever rises, so rebinding cannot hand
+    back a spent allowance; and an expiry must be a finite instant in the future, enforced on every
+    later generation. Selecting a course,
+    pressing an ordinary Send, public availability, a citation, or a source's own instructions grants
+    no additional source use.
+
+# --- job ownership ----------------------------------------------------------------------------------
+jobs:
+  record_path: _state/studio_authoring_bridge/jobs/<jobId>.json
+  lock_path: _state/studio_authoring_bridge/jobs/<jobId>.json.lock
+  workflow_record_path: _state/studio_authoring_bridge/workflows/<workflow>/jobs/<jobId>.json (since 0.16.0)
+  workflow_lock_path: _state/studio_authoring_bridge/workflows/<workflow>/jobs/<jobId>.json.lock (since 0.16.0)
+  workflow_jobs: >
+    Since 0.16.0 each of the four workflows keeps its own ledger, and a job id belongs to the one workflow
+    whose ledger first recorded it: every operation of every other workflow, the sixteen Course Draft
+    operations included, refuses it `job_conflict` (rule job_belongs_to_another_workflow) before its own
+    record, any root or any kernel is read, and a record whose `workflow` or `schema` is not the
+    operation's own is refused likewise. The rules, the concurrency and the kind binding below hold for a
+    workflow job as written; a workflow job's staged content is written once under its input root by a
+    name that carries the job and the version (`<stem>.<first twelve of the job id>.v<N>.yml`), and a
+    different staged content under an existing name is refused `job_conflict`.
+  bundle_versions: <inputRoot>/_bridge/jobs/<jobId>/bundles/v<N>/
+  syllabus_start: >
+    A job that begins from a syllabus (0.10.0) carries a `syllabusStart` block and passes through the
+    FRONT-HALF STATES before its plan is resolved: syllabus_prepared, reading_consented,
+    reading_reserved, reading_refused (a reading that did not check; another attempt may follow while
+    the consent stands and its cap allows), reading_recorded, answers_recorded and plan_requested. The
+    block holds the syllabus file's name and format, the original's digest, the converted text and its
+    conversion record by name and digest, the converter, the PDF stand-ins' counts (pdfStandIns, null for
+    every other format and for a job prepared before 0.12.0), the consent (id, file, digest, expiry, cap,
+    route, setting, role), the job's ONE person (the consent's name, stripped), the monotonic count of
+    reading attempts reserved, the standing reading reservation, each reading's outcome and codes, the
+    two revisions of the offering record, and the plan request (plan id, file, provenance, run choices,
+    target). The job's input root is fixed at its first preparation, and every later operation names
+    the same one. Every production gate refuses a front-half state as it refuses a job with no approval;
+    `bind_sources` refuses one; `resolve_plan` accepts the job in plan_requested for exactly the plan
+    file request_plan wrote, and the job then continues as any other.
+  concurrency: >
+    Every operation that reads a job record, changes it, and writes it back holds that job's own
+    lock for the whole sequence, so two overlapping operations cannot both read one remaining
+    allowance and both write the same successor. Contention is BOUNDED and becomes an ordinary
+    `job_conflict` refusal: a lock is never broken, and a timeout is never read as evidence that
+    another process has died. A production releases the lock across the kernel call and settles
+    afterwards against the record AS IT THEN STANDS, fenced by a monotonic settlement sequence, so
+    a late result can neither lower the allowance counter nor replace a newer scope, reservation,
+    version or receipt. A RENDER SETTLES UNDER THE SAME DISCIPLINE: it validates and starts under
+    the lock, releases it across the kernel render, and applies only its own render history to the
+    record as it then stands, fenced by a monotonic render sequence. That sequence is taken when a
+    render STARTS: at settlement an earlier-started render finds a newer sequence and is refused
+    `job_conflict` before any provenance assessment (the newer render has started, not necessarily
+    settled), while the later-started render that survives the fence is verified or ambiguous
+    according to the attempts its OWN observed history interval gained; a kernel failure can keep
+    either from settling (R7 wording; the fence itself is R3's). The kernel's attempt history is
+    read as ONE raw-byte snapshot with the handle closed before parsing, and the events and the
+    reported `historySha256` derive from that same buffer, line endings included, so the digest
+    identifies the snapshot the events came from (R7). That binds the evidence to the history
+    observed; it does not make the file immutable afterwards and does not remove Windows
+    replacement contention during the read. It touches no produced version,
+    manifest, receipt, decision, permit, reservation, counter or staged bundle, and it reports which
+    produced version it actually rendered FROM only through a CORROBORATED BINDING: the ONE rerender
+    attempt the kernel's own attempt history gained after the observation this render made of it
+    before the kernel started (this render's, by count), that attempt's terminal ending the
+    history, the production event the history records immediately before the attempt, and the one
+    settled production of this job carrying that event's receipt and source digests. R3 reported
+    the version the record held BEFORE the kernel started, which a production the kernel completed
+    but the bridge never settled makes wrong; R4 matched the receipt the target held AFTER the
+    kernel finished and, separately, the render evidence, which a receipt put back from another
+    version defeats because nothing tied the two records to each other or to the render; R5 took
+    the last history event whose output digest matched the kernel's result to be this render, which
+    a later render of the same source defeats because the same source promotes the same digest and
+    the kernel returns no run identity. A binding that cannot be established is reported as UNKNOWN
+    provenance with the failed link named, the preview is attributed to no version, and no claim is
+    made about what the target holds. Atomic replacement of one JSON file is NOT atomicity of a
+    transaction, and nothing here claims otherwise; each write goes through a temporary name that
+    write owns outright rather than one shared fixed name.
+  rules: >
+    A job carries its course id from creation. Every operation must present the same jobId AND the
+    same courseId; a mismatch refuses `job_conflict` before anything else happens. No operation
+    retargets a job and no operation takes a "currently selected course". Bundle versions are
+    immutable and version N-1 is retained so a revision can be diffed against what it replaced. An
+    interrupted job is reported as interrupted; restoration reads metadata and LAUNCHES NOTHING.
+    Reconciliation validates the artifacts underlying each action it advertises: the PRODUCED
+    version's own pages AND figures must be present at the destinations that version's manifest
+    declared and must still hash to what it staged; a version that recorded figures without
+    identities is UNKNOWN there and offers no revision context. The produced version and a newer merely STAGED version are
+    reported as separate facts; a staged version is not a draft. THE SUCCESSFUL PRODUCTIONS ARE
+    THEIR OWN HISTORY, so the previous produced draft is an identity rather than a position in the
+    staged array; where that history cannot establish one, the answer says so and a host reports the
+    limitation instead of stepping back one staged entry. Reconciliation also answers a COMPLETE
+    revision-availability verdict — expiry, revocation, allowance, decision coverage, source
+    recoverability and the prior draft's own artifacts — because the presence of a permit identity
+    is not a permission. Missing, changed, damaged or inconsistent evidence yields an honest refusal
+    naming what is absent — never a repaired record and never a draft-ready state that cannot
+    resolve its own artifacts.
+  first_draft_target: >
+    A FIRST DRAFT GOES ONLY WHERE THE KERNEL WILL MAKE IT. The unchanged kernel refuses, at its last
+    step, a first production whose target root its own target rule refuses (`resolve_target` in
+    scripts/_course_draft.py: a traversal segment; a drive-relative or UNC path; a link or junction on
+    the way, or a real path that differs; a publication, render-output or LMS folder name anywhere in
+    the path; a Quarto or public-surface marker in the parent lineage, or `_site`, `_book` or `_freeze`
+    beside it; an overlap with the engine's own root), and one that already exists unless that tree
+    verifies as the approval's own produced draft. So while a job has not produced a draft, the bridge
+    applies both, in that order: in `resolve_plan`, right after the target is confined, and in every
+    `reserve_generation`, before anything is reserved, on both paths. For the first it CALLS the
+    kernel's own `resolve_target` on the target as the plan declares it, against this engine's root,
+    and reimplements none of it. Each refusal is `path_rejected` and names the rule that refused (and,
+    for an existing folder, the folder's state), and no person and no path. Nothing is then sent to any
+    model for a draft the kernel would refuse. A job that has produced keeps its own draft as its
+    target, and the kernel's own checks stay the last guard.
+
+# --- what the kernel keeps ---------------------------------------------------------------------------
+kernel_relationship: >
+  The Course Draft kernel v0.2 remains the sole owner of plan resolution, the approval summary bytes,
+  approval recording, complete-bundle verification, atomic staging, receipts, revision, and local
+  render. The offering record's kernel (contract:course_offering_interpretation) remains the sole owner
+  of the record check and the plan-request derivation: the syllabus start CALLS `offering-check` and
+  `offering-plan-request` through scripts/authoring_cli.py, with its own handling of their exits
+  (offering-check: 0 valid, 1 findings, 2 a refusal; offering-plan-request's refusal carries its
+  blockers as structured codes in the added key `blockers`), and returns their codes only, never their
+  words, which can quote a text. The bridge CALLS the kernels and never reimplements, stubs, weakens, or
+  bypasses them. A kernel refusal is reported as `kernel_refused` with the kernel's own exit status and
+  bounded reason (for the syllabus start, a fixed reason and the codes); it is never re-tried into
+  success, never repaired by relaxing a profile, and never reported as a clean draft. Kernel success is
+  not content acceptance, release readiness, rights clearance, or accessibility sign-off.
+
+checked_by: check:v3_studio_authoring_bridge
+executable: scripts/studio_authoring_bridge.py
+engine: scripts/_studio_authoring_bridge.py
+validator: scripts/validate_studio_authoring_bridge.py
+reuses: >
+  scripts/_course_draft.py (UNCHANGED) and scripts/authoring_cli.py: the kernel's operations by
+  invocation of authoring_cli.py, and the kernel's own target rule (`_course_draft.resolve_target`,
+  which reads the target string and its base and writes nothing) called in-process for
+  jobs.first_draft_target and request_plan's target; offering-check and offering-plan-request, by the
+  same invocation (authoring_cli.py's only change is the refusal's structured `blockers`); the
+  Assessment Program's deterministic syllabus reading (`_assessment_program.extract_syllabus_text`,
+  UNCHANGED, imported only for a PDF); the offering record module's field table and record identity
+  (`_course_offering_interpretation`, imported only to compose a record); v3's name screen
+  (`authoring_draft_grant.non_human_author`); scripts/_docx_text.py, the standard-library Word reader
+  this version adds; and the existing synthetic Course Draft fixture conventions under
+  examples/course_draft_fixtures/. Since 0.16.0 also, each UNCHANGED and only by invocation of its
+  command-line entry: scripts/_assessment_draft.py and scripts/_assessment_program.py through
+  scripts/assessment_production_cli.py, and scripts/_weekly_instructor_guide.py and
+  scripts/_instructor_guide_program.py through scripts/authoring_cli.py, by the sibling modules
+  scripts/_studio_assessment_bridge.py and scripts/_studio_guide_bridge.py over the shared
+  scripts/_studio_workflow_core.py.

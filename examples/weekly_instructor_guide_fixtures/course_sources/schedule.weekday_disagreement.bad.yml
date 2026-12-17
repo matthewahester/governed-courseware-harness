@@ -1,0 +1,65 @@
+# SYNTHETIC BAD fixture - ONE declared defect over the clean record;
+# expect_error_contains names WHICH defect this fixture proves.
+schema_type: course_schedule
+course_label: STAT 20100
+term: Fall 2099
+course_version: course-version-2099
+offering: '02'
+weeks:
+- week: 4
+  start_date: '2099-09-14'
+  end_date: '2099-09-18'
+  meetings:
+  - label: Monday
+    weekday: monday
+    date: '2099-09-14'
+    slot: morning block
+    time: 9:05-9:55 AM
+  - label: Wednesday
+    weekday: wednesday
+    date: '2099-09-16'
+    slot: morning block
+    time: 9:05-9:55 AM
+  - label: Friday
+    weekday: friday
+    date: '2099-09-18'
+    slot: morning block
+    time: 9:05-9:55 AM
+- week: 5
+  start_date: '2099-09-21'
+  end_date: '2099-09-25'
+  meetings:
+  - label: Monday
+    weekday: tuesday
+    date: '2099-09-21'
+    slot: morning block
+    time: 9:05-9:55 AM
+  - label: Wednesday
+    weekday: wednesday
+    date: '2099-09-23'
+    slot: morning block
+    time: 9:05-9:55 AM
+  - label: Friday
+    weekday: friday
+    date: '2099-09-25'
+    slot: morning block
+    time: 9:05-9:55 AM
+- week: 6
+  start_date: '2099-09-28'
+  end_date: '2099-10-02'
+  meetings:
+  - label: Monday
+    weekday: monday
+    date: '2099-09-28'
+    slot: morning block
+    time: 9:05-9:55 AM
+  - label: Wednesday
+    weekday: wednesday
+    date: '2099-09-30'
+    slot: morning block
+    time: 9:05-9:55 AM
+  no_class:
+  - weekday: friday
+    date: '2099-10-02'
+    reason: reading day - no class
+expect_error_contains: but it is not

@@ -1,0 +1,30 @@
+id: check:ap_operation_grant
+kind: check
+version: 0.1.0
+title: AP operation grant (per-operation named grant; under the ceiling; never fabricated)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/verification/ap_operation_grant.yml
+executable: scripts/check_ap_operation_grant.py
+provenance:
+  v2_source: curriculum-agent-v2/runbooks/assessment/assessment_production_private.yml (per-operation authorization) + docs/35-37
+  disposition: port_with_rewrite
+summary: >
+  Read-only check of the per-OPERATION authorization model: verification execution, keying, and rubric/scoring
+  authoring EACH require an explicit named operation grant (contract:ap_operation_grant) matching the
+  operation. The grant sits UNDER the existing produce_private ceiling (never raising authorization, adding no
+  new ladder) and is human-granted — state, profiles, records, and prior outputs may NOT fabricate it. It does
+  NOT re-decide private-content read (read != write is check:ap_access_grant, the same shared core).
+severity_model:
+  block:                                # ERROR — gates the run
+    - a verification/keying/rubric operation performed WITHOUT its matching named grant
+    - a grant fabricated by state / records / profiles / prior outputs (granted_by/source is not a human)
+    - a grant or run authorization raised above the produce_private ceiling
+    - state / a prior output carrying an authorization / operation-grant token
+  never_automated:
+    - granting/revoking an operation; the correctness sign-off; rubric acceptance; release
+limitations: >
+  Authorization-substrate evidence, not authority. It scopes named operations; it grants nothing and produces
+  nothing. It adds no new authorization ladder.

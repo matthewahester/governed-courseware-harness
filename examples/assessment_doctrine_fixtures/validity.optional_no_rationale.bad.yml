@@ -1,0 +1,27 @@
+assessment_validity:
+  mode: optional
+bad_for:
+- ap_assessment_validity
+expect_error_contains: requires a substantive
+members:
+- card_ref: hw1
+  delivery:
+    delivery_mode: take_home
+    response_medium: typed_prose
+  item_sufficiency:
+  - domain: whole_line
+    governing_operator_or_equation: L{f}
+    item: 1
+    requested_outputs:
+    - closed_form
+    supplied_data_parameters:
+    - a
+    - b
+rendered_semantic_review:
+  covers_produced:
+  - hw1
+  review_id: rr1
+  reviews:
+  - artifact_ref: hw1
+    evidence_note: Inspected rendered prompt+figure; consistent.
+schema_type: ap_validity

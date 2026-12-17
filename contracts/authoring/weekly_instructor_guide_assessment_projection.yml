@@ -1,0 +1,218 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (shape + obligations).
+# Originated as a CANDIDATE record of the Weekly Instructor Guide kernel v0.1 (operating-session
+# proposal, mission CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-001). VERSIONED to 0.2.0 under mission
+# CURR-ASSESSMENT-GUIDE-METADATA-V01-001 (2026-09-12): the record grammar now carries its own
+# version, grammar 0.1.0 is preserved exactly (including its synthetic-only fail-closed gate), and
+# the export grammar is the Assessment Production-owned PLANNING EXPORT. CORRECTED to 0.3.0 under
+# CURR-ASSESSMENT-GUIDE-METADATA-V01-002 (2026-09-12): the export grammar is record_version
+# "0.3.0" (a required execution_scope on the record and a required source-declared setting on
+# every entry; the never-integrated candidate literal "0.2.0" is refused by name), and this
+# contract now states the EXECUTION-SCOPE admission rule and the seam activation corroboration the
+# kernel applies before it admits any export. Nothing here is accepted.
+id: contract:weekly_instructor_guide_assessment_projection
+kind: artifact_contract
+version: 0.3.0
+title: Weekly Instructor Guide assessment metadata projection (closed, byte-bound input artifact; two grammars)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Operating-session proposal, mission CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-001 (2026-08-21).
+    The bind-do-not-absorb discipline is OPERATING_RULES.md section 7 and policy:instructor_guide's
+    closed-projection doctrine, restated for a projection that is consumed as an input ARTIFACT rather
+    than read out of any private manifest.
+summary: >
+  The ONE closed channel through which Assessment Program planning metadata may reach a Weekly
+  Instructor Guide plan: a small, byte-bound artifact carrying only non-secure planning metadata for
+  one course version and one week — opaque assessment identity, public label and family, placement
+  relative to the course schedule, public learning targets, non-answer-bearing preparation needs,
+  declared public resource conditions, and projection status and provenance. The kernel consumes this
+  artifact as an input bound by path and digest into the plan; it NEVER opens an Assessment Program
+  package, child draft, private manifest, or companion package, so there is nothing for a widened
+  field to read.
+what_it_does_not_do: >
+  It carries no assessment content of any kind and creates no access to any. It cannot name a private
+  path, a companion member, a point value, a due date, a score, an item, an answer, a hint, a
+  solution, a rubric, a security instruction, an internal workflow note, or any LMS or student datum.
+  A field outside the closed grammar refuses — the grammar is closed, never extended by an instance.
+record_grammars: >
+  A record DECLARES its grammar through the optional `record_version` key. A record without it is a
+  grammar 0.1.0 record — every historical projection — and validates EXACTLY as before: the field
+  sets below, the closed provenance triple, and the synthetic-only fail-closed authority gate,
+  which this versioning does NOT widen. A record carrying record_version "0.3.0" is a PLANNING
+  EXPORT produced by Assessment Production (contract:assessment_program_guide_planning_export)
+  and validates under the grammar in `grammar_0_3_0` below. The V01-001 candidate literal "0.2.0"
+  (no execution scope, no setting) was never integrated and is WITHDRAWN: a record declaring it
+  refuses by name. Any other value refuses; a version the checker does not know is never read as
+  the nearest one. One checker dispatches both live grammars.
+grammar_0_3_0: >
+  Record fields: schema_type, record_version, projection_id, course_label, term, week (the
+  TEACHING week as the guide's canonical calendar numbers it), status, authority (the closed
+  literal assessment_program_planning_export — the ONLY authority admitted on an export record;
+  synthetic_fixture_only refuses here exactly as the export literal refuses on 0.1.0),
+  execution_scope (ordinary | synthetic_evaluation — which entry point produced the record; see
+  execution_scope_admission), produced_on, provenance, entries. Provenance is exactly
+  {produced_by, method (the closed literal assessment_program_planning_export), source_scope,
+  program_plan_digest (the canonical SHA-256 of the resolved program plan), program_approval_id
+  (the recorded approval binding that digest), schedule_sha256 (the exact calendar bytes the
+  placement was resolved against), exporter_version} — the minimum a verifier needs to re-derive
+  the export from its sources; a digest and an identifier locate no private material. Entry
+  fields: assessment_ref (the program's artifact id, opaque), public_label, family (exit_ticket |
+  quiz | exam | homework | worksheet | project — the six words the program's document families
+  map onto; review and final are never emitted), week, meeting_hint, sequence,
+  planned_duration_minutes (REQUIRED; an integer 5..600; the PLANNED length the approved program
+  declared, never a measured one), and setting (REQUIRED; in_class | out_of_class | undeclared —
+  the setting the program plan's family DECLARED with its own syllabus quote, or explicitly
+  undeclared; NEVER inferred from a date, a meeting, a family word, or a title — see
+  setting_governs_class_time). The three 0.1.0 free-text list fields — public_learning_targets,
+  preparation_needs, resource_conditions — are FORBIDDEN on an export entry, so an export can
+  never grow prose. Every string value passes the same screens as grammar 0.1.0. The word
+  "planned" in the field name, this contract, and the guide's displayed wording carry the
+  meaning: no field states that an assessment PDF exists or that a timing was measured, and no
+  production or workflow state is carried (the earlier workflow_status removal stands for both
+  grammars).
+execution_scope_admission: >
+  The two admission sets are DISJOINT, and the rule is stated once
+  (check_weekly_instructor_guide_assessment_projection.admitted_scope_problem) for the kernel and
+  the checks. The kernel's ORDINARY path — every CLI-reachable plan, approve, produce, revise, and
+  rerender, and the Instructor Guide Program's child resolution — admits ONLY an `ordinary`
+  export, and only while the producer seam is ACTIVE: the producer contract declares
+  `lifecycle: active` AND names, under decisions/assessment_production/, a recorded owner
+  activation (schema integration_seam_activation) that pins the contract's and its check's
+  current bytes by SHA-256 (seam_activation_problems). Matt Hester recorded that decision on
+  2026-09-23 (decisions/assessment_production/assessment_program_guide_planning_export_activation
+  .2026-09-23.yml), so the ordinary path now admits an ordinary export; wherever the seam does
+  not corroborate (a changed lifecycle, a missing or drifted record) every export still refuses
+  on the ordinary path with INACTIVE SEAM. Activation admits a capability, not a course: each
+  real plan that binds an export is its own operator run and approval.
+  The kernel's in-process SYNTHETIC EVALUATION seam (a keyword no CLI passes) admits ONLY a
+  `synthetic_evaluation` export — the record the producer's synthetic path writes from a program
+  whose bound syllabus status is the one the ordinary program surface refuses — so a synthetic
+  evaluation export never feeds an ordinary guide and an ordinary export never enters the seam,
+  before or after activation. Grammar 0.1.0 carries no execution scope and is not judged by this
+  rule.
+required_fields:
+  - schema_type              # weekly_instructor_guide_assessment_projection
+  - projection_id            # wigproj-<slug>; opaque; lowercase [a-z0-9.-]
+  - course_label             # the public course label (identity only)
+  - term                     # the public term label
+  - week                     # integer placement relative to the course schedule
+  - status                   # available | not_applicable (a week with no assessment declares not_applicable)
+  - authority                # the closed literal synthetic_fixture_only — see synthetic_only_fail_closed
+  - produced_on              # date the projection was produced
+  - provenance               # closed: {produced_by, method, source_scope} — see provenance_is_closed
+  - entries                  # closed entry list; REQUIRED non-empty iff status is available; MUST be [] iff not_applicable
+entry_fields:
+  - assessment_ref           # opaque assessment identity; ^[a-z0-9][a-z0-9-]{1,60}$; an identifier, never content or a path
+  - public_label             # short public label (for example "Quiz 2")
+  - family                   # closed public family word: exit_ticket | quiz | exam | homework | worksheet | project | review | final
+  - week                     # integer; must equal the record's week
+  - meeting_hint             # OPTIONAL: schedule placement hint — a lowercase weekday word, or "unscheduled"
+  - sequence                 # OPTIONAL: integer order among the week's assessments
+  - public_learning_targets  # list of short public statements of what the assessment is for
+  - preparation_needs        # list of short NON-ANSWER-BEARING preparation statements
+  - resource_conditions      # list of declared public resource conditions (for example "calculator allowed")
+                             # NOTE (corrective V01-002): the earlier draft's workflow_status was an
+                             # Assessment Program internal production-state field; it was REMOVED and
+                             # may not return in any spelling
+provenance_is_closed: >
+  provenance is exactly {produced_by, method, source_scope}. produced_by names the producing human or
+  interface in plain words; method is the closed literal declared_public_planning_metadata; and
+  source_scope is a plain-language statement of scope that, like every string in this record, may not
+  carry a path, an identifier of a private record, or any machine vocabulary. Provenance says WHO
+  stands behind the projection, never WHERE private material lives.
+synthetic_only_fail_closed: >
+  A grammar 0.1.0 available projection is admitted ONLY when it declares authority:
+  synthetic_fixture_only — the explicit synthetic-fixture context of the original candidate. That
+  gate is unchanged by versioning: a 0.1.0 record wearing any other authority, including the
+  planning-export literal, FAILS CLOSED at the record and again at the kernel. A grammar 0.3.0
+  export is admitted only under its own literal, only through execution_scope_admission, and the
+  kernel additionally requires its provenance.schedule_sha256 to EQUAL the calendar the plan
+  binds (a stale or substituted calendar refuses). An honestly unavailable projection is representable when the plan says the metadata is
+  nonessential; otherwise the operation holds rather than inventing content. BYTE BINDING
+  ESTABLISHES IMMUTABILITY of what was bound — it does not establish source authority; for an
+  export, source authority rests with the producer's own verification and re-derivation check
+  (check:assessment_program_guide_planning_export), which the guide never performs because it
+  never opens the program.
+mechanical_bindings: >
+  The kernel additionally verifies, mechanically: exact course_label and term equality with the
+  plan; exact week equality; every projected family maps to an official-syllabus
+  assessment_inventory fact's declared family (the projection can neither add nor remove an
+  assessment); a meeting_hint is explicitly unscheduled or matches a real meeting weekday in the
+  authoritative schedule week; meeting-scoped USE of an entry in a guide agrees with that hint;
+  and sequences, where declared, are declared on every entry, unique, and strictly increasing.
+setting_governs_class_time: >
+  A date on a meeting day does not make an assessment an in-class sitting. An export entry's
+  setting is what the program plan's family declared on quoted syllabus words (in_class or
+  out_of_class) or `undeclared`. Only an IN-CLASS entry the calendar places at a meeting takes
+  class time, under the rule below; an OUT-OF-CLASS entry is workload that takes no meeting
+  minutes (an 80-minute homework the program places on Friday never consumes 80 minutes of a
+  50-minute class), and an allocation naming it refuses (WORKLOAD, NOT CLASS TIME); an
+  UNDECLARED entry stays explicit — the plan sets no class time aside for it, an allocation
+  naming it refuses (SETTING UNDECLARED), the page and the approval summary say in words that
+  the assessment plan does not declare whether it is an in-class sitting, and a timed sentence
+  naming it refuses. Out-of-class and undeclared entries are derived into the plan's and the
+  guide record's assessment_workload block, printed once on the week overview page.
+timing_is_operational_on_an_export: >
+  An IN-CLASS export entry the calendar places at a meeting carries a planned duration, and the
+  plan MUST allocate class time for it (contract:weekly_instructor_guide_plan,
+  assessment_time_allocations): the allocation's sitting_minutes must EQUAL
+  planned_duration_minutes (12 set aside for a planned 15 is a TIMING CONFLICT, refused, with
+  neither plan changed), a bounded transition_minutes covers handing out and collecting, the
+  meeting's allocations may not exceed the schedule's stated span (OVERFILLED MEETING), a
+  meeting whose span the schedule does not state cannot host an allocation (UNMEASURABLE
+  MEETING, fail closed), and an in-class in-meeting entry left unallocated refuses (UNALLOCATED
+  ASSESSMENT). An `unscheduled` entry takes no meeting minutes. The derived meeting_time_plans
+  reach the guide record and the page as the displayed pacing; and (V01-002; the read surface
+  widened at V01-003) EVERY printed text of the guide — the flow and every other claim, the
+  point-of-use cues, the rendered open questions, the visual strings, the labels, theme, footer,
+  and lead — is held to it: a sentence bound to a meeting that carries a time plan and timing an
+  allocated assessment states the allocation's own figures or refuses (TIMING CONTRADICTION),
+  declared teaching time plus the set-aside minutes may not exceed the meeting span (OVERFILLED
+  FLOW), an unreadable time claim refuses and is never reported as checked (UNVERIFIABLE
+  TIMING), a guide-level sentence naming an allocated assessment is held to that allocation and
+  one naming none is reported as NOT checked against any meeting, and untimed prose stays
+  flexible (contract:weekly_instructor_guide_document, printed_texts_are_read_for_pacing).
+the_allowlist_is_closed: >
+  The record grammar and the entry grammar are CLOSED: an unknown key anywhere refuses by name, an
+  underscore-prefixed key refuses, and no field is free-text private notes. Every string value is
+  screened through the shared boundary core (private field names, private-path shapes) and the
+  key-free lexicon (answer, key, solution, rubric, scoring, due-date, LMS vocabulary), plus the
+  projection's own refusals: no path separator in any value, no point-value or percentage token, no
+  security instruction, no student or roster datum. Item text and recognizable paraphrases of item
+  text are content, not metadata; a public_learning_targets or preparation_needs line long enough to
+  BE an item refuses on length.
+weights_come_from_the_syllabus: >
+  A point value or category weight is never projected — not even one that is public — because the
+  official syllabus is the sole authority for the assessment inventory and its weights, and a guide
+  that needs a weight cites the syllabus fact the plan already binds. Sourcing a weight from this
+  projection would launder Assessment Program material into a syllabus authority it does not have.
+absence_is_honest: >
+  A week with no assessment declares status not_applicable with an empty entry list. A projection
+  that simply does not exist is represented on the PLAN as sources.assessment_projection.status
+  absent with a reason and an essential flag — shown to the human in the approval summary, treated as
+  a blocker when essential, and NEVER inferred, reconstructed, or filled from private material.
+byte_binding: >
+  The plan binds the projection artifact by path and sha256; every production, revision, rerender,
+  recovery, and settlement seam re-reads and re-hashes it; and a drifted projection is MATERIAL DRIFT
+  requiring a revised plan and a fresh approval. The produced package freezes the bound copy beside
+  the guide record.
+checked_by: check:weekly_instructor_guide_assessment_projection
+executable: scripts/_weekly_instructor_guide.py
+validator: scripts/validate_v3_weekly_instructor_guide.py
+reuses: >
+  scripts/_boundary_terms.py (PRIVATE_FIELDS, path_leaks) and scripts/_key_free_draft_safety.py
+  (forbidden_match, normalize_visible_text) as the ONE deny side; never a second lexicon.
+control_traces:
+  - control:boundary_public_private_lms
+human_reserved: >
+  Producing a real projection from any real Assessment Program run (a separate, separately authorized
+  act outside this kernel); every decision about what a real course's planning metadata should say.
+limitations: >
+  A closed metadata channel and nothing more. Carrying a projected fact is never a claim that an
+  assessment exists as drafted, will run as placed, or takes any amount of time — a planned
+  duration is a declared expectation the human approved in the program plan, not a measurement;
+  and the projection's planning words are not a readiness ladder.

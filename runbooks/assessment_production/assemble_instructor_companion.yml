@@ -1,0 +1,98 @@
+# v3 record — active operator-guided runbook (assemble an instructor-only companion package).
+id: runbook:assessment_production:assemble_instructor_companion
+kind: runbook
+version: 0.1.0
+title: Assemble an instructor-only companion package
+owner: assessment_production
+runnable: true
+lifecycle: active
+execution_classification: operator_guided
+run_attributes:
+  purpose: assess
+  lane: assessment_production
+  authorization: produce_private   # UNDER the private-production ceiling; companion assembly needs its own named grant
+  target_surface: private          # the companion is PRIVATE instructor-only material
+provenance:
+  v2_source: curriculum-agent-v2/runbooks/assessment/assessment_production_private.yml (instructor-only outputs) + docs/33
+  disposition: port_with_rewrite
+summary: >
+  Active, resolver-selectable, operator-guided procedure: the operator creates the listed private records,
+  invokes the listed checks, and records evidence. It does not claim an autonomous companion executor.
+  Under the produce_private ceiling AND an explicit named instructor_companion_assembly grant (where
+  applicable), assemble the instructor-only companion to a student-final candidate: separately inventoried
+  instructor-only members (keys/solutions/rubric internals/verification references/instructor notes/secure
+  metadata by reference), paired to but NEVER merged into the student package, single instructor-only ownership,
+  off every public/export surface. All paths SYNTHETIC; key/rubric acceptance stays human-reserved.
+entry_conditions:
+  - an explicit produce_private authorization for THIS course + scope (human-granted; never self-granted; never raised)
+  - a named instructor_companion_assembly operation grant (contract:ap_operation_grant) — human-granted, never fabricated by state/records/profiles/prior-outputs
+  - a named private-content access grant (contract:private_content_access_grant) ONLY IF this run reads named existing private material (read is distinct from write)
+  - contract:selected_control_set is assembled
+required_inputs:
+  - contract:ap_operation_grant                    # the named instructor_companion_assembly grant (human-supplied)
+  - contract:selected_control_set
+  - contract:private_content_access_grant          # CONDITIONAL — only when reading named existing private material
+governed_by:
+  - control:boundary_public_private_lms
+  - control:verification_record_key_audit_trail
+  - control:source_authority_classification
+  - control:release_human_authority
+  - policy:narrative_charter_wins
+produces:
+  - contract:instructor_companion_package
+  - contract:selected_control_set
+  - contract:run_report
+checks:
+  - check:ap_operation_grant
+  - check:instructor_companion_separation
+  - check:ap_private_boundary
+  - check:ap_access_grant
+  - check:run_resolution
+  - check:run_report_structure
+steps:
+  - id: ic.authorize
+    description: >
+      Confirm the produce_private ceiling + a named instructor_companion_assembly grant; if reading named
+      existing private material, confirm the private-content access grant (read distinct from write). No
+      companion work proceeds without its grant; state/records/profiles/prior outputs may not create a grant.
+    produces: []
+    checks: [check:ap_operation_grant, check:ap_access_grant]
+    stop_conditions:
+      - companion assembly without its named grant; a grant fabricated by state/records/profiles/prior outputs
+      - private-content read inferred from write authorization; authorization raised above the produce_private ceiling
+  - id: ic.assemble
+    description: >
+      Assemble the instructor-only companion — separately inventoried instructor-only members by reference,
+      paired to the student candidate but never merged into it, single instructor-only ownership. This step
+      RECORDS a private inventory; it copies no released key/rubric.
+    produces: [contract:instructor_companion_package]
+    output_path: _state/assessment/instructor/companion.yml
+    checks: [check:instructor_companion_separation, check:ap_private_boundary]
+    stop_conditions:
+      - the companion merged into / listed inside the student package; not separately inventoried
+      - mixed student-facing and instructor-only ownership; the companion on a public/render/export surface
+  - id: ic.resolve
+    description: resolve the selected controls/contracts/checks via the bounded resolver.
+    produces: [contract:selected_control_set]
+    output_path: _state/selected_control_set.yml
+    checks: [check:run_resolution]
+  - id: ic.report
+    description: >
+      Write the honest run report — the companion inventory prepared-not-accepted, the student/instructor split
+      preserved, human-reserved key/rubric acceptance prepared-not-finalized. No correctness certification; no
+      release claim.
+    produces: [contract:run_report]
+    output_path: _state/run_reports/assemble_instructor_companion.md
+    checks: [check:run_report_structure]
+stop_conditions:
+  - companion assembly without its named instructor_companion_assembly grant; a grant fabricated by state/records/profiles/prior outputs
+  - the instructor companion merged into or listed inside the student package; the companion not separately inventoried
+  - mixed student-facing and instructor-only ownership in one artifact; the companion on a public/render/export surface
+  - private-content read inferred from write authorization; self-escalating authorization
+human_reserved:
+  - approving the companion; whether a key/solution/rubric is accepted; delivery; release
+forbidden_actions:
+  - automatically generating an instructor companion or rendering a PDF; this run prepares a private inventory only
+  - merging the instructor companion into the student package or listing any companion member in the student inventory
+  - producing an accepted key/rubric posture; claiming correctness or rubric acceptance (human-reserved)
+  - self-escalating authorization; inferring private-content read from write authorization; fabricating an operation grant; placing the companion on a public/render/export surface

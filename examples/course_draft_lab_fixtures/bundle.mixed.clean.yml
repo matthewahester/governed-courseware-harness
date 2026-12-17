@@ -1,0 +1,96 @@
+# SYNTHETIC clean mixed bundle (candidate instructional-lab family): two notes pages under the standing notes
+# baseline and one companion lab with its download. Digests and sizes are computed from the committed files
+# under mixed/; plan_ref and plan_digest are placeholders the lab validator rebinds per world.
+schema_type: course_draft_bundle
+bundle_id: cdb-synthetic-syn-3350-mixed
+plan_ref: plan.mixed.resolved.000000000000.yml
+plan_digest: '0000000000000000000000000000000000000000000000000000000000000000'
+bundle_root: mixed
+pages:
+- unit_id: unit-01
+  dest: notes/unit-01.qmd
+  source: mixed/notes/unit-01.qmd
+  sha256: 157aeab17a590b3fc6e6278ae57d350cb1ace71244a777874966aebb8a52189e
+  bytes: 4493
+  title: 'Orientation: what a Bayesian analysis is for'
+  role_evidence:
+    orientation: '## The question this course keeps asking'
+    motivation: Why reasoning about uncertainty matters for a decision
+    outcomes: '## What you will be able to do after this unit'
+    conceptual_exposition: '## Three ingredients of every Bayesian analysis'
+    worked_examples:
+    - '## A worked example: a coin you have reason to doubt'
+    misconception_treatment: '## The misreading to avoid in this course'
+    low_stakes_practice: '## Try it yourself before unit 2'
+    source_guidance: '## Where to read more'
+    course_navigation: '## Where this goes next'
+- unit_id: unit-02
+  dest: notes/unit-02.qmd
+  source: mixed/notes/unit-02.qmd
+  sha256: c8bc6e0c12f356918437b9668d237d42c88bf10b35547e730dfcc155d89a5103
+  bytes: 16135
+  title: Updating beliefs about a proportion
+  role_evidence:
+    orientation: '## The question this unit answers'
+    motivation: Why updating beliefs matters for a decision
+    outcomes: '## What you will be able to do'
+    vocabulary: '## Words we will use carefully'
+    conceptual_exposition: '## From prior to posterior'
+    worked_examples:
+    - '## Worked example: seven recoveries in twenty patients'
+    - '## Worked example: how much the prior matters'
+    transfer_example: '### Carrying the idea to a new setting'
+    misconception_treatment: '## A misreading to avoid'
+    low_stakes_practice: '## Try it yourself'
+    source_guidance: '## Where to read more'
+    course_navigation: '## Where this goes next'
+assets:
+- unit_id: unit-02
+  dest: assets/figures/unit-02/prior-posterior.svg
+  source: mixed/figures/prior-posterior.svg
+  sha256: 3a9614477aa71a4fd29440dc8539d8aaf96b1f222d891c7bc208b7a4e0684a5b
+  bytes: 4516
+  alt_text: 'Two curves over recovery rates from zero to one: a flat line for the uniform prior and a single-peaked
+    curve for the posterior, peaking near 0.35.'
+  caption: Uniform prior and the Beta(8, 14) posterior for seven recoveries in twenty patients
+  purpose: 'Shows the whole update at once: a flat starting belief becomes a posterior concentrated near the observed
+    rate.'
+- unit_id: unit-02
+  dest: assets/figures/unit-02/posterior-range.svg
+  source: mixed/figures/posterior-range.svg
+  sha256: 9bae00cd5607353e8148826fc205e13b255e371597ef764df58d16d713ad8748
+  bytes: 6002
+  alt_text: A single-peaked posterior curve over recovery rates with a shaded band from about 0.18 to about 0.57
+    marking the central 95 percent of its area.
+  caption: The Beta(8, 14) posterior with its central 95 percent range shaded
+  purpose: Makes the posterior's spread and its asymmetry visible, so the range is read as a shape rather than a
+    symmetric margin.
+labs:
+- unit_id: unit-02
+  dest: labs/unit-02.qmd
+  source: mixed/labs/unit-02.qmd
+  sha256: 7fe1846e871965c82c4c83cb3620c6c09c9129402e024781ff3831ed6b1daa62
+  bytes: 5524
+  title: 'Lab: Approximating a posterior on a grid'
+  role: companion
+  purpose: See which posterior summaries a grid approximation recovers easily and which need a much finer grid,
+    by comparing grid results with the exact Beta posterior for seven successes in twenty trials.
+  obligation_evidence:
+    purpose_outcomes: '## What this lab is for'
+    prerequisites_setup: '## Before you start: setup and tools'
+    required_inputs: '## Files you need for this lab'
+    worked_demonstration: '## Watch it once: a worked demonstration'
+    task_sequence: '## Your task, step by step'
+    learning_artifact: '## What you will have at the end'
+    checkpoints:
+    - '### Checkpoint 1: the exact line matches the notes'
+    - '### Checkpoint 2: the finest grid is close in both summaries'
+    interpretation_reflection: '## What the approximation tells you'
+downloads:
+- unit_id: unit-02
+  dest: downloads/unit-02/grid-posterior.R
+  source: mixed/downloads/unit-02/grid-posterior.R
+  sha256: 022b35284c4c546bb6f2c105d416bc01e41d1009177062cc7c2bbc584f840a8f
+  bytes: 1115
+  role: starter_code
+  purpose: A script that prints the exact posterior summaries and their grid approximations on three grids.

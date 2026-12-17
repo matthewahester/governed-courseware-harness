@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>unit-01 – Quantitative Environmental Modeling</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-ea57450cf74576ca82fdc8fc810d29ae.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../styles/course_family_sections.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Quantitative Environmental Modeling</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../syllabus.html"> 
+<span class="menu-text">Syllabus</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../schedule.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../notes/unit-01.html">1 — Stocks, flows and box models</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../notes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-01.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">1 — Stocks, flows and box models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 — Rates, decay and feedback</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 — Causal pathways in watersheds</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Resources</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="2">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#unit-1-stocks-flows-and-box-models" id="toc-unit-1-stocks-flows-and-box-models" class="nav-link active" data-scroll-target="#unit-1-stocks-flows-and-box-models">Unit 1: Stocks, flows and box models</a>
+  <ul class="collapse">
+  <li><a href="#the-question-this-unit-answers" id="toc-the-question-this-unit-answers" class="nav-link" data-scroll-target="#the-question-this-unit-answers">The question this unit answers</a>
+  <ul class="collapse">
+  <li><a href="#why-a-box-is-worth-drawing" id="toc-why-a-box-is-worth-drawing" class="nav-link" data-scroll-target="#why-a-box-is-worth-drawing">Why a box is worth drawing</a></li>
+  </ul></li>
+  <li><a href="#what-you-will-be-able-to-do" id="toc-what-you-will-be-able-to-do" class="nav-link" data-scroll-target="#what-you-will-be-able-to-do">What you will be able to do</a></li>
+  <li><a href="#words-we-will-use-carefully" id="toc-words-we-will-use-carefully" class="nav-link" data-scroll-target="#words-we-will-use-carefully">Words we will use carefully</a></li>
+  <li><a href="#the-mass-balance" id="toc-the-mass-balance" class="nav-link" data-scroll-target="#the-mass-balance">The mass balance</a>
+  <ul class="collapse">
+  <li><a href="#stocks-and-flows" id="toc-stocks-and-flows" class="nav-link" data-scroll-target="#stocks-and-flows">Stocks and flows</a></li>
+  <li><a href="#writing-the-balance" id="toc-writing-the-balance" class="nav-link" data-scroll-target="#writing-the-balance">Writing the balance</a></li>
+  <li><a href="#residence-time" id="toc-residence-time" class="nav-link" data-scroll-target="#residence-time">Residence time</a></li>
+  <li><a href="#steady-state" id="toc-steady-state" class="nav-link" data-scroll-target="#steady-state">Steady state</a></li>
+  </ul></li>
+  <li><a href="#worked-example-phosphorus-in-mill-lake-at-steady-state" id="toc-worked-example-phosphorus-in-mill-lake-at-steady-state" class="nav-link" data-scroll-target="#worked-example-phosphorus-in-mill-lake-at-steady-state">Worked example: phosphorus in Mill Lake at steady state</a></li>
+  <li><a href="#worked-example-how-fast-mill-lake-gets-there" id="toc-worked-example-how-fast-mill-lake-gets-there" class="nav-link" data-scroll-target="#worked-example-how-fast-mill-lake-gets-there">Worked example: how fast Mill Lake gets there</a>
+  <ul class="collapse">
+  <li><a href="#the-same-reasoning-in-a-new-setting-road-salt-in-a-reservoir" id="toc-the-same-reasoning-in-a-new-setting-road-salt-in-a-reservoir" class="nav-link" data-scroll-target="#the-same-reasoning-in-a-new-setting-road-salt-in-a-reservoir">The same reasoning in a new setting: road salt in a reservoir</a></li>
+  </ul></li>
+  <li><a href="#a-misreading-to-avoid" id="toc-a-misreading-to-avoid" class="nav-link" data-scroll-target="#a-misreading-to-avoid">A misreading to avoid</a></li>
+  <li><a href="#try-it-yourself" id="toc-try-it-yourself" class="nav-link" data-scroll-target="#try-it-yourself">Try it yourself</a></li>
+  <li><a href="#where-to-read-more" id="toc-where-to-read-more" class="nav-link" data-scroll-target="#where-to-read-more">Where to read more</a></li>
+  <li><a href="#where-this-goes-next" id="toc-where-this-goes-next" class="nav-link" data-scroll-target="#where-this-goes-next">Where this goes next</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../notes/unit-01.html">1 — Stocks, flows and box models</a></li></ol></nav></header>
+
+
+
+
+<section id="unit-1-stocks-flows-and-box-models" class="level1">
+<h1>Unit 1: Stocks, flows and box models</h1>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>These notes belong to a synthetic demonstration course. An AI model wrote them. Every lake, stream and number in them is invented for teaching, and no text is copied from a published book or website.</p>
+</div>
+</div>
+<section id="the-question-this-unit-answers" class="level2">
+<h2 class="anchored" data-anchor-id="the-question-this-unit-answers">The question this unit answers</h2>
+<p>A dairy farm opens upstream of a lake, and the stream that feeds the lake starts carrying more phosphorus than it used to. Phosphorus is the nutrient that most often limits algae in fresh water, so the people who live around the lake want to know three things. How much phosphorus will the lake end up holding? How long will it take to get there? And if the farm later cuts its losses, how quickly will the lake recover?</p>
+<p>You can answer all three questions, at least roughly, with one of the simplest models in environmental science: treat the lake as a single box, keep track of what flows in and what flows out, and insist that nothing appears or disappears along the way. This unit builds that model step by step and then asks what it gets right, what it leaves out, and when its answers stop being trustworthy.</p>
+<section id="why-a-box-is-worth-drawing" class="level3">
+<h3 class="anchored" data-anchor-id="why-a-box-is-worth-drawing">Why a box is worth drawing</h3>
+<p>Real lakes are not boxes. They have deep basins and shallow bays, warm surface water sitting on cold bottom water, and streams that enter in one corner and leave from another. So why start with something so crude? Because the box captures the one law that no lake can break: matter is conserved. Every kilogram of phosphorus that enters the lake either leaves through the outflow, settles into the mud, or stays in the water. If you can measure or estimate those flows, the box tells you what must happen to the amount in the water, and it does so with arithmetic simple enough to check by hand. More detailed models of lakes, rivers, soils and the atmosphere are, at bottom, many boxes joined together. Learning to think in one box is the first step to reading any of them.</p>
+</section>
+</section>
+<section id="what-you-will-be-able-to-do" class="level2">
+<h2 class="anchored" data-anchor-id="what-you-will-be-able-to-do">What you will be able to do</h2>
+<p>By the end of this unit you should be able to:</p>
+<ul>
+<li>describe a lake, a pond or a reservoir as a stock with inflows and outflows, and draw the box diagram;</li>
+<li>write a mass balance in words and as an equation, with units that agree;</li>
+<li>compute a water residence time from a volume and an outflow, and say what it means;</li>
+<li>find the steady-state amount and concentration of a substance in a well-mixed box;</li>
+<li>estimate how long a box takes to approach its steady state, and explain why that time can differ from the water residence time;</li>
+<li>name the assumptions the box model makes and judge when they matter.</li>
+</ul>
+</section>
+<section id="words-we-will-use-carefully" class="level2">
+<h2 class="anchored" data-anchor-id="words-we-will-use-carefully">Words we will use carefully</h2>
+<ul>
+<li><strong>Stock.</strong> An amount of something held in a place at one moment, such as the kilograms of phosphorus dissolved in a lake. A stock is measured in units of amount: kilograms, cubic metres, tonnes.</li>
+<li><strong>Flow.</strong> A rate at which something moves into or out of a stock, such as kilograms of phosphorus per year. A flow is always an amount per unit of time.</li>
+<li><strong>Mass balance.</strong> The bookkeeping rule that the change in a stock over some time equals what flowed in minus what flowed out over that time.</li>
+<li><strong>Well mixed.</strong> The assumption that the concentration is the same everywhere in the box, so the water leaving has the same concentration as the water inside.</li>
+<li><strong>Residence time.</strong> The average time a parcel of water, or of a substance, spends in the box before leaving: the stock divided by the outflow.</li>
+<li><strong>Steady state.</strong> A condition in which the inflows and outflows balance, so the stock no longer changes, even though material keeps moving through.</li>
+<li><strong>First-order loss.</strong> A loss whose rate is proportional to the stock: twice as much in the box means twice as much leaving each year.</li>
+</ul>
+</section>
+<section id="the-mass-balance" class="level2">
+<h2 class="anchored" data-anchor-id="the-mass-balance">The mass balance</h2>
+<section id="stocks-and-flows" class="level3">
+<h3 class="anchored" data-anchor-id="stocks-and-flows">Stocks and flows</h3>
+<p>Picture Mill Lake, a small lake fed by one stream and drained by one outlet. Its water volume is 4 million cubic metres. The outlet carries away 2 million cubic metres of water a year, and because the lake’s level holds steady from year to year, the inflow carries the same amount in. Once the dairy farm opens, the stream brings in 600 kilograms of phosphorus a year.</p>
+<p>Phosphorus leaves the lake by two routes. Some leaves dissolved in the outflow. Some sinks: algae take up phosphorus, die and drift to the bottom, and particles carrying phosphorus settle into the sediment, where much of it stays buried. The figure draws the lake as one box with one flow in and these two flows out.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-01/lake-box-model.svg" class="img-fluid figure-img" alt="A lake drawn as one box of phosphorus, volume 4 million cubic metres. An arrow in brings 600 kilograms a year with the stream; arrows out carry phosphorus away with the outflow, 2 million cubic metres a year, and down to the sediment."></p>
+<figcaption>The lake drawn as one box with an inflow and two outflows</figcaption>
+</figure>
+</div>
+<p>Notice what the box leaves out. It does not care where in the lake the phosphorus is, or how fast it moves from one bay to another. It has one number for the stock, the total kilograms in the water, and one number for each flow. That is the entire model.</p>
+</section>
+<section id="writing-the-balance" class="level3">
+<h3 class="anchored" data-anchor-id="writing-the-balance">Writing the balance</h3>
+<p>The mass balance says that over any stretch of time,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">change in stock</mtext><mo>=</mo><mtext mathvariant="normal">inflow</mtext><mo>−</mo><mtext mathvariant="normal">outflow</mtext><mo>−</mo><mtext mathvariant="normal">settling</mtext><mi>.</mi></mrow><annotation encoding="application/x-tex">\text{change in stock} = \text{inflow} - \text{outflow} - \text{settling}.</annotation></semantics></math></p>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> for the kilograms of phosphorus in the lake water, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> for the load arriving each year, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> for the water outflow in cubic metres per year and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math> for the lake volume. If the lake is well mixed, its concentration is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>M</mi><mi>/</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">C = M/V</annotation></semantics></math>, and the outflow carries phosphorus away at the rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>×</mo><mi>C</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mi>/</mi><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">Q \times C = (Q/V) \times M</annotation></semantics></math>. Settling is usually modeled as a first-order loss too, at a rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>s</mi></msub><mi>M</mi></mrow><annotation encoding="application/x-tex">k_s M</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>k</mi><mi>s</mi></msub><annotation encoding="application/x-tex">k_s</annotation></semantics></math> is a settling rate constant with units of one per year. Putting the pieces together gives the rate of change of the stock:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>M</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>L</mi><mo>−</mo><mfrac><mi>Q</mi><mi>V</mi></mfrac><mi>M</mi><mo>−</mo><msub><mi>k</mi><mi>s</mi></msub><mi>M</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{dM}{dt} = L - \frac{Q}{V} M - k_s M.</annotation></semantics></math></p>
+<p>Check the units, because they catch more mistakes than anything else. The load <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> is in kilograms per year. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi>/</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">Q/V</annotation></semantics></math> is cubic metres per year divided by cubic metres, so it has units of one per year, and multiplying by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> in kilograms gives kilograms per year. The settling term has the same units. Every term is a flow, and that is how a correct mass balance always looks.</p>
+</section>
+<section id="residence-time" class="level3">
+<h3 class="anchored" data-anchor-id="residence-time">Residence time</h3>
+<p>The ratio <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi>/</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">V/Q</annotation></semantics></math> has units of years, and it has a plain meaning. It is the water residence time, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mi>V</mi><mi>/</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">\tau = V/Q</annotation></semantics></math>, the average time a parcel of water spends in the lake before it leaves. For Mill Lake, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>4</mn><mi>/</mi><mn>2</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\tau = 4 / 2 = 2</annotation></semantics></math> years. If you could dye every drop of water in the lake at once and watch the outflow, the dye would fade, and on average a dyed drop would leave after about two years.</p>
+<p>Residence times vary enormously from one water body to another, and that variation is the first thing to know about any lake you study. The figure compares four invented lakes.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-01/residence-times.svg" class="img-fluid figure-img" alt="Horizontal bar chart of water residence time in years: Farm pond 0.1, Mill Lake 2, Long Lake 6.5, Deep Lake 12."></p>
+<figcaption>Residence times of four invented lakes</figcaption>
+</figure>
+</div>
+<p>A farm pond with a residence time of a tenth of a year, about five weeks, is flushed many times a year; whatever enters it soon leaves. Deep Lake, with a residence time of 12 years, holds its water, and whatever is dissolved in it, for more than a decade. The same load of phosphorus does very different things to the two.</p>
+</section>
+<section id="steady-state" class="level3">
+<h3 class="anchored" data-anchor-id="steady-state">Steady state</h3>
+<p>At steady state the stock stops changing, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>M</mi><mi>/</mi><mi>d</mi><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">dM/dt = 0</annotation></semantics></math>. Setting the right side of the balance to zero and solving for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> gives the steady-state stock,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>M</mi><mo>*</mo></msup><mo>=</mo><mfrac><mi>L</mi><mrow><mi>Q</mi><mi>/</mi><mi>V</mi><mo>+</mo><msub><mi>k</mi><mi>s</mi></msub></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">M^* = \frac{L}{Q/V + k_s},</annotation></semantics></math></p>
+<p>and dividing by the volume gives the steady-state concentration,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>C</mi><mo>*</mo></msup><mo>=</mo><mfrac><mi>L</mi><mrow><mi>Q</mi><mo>+</mo><msub><mi>k</mi><mi>s</mi></msub><mi>V</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">C^* = \frac{L}{Q + k_s V}.</annotation></semantics></math></p>
+<p>Read the second formula slowly, because it says a great deal. The concentration rises in proportion to the load: double the phosphorus coming in, and the lake eventually holds double the concentration. It falls as the outflow grows, because more water carries more phosphorus out. And it falls as settling grows, because a lake that buries phosphorus quickly holds less of it in the water. Nothing in the formula depends on the starting concentration: wherever the lake begins, it heads toward the same steady state.</p>
+</section>
+</section>
+<section id="worked-example-phosphorus-in-mill-lake-at-steady-state" class="level2">
+<h2 class="anchored" data-anchor-id="worked-example-phosphorus-in-mill-lake-at-steady-state">Worked example: phosphorus in Mill Lake at steady state</h2>
+<p>Mill Lake has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">V = 4</annotation></semantics></math> million cubic metres, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">Q = 2</annotation></semantics></math> million cubic metres per year and a load of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>600</mn></mrow><annotation encoding="application/x-tex">L = 600</annotation></semantics></math> kilograms of phosphorus per year. Measurements in similar lakes suggest a settling rate constant of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>s</mi></msub><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">k_s = 0.5</annotation></semantics></math> per year. How much phosphorus will the lake hold at steady state, and at what concentration?</p>
+<p><strong>Step 1: the flushing rate.</strong> The outflow removes phosphorus at the rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi>/</mi><mi>V</mi><mo>=</mo><mn>2</mn><mi>/</mi><mn>4</mn><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">Q/V = 2/4 = 0.5</annotation></semantics></math> per year. That is, half of the lake’s phosphorus would leave through the outlet each year if nothing else happened.</p>
+<p><strong>Step 2: the total loss rate.</strong> Settling removes another 0.5 per year, so phosphorus leaves the water at a total rate of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mo>+</mo><mn>0.5</mn><mo>=</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">0.5 + 0.5 = 1.0</annotation></semantics></math> per year.</p>
+<p><strong>Step 3: the steady-state stock.</strong> Dividing the load by the total loss rate,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>M</mi><mo>*</mo></msup><mo>=</mo><mfrac><mrow><mn>600</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kg/yr</mtext></mrow></mrow><mrow><mn>1.0</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> per yr</mtext></mrow></mrow></mfrac><mo>=</mo><mn>600</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kg</mtext></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">M^* = \frac{600 \text{ kg/yr}}{1.0 \text{ per yr}} = 600 \text{ kg}.</annotation></semantics></math></p>
+<p><strong>Step 4: the concentration.</strong> Dividing by the volume gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>C</mi><mo>*</mo></msup><mo>=</mo><mn>600</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kg</mtext></mrow><mi>/</mi><mn>4</mn><mo>,</mo><mn>000</mn><mo>,</mo><mn>000</mn><mspace width="0.222em"></mspace><msup><mtext mathvariant="normal">m</mtext><mn>3</mn></msup><mo>=</mo><mn>0.00015</mn><mspace width="0.222em"></mspace><msup><mtext mathvariant="normal">kg/m</mtext><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">C^* = 600 \text{ kg} / 4{,}000{,}000\ \text{m}^3 = 0.00015\ \text{kg/m}^3</annotation></semantics></math>. Lake scientists report phosphorus in micrograms per litre. One kilogram per cubic metre is one gram per litre, which is a million micrograms per litre, so</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>C</mi><mo>*</mo></msup><mo>=</mo><mn>0.00015</mn><mo>×</mo><mn>1</mn><mo>,</mo><mn>000</mn><mo>,</mo><mn>000</mn><mo>=</mo><mn>150</mn><mspace width="0.222em"></mspace><mi>μ</mi><mtext mathvariant="normal">g/L</mtext><mi>.</mi></mrow><annotation encoding="application/x-tex">C^* = 0.00015 \times 1{,}000{,}000 = 150\ \mu\text{g/L}.</annotation></semantics></math></p>
+<p><strong>Step 5: where the phosphorus goes.</strong> At steady state the 600 kilograms arriving each year must leave each year. The outflow carries <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mo>×</mo><mn>600</mn><mo>=</mo><mn>300</mn></mrow><annotation encoding="application/x-tex">0.5 \times 600 = 300</annotation></semantics></math> kilograms, and settling buries the other 300. Half of the phosphorus the farm sends into the lake ends up in the sediment, where it can stay for decades, or come back into the water when the bottom loses its oxygen, a process Unit 3 takes up.</p>
+<p><strong>Checking the result.</strong> A concentration of 150 micrograms per litre is very high for a lake; values above about 30 to 50 usually go with frequent algal blooms. That fits the story: a small lake with a large new source of phosphorus. If your own calculation gave 0.15 or 150,000, the unit conversion in step 4 is the place to look.</p>
+</section>
+<section id="worked-example-how-fast-mill-lake-gets-there" class="level2">
+<h2 class="anchored" data-anchor-id="worked-example-how-fast-mill-lake-gets-there">Worked example: how fast Mill Lake gets there</h2>
+<p>Steady state is where the lake ends up. How long does the trip take? Suppose the lake held almost no phosphorus before the farm opened. Solving the mass balance for a lake that starts at zero gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>C</mi><mo>*</mo></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi><mi>/</mi><mi>T</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>T</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mi>Q</mi><mi>/</mi><mi>V</mi><mo>+</mo><msub><mi>k</mi><mi>s</mi></msub></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">C(t) = C^* \left(1 - e^{-t/T}\right), \qquad T = \frac{1}{Q/V + k_s},</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> is the response time of the lake for phosphorus. For Mill Lake the total loss rate is 1.0 per year, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T = 1</annotation></semantics></math> year.</p>
+<p><strong>After one year.</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>150</mn><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>150</mn><mo>×</mo><mn>0.632</mn><mo>≈</mo><mn>95</mn></mrow><annotation encoding="application/x-tex">C(1) = 150 \times (1 - e^{-1}) = 150 \times 0.632 \approx 95</annotation></semantics></math> micrograms per litre. The lake has covered about 63 percent of the distance to steady state.</p>
+<p><strong>After three years.</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>150</mn><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>3</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>150</mn><mo>×</mo><mn>0.950</mn><mo>≈</mo><mn>142</mn></mrow><annotation encoding="application/x-tex">C(3) = 150 \times (1 - e^{-3}) = 150 \times 0.950 \approx 142</annotation></semantics></math> micrograms per litre, about 95 percent of the way. A common rule of thumb says a box has effectively reached steady state after about three response times.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-01/approach-to-steady-state.svg" class="img-fluid figure-img" alt="Curve of Mill Lake phosphorus over 6 years, rising from 0 quickly at first and then more slowly toward a dashed line at 150 micrograms per litre; it passes about 95 at year 1 and reaches about 95 percent of 150 by year 3."></p>
+<figcaption>Phosphorus concentration rising toward steady state</figcaption>
+</figure>
+</div>
+<p><strong>Why one year and not two?</strong> The water residence time of Mill Lake is two years, yet the phosphorus responds in one. The reason is the second exit. Phosphorus can leave by the outflow or by settling, and two exits empty a box faster than one. The response time for a substance is always the stock divided by its total loss, and only for a substance that leaves with the water alone does it equal the water residence time.</p>
+<p>The same curve, run backward, answers the residents’ third question. If the farm cut its load to zero, the concentration would fall by the same factor each year, losing about 63 percent of what remained in the first year and reaching 5 percent of its old level in about three years, provided the phosphorus already buried in the sediment stayed there.</p>
+<section id="the-same-reasoning-in-a-new-setting-road-salt-in-a-reservoir" class="level3">
+<h3 class="anchored" data-anchor-id="the-same-reasoning-in-a-new-setting-road-salt-in-a-reservoir">The same reasoning in a new setting: road salt in a reservoir</h3>
+<p>A town’s reservoir holds 9 million cubic metres of water and releases 3 million cubic metres a year. Each winter, salt spread on nearby roads washes in, adding 360 tonnes of chloride a year on average. Chloride is a conservative substance: it does not settle, decay or get taken up in any quantity, so it leaves only with the water.</p>
+<p>The water residence time is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>9</mn><mi>/</mi><mn>3</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\tau = 9/3 = 3</annotation></semantics></math> years. With no settling term, the steady-state concentration is the load divided by the outflow:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>C</mi><mo>*</mo></msup><mo>=</mo><mfrac><mrow><mn>360</mn><mo>,</mo><mn>000</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kg/yr</mtext></mrow></mrow><mrow><mn>3</mn><mo>,</mo><mn>000</mn><mo>,</mo><mn>000</mn><mspace width="0.222em"></mspace><msup><mtext mathvariant="normal">m</mtext><mn>3</mn></msup><mi>/</mi><mtext mathvariant="normal">yr</mtext></mrow></mfrac><mo>=</mo><mn>0.12</mn><mspace width="0.222em"></mspace><msup><mtext mathvariant="normal">kg/m</mtext><mn>3</mn></msup><mo>=</mo><mn>120</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> milligrams per litre</mtext></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">C^* = \frac{360{,}000 \text{ kg/yr}}{3{,}000{,}000\ \text{m}^3/\text{yr}} = 0.12\ \text{kg/m}^3 = 120 \text{ milligrams per litre}.</annotation></semantics></math></p>
+<p>Because chloride has only one exit, its response time equals the water residence time, three years. After three years of salting, starting from fresh water, the reservoir would sit near 63 percent of 120, about 76 milligrams per litre, and it would take about nine years to come within 5 percent of steady state. Compare Mill Lake: a smaller residence time and a second exit made it respond three times faster. The same box, the same balance, and the same three steps of reasoning give both results; only the exits differ.</p>
+</section>
+</section>
+<section id="a-misreading-to-avoid" class="level2">
+<h2 class="anchored" data-anchor-id="a-misreading-to-avoid">A misreading to avoid</h2>
+<p>A common misreading is that steady state means nothing is happening. At steady state in Mill Lake, 600 kilograms of phosphorus still enter every year, 300 still leave through the outlet, and 300 still settle. What stops is the change in the stock, not the flows. The stock is like the water level in a bathtub with the tap running and the drain open: it holds steady because the two flows match, not because either has stopped.</p>
+<p>This matters in practice. A lake at steady state with a high phosphorus concentration is not “finished” or “stable” in any sense that should reassure anyone; it is carrying a large flow of phosphorus through itself every year and burying half of it. Cutting the load changes the steady state, and the lake starts moving toward the new one immediately, at the pace its response time sets.</p>
+<p>A second, related misreading treats the water residence time as the time any substance takes to respond. As the worked example showed, a substance with more than one exit responds faster than the water does. Phosphorus that is buried and later released from the sediment can make a lake respond more slowly than the simple box predicts, which is one of the ways real lakes break the model’s assumptions.</p>
+</section>
+<section id="try-it-yourself" class="level2">
+<h2 class="anchored" data-anchor-id="try-it-yourself">Try it yourself</h2>
+<p>These are for practice; nothing here is handed in. Work them on paper, then check your reasoning with a classmate.</p>
+<ol type="1">
+<li>Long Lake holds 13 million cubic metres of water and has a residence time of 6.5 years. What is its outflow? If it received the same 600 kilograms of phosphorus a year as Mill Lake, with no settling at all, what would its steady-state concentration be? You should find that its outflow is the same as Mill Lake’s, and think about why the concentration then comes out higher than Mill Lake’s 150.</li>
+<li>The dairy farm installs a manure storage system that cuts its phosphorus load to Mill Lake from 600 to 240 kilograms a year. Assuming the settling rate stays at 0.5 per year, find the new steady-state concentration and estimate how long the lake takes to get most of the way there.</li>
+<li>The farm pond in the residence-time figure has a residence time of 0.1 years. Explain in two sentences why a pulse of fertilizer washed into it in spring will mostly be gone by early summer, while the same pulse in Deep Lake would still be there years later.</li>
+<li>List the assumptions in the Mill Lake model. For each one, describe a real feature of a lake that would break it, and say whether breaking it would make the steady-state concentration higher or lower than the model predicts.</li>
+</ol>
+</section>
+<section id="where-to-read-more" class="level2">
+<h2 class="anchored" data-anchor-id="where-to-read-more">Where to read more</h2>
+<p>These notes are the course text, and every example in them is invented to keep the arithmetic clear. The <a href="../syllabus.html">syllabus</a> shows where this unit sits in the course, and the <a href="../resources/index.html">resources page</a> lists the free tools the course uses. When you meet a lake model in a report or a news story, look for the three ingredients of this unit: what the stock is, what the flows are, and whether the model assumes the box is well mixed and at steady state.</p>
+</section>
+<section id="where-this-goes-next" class="level2">
+<h2 class="anchored" data-anchor-id="where-this-goes-next">Where this goes next</h2>
+<p>The box model in this unit treats every loss as first order, proportional to the stock, and assumes the load stays constant. <a href="../notes/unit-02.html">Unit 2</a> looks closely at first-order rates, half-lives and exponential change, and then at what happens when a stock, such as a population of algae, feeds back on its own growth. <a href="../notes/unit-03.html">Unit 3</a> follows the phosphorus and nitrogen back upstream, to the fields and streets that send them to the lake.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Quantitative Environmental Modeling</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Draft course reference · Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

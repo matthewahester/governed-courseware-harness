@@ -1,0 +1,114 @@
+# curriculum-agent-v3 - OWNER ACTIVATION: the Studio Authoring Bridge integration seam, routes A, B and C, for each
+# installation's own owner, in the standalone local Studio.
+#
+# TEMPLATE AND TEST FIXTURE (CURR-STUDIO-BRIDGE-PRODUCTION-V01-001). This file is the FORM of the one owner
+# decision record that activates the Studio Authoring Bridge. It is not a decision and it activates nothing:
+# every value in angle brackets is a placeholder, and the bridge's check refuses any record that still holds
+# one. The bridge's validator fills the placeholders with labelled synthetic values inside its own test worlds
+# (copies of the checkout, outside it). The real record is written once, from the decision maker's own words,
+# as decisions/integration/studio_authoring_bridge_activation.<DATE>.yml; its comment lines then say what that
+# record is, as the gateway's record does (docs/studio-authoring-bridge-model.md section 5b says how).
+#
+# WHAT THE RECORD IS. <DECISION_MAKER>'s explicit in-session decision of <DATE> making the Studio Authoring
+# Bridge's production path, drafting and the syllabus reading, an ACTIVE integration seam of this harness, for
+# routes A, B and C only, for each installation's own owner (amendment 3 to the source-use posture), in that owner's
+# standalone local Governed Courseware Studio (amendment 4): each owner drafts on route A through their own local
+# official command-line subscription (Claude Code or Codex CLI), on route B through their own key for a cloud HTTPS
+# API, and on route C through their own model connections at a loopback address (amendment 2), and has their own
+# syllabi read; since 0.16.0, across five workflows (amendment 5): the Course Draft, the Assessment Draft, the
+# Assessment Program, the Weekly Instructor Guide and the Instructor Guide Program, from public or instructor-selected
+# course sources only.
+# It binds the activated contract and check records by exact path and SHA-256, so a later edit to either is
+# visible as drift against this decision. The recording interface wrote down a decision the owner had already
+# made, and decided nothing.
+#
+# HOW IT IS ENFORCED. The bridge's runtime gate is the contract's own `activation` line; this record is not
+# read at run time. The bridge's check (check:v3_studio_authoring_bridge) fails unless an active contract has
+# exactly one such record, valid and pinning the contract's and the check's current bytes, and an inactive
+# contract has none. The Studio runs only a sealed export of a v3 commit whose checks passed.
+#
+# WHAT IT IS NOT. Not a hosted or multi-user web service, not the public web site, not any model permission beyond
+# routes A, B and C, not any workflow beyond the five, not a private assessment bank, answer key, rubric or student
+# record, not use of an installation by anyone other than its owner, not a real-course run for anyone else, not
+# other people's syllabi, not publication, not a release, not acceptance of any draft, and not a widening of the
+# source-use limits.
+schema_type: integration_seam_activation
+activation_id: studio-authoring-bridge-<DATE>
+seam: contract:studio_authoring_bridge
+decision_maker: <DECISION_MAKER>
+decision_source: explicit_decision_in_session
+decided_on: "<DATE>"
+recorded_by: <RECORDED_BY>
+status: recorded
+response_verbatim: <RESPONSE_VERBATIM>
+activates:
+  contract:
+    id: contract:studio_authoring_bridge
+    version: "<CONTRACT_VERSION>"
+    record: contracts/integration/studio_authoring_bridge.yml
+    sha256: <CONTRACT_SHA256>
+  check:
+    id: check:v3_studio_authoring_bridge
+    version: "<CHECK_VERSION>"
+    record: checks/integration/studio_authoring_bridge.yml
+    sha256: <CHECK_SHA256>
+  protocol: curriculum-agent-studio-authoring-bridge/v0.1
+scope:
+  routes:
+    - A
+    - B
+    - C
+  route_a: the installation owner's own local official command-line subscription, the owner's own installed and unmodified Claude Code CLI or Codex CLI, which the Studio runs as a local subprocess (amendment 4 to the source-use posture)
+  route_b: the installation owner's own key for a cloud HTTPS API, the Anthropic Messages API or an OpenAI-compatible HTTPS Chat Completions endpoint, which the Studio reads only from an environment variable the owner names (amendment 4 to the source-use posture)
+  route_c: the installation owner's own model connections at a loopback address, a model server on the owner's own computer or the owner's department's or campus server through the owner's own SSH tunnel (amendments 2 and 4 to the source-use posture)
+  users: installation_owner_only
+  surface: standalone_local_governed_courseware_studio
+  workflows:
+    - course_draft
+    - assessment_draft
+    - assessment_program
+    - weekly_instructor_guide
+    - instructor_guide_program
+consumer: >
+  The standalone local Governed Courseware Studio, a single-user web application that its owner runs on their
+  own computer, with drafting turned on by that owner. Its own gates (for route A the minimum command-line
+  version it has tested and its checks of that command line; for route B the key read only from the
+  environment variable the owner names, strict TLS, and the destination and payload bounds stated in both
+  approvals; for route C a connection whose check passed at its current revision; its sealed engine; and both
+  approvals of each job) are the Studio's to enforce and are unchanged by this record.
+evidence_basis: >
+  The source-use posture review and its disposition (AP1 to AP5, route A), its amendment 1 and that
+  disposition (RA1 to RA6, the syllabus reading), its amendment 2 and that disposition (CA1 to CA8, route C),
+  its amendment 3 (each installation's own owner), its amendment 4 (routes A, B and C in the standalone local
+  Studio), its amendment 5 (the five workflows, from public or instructor-selected course sources only), and the
+  bridge's check, which proves both states in test worlds only (copies of the checkout), with
+  a labelled synthetic fixture of this record; the check is not evidence about any real course. Activation is
+  an owner authority decision and does not relabel that evidence.
+human_reserved:
+  - a hosted or multi-user web service, and the public web site
+  - any model permission beyond routes A, B and C, and any workflow beyond the five amendment 5 names
+  - private assessment banks, answer keys, rubrics, solutions and other private assessment material, and student records, on every route and in every workflow (amendment 5)
+  - use of an installation by anyone other than its owner, by its own amendment, and every real-course run for anyone else
+  - other people's syllabi, by their own amendment with a data-handling decision (RA6)
+  - each job's own approvals, given by the installation's owner in the Studio, which enforces them
+  - every source-rights and licence determination and every private-content read grant
+  - publication, deployment, LMS action, release, correctness acceptance, accessibility sign-off
+grants_no_authority:
+  hosted_multi_user_service: false
+  real_course_runs_for_others: false
+  publication: false
+  model_permission_beyond_routes_a_b_c: false
+  source_use_widening: false
+  deployment: false
+  release: false
+  correctness_certification: false
+  accessibility_certification: false
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+limitations: >
+  A recorded decision for routes A, B and C, for each installation's own owner, in the standalone local Studio,
+  across the five workflows amendment 5 names.
+  It certifies nothing about any course, page, source or right, it accepts no draft, and it changes no bridge
+  or kernel code.

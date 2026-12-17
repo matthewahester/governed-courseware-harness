@@ -1,0 +1,132 @@
+# v3 foundation record — POLICY CONTROL. Governs how a Polish repair is verified and how the finding that
+# motivated it is closed. v3-native.
+id: policy:polish_recheck_and_closure
+kind: policy_control
+version: 0.2.0
+title: Polish recheck trust and finding closure
+owner: polish
+target_surface: private
+# Where this control sits on the shared ladders (scripts/_control_model.py). `required_trace` because a
+# closure must LEAVE EVIDENCE — receipts and a reconciled record — but the protocol gates no release;
+# `reviewer` because the evidence prepares a human decision and never substitutes for one.
+default_control_level: required_trace
+decision_authority: reviewer
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  A repair is not finished when the bytes land. It is finished when the checks that were REQUIRED actually
+  ran, against the LIVE artifact, under the pinned profile, and the finding that motivated the repair is
+  reconciled into one typed current disposition. This control makes each of those a mechanical obligation
+  rather than a convention held between separate ledgers.
+why_it_exists: >
+  The first real Format-and-Course-Consistency vertical proved the gap. `required_checks` was carried in
+  the repair record and bound into the preview digest, but nothing ever iterated it: a check naming the
+  originating analyzer was declared required and never executed, while a different check ran and was never
+  required, and the run report printed the two lists in adjacent stanzas so that satisfaction was implied
+  rather than established. Meanwhile the same finding_id sat `selected` in the inspection ledger and
+  `resolved` in the repair ledger, joined only by a shared string. Both halves are trust without evidence.
+governs:
+  - the typed handoff from an inspection finding to a repair operation
+  - which checks may be dispatched, and by what
+  - the durable receipt a dispatched check must leave
+  - the APPEND-ONLY ledger of recheck episodes those receipts accumulate in
+  - how a finding is reconciled into ONE current closure disposition, by ONE derivation
+invariants:
+  trusted_dispatch_only: >
+    A required check is dispatched ONLY through a registry of known internal implementations defined in
+    code. An operation spec, a course file, durable state, a report, or a fixture may NAME a check; none of
+    them may supply one. No shell command, interpreter path, module path, import target, entry point, hook,
+    or plugin loader participates in dispatch — there is deliberately nothing for untrusted data to point
+    at. A named check that does not resolve is REFUSED, never skipped.
+  no_unexecuted_satisfaction: >
+    Apply may not claim verified success for a check that did not actually execute. "Required but not run"
+    and "ran and failed" are distinct, are recorded distinctly, and neither closes a finding.
+  receipts_are_re_derived: >
+    A receipt is a record of what ran, and it is re-verified rather than believed. Every binding it
+    carries — check implementation and version, source finding, repair operation and batch, pinned profile
+    and version, live target, live postimage — is re-derived from current reality before it can support a
+    closure. A check run against a different path, profile, artifact state, sandbox copy, or postimage
+    supports nothing.
+  live_not_sandbox: >
+    Verification evidence is computed from the artifact under the artifact root. A check that passed
+    against a `_state` working copy proves nothing about the course and may not close a finding.
+  closure_is_reconciled: >
+    `verified_closed` requires ALL of: a handoff that binds, an applied change batch, an executed passing
+    receipt for every required check, and a live artifact that still matches the approved output. Anything
+    less takes an honest lesser disposition and states why.
+  recheck_evidence_is_append_only: >
+    A recheck is REPEATABLE, so its durable evidence is an APPEND-ONLY LEDGER of episodes, never a slot
+    that the next recheck overwrites. Each episode records the BASIS its checks ran against and chains to
+    the one before it. An episode may be appended and never edited, reordered, rewound, or removed —
+    including when the recheck FAILED, because the rollback that follows a failed recheck reverts the
+    artifact, not the fact that the attempt happened. A ledger whose recorded history no longer holds
+    together supports no closure at all.
+  one_canonical_derivation: >
+    Exactly ONE derivation turns evidence into a current disposition, and every consumer reads its output.
+    Normal, detailed, and audit reporting differ in how much of that ONE reconciled state they display,
+    never in how it was computed. A second place that decides "is this closed?" is the two-ledgers problem
+    this control exists to end, wearing a different hat.
+  latest_applicable_trustworthy_evidence_governs: >
+    Closure reads the LATEST episode that still applies to current reality, and discloses every episode it
+    set aside and why. A stale PASS may not mask a current failure; a stale FAILURE may not veto a current
+    pass. An episode whose basis no longer matches the live artifact, the applied batch, the handoff, or
+    the pinned profile version is stale: it is retained as history and refused as current evidence.
+    Within a single episode the WORST receipt for a check still governs, so a passing duplicate cannot
+    mask a failing run of the same check in the same dispatch.
+  an_unknown_is_not_a_negative_and_neither_is_a_pass: >
+    `repair_applied_unverified` and `verification_incomplete` are DISJOINT and neither is ever
+    `verified_closed`. The write landed and verification RESOLVED NEGATIVELY, or was never attempted at
+    all, is `repair_applied_unverified` — something is known and it is not good enough. A verification
+    episode exists, nothing in it failed, and it still does not satisfy the requirement against the
+    current basis is `verification_incomplete` — the answer is unknown, and re-running the recheck is what
+    resolves it. Collapsing them would hide which of two different human actions is needed.
+  history_is_preserved: >
+    The original inspection observation is retained as historical evidence. Closure changes the CURRENT
+    disposition; it never overwrites or deletes what was originally observed, and a repeated inspection
+    reconciles with the existing finding identity rather than duplicating it. Every prior closure READING
+    is retained too, and a historical `verified_closed` survives every later reading: a repair that was
+    genuinely verified and later broke reports `closure_invalidated` WITHOUT erasing that it once held.
+    Without that, a regression and a repair that never worked are indistinguishable.
+  handoff_confers_nothing: >
+    A handoff CONSTRAINS a repair — which finding, which artifact, which profile and version, which checks
+    are required. It carries no writable scope, no preview id, no grant, and no ceiling. Write authority
+    remains a separate, human-approved, preview-bound authorization, and a handoff may not become a second
+    route to it.
+separations_that_may_not_collapse: >
+  Human write approval, finding selection, profile decisions, check execution, closure, commit, and
+  publication are seven distinct acts. Passing a check is not closure; closure is not a commit; a commit is
+  not a publication; and none of them is a human release decision.
+does_not_certify: >
+  A passing recheck and a `verified_closed` finding are EVIDENCE THAT PREPARES A HUMAN DECISION. They
+  certify no correctness, pedagogy, accessibility conformance, source legality, or release readiness. A
+  wrong formula can survive every check in this control. Closure means "the repair we approved was made and
+  the checks we required passed" — nothing wider.
+fail_closed_cases:
+  - a required check id that is not in the trusted registry
+  - a check id shaped like a path, module, command, or hook
+  - a handoff whose digest does not recompute, or that names another course, profile, version, or finding
+  - a handoff carrying any write-authority-shaped field
+  - a receipt whose digest does not recompute
+  - a receipt issued against another handoff, batch, target, profile, or artifact state
+  - a receipt that records the check did not execute, or that was not produced against the live artifact
+  - closure claimed without an applied batch, or without a receipt for every required check
+  - a live artifact that no longer holds the approved output bytes after closure
+  - an episode appended to a ledger whose earlier entries no longer verify, or that rewinds the sequence,
+    or that does not chain to the last recorded episode, or that is the first and claims a predecessor
+  - a ledger whose recorded chain does not re-walk, which invalidates the closure rather than being read
+    for whichever episode the rewriter left behind
+  - every recorded episode stale, which is verification INCOMPLETE and never a pass
+  - a closure record that does not recompute, at every reporting level rather than only in the summary
+governed_by_records:
+  - contract:polish_repair_handoff
+  - contract:polish_recheck_receipt
+  - contract:polish_recheck_episode
+  - contract:polish_finding_closure
+checked_by: check:polish_repair_closure
+documented_in: docs/polish-closure-model.md
+limitations: >
+  Structural verification of a bounded repair only. This control governs whether the checks we said we
+  needed actually ran and still hold; it neither chooses which checks are the right ones nor certifies
+  anything about the content they inspected.

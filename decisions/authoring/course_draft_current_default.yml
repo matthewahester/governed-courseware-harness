@@ -1,0 +1,95 @@
+# curriculum-agent-v3 — the Course Draft CURRENT-DEFAULT SELECTOR.
+#
+# WHAT THIS IS. A small pointer naming which IMMUTABLE default epoch a NEW Course Draft plan resolves
+# from. It carries no defaults of its own: every standing selection lives in the epoch record it points
+# at, and that record's bytes are what a resolved plan binds by SHA-256.
+#
+# WHY THE INDIRECTION. Standing defaults are versioned, not mutated. Changing the default is repointing
+# THIS file at a new epoch record — an operation that affects plans resolved from now on and CANNOT
+# invalidate an existing approval, because a resolved plan records the epoch it actually used and the
+# kernel re-measures THAT record, never whichever epoch happens to be current today.
+#
+# THIS FILE IS MUTABLE AND IS NEVER BOUND INTO A PLAN. Editing it changes what new plans resolve. It is
+# deliberately not part of any plan digest: if it were, moving the default would once again invalidate
+# every prior approval, which is the defect this structure exists to prevent.
+#
+# Repointing this selector is human-reserved. It grants no authority of any kind.
+schema_type: course_draft_default_selector
+selector_version: "0.1.0"
+recorded_by: >-
+  operating assistant session (COURSE-SITE-FINALIZATION-COMMIT-GATE-003; repointed at the
+  2026-09-10 epoch by CURR-QUIET-MATH-DEFAULT-V01-001 on Matt Hester's in-session decision;
+  repointed at the 2026-12-12 epoch by Claude Code, implementer of CURR-HARNESS-V1-AUDIT-FIX-001,
+  on Matt Hester's Phase 2 approval of 2026-12-12)
+recorded_on: "2026-12-12"
+
+# The epoch NEW plans resolve from. Pinned by exact id, governed path, and digest, so a drifted or
+# substituted epoch record refuses rather than resolving silently.
+current_epoch:
+  decision_id: course_draft_default_epoch_2026_12_12
+  record: decisions/authoring/course_draft_default_epoch.2026-12-12.yml
+  sha256: d13be220b3072de92aef822fdbe401b0a5d45d52923a536c6c454f0fce7f806b
+
+# Every epoch this repository has recorded, newest first. A superseded epoch stays listed, stays on disk,
+# and stays the resolution authority for every plan that recorded it — that is the whole point.
+known_epochs:
+  - decision_id: course_draft_default_epoch_2026_12_12
+    record: decisions/authoring/course_draft_default_epoch.2026-12-12.yml
+    sha256: d13be220b3072de92aef822fdbe401b0a5d45d52923a536c6c454f0fce7f806b
+    status: current
+    note: >
+      the neutral v1.0 successor of the quiet inline-mathematics presentation becomes the standing
+      site selection for new plans: the same shell re-issued as a standing record that binds two-way
+      to this epoch, with presentation wording changed only (the family label "Governed Courseware
+      live course-site family", and the stylesheet's rules unchanged under a neutral header comment);
+      the 0.6.0 standing record, its offering, course-reference and lab successors, and their
+      starting configurations stay active and byte-unchanged
+  - decision_id: course_draft_default_epoch_2026_09_10
+    record: decisions/authoring/course_draft_default_epoch.2026-09-10.yml
+    sha256: fe0b5fc0a50ffb8694ccfee7b06ee8bd2c79d46b830310ff3006e8ec88d94baa
+    status: superseded
+    note: >
+      the quiet inline-mathematics presentation becomes the standing site selection for new plans:
+      the sectioned shell re-issued unchanged as a standing record that binds two-way to this epoch,
+      pinning the stylesheet whose one changed rule removes the scrollbar chrome from inline
+      formulas; the override-only 0.5.0 record and the 0.4.0 record stay active and unchanged; still
+      the resolution authority for every plan that recorded it
+  - decision_id: course_draft_default_epoch_2026_08_09
+    record: decisions/authoring/course_draft_default_epoch.2026-08-09.yml
+    sha256: cef4b38bbeca5da3558aed4b97b8ae8bf0f2227b9b1a3374b62752933e4cc7b4
+    status: superseded
+    note: >
+      the sectioned-navigation successor of the live course-family presentation becomes the standing
+      site selection for new plans: a fixed Home/Syllabus/Schedule masthead, one collapsible sidebar
+      section per family each opening on its own Overview page, and the resources overview at
+      resources/index.qmd; still the resolution authority for every plan that recorded it
+  - decision_id: course_draft_default_epoch_2026_08_08
+    record: decisions/authoring/course_draft_default_epoch.2026-08-08.yml
+    sha256: f33307030e51c71bf824fe1f286552f4efe5afc6c654c582f929f57f55788721
+    status: superseded
+    note: >
+      the live course-family presentation; still the resolution authority for every plan that recorded
+      it, and still stages its root-level resources.qmd exactly as it always did
+  - decision_id: course_draft_kernel_v02_base_case
+    record: decisions/authoring/course_draft_kernel_v02.yml
+    sha256: 82d4fcb5a6998669d3d8b0dc1308cc2876e77aede1480af43f8dda22c5120ee7
+    status: superseded
+    note: >
+      the original Course Draft v0.2 base case; still the resolution authority for every plan that
+      recorded it, including the approved Intro Statistics course draft
+
+human_reserved:
+  - opening a new default epoch and repointing this selector at it
+  - retiring or removing any epoch record a previously approved plan may still bind
+
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+  profile_activation: false
+
+limitations: >
+  A pointer, not a decision and not an authorization. It selects which recorded epoch a new plan reads;
+  it changes nothing about any plan already resolved, and it certifies nothing.

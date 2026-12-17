@@ -1,0 +1,298 @@
+---
+title: "Week 6 — Reading a difference between two groups"
+subtitle: "When a gap between two synthetic samples is worth taking seriously, and when it is not"
+week_contract: public_note
+source_mode: source-informed
+verified: false
+readings:
+  - "SYNTHETIC REFERENCE A, chapters 4-5 — comparing two groups (wholly invented for this benchmark)"
+  - "SYNTHETIC REFERENCE B, section 2.3 — variability of a difference (wholly invented for this benchmark)"
+toc: true
+---
+
+<!--
+BENCHMARK ARTIFACT — WHOLLY SYNTHETIC. This page is a v3 test fixture, not course material. Every number,
+dataset, reference, and finding on it is invented for the purpose of exercising
+scripts/_artifact_observation.py and the two observed-evidence checks. It reproduces the STRUCTURE and
+CADENCE recovered from the produced courses (migration/v2-course-quality-model.2026-07-29.yml) and copies no
+content from any real course. It teaches nobody anything and must never be published.
+-->
+
+## The week question
+
+Two groups, two sets of measurements, and one number sitting between them: the difference of their averages.
+Week 5 taught you to describe a single batch of measurements — its centre, its spread, its shape. This week
+asks the question that almost every applied comparison eventually reduces to: **when is a gap between two
+groups large enough to be worth talking about, and when is it just the ordinary wobble you would expect from
+measuring different things?**
+
+That question has two halves, and keeping them apart is most of the skill. The first half is descriptive: how
+big is the gap, in the units the measurement was taken in, and how does it compare with the spread inside
+each group? The second half is inferential: how much would that gap move if you repeated the whole exercise
+with different samples from the same populations? This week we build the first half carefully and open the
+door to the second. We will not run a test and we will not use the word significant, because both of those
+belong to a machinery you have not met yet and both are routinely used to say more than the data supports.
+
+## Why this matters
+
+Almost nothing in applied work is a single measurement. A method is compared against the method it hopes to
+replace; a treated batch is compared against an untreated one; this year's readings are compared against last
+year's. In every case somebody eventually writes a sentence of the form "group A was higher than group B",
+and the entire value of that sentence depends on whether the writer understood how much of the gap was
+signal and how much was noise.
+
+The failure mode is not usually ignorance of the arithmetic. It is confidence in a gap that a second sample
+would not have reproduced. A difference of two units means something quite different when the measurements
+inside each group vary by half a unit than when they vary by ten units, and it means something different
+again when each group has six observations rather than six hundred. Reading a difference honestly means
+holding all three of those facts — the gap, the spread, and the group sizes — in view at once, and refusing
+to report the first without the other two. That habit is worth more than any formula you will meet later,
+because the formulas assume you have already formed it.
+
+## Learning goals
+
+By the end of this week you should be able to:
+
+- Compute a **difference of group averages** and state it, with units, as a comparison in context rather than
+  as a bare number.
+- Compare that difference against the **spread within each group**, and explain in one sentence why the same
+  gap can be convincing in one setting and meaningless in another.
+- Read a pair of **side-by-side distribution displays** for centre, spread, and overlap, and say which of the
+  three the display makes clearest.
+- Explain, without using the machinery of testing, why a difference computed from **small groups** is less
+  trustworthy than the same difference computed from large ones.
+- Identify, in a written claim about two groups, the specific piece of information that has been **left out**,
+  and say what the claim would need in order to be defensible.
+
+## Core vocabulary
+
+- **Group average.** The arithmetic mean of the measurements in one group. It is a summary, not a
+  measurement: no individual in the group need be anywhere near it.
+- **Difference of averages.** One group's average minus the other's, carrying the units of the original
+  measurement and a sign that depends entirely on the order you chose to subtract in. Say which order you
+  used.
+- **Within-group spread.** How much the measurements inside a single group disagree with each other. It sets
+  the scale against which any between-group gap must be judged.
+- **Overlap.** The extent to which the two groups' measurements occupy the same range of values. Two group
+  averages can differ while almost every individual measurement is common to both groups.
+- **Sampling wobble.** The amount by which a summary would change if you repeated the whole measurement
+  exercise on fresh material from the same source. It is the quantity the second half of this course exists
+  to describe, and this week's job is only to make you expect it.
+
+## Concept development
+
+### The gap is meaningless without the scale it is measured against
+
+Suppose two synthetic production lines are measured on some quality index, and line A averages 2 index points
+above line B. Is that a lot? The question has no answer yet, because nothing has told you what an index
+point is worth in the only currency that matters here: the variation you would see anyway.
+
+Put it this way. If the measurements inside line A run from 49.5 to 50.5, and those inside line B run from
+47.5 to 48.5, then a 2-point gap is enormous — it is twice the entire range of either group, and no
+measurement from one line is anywhere near any measurement from the other. If instead line A's measurements
+run from 20 to 80 and line B's from 18 to 78, the same 2-point gap has essentially vanished into the noise;
+you could pick one item from each line and find the B item higher more often than not.
+
+The gap did not change. What changed is the scale it is read against. This is the single most important idea
+in the week, and it is why every honest report of a difference is accompanied by a description of the spread
+inside the groups. A difference reported alone is not a small claim; it is an unfalsifiable one, because the
+reader has been given no way to judge it.
+
+### Three things to read, in a fixed order
+
+When you are handed a display of two groups, read it in the same order every time. The order matters because
+each reading changes how you should interpret the next.
+
+**Centres first.** Where does each group sit? This gives you the direction and the raw size of the gap, in
+the measurement's own units. Write it down with units and with the subtraction order made explicit. This is
+the number most reports lead with, and it is the least informative of the three.
+
+**Spreads second.** How much do measurements disagree inside each group? Compare the two spreads with each
+other as well as with the gap. Two groups with a small gap and tiny spreads may be more clearly separated
+than two groups with a large gap and enormous spreads. Note also whether the two spreads are similar: a
+treatment that changes consistency rather than level is a real finding, and reading only centres hides it
+completely.
+
+**Overlap third.** How much of each group's range is shared with the other's? Heavy overlap is the warning
+that group membership tells you very little about an individual, even when the averages differ. This is the
+reading that most often contradicts the headline, and it is the one most often omitted.
+
+### Why small groups make everything less trustworthy
+
+There is a fourth fact that no single display can show you, and it is the reason this week ends in a question
+rather than an answer. Every summary you have computed came from the particular material you happened to
+measure. Measure different material from the same source and every one of those summaries would come out
+somewhat different.
+
+How much different depends chiefly on how much material you had. With six measurements per group, a group
+average is a jumpy, unreliable thing: one unusual item can move it substantially, and the gap between two
+such averages inherits the jumpiness of both. With six hundred measurements per group, individual oddities
+average away and the group averages settle down; a gap between them is far more likely to reappear if you
+repeat the exercise.
+
+This is why "line A averaged 2 points above line B" is a much weaker statement when each line contributed six
+items than when each contributed six hundred, even though the arithmetic is identical. Nothing this week lets
+you put a number on that weakness. What this week does is make you refuse to read a difference without
+asking how much material it rests on — which is exactly the question the rest of the course answers.
+
+## Worked examples
+
+### Worked example — two synthetic production lines, read three ways
+
+A synthetic quality index is recorded on twelve items from line A and twelve from line B. All numbers below
+are invented for this benchmark and describe nothing real.
+
+The display below sets the two groups on a shared axis so the eye can compare them directly.
+
+![**Two synthetic groups on a shared axis (synthetic).** Line A sits above line B in centre, with similar
+spread in each group and a visible band of shared values between
+them.](assets/two-group-comparison.svg){#fig-two-group fig-alt="Two horizontal box-like summaries drawn on one shared axis running from about 40 to about 60. The upper summary, labelled line A, is centred near 52 with its middle band spanning roughly 50 to 54. The lower summary, labelled line B, is centred near 50 with its middle band spanning roughly 48 to 52. The two middle bands share the range from about 50 to 52."}
+
+::: {.callout-note appearance="minimal"}
+**What the figure shows (non-visual equivalent).** Line A's centre sits about 2 index points above line B's.
+The middle band of each group spans about 4 index points, so the gap between centres is roughly half the
+width of either band. The two bands share a region of about 2 points, which means a substantial fraction of
+individual items from the two lines take similar values. The display makes the centre difference and the
+overlap clear; it says nothing about how either summary would move on fresh material. *Synthetic data;
+numbers are illustrative.*
+:::
+
+Read it in the fixed order. **Centres:** line A averages about 52 index points against line B's 50, so the
+difference of averages is about 2 points, taking A minus B. **Spreads:** the middle band of each group covers
+about 4 points, and the two are close to equal, so line A is not merely higher but no less consistent.
+**Overlap:** the bands share roughly 2 points of range, which tells you that plenty of individual items from
+line B score as well as a typical item from line A.
+
+A careful one-sentence reading: *"Among the items measured, line A's quality index averaged about two points
+above line B's, with comparable variability in the two lines and a substantial band of shared values, so the
+difference describes the groups on average rather than separating individual items."* Notice what that
+sentence does not say. It does not say line A is better, it does not say the difference would reappear on
+fresh material, and it does not attach any probability to anything.
+
+### Worked example — the same gap, a different verdict (transfer example; synthetic)
+
+Now hold the gap fixed and change only the spread. A second synthetic pair of lines, C and D, again differ by
+about 2 index points in their averages, but the measurements inside each line disagree far more.
+
+![**The same gap against a wider scale (synthetic).** Lines C and D differ by the same two index points as A
+and B, but each group's spread is roughly four times wider, so the two groups almost entirely
+overlap.](assets/same-gap-wider-spread.svg){#fig-same-gap fig-alt="Two horizontal box-like summaries on one shared axis running from about 20 to about 80. The upper summary, labelled line C, is centred near 52 with its middle band spanning roughly 36 to 68. The lower summary, labelled line D, is centred near 50 with its middle band spanning roughly 34 to 66. The two middle bands are nearly coincident."}
+
+::: {.callout-note appearance="minimal"}
+**What the figure shows (non-visual equivalent).** The distance between the two centres is the same two index
+points as in the previous figure, but each group's middle band now spans about 32 points instead of about 4.
+The gap is therefore about one sixteenth of the width of a band rather than about half of it, and the two
+bands are nearly coincident. The same difference of averages that looked substantial in the first comparison
+is negligible here. *Synthetic data; numbers are illustrative.*
+:::
+
+The arithmetic is unchanged: about 2 index points, C minus D. The reading is completely different. The gap is
+now a small fraction of the ordinary disagreement inside either group, the two groups occupy almost the same
+range, and knowing which line an item came from would tell you almost nothing about its index. A report that
+said only "line C averaged two points above line D" would be arithmetically true and practically misleading,
+which is the specific failure this week exists to prevent.
+
+The same idea can be explored by simulation rather than by reading a display: generate two groups from
+sources that differ by a known amount, vary the within-group spread, and watch how the same difference of
+averages moves from obvious to invisible.
+
+```{r}
+#| label: two-group-spread-demo
+#| eval: false
+set.seed(20260729)
+
+# SYNTHETIC BENCHMARK CODE. Generate two groups whose sources differ by exactly 2 index
+# points, then vary only the within-group spread and see how the same gap reads.
+simulate_pair <- function(spread, n = 12) {
+  a <- rnorm(n, mean = 52, sd = spread)
+  b <- rnorm(n, mean = 50, sd = spread)
+  c(gap = mean(a) - mean(b), spread = spread)
+}
+
+narrow <- simulate_pair(spread = 1)    # the first comparison: gap dominates the spread
+wide   <- simulate_pair(spread = 16)   # the transfer comparison: spread swallows the gap
+
+boxplot(list(narrow = rnorm(200, 52, 1), wide = rnorm(200, 52, 16)),
+        main = "Same centre, different scale", ylab = "synthetic index")
+```
+
+**This chunk is shown but not executed on this page** (`eval: false`) — running it yourself is the point, and
+the two figures above already show the endpoints of what it explores. The figure below was produced by
+running exactly this comparison separately, with the same seed, so you can check your expectation against a
+drawn result.
+
+![**Gap against spread, drawn (synthetic).** As the within-group spread grows, the same two-point difference
+of averages shrinks from a clear separation to a
+negligible one.](assets/gap-against-spread.svg){#fig-gap-spread fig-alt="A line falling from upper left to lower right. The horizontal axis is labelled within-group spread and runs from small to large. The vertical axis is labelled how clearly the two groups separate. The curve starts high on the left, where the groups separate clearly, and flattens near the bottom on the right, where they do not."}
+
+::: {.callout-note appearance="minimal"}
+**What the figure shows (non-visual equivalent).** Holding the difference of averages fixed at two index
+points, the clarity with which the two groups separate falls steeply as the within-group spread increases,
+and then flattens: beyond a certain spread, further increases barely matter because the groups already
+overlap almost completely. The horizontal axis is the scale the gap is read against; the vertical axis is how
+much the gap tells you. *Synthetic data; numbers are illustrative.*
+:::
+
+## A common mistake
+
+The signature error of this week is **reporting the gap and stopping there**. It is easy to do and it reads
+as precision: a single number, in real units, with a direction. The trouble is that the number is
+uninterpretable on its own, and a reader who trusts it has been given no way to discover that.
+
+A close cousin is **reading centres and ignoring overlap**. Two groups whose averages differ by a comfortable
+margin can still share almost all of their range, and in that situation a sentence like "group A items score
+higher" is false of a large fraction of the individual items. The averages differ; the items mostly do not.
+Reporting the first as though it implied the second is the most common way an honest table quietly misleads.
+
+There is a third, quieter version: **treating a difference from a small sample as though it were a
+difference from a large one**. Nothing in the arithmetic warns you. The cure for all three is the same fixed
+discipline — gap, then spread, then overlap, then how much material each summary rests on — and a refusal to
+write the first without the other three.
+
+## Low-stakes self-checks (ungraded)
+
+Ungraded — for your own practice, no submission.
+
+1. Two synthetic groups have averages of 30 and 34 on some index. What single further piece of information do
+   you most need before you can say whether the four-point gap is large?
+2. Group P and group Q have nearly identical averages, but group P's measurements disagree with each other
+   about twice as much as group Q's. In one sentence, what does that tell you about how the two groups
+   differ?
+3. Two groups differ by 5 units in their averages, and each group's middle band spans 40 units. Describe the
+   overlap you would expect, and say what a report claiming "group one scores higher" would be getting wrong.
+4. Explain, in one sentence and without using the word significant, why the same difference of averages is
+   weaker evidence from eight measurements per group than from eight hundred.
+5. Write the one-sentence reading you would give a colleague for the first worked example above, naming the
+   typical difference and one thing the comparison does not establish.
+
+## Reading and source pointer
+
+This week is framed against **SYNTHETIC REFERENCE A**, chapters 4-5, which supply the sequence for comparing
+two groups, and **SYNTHETIC REFERENCE B**, section 2.3, which supplies the treatment of a difference's
+variability. Both references are **wholly invented for this benchmark fixture** and do not exist; they are
+named here only so that the page carries the source-disclosure beat the anatomy profile expects. *These notes
+are the fixture's own synthesis.* No prose, examples, figures, datasets, or exercises are reproduced from any
+real course or text.
+
+## Public vs. graded
+
+These notes, examples, and self-checks are **public and ungraded** — study material only. No graded prompts,
+answer keys, rubrics, point values, or due dates appear here. Graded work of any kind would live in the
+learning-management system, which is authoritative for due dates, submissions, and grades. If this page and
+the learning-management system ever disagree, follow the learning-management system.
+
+## Looking ahead
+
+This week compared two groups by putting their summaries side by side and reading the gap against the spread.
+It ended on a question it could not answer: how much would that gap move if the whole exercise were repeated?
+Next week takes that question seriously. We hold the two sources fixed, draw fresh material from them
+repeatedly, and watch the difference of averages wander — which turns "the gap might have come out otherwise"
+from a caution into something you can see and eventually measure.
+
+## See also
+
+- [Week 5 — Describing one group](strong_weekly_note.qmd) — centre, spread, and shape for a single batch;
+  this week sets two of those summaries against each other. (Self-link: this benchmark fixture has no
+  sibling pages.)
+- [Week 7 — How much a summary wobbles](strong_weekly_note.qmd) — repeated sampling and the variability of a
+  difference. (Self-link, as above.)

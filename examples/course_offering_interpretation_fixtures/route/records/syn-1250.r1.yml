@@ -1,0 +1,271 @@
+# SYNTHETIC ordinary-scope course offering interpretation record (route fixture, grammar 0.2.0), written by
+# worker/tools/make_route_fixtures.py of CURR-SYLLABUS-TO-PLAN-V01-001. Wholly synthetic: no real course,
+# person, or decision. Input root: the repository root.
+schema_type: course_offering_interpretation
+grammar_version: 0.2.0
+record_id: coi-syn-1250-fall-2099
+revision: 1
+supersedes: null
+scope: ordinary
+sources:
+  syllabus:
+    role: official
+    path: examples/course_draft_lab_fixtures/syllabus.lab_led_studio.md
+    sha256: 57caac95b23d693b6b7106b960d022fcbd4e2f1b2a19b0a9a985f52375d5cd4d
+    encoding: utf-8
+  schedule_calendar: null
+facts:
+- fact_id: F-label
+  field: course.label
+  value: SYN 1250
+  evidence:
+  - 'Course: SYN 1250 — Computing Studio for Mathematics'
+  classification: public_eligible
+- fact_id: F-title
+  field: course.title
+  value: Computing Studio for Mathematics
+  evidence:
+  - 'Course: SYN 1250 — Computing Studio for Mathematics'
+  classification: public_eligible
+- fact_id: F-credits
+  field: offering.credit_hours
+  value: 3
+  evidence:
+  - 'Credits: 3 (two 75-minute studio sessions per week in a computer studio)'
+  classification: public_eligible
+- fact_id: F-term
+  field: offering.term
+  value: Fall 2099
+  evidence:
+  - 'Term: Fall 2099'
+  classification: public_eligible
+- fact_id: F-delivery
+  field: syllabus.statement
+  value: 'Delivery: in-person studio, standard three-credit pattern'
+  evidence:
+  - 'Delivery: in-person studio, standard three-credit pattern'
+  classification: public_eligible
+- fact_id: F-meetings
+  field: offering.meeting_pattern
+  value: Tuesday/Thursday, 75 minutes, computer studio
+  evidence:
+  - 'Meetings: Tuesday/Thursday, 75 minutes, computer studio'
+  classification: public_eligible
+- fact_id: F-purpose
+  field: course.description
+  value: 'Students learn to use R, Quarto, and LaTeX as everyday mathematical tools: computing reproducibly, reporting
+    results whose numbers come from code, and writing mathematics clearly.'
+  evidence:
+  - 'Students learn to use R, Quarto, and LaTeX as everyday mathematical tools: computing reproducibly, reporting
+    results whose numbers come from code, and writing mathematics clearly.'
+  classification: public_eligible
+- fact_id: F-studio
+  field: syllabus.statement
+  value: Every unit is a hands-on lab; short explanations and demonstrations happen at the point of need, inside
+    the lab, rather than in separate lectures.
+  evidence:
+  - Every unit is a hands-on lab; short explanations and demonstrations happen at the point of need, inside the
+    lab, rather than in separate lectures.
+  classification: public_eligible
+- fact_id: F-out-1
+  field: course.outcome
+  value: Run a short R script on a data file and explain what it computes.
+  evidence:
+  - Run a short R script on a data file and explain what it computes.
+  classification: public_eligible
+- fact_id: F-out-2
+  field: course.outcome
+  value: Render a Quarto report whose numbers come from code rather than from copying.
+  evidence:
+  - Render a Quarto report whose numbers come from code rather than from copying.
+  classification: public_eligible
+- fact_id: F-out-3
+  field: course.outcome
+  value: Typeset a short proof with standard LaTeX notation and a compiled bibliography.
+  evidence:
+  - Typeset a short proof with standard LaTeX notation and a compiled bibliography.
+  classification: public_eligible
+- fact_id: F-unit-1
+  field: syllabus.topic
+  value: 'Unit 1 (weeks 1-7): Reproducible summaries — reading data, group summaries, rendered reports.'
+  evidence:
+  - 'Unit 1 (weeks 1-7): Reproducible summaries — reading data, group summaries, rendered reports.'
+  classification: public_eligible
+- fact_id: F-lab-1
+  field: syllabus.statement
+  value: Studio lab 1 builds the script-and-report workflow every later lab uses.
+  evidence:
+  - Studio lab 1 builds the script-and-report workflow every later lab uses.
+  classification: public_eligible
+- fact_id: F-unit-2
+  field: syllabus.topic
+  value: 'Unit 2 (weeks 8-15): Writing mathematics — LaTeX structure, proof by induction, citations.'
+  evidence:
+  - 'Unit 2 (weeks 8-15): Writing mathematics — LaTeX structure, proof by induction, citations.'
+  classification: public_eligible
+- fact_id: F-lab-2
+  field: syllabus.statement
+  value: Studio lab 2 introduces mathematical writing with LaTeX.
+  evidence:
+  - Studio lab 2 introduces mathematical writing with LaTeX.
+  classification: public_eligible
+- fact_id: F-start
+  field: calendar.term_start
+  value: '2099-08-24'
+  evidence:
+  - Term runs 2099-08-24 through 2099-12-11.
+  classification: public_eligible
+- fact_id: F-end
+  field: calendar.term_end
+  value: '2099-12-11'
+  evidence:
+  - Term runs 2099-08-24 through 2099-12-11.
+  classification: public_eligible
+- fact_id: F-access
+  field: syllabus.statement
+  value: All course materials are provided on the public course site at no cost.
+  evidence:
+  - All course materials are provided on the public course site at no cost.
+  classification: public_eligible
+- fact_id: F-lms
+  field: syllabus.statement
+  value: Graded work, its timing, and its submission live in the LMS, which remains authoritative for section logistics
+    and graded details.
+  evidence:
+  - Graded work, its timing, and its submission live in the LMS, which remains authoritative for section logistics
+    and graded details.
+  classification: public_eligible
+interpretations:
+- interpretation_id: I-delivery-mode
+  field: offering.delivery_mode
+  value: in_person
+  basis:
+  - F-delivery
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-pattern
+  field: course_draft.delivery_pattern
+  value: standard_three_credit
+  basis:
+  - F-delivery
+  - F-credits
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-contact
+  field: offering.contact_pattern
+  value: two 75-minute studio sessions per week
+  basis:
+  - F-credits
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-intent
+  field: course_draft.course_intent
+  value: 'Students learn to use R, Quarto, and LaTeX as everyday mathematical tools: computing reproducibly, reporting
+    results whose numbers come from code, and writing mathematics clearly.'
+  basis:
+  - F-purpose
+  mode: restatement
+  classification: public_eligible
+- interpretation_id: I-audience
+  field: course_draft.audience
+  value: first-year mathematics students; no programming experience assumed
+  basis:
+  - F-purpose
+  - F-studio
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-constraints
+  field: course_draft.constraints
+  value: Zero student cost; the public course site is the primary source of truth; graded work stays in the LMS,
+    which remains authoritative for section logistics and graded details.
+  basis:
+  - F-access
+  - F-lms
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-units
+  field: course_draft.unit_plan
+  value:
+  - unit_id: unit-01
+    title: Reproducible summaries
+    topics:
+    - reading data
+    - group summaries
+    - rendered reports
+    lab:
+      basis: syllabus
+      basis_note: The syllabus names studio lab 1 as the start of the script-and-report workflow every later lab
+        uses.
+  - unit_id: unit-02
+    title: Writing mathematics
+    topics:
+    - LaTeX structure
+    - proof by induction
+    - citations
+    lab:
+      basis: syllabus
+      basis_note: The syllabus names mathematical writing with LaTeX as the second studio strand, introduced in
+        studio lab 2.
+  basis:
+  - F-unit-1
+  - F-lab-1
+  - F-unit-2
+  - F-lab-2
+  - F-studio
+  mode: proposal
+  classification: public_eligible
+- interpretation_id: I-sources
+  field: course_draft.source_posture
+  value:
+    open_sources:
+    - source_id: synthetic-r-guide
+      title: A synthetic open guide to R
+      author_or_org: A synthetic open-software collective
+      role: tool_documentation
+      access_status: open_verified
+      url: https://example.org/synthetic-r-guide
+      license:
+        label: CC BY 4.0
+        status: verified
+        verified_on: '2099-08-01'
+    - source_id: synthetic-latex-guide
+      title: A synthetic open LaTeX guide
+      author_or_org: A synthetic typesetting collective
+      role: tool_documentation
+      access_status: open_unverified
+      url: https://example.org/synthetic-latex-guide
+      license:
+        label: CC BY-SA 4.0
+        status: unverified
+    supplements_note: Free software and open guides support the studio labs; students never have to buy software
+      or assemble the course from scattered materials.
+  basis:
+  - F-access
+  mode: reading
+  classification: public_eligible
+defaults: []
+decisions:
+- decision_id: D-config
+  field: course_draft.starting_configuration
+  value:
+    configuration: starting_configurations/course_draft_p4_lab_led.0.1.0.yml
+    sha256: 98053dfdc6c30d01301ad00cc8f49e10e5e307d02303694cd8d7211b5a9981b9
+    modifier_reasons: {}
+  statement: Use the lab-led configuration for this studio course.
+  words: P4 - every unit is a lab.
+  decided_by: Casey Human Owner
+  decided_on: '2099-08-01'
+  status: passed_by_human
+  classification: public_eligible
+questions: []
+capability_gaps: []
+grants_no_authority:
+  approval: false
+  write_authorization: false
+  private_content_access: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  declassification: false
+notes: SYNTHETIC route fixture for starting configuration P4 (lab-led), reading the lab fixtures' own lab-led studio
+  syllabus so their lab bundle serves end to end.

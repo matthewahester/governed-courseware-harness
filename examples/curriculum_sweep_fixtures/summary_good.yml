@@ -1,0 +1,123 @@
+# SYNTHETIC fixture for check:curriculum_sweep_summary. Describes no real course, names no real
+# portfolio, and governs nothing.
+# a well-formed course shell summary: falsifiable basis, verified zero private-path exclusion
+cache_basis:
+  analyzer_id: course_shell_and_profile_health
+  analyzer_version: 0.1.0
+  computed_date: synthetic
+  control_ref: policy:polish_format_consistency
+  control_version: 0.3.0
+  decision_refs_digest: null
+  profile_artifact_digest: null
+  profile_ref: null
+  profile_version: null
+  public_input_digest: aa1a0b1cfcb3f5306d17439301b20ed98b2a7ed5cabe5f5488aa692089108611
+course_id: course:course-00
+currentness_signals:
+  absent: true
+  conflict: false
+  distinct: []
+  signals: []
+date: synthetic
+limitations: Public shell structure and profile-binding health for one course at one moment under one stated basis. Evidence, not certification.
+observed_paths:
+- _quarto.yml
+- index.qmd
+- schedule.qmd
+- syllabus.qmd
+private_content_exclusion:
+  method: 'three independent layers: the declared exclusions are probed BEHAVIOURALLY so a decoy pattern cannot satisfy the requirement textually; a private shape is refused before any read; and the set of paths ACTUALLY OPENED is re-tested against those exclusions afterwards, because ''the guard runs'' and ''nothing private was opened'' are different statements and only the second is evidence'
+  private_paths_opened: 0
+  private_paths_skipped: []
+  probes:
+  - probe: assessment_production/item.qmd
+    rejected: true
+    shape: assessment_production
+  - probe: notes/unit_key.md
+    rejected: true
+    shape: answer keys
+  - probe: notes/secure_exam.qmd
+    rejected: true
+    shape: secure items
+  - probe: lms/export.qmd
+    rejected: true
+    shape: LMS material
+  - probe: holds/held.qmd
+    rejected: true
+    shape: holds
+  - probe: syllabus_key.qmd
+    rejected: true
+    shape: answer keys, top level
+  - probe: secure_exam.qmd
+    rejected: true
+    shape: secure items, top level
+  - probe: lms_export.qmd
+    rejected: true
+    shape: LMS material, top level
+  - probe: holds.qmd
+    rejected: true
+    shape: holds, top level
+  - probe: assessment_production.qmd
+    rejected: true
+    shape: assessment production, top level
+  public_paths_opened: 4
+  verified: true
+  verified_over:
+  - _quarto.yml
+  - index.qmd
+  - schedule.qmd
+  - syllabus.qmd
+profile_binding_health:
+  profile_ref: null
+  profile_version: null
+  state: absent
+public_shell_evidence:
+  contact:
+    evidence: an address beside an instructor/contact cue
+    found: true
+    where: syllabus.qmd
+  landing: index.qmd
+  nav_targets:
+  - href: index.qmd
+    label: Home
+    resolved_as: index.qmd
+    resolves: true
+    source: navbar.left
+  - href: syllabus.qmd
+    label: Syllabus
+    resolved_as: syllabus.qmd
+    resolves: true
+    source: navbar.left
+  - href: schedule.qmd
+    label: Schedule
+    resolved_as: schedule.qmd
+    resolves: true
+    source: navbar.left
+  quarto:
+    has_footer: false
+    has_navbar: true
+    has_sidebar: false
+    site_url: https://example.test/course-00/
+    title: Course 0
+  surfaces:
+    index:
+      file: index.qmd
+      link_count: 2
+      unresolved_links: []
+    schedule:
+      file: schedule.qmd
+      link_count: 0
+      unresolved_links: []
+    syllabus:
+      file: syllabus.qmd
+      link_count: 0
+      unresolved_links: []
+  unresolved_nav_targets: []
+resolution:
+  resolved: true
+  site_url_verified: true
+schema_type: course_shell_summary
+slug: course-00
+summary_digest: 857b5bbdc27c21ae9b6d2cf0c3ea57d4e6711000932f92ff89442b399f447ffd
+summary_version: 0.1.0
+title: Course 0

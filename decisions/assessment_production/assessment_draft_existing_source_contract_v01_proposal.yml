@@ -1,0 +1,136 @@
+# curriculum-agent-v3 — IMPLEMENTATION PROPOSAL: the Assessment Draft existing-governed-source
+# successor contract (v0.1).
+#
+# WHAT THIS IS. The technical proposal record for a DORMANT, activation-gated Assessment Draft
+# capability: rendering the content of an EXISTING governed assessment draft under a NEW approved
+# plan, with a closed set of permitted changes. A plan declares it through one optional closed
+# `content_origin` block whose only mode is `existing_governed_source`. The block binds THIS record
+# and a SEPARATE owner activation record each by safe path and SHA-256, binds a human-supplied
+# private-content access grant file by SHA-256, and binds the prior draft's frozen source, plan
+# digest, approval, receipt, PDF, and (when the prior approval was a program projection) its
+# program approval — every one a record identity or a digest, never an absolute path. Implemented
+# under mission CURR-ASSESSMENT-DRAFT-EXISTING-SOURCE-ORIGIN-V01-002, validated over synthetic
+# fixtures only.
+#
+# WHAT THIS IS NOT. Not an owner decision, not a ratification, not an activation, not a default,
+# and not real-course authority. This record is PROPOSED BY THE OPERATING IMPLEMENTATION SESSION;
+# nothing in it records, implies, or stands in for a decision by the owner. No activation record
+# exists anywhere in this repository, so no ordinary plan can operate under this contract: the
+# successor's own corroboration gate refuses every content_origin plan until the owner ratifies
+# this proposal AND authors the separate activation record described below. Even after that,
+# every real run still needs a human-supplied access grant naming the prior package AND a fresh
+# human approval of the newly resolved plan — three distinct human acts, none of which this record
+# performs.
+schema_type: assessment_production_implementation_proposal
+proposal_id: assessment_draft_existing_source_contract_v01
+contract_version: "0.1.0"
+proposed_by: >-
+  operating implementation session (CURR-ASSESSMENT-DRAFT-EXISTING-SOURCE-ORIGIN-V01-002; design
+  adjudicated read-only under CURR-ASSESSMENT-TAGGED-PDF-HW03-PILOT-V01-016B and
+  CURR-ASSESSMENT-DRAFT-EXISTING-SOURCE-AUTHORITY-V01-001)
+proposed_on: "2026-09-02"
+status: proposed
+ratification: >-
+  pending owner ratification. Ratifying this proposal, and separately authoring the activation
+  record that makes it operable, are reserved to Matt Hester; this file records neither.
+
+motivating_defect: >
+  Verified read-only on 2026-09-02: the Assessment Draft approval summary states, for every plan,
+  that no prior assessment is read and that the content is written fresh, and the receipt records
+  the content as model-drafted under the approved plan. A pilot that carries an existing approved
+  draft's content forward under a new PDF appearance could therefore only be described untruthfully,
+  and the plan grammar offered no field through which the prior read, its human authority, or its
+  lineage could be declared, verified, or shown to the approving human.
+
+proposal: >
+  A plan MAY declare `content_origin` with mode `existing_governed_source`. When it does, the kernel
+  — before it opens any prior private record — corroborates this proposal and the separate owner
+  activation record it pins; loads the pinned access-grant FILE without following links and requires
+  its bytes to hash to the plan's binding; validates the grant through the strict file-record entry
+  point (closed grammar, the union human-authorship gate on granted_by, strict dates, the explicit
+  owner-decision source, a recorder distinct from the grantor, and no revocation); verifies the
+  run-supplied prior draft root against the grant's private-root identity and canonical fingerprint;
+  and confirms every prior record it intends to read is inside the grant's named material. Only
+  then does it hash the prior frozen source, plan, approval, receipt, and PDF against the plan's
+  bindings, recompute the prior plan's canonical digest, require the prior approval and receipt to
+  agree, require the prior program lineage to agree without claiming the new plan is a program
+  projection, require the new plan's governed content fields to equal the prior plan's except the
+  explicitly permitted successor differences, require visual_stimuli equality including every asset
+  digest, and — at production and revision — require the new source to differ from the prior frozen
+  source only within the closed permitted_changes vocabulary (plan_binding, document_language,
+  figure_alt_text) with source_id unchanged. The approval summary then says plainly that the content
+  is carried over under a separate human-given access permission, lists the permitted changes in
+  ordinary language, and says the figures are carried over byte-for-byte; the receipt records the
+  honest provenance label existing_governed_source_rerendered_under_approved_plan, a closed lineage
+  echo, the immutable grant binding, the run-local observed root, and a frozen byte-preserved copy of
+  the grant. Plans without the block resolve, summarize, approve, produce, revise, rerender,
+  reconstruct, and validate byte-for-byte exactly as before.
+
+authority_separation: >
+  The plan carries no authority. It references the grant and binds it by digest; it may never carry
+  authorized_by, authorized_on, granted_by, read_permission, or an independent purpose, and the
+  structural checker refuses each of those by name. The Assessment Draft approval contract, its
+  checker, its question, its covers list, and its grants_no_authority block are byte-identical:
+  `private_content_access: false` stays truthful because the approval itself grants no read — the
+  separate human grant does. No absolute prior-package path enters plan identity: the root is
+  supplied per run, checked against the grant's identity and fingerprint, and recorded only as
+  run-local observation. The stored stimulus relationship fresh_course_grammar is unchanged and
+  keeps its ratified meaning (drawn in the course grammar, not direct reuse of a bound public
+  teaching source); assessment lineage is expressed and verified through content_origin, and the
+  summary never calls carried-over figures newly drawn.
+
+activation_grammar: >
+  The activation record this gate corroborates is a separate governed file under
+  decisions/assessment_production/ whose grammar is CLOSED to exactly nine keys: schema_type
+  assessment_draft_existing_source_activation; a constrained lowercase activation_id;
+  decision_maker (a named human passing the union human-authorship screen); decision_source, which
+  must be explicit_decision_in_session — the one explicit owner-decision source this repository
+  records, so a mission directive can never stand in for the owner; a real YYYY-MM-DD activated_on
+  that does not precede this record's proposed_on; status ratified, the one unambiguous operable
+  meaning (recorded, proposed, or drafted activates nothing); activates_contract naming this
+  record's exact path and SHA-256; a ratified_scope closed to activating exactly
+  existing_governed_source_contract at contract_version 0.1.0 and nothing wider; and
+  grants_no_authority declaring, each explicitly false, that activation grants no standing-default
+  epoch, selector repoint, real-course run, assessment-plan approval, publication, release,
+  correctness certification, or accessibility certification — a single true refuses the whole
+  record. Any unknown key, missing key, malformed date, blank id, non-human attribution, wrong
+  decision source, widened scope, drifted digest, or non-ratified status refuses. It is DESCRIBED
+  here and deliberately NOT instantiated: authoring it is the owner's act.
+
+model: docs/assessment-draft-model.md
+module: scripts/_assessment_draft.py
+
+human_reserved:
+  - ratifying this proposal (adopting the existing-governed-source doctrine for the Assessment Draft path)
+  - authoring the activation record described above (nothing else makes the successor operable)
+  - supplying, and later revoking, every private-content access grant that names a prior package
+  - approving the first real plan declared under it, and every plan after
+  - resuming the MATH 21003 Fall 2026 Homework 3 tagged-PDF pilot (a separate decision, not begun here)
+  - activating any semantically tagged PDF appearance as a standing default
+  - correctness acceptance, accessibility sign-off, and rights determinations
+
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+  profile_activation: false
+
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-DRAFT-EXISTING-SOURCE-ORIGIN-V01-002 (authorized by Matt Hester,
+    2026-09-02) as an implementation mission with doctrine adoption, activation, grant supply, real
+    content, and approval explicitly reserved. All execution evidence is synthetic; no real course
+    package, pilot root, or instructor material was read or changed.
+
+limitations: >
+  A proposal, not an authorization. The canonical source comparison proves structural equality
+  within a closed change vocabulary, never legibility, fairness, pedagogical fit, correctness, or
+  accessibility; the human-authorship screens on the grant and the activation are policy
+  attribution, not identity authentication; the private-root fingerprint binds a canonical path,
+  not private content; and nothing produced under this successor is student-ready, delivery-ready,
+  or release-ready.

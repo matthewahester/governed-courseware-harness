@@ -1,0 +1,557 @@
+# v3 foundation record — policy control. NON-EXECUTABLE specification (shape + doctrine).
+#
+# v0.4.0 (2026-07-28) — THE PRODUCT CORRECTION. The first real v0.3.0 run resolved, projected, attributed, and
+# rendered correctly and produced a document that was not usable as an instructor-facing product: it narrated
+# the harness's own state (unselected-control explanations, a register legend, per-statement register labels,
+# date-derivation arithmetic, absent-field commentary, syllabus-conflict analysis, section fill-in fields, and
+# multi-paragraph machine-draft disclaimers) in the space a colleague needed teaching help. Matt Hester made
+# the governing product decision on 2026-07-28 and it is TRANSCRIBED here, not made here: guide granularity is
+# ONE INSTRUCTIONAL WEEK; section specificity is NONE; the audience is any instructor teaching the shared
+# course version; the ordinary output is PRACTICAL TEACHING SUPPORT rather than governance explanation;
+# attribution and provenance are RETAINED INTERNALLY AND CHECKED but not printed throughout the
+# instructor-facing PDF; missing metadata and unresolved control details are DISCLOSED IN THE RUN REPORT rather
+# than narrated in the guide; and the preferred format is a compact weekly packet with substantial teaching
+# help, examples, and writable notes. Nothing this control says about CONTENT boundaries, the closed
+# projection, the five registers, attribution totality and exclusivity, the claim ceiling, or the human-reserved
+# decisions is relaxed by that correction. What changed is WHERE the machine-readable record's governance
+# detail is READ, not whether it is KEPT. The compact-meeting profile (v0.3.0), its signed selection, and the
+# first real meeting run are PRESERVED UNCHANGED as historical evidence and are not rewritten.
+#
+# v0.3.0 (2026-07-27) — THE FAMILY BECAME RUNNABLE, IN ONE BOUNDED DIRECTION. v0.1.0/v0.2.0 governed a
+# modeling tranche in which nothing ran. This version adds the PREPARE operation (purpose polish, lane
+# authoring, authorization produce_private, target_surface private): it assembles ONE private compact meeting
+# guide for ONE meeting of a completed course and renders a PRIVATE REVIEW PDF, writing ONLY into its own run
+# directory under _state/. It transcribes an owner-lane decision a human already made and recorded; it makes
+# none. Everything the earlier versions forbade about CONTENT — the five registers, the closed projection, the
+# mandatory-empty section slots, the claim ceiling, the boundary — is unchanged and unrelaxed. What narrowed is
+# exactly one clause: "may not write anything, in any lane" becomes "may not write any path outside its own run
+# directory", because an operation that may produce nothing can produce no guide.
+# The doctrine of the Instructor Guide Polish TOOL FAMILY: a compact, PRIVATE, instructor-facing meeting
+# guide whose shape is declared by a profile, whose facts are DERIVED from a course that already exists, and
+# whose teaching/presentation choices are SELECTED by a named human and recorded outside the profile. It
+# certifies nothing. A SIBLING of policy:polish_format_consistency and policy:accessibility_readiness, not a
+# scope of either.
+id: policy:instructor_guide
+kind: policy_control
+version: 0.4.0
+title: Instructor Guide (Polish tool family)
+owner: polish
+default_control_level: advisory        # a guide is evidence supporting a human's teaching decision, never a gate
+decision_authority: reviewer           # a reviewer weighs a guide; teaching, correctness, boundary, and release stay human-reserved
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+governing_model: docs/instructor-guide-model.md
+summary: >
+  Governs the Instructor Guide Polish tool family: the preparation of a compact PRIVATE instructor-facing
+  guide for ONE class meeting of a course that already exists. Every ATOMIC CLAIM in a guide belongs to
+  exactly one of five REGISTERS (derived, selected, guide_suggestion, common, section_variable) and the guide says
+  which, in governed instructor-facing labels. Derived claims are observations of the completed course;
+  selected claims are a named human's recorded teaching and presentation choices, never inferred; PROPOSED
+  claims are teaching support the harness itself drafted, unreviewed and endorsed by nobody; common claims are
+  section-invariant COURSE COMMITMENTS carried BY REFERENCE from the sealed syllabus and never re-decided;
+  section_variable slots belong to the RECEIVING instructor and are named-but-empty. It prepares EVIDENCE that
+  supports a human's teaching decision. It
+  never asserts that a meeting will fit its time, that an approach is effective, that a colleague should
+  adopt any of it, or that anything it links to is correct, accessible, or releasable.
+the_four_layers: >
+  artifact derivation -> register attribution -> profile evaluation (role presence + posture + register
+  conformance) -> guide + targeted questions. The layers are separate on purpose: a derivation records what a
+  completed course expresses and judges nothing; attribution assigns each statement exactly one register and
+  is total and exclusive; an evaluation compares the assembled guide with the selected profile and produces a
+  typed outcome carrying its non-claim; and a guide is a proposal to a colleague, never an instruction.
+sibling_not_a_scope: >
+  Instructor Guide is its OWN Polish tool family, a SIBLING of Format and Course Consistency and of
+  Accessibility Readiness rather than a scope of either. FC inspects structural page anatomy against a
+  course's own conventions; Accessibility Readiness inspects source-level conditions against a selected WCAG
+  target; an Instructor Guide is a DERIVED PRIVATE artifact mixing observed fact with recorded human choice,
+  with its own profile kind (instructor_guide_profile), its own registers, and its own non-claims. Keeping
+  them siblings lets this family REUSE the existing machinery (page extraction, the findings ledger, the
+  boundary core, the profile-decision binding, the reinspection carry-forward) without forking any doctrine.
+  A selection for one profile kind structurally cannot resolve another's, so the families never authorize
+  each other.
+reuse_not_fork:
+  - public-page observation reuses scripts/polish_page_anatomy.py (contract:polish_structural_observation);
+    a second extractor would fork the observation of what a page is
+  - the deny side of the assessment reference reuses the single shared core scripts/_boundary_terms.py
+    (PRIVATE_FIELDS); it never runs a parallel leak scanner and never relaxes a deny for a teaching need
+  - key, worked-solution, and rubric-internal material stays exactly where it lives, in
+    contract:instructor_companion_package under its own named instructor_companion_assembly grant; this
+    family neither creates, absorbs, inventories, nor duplicates a companion package
+  - what may be said PUBLICLY about assessment stays in contract:assessment_plan_public_outline, unwidened
+  - the human selection that activates a profile reuses the existing profile-decision binding pattern of
+    contract:polish_course_family_profile_decision and contract:artifact_accessibility_activation_decision,
+    namely an EXTERNAL human record bound to the profile id AND version
+  - findings, questions, and negative evidence ride the ordinary polish_findings_ledger and the six-section
+    run report; there is no rival instructor-guide report object
+the_five_registers: >
+  Every ATOMIC CLAIM in a guide belongs to exactly ONE register, and attribution is TOTAL (every atomic claim
+  has one) and EXCLUSIVE (none has two). DERIVED: an observed fact about the completed course, read from its
+  own public pages, sealed syllabus, calendar, or the assessment METADATA PROJECTION; it names the artifact it
+  was read from and judges nothing. SELECTED: a teaching or presentation choice, carried only where a recorded
+  human selection covers it; an unselected control is OMITTED and recorded as an open question, never
+  defaulted and never filled from a sibling week. GUIDE_SUGGESTION: teaching support the HARNESS ITSELF DRAFTED,
+  unreviewed and endorsed by nobody (see the_guide_suggestion_register). COMMON: a section-invariant expectation
+  carried BY REFERENCE from the sealed syllabus, never re-decided, never introduced where the syllabus lacks
+  it, never softened where the syllabus has it. SECTION_VARIABLE: a fact belonging to the RECEIVING
+  instructor.
+instructor_facing_labels_are_part_of_the_control: >
+  Each register carries an instructor-facing DISPLAY LABEL, and the labels are governed rather than
+  decorative. COMMON in particular must render as COURSE COMMITMENT (or an equivalent that names the sealed
+  syllabus), because the bare word "common" reads as "the usual thing we both do" — a shared teaching default
+  — when it actually means the syllabus committed to this and neither instructor may quietly re-decide it. A
+  colleague who misreads that one label misreads the only register that binds them. GUIDE_SUGGESTION must render in a
+  form that says DRAFT and UNREVIEWED at the point of use, not only in a legend.
+mixed_is_a_container_and_may_not_obscure_attribution: >
+  `mixed` is NOT a register; it is a CONTAINER declaration for a role whose material spans registers. A mixed
+  role must expose SEPARATELY ATTRIBUTED CHILD CLAIMS: every atomic claim inside carries its own register
+  mark, so a reader can see which sentence is a course fact and which is a colleague's preference. A mixed
+  role that renders as one undifferentiated paragraph has defeated the model. A profile must therefore declare
+  BOTH the contributing registers AND that child-claim attribution is required. WHERE THE GUARANTEE LIVES:
+  check:instructor_guide_profile enforces the DECLARATION; it cannot enforce that a rendered guide actually
+  marks each child claim, because this tranche renders nothing. Enforcing attribution against a produced guide
+  is an implementation-tranche obligation, and until it exists that half is profile- and prompt-owned, never
+  code-owned. Over-claiming the first for the second is the failure this clause exists to prevent.
+the_guide_suggestion_register: >
+  DRAFTING IS NOT DECIDING. The capability still never DECIDES how to teach; it may now DRAFT teaching support
+  provided the draft is marked `guide_suggestion` and is therefore visibly nobody's decision. What may be drafted:
+  alternate examples, solution sketches for those examples, pacing suggestions, likely misconceptions,
+  alternate explanations, optional questions — teaching SUPPORT around the meeting, never a claim about the
+  course and never a substitute for a selection. A guide_suggestion claim is a first draft written by the harness,
+  REVIEWED BY NOBODY, carrying no endorsement from the course, the syllabus, or any instructor; it is offered,
+  not recommended.
+  A GUIDE_SUGGESTION CLAIM MAY NEVER: appear as any other register (it is not a course fact, nobody chose it, and the
+  syllabus says nothing about it); satisfy a required role, close a finding, or ground anything — an
+  unselected teaching control remains UNSELECTED and its targeted question still stands, with the draft beside
+  the question and never in place of it; become `selected` by being used, kept, or left uncorrected, since
+  promotion requires a real recorded human selection event and silence is not selection; carry or reconstruct
+  private assessment material, so a solution sketch may only ever be for an example THE GUIDE ITSELF DRAFTED
+  and never for a private AP item or anything recognisably derived from one — `guide_suggestion` widens what the
+  harness may WRITE and widens nothing about what it may READ; or assert timing as fact.
+  CLAIM CEILING, AND WHAT IT DOES NOT DO: drafted content is CORRECTNESS-SENSITIVE BY DEFAULT
+  (docs/polish-model.md section 5). An alternate example's arithmetic, a sketch's algebra, or a misconception's
+  statistical premise may be wrong and nothing here verifies them, so every guide_suggestion claim caps at
+  ready_for_human_review and no check may advance it. The register adds NO new ladder and reuses gate_status
+  unchanged. BUT THE CEILING BOUNDS THE CLAIM, NOT THE ARTIFACT'S MOVEMENT: elsewhere in Polish that status
+  assumes a human eventually closes the finding INSIDE the harness, and a drafted sketch has no such closing
+  event — it leaves in a document a colleague reads as teaching material, and handing that document over is an
+  outward-facing human act the harness stops governing. Capping the claim makes the harness's self-description
+  accurate; it does not make the artifact safe. THREE COMPENSATING OBLIGATIONS therefore attach and are the
+  reason `guide_suggestion` is tolerable at all: (1) a PER-CLAIM `unverified` mark that RENDERS wherever a proposed
+  claim asserts anything mathematical — a mark on the claim, not a legend entry; (2) a line in the guide's
+  provenance-and-limits stating it CONTAINS MACHINE-DRAFTED, UNREVIEWED CONTENT, so the handover decision is
+  made knowing that; (3) an explicit statement that NO REVIEW EVENT WILL OCCUR INSIDE THE HARNESS.
+  EVERY GUIDE_SUGGESTION CLAIM BINDS TO THE OPEN QUESTION IT STANDS BESIDE. The harness already has a mechanism for
+  "we do not know what the human meant": a TARGETED QUESTION. A register that lets the harness WRITE AN ANSWER
+  instead of ASKING is a route around that mechanism and would be the cheaper route every time. So a guide_suggestion
+  claim offered where a control is unselected must NAME the unselected control it stands next to, and the
+  question must still be raised and still be open. Drafting beside a question is support; drafting instead of
+  a question is the harness quietly deciding.
+  NAMING: the register id `proposed` collides with `lifecycle: proposed` on a profile record. They are
+  different axes, never share a field, and no checker reads one for the other, so the collision is cosmetic —
+  but it is a readability cost in a model whose whole job is unambiguous labelling, and renaming to `drafted`
+  is cheap before guides exist and expensive after. Recorded as a human naming call, not taken here.
+the_section_variable_rule: >
+  A guide NAMES the section-variable slot and leaves it EMPTY. Filling a section-variable field (room,
+  meeting time, section number, instructor of record, office hours, the section's LMS shell, or any date
+  posted in that shell) from the PRODUCING instructor's section is a defect; omitting the slot silently is a
+  worse one, because a recipient who never sees the slot never learns the field was theirs to fill. Both are
+  findings. This is the family's most concrete failure mode: a guide prepared from one section and handed to
+  another carries an obvious temptation to supply values that are plausible, specific, and wrong for the
+  recipient.
+selection_scope_is_orthogonal_to_attribution: >
+  Attribution answers WHO IS BEHIND A CLAIM; selection_scope answers HOW OFTEN IT IS CHOSEN. They are
+  independent axes and conflating them launders a preference into a commitment. A term-scoped SELECTED choice
+  is chosen once and holds across every meeting, and where one instructor's selection covers both sections it
+  holds across both — and it is STILL `selected`. A colleague may decline it, and declining it breaks nothing.
+  Only the SEALED SYLLABUS makes a claim `common`, and a `common` claim cannot be declined without amending
+  the syllabus. Reclassifying a wide-reaching teaching preference as `common` because it happens to apply
+  everywhere is the exact failure register attribution exists to prevent, wearing the costume of tidiness.
+a_current_direction_may_conflict_with_a_sealed_syllabus: >
+  A sealed syllabus is a POINT-IN-TIME COMMITMENT and a term is longer than the moment it was sealed. An
+  instructor may reasonably decide, after sealing, that something the syllabus recorded one way will run
+  another way. That is not a defect. What is forbidden is letting the harness RESOLVE the conflict in either
+  direction. Representation is fixed: the direction is recorded as a term-scoped SELECTED control (a
+  colleague's decision, printed as such, and DECLINABLE); it is NEVER recorded as `common`, because a common
+  claim is a sealed-syllabus commitment and filing a contradicting direction there would assert an amendment
+  nobody made; the selection record carries an explicit conflicts_with block naming the sealed syllabus,
+  quoting what it records, and stating the conflict is unresolved, so a binding selection can never be read as
+  evidence the syllabus agrees; a guide affected by the direction DISCLOSES BOTH positions rather than telling
+  a colleague one and leaving them to discover the other; and nothing in the course repository is touched.
+  "Most recent statement wins" is a RESOLUTION RULE and is refused: applying it would let a harness silently
+  overwrite a sealed institutional document with a working preference. The syllabus is the artifact students
+  were given; a direction contradicting it is a live question about what the course IS, and live questions
+  belong to a person. The first instance is site_role.
+selection_scope_separates_two_rhythms: >
+  A teaching choice has one of two rhythms and they are not interchangeable. A TERM control (interaction
+  model, class-time stance, fallback depth) is chosen once and holds across meetings; a MEETING control
+  (meeting emphasis, named confusion, scope boundary) is chosen per meeting and may NEVER be carried forward
+  from a sibling meeting, a sibling week, or a previous term. An emphasis that belonged to one meeting is not
+  an emphasis for the next, and reusing it silently would be the harness INVENTING a teaching decision rather
+  than carrying one. A term selection ACTIVATES a profile; a meeting selection FILLS one guide. A control
+  whose scope is undeclared is a structural error, because an unscoped control is exactly the one that gets
+  carried forward by accident.
+the_closed_assessment_projection: >
+  A guide references a private graded artifact BY PATH, ROLE, AND STATUS ONLY (OPERATING_RULES section 7 —
+  bind, do not absorb), made operational as a CLOSED metadata projection over an assessment manifest:
+  assessment_ref, manifest_path, assessment_type, slot, week, declared_minutes, declared_band,
+  companion_exists (a BOOLEAN — that instructor-only material exists, never any part of it), and
+  workflow_status (the existing gate_status vocabulary; no new ladder). EVERYTHING ELSE IS OUT, including a
+  manifest's free-text notes, which describe what an item does and are therefore content rather than
+  metadata. A ninth projected field is not a feature but a WIDER CLAIM about what may be carried out of a
+  private artifact, and it belongs in this control before it belongs in a profile or in code. The deny side is
+  not a second lexicon: it is PRIVATE_FIELDS from the shared boundary core.
+compactness_is_a_RENDERED_target_not_a_source_line_gate: >
+  SUPERSEDES the v0.1.0 clause that made a source-line ceiling a finding. A source-line count measures what
+  nobody experiences, is trivially defeated by reflowing prose, and produced an unreadable signal on the very
+  first worked example: the guide ran 60 lines until review added the four things a receiving colleague
+  actually needs, then ran 75, and "the guide is too long" and "the number was wrong" were indistinguishable.
+  The control is now a PREFERRED RENDERED TARGET — one two-page meeting spread, a single double-sided sheet —
+  and source length is ADVISORY GUIDANCE, never a gate: no guide is rejected and no finding is raised for a
+  line count. WHAT MAY HONESTLY BE CLAIMED, RESTATED AT v0.3.0: a PRIVATE REVIEW renderer now exists, so
+  rendered page extent IS measurable and is REPORTED AS EVIDENCE. It is still NOT a gate and never becomes one
+  — the target stays a PREFERENCE, no guide is rejected for exceeding it, and no finding is raised for extent.
+  check:instructor_guide_profile still verifies only that a profile DECLARES a target and a counting basis; a
+  profile record cannot know what any guide measured. Measuring a preference does not convert it into a
+  ceiling, and reporting a page count is not a claim that the count is right.
+a_guide_suggestion_allocation_is_not_the_missing_declaration: >
+  The harness may draft a SUGGESTED meeting allocation under the `guide_suggestion` register. It is not
+  declared_minutes arriving by a side door: it is not read from the manifest, it does not become the declared
+  band, it never fills the declared-length field (which stays NOT DECLARED), and it carries the same
+  unverified marking every guide_suggestion claim does. A suggestion and a declaration may never be rendered so that
+  one can be mistaken for the other.
+no_grant_access_requires_a_TRUSTED_SELECTIVE_READER: >
+  AMENDED AT v0.3.0 — the reader now exists (see the_trusted_selective_reader_now_EXISTS); what follows is the
+  standing requirement it must keep meeting, not a future promise. No-grant access is
+  permitted ONLY through a trusted selective-reader interface: a single component that parses a manifest,
+  returns exactly the nine projected fields, and STRUCTURALLY CANNOT return anything else. A general open of
+  the manifest followed by a decision about what to keep is NEVER permitted without a grant, because by then
+  the answer has already been read. That component owes a REQUIRED NEGATIVE TEST, recorded here so it cannot
+  be forgotten: a POISON-FIELD FIXTURE — a synthetic manifest whose UNPROJECTED fields carry conspicuous
+  answer-adjacent content — asserting the reader's output contains no trace of it. A selective reader without
+  a poison-field test proves only that it returns the right fields, never that it withholds the wrong ones.
+a_required_slot_is_a_PRESENCE_requirement: >
+  A role may be `applicability: required` while the content that fills it is DRAFTED, and this is a
+  reconciliation rather than an exception. The rule that a `guide_suggestion` role may never be required
+  stands: a role whose REGISTER is guide_suggestion is advisory. A role that is `mixed` over selected and
+  guide_suggestion may be required, because what is required is the SLOT and each child claim still
+  carries its own register. Requiring the slot obliges the guide to CARRY an example; it obliges nobody to
+  have checked one, and a drafted child satisfies PRESENCE ONLY. Filling such a slot never closes,
+  answers, or suppresses a meeting-scope targeted question. Deeper practice is permitted ADDITIONALLY BY
+  REFERENCE only, so the closed projection is never widened to carry practice content.
+the_activation_invariant: >
+  NO DECISION RECORD MAY BECOME OPERATIVE — carry selected: true and be treated as activating a profile —
+  UNLESS ITS STRUCTURE AND BINDINGS ARE COVERED BY A CANONICAL VALIDATOR THAT IS REGISTERED AND NAMED IN THE
+  SUITE'S GOVERNANCE-OBLIGATION MAP FOR THE SURFACE IT LIVES ON. This is stated as a PRECONDITION rather than
+  discharged by widening the suite: a directory existing is not by itself a reason to oblige a validator, and
+  an obligation naming a validator that does not exist would be worse than the gap. While every decision
+  record is staged (ready_for_human_review, selected: false) nothing is operative and the gap costs nothing;
+  the moment a human signs one, an unvalidated record would be grounding real behaviour, which is exactly when
+  a coverage gap stops being theoretical. The validator is therefore owed BEFORE THE SIGNATURE, not before the
+  next commit, and that ordering is the invariant. DISCHARGED 2026-07-27:
+  check:instructor_guide_control_selection exists, is registered, and `decisions/` is named in the
+  suite governance-obligation map, so the first signature was taken only after the validator was in
+  place. The binding it enforces is TWO-WAY (profile id + exact version + lifecycle active +
+  selection_decision_ref pointing back), so neither record can claim activation alone and a
+  stale-version signature binds nothing.
+a_declared_field_may_still_be_unobtainable: >
+  A field being IN the projection does not make it readable. Where an artifact does not carry the datum as a
+  STRUCTURED declaration, the field is reported ABSENT, and a profile must say so in an availability note
+  rather than leave the field name implying a structured source. Parsing the value out of prose the
+  projection already excludes is the absorption this control forbids, and it is WORSE than reporting nothing
+  because the projection field name would make a parsed sentence look declared. Making such a field
+  obtainable is an upstream change to the artifact that carries it, never a widening of what the guide may
+  read. The first instance is assessment pacing: minutes and band currently live in manifest prose with no
+  authoritative definition of the bands, so both are reported absent.
+three_tiers_of_assessment_reference: >
+  PUBLIC OUTLINE (contract:assessment_plan_public_outline, public surface): category, cadence, purpose, and
+  preparation path only; never an id, path, timing, status, or graded specific. INSTRUCTOR GUIDE REFERENCE
+  (this control, PRIVATE surface): the closed projection above. INSTRUCTOR COMPANION PACKAGE
+  (contract:instructor_companion_package, private surface): the key / worked-solution / rubric internals
+  themselves, separately inventoried under a named grant and never merged into a student package. The three
+  do not overlap, and no tier may be widened toward another.
+the_projection_is_a_key_selective_READ_not_only_a_carry_rule: >
+  A projection governs what may be CARRIED, and that alone does not govern what may be OPENED. An assessment
+  manifest is ONE file whose structured keys are metadata and whose free-text notes are content, and in the
+  corpus read as design evidence that prose carries answer-adjacent material. An operation that opened such a
+  file and THEN decided what to keep would already have read the answer. So: an operation may open an
+  assessment manifest ONLY TO SELECT THE PROJECTED KEYS — parsing the record and taking the declared fields —
+  and may not surface, summarize, quote, or reason over the prose; a notes value must never reach a finding,
+  a guide, a question, or a log line. Because what is opened and what is carried are then the same closed
+  set, that key-selective read needs NO private-content grant — BUT ONLY WHEN IT IS PERFORMED BY A TRUSTED
+  SELECTIVE READER that structurally cannot return anything else. The permission attaches to the MECHANISM,
+  never to an operation's good intentions: "open the file and then take only nine fields" is a DISCIPLINE, and
+  a discipline is not a boundary. AT v0.3.0 such a reader exists (scripts/_ap_projection.py), it is
+  constructive rather than filtrative, and its poison-field negative test is discharged — so the exemption
+  attaches to THAT mechanism and to nothing else. Any other route to a manifest remains ungoverned by it.
+a_grant_is_not_inherited: >
+  OPENING a private assessment artifact IN FULL — its prose, its items, its scenarios, or its companion
+  material — is a different act from the key-selective read above, and it requires a SEPARATE, NAMED
+  private-content grant over that specific material and purpose. That covers summarizing an item, confirming
+  a guide's description of a task still matches one, and inspecting an existing hand-authored instructor
+  packet whole. It is never inherited from an authorization to prepare guides, from a profile, or from a
+  recorded teaching selection. A capability that cannot express the difference between "I read nine keys" and
+  "I read the file" has not bounded anything.
+selection_is_an_external_human_record: >
+  A profile is treated as ACTIVE by this family ONLY under a resolvable selection_decision_ref that binds a
+  named human's teaching and presentation control selection (contract:instructor_guide_control_selection) to
+  the pinned profile id AND version; a proposed profile can never be silently treated as active, and
+  `lifecycle` is descriptive metadata that grounds nothing on its own. That selection is what GROUNDS the
+  profile's required roles: while the profile is proposed, required roles evaluate at ADVISORY posture and
+  the downgrade is recorded, exactly as the Format-and-Course-Consistency evaluator downgrades an ungrounded
+  required expectation. A recorded selection is a colleague's DECISION, not the harness's recommendation, and
+  no check may score whether it was a good one.
+compact_is_a_declared_constraint: >
+  A guide's length ceiling is a SELECTED presentation control, declared on the profile and exceedable as a
+  FINDING, not a house style and not a matter of taste. The reason is operational: a document consulted in the
+  ten minutes before a fifty-minute meeting competes against that time, and a document that loses is not read.
+  The compact guide is a DIFFERENT ARTIFACT FOR A DIFFERENT MOMENT than a long hand-authored teaching packet;
+  this family deprecates no existing packet and replaces none.
+absence_is_data: >
+  Slot coverage is OBSERVED PER MEETING, never a template filled in from the modal week. A term contains weeks
+  with no Monday meeting, weeks whose Friday is an exam rather than a quiz, and one-meeting review weeks. A
+  derivation that emits the usual slots for such a week has INVENTED A CLASS MEETING. A derived element whose
+  source is absent is reported ABSENT and never estimated, and a calendar irregularity that exists and is
+  unstated in a guide is a finding.
+the_claim_ceiling: >
+  An Instructor Guide operation caps at ready_for_human_review and introduces no new ladder. A declared timing
+  band is WHAT A MANIFEST DECLARES, and reporting it is not predicting it — no output may say a meeting will
+  fit its time. No output may say a teaching approach is effective or appropriate, that a guide is complete
+  for a meeting, that a colleague should adopt any of it, that linked statistical content is correct, or that
+  anything is accessible, publishable, or releasable. A prepared guide is a PROPOSAL BETWEEN COLLEAGUES and
+  evidence that supports a human's teaching decision; it is never an instruction and never a certification.
+handing_it_over_is_a_human_act: >
+  The harness PREPARES a guide; a human decides whether to share it, with whom, and in what form. That sits
+  under control:release_human_authority and is never advanced by a clean check, a complete profile, or a
+  recorded selection. A guide carrying `guide_suggestion` content RAISES THE STAKES of that handover rather than being
+  covered by it: a document with machine-drafted, unreviewed teaching material in it is a different thing to
+  hand a colleague than one carrying only observed facts and recorded choices, and the person deciding to
+  share it should know which they have. The guide's own handling paragraph names the presence of unreviewed
+  drafted content as a condition on sharing.
+boundary_safety_is_never_overridden: >
+  A guide is a PRIVATE artifact with no public render path; nothing in it may be copied to a public course
+  site (control:boundary_public_private_lms). It may never carry an item stem, option, distractor, answer,
+  key, worked solution, rubric, point value, due date, submission mechanic, LMS identifier, or student data —
+  the PRIVATE_FIELDS set the shared boundary core already enforces on every template profile and public
+  artifact. No teaching need, no compactness need, and no convenience relaxes it. A leak is a stop-and-flag
+  ERROR, never an advisory finding.
+the_owner_lane_decision_is_CLOSED_and_this_control_records_it: >
+  AMENDED AT v0.3.0. The v0.2.0 text said the owner lane for a PRODUCED guide was "an OPEN HUMAN DECISION this
+  control does not make". It is no longer open. Matt Hester resolved it on 2026-07-27, and the resolution is
+  recorded OUTSIDE this control where such decisions belong —
+  template_profile:instructor_guide_compact_meeting_notes v0.3.0, unresolved_decisions.written_guide_owner_lane,
+  status: resolved: "a produced guide is written under the AUTHORING lane on a PRIVATE target surface. Authoring
+  owns course material, and a teaching guide is course material that happens not to be student-facing; seating
+  it in Assessment Production would have put it next to the key packet it must never become." The prerequisite
+  that decision named (the resolver's old 1:1 lane->surface collapse) was separately corrected:
+  _boundary_terms.LANE_PERMITTED_SURFACES now records authoring -> (public, private) and docs/run-model.md
+  section 5 already tabulates the row "private authoring-support repair | polish | authoring | produce_private |
+  private | Authoring". THIS AMENDMENT TRANSCRIBES A DECISION A HUMAN ALREADY MADE AND RECORDED; it makes none.
+  A control that still forbade what its own active profile records as resolved would be the stale record
+  governing the current one, which is the drift this repository exists to prevent.
+there_are_now_TWO_operations_in_this_family_and_they_are_not_the_same_act: >
+  SHAPING/INSPECTION (unchanged): a read-only, GENUINELY LANE-LESS (lane none) inspection with no owner, no
+  writable scope, and no write-authorization path. PREPARE (added at v0.3.0): a bounded owner-scoped operation
+  at purpose polish / lane authoring / authorization produce_private / target_surface private that assembles ONE
+  private compact meeting guide for ONE meeting of a course that already exists and renders a PRIVATE REVIEW
+  PDF of it. What Prepare may write is exhaustively bounded: the run directory under _state/ and NOTHING ELSE.
+  It touches no course repository, opens no change batch, computes no preview digest over a course path,
+  materializes no write-authorization grant, and has no apply path — the four verbs stop at Prepare
+  (docs/polish-change-authorization-model.md section 8). produce_private is precisely the authorization to
+  PRODUCE A PRIVATE ARTIFACT INTO STATE: one rung above diagnose (findings only) and one rung below
+  promote_public. Permitting it escalates nothing, because the private surface's authorization floor IS
+  produce_private (_boundary_terms.SURFACE_MIN_AUTH) and the public surface's is higher.
+what_separates_this_from_ASSESSMENT_PRODUCTION_on_the_shared_private_surface: >
+  Not the surface — PATH, GRANT, and the AUTHORIZATION FLOOR (docs/run-model.md section 3a). An Authoring-lane
+  batch may never write a private ASSESSMENT path, and polish_engine.enforce_owner_scope refuses one; the named
+  private-content grant stays keyed to the AP LANE and this family holds none and needs none, because the only
+  private assessment artifact it touches is read through the trusted selective reader below. A guide is
+  authoring support, not assessment content, and the path guard is what makes that sentence true rather than
+  merely intended.
+the_private_review_RENDERER_is_bounded_and_is_not_a_production_renderer: >
+  A renderer exists at v0.3.0 and its scope is stated so it cannot creep. It renders ONE assembled private
+  guide record to ONE PDF, into the operation's own run directory under _state/, for HUMAN REVIEW of the
+  document's shape. It is NOT a production renderer, NOT a delivery runtime, NOT an export path, and NOT a
+  publication step: rendering into private state is not export, staging, deployment, or LMS publication, and
+  none of those is permitted by this control at any authorization. The rendered PDF is a PRIVATE artifact with
+  no public render path, exactly like the guide it renders. Measured page extent is REPORTED AS EVIDENCE and is
+  NEVER a gate: the profile's output_extent is a PREFERRED target with
+  target_is_a_preference_not_a_validity_ceiling true, and no guide is rejected and NO FINDING is raised for
+  exceeding it. Measuring a preference does not convert it into a ceiling.
+the_ACTIVE_PROFILE_carries_stale_background_prose_and_this_is_DISCLOSED_not_quietly_fixed: >
+  template_profile:instructor_guide_compact_meeting_notes v0.3.0 says, as BACKGROUND to its output_extent
+  clause, "Nothing in this repository renders anything, so nothing here measures pages", and lists among its
+  non_claims "that the rendered extent has been measured; nothing here renders anything". At v0.3.0 of this
+  control those two background sentences are STALE. Every SUBSTANTIVE rule the profile states is unaffected and
+  is still honored exactly: the target remains a preference, no finding is raised for extent, and
+  check:instructor_guide_profile still cannot verify that a guide MEETS a target. THE PROFILE IS DELIBERATELY
+  NOT AMENDED HERE, and the reason is the point. Its version is bound TWO-WAY to Matt Hester's signed selection
+  of 2026-07-27, and check:instructor_guide_control_selection refuses a signed selection whose profile is at a
+  different version — so bumping the profile to correct a background sentence would INVALIDATE THE SIGNATURE,
+  deactivate the profile, and un-ground its required roles. Re-signing is a human act this harness may not
+  perform on Matt's behalf (OPERATING_RULES section 5; a machine may materialize a decision record but may
+  never be its decision_maker). The correction is therefore STAGED FOR A HUMAN as an open decision, recorded in
+  docs/instructor-guide-prepare-model.md, and a run affected by it says so rather than letting a reader
+  discover the contradiction. Trading a false claim of tidiness for a real invalidated signature would be the
+  worse error.
+the_trusted_selective_reader_now_EXISTS: >
+  SUPERSEDES the v0.2.0 statement that "no such reader exists today and nothing reads at runtime, so nothing is
+  currently exempt on these grounds". scripts/_ap_projection.py is the single trusted selective reader. It is
+  CONSTRUCTIVE, not filtrative: it builds a fresh record keyed by the frozen projected-field tuple and copies
+  scalars in one at a time through a frozen source-key map, so a field outside the projection has NO CODE PATH
+  to the output and a new manifest key appearing upstream cannot arrive by default. It never returns, spreads,
+  or updates from the parsed source mapping; it never iterates the source's keys; it refuses a non-scalar
+  value; and it re-checks its own output against PRIVATE_FIELDS from the shared boundary core before returning.
+  Its REQUIRED NEGATIVE TEST is discharged: a poison-field fixture whose UNPROJECTED fields carry conspicuous
+  answer-adjacent content, asserting no trace of it appears in the output, plus a guard-liveness negative so
+  the assertion cannot pass against dead code. Because what is opened and what is carried are the same closed
+  set, and because the mechanism (not an intention) enforces it, that key-selective read needs NO
+  private-content grant. Opening a private assessment artifact IN FULL still does, and this family never does.
+a_guide_may_be_scoped_to_ONE_INSTRUCTIONAL_WEEK: >
+  ADDED AT v0.4.0. `granularity` has always been a governed two-value vocabulary (one_meeting | one_week) and
+  only the first value had ever been instanced. A WEEK guide covers one instructional week of one course
+  version and carries a PER-MEETING teaching page for each meeting that week actually has. The meeting axis is
+  DECLARED on the profile (meeting_scopes), never inferred from the modal week, for exactly the reason
+  `absence_is_data` already gives: a week whose Monday is a holiday has two meetings, and a guide that emitted
+  three because most weeks have three would have INVENTED A CLASS MEETING. Role identity inside an assembled
+  week guide is the pair (scope, role_id); a role declared once on the profile is instantiated once per
+  meeting scope. A week guide is a DIFFERENT ARTIFACT FOR A DIFFERENT MOMENT than a one-meeting guide — it is
+  read while planning the week, not in the ten minutes before one meeting — and neither deprecates the other.
+the_SECTION_NEUTRAL_audience: >
+  ADDED AT v0.4.0. `course_version_instructor` is a third governed audience: any instructor teaching a given
+  version of a course, holding no section. A guide at that audience MAY NOT NAME a section number, an
+  instructor of record, a second instructor, a room, a meeting time, office hours, an LMS shell, an LMS-posted
+  date, or any other section-specific logistic — and it carries NO section-variable slot, because the
+  section-variable block exists so a RECEIVING SECTION's fields are visibly theirs to fill, and a document
+  belonging to every section has no such recipient. Offering a named blank slot there would invite one
+  section's fact to be written into the shared artifact, which is the section-variable rule's own failure mode
+  arriving from the opposite direction. WRITABLE BLANK SPACE IS NOT A SECTION-VARIABLE SLOT: it is unnamed,
+  belongs to whoever holds the paper, asserts nothing, and is encouraged.
+an_ORDINARY_output_is_TEACHING_SUPPORT_and_not_HARNESS_NARRATION: >
+  ADDED AT v0.4.0, and this is the product correction stated as doctrine. The instructor-facing document is
+  read by someone preparing to teach, and every line it spends explaining the control system is a line it did
+  not spend helping them. So an ordinary rendered guide MUST NOT CONTAIN: per-statement register labels; the
+  register legend; unselected-control explanations or requests that the instructor complete the control
+  system; date-derivation arithmetic; AP schema or absent-field commentary; syllabus-conflict analysis;
+  section-specific fill-in fields; general calculator, AI, grading, or make-up policy unless directly needed
+  for that week's teaching; or multi-paragraph machine-draft and handling disclaimers. Every one of those
+  remains REQUIRED SOMEWHERE — in the machine-readable guide record, the derived source basis, the findings
+  ledger, the check-result trace, and the run report — and check:instructor_guide_output still enforces
+  attribution against the record in full. THE DISTINCTION IS WHERE A DETAIL IS READ, NOT WHETHER IT IS KEPT.
+  Suppressing a detail from the ORDINARY output while deleting it from the record would be the opposite of
+  this clause and is forbidden: a guide whose governance detail exists nowhere has not become readable, it has
+  become unaccountable. An unresolved control detail that is absent from the guide MUST be present in the run
+  report, and a guide may not be rendered by an operation whose report omits it.
+attribution_may_be_TOTAL_and_UNPRINTED_but_never_TOTAL_and_UNRECORDED: >
+  ADDED AT v0.4.0. `register_legend` has always been a governed two-value presentation control (shown |
+  hidden) and only `shown` had been instanced. At `hidden` a profile additionally declares `body_marks: none`,
+  and the rendered document carries no register mark and no register display label. What this does NOT change:
+  every atomic claim in the guide RECORD still carries exactly one register, attribution stays TOTAL and
+  EXCLUSIVE, `mixed` stays a container obliging separately attributed child claims, a drafted claim still
+  carries its per-claim `unverified` flag in the record, and check:instructor_guide_output still enforces all
+  of it. What it changes is the RENDERED HALF of that checker, which stops asserting that each claim prints its
+  mark and starts asserting the complementary thing: that NO register mark or display label is printed, that
+  every claim the record marks for the body actually appears, and that no record-only claim leaks into the
+  body. A presentation mode is not an exemption from a check; it selects WHICH assertion is the honest one.
+the_three_compensating_obligations_at_body_marks_NONE: >
+  ADDED AT v0.4.0, and it is a narrowing of FORM, not of substance. `the_guide_suggestion_register` attaches
+  three compensating obligations to drafted content, and they are the reason the register is tolerable at all.
+  At `body_marks: none` they are discharged as follows, on Matt Hester's recorded 2026-07-28 decision.
+  (1) THE PER-CLAIM MARK STAYS A POINT-OF-USE MARK. A drafted claim asserting anything mathematical still
+  carries a mark WHERE IT IS READ; what changes is that the mark is ORDINARY INSTRUCTOR LANGUAGE ("draft —
+  check the arithmetic before class") rather than a register token. The requirement was always that a reader
+  meets the warning at the point of use and not only in a legend, and a plain-language cue meets it better
+  than a bracketed token a reader has to look up. A drafted mathematical claim rendered with NO point-of-use
+  cue is still a defect. (2) and (3) THE STANDING STATEMENT. A single restrained footer states that the guide
+  is an instructor-use draft generated from the course's own materials and that worked examples should be
+  reviewed before teaching; it carries both the machine-drafted disclosure and the no-review-event statement
+  in one place. WHAT IS REFUSED: dropping the point-of-use cue entirely; a footer that says the guide was
+  reviewed, checked, or approved; and any presentation in which a drafted claim and a course fact are
+  indistinguishable in kind — the footer compresses the disclosure, it does not delete the difference.
+a_DRAFTED_teaching_control_may_fill_a_role_where_a_SELECTION_would_have: >
+  ADDED AT v0.4.0. The meeting-scope controls (meeting_emphasis, named_confusion, scope_boundary) stay
+  OPTIONAL, MEETING-SPECIFIC and NON-INHERITING, and an unselected one is still never DEFAULTED and never
+  carried forward from a sibling meeting or week. What v0.4.0 changes is what the ORDINARY OUTPUT does about
+  it. A weekly guide may DRAFT the emphasis, the likely confusion, and the scope boundary as ordinary
+  `guide_suggestion` teaching support, rendered as teaching help. It MUST NOT render them as unsatisfied slots,
+  print the control's id, or ask the instructor to complete the control system. The safeguard is unchanged and
+  is where it always was: the drafted claim still NAMES the open question it stands beside in the record, the
+  targeted question is still RAISED as a finding and still OPEN, and the run report still reports it. Drafting
+  beside a question is support; drafting instead of one is the harness quietly deciding — and a question that
+  is raised, recorded, reported, and left open has not been decided merely because the instructor-facing page
+  offers help instead of an interrogation.
+rules:
+  - >-
+    there are TWO operations and they are distinct. The read-only SHAPING/INSPECTION is GENUINELY LANE-LESS
+    (lane none, no owner, no writable scope, no write-authorization path, preview / approve / apply fail
+    closed). PREPARE is owner-scoped at lane authoring / produce_private / private and writes ONLY into its own
+    run directory under _state/, never a course repository, never a change batch, and never an apply
+  - every ATOMIC CLAIM in a guide carries exactly one register; attribution is total and exclusive; a role
+    whose material spans registers declares `mixed`, names its contributing registers, AND exposes separately
+    attributed child claims, because `mixed` is a container and may never obscure attribution
+  - a selected control appears only where the recorded human selection covers it; an unselected control is
+    omitted and raised as a targeted question, never defaulted. A `guide_suggestion` draft may sit BESIDE that open
+    question; it never stands in place of it, never suppresses it, and never becomes selected by being used
+  - a `guide_suggestion` claim is drafted, unreviewed, and endorsed by nobody; it satisfies no required role, closes
+    no finding, grounds nothing, caps at ready_for_human_review, and is marked UNVERIFIED where it asserts
+    anything mathematical
+  - a common expectation is carried BY REFERENCE from the sealed syllabus; where a guide and the sealed
+    syllabus disagree, the syllabus is right and the guide is stale
+  - a section-variable slot is present and EMPTY; a filled one is a finding and a missing one is a finding
+  - an assessment is referenced only through the closed projection; a manifest's free-text notes are content
+  - a derived element names the artifact it was read from; an absent source is reported absent
+  - compactness is a PREFERRED RENDERED TARGET; source length is advisory guidance and never a gate, and no
+    finding is raised for a line count
+  - a term-scoped selected choice that applies to both sections is still SELECTED and never reclassified as a
+    sealed-syllabus `common` commitment
+  - the operation caps at ready_for_human_review and emits no pedagogy, correctness, accessibility,
+    completeness, publication, or release claim
+  - a guide at audience course_version_instructor names NO section number, instructor of record, second
+    instructor, room, meeting time, office hours, LMS shell, LMS-posted date, or section-specific logistic, and
+    carries no section-variable slot
+  - at register_legend hidden / body_marks none the rendered guide prints no register mark and no register
+    display label, the guide RECORD still carries total and exclusive attribution, a drafted mathematical
+    claim still carries a POINT-OF-USE cue in ordinary instructor language, and one restrained footer carries
+    the machine-drafted disclosure and the no-review-event statement
+  - >-
+    a detail suppressed from the ORDINARY output is RELOCATED and never deleted — it stays in the guide
+    record, the source basis, the findings ledger, and the run report — and an unresolved control detail
+    absent from the guide must be present in the report
+an_operation_may_not: >
+  write ANY path outside its own run directory under _state/ — never a course repository, never a public
+  surface, never an LMS; open a repair, a course-writing preview, a change batch, or a write-authorization
+  grant; APPLY, commit, publish, deploy, stage, export, or perform any LMS action, all of which lie beyond
+  Prepare and are separately governed and human-reserved; read private assessment item
+  content, keys, rubrics, secure variants, or LMS/student material (the closed projection is not such a read;
+  anything beyond it needs a named grant); create, absorb, inventory, or duplicate an instructor companion
+  package; widen what contract:assessment_plan_public_outline may say publicly; place any part of a guide on a
+  public surface; fill a section-variable slot from the producing instructor's section; default an unselected
+  teaching control; assert that a meeting fits its time; present a `guide_suggestion` draft as derived, selected, or
+  common; promote a `guide_suggestion` claim to selected without a recorded human selection event; sketch a solution
+  to a private AP item or to anything recognisably derived from one; RESOLVE a conflict between a current
+  direction and a sealed syllabus in either direction, or present a direction as a syllabus commitment;
+  certify pedagogy, correctness, accessibility, source legality, or release readiness; add a tenth projected
+  field or widen the teaching-control set without amending this control first; or treat a recorded selection
+  as a recommendation the harness endorses.
+a_profile_may_not: >
+  authorize a write; certify pedagogy, correctness, accessibility conformance, source legality, or release
+  readiness; self-activate or self-select; record its own approval; carry a private item-content field name or
+  a private-marked path; carry a filled section-variable value; leave a role's register unassigned or assign
+  two; declare a `mixed` role without naming its contributing registers and requiring child-claim attribution;
+  gate on a source-line count; override a control, the public/private/LMS boundary, or any human-reserved
+  decision; claim a derivation SATISFIES a selected control; or claim a `guide_suggestion` draft satisfies anything.
+distinct_from: >
+  policy:polish_format_consistency inspects structural page/format anatomy against a course's OWN conventions;
+  policy:accessibility_readiness inspects source-level accessibility conditions against a selected WCAG
+  target; this family assembles a private instructor-facing meeting guide from derived facts and recorded
+  human choices. contract:instructor_companion_package holds the key/solution/rubric internals this family
+  never touches. None certifies anything, and no profile kind can resolve another's.
+limitations: >
+  A compact PRIVATE instructor guide for one class meeting. Evidence supporting a human's teaching decision,
+  never certification and never an instruction to a colleague. It certifies no pedagogy, no statistical or
+  mathematical correctness, no pacing, no completeness, no accessibility conformance, no source legality, and
+  no release readiness. Teaching quality, adoption by a colleague, the decision to hand a guide over, the
+  correctness of anything it links to, and any ambiguous boundary call are all outside this control and stay
+  where they are (docs/authority-model.md section 3; control:release_human_authority;
+  control:boundary_public_private_lms).

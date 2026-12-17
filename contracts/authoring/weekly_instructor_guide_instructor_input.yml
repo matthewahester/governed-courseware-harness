@@ -1,0 +1,109 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (shape + obligations).
+# CANDIDATE record of the Weekly Instructor Guide kernel v0.1 (corrective mission
+# CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-002). Nothing here is ratified or activated.
+id: contract:weekly_instructor_guide_instructor_input
+kind: artifact_contract
+version: 0.2.0
+title: Weekly Instructor Guide instructor-input record (human teaching judgments)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Corrective mission CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-002: the instructor-input grammar
+    becomes a canonical contract with its own registered executable checker, a required human
+    privacy attestation, and an honestly stated screening limitation.
+summary: >
+  The closed grammar of the instructor-input record a plan binds: exact course, term, and
+  input-version identity; a required human privacy attestation; and a list of decisions, each with
+  a closed identity (decision_id), a closed kind (teaching_control with a control from the
+  governed seven, or accessibility_planning for course-level access preparation), a named human
+  decider, a decision date, a scope of term or one named week, and one exact statement. A selected
+  claim in a guide is a DETERMINISTIC PROJECTION of one of these statements: exact text after one
+  narrow normalization (whitespace runs collapsed to single spaces, edges trimmed) — never
+  semantic equivalence, model judgment, or paraphrase.
+what_it_does_not_do: >
+  It rewrites no syllabus obligation and no schedule fact — those authorities are closed to it; it
+  carries no roster, student, grade, score, performance, or individual-accommodation material
+  (individual accommodations remain OUTSIDE this product; only course-level accessibility planning
+  is admissible); and it is never carried across weeks: a week-scoped decision binds its named
+  week only, and nothing is silently carried forward.
+field_lists_corrected_v01_006: >
+  The lists below were two missions behind the grammar this contract's own checker enforces. The
+  RECORD additionally binds `course_version` and `offering` exactly (V01-004: a sibling
+  offering's teaching decisions are a different instructor's decisions). A DECISION additionally
+  carries `meeting_scope` — required exactly when the cited control's declared selection_scope is
+  meeting — and a TYPED `value`, validated against the cited control's declared option_set or
+  value_shape, every string leaf of which is screened exactly as `statement` is (V01-005). The
+  scope vocabulary is term | week | meeting. The admissible KINDS, and what each carries and
+  types, are the pinned content profile's own declaration (V01-006) — not a fixed pair named here.
+required_fields:
+  - schema_type              # weekly_instructor_guide_instructor_input
+  - record_id
+  - course_label             # must equal the plan's course label exactly
+  - term                     # must equal the plan's term exactly
+  - input_version            # the record's own version string, bound into the plan's identity via bytes
+  - privacy_attestation      # closed: {attested_by (named human), attested_on, statement (exact literal)}
+  - decisions                # list; may be empty
+decision_fields:
+  - decision_id              # unique lowercase slug
+  - kind                     # teaching_control | accessibility_planning
+  - control_ref              # REQUIRED iff kind is teaching_control; from the governed seven;
+                             #   FORBIDDEN for accessibility_planning
+  - decided_by               # a NAMED HUMAN; passes the repository's union human-authorship gate
+  - decided_on               # YYYY-MM-DD
+  - scope                    # term | week
+  - week                     # REQUIRED iff scope is week; the one week the decision binds
+  - statement                # the exact human statement a selected claim must reproduce
+the_attestation_and_its_honest_limit: >
+  Free pedagogical text means no checker can prove universal absence of personal information. The
+  record therefore REQUIRES a human privacy attestation — attested_by must be a named human and
+  the statement must be exactly: "I attest this record carries no student-identifying information,
+  no individual accommodation detail, and no student performance data." — and the checker
+  additionally rejects explicit high-risk identifiers and forbidden carriers (roster, gradebook,
+  student names/ids, grades, scores, performance data, accommodation/IEP/504/disability tokens,
+  email addresses, phone-number shapes). Screening plus attestation REDUCE RISK; they never prove
+  absence, and no record or report may claim otherwise.
+no_free_text_side_channels: >
+  The earlier draft's free-text `basis` field is REMOVED: an unscreened free-text carrier is a
+  side channel, and the grammar admits none.
+  .
+  CORRECTED AT V01-005, because a second side channel had opened. A decision also carries a TYPED
+  `value`, and for the free-text shapes (a sentence; a list of {confusion, one_line_fix}; an
+  {in_scope, explicitly_out} pair) that value received STRUCTURAL validation only — the privacy and
+  authority screens applied to `statement` alone. The statement and every string leaf of the typed
+  value are the SAME human channel and are now screened identically: the logistics/LMS/room/raw
+  clock/raw ISO/due-date probes, the student identity, performance, and individual-accommodation
+  carriers, email and phone shapes, private local-path shapes, and any obligation the official
+  syllabus owns. The leaf walk is GENERIC, so a value shape the pinned profile declares tomorrow is
+  screened the day it is admitted; and a leaf must BE a string rather than stringify into one, so a
+  structure smuggled where text belongs is refused instead of silently skipped.
+  .
+  A control whose pinned declaration types nothing is REFUSED rather than admitted unchecked: an
+  unvalidatable value never reaches a governed record.
+checked_by: check:weekly_instructor_guide_instructor_input
+executable: scripts/_weekly_instructor_guide.py
+validator: scripts/validate_v3_weekly_instructor_guide.py
+reuses: >
+  authoring_draft_grant.non_human_author as the single human-authorship gate; this kernel's OWN
+  screens module (scripts/_weekly_instructor_guide_screens.py) for the logistics, privacy,
+  performance, accommodation, private-path, and syllabus-obligation concerns. One gate and one
+  mechanism per concern, and NO parallel token list survives in the checker.
+  .
+  CORRECTED AT V01-005: this checker no longer imports the legacy section-neutrality lexicon
+  (scripts/_ig_week.py). That module is byte-preserved for the legacy Instructor Guide family and
+  is the wrong screen for THIS product, which is course-offering-bound and legitimately names its
+  own offering. Exactly one legacy probe is not carried forward — the SECTION-NUMBER probe — and
+  every other legacy concern (office hours, LMS shell, room, raw clock time, raw ISO date, due
+  date) is present in the successor screens, alongside carriers the legacy screen never had.
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+human_reserved: >
+  Every teaching decision itself; the attestation; any real instructor's real record.
+limitations: >
+  A grammar and screen over one declared record. It proves shape, identity, attribution, and the
+  absence of the enumerated high-risk carriers — never the universal absence of personal
+  information, and never that any decision is pedagogically sound.

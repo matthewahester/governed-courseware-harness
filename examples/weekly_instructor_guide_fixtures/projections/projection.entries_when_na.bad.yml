@@ -1,0 +1,25 @@
+# BAD: a not_applicable projection carries no entries.
+expect_error_contains: "not_applicable but entries"
+schema_type: weekly_instructor_guide_assessment_projection
+projection_id: wigproj-bad-fixture
+course_label: STAT 20100
+term: Fall 2099
+week: 5
+status: not_applicable
+authority: synthetic_fixture_only
+produced_on: "2099-09-15"
+provenance:
+  produced_by: Robin Vale
+  method: declared_public_planning_metadata
+  source_scope: planning metadata declared for the synthetic course
+entries:
+  - assessment_ref: wk05-quiz-1
+    public_label: Quiz 2
+    family: quiz
+    week: 5
+    public_learning_targets:
+      - compare two groups with an appropriate display
+    preparation_needs:
+      - review the page before class
+    resource_conditions:
+      - calculator allowed

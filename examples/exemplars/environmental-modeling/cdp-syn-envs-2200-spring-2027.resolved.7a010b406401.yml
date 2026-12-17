@@ -1,0 +1,242 @@
+schema_type: course_draft_plan
+plan_id: cdp-syn-envs-2200-spring-2027
+kernel_version: 0.2.0
+course:
+  title: Quantitative Environmental Modeling
+  course_id: SYN-ENVS-2200
+  credits: 3
+  contact_pattern: two 75-minute meetings per week
+  delivery_mode: in_person
+syllabus:
+  path: syllabus.md
+  sha256: 5784254ea2c7c60054a1607c3cbd8bf5bf610214278929995674aad97d244b1f
+  status: syllabus
+syllabus_facts:
+  credit_hours: 3
+  delivery_pattern: standard_three_credit
+  meeting_pattern: Tuesday and Thursday, 75 minutes
+  term: Spring 2027
+  calendar:
+    start_date: '2027-01-19'
+    end_date: '2027-04-30'
+    unit_count: 3
+course_intent: 'Students learn to build and question the small quantitative models
+  that environmental scientists use every day: a lake treated as a box with water
+  and nutrients flowing through it, a pollutant that decays at a steady rate, a population
+  of algae that grows until something limits it, and a chain of causes that runs from
+  a rainstorm on a farm field to a fish kill in a lake downstream.'
+audience: second-year students in environmental science, biology, geography and engineering
+  who have taken college algebra and one semester of introductory biology or chemistry
+outcomes:
+- id: OUT_01
+  outcome: Set up a mass balance for a lake or a reach of river, compute a residence
+    time and a steady-state concentration, and say what each assumption in the model
+    buys and costs.
+- id: OUT_02
+  outcome: Describe first-order decay, exponential growth and logistic growth with
+    equations and graphs, and recognize reinforcing and balancing feedback loops in
+    a written description of a system.
+- id: OUT_03
+  outcome: Draw a causal diagram that runs from land use and weather to runoff, nutrient
+    loading, algal blooms and low oxygen, and use it to say which comparisons in observational
+    data could mislead because a common cause drives both of the things being compared.
+constraints: 'Zero student cost; the public course site is the primary source of truth;
+  graded work stays in the LMS, which remains authoritative for section logistics
+  and graded details. This is a synthetic demonstration course: no real offering,
+  institution, instructor, watershed, or student stands behind it.'
+units:
+- unit_id: unit-01
+  title: Stocks, flows and box models
+  topics:
+  - mass balance
+  - residence time
+  - steady state
+  - a phosphorus model of a single lake
+  families:
+  - weekly_notes
+  exception: null
+- unit_id: unit-02
+  title: Rates, decay and feedback
+  topics:
+  - first-order decay and half-life
+  - exponential and logistic growth of algae
+  - reinforcing and balancing feedback loops
+  families:
+  - weekly_notes
+  exception: null
+- unit_id: unit-03
+  title: Causal pathways in watersheds
+  topics:
+  - land cover and storm runoff
+  - nutrient export coefficients
+  - from nitrogen load to algal blooms and low bottom-water oxygen
+  - common causes that can make a comparison mislead
+  families:
+  - weekly_notes
+  exception: null
+artifact_families:
+- family_id: weekly_notes
+  basis: The saved reading of the syllabus plans 3 of its 3 units as lecture notes,
+    under the chosen starting configuration (lecture notes for every unit, no labs).
+site_presentation:
+  profile: template_profile:site_layout_course_family_reference_v2
+  version: 0.8.0
+  resolution: plan_override
+  display_title: Governed Courseware live course-site family, sectioned navigation,
+    quiet inline mathematics, course reference
+  record_path: template_profiles/site_layout.course_family_reference_v2.yml
+  record_sha256: d8e48e4a37f1f4ce18cba6c51e96988a0f1cd6ead71702a1ff1e5ee33dc7494e
+  style_label: Governed Courseware live course-site family, as a course reference
+  palette_summary: warm stone paper, near-black headings, one iron-orange accent,
+    muted crystal-blue quote rule
+  typography_summary: Inter and system sans for text, JetBrains Mono for code, relaxed
+    1.65 line height
+  appearance_description: 'The same shell as the published course sites in this family:
+    a dark pinned top bar carrying the course mark, a floating left sidebar of units,
+    a wide illustrated banner on the front page with the course name and a one-line
+    description under it, a contents rail on lesson pages, and a three-part footer.
+    It presents the course as a reference, with no term, dates, or meeting times.'
+  sections_included:
+  - Home
+  - Syllabus
+  - Schedule
+  - Notes
+  - Resources
+  sections_omitted:
+  - label: Labs
+    reason: this course has no labs component
+  navbar_sections:
+  - Home
+  - Syllabus
+  - Schedule
+  sidebar_sections:
+  - Notes
+  - Resources
+  sidebar_overview_label: Overview
+  student_wording:
+    presentation: reference
+    statement: This site is a reference for the course, not the site of a current
+      offering, so it gives no term, dates, or meeting times. If you are taking the
+      course, your section's syllabus and the LMS have its schedule and logistics.
+instructional_baseline:
+  profile: control_profile:course_draft_baseline
+  version: 0.2.0
+  resolution: plan_override
+  modifiers:
+  - modifier_id: stats_visual_intensive
+    reason: 'Quantitative course taught through data displays and graphs: box-model
+      stock-and-flow diagrams, decay and logistic growth curves, and causal pathway
+      diagrams from land use to lake oxygen'
+  display_title: Course Draft standing instructional baseline (kernel v0.2)
+  record_path: control_profiles/course_draft_baseline.yml
+  record_sha256: 664b97879bd20fcf7ff766527af64601d4f9f215d120aa851fc31ec0a62c0ab4
+production_scope:
+  default:
+    prose_words:
+    - 2400
+    - 4800
+    meaning_bearing_visuals:
+    - 3
+    - 8
+    worked_examples_floor: 1
+    worked_examples_target: 2
+    transfer_example_expected: true
+  per_unit_exceptions: {}
+source_posture:
+  student_cost: zero_cost_required
+  primary_source_of_truth: course_site
+  open_sources: []
+  supplements_note: The course notes are the course text; students never have to buy
+    materials.
+target_root: D:/gcs-exemplars/environmental-modeling/course-draft
+local_preview:
+  intent: true
+  mode: disabled_execution_quarto
+ceiling:
+  draft_only: true
+  no_publish: true
+  no_lms: true
+  no_release: true
+unresolved_blockers: []
+offering_binding:
+  record:
+    path: offering-reading.r1.yml
+    sha256: b2a7e683ec86e65f4355389cfdacdff67ebae86fba91579fdab32a66253e0bac
+  configuration:
+    path: starting_configurations/course_draft_p1_lecture_without_labs_reference.0.2.0.yml
+    sha256: 001c65c666837901e34a36951853ee92cff414c95fdad4348b06e1fbc097cfd3
+  record_identity:
+    record_id: coi-syn-envs-2200-spring-2027
+    revision: 1
+    scope: ordinary
+  authority:
+    kind: ordinary_activation
+    record: decisions/authoring/course_draft_offering_route_activation.yml
+    sha256: 1ae8b46a8afdf1986f7a79170830d857e6b88484561e88b1d6e6b1037bd43122
+  capability:
+    record: decisions/authoring/course_draft_offering_route_v01_proposal.yml
+    sha256: 27a55bdbbb0e7b9b6ae33956acc4aece6e33178ebb81d7277bfb70a6b4fe7448
+  provenance:
+  - topic: Course
+    text: 'Quantitative Environmental Modeling (SYN-ENVS-2200): the name from the
+      syllabus ("SYN-ENVS-2200, Quantitative Environmental Modeling, is offered by
+      the Department of ..."); the number from the syllabus ("SYN-ENVS-2200, Quantitative
+      Environmental Modeling, is offered by the Department of ...")'
+  - topic: Term and dates
+    text: 'Spring 2027, 2027-01-19 to 2027-04-30: the term from the syllabus ("It
+      is a 3-credit course, taught in Spring 2027."); the start from the syllabus
+      ("Classes begin Tuesday, January 19, 2027."); the end from the syllabus ("The
+      last day of classes is Friday, April 30, 2027.")'
+  - topic: Credits and meetings
+    text: '3 credit hours, meeting Tuesday and Thursday, 75 minutes: the credits from
+      the syllabus ("It is a 3-credit course, taught in Spring 2027."); the meetings
+      from the syllabus ("The class meets Tuesday and Thursday, 75 minutes, in person.")'
+  - topic: Delivery
+    text: 'in person, read as standard three credit, meeting as two 75-minute meetings
+      per week: from my reading of the syllabus ("The class meets Tuesday and Thursday,
+      75 minutes, in person."); the delivery form from my reading of the syllabus
+      ("There are no lab sections: each meeting mixes a short lecture with modeling
+      at the board ..."); the contact pattern from my reading of the syllabus ("The
+      class meets Tuesday and Thursday, 75 minutes, in person.")'
+  - topic: Purpose, audience and constraints
+    text: the purpose from the syllabus ("Students learn to build and question the
+      small quantitative models that environmental ..."); the audience from my reading
+      of the syllabus ("The course is written for second-year students in environmental
+      science, biology, ..."); the constraints from my reading of the syllabus ("All
+      course materials are on the public course site at no cost, and graded work stays
+      in ...")
+  - topic: Outcomes
+    text: '3 outcomes: 3 from the syllabus'
+  - topic: Unit plan
+    text: '3 units, unit-01, unit-02, unit-03: from my proposal from the syllabus
+      ("Unit 1 (weeks 1-5): Stocks, flows and box models - mass balance, residence
+      time, steady ..."); the starting configuration asks for one unit per unit the
+      syllabus names'
+  - topic: Starting configuration
+    text: '"Lecture course without labs, as a course reference", chosen for this course
+      only and never a default: your decision of 2026-12-12 ("SYN-ENVS-2200 uses the
+      P1 reference variant, lecture without labs, ...")'
+  - topic: Site appearance and teaching depth
+    text: set by that starting configuration
+  - topic: Adjustment
+    text: 'statistics / visually intensive material: from the starting configuration,
+      with its reason completed for this course'
+  - topic: Course shape
+    text: 'lecture notes for every unit, no labs: from the starting configuration'
+  - topic: Sources
+    text: '0 source(s): from my reading of the syllabus ("The course notes on the
+      public course site are the course text; no textbook is required.")'
+  - topic: Not produced by this draft
+    text: the syllabus asks for "The problem sets, the modeling project and the final
+      exam are described, with their due ...", which this draft does not produce,
+      as you decided on 2026-12-12
+resolution:
+  standing_defaults_source: decisions/authoring/course_draft_default_epoch.2026-12-12.yml
+  decision_record_sha256: d13be220b3072de92aef822fdbe401b0a5d45d52923a536c6c454f0fce7f806b
+  base_case: true
+  modifiers_applied:
+  - stats_visual_intensive
+  source_qualifications: []
+  note: site presentation and instructional baseline resolve from the recorded standing
+    defaults for the ordinary base case; both remain overridable through this plan,
+    and every adjustment above is visible with its reason.

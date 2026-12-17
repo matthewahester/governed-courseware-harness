@@ -1,0 +1,322 @@
+# v3 migration record — v2 -> v3 ENFORCEMENT COMPARISON for the checks touched by the 2026-07-29 repair
+# tranche. Read-only analysis; it changes no gate, authorizes nothing, and certifies nothing.
+#
+# WHY THIS EXISTS. migration/v2-v3-semantic-coverage.yml records whether a v2 obligation found a v3 HOME.
+# That is a different question from whether v3 still ENFORCES what the v2 check enforced. A v3 check can
+# carry a v2 check's name and provenance line while reading a record the runtime wrote from its own inputs,
+# so it cannot observe the failure the v2 check caught. This record separates the two questions for one
+# bounded set of checks and is deliberately narrow: page substance, visual evidence, executable claims, the
+# stats visual-argument binding, and the status vocabulary.
+#
+# METHOD. Each row was produced by reading BOTH implementations in full and then adversarially verified by
+# an independent pass that tried to refute it against the same files. Rows the verification overturned are
+# recorded as such rather than dropped, because "we looked and it holds" is different from "we did not look".
+id: migration_record:v2_v3_enforcement_comparison_2026_07_29
+kind: migration_analysis
+version: 0.1.0
+generated: 2026-07-29
+v2_baseline: curriculum-agent-v2 @ v2-frozen-baseline (8036db0), read-only
+v3_baseline: working tree at the 2026-07-29 repair tranche
+
+classification_meaning:
+  PRESERVED: v3 enforces the same product property, possibly by a different mechanism.
+  WEAKENED: v3 enforces a strictly weaker version of it.
+  LOST: v3 does not enforce it at all.
+  DELIBERATELY_DEFERRED: v3 openly defers it and says so in a governing record.
+  TAUTOLOGICAL: >
+    v3 "checks" a record produced by the same runtime from the same inputs, so it cannot detect the
+    failure the v2 check caught. This is the most dangerous class, because it reads GREEN.
+
+# ---------------------------------------------------------------------------------------------------
+# 1. PRESERVED — v2 enforcement that survived migration (verified, not assumed)
+# ---------------------------------------------------------------------------------------------------
+preserved:
+  - property: A public week page leads with a worked example a novice can study.
+    v3: check:public_page_structure worked-example assertion (scripts/check_public_page_structure.py)
+    note: >
+      An initial pass called this tautological; verification overturned that. The assertion runs against the
+      page anatomy resolved from the pinned template profile, not against a runtime self-report.
+  - property: A finished public week page carries the teaching beats a student needs to learn from it alone.
+    v3: template_profiles/page_anatomy.public_course_page.yml required_sections, consumed by check:public_page_structure
+  - property: A page is never certified against an empty or unreadable standard.
+    v3: check:public_page_structure anatomy resolution fails closed on a missing/empty profile
+  - property: A week shipping with no figure did so because someone decided it needed none and said why.
+    v3: check:visual_plan_structure + the week plan's visual_reasoning_plan
+  - property: Status words come from one published vocabulary.
+    v3: docs/vocabulary.md gate_status ladder; scripts/_release_gates.py
+  - property: A private assessment receipt names the checks that inspected THAT package.
+    v3: contract:ap_private_draft_runtime_receipt + scripts/check_ap_private_draft_runtime.py
+
+# ---------------------------------------------------------------------------------------------------
+# 2. RESTORED IN THIS TRANCHE
+# ---------------------------------------------------------------------------------------------------
+restored_2026_07_29:
+  - property: >
+      A statistics course cannot fall outside the statistics visual standard by omitting the label that
+      decides whether the standard applies.
+    was: >
+      LOST. `course_family` was optional; absent, check:visual_argument_plan took the same branch as a
+      DECLARED non-stats family and returned zero errors and zero warnings, and the Authoring runtime still
+      recorded status passed_automated.
+    now: >
+      scripts/check_visual_argument_plan.py errors on an undeclared course_family (structural completeness,
+      not a pedagogy verdict); scripts/_authoring_runtime.py requires the field; a DECLARED non-stats family
+      is now recorded `not_applicable` WITH a reason instead of passing.
+    negative_fixture: examples/authoring_fixtures/visual_argument.undeclared_family.bad.yml
+  - property: >
+      An instructor cannot silently opt a page out of the executable-claims question without the run saying so.
+    was: >
+      LOST at the receipt. With no executable_claims_mode declared, the check was never recorded at all, and
+      an absent entry reads exactly like a passing one.
+    now: >
+      The check is always recorded; an undeclared mode yields `not_started` WITH a reason that explicitly
+      states it is NOT a finding that the page's numeric claims are supported.
+    note: >
+      This closes the DISAPPEARANCE. It does NOT restore v2's always-on claim DETECTION — see deferred row 3.
+  - property: "'n/a' is not a reason: an opt-out from a visual move must state one."
+    was: WEAKENED — `_present` accepted any non-empty string, including a single token.
+    now: >
+      Both visual-argument opt-out routes (`worked_examples_none_rationale`, per-example
+      `no_visual_rationale`) now use the `_substantive` test this checker already applied to the week-level
+      exemption. Length and distinct-word count only; pedagogical merit stays reviewer-judged.
+  - property: A machine placeholder may not satisfy a pedagogy-content presence check.
+    was: >
+      Not a v2 regression but the same failure mode: the Authoring runtime defaulted misconceptions, the
+      visual rationale and source pointers to canned strings, so check:week_plan_structure verified that the
+      form was filled while the harness filled the form.
+    now: >
+      The runtime supplies no planning beat on the author's behalf; check:week_plan_structure additionally
+      rejects known stand-ins. Matching is two-tier so a truthful disclosure that merely CONTAINS the word
+      "placeholder" still passes.
+    negative_fixture: examples/authoring_fixtures/week_plan.machine_placeholder.bad.yml
+
+# ---------------------------------------------------------------------------------------------------
+# 3. STILL ABSENT — recorded for a later human decision. NOT repaired in this tranche.
+# ---------------------------------------------------------------------------------------------------
+# Each row states the product property, the v2 mechanism, why v3 cannot currently see it, and the narrowest
+# restoration identified. None was attempted here: each changes what a runtime OBSERVES rather than fixing a
+# defect in what it already does, which is a capability decision rather than a repair.
+deferred_regressions:
+  - id: week_visual_links_is_tautological
+    severity: high
+    property: >
+      A visual the week plan promised the student actually appears on the published page.
+    v2: scripts/check_page_visual_evidence.py parsed the authored .qmd (fig divs, chunk labels, plot calls).
+    v3: >
+      scripts/check_week_visual_links.py reconciles three id lists off a record, and
+      scripts/_authoring_runtime.py derives BOTH sides from the same request field, so 0 findings is
+      guaranteed by construction and independent of the page's contents.
+    classification: TAUTOLOGICAL
+    narrowest_restoration: >
+      Derive page_visual_ids by OBSERVING the produced page rather than the request: v3 already owns a
+      read-only, fence-aware page observer (scripts/polish_page_anatomy.py observe_file) and the produced
+      .qmd is already opened at check time by check:template_conformance. Adds no new capability class.
+    why_deferred: >
+      It changes what the Authoring runtime reads and what its records contain, and therefore its digests
+      and fixtures. That is a capability decision for a human, not a repair.
+
+  - id: source_without_output_has_no_producer
+    severity: high
+    property: >
+      A student shown plotting code actually sees the resulting figure; a shown-but-not-run chunk is not
+      reported as the example's rendered visual evidence.
+    v2: scripts/check_page_visual_evidence.py detected eval:false / unlabeled plotting chunks.
+    v3: >
+      `page_source_only` is consumed by check:week_visual_links but its only producer is the literal `[]` at
+      scripts/_authoring_runtime.py. runbooks/authoring/author_week_slice.yml still names it as a stop
+      condition, so the runbook promises a guard that cannot fire.
+    classification: LOST
+    sharpened_by: >
+      The Authoring runtime refuses code_execution=enabled outright, so EVERY rendered draft renders with
+      execution disabled — every plotting chunk is structurally shown-but-not-run and nothing records it.
+    narrowest_restoration: extend the same page observer as the row above; the detector already exists.
+    why_deferred: same capability decision; also depends on the row above.
+
+  - id: executable_claims_detection_is_self_declared
+    severity: high
+    property: >
+      A student never reads a concrete promised number on a page that nobody has checked.
+    v2: detect_claims_qmd scanned the authored .qmd with a claim grammar; the obligation was always-on.
+    v3: >
+      `public_claim_lines` is supplied by the author, so a page can promise numbers while declaring none.
+      This tranche stopped the CHECK from vanishing; it did not make claim detection observational.
+    classification: TAUTOLOGICAL
+    narrowest_restoration: >
+      Port v2 detect_claims_qmd (pure text, executes nothing) and derive public_claim_lines from the page.
+    why_deferred: same capability decision.
+
+  - id: executable_claims_integrity_guards_absent
+    severity: medium
+    property: >
+      Evidence cannot be self-referential or blanket-anchored: a record cannot evidence a number the page
+      does not promise, and one generic anchor cannot discharge a whole page of numbers.
+    v2: claim_not_on_page (evaluate_record) and the AMBIGUOUS_ANCHOR_LINES blanket-anchor refusal.
+    v3: absent.
+    classification: LOST
+    narrowest_restoration: >
+      Direct ports; both are small and mode-independent. They become meaningful once claim lines are derived
+      rather than declared, so they are naturally sequenced after the row above.
+    why_deferred: depends on the row above.
+
+  - id: executable_claims_staleness_is_self_declared
+    severity: medium
+    property: Evidence tracks the page it evidences; editing a lab invalidates a stale execution record.
+    v2: page_digest / stale_digest over the live page text.
+    v3: a self-declared `stale` flag.
+    classification: TAUTOLOGICAL
+    why_deferred: same capability decision.
+
+  - id: week_plan_learning_outcomes_weakened
+    severity: medium
+    property: >
+      Before any page is drafted, the week plan states what a student should be able to DO after the week.
+    v2: check:week_plan_structure required learning-outcome content.
+    v3: structural key-presence only.
+    classification: WEAKENED
+    why_deferred: >
+      Tightening it is a doctrine call about how much pedagogy a STRUCTURAL check may demand; v3 deliberately
+      keeps pedagogical depth reviewer-judged.
+
+  - id: minimum_instructional_extent_not_carried
+    severity: low
+    property: >
+      A per-course-family expectation for how much a week page should carry (worked examples, extent).
+    v2: page-standard profiles carried explicit expectations.
+    v3: no counterpart; control_profiles/ holds only base_invariant.yml.
+    classification: DELIBERATELY_DEFERRED
+    note: >
+      Verification downgraded this from LOST: v3's doctrine treats instructional extent as advisory and
+      reviewer-judged, and restoring a numeric floor would convert a pedagogy judgment into automated
+      acceptance. Recorded so the absence is visible, NOT proposed for restoration.
+
+  - id: interpretation_cues_lost
+    severity: medium
+    property: >
+      A figure is taught, not pasted: prose beside it tells the student what to notice.
+    v2: INTERPRETATION_CUES proximity scan over page prose.
+    v3: absent at the page; `artifact_relationship` is presence-checked only at the plan.
+    classification: LOST
+    narrowest_restoration: >
+      Do NOT port v2's keyword list — an automated prose-quality verdict is out of bounds under
+      control:multiple_representations_visual_reasoning (advisory, reviewer authority). The doctrinally
+      admissible version is a plan-side substance test on the named sub-fields, mirroring the `_substantive`
+      restoration already made for visual-argument rationales.
+    why_deferred: >
+      It is a judgment call about how far a structural check may go toward a pedagogy verdict; it belongs
+      with the week_plan_learning_outcomes decision above.
+
+# ---------------------------------------------------------------------------------------------------
+# 3b. ADDENDUM 2026-07-30 — WHICH DEFERRED ROWS ARE NOW CLOSED.
+#
+# Section 3 above recorded six still-absent regressions and said none was attempted "here". Two tranches then
+# attempted them. This addendum states, row by row, what happened — it does NOT rewrite section 3, because the
+# original diagnosis is the evidence that the repair was needed.
+# ---------------------------------------------------------------------------------------------------
+deferred_regressions_resolution_2026_07_30:
+  - id: week_visual_links_is_tautological
+    now: CLOSED
+    how: >
+      The Authoring runtime writes the page FIRST and then observes it. `page_visual_ids` is derived by
+      attributing each declared visual to the artifact by an id/anchor, asset-target or caption signal, and the
+      reconciliation record carries `page_evidence_basis: observed_artifact`, the observed source digest, the
+      attribution signal per id, and any unattributed declared ids. The narrowest_restoration this row named —
+      reuse the existing fence-aware observer rather than adding a parser — is exactly what was done.
+    proof: validate_v3_page_observation cases D2, F1, G3
+  - id: source_without_output_has_no_producer
+    now: CLOSED
+    how: >
+      v2's eval:false / unlabelled plotting detector is ported and sharpened with the pairing rule the produced
+      corpus relies on (a shown-but-not-run chunk placed beside its separately-produced figure is NOT a
+      finding). The runbook stop condition that previously promised a guard which could not fire now has a real
+      producer behind it.
+    proof: >
+      validate_v3_page_observation case A6; benchmark case plotting_source_without_output; 9 genuine findings
+      observed across the real math-software build and 1 correctly-paired chunk on statistical-inference wk08.
+  - id: executable_claims_detection_is_self_declared
+    now: CLOSED
+    how: >
+      v2's C1-C4 claim grammar is ported as pure text analysis that executes nothing, widened past R-only
+      fences to the governed executable languages. Claim lines are DETECTED in the artifact; the author no
+      longer supplies them.
+    proof: benchmark cases claims_without_evidence_record, claim_value_not_on_page; case G6 end-to-end
+  - id: executable_claims_integrity_guards_absent
+    now: CLOSED
+    how: >
+      Both guards are implemented against the artifact's own numeric-line index: `claim_not_on_page` (the
+      anchor locates lines but their numbers do not include the claimed value within the resolved tolerance)
+      and the blanket-anchor refusal (one anchor reaching the profile's distinct-detected-line limit is refused
+      coverage rather than granted it). v2's orphan-anchor case is carried too, as `anchor_not_on_page`. The
+      four thresholds are PROFILE VALUES with recorded provenance, not checker constants.
+    sequenced_as_predicted: >
+      This row said the guards "become meaningful once claim lines are derived rather than declared, so they are
+      naturally sequenced after the row above". That is precisely the order the two tranches took.
+    amended_2026_07_30: >
+      The four thresholds are still PROFILE VALUES with recorded provenance rather than checker constants, and
+      their values are unchanged. What changed is their LAYER: they moved from
+      control_profile:authoring_weekly_course_page (a course-style profile) to an INVARIANT EVIDENCE-POLICY
+      LAYER on control_profile:base_invariant, marked `invariant_layer: true`, which no descendant may
+      re-declare in either direction. The reason is a hole this row's phrasing could not have anticipated. A
+      threshold visible in a course-style profile is also a threshold a course-family child can set, and the
+      resolver's no-weakening guard recognises weakening as "a flag turned off, or a number LOWERED" — correct
+      for a floor and exactly backwards for a ceiling. `blanket_anchor_distinct_line_limit` and
+      `numeric_tolerance_relative_max` are ceilings: raising them from 3 to 50 and from 0.25 to 0.9 would have
+      gutted both guards while the direction test read each change as a tightening and permitted it. Visibility
+      was achieved; immutability was not, and for an evidence-integrity threshold both are required.
+    amendment_proof: validate_v3_profile_calibration cases A1, A2 (the ceiling case asserted in both directions)
+  - id: executable_claims_staleness_is_self_declared
+    now: CLOSED
+    how: >
+      The observation carries a newline-normalised `source_digest` computed from the artifact, so a record's
+      cited digest is compared against the page rather than trusted. Newline normalisation is asserted, so a
+      CRLF checkout cannot fake staleness.
+    proof: validate_v3_page_observation case A3; benchmark case stale_claim_evidence
+  - id: week_plan_learning_outcomes_weakened
+    now: CLOSED, by a different route than this row anticipated
+    how: >
+      This row framed the question as how much pedagogy a STRUCTURAL check may demand of a PLAN. The restoration
+      sidestepped that: outcomes are now observed ON THE PAGE as enumerated items, and the plan's declared
+      outcome list is RECONCILED against them, so a plan may not promise capabilities the page does not state.
+      No judgment about outcome wording is made anywhere — that stays reviewer-owned — so the doctrine question
+      this row was waiting on did not need answering.
+    proof: benchmark case declared_outcomes_exceed_page (artifact untouched, declaration alone changed)
+  - id: minimum_instructional_extent_not_carried
+    now: CARRIED AS AN OBSERVED ADVISORY MEASURE, not as the numeric floor this row refused
+    how: >
+      This row was right to refuse v2's number: v2 declared 900 words and the produced corpus runs 1554-5259
+      prose words, so the declared floor was 1.7x-5.8x below practice everywhere and is recorded as an obsolete
+      implementation detail. Extent is now OBSERVED and REPORTED against a profile-selected expectation seeded
+      from the artifacts, and its posture stays ADVISORY exactly as this row required — it informs a reviewer
+      and never accepts or rejects a page.
+    proof: benchmark case thinned_substance (advisory finding, no structural error)
+  - id: interpretation_cues_lost
+    now: CARRIED BY THE SUBSTITUTED MECHANISM THIS ROW RECOMMENDED
+    how: >
+      v2's INTERPRETATION_CUES keyword list is NOT ported, for the reason this row gave. What is observed is
+      structural adjacency — whether an explanatory carrier sits beside the visual, of what kind, at what
+      distance, and how long. The verdict on whether the interpretation is good is never rendered.
+    divergence_from_this_row: >
+      This row proposed a PLAN-side substance test on named sub-fields. The implementation instead observes the
+      PAGE, which is closer to what v2 actually did and does not require the plan to restate what the page
+      already shows. Recorded as a divergence rather than presented as the recommendation.
+    proof: validate_v3_page_observation A2/A5; benchmark case visual_without_interpretation
+
+# ---------------------------------------------------------------------------------------------------
+# 4. WHAT THIS RECORD DOES NOT DO
+# ---------------------------------------------------------------------------------------------------
+limitations: >
+  AS ORIGINALLY WRITTEN (2026-07-29, repair tranche): this record changed no status, no gate and no
+  authorization. It did not relabel the `authoring_week_page_visual_core` entry in
+  migration/v2-v3-semantic-coverage.yml; that entry's evidence prose was corrected to stop asserting that
+  source_without_output is surfaced, but its `status` and `migration_closure` were left alone on the
+  understanding that downgrading them would flip the repository's semantic-migration-complete determination.
+
+  SUPERSEDED THE SAME DAY (repair-closure addendum). Two corrections. First, the entry id above was written
+  as `authoring_week_visual_chain`, which does not exist in the coverage record — the real id is
+  `authoring_week_page_visual_core`. Second, the restraint was based on a mistaken reading: the proof gate is
+  read from `migration_gates.new_operational_proof_gate`, not from any entry's status, and
+  `CLOSURE_SUMMARY["closed"]` is printed rather than asserted, so restaging did NOT require touching an
+  authorization. The obligation is now carried as its own coverage entry,
+  `authoring_page_observed_evidence` (`deferred_nonblocking` / `migration_closure: required`), with a
+  `deferred_not_homed` inventory family, and `check:semantic_coverage` reports
+  `migration closure: OPEN (partial migration)`. See migration/SEMANTIC-MIGRATION-CLOSURE.md and
+  migration/proof-3-authorization.md for the withdrawn completeness claim and the narrowed precondition.

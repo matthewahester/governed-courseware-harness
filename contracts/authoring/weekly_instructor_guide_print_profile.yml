@@ -1,0 +1,148 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (shape + obligations).
+# CANDIDATE record of the Weekly Instructor Guide kernel (product-reconciliation mission
+# CURR-WEEKLY-INSTRUCTOR-GUIDE-PRODUCT-RECONCILIATION-V01-003). Nothing here is ratified or activated.
+id: contract:weekly_instructor_guide_print_profile
+kind: artifact_contract
+version: 0.3.0
+title: Weekly Instructor Guide print-presentation profile (the paper authority)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Product-reconciliation mission CURR-WEEKLY-INSTRUCTOR-GUIDE-PRODUCT-RECONCILIATION-V01-003
+    (2026-08-23): CONTENT authority and PRINT authority are separated. The content profile
+    (contract:weekly_instructor_guide_profile) owns what the guide says; this record owns how the
+    teacher-facing artifact looks and prints. The visual language generalizes the structural and
+    presentation requirements of the successful teacher-facing prototype read as external product
+    evidence — no prototype prose, data, or course identity is carried into the repository.
+summary: >
+  The print-presentation authority of ONE Weekly Instructor Guide: US Letter geometry with
+  printable margins, a compact stone/neutral palette with EXACTLY one restrained accent, the type
+  floors (body text no smaller than 9.5 pt; information-bearing visual text no smaller than 8 pt),
+  the selectable-text and colour-independence obligations, the forbidden external-dependency
+  posture, the closed five-primitive print-native visual vocabulary, the adapted-visual record
+  rule, the core-versus-appendix extent posture, and the clean teacher-facing output boundary. The
+  kernel pins exactly one such record by identity, template kind, version, path, digest, lifecycle,
+  and surface; the composer reads its stylesheet tokens and primitive vocabulary from the pinned
+  record and never from document fields.
+what_it_does_not_do: >
+  It selects nothing and activates nothing: lifecycle proposed grounds nothing, no selection record
+  exists, none may be fabricated, and validation_scope synthetic_fixture_only means the profile
+  supports explicitly synthetic validation and authorizes NO real production. It certifies no
+  accessibility conformance — the floors and the colour-independence rule are legibility
+  obligations, not a conformance standard — and it claims no cross-machine or cross-version PDF
+  byte reproducibility.
+required_fields:
+  - id                       # template_profile:<name>
+  - kind                     # template_profile
+  - template_kind            # the closed literal weekly_instructor_guide_print_profile
+  - version
+  - title
+  - surface                  # private
+  - lifecycle                # proposed (this candidate)
+  - validation_scope         # the closed literal synthetic_fixture_only while lifecycle is proposed
+  - provenance
+  - intended_artifact_family # weekly_instructor_guide
+  - artifact_type            # weekly_instructor_guide_print
+  - selection_evidence       # prose stating no selection exists; never a selection itself
+  - overrides_controls       # exactly false
+  - does_not_override        # must include boundary, release, correctness, source, security
+  - grants_no_authority      # closed all-false block
+  - inherited_controls       # the boundary core, release authority, and both governing policies
+  - page                     # {size letter, width_pt 612, height_pt 792, printable margins}
+  - palette                  # {neutrals (closed), accent (exactly {name, value}), accent_rule}
+  - typography               # family_stack system_sans; the point floors and heading sizes
+  - legibility               # selectable_text required; color_independence required; layout_integrity
+  - dependencies             # external_assets forbidden; scripts forbidden; embedded_fonts renderer_subset
+  - visual_primitives        # the closed five-primitive vocabulary, complete
+  - adapted_visual_record    # the rule and the fields a source-derived visual must state
+  - extent                   # core preference, appendix posture, no universal total, no feedback page
+  - clean_output             # identification strip, title rule, footer, forbidden language, honest limits
+  - renderer_reality
+  - non_claims
+  - limitations
+the_two_type_floors: >
+  BODY TEXT is never smaller than 9.5 pt and INFORMATION-BEARING VISUAL TEXT is never smaller than
+  8 pt. Both floors are declared on the record and both are enforced against it: a profile that
+  lowers either refuses, and the composed stylesheet derives its sizes from these fields rather
+  than from constants in code.
+one_accent_and_grayscale_survival: >
+  The palette carries a closed neutral set and EXACTLY ONE accent — a second accent cannot arrive
+  by a new key, because the palette block is closed. Every distinction the accent carries is
+  duplicated by a word or a rule, so the document survives grayscale printing unchanged in
+  meaning. The record states that discipline and the checker requires the statement.
+the_closed_primitive_vocabulary: >
+  Five general primitives, named by what they DO rather than by any week's content: an ordered card
+  flow, a semantic table with word-labelled emphasis, a small classification card grid, a labelled
+  comparison plot, and a claim/reasoning ladder. A document visual outside this vocabulary refuses;
+  a raw or external visual form is unsupported by construction.
+a_source_visual_is_adapted_never_shrunk: >
+  A source visual is never copied or scaled into the PDF. It may be ADAPTED into a print-native
+  semantic representation only when the visual's own record states the source concept, the
+  information the adaptation must preserve, the print representation kind, its placement, a textual
+  or semantic description, and — where relevant — its projection/use posture. A visual carrying no
+  adaptation block is guide-native and says so by its silence.
+the_extent_posture_is_split: >
+  The CORE prefers one overview page plus one page per scheduled meeting, and the print rules
+  defend it — but it is a presentation preference, not a validity ceiling. The APPENDIX has a
+  SEPARATE posture: it flows and may add pages. No eight-page or other universal total is imposed,
+  and there is no dedicated feedback page: post-use observations live in an internal human-authored
+  record outside the teacher-facing artifact.
+what_the_profile_governs_exactly: >
+  RESTATED AT V01-005 so the record matches what the composer actually emits. The typography block
+  declares FOUR closed categories — prose, visual, chrome, and heading sizes — and every font-size
+  and every colour the composer writes is derived from a token on this record; a profile missing any
+  token in the closed palette or any of the declared size keys REFUSES rather than being composed
+  around with a built-in default. The two point floors are declared here and enforced against this
+  record, and the CHROME size must sit below the prose floor (chrome is the label furniture, not the
+  reading text). The ordered card flow is DYNAMIC: its grid is generated from the actual card count,
+  which must be 2–6. Embedded/subset font verification is a RUNTIME INVARIANT, not a claim: the
+  produced PDF is measured with pdffonts and any face that is not embedded and subset refuses.
+  .
+  The claim ceiling is unchanged: these are legibility and colour-independence CONSTRUCTION rules
+  and measured render facts. They are not an accessibility certification, and no record here may be
+  read as one.
+teaching_format: >
+  ADDED IN PLACE, VERSION AND FIRST-FORMAT MEANING UNCHANGED (mission
+  CURR-WEEKLY-GUIDE-TEACHING-FORMAT-V01-001 and its correctives 001 to 003, 2026-10-01; its current
+  state updated in place at the 2026-10-02 activation). It describes a SECOND format, selected and
+  active since Matt Hester's owner epoch of 2026-10-02 (the standing default for new plans, while a
+  plan bound to an earlier epoch keeps the first format), which applies only when the pinned content
+  profile
+  declares a `teaching_format` block and the pinned print profile a flowing `layout`; the two halves
+  come as a pair or a record refuses as MISMATCHED PAIR. Everything above keeps its first-format
+  meaning exactly, and a first-format record, profile, or reserve reads exactly as before.
+  A teaching-format print profile declares `layout` {flow flowing_one_column,
+  objectives_follow_overview, objective_sections_flow, extra_problems_follow_objectives,
+  extra_problems_start_new_page, table_cells_wrap, week_map_kept_on_one_page,
+  solution_kept_with_wrong_turn (each exactly true), body_line_height}: one column; the week overview
+  first, its week map kept on one page; the learning objectives' sections following the overview
+  directly, with no forced page and no identification strip of their own, and one another with no
+  page break between them; the extra problems from a new page, each solution kept with its common
+  wrong turn; table cells that wrap. Its body type is held to a floor of at least 10.5 pt, its extent
+  states the overview-then-objectives preference in place of the one-page-per-meeting one, and its
+  identification strip, which only the overview and the extra problems open with, names the course,
+  term, and week and never a section label. The palette, the primitives, the adapted-visual rule,
+  and the clean-output boundary are the first print profile's. (Corrective 001's
+  objectives_begin_new_page, which forced a page before the objectives, was replaced by
+  objectives_follow_overview in corrective 002 and is refused as an unknown key.)
+checked_by: check:weekly_instructor_guide_print_profile
+executable: scripts/_weekly_instructor_guide.py
+validator: scripts/validate_v3_weekly_instructor_guide.py
+reuses: >
+  The shared boundary core for the private-field scan. The legacy instructor_guide_profile
+  contract, checker, profiles, and selections are UNTOUCHED: this is a separate closed kind and is
+  invisible to the legacy checker's kind-filtered glob.
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+human_reserved: >
+  Selecting this profile; activating it; widening any closed set on it; every real-course use; and
+  every judgment about whether a rendered page is actually legible to a particular reader.
+limitations: >
+  A print authority for a synthetic-only candidate. It certifies no accessibility conformance, no
+  correctness, and no release readiness; a passing check proves the record's closure and coherence,
+  never that a printed page is good.

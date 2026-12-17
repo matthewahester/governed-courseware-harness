@@ -1,0 +1,105 @@
+# v3 record — active operator-guided runbook (private Delivery Preparation: stage/inventory/label/validate).
+id: runbook:assessment_production:prepare_delivery
+kind: runbook
+version: 0.1.0
+title: Prepare delivery of a private package (stage / inventory / label / validate)
+owner: assessment_production
+runnable: true
+lifecycle: active
+execution_classification: operator_guided
+run_attributes:
+  purpose: assess
+  lane: assessment_production
+  authorization: produce_private   # UNDER the private-production ceiling; delivery preparation needs its own named grant
+  target_surface: private          # staging stays PRIVATE; LMS publication + release are human-reserved and out of scope
+provenance:
+  v2_source: curriculum-agent-v2 assessment_delivery contract concept (Assessment Polish & Delivery) + docs/34 delivery preparation
+  disposition: port_with_rewrite
+summary: >
+  Active, resolver-selectable, operator-guided procedure: the operator creates the listed private records,
+  invokes the listed checks, and records evidence. It does not claim an autonomous delivery executor.
+  Under the produce_private ceiling AND an explicit named delivery_preparation grant, stage a produced private
+  package into a declared PRIVATE staging root, inventory + label every staged artifact, and validate the
+  package. It writes to no LMS, publishes nothing, releases nothing, marks no `lms_ready`, and claims no human
+  acceptance; every staged path stays within the declared private staging root and off every public/export
+  surface; the manifest omits no produced artifact. All paths SYNTHETIC.
+entry_conditions:
+  - an explicit produce_private authorization for THIS course + scope (human-granted; never self-granted; never raised)
+  - a named delivery_preparation operation grant (contract:ap_operation_grant) — human-granted, never fabricated by state/records/profiles/prior-outputs
+  - a named private-content access grant (contract:private_content_access_grant) ONLY IF this run reads named existing private material (read is distinct from write)
+  - contract:selected_control_set is assembled
+required_inputs:
+  - contract:ap_operation_grant                    # the named delivery_preparation grant (human-supplied)
+  - contract:selected_control_set
+  - contract:private_content_access_grant          # CONDITIONAL — only when reading named existing private material
+governed_by:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+  - control:verification_record_key_audit_trail
+  - policy:narrative_charter_wins
+produces:
+  - contract:delivery_preparation_plan
+  - contract:delivery_package_manifest
+  - contract:selected_control_set
+  - contract:run_report
+checks:
+  - check:ap_operation_grant
+  - check:delivery_preparation
+  - check:ap_private_boundary
+  - check:ap_access_grant
+  - check:run_resolution
+  - check:run_report_structure
+steps:
+  - id: dp.authorize
+    description: >
+      Confirm the produce_private ceiling + a named delivery_preparation grant; if reading named existing
+      private material, confirm the private-content access grant (read distinct from write). No delivery work
+      proceeds without its grant; state/records/profiles/prior outputs may not create a grant.
+    produces: []
+    checks: [check:ap_operation_grant, check:ap_access_grant]
+    stop_conditions:
+      - delivery preparation without its named grant; a grant fabricated by state/records/profiles/prior outputs
+      - private-content read inferred from write authorization; authorization raised above the produce_private ceiling
+  - id: dp.stage
+    description: >
+      Stage the private package into the declared private staging root; inventory + label every staged artifact.
+      This step RECORDS a private plan + staged manifest; it writes to no LMS and publishes nothing.
+    produces: [contract:delivery_preparation_plan, contract:delivery_package_manifest]
+    output_path: _state/delivery/plan.yml
+    checks: [check:delivery_preparation, check:ap_private_boundary]
+    stop_conditions:
+      - staged output outside the declared private staging root; a delivery artifact on a public/render/export surface
+      - a produced artifact omitted from the manifest
+  - id: dp.validate
+    description: >
+      Validate the staged package (structure + inventory completeness) WITHOUT claiming LMS publication, release,
+      lms_ready, or human acceptance — those are human-reserved and out of scope.
+    produces: [contract:delivery_package_manifest]
+    output_path: _state/delivery/manifest.yml
+    checks: [check:delivery_preparation]
+    stop_conditions:
+      - a claim of LMS publication / release / lms_ready / human acceptance
+  - id: dp.resolve
+    description: resolve the selected controls/contracts/checks via the bounded resolver.
+    produces: [contract:selected_control_set]
+    output_path: _state/selected_control_set.yml
+    checks: [check:run_resolution]
+  - id: dp.report
+    description: >
+      Write the honest run report — the staged/validated package prepared-not-published, LMS publication + final
+      release kept human-reserved and out of scope. No lms_ready claim; no release claim; no human acceptance.
+    produces: [contract:run_report]
+    output_path: _state/run_reports/prepare_delivery.md
+    checks: [check:run_report_structure]
+stop_conditions:
+  - delivery preparation without its named delivery_preparation grant; a grant fabricated by state/records/profiles/prior outputs
+  - staged output outside the declared private staging root; a delivery artifact on a public/render/export surface
+  - a claim of LMS publication, release, lms_ready, or human acceptance; a produced artifact omitted from the manifest
+  - private-content read inferred from write authorization; self-escalating authorization
+human_reserved:
+  - LMS publication; final release; whether a package is delivery-accepted; human acceptance
+forbidden_actions:
+  - WRITING to or simulating an LMS; publishing; releasing; marking lms_ready; claiming human acceptance (human-reserved / out of scope)
+  - staging any output outside the declared private staging root; placing a delivery artifact on a public/render/export surface
+  - omitting a produced artifact from the manifest; certifying LMS readiness, accessibility, or release
+  - self-escalating authorization; inferring private-content read from write authorization; fabricating an operation grant

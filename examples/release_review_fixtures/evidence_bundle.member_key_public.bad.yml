@@ -1,0 +1,11 @@
+# SYNTHETIC bad — AUDIT LOCK (5D review): a private artifact on a public render surface under the `path` key
+# (not `ref`). The shared extractor must recognize it. Expected: BLOCK.
+schema_type: release_review_evidence_bundle
+bad_for: [release_review_evidence_bundle]
+expect_error_contains: "public/render/export surface"
+bundle_id: rr-bad-06
+lane: none
+owns_artifact_domain: false
+reviewed_artifacts:
+  - {path: "docs/exmp-200/private_key.md", role: ap_package, status: accepted, surface: private}
+boundary_statement: "private; reference-only"

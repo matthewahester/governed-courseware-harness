@@ -1,0 +1,169 @@
+# curriculum-agent-v3 — RECORDED owner decision: Weekly Instructor Guide default epoch, 2026-08-28.
+#
+# WHAT THIS IS. The FIRST immutable epoch of the Weekly Instructor Guide standing defaults, and the
+# record that makes the kernel's two proposed profiles SELECTED. It is the owner decision the
+# candidate runbook, both profiles, and the doctrine control all named as the separate act that had
+# not yet happened.
+#
+# WHY A NEW EPOCH RATHER THAN AN EDIT. A resolved plan binds the epoch it resolved from by SHA-256
+# and the kernel re-measures THAT record at production, revision, rendering, and recovery. Editing a
+# recorded epoch in place would invalidate every approval that resolved from it. Successors are
+# recorded beside this file; this file's bytes never change.
+#
+# IMMUTABILITY. Once recorded, this file's bytes do not change.
+schema_type: weekly_instructor_guide_owner_decision
+decision_id: weekly_instructor_guide_default_epoch_2026_08_28
+epoch_version: "0.2.0"
+decision_maker: Matt Hester
+decision_source: explicit_decision_in_session
+decided_on: "2026-08-28"
+recorded_by: operating assistant session (CURR-WEEKLY-INSTRUCTOR-GUIDE-NORMAL-PATH-ACTIVATION-V01-019)
+status: recorded
+
+decision: >
+  The Weekly Instructor Guide is the SELECTED normal private authoring path for one private,
+  offering-bound weekly teaching guide, and its two candidate profiles are selected as the standing
+  content and print authorities a new plan resolves from. A new request may omit both profile pins
+  and resolve the selected pair from this epoch, or name that exact pair and resolve identically;
+  naming only one of the two, naming an unselected profile, or naming a stale version, path, digest,
+  epoch identity, or selector identity refuses.
+
+  The accepted presentation direction is COMPACT: one week overview followed by one page per
+  scheduled meeting, and a variable instructor-only extra-practice appendix whose size is set by a
+  per-meeting floor and the week rather than by a fixed total. Instructors are expert reviewers of
+  their own subject, so where extent and exhaustiveness pull against each other this product
+  CONDENSES: it says the useful thing once, at the point of use, and leaves out what an expert
+  reader does not need spelled out.
+
+  This is an EXTENT AND AUDIENCE decision. It is not permission to fabricate a fact, to change a
+  source obligation silently, or to claim that anything in a guide is statistically, pedagogically,
+  or accessibly correct, or that its timings are right.
+
+# THE EXACT STANDING SELECTION. Each pin carries FOUR facts, and all four are checked: the profile
+# id, its exact version, the governed record path, and the RAW SHA-256 of that record's bytes.
+#
+# WHY THE DIGEST IS HERE (corrected at V01-019A, repair B). The first form of this record pinned id
+# and version only. That was not an exact selection: a same-id, same-version REWRITE of either
+# profile — any edit at all that left the version untouched — resolved silently as the selected
+# record. The digest closes that, and it is checked BEFORE the profile's bytes are ever parsed, so a
+# substituted record never reaches the YAML loader.
+#
+# Both records are pinned `text eol=lf` in .gitattributes at exactly these two paths, so these
+# digests are reproducible on every checkout rather than being a Windows-only or Unix-only fact.
+standing_defaults:
+  content_profile:
+    profile: template_profile:instructor_guide_weekly_guide
+    version: "0.6.0"
+    record: template_profiles/instructor_guide.weekly_guide.yml
+    sha256: 4e0d5b41614c8be2bb15aaa497fb7f6004a42bef164604590066e43811e971c1
+  print_profile:
+    profile: template_profile:instructor_guide_weekly_guide_print
+    version: "0.3.0"
+    record: template_profiles/instructor_guide.weekly_guide_print.yml
+    sha256: 0b6897edfd7d83cf3ddfe47a9f01cd42f884ee8afb0ee07a84f5f172b459334e
+
+product_direction:
+  product: >
+    ONE private instructor-facing Weekly Instructor Guide for one instructional week of one actual
+    course offering, plus its clean teacher PDF. Private only; never student-facing, never published,
+    never delivered to an LMS.
+  layers: one_week_overview_then_one_page_per_scheduled_meeting
+  appendix: >
+    A variable instructor-only extra-practice appendix. The pinned content profile carries the
+    per-meeting floor and permits additional flexible problems; no fixed total is imposed, and the
+    appendix is preparation material, never assigned, graded, or approved for anyone's use.
+  audience_posture: >
+    Instructors are EXPERT REVIEWERS. The guide is written for a reader who knows the subject and is
+    deciding how to teach a week, not for a reader who needs the subject explained.
+  extent_posture: condensation_over_exhaustiveness
+
+# WHAT THIS DECISION ACTUALLY DID — a closed, mechanically checked mapping (V01-019A, repair C).
+#
+# The negative-authority block below says what this record does NOT authorize. On its own that was a
+# half-truth: an activation that only ever denies reads as though it changed nothing, and the durable
+# record of what Matt actually decided lived in prose a checker could not measure. These five effects
+# ARE the decision. Every key is a closed literal and every value must be exactly true; the checker
+# refuses an unknown key, a missing key, or a value that is anything but true, so this mapping cannot
+# quietly grow an effect or lose one.
+decision_effects:
+  content_profile_selection: true          # template_profile:instructor_guide_weekly_guide is THE standing content shape
+  print_profile_selection: true            # template_profile:instructor_guide_weekly_guide_print is THE standing print shape
+  profile_lifecycle_activation: true       # both records move from lifecycle proposed to active
+  runbook_activation: true                 # runbook:authoring:weekly_instructor_guide becomes runnable, operator_guided
+  normal_private_authoring_default_selection: true   # this is the normal PRIVATE authoring path a new plan resolves from
+
+evidence_posture:
+  synthetic_kernel_evidence: >
+    Every validator case, fixture, and lifecycle proof behind this kernel is SYNTHETIC-FIXTURE
+    evidence produced in isolated temporary worlds. It shows the kernel does what its records say.
+    It is not evidence about any real course, and it certifies nothing.
+  human_product_evidence: >
+    A separate Week 1-3 private product pilot was read by Matt Hester as HUMAN PRODUCT EVIDENCE for
+    the presentation direction recorded above, and for nothing else. It is not validation evidence,
+    it is not a real-course run of this kernel, and it establishes no correctness, pedagogical,
+    accessibility, or timing fact.
+  no_real_course_run: >
+    No real-course Weekly Instructor Guide run has occurred or is authorized by this record. The
+    first real run is a separate human decision.
+
+deferred_hardening_questions:
+  - approval attribution stays policy-attributed, not cryptographic identity authentication
+  - the attempt history stays local single-operator evidence, not tamper-proof storage
+  - the link/junction/reparse detector seam remains the ceiling on ancestry-closed destructive safety
+  - cross-machine PDF byte reproducibility is measured and reported, never claimed
+  - whether a whole-course Instructor Guide Program should exist at all, and under what parent
+  - whether any accessibility conformance work is ever taken on for the printed artifact
+
+human_reserved:
+  - approving each Weekly Instructor Guide plan (one plan, one approval)
+  - reviewing any produced guide; nothing produced under this decision is ready to teach from
+  - the correctness of every statistical, mathematical, and pedagogical statement a guide carries
+  - accessibility sign-off for the printed artifact and any timing claim about a meeting
+  - handing any guide to any person (control:release_human_authority)
+  - authorizing the FIRST real-course run of this path
+  - opening a new default epoch and repointing the current-default selector at it
+  - retiring or removing any epoch record a previously approved plan may still bind
+  - selecting or activating a whole-course Instructor Guide Program
+
+# WHAT REMAINS UNAUTHORIZED. Each key is a closed literal and each value must be exactly false. This
+# is not the inverse of decision_effects above and must not be read as one: selecting the standing
+# shapes is a decision about extent and audience, and every act that touches a real course, a real
+# reader, or a correctness claim still needs its own separate human authority.
+#
+# Note especially `write_from_default_resolution`: resolving a default produces a PLAN, never a
+# write. Nothing is created, staged, promoted, or delivered because a default resolved; production
+# requires this record AND an exact human-approved plan for that specific week.
+grants_no_authority:
+  weekly_instructor_guide_plan_approval: false   # every run still needs its OWN named-human approval
+  real_course_execution: false                   # no real-course run has occurred or is authorized here
+  write_from_default_resolution: false           # resolving a default yields a plan, never a write
+  publication: false
+  lms_action: false
+  release: false
+  correctness_certification: false
+  accessibility_certification: false
+  instructor_guide_program: false                # no whole-course parent is selected or activated
+
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Matt Hester decided explicitly in session on 2026-08-28 (recorded under mission
+    CURR-WEEKLY-INSTRUCTOR-GUIDE-NORMAL-PATH-ACTIVATION-V01-019) to accept the Weekly Instructor
+    Guide product direction, to select the content profile
+    template_profile:instructor_guide_weekly_guide and the print profile
+    template_profile:instructor_guide_weekly_guide_print, and to authorize the normal private
+    authoring path. He accepted the separate Week 1-3 private product pilot as sufficient human
+    evidence for the presentation direction. He did NOT authorize a real-course run, and a
+    whole-course Instructor Guide Program was explicitly not part of that decision. Recorded as the
+    first epoch of this family, following the Course Draft and Assessment Draft epoch structure, so
+    later changes are additive successors rather than edits.
+
+limitations: >
+  A recorded decision, not an authorization to produce anything. Consuming it lets the Weekly
+  Instructor Guide plan resolver fill the standing content and print profiles for plans resolved from
+  this epoch; every plan still requires its own named-human approval, and every authority listed
+  under human_reserved stays where it is. It certifies no pedagogy, no statistical or mathematical
+  correctness, no accessibility conformance, no timing, and no readiness of any kind, and it selects
+  and activates no whole-course Instructor Guide Program.

@@ -1,0 +1,41 @@
+id: check:executable_claims_evidence
+kind: check
+version: 0.1.0
+title: Executable-claims evidence reconciliation (integrity blocking; coverage mode-governed)
+check_type: evidence
+automated_or_reviewer: automated
+blocking: true                          # integrity is blocking in every mode; coverage severity is mode-governed
+descriptive_only: false
+canonical_path: checks/authoring/executable_claims_evidence.yml
+executable: scripts/check_executable_claims_evidence.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/shared/executable_claims_evidence.yml + scripts/check_executable_claims_evidence.py (Patch 64A)
+  disposition: port_with_rewrite
+summary: >
+  Read-only reconciliation of a public page's executable/numeric claims against a PRIVATE
+  contract:executable_claims_evidence record. It EXECUTES NO CODE — detection and record reconciliation are
+  pure comparison — and certifies NO mathematical/statistical correctness (a passing record means an
+  execution was RECORDED, never that the statistics are right; the correctness sign-off is human-reserved).
+  The private record must not leak publicly.
+severity_model:
+  block:                                # ERROR in EVERY mode whenever a record exists (false accounting)
+    - a claim marked matching while captured and claimed values disagree beyond tolerance; a standing mismatch
+    - computed_and_reproduced with empty captured evidence OR zero claim rows (theater)
+    - a matches/mismatch claim on a not_run record; a matches claim on a computation_failed record
+    - a negative/unparseable or laundered-too-wide tolerance (incl. a tolerance >= the claimed magnitude); an automated correctness_signoff_status; a weak non_claim reason
+    - a malformed anchor (< 6 chars, cannot locate a claim); a boundary_statement that does not state the record is PRIVATE; the record leaked onto a public surface
+    - (required mode) a public claim with no covering record
+  warn:                                 # advisory — never a release gate
+    - (optional / legacy mode) a public claim with no covering record
+    - (mode not required) stale evidence (source_digest drift) or an orphan anchor no longer on the page
+  mode_governance:
+    - required                 -> missing/uncovered/stale coverage is an ERROR
+    - optional                 -> the same is a WARNING
+    - intentionally_unverified -> page COVERAGE is skipped, but the posture demands a substantive rationale AND integrity still runs (a recorded mismatch/theater is never excused)
+    - legacy (absent)          -> a warn-stamp; coverage shortfalls warn, never silently pass
+  never_automated:
+    - mathematical/statistical correctness, pedagogy, accessibility, source legality, release
+limitations: >
+  Claim-inventory + record reconciliation only. It executes no code and authorizes no production; a passing
+  record evidences reproduction, never correctness. Self-tests over examples/authoring_fixtures/ (clean ->
+  0/0; bad rejected; optional-missing / stale -> warn).

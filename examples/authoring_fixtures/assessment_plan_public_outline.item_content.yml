@@ -1,0 +1,16 @@
+# SYNTHETIC BAD outline — carries PRIVATE assessment content (item text, an answer key, points, a due date).
+# MUST be rejected: the public outline is SHAPE only; item stems/keys/rubrics/points/dates are LMS/private.
+schema_type: assessment_plan_public_outline
+fixture_kind: bad
+bad_for: [public_assessment_outline_structure, public_boundary_scan]
+course: "EXMP 207"
+owner: authoring
+outcome_category_cadence_alignment:
+  - {outcome_id: OUT_1, category: problem_sets, cadence: biweekly}
+purpose_and_skill_target_per_category:
+  - {category: problem_sets, purpose: "practice"}
+public_prep_path: "work the practice problems"
+public_private_boundary_note: "the LMS is authoritative for graded specifics"
+answer_key: "HW3 item 1 = 42; item 2 = 3.14"     # BAD: an answer key on a public artifact
+points: 25                                        # BAD: per-item points
+due_date: "2026-09-01"                            # BAD: a concrete due date

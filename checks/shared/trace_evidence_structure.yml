@@ -1,0 +1,20 @@
+id: check:trace_evidence_structure
+kind: check
+version: 0.1.0
+title: Trace evidence structure (check-result + human-decision)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/shared/trace_evidence_structure.yml
+executable: scripts/check_trace_evidence_structure.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only structural check of the check-result trace and the human-decision trace: each check-result
+  entry names a check and a gate_status; each human-decision entry carries a decision type, prepared
+  evidence, and an allowed status; automation never sets passed_automated or passed_by_human on a
+  human-reserved decision without a human decision_maker. Evidence, not certification.
+limitations: structure only; keeps prepared evidence distinct from a human verdict

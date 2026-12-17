@@ -1,0 +1,12 @@
+# SYNTHETIC Assessment Draft fixture — wholly invented, key-free, no real course content.
+schema_type: assessment_draft_tikz_case
+svg: <svg xmlns="http://www.w3.org/2000/svg" width="120" height="60"><rect x="4" y="4" width="40"
+  height="30" fill="black"/><text x="8" y="50" font-size="10">Counts</text></svg>
+expect_contains:
+- \begin{tikzpicture}
+- Counts
+- \end{tikzpicture}
+expect_absent:
+- /BaseFont
+- Times-Roman
+- '%PDF'

@@ -1,0 +1,10 @@
+# SYNTHETIC bad fixture — INERT. FAIL-CLOSED-ON-SCOPE guard: an authoring run report whose scope is a
+# near-miss / unrecognized label ('full_course_private') carries NO visual_decision_summary. A mislabeled
+# full-course run must NOT silently downgrade the requirement. Expected: BLOCK (summary still required).
+schema_type: authoring_run_report
+bad_for: [visual_decision_summary]
+warn_for: []
+expect_error_contains: "carries NO visual_decision_summary"
+authoring_run_scope: full_course_private
+course: "SYN 204 — Synthetic Full Course (fixture)"
+# (no visual_decision_summary — must still BLOCK because the scope is not an explicit week-slice scope)

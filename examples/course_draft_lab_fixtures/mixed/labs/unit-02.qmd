@@ -1,0 +1,96 @@
+# Lab: Approximating a posterior on a grid
+
+## What this lab is for
+
+The unit 2 notes update a uniform prior for a proportion with 7 successes in 20 trials and reach an exact
+answer in closed form, a Beta(8, 14) posterior. This lab computes the same posterior a second way, on a grid
+of candidate values for the proportion, for one statistical purpose: to see which summaries of a posterior a
+grid recovers easily and which need a much finer grid. You will find that a coarse grid already reproduces the
+posterior mean to four decimals, while the posterior probability that the proportion exceeds one half is badly
+off on a coarse grid and improves about tenfold with every tenfold refinement.
+
+By the end of the lab you will be able to:
+
+- compute a grid posterior as prior times likelihood, rescaled to sum to one;
+- check a computed posterior summary against an exact result and state the size of the difference;
+- explain why a tail probability is more sensitive to grid resolution than a mean.
+
+## Before you start: setup and tools
+
+You need R, which is free and already installed on the classroom computers. On your own machine, check from a
+terminal that it answers with a version number:
+
+```text
+Rscript --version
+```
+
+Read the section of [the unit 2 notes](../notes/unit-02.qmd) that derives the Beta posterior before you
+begin; this lab assumes the exact result from there and does not re-derive it. Make one new, empty folder for
+the lab.
+
+## Files you need for this lab
+
+Download one file into your lab folder:
+
+- [grid-posterior.R](../downloads/unit-02/grid-posterior.R) computes the exact posterior summaries and the grid
+  versions on three grids, of 11, 101, and 1001 candidate values, and prints one line for each.
+
+Open it in a text editor first. Every line is short, and each comment says what the next few lines compute.
+
+## Watch it once: a worked demonstration
+
+Here is a grid posterior small enough to compute by hand. Suppose the data were 1 success in 2 trials, the
+prior is uniform, and the grid has only three candidate values: 0.25, 0.50, and 0.75. At each value the
+likelihood of 1 success in 2 trials is $2\theta(1-\theta)$, which gives 0.375, 0.500, and 0.375. The uniform
+prior multiplies each by the same constant, so the rescaled posterior simply divides by their sum, 1.25,
+giving posterior weights 0.3, 0.4, and 0.3.
+
+The grid posterior mean is then $0.25 \times 0.3 + 0.50 \times 0.4 + 0.75 \times 0.3 = 0.5$. The exact
+posterior for these data is Beta(2, 2), whose mean is also 0.5, so even three values recover the mean here.
+Now ask for the probability that the proportion exceeds one half: the grid puts weight 0.3 there, while the
+exact Beta(2, 2) posterior puts 0.5 above one half. The mean survived the coarse grid; the tail probability
+did not. The script repeats this same computation with the real data and with far finer grids.
+
+## Your task, step by step
+
+1. Put the downloaded script in your empty lab folder and open a terminal there.
+2. Run the script with `Rscript grid-posterior.R` and read all four printed lines.
+3. Connect the exact posterior mean line to the Beta(8, 14) result derived in the notes.
+4. Compare the three grid lines and watch how the tail error changes as the grid grows.
+5. Edit the two data lines to 14 successes in 40 trials and run the script again.
+6. Predict the new exact posterior mean before reading it, then check your prediction.
+7. Write two sentences on which summary needed the finer grid and why.
+
+### Checkpoint 1: the exact line matches the notes
+
+The first line reports a posterior mean of 0.3636, which is 8 divided by 22, the mean of a Beta(8, 14)
+distribution. It also reports the exact probability that the proportion exceeds one half, 0.0946. If your mean
+differs, check that the two data lines still say 7 and 20.
+
+### Checkpoint 2: the finest grid is close in both summaries
+
+Every grid line shows a posterior mean of 0.3636. The tail probability is 0.0327 on the 11-value grid, 0.0870
+on the 101-value grid, and 0.0938 on the 1001-value grid, so the printed error falls from about six hundredths
+to under one thousandth. If the finest grid still looks far off, the grid is not rescaled to sum to one.
+
+## What the approximation tells you
+
+A posterior mean averages over the whole distribution, and the errors a grid makes on either side of the peak
+largely cancel. A tail probability adds up weight on one side of a boundary, so it depends on exactly which grid
+values fall past the boundary and how much weight each carries; a coarse grid misplaces that weight. The lesson
+reaches beyond this example. In most real models no exact posterior exists, and some approximation is the only
+route to an answer. Checking an approximation against an exact case, where one is available, is how you learn
+which summaries a given approximation can be trusted for. Write down one summary you would now check with a
+finer grid before reporting it.
+
+## What you will have at the end
+
+You leave with the working script, its output for the original data, and your own output and two sentences for
+the 14-in-40 case. For that case the exact posterior is Beta(15, 27), with mean 15 divided by 42, about 0.3571;
+keep your grid lines beside it so you can see the same pattern in new data.
+
+## Where to go next
+
+Return to [the unit 2 notes](../notes/unit-02.qmd) for the interpretation of the Beta posterior, and to
+[the open Bayesian text](https://example.org/synthetic-bayes-text) for a longer treatment of grid
+approximation and its limits.

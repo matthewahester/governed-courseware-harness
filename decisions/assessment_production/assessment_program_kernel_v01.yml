@@ -1,0 +1,277 @@
+# curriculum-agent-v3 — RECORDED owner decision: the Assessment Program kernel v0.1.
+#
+# THIS RECORD TRANSCRIBES a decision Matt Hester gave in-session on 2026-08-18 (mission
+# CURR-ASSESSMENT-PROGRAM-PRODUCTION-V01-RATIFY-006, decision_source: explicit_decision_in_session).
+# He answered "ratify" to an explicitly scoped question, and the scope he accepted is transcribed
+# verbatim in ratified_scope below.
+#
+# HISTORY, kept because it is evidence. This file began as the operating session's IMPLEMENTATION
+# PROPOSAL under mission CURR-ASSESSMENT-PROGRAM-PRODUCTION-V01-001 (proposed 2026-08-16; corrected
+# under CORRECTIVE-002 on 2026-08-17, which removed an earlier revision's misattribution of the
+# proposal to Matt; interface correction under INTERFACE-CORRECTIVE-004; committed as candidate work
+# at add017ef). Everything below that is described as PROPOSED was proposed by the assistant session
+# and has now been decided by Matt. The alternatives he did not take are retained as historical
+# evidence of what was weighed, not as open questions.
+#
+# It is NOT a standing-defaults epoch (those live in the assessment_draft_default_epoch records),
+# it is NOT an authoring_profile_ratification_package, and it grants no authority of any kind.
+schema_type: assessment_program_owner_decision
+decision_id: assessment_program_kernel_v01
+decision_maker: Matt Hester
+decision_source: explicit_decision_in_session
+decided_on: "2026-08-18"
+recorded_by: operating assistant session (CURR-ASSESSMENT-PROGRAM-PRODUCTION-V01-RATIFY-006)
+status: recorded
+
+# --- proposal history: who proposed what, and when -------------------------------------------------
+proposal_history:
+  proposed_by: operating assistant session (CURR-ASSESSMENT-PROGRAM-PRODUCTION-V01-001)
+  authorized_by_mission: CURR-ASSESSMENT-PROGRAM-PRODUCTION-V01-001 (mission authorized by Matt Hester)
+  proposed_on: "2026-08-16"
+  corrected_on: "2026-08-17"
+  candidate_commit: add017efb4853bb8c7f0e18e5631363f20c7a81d
+  missions: >
+    CURR-ASSESSMENT-PROGRAM-PRODUCTION-V01-001 (build), CORRECTIVE-002 (cadence model, fact-level
+    syllabus binding, retained-doctrine adapter, approval surface, completion gate, governance
+    wording), FINAL-WIRING-003 (provenance, bootstrap, registry, suite wiring),
+    INTERFACE-CORRECTIVE-004 (operator interface division), COMMIT-005 (candidate commit), and this
+    ratification mission.
+
+decision: >
+  Assessment Program v0.1 is the normal whole-course Assessment Production workflow. One official
+  syllabus is byte-bound and deterministically read and DETERMINES the assessment inventory; course
+  and site sources align content but never determine what assessments a course requires. One
+  complete program plan and one plain-language human approval precede any production, and after the
+  named human answers, every approved student-facing draft is produced privately through the
+  established Assessment Draft path — its renderer and draft lifecycle reused unchanged, its
+  single-document grammar and approval vocabulary extended additively — with the program manifest
+  reconciling planned, produced, held, and deferred exactly. The operator interface offers this
+  whole-course path first, the single-document draft-* commands second as the one-assessment path,
+  and the two earlier specialized paths last. That ordering is presentation only: no
+  natural-language intent router exists anywhere in v3, nothing reaches this workflow
+  automatically, and an operator selects the explicit program-* command deliberately. Everything
+  produced under this path is PRIVATE DRAFT material. No real course has been run under it.
+
+# --- exactly what Matt accepted, as it was put to him ----------------------------------------------
+ratified_scope:
+  normal_whole_course_workflow: >
+    Assessment Program v0.1 is accepted as the normal whole-course Assessment Production workflow.
+  quiz_exam_determination: >
+    Accepted: ONE plan family with separate exam-sitting and compact-quiz anatomy records, with the
+    compact quiz selected VISIBLY rather than silently.
+  profiles: >
+    Accepted: the exit-ticket anatomy record
+    (template_profile:assessment_document_anatomy_exit_ticket) and the compact-quiz anatomy record
+    (template_profile:assessment_document_anatomy_quiz_compact), at their exact committed bytes.
+  epoch_and_selector: >
+    Accepted: the 2026-08-16 Assessment Draft default epoch
+    (decisions/assessment_production/assessment_draft_default_epoch.2026-08-16.yml) and its
+    selector disposition (decisions/assessment_production/assessment_draft_current_default.yml), at
+    their exact committed bytes.
+  completion_declaration: >
+    Accepted: the marker-based completion declaration. It prevents a partial program from
+    validating, being recognized, or being reported as complete. It does NOT claim whole-tree
+    filesystem atomicity, and a failed run may leave real, individually governed child drafts
+    standing privately.
+  assessment_validity: >
+    Accepted: assessment validity remains DELIBERATELY NOT PERFORMED. It is labelled as such and is
+    never reported as a pass, a success, a clean result, or completed validation, until a reviewer
+    vertical supplies rendered-semantic-review evidence.
+
+# --- what this ratification explicitly does NOT do -------------------------------------------------
+# Stated by Matt as part of the scoped question, not inferred by the recording session.
+does_not_authorize:
+  - integration of this branch, or any fast-forward, push, tag, publication, or release
+  - a real Intro Stats run, or any other real-course run; that requires SEPARATE authorization
+  - treating synthetic fixture doctrine floors or depth roles as real-course pedagogy
+  - approval of any individual program plan; each program still needs its own named-human approval
+  - keys, solutions, scoring, verification, secure variants, student-final promotion, delivery,
+    LMS writes, publication, or release
+  - certification of correctness, difficulty, fairness, accessibility conformance, or rights
+
+# --- the determinations, as decided ----------------------------------------------------------------
+quiz_exam_anatomy:
+  decided: >
+    Separate ANATOMY RECORDS over ONE plan family. What an assessment IS — a weekly quiz, a midterm
+    sitting, a final — is plan semantics the human approves; how it sits on the page is
+    presentation. A ten-to-fifteen-minute quiz and a fifty-plus-minute exam sitting differ exactly
+    in the dimensions the closed anatomy grammar controls (item spacing, working room,
+    keep-together structure), so the short-sitting quiz has its own record
+    (template_profile:assessment_document_anatomy_quiz_compact) while the standing family pairing
+    keeps the exam-sitting record (template_profile:assessment_document_anatomy_quiz_exam). A plan
+    selects the quiz record only as a VISIBLE plan override, shown in the intake before approval —
+    never a silent default — so the family stays one and the structures stay two, each recorded.
+  alternative_considered_and_not_taken: >
+    HISTORICAL EVIDENCE, not an open question. Splitting quiz_exam into two plan families was
+    weighed and not taken: the recorded epochs pair exactly the recorded family set, so a split
+    would force a third legacy family to coexist forever, and it would move a presentation
+    distinction into the vocabulary a human approves. Matt considered this trade and ratified the
+    one-family form above.
+
+exit_ticket_family: >
+  The exit-ticket document family exists as the fifth DOCUMENT_FAMILIES entry with its own anatomy
+  record (template_profile:assessment_document_anatomy_exit_ticket) and a successor standing epoch
+  (assessment_draft_default_epoch.2026-08-16.yml) pairing all five families; the three earlier
+  epochs pair the original four and stay recognized by their exact path-and-digest pairs, so no
+  recorded approval is invalidated by the widening. Ratified 2026-08-18.
+
+child_approval_projection: >
+  The one program approval projects per-document child approvals. The projection invariant is
+  absolute: a derived child approval carries the program question the human actually answered,
+  the program_approval_projection decision source, and a closed program_authority block binding
+  the program approval, the program plan digest, the program summary the human actually read, and
+  the one artifact id — and it may authorize NOTHING that was not already fixed by canonical
+  digest inside the approved program plan at the moment the human decided. Revoking the program
+  approval halts further projection and production; recorded child approvals keep their own
+  standing and are revoked individually.
+
+completion_declaration: >
+  Completion is declared atomically; this is NOT whole-tree filesystem atomicity and does not
+  promise that a failed run leaves no partial target. A produced child draft records its own home
+  and may never be relocated, so a failed run may leave real, individually governed child drafts
+  standing privately. What is guaranteed is that no partial program can validate, be recognized, or
+  be reported as complete: an owned incompleteness marker precedes the first child act, the program
+  records are assembled in an owned staging subtree and promoted by one atomic rename only after
+  every child exists and the whole package validates, and the marker is removed LAST as the single
+  act that makes completion visible.
+
+assessment_validity: >
+  DELIBERATELY NOT PERFORMED, by decision. Assessment validity needs a rendered-semantic review — a
+  reviewer reading each finished assessment — and this drafting path holds no such evidence and
+  will not manufacture it. It is declared intentionally_absent with a substantive rationale, a
+  labelled absence and never a pass, a success, a clean result, or completed validation, and the
+  modes that would suppress the gap refuse. This stands until a reviewer vertical supplies
+  rendered-semantic-review evidence; building that vertical is separate, unauthorized work.
+
+synthetic_evidence_only: >
+  All evidence behind this decision is SYNTHETIC: synthetic syllabi, synthetic public sources,
+  synthetic assessment content, and a synthetic full-term fixture that expands to fifty-five
+  assessments. The doctrine floors and depth roles exercised in those fixtures are TEST INPUTS
+  chosen to exercise the checkers; ratifying this workflow does NOT ratify them as real-course
+  pedagogy. No real course program has been run.
+
+# --- what stays human-reserved ----------------------------------------------------------------------
+human_reserved:
+  - approving each Assessment program plan (one program, one approval), and every material
+    change to one
+  - authorizing the FIRST real-course Assessment Program run, separately from this ratification
+  - integrating this work, and any fast-forward, push, tag, publication, or release
+  - producing any held or deferred item (a new plan and a fresh approval)
+  - reviewing every produced draft; nothing produced under this decision is student-ready
+  - keys, solutions, scoring, verification, secure variants, student-final promotion, delivery,
+    LMS writes, publication, and release (all outside this path entirely)
+  - correctness acceptance, accessibility sign-off, difficulty/fairness judgement, and rights
+    determinations
+  - revising this decision or any component it ratifies
+
+grants_no_authority:
+  per_run_approval: false
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  publication_authority: false
+  operating_authorization: false
+  real_course_run_authorization: false
+  integration_authorization: false
+  profile_activation: false
+
+# --- ratification provenance: the creation-time reservations this decision discharges ------------
+# CLOSED SET. Three immutable governed records were written BEFORE Matt decided, and each says, in
+# its own creation-time provenance, that ratification was still his to give. Those statements were
+# TRUE WHEN RECORDED. His 2026-08-18 owner decision above discharges them.
+#
+# The records are left BYTE-PRESERVED on purpose. Each is bound by SHA-256 elsewhere in the harness
+# — a resolved plan records a profile's record_sha256 over its bytes, and the epoch is selected by
+# exact path-and-digest — so rewriting a sentence inside one would produce a DIFFERENT governed
+# artifact under the same name and break its digest lineage. This block is an OVERLAY: it records
+# how those sentences are to be read now, and changes nothing inside them.
+#
+# What this overlay does NOT do: it changes no anatomy parameter, no family pairing, no selector
+# value, no plan identity, and no runtime behavior. It ratifies nothing beyond what ratified_scope
+# above already records, and it authorizes no Assessment Program plan and no real-course execution.
+ratification_provenance:
+  overlay_only: >
+    An interpretation overlay over immutable records. It alters no anatomy parameter, no family
+    pairing, no selector value, no plan identity, and no runtime behavior, and it adds nothing to
+    the ratified scope recorded above.
+  distinction: >
+    Ratifying these profiles and this epoch FOR REAL-COURSE USE and authorizing the execution of a
+    particular real-course run are two different decisions. Matt made the first on 2026-08-18. The
+    second has not been made: no Assessment Program plan is approved by this record and no real
+    course run is authorized by it.
+  discharged_by:
+    decision_id: assessment_program_kernel_v01
+    decision_maker: Matt Hester
+    decision_source: explicit_decision_in_session
+    decided_on: "2026-08-18"
+  bound_records:
+    - path: template_profiles/assessment_document_anatomy.quiz_compact.yml
+      sha256: f24d9869c4479b5916420cafac3b722935b5286abee4093781af92b2f169eb09
+      superseded_reservations:
+        - "It is not a decision the owner has made"
+        - "ratification for real-course use remains with him"
+      reading: >
+        Creation-time provenance, written 2026-08-16 while the compact-quiz anatomy was still the
+        operating session's proposed answer. Matt ratified that determination — one plan family
+        with separate exam-sitting and compact-quiz anatomy records, the compact quiz selected
+        visibly rather than silently — on 2026-08-18, so the quoted sentences describe the state at
+        the moment the record was created and no longer describe the current state. The profile is
+        RATIFIED. Its bytes are unchanged because a plan binds this record by record_sha256.
+    - path: template_profiles/assessment_document_anatomy.exit_ticket.yml
+      sha256: 520c274ed00bdf6f033f956cb7139995d3e3853cfc48f8ed3e76404ad6aeae80
+      superseded_reservations:
+        - "ratification for real-course use remains with the owner"
+      reading: >
+        Creation-time provenance, written 2026-08-16 when the exit-ticket anatomy was newly minted
+        and unratified. Matt ratified the exit-ticket profile on 2026-08-18, so the quoted sentence
+        describes the state at creation and no longer describes the current state. The profile is
+        RATIFIED. Its bytes are unchanged because a plan binds this record by record_sha256.
+    - path: decisions/assessment_production/assessment_draft_default_epoch.2026-08-16.yml
+      sha256: 2c63f39f65c406243b477144e49cf8d022898897f4f4a99d45cd23952e249ca6
+      superseded_reservations:
+        - "ratifying the exit-ticket anatomy and the short-sitting quiz anatomy for real-course use"
+        - "its ratification for real-course use remains with Matt"
+      reading: >
+        Creation-time provenance, written 2026-08-16 when the five-family standing epoch was
+        recorded as a working default. Matt ratified the 2026-08-16 epoch and its selector
+        disposition on 2026-08-18, so the quoted reservations describe the state at creation and no
+        longer describe the current state. The epoch is RATIFIED. Its bytes are unchanged because
+        the selector names this record by exact path AND digest; a one-character edit would
+        repoint the standing default to a record no recorded approval measured. Note that the
+        neighbouring reservations in that same record — REVISING the standing arrangement, opening
+        a NEW default epoch, and repointing the selector — are untouched and remain with Matt.
+  byte_preservation: >
+    All three records, and the selector
+    (decisions/assessment_production/assessment_draft_current_default.yml), are byte-identical to
+    the bytes Matt ratified. Editing any of them would create a different governed artifact under
+    the same name, break its digest lineage, and invalidate every recorded plan and approval that
+    measured the original bytes. The reservations are therefore superseded by this overlay rather
+    than deleted from the records that carry them.
+  authorizes_no_real_run: >
+    This overlay grants no authorization to execute an Assessment Program run against a real
+    course, approves no individual program plan, and confers no write, delivery, publication, LMS,
+    release, correctness, difficulty, fairness, accessibility, or rights authority. Authorizing the
+    first real-course run remains a separate decision reserved to Matt.
+
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-PROGRAM-PRODUCTION-V01-001 (authorized by Matt Hester, 2026-08-16)
+    directed an additive course-program Assessment Production workflow with the exit-ticket
+    family, the deliberate quiz/exam anatomy determination, synthetic-fixture validation only, and
+    everything left unstaged and uncommitted for independent review. The workflow was built,
+    corrected across four missions, committed as candidate work at add017ef, and put to Matt as an
+    explicitly scoped ratification question. He answered "ratify" in-session on 2026-08-18. This
+    record transcribes that decision; the authority to run it on a real course was deliberately
+    NOT part of it and remains with him.
+
+limitations: >
+  A recorded decision, not an authorization. It settles what the normal whole-course path IS and
+  which components stand; it authorizes no run of it. Every program still requires its own
+  named-human approval, the first real-course run requires separate authorization, integration
+  requires a separate decision, every authority listed under human_reserved stays where it is, and
+  nothing here certifies pedagogy, correctness, difficulty, fairness, accessibility conformance,
+  source rights, or readiness of any kind.

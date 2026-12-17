@@ -1,0 +1,23 @@
+id: check:template_profile_application
+kind: check
+version: 0.1.0
+title: Template-profile application evidence (structural)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/shared/template_profile_application.yml
+executable: scripts/check_template_profile_application.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only structural validation of contract:template_profile_application. It requires resolver-pin
+  identity, a profile digest, non-empty named consumed fields, and bounded affected-output references;
+  it rejects protected governance/source/projection/security/release/delivery/LMS field names. A clean
+  result is not a proof that an executor actually generated the named outputs; vertical-specific checks
+  make that exact materialization assertion.
+limitations: >
+  Structure and protected-field posture only. It grants no authority and certifies no content quality,
+  correctness, accessibility, source rights, security, delivery, LMS readiness, or release.

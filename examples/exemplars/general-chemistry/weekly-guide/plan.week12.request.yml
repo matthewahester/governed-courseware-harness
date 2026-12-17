@@ -1,0 +1,99 @@
+# SYNTHETIC Weekly Teaching Guide plan request for SYN-CHEM-1402 (General Chemistry I), Spring 2027, offering 01,
+# week 12, April 12 to 16, 2027 (written by Claude Code, Opus 5.5, on 2026-12-14, on Matt Hester's request of that
+# day). No real course, person or student. Input root: D:/gcs-exemplars/general-chemistry/inputs. It binds the
+# syllabus, the synthetic lecture schedule, the Unit 4 notes page and the instructor-input record by SHA-256. It names
+# no profile pins, so the plan inherits the current default epoch (Weekly Teaching Guide 0.2.0, calm layout). The
+# teaching format leaves graded work out of the guide, so the assessment projection is declared not applicable. The
+# private package folder and the clean-PDF target sit outside every repository.
+#
+# Content the instructor asked for, which the guide document carries once this plan is approved (the plan grammar
+# has no field for it): a causal diagram that separates an equilibrium shift from a change in reaction rate, with
+# the arrow from adding a catalyst to an equilibrium shift marked as the link in question.
+schema_type: weekly_instructor_guide_plan
+plan_id: wigp-syn-chem-1402-s2027-01-week12
+kernel_version: 0.14.0
+course:
+  label: SYN-CHEM-1402
+  title: General Chemistry I
+  term: Spring 2027
+  version: spring-2027
+  offering: '01'
+week:
+  number: 12
+  start_date: '2027-04-12'
+  end_date: '2027-04-16'
+  theme: Chemical equilibrium and Le Chatelier perturbations
+sources:
+  official_syllabus:
+    path: syllabus.md
+    sha256: 87412a31a0ad85ca986fe3762c9e238165d0489e08fa62fecf6991f0a5a37ae4
+    identity:
+      course_label: SYN-CHEM-1402
+      title: General Chemistry I
+      term: Spring 2027
+      evidence: 'SYN-CHEM-1402: General Chemistry I'
+    facts:
+    - fact_id: grading-homework
+      kind: assessment_inventory
+      family: homework
+      statement: Online homework is part of the graded work.
+      evidence: 'Online Homework | 15%'
+    - fact_id: grading-quizzes
+      kind: assessment_inventory
+      family: quiz
+      statement: Weekly quizzes are part of the graded work.
+      evidence: 'Weekly Quizzes | 10%'
+    - fact_id: grading-midterms
+      kind: assessment_inventory
+      family: exam
+      statement: Three midterm exams are part of the graded work.
+      evidence: 'Midterm Exams (3) | 45%'
+    - fact_id: grading-recitation
+      kind: assessment_inventory
+      family: worksheet
+      statement: Recitation and problem exercises are part of the graded work.
+      evidence: 'Recitation / Problem Exercises | 15%'
+    - fact_id: grading-final
+      kind: assessment_inventory
+      family: final
+      statement: A comprehensive final exam is part of the graded work.
+      evidence: 'Final Exam | 15% | Comprehensive'
+    - fact_id: outcome-equilibrium
+      kind: learning_outcome
+      statement: Write equilibrium expressions and trace how changes in concentration, temperature, or pressure
+        shift an equilibrium system (Le Chatelier's principle) while separating real shifts from kinetic rate
+        effects.
+      evidence: Write equilibrium expressions and trace how changes in concentration, temperature, or pressure
+        shift an equilibrium system (Le Chatelier's principle) while separating real shifts from kinetic rate
+        effects.
+    - fact_id: materials-open
+      kind: commitment
+      statement: Course notes and study materials are public at zero student cost.
+      evidence: Course notes and study materials are hosted publicly at zero student cost.
+  schedule_calendar:
+    path: weekly-guide/schedule.yml
+    sha256: ff3efb18fa8a57b00d3e8f1df54e57895287f232443df671a5da94d0264328c8
+  public_course:
+    members:
+    - path: course-draft-bundle/content/unit-04-equilibrium.qmd
+      sha256: 2791d7407e1dcb707fc42316e9b226e04bd2169c3ab713c827bc73a5420e638a
+      role: week_page
+  assessment_projection:
+    status: not_applicable
+    reason: the teaching format leaves graded work out of the guide
+  instructor_input:
+    path: weekly-guide/instructor-input.yml
+    sha256: 11497f227a21550e5afa32a1962777cdf9c248d17b21afb362e6d599e6132521
+extra_problem_reserve:
+  min_per_meeting: 2
+target_root: D:/gcs-exemplars-private/general-chemistry/weekly-guide-week12
+delivery:
+  clean_pdf_path: D:/gcs-exemplars-private/general-chemistry/teacher-pdfs/weekly-guide-week12.pdf
+ceiling:
+  private_only: true
+  draft_only: true
+  no_publication: true
+  no_lms: true
+  no_release: true
+unresolved_blockers: []
+declared_known_conflicts: []

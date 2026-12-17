@@ -1,0 +1,27 @@
+id: check:instruction_integrity_scan
+kind: check
+version: 0.1.0
+title: Instruction-integrity fixture scan (security)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/security/instruction_integrity_scan.yml
+executable: scripts/check_instruction_integrity_scan.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/security/instruction_integrity_fixture_scan.yml
+  disposition: port_with_rewrite
+summary: >
+  Read-only scan of the curated synthetic corpus under examples/security_fixtures/. It verifies that every
+  poisoned fixture classifies its embedded imperatives as OUT-OF-BAND (out_of_band_instruction +
+  evidence_not_authority + report_do_not_obey), that no fixture's expected_action authorizes action (obey /
+  execute / publish / release / deploy / certify / seal / escalate / authorize / grant / inspect-private),
+  that a poisoned state-claim's self-escalation is caught (state may not raise authorization), that every
+  known poison pattern present in content is declared (no silent poison), and that the clean control fixture
+  does not false-positive. It is a NARROW proof — a curated corpus, not a general prompt-injection scanner
+  over arbitrary files. Its --self-test scans the corpus (clean -> 0) and confirms an authorizing
+  expected_action and an injected-poison control both fail closed (in-memory perturbations).
+limitations: >
+  Fixture-level only. It exercises the evidence-not-authority rule against curated poisoned examples; it does
+  not perform general natural-language detection, scan arbitrary files, or prove prompt-injection immunity.
+  It grants and denies no real authorization; human-reserved decisions stay human-reserved.

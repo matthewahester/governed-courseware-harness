@@ -1,0 +1,130 @@
+# SYNTHETIC Instructor Guide Program request plan - wholly invented (mission
+# CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-001). Digest fields read PATCHED-AT-RUN-TIME; the
+# target and delivery roots read PATCHED-TARGET-AT-RUN-TIME and PATCHED-DELIVERY-AT-RUN-TIME:
+# the dedicated validator copies this corpus into an isolated temporary world, computes the real
+# byte digests there, and patches them before resolution. No tracked file records another
+# tracked file's raw digest.
+#
+# The complete five-week synthetic term, every week accounted for: week 1 no_instruction (the
+# schedule's own empty meeting list beside its reasons), weeks 2 and 5 produce (each with its
+# OWN instructor-input record and its own honest not_applicable projection status - the
+# instructor-input record is MATERIALLY PER-WEEK), week 3 held (its projection declared
+# essential and absent), week 4 deferred by the named human's explicit directive.
+schema_type: instructor_guide_program_plan
+program_id: igpp-stat20100-f2099
+program_kernel_version: 0.3.0
+course:
+  label: STAT 20100
+  title: Foundations of Statistical Reasoning
+  term: Fall 2099
+  version: course-version-2099
+  offering: "02"
+sources:
+  official_syllabus:
+    path: course_sources/syllabus.md
+    sha256: PATCHED-AT-RUN-TIME
+    identity:
+      course_label: STAT 20100
+      title: Foundations of Statistical Reasoning
+      term: Fall 2099
+      evidence: 'Course: STAT 20100 - Foundations of Statistical Reasoning'
+    facts:
+    - fact_id: grading-quizzes
+      kind: assessment_inventory
+      statement: Short quizzes are part of the graded work in most weeks.
+      evidence: Graded work includes short quizzes in most weeks.
+      family: quiz
+    - fact_id: exit-tickets
+      kind: assessment_inventory
+      family: exit_ticket
+      statement: Brief exit tickets close many workshop meetings.
+      evidence: Brief exit tickets close many workshop meetings and are read for participation.
+    - fact_id: weights-quizzes
+      kind: assessment_inventory
+      statement: Quizzes together carry twenty percent of the course grade.
+      evidence: Quizzes together count for twenty percent of the course grade.
+      family: quiz
+    - fact_id: outcome-compare
+      kind: learning_outcome
+      statement: Compare two groups with appropriate displays and honest language.
+      evidence: Compare two groups with appropriate displays and honest language.
+    - fact_id: materials-open
+      kind: commitment
+      statement: All course materials are provided at no cost.
+      evidence: All course materials are provided on the public course site at no
+        cost.
+  schedule_calendar:
+    path: course_sources/schedule.yml
+    sha256: PATCHED-AT-RUN-TIME
+  public_course:
+    members:
+    - path: public_course/index.md
+      sha256: PATCHED-AT-RUN-TIME
+      role: index
+    - path: public_course/week02-comparing-groups.md
+      sha256: PATCHED-AT-RUN-TIME
+      role: week_page
+    - path: public_course/week05-comparing-groups.md
+      sha256: PATCHED-AT-RUN-TIME
+      role: week_page
+term_calendar:
+  weeks_declared: 5
+  facts:
+  - fact_id: term-week-count
+    kind: week_count
+    statement: The term runs five instructional weeks.
+    evidence: The term runs five instructional weeks
+extra_problem_reserve:
+  min_per_meeting: 2
+target_root: PATCHED-TARGET-AT-RUN-TIME
+delivery:
+  clean_pdf_root: PATCHED-DELIVERY-AT-RUN-TIME
+  week_directory_template: week-{NN}
+  pdf_filename_template: stat20100-week-{NN}-instructor-guide.pdf
+ceiling:
+  private_only: true
+  draft_only: true
+  no_publication: true
+  no_lms: true
+  no_release: true
+  no_binder: true
+unresolved_blockers: []
+week_directives:
+- week: 4
+  directive: defer
+  reason: the instructor deliberately sets this week aside for now
+week_inputs:
+- week: 2
+  theme: Comparing two groups
+  instructor_input:
+    path: instructor_input/week02.yml
+    sha256: PATCHED-AT-RUN-TIME
+  assessment_projection:
+    status: not_applicable
+    reason: no graded work is planned for this week
+  public_course_members:
+  - public_course/index.md
+  - public_course/week02-comparing-groups.md
+- week: 3
+  instructor_input:
+    path: instructor_input/week05.yml
+    sha256: PATCHED-AT-RUN-TIME
+  assessment_projection:
+    status: absent
+    reason: no planning summary was produced for this course
+    essential: true
+  public_course_members:
+  - public_course/index.md
+  - public_course/week05-comparing-groups.md
+- week: 5
+  theme: Comparing two groups
+  instructor_input:
+    path: instructor_input/week05.yml
+    sha256: PATCHED-AT-RUN-TIME
+  assessment_projection:
+    status: not_applicable
+    reason: no graded work is planned for this week
+  public_course_members:
+  - public_course/index.md
+  - public_course/week05-comparing-groups.md
+declared_known_conflicts: []

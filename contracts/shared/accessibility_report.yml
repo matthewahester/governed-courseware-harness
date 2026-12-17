@@ -1,0 +1,46 @@
+# v3 record — shared artifact contract. NON-EXECUTABLE (merged accessibility evidence + human verdict).
+id: contract:accessibility_report
+kind: artifact_contract
+version: 0.1.0
+title: Accessibility Report (evidence + human verdict)
+owner: shared
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/contracts/shared/accessibility_report.yml
+  disposition: port_with_rewrite
+summary: >
+  The merged accessibility EVIDENCE + human verdict. Static lint, successful rendering, alt-text presence, and
+  PDF pagination evidence are EVIDENCE ONLY; the conformance verdict is HUMAN-RESERVED and requires both a human
+  review AND an assistive-technology review. It distinguishes static-lint evidence, rendered-review findings, and
+  the human/assistive-tech verdict; accessibility is never a boundary override.
+required_fields:
+  - static_lint_evidence              # recorded lint run + result (EVIDENCE, never conformance)
+  - rendered_review_evidence          # findings from reviewing the RENDERED artifacts (evidence)
+  - pdf_layout_evidence_ref           # optional pointer to contract:assessment_pdf_layout_evidence (evidence, never conformance)
+  - general_area_results              # alt text, figures, tables, code, math, navigation, PDF, headings, contrast, keyboard, captions (per-area pass/fail/n-a + evidence)
+  - statistics_specific_area_results  # notation, probability/density, plots-with-data-table fallback, data dictionaries, software output, applets
+  - blocking_failures                 # numbered blocking accessibility failures
+  - human_review_status               # ready_for_human_review | passed_by_human | blocked | deferred_with_reason
+  - assistive_tech_review_status      # the assistive-technology review status (required for the conformance verdict)
+  - status_ladder_rung                # the accessibility status rung (single owner; never a new readiness ladder)
+  - clean_lint_is_not_certification   # explicit statement: lint/render/PDF/alt-presence is EVIDENCE, not conformance
+evidence_not_conformance_rule: >
+  A clean static lint, a successful render, PDF pagination evidence, and alt-text presence are EVIDENCE that
+  PREPARE the verdict; they NEVER satisfy the accessibility gate. The conformance verdict (and the top rung) is
+  forbidden without BOTH human-review AND assistive-technology-review evidence. Accessibility is never a boundary
+  override (no artifact moves private/LMS to public "for accessibility").
+checked_by: check:accessibility_report_structure
+also_checked_by:
+  - check:accessibility_static_lint         # the static lint is EVIDENCE only (already homed)
+control_traces:
+  - control:accessibility_rendered_review
+  - control:boundary_public_private_lms
+gate_effect: >
+  A blocking gate at release, satisfied ONLY by the human + assistive-technology sign-off (passed_by_human). An
+  accessibility report treating static lint / render success / PDF layout / alt-text presence as conformance, or
+  a conformance/top-rung status without human + assistive-technology evidence, fails closed.
+human_reserved: the accessibility conformance verdict (human + assistive-technology review); a scoped, dated statement over a bare compliance claim.
+limitations: >
+  EVIDENCE IS NOT CERTIFICATION — static lint is not conformance; a compiled PDF is not an accessible PDF; a math
+  render is not screen-reader proof; alt-text presence is not adequate alt text. Left side = harness evidence;
+  right side = human + assistive-technology review only.

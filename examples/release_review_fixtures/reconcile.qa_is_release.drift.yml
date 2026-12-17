@@ -1,0 +1,12 @@
+# SYNTHETIC drift set — the QA report claims is_release (a QA report is evidence and cannot release). Expected: >=1 drift.
+schema_type: reconcile_set
+fixture_kind: drift
+expect_error_contains: "a QA report is evidence and cannot release"
+qa:
+  human_reserved_gate_status: [{gate: release, status: ready_for_human_review}]
+  release_recommendation: {is_release: true}
+checklist:
+  required_gates: [{gate: release, automated_status: not_applicable, human_reserved_status: ready_for_human_review}]
+  final_release_decision: {status: ready_for_human_review, set_by: human_reserved}
+human_decision_trace:
+  decisions: [{decision_id: d1, decision_type: release, status: ready_for_human_review}]

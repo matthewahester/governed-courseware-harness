@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>unit-01 – Introductory Quantitative Biology</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-ea57450cf74576ca82fdc8fc810d29ae.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../styles/course_family_sections.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Introductory Quantitative Biology</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../syllabus.html"> 
+<span class="menu-text">Syllabus</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../schedule.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../notes/unit-01.html">1 — Cellular energetics and enzyme kinetics</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../notes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-01.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">1 — Cellular energetics and enzyme kinetics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 — Quantitative genetics and inheritance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 — Population growth and ecological modeling</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Resources</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="2">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#unit-1-cellular-energetics-and-enzyme-kinetics" id="toc-unit-1-cellular-energetics-and-enzyme-kinetics" class="nav-link active" data-scroll-target="#unit-1-cellular-energetics-and-enzyme-kinetics">Unit 1 — Cellular energetics and enzyme kinetics</a>
+  <ul class="collapse">
+  <li><a href="#where-this-unit-starts" id="toc-where-this-unit-starts" class="nav-link" data-scroll-target="#where-this-unit-starts">Where this unit starts</a>
+  <ul class="collapse">
+  <li><a href="#why-rates-that-level-off-matter" id="toc-why-rates-that-level-off-matter" class="nav-link" data-scroll-target="#why-rates-that-level-off-matter">Why rates that level off matter</a></li>
+  </ul></li>
+  <li><a href="#what-you-will-be-able-to-do" id="toc-what-you-will-be-able-to-do" class="nav-link" data-scroll-target="#what-you-will-be-able-to-do">What you will be able to do</a></li>
+  <li><a href="#words-worth-owning" id="toc-words-worth-owning" class="nav-link" data-scroll-target="#words-worth-owning">Words worth owning</a></li>
+  <li><a href="#energy-in-cells" id="toc-energy-in-cells" class="nav-link" data-scroll-target="#energy-in-cells">Energy in cells</a>
+  <ul class="collapse">
+  <li><a href="#free-energy-tells-you-which-way-a-reaction-can-go" id="toc-free-energy-tells-you-which-way-a-reaction-can-go" class="nav-link" data-scroll-target="#free-energy-tells-you-which-way-a-reaction-can-go">Free energy tells you which way a reaction can go</a></li>
+  <li><a href="#atp-couples-an-uphill-reaction-to-a-downhill-one" id="toc-atp-couples-an-uphill-reaction-to-a-downhill-one" class="nav-link" data-scroll-target="#atp-couples-an-uphill-reaction-to-a-downhill-one">ATP couples an uphill reaction to a downhill one</a></li>
+  <li><a href="#activation-energy-and-what-an-enzyme-changes" id="toc-activation-energy-and-what-an-enzyme-changes" class="nav-link" data-scroll-target="#activation-energy-and-what-an-enzyme-changes">Activation energy and what an enzyme changes</a></li>
+  </ul></li>
+  <li><a href="#the-michaelis-menten-saturation-curve" id="toc-the-michaelis-menten-saturation-curve" class="nav-link" data-scroll-target="#the-michaelis-menten-saturation-curve">The Michaelis-Menten saturation curve</a>
+  <ul class="collapse">
+  <li><a href="#why-the-rate-levels-off" id="toc-why-the-rate-levels-off" class="nav-link" data-scroll-target="#why-the-rate-levels-off">Why the rate levels off</a></li>
+  <li><a href="#the-equation-and-its-two-numbers" id="toc-the-equation-and-its-two-numbers" class="nav-link" data-scroll-target="#the-equation-and-its-two-numbers">The equation and its two numbers</a></li>
+  <li><a href="#reading-k_m-and-v_max-from-a-graph" id="toc-reading-k_m-and-v_max-from-a-graph" class="nav-link" data-scroll-target="#reading-k_m-and-v_max-from-a-graph">Reading <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math> from a graph</a></li>
+  </ul></li>
+  <li><a href="#how-inhibitors-shift-the-curve" id="toc-how-inhibitors-shift-the-curve" class="nav-link" data-scroll-target="#how-inhibitors-shift-the-curve">How inhibitors shift the curve</a>
+  <ul class="collapse">
+  <li><a href="#competitive-inhibitors-compete-for-the-active-site" id="toc-competitive-inhibitors-compete-for-the-active-site" class="nav-link" data-scroll-target="#competitive-inhibitors-compete-for-the-active-site">Competitive inhibitors compete for the active site</a></li>
+  <li><a href="#noncompetitive-inhibitors-act-away-from-the-active-site" id="toc-noncompetitive-inhibitors-act-away-from-the-active-site" class="nav-link" data-scroll-target="#noncompetitive-inhibitors-act-away-from-the-active-site">Noncompetitive inhibitors act away from the active site</a></li>
+  <li><a href="#telling-them-apart-on-a-graph" id="toc-telling-them-apart-on-a-graph" class="nav-link" data-scroll-target="#telling-them-apart-on-a-graph">Telling them apart on a graph</a></li>
+  </ul></li>
+  <li><a href="#worked-example-1-reading-and-using-a-saturation-curve" id="toc-worked-example-1-reading-and-using-a-saturation-curve" class="nav-link" data-scroll-target="#worked-example-1-reading-and-using-a-saturation-curve">Worked example 1: reading and using a saturation curve</a></li>
+  <li><a href="#worked-example-2-a-drug-that-competes-with-the-substrate" id="toc-worked-example-2-a-drug-that-competes-with-the-substrate" class="nav-link" data-scroll-target="#worked-example-2-a-drug-that-competes-with-the-substrate">Worked example 2: a drug that competes with the substrate</a></li>
+  <li><a href="#the-misreading-to-avoid" id="toc-the-misreading-to-avoid" class="nav-link" data-scroll-target="#the-misreading-to-avoid">The misreading to avoid</a></li>
+  <li><a href="#try-it-yourself" id="toc-try-it-yourself" class="nav-link" data-scroll-target="#try-it-yourself">Try it yourself</a></li>
+  <li><a href="#where-to-read-more" id="toc-where-to-read-more" class="nav-link" data-scroll-target="#where-to-read-more">Where to read more</a></li>
+  <li><a href="#where-this-goes-next" id="toc-where-this-goes-next" class="nav-link" data-scroll-target="#where-this-goes-next">Where this goes next</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../notes/unit-01.html">1 — Cellular energetics and enzyme kinetics</a></li></ol></nav></header>
+
+
+
+
+<section id="unit-1-cellular-energetics-and-enzyme-kinetics" class="level1">
+<h1>Unit 1 — Cellular energetics and enzyme kinetics</h1>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>About these notes.</strong> This is a synthetic example course, built to show how a course site is put together. An AI model (Claude) wrote these notes, and the instructor reviews them for correctness. The enzymes and measurements in the examples are invented for teaching; a value is a real measured one only where the text says it is a standard value.</p>
+</div>
+</div>
+<section id="where-this-unit-starts" class="level2">
+<h2 class="anchored" data-anchor-id="where-this-unit-starts">Where this unit starts</h2>
+<p>A living cell runs thousands of chemical reactions at the same time, and almost every one of them is sped up by an enzyme. Measure how fast one of those reactions goes while you add more and more of its starting material, and you will see a shape that turns up again and again in biology: the rate climbs quickly at first, then bends, then levels off. Past a certain point, doubling the starting material no longer doubles the output.</p>
+<p>This unit is about that curve and about the energy that makes it possible. We start with where cells get the energy to drive reactions that would not run on their own. Then we look at what an enzyme does to a reaction, and what it cannot do. Finally we read the saturation curve itself: what its two numbers mean, how to read them off a graph, how to use them to predict a rate, and how drugs and poisons that block enzymes change the curve’s shape.</p>
+<section id="why-rates-that-level-off-matter" class="level3">
+<h3 class="anchored" data-anchor-id="why-rates-that-level-off-matter">Why rates that level off matter</h3>
+<p>Saturation is not a laboratory curiosity. It explains why the liver clears alcohol at a nearly constant rate once blood alcohol is above a low level: the main enzyme that breaks ethanol down is close to saturated, so more ethanol in the blood does not make it work faster. The same curve shape describes how the effect of many drugs levels off as the dose rises, which is why doubling a dose often buys far less than double the benefit. It also explains how a cell can control a pathway by making more or less of one enzyme. If you can read a saturation curve, you can predict where adding more substrate helps and where it is wasted, and that habit of reading a graph for where it is steep and where it is flat carries through the whole course.</p>
+</section>
+</section>
+<section id="what-you-will-be-able-to-do" class="level2">
+<h2 class="anchored" data-anchor-id="what-you-will-be-able-to-do">What you will be able to do</h2>
+<p>By the end of this unit you should be able to:</p>
+<ul>
+<li>explain, with free-energy changes, how ATP hydrolysis lets a cell carry out a reaction that is unfavorable on its own;</li>
+<li>describe what an enzyme changes about a reaction (its activation energy) and what it leaves alone (its overall free-energy change);</li>
+<li>read the maximum rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math> and the half-saturation constant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math> from a saturation curve, and use the Michaelis-Menten equation to predict a rate;</li>
+<li>tell a competitive inhibitor from a noncompetitive one by how each changes the curve.</li>
+</ul>
+</section>
+<section id="words-worth-owning" class="level2">
+<h2 class="anchored" data-anchor-id="words-worth-owning">Words worth owning</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 82%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>What it means in this unit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Free-energy change, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">\Delta G</annotation></semantics></math></td>
+<td>The energy a reaction releases or requires, in kilojoules per mole (kJ/mol)</td>
+</tr>
+<tr class="even">
+<td>Exergonic</td>
+<td>A reaction with negative <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">\Delta G</annotation></semantics></math>: it can proceed without an energy input</td>
+</tr>
+<tr class="odd">
+<td>Endergonic</td>
+<td>A reaction with positive <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">\Delta G</annotation></semantics></math>: it needs energy from somewhere else</td>
+</tr>
+<tr class="even">
+<td>Energy coupling</td>
+<td>Driving an endergonic reaction with an exergonic one through a shared step</td>
+</tr>
+<tr class="odd">
+<td>Activation energy, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>a</mi></msub><annotation encoding="application/x-tex">E_a</annotation></semantics></math></td>
+<td>The energy barrier reactants must get over before they can become products</td>
+</tr>
+<tr class="even">
+<td>Enzyme</td>
+<td>A protein (occasionally an RNA) that speeds a reaction by lowering its activation energy</td>
+</tr>
+<tr class="odd">
+<td>Substrate</td>
+<td>The molecule an enzyme acts on; its concentration is written <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> (many books write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>S</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[S]</annotation></semantics></math>)</td>
+</tr>
+<tr class="even">
+<td>Active site</td>
+<td>The pocket on the enzyme where the substrate binds and reacts</td>
+</tr>
+<tr class="odd">
+<td>Initial rate, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math></td>
+<td>The reaction rate measured early, before much substrate is used up</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math></td>
+<td>The rate the enzyme approaches when it is saturated with substrate</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math></td>
+<td>The substrate concentration at which the rate is half of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>Inhibitor</td>
+<td>A molecule that binds an enzyme and slows the reaction it catalyzes</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="energy-in-cells" class="level2">
+<h2 class="anchored" data-anchor-id="energy-in-cells">Energy in cells</h2>
+<section id="free-energy-tells-you-which-way-a-reaction-can-go" class="level3">
+<h3 class="anchored" data-anchor-id="free-energy-tells-you-which-way-a-reaction-can-go">Free energy tells you which way a reaction can go</h3>
+<p>Every chemical reaction has a free-energy change, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">\Delta G</annotation></semantics></math>, measured in kilojoules per mole. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">\Delta G</annotation></semantics></math> is negative the reaction is <strong>exergonic</strong>: the products hold less free energy than the reactants, and the reaction can run on its own. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">\Delta G</annotation></semantics></math> is positive the reaction is <strong>endergonic</strong>: it cannot run forward on its own, because it would have to end up with more free energy than it started with.</p>
+<p>“Can run on its own” is a statement about direction, not speed. A sugar cube in air is exergonic to burn, yet it sits on the table for years. Whether a reaction is favorable and how fast it goes are separate questions, and this unit deals with both: free energy decides the first, activation energy and enzymes decide the second.</p>
+<p>Biochemistry tables list a standard value, written <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msup><mi>G</mi><mrow><mi>∘</mi><mi>′</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\Delta G^{\circ\prime}</annotation></semantics></math>, measured under fixed conditions (one molar concentrations, pH 7). The actual <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">\Delta G</annotation></semantics></math> inside a cell depends on the real concentrations of reactants and products, so it can differ a good deal from the table value. For the comparisons in this unit the standard values are enough.</p>
+</section>
+<section id="atp-couples-an-uphill-reaction-to-a-downhill-one" class="level3">
+<h3 class="anchored" data-anchor-id="atp-couples-an-uphill-reaction-to-a-downhill-one">ATP couples an uphill reaction to a downhill one</h3>
+<p>Many of the reactions a cell needs are endergonic. A standard example is building the amino acid glutamine from glutamate and ammonia, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msup><mi>G</mi><mrow><mi>∘</mi><mi>′</mi></mrow></msup><mo>≈</mo><mi>+</mi><mn>14.2</mn></mrow><annotation encoding="application/x-tex">\Delta G^{\circ\prime} \approx +14.2</annotation></semantics></math> kJ/mol. On its own this reaction runs backward, not forward.</p>
+<p>Cells solve the problem by <strong>coupling</strong> it to a strongly exergonic reaction, the hydrolysis of ATP:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">ATP</mtext><mo>+</mo><msub><mtext mathvariant="normal">H</mtext><mn>2</mn></msub><mtext mathvariant="normal">O</mtext><mo>→</mo><mtext mathvariant="normal">ADP</mtext><mo>+</mo><msub><mtext mathvariant="normal">P</mtext><mi>i</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>Δ</mi><msup><mi>G</mi><mrow><mi>∘</mi><mi>′</mi></mrow></msup><mo>≈</mo><mi>−</mi><mn>30.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kJ/mol</mtext></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\text{ATP} + \text{H}_2\text{O} \rightarrow \text{ADP} + \text{P}_i, \qquad \Delta G^{\circ\prime} \approx -30.5 \text{ kJ/mol}.
+</annotation></semantics></math></p>
+<p>Under the conditions inside a typical cell this value is closer to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>50</mn></mrow><annotation encoding="application/x-tex">-50</annotation></semantics></math> kJ/mol, because the cell keeps ATP concentrated and ADP and phosphate dilute.</p>
+<p>The coupling is chemical, not a loose sharing of energy. The enzyme that makes glutamine first transfers a phosphate group from ATP onto glutamate, making a high-energy phosphorylated intermediate. Ammonia then displaces the phosphate to form glutamine. Because the two reactions share that intermediate, they behave as one overall reaction, and their free-energy changes add:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msubsup><mi>G</mi><mtext mathvariant="normal">coupled</mtext><mrow><mi>∘</mi><mi>′</mi></mrow></msubsup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>+</mi><mn>14.2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>30.5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>16.3</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kJ/mol</mtext></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Delta G^{\circ\prime}_{\text{coupled}} = (+14.2) + (-30.5) = -16.3 \text{ kJ/mol}.
+</annotation></semantics></math></p>
+<p>The coupled process is exergonic, so it can run forward.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-01/atp-coupling.svg" class="img-fluid figure-img" alt="Bar chart of standard free-energy change: making glutamine is +14.2 kJ per mol, ATP hydrolysis is -30.5, and the coupled reaction is -16.3, below zero."></p>
+<figcaption>Free-energy changes for an unfavorable reaction, ATP hydrolysis, and the two coupled</figcaption>
+</figure>
+</div>
+<p>Read the bar chart from left to right. The first bar sits above zero: on its own, glutamine synthesis is uphill. The second bar sits far below zero. The third bar is the sum of the first two, and it lands below zero, so the overall process is downhill. The same bookkeeping explains muscle contraction, active transport across membranes and the building of every large molecule in the cell.</p>
+<p>One caution keeps this honest. Free energies add only when the reactions are actually linked through a shared intermediate. ATP being hydrolyzed somewhere else in the cell does nothing for glutamine synthesis. The enzyme is what links them.</p>
+</section>
+<section id="activation-energy-and-what-an-enzyme-changes" class="level3">
+<h3 class="anchored" data-anchor-id="activation-energy-and-what-an-enzyme-changes">Activation energy and what an enzyme changes</h3>
+<p>Even an exergonic reaction must pass through a high-energy, unstable arrangement of atoms, the <strong>transition state</strong>, on its way from reactants to products. The energy needed to reach it is the <strong>activation energy</strong>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>a</mi></msub><annotation encoding="application/x-tex">E_a</annotation></semantics></math>. The higher the barrier, the smaller the fraction of molecules with enough energy to get over it at any moment, and the slower the reaction.</p>
+<p>An enzyme binds its substrate in the active site and holds it in a way that stabilizes the transition state. That lowers the barrier. It does not change the energy of the reactants or of the products, so it does not change <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">\Delta G</annotation></semantics></math>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-01/activation-energy.svg" class="img-fluid figure-img" alt="Free energy against reaction progress: the uncatalyzed path climbs a tall peak, the catalyzed path a much lower one; both start at the same reactant level and end at the same product level."></p>
+<figcaption>Energy profile of a reaction with and without an enzyme</figcaption>
+</figure>
+</div>
+<p>The figure shows both paths. They start at the same level and end at the same level, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">\Delta G</annotation></semantics></math> is the same with or without the enzyme. Only the height of the hump changes.</p>
+<p>How much does a lower barrier matter? A lot, because the rate depends exponentially on the barrier. For two barriers that differ by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>E</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">\Delta E_a</annotation></semantics></math>, the ratio of rates at the same temperature is about</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mtext mathvariant="normal">rate with the lower barrier</mtext><mtext mathvariant="normal">rate with the higher barrier</mtext></mfrac><mo>=</mo><msup><mi>e</mi><mrow><mi>Δ</mi><msub><mi>E</mi><mi>a</mi></msub><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\frac{\text{rate with the lower barrier}}{\text{rate with the higher barrier}} = e^{\Delta E_a / (RT)},
+</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>8.314</mn></mrow><annotation encoding="application/x-tex">R = 8.314</annotation></semantics></math> J/(mol·K) is the gas constant and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> is the temperature in kelvin. At body temperature, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>310</mn></mrow><annotation encoding="application/x-tex">T = 310</annotation></semantics></math> K, lowering the barrier by just 10 kJ/mol gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mn>10</mn><mo>,</mo><mn>000</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>8.314</mn><mo>×</mo><mn>310</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo>=</mo><msup><mi>e</mi><mn>3.88</mn></msup><mo>≈</mo><mn>48</mn></mrow><annotation encoding="application/x-tex">e^{10{,}000/(8.314 \times 310)} = e^{3.88} \approx 48</annotation></semantics></math>, close to a fifty-fold speed-up. Real enzymes lower barriers by much more than that, and many speed their reactions by factors of a million or more.</p>
+<p>Because the enzyme lowers the barrier for the forward and the reverse reaction alike, it speeds up both directions equally. It helps a reaction reach equilibrium sooner. It does not move the equilibrium.</p>
+</section>
+</section>
+<section id="the-michaelis-menten-saturation-curve" class="level2">
+<h2 class="anchored" data-anchor-id="the-michaelis-menten-saturation-curve">The Michaelis-Menten saturation curve</h2>
+<section id="why-the-rate-levels-off" class="level3">
+<h3 class="anchored" data-anchor-id="why-the-rate-levels-off">Why the rate levels off</h3>
+<p>Picture a fixed amount of enzyme in a test tube, and suppose you measure the initial rate of the reaction at several substrate concentrations. Each enzyme molecule can work on only one substrate molecule at a time.</p>
+<p>At low substrate concentration most active sites are empty at any moment. An enzyme molecule spends most of its time waiting for a substrate to arrive, so adding substrate cuts the waiting and the rate rises almost in proportion.</p>
+<p>At high substrate concentration nearly every active site is occupied. The enzyme molecules are already working as fast as they can, and the rate is limited by how quickly each one converts its substrate and releases the product. Adding more substrate cannot make them work faster. The enzyme is <strong>saturated</strong>.</p>
+<p>A grocery store with a fixed number of open checkout lanes behaves the same way. With few shoppers, the number checked out per hour rises with the number of shoppers. Once every lane has a line, more shoppers only make the lines longer.</p>
+</section>
+<section id="the-equation-and-its-two-numbers" class="level3">
+<h3 class="anchored" data-anchor-id="the-equation-and-its-two-numbers">The equation and its two numbers</h3>
+<p>Leonor Michaelis and Maud Menten described this behavior in 1913 with an equation that still anchors enzyme kinetics:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mo>max</mo></msub><mspace width="0.167em"></mspace><mi>S</mi></mrow><mrow><msub><mi>K</mi><mi>m</mi></msub><mo>+</mo><mi>S</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+v = \frac{V_{\max}\, S}{K_m + S}.
+</annotation></semantics></math></p>
+<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> is the initial rate, measured early before product builds up, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> is the substrate concentration. The equation has two numbers that describe the enzyme.</p>
+<p><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math>, the maximum rate</strong>, is the rate the reaction approaches when the enzyme is saturated. It is proportional to the amount of enzyme present: twice as much enzyme gives twice the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math>. Written out, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mo>max</mo></msub><mo>=</mo><msub><mi>k</mi><mtext mathvariant="normal">cat</mtext></msub><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">total enzyme</mtext><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V_{\max} = k_{\text{cat}} \times (\text{total enzyme})</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>k</mi><mtext mathvariant="normal">cat</mtext></msub><annotation encoding="application/x-tex">k_{\text{cat}}</annotation></semantics></math>, the turnover number, counts how many substrate molecules one enzyme molecule converts per second when it is saturated.</p>
+<p><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math>, the half-saturation constant</strong>, is the substrate concentration at which the rate is exactly half of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math>. You can check this by putting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msub><mi>K</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">S = K_m</annotation></semantics></math> into the equation:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mo>max</mo></msub><mspace width="0.167em"></mspace><msub><mi>K</mi><mi>m</mi></msub></mrow><mrow><msub><mi>K</mi><mi>m</mi></msub><mo>+</mo><msub><mi>K</mi><mi>m</mi></msub></mrow></mfrac><mo>=</mo><mfrac><msub><mi>V</mi><mo>max</mo></msub><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+v = \frac{V_{\max}\, K_m}{K_m + K_m} = \frac{V_{\max}}{2}.
+</annotation></semantics></math></p>
+<p>A smaller <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math> means the enzyme reaches half its top speed at a lower substrate concentration. Books often describe a small <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math> as high affinity for the substrate. That is a fair rough reading for many enzymes, but <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math> is defined by the rate curve, not by binding alone.</p>
+<p>Dividing both sides by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math> gives the fraction of top speed at any substrate concentration, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>/</mi><msub><mi>V</mi><mo>max</mo></msub><mo>=</mo><mi>S</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>K</mi><mi>m</mi></msub><mo>+</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v/V_{\max} = S/(K_m + S)</annotation></semantics></math>. A short table shows how slowly that fraction approaches one:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Substrate concentration</th>
+<th>Fraction of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msub><mi>K</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">S = K_m</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>3</mn><msub><mi>K</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">S = 3K_m</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3/4</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>9</mn><msub><mi>K</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">S = 9K_m</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">9/10</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>99</mn><msub><mi>K</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">S = 99K_m</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>99</mn><mi>/</mi><mn>100</mn></mrow><annotation encoding="application/x-tex">99/100</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>Going from half speed to 90 percent of top speed takes nine times as much substrate. The curve never quite reaches <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math>; it only gets closer.</p>
+<p>Two limits are worth seeing in the equation. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> is much smaller than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math>, the denominator is close to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≈</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>V</mi><mo>max</mo></msub><mi>/</mi><msub><mi>K</mi><mi>m</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>S</mi></mrow><annotation encoding="application/x-tex">v \approx (V_{\max}/K_m)\, S</annotation></semantics></math>: the curve starts out as a nearly straight line through the origin. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> is much larger than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math>, the denominator is close to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≈</mo><msub><mi>V</mi><mo>max</mo></msub></mrow><annotation encoding="application/x-tex">v \approx V_{\max}</annotation></semantics></math>: the curve is nearly flat.</p>
+<p>The equation rests on assumptions you should know about. The rates are initial rates. The enzyme is much scarcer than its substrate. The amount of enzyme bound to substrate stays steady while the rate is measured. When those hold, the equation describes a great many enzymes well.</p>
+</section>
+<section id="reading-k_m-and-v_max-from-a-graph" class="level3">
+<h3 class="anchored" data-anchor-id="reading-k_m-and-v_max-from-a-graph">Reading <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math> from a graph</h3>
+<p>Given a saturation curve, you can read both numbers in four steps.</p>
+<ol type="1">
+<li>Find the level the curve approaches at high substrate. That level is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math>.</li>
+<li>Halve it.</li>
+<li>From the half value on the rate axis, go across to the curve.</li>
+<li>From that point, drop straight down to the substrate axis. The value there is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math>.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-01/saturation-curve.svg" class="img-fluid figure-img" alt="Initial rate against substrate concentration: the curve rises steeply, then levels off toward a dashed line at 120; a dashed line at 60 meets the curve where a dotted drop line marks 2.5 mM."></p>
+<figcaption>Michaelis-Menten saturation curve for a hypothetical enzyme</figcaption>
+</figure>
+</div>
+<p>For the hypothetical enzyme in the figure, the curve levels off toward 120 µmol/min, half of that is 60 µmol/min, and the curve reaches 60 at a substrate concentration of 2.5 mM. So <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mo>max</mo></msub><mo>=</mo><mn>120</mn></mrow><annotation encoding="application/x-tex">V_{\max} = 120</annotation></semantics></math> µmol/min and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>m</mi></msub><mo>=</mo><mn>2.5</mn></mrow><annotation encoding="application/x-tex">K_m = 2.5</annotation></semantics></math> mM.</p>
+<p>A practical caution: if the measurements stop before the curve has leveled off, the highest measured rate is below the true <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math>. Halving a value that is too low gives a half-rate that is too low, and the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math> you read will be too small. In research the equation is fitted to all the measurements at once; in this course, reading the graph carefully is enough.</p>
+</section>
+</section>
+<section id="how-inhibitors-shift-the-curve" class="level2">
+<h2 class="anchored" data-anchor-id="how-inhibitors-shift-the-curve">How inhibitors shift the curve</h2>
+<section id="competitive-inhibitors-compete-for-the-active-site" class="level3">
+<h3 class="anchored" data-anchor-id="competitive-inhibitors-compete-for-the-active-site">Competitive inhibitors compete for the active site</h3>
+<p>A <strong>competitive inhibitor</strong> resembles the substrate closely enough to bind in the active site, but the enzyme cannot convert it. While the inhibitor occupies the site, substrate cannot bind. Substrate and inhibitor compete for the same place, so the outcome depends on their relative concentrations.</p>
+<p>That competition has a clear signature on the saturation curve. With the inhibitor present, more substrate is needed to reach any given rate, so the curve rises more slowly and the substrate concentration at half speed moves to the right: the <strong>apparent <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math> increases</strong>. At very high substrate concentration, though, substrate molecules vastly outnumber inhibitor molecules and win nearly every active site, so the enzyme still reaches the same top speed: <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math> is unchanged</strong>.</p>
+<p>The size of the shift depends on how much inhibitor is present and how tightly it binds. Writing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math> for the inhibitor concentration and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>I</mi></msub><annotation encoding="application/x-tex">K_I</annotation></semantics></math> for its dissociation constant (the inhibitor concentration that occupies half the enzyme when no substrate is present),</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>K</mi><mi>m</mi><mtext mathvariant="normal">apparent</mtext></msubsup><mo>=</mo><msub><mi>K</mi><mi>m</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mfrac><mi>I</mi><msub><mi>K</mi><mi>I</mi></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+K_m^{\text{apparent}} = K_m \left(1 + \frac{I}{K_I}\right).
+</annotation></semantics></math></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-01/competitive-inhibition.svg" class="img-fluid figure-img" alt="Two saturation curves approach the same maximum rate, 120. Without inhibitor, half the maximum is reached at 2.5 mM; with a competitive inhibitor, at 6.25 mM. The curves converge at high substrate."></p>
+<figcaption>A competitive inhibitor shifts the saturation curve to the right</figcaption>
+</figure>
+</div>
+<p>In the figure the inhibitor multiplies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math> by 2.5, from 2.5 mM to 6.25 mM. Both curves head toward the same plateau of 120 µmol/min.</p>
+<p>Competitive inhibition is common in medicine and in the laboratory. Malonate, which resembles succinate, is a classic competitive inhibitor of the enzyme succinate dehydrogenase. The statin drugs used to lower blood cholesterol are competitive inhibitors of HMG-CoA reductase, an enzyme on the pathway that makes cholesterol.</p>
+</section>
+<section id="noncompetitive-inhibitors-act-away-from-the-active-site" class="level3">
+<h3 class="anchored" data-anchor-id="noncompetitive-inhibitors-act-away-from-the-active-site">Noncompetitive inhibitors act away from the active site</h3>
+<p>A <strong>noncompetitive inhibitor</strong> binds the enzyme at a different site. In the simplest case, called pure noncompetitive inhibition, the enzyme can still bind its substrate with the inhibitor attached, but it cannot convert it. Every enzyme molecule with inhibitor bound is effectively out of service.</p>
+<p>Taking enzyme molecules out of service lowers the top speed: the <strong>apparent <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math> decreases</strong>. The enzyme molecules that remain free behave exactly as before, so they still reach half of their own top speed at the same substrate concentration: <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math> is unchanged</strong>. Adding more substrate cannot help, because substrate does not compete with an inhibitor that sits somewhere else:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>V</mi><mo>max</mo><mtext mathvariant="normal">apparent</mtext></msubsup><mo>=</mo><mfrac><msub><mi>V</mi><mo>max</mo></msub><mrow><mn>1</mn><mo>+</mo><mi>I</mi><mi>/</mi><msub><mi>K</mi><mi>I</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+V_{\max}^{\text{apparent}} = \frac{V_{\max}}{1 + I/K_I}.
+</annotation></semantics></math></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-01/noncompetitive-inhibition.svg" class="img-fluid figure-img" alt="Two saturation curves: without inhibitor the plateau is 120, with a noncompetitive inhibitor it is 60. Each reaches half of its own plateau at the same 2.5 mM, so K sub m is unchanged."></p>
+<figcaption>A noncompetitive inhibitor lowers the plateau without moving the half-saturation point</figcaption>
+</figure>
+</div>
+<p>In the figure the inhibitor halves <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math>, from 120 to 60 µmol/min, while <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math> stays at 2.5 mM.</p>
+<p>Many real inhibitors fall between these two pure cases and change both numbers; they are called mixed inhibitors. This course works with the two pure cases, because together they show what each number in the equation means.</p>
+</section>
+<section id="telling-them-apart-on-a-graph" class="level3">
+<h3 class="anchored" data-anchor-id="telling-them-apart-on-a-graph">Telling them apart on a graph</h3>
+<p>The two kinds of inhibition leave different fingerprints:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>What you see</th>
+<th>Competitive inhibitor</th>
+<th>Noncompetitive inhibitor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Plateau, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math></td>
+<td>Unchanged</td>
+<td>Lowered</td>
+</tr>
+<tr class="even">
+<td>Half-saturation point, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math></td>
+<td>Moves to higher <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math></td>
+<td>Unchanged</td>
+</tr>
+<tr class="odd">
+<td>Curves at very high substrate</td>
+<td>Converge</td>
+<td>Stay apart</td>
+</tr>
+<tr class="even">
+<td>Can more substrate restore the rate?</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>The quickest test is to look at the right-hand end of the graph. If the inhibited curve is creeping up toward the same plateau, the inhibitor is competitive. If it has flattened out at a lower level, the inhibitor is noncompetitive.</p>
+</section>
+</section>
+<section id="worked-example-1-reading-and-using-a-saturation-curve" class="level2">
+<h2 class="anchored" data-anchor-id="worked-example-1-reading-and-using-a-saturation-curve">Worked example 1: reading and using a saturation curve</h2>
+<p><strong>Setting.</strong> The saturation curve figure above shows the initial rate of a hypothetical enzyme at a fixed enzyme concentration. Use it to (a) find <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math>, (b) predict the rate at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">S = 10</annotation></semantics></math> mM, and (c) find the substrate concentration needed for 90 percent of the top speed.</p>
+<p><strong>Step 1: read the plateau.</strong> The curve levels off toward the dashed line at 120 µmol/min, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mo>max</mo></msub><mo>=</mo><mn>120</mn></mrow><annotation encoding="application/x-tex">V_{\max} = 120</annotation></semantics></math> µmol/min.</p>
+<p><strong>Step 2: read <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math>.</strong> Half of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math> is 60 µmol/min. Going across at 60 meets the curve at 2.5 mM, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>m</mi></msub><mo>=</mo><mn>2.5</mn></mrow><annotation encoding="application/x-tex">K_m = 2.5</annotation></semantics></math> mM.</p>
+<p><strong>Step 3: predict the rate at 10 mM.</strong> Put the two numbers into the equation:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><mn>120</mn><mo>×</mo><mn>10</mn></mrow><mrow><mn>2.5</mn><mo>+</mo><mn>10</mn></mrow></mfrac><mo>=</mo><mfrac><mn>1200</mn><mn>12.5</mn></mfrac><mo>=</mo><mn>96</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> µmol/min</mtext></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+v = \frac{120 \times 10}{2.5 + 10} = \frac{1200}{12.5} = 96 \text{ µmol/min}.
+</annotation></semantics></math></p>
+<p>Check it against the graph: at 10 mM the curve sits just below the gridline at 100. It agrees. Notice that 10 mM is four times <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">4/(1+4) = 0.8</annotation></semantics></math>, so the enzyme runs at 80 percent of its top speed there.</p>
+<p><strong>Step 4: find the concentration for 90 percent of top speed.</strong> We need <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>/</mi><msub><mi>V</mi><mo>max</mo></msub><mo>=</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">v/V_{\max} = 0.9</annotation></semantics></math>, so</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>S</mi><mrow><mn>2.5</mn><mo>+</mo><mi>S</mi></mrow></mfrac><mo>=</mo><mn>0.9</mn><mspace width="0.278em"></mspace><mo>⇒</mo><mspace width="0.278em"></mspace><mi>S</mi><mo>=</mo><mn>0.9</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>2.5</mn><mo>+</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.278em"></mspace><mo>⇒</mo><mspace width="0.278em"></mspace><mn>0.1</mn><mspace width="0.167em"></mspace><mi>S</mi><mo>=</mo><mn>2.25</mn><mspace width="0.278em"></mspace><mo>⇒</mo><mspace width="0.278em"></mspace><mi>S</mi><mo>=</mo><mn>22.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mM</mtext></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{S}{2.5 + S} = 0.9 \;\Rightarrow\; S = 0.9(2.5 + S) \;\Rightarrow\; 0.1\,S = 2.25 \;\Rightarrow\; S = 22.5 \text{ mM}.
+</annotation></semantics></math></p>
+<p>Check: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>120</mn><mo>×</mo><mn>22.5</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2.5</mn><mo>+</mo><mn>22.5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2700</mn><mi>/</mi><mn>25</mn><mo>=</mo><mn>108</mn></mrow><annotation encoding="application/x-tex">120 \times 22.5 / (2.5 + 22.5) = 2700/25 = 108</annotation></semantics></math>, which is 90 percent of 120.</p>
+<p><strong>Step 5: interpret.</strong> Going from half speed at 2.5 mM to 90 percent at 22.5 mM takes nine times as much substrate, exactly as the table in the previous section predicts for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>9</mn><msub><mi>K</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">S = 9K_m</annotation></semantics></math>. The units also check out: rates come out in µmol/min, the units of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math>, and concentrations in mM, the units of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math>.</p>
+</section>
+<section id="worked-example-2-a-drug-that-competes-with-the-substrate" class="level2">
+<h2 class="anchored" data-anchor-id="worked-example-2-a-drug-that-competes-with-the-substrate">Worked example 2: a drug that competes with the substrate</h2>
+<p>This example carries the same reasoning into a new setting, a drug acting inside a cell instead of an enzyme in a test tube.</p>
+<p><strong>Setting.</strong> A hypothetical liver enzyme has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>m</mi></msub><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">K_m = 0.8</annotation></semantics></math> mM and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mo>max</mo></msub><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">V_{\max} = 50</annotation></semantics></math> nmol/min per milligram of protein. In the liver cell its substrate sits at about 0.8 mM. A drug is a competitive inhibitor of this enzyme, and at the dose given its concentration in the cell is twice its <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>I</mi></msub><annotation encoding="application/x-tex">K_I</annotation></semantics></math>. What does the drug do to the rate, and could extra substrate undo it?</p>
+<p><strong>Step 1: the rate without the drug.</strong> Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msub><mi>K</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">S = K_m</annotation></semantics></math>, so the enzyme runs at half its top speed: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>50</mn><mi>/</mi><mn>2</mn><mo>=</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">v = 50/2 = 25</annotation></semantics></math> nmol/min per mg.</p>
+<p><strong>Step 2: the apparent <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math> with the drug.</strong> With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mn>2</mn><msub><mi>K</mi><mi>I</mi></msub></mrow><annotation encoding="application/x-tex">I = 2K_I</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>K</mi><mi>m</mi><mtext mathvariant="normal">apparent</mtext></msubsup><mo>=</mo><mn>0.8</mn><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2.4</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mM</mtext></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+K_m^{\text{apparent}} = 0.8 \times (1 + 2) = 2.4 \text{ mM}.
+</annotation></semantics></math></p>
+<p><strong>Step 3: the rate with the drug.</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math> is unchanged for a competitive inhibitor, so</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><mn>50</mn><mo>×</mo><mn>0.8</mn></mrow><mrow><mn>2.4</mn><mo>+</mo><mn>0.8</mn></mrow></mfrac><mo>=</mo><mfrac><mn>40</mn><mn>3.2</mn></mfrac><mo>=</mo><mn>12.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> nmol/min per mg</mtext></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+v = \frac{50 \times 0.8}{2.4 + 0.8} = \frac{40}{3.2} = 12.5 \text{ nmol/min per mg}.
+</annotation></semantics></math></p>
+<p>The drug halves the rate.</p>
+<p><strong>Step 4: could more substrate restore it?</strong> The original rate, 25, is half of the unchanged <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math>, and a curve reaches half its top speed when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> equals its (apparent) <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math>. So the substrate would have to rise to 2.4 mM, three times its usual level, to bring the rate back to 25.</p>
+<p><strong>Step 5: compare a noncompetitive drug.</strong> Suppose instead the drug were a pure noncompetitive inhibitor with the same factor of 3. Then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>V</mi><mo>max</mo><mtext mathvariant="normal">apparent</mtext></msubsup><mo>=</mo><mn>50</mn><mi>/</mi><mn>3</mn><mo>≈</mo><mn>16.7</mn></mrow><annotation encoding="application/x-tex">V_{\max}^{\text{apparent}} = 50/3 \approx 16.7</annotation></semantics></math>, and at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msub><mi>K</mi><mi>m</mi></msub><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">S = K_m = 0.8</annotation></semantics></math> mM the rate would be half of that, about 8.3 nmol/min per mg. No amount of substrate could bring the rate back to 25, because the top speed itself is now below 25.</p>
+<p><strong>What carried over.</strong> The equation is the same one as in the first example, and so is the habit that makes it easy to use: find where the substrate concentration sits relative to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math>, or to the apparent <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math> when an inhibitor is present, before doing any arithmetic.</p>
+</section>
+<section id="the-misreading-to-avoid" class="level2">
+<h2 class="anchored" data-anchor-id="the-misreading-to-avoid">The misreading to avoid</h2>
+<p><strong>“<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math> is where the curve levels off.”</strong> It is not. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math> is the substrate concentration at half of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math>, and it usually sits on the steep, early part of the curve. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msub><mi>K</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">S = K_m</annotation></semantics></math> the enzyme is running at only half its top speed. If you find yourself reading <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math> from the flat part of a graph, go back to the rate axis, halve the plateau, and read across.</p>
+<p><strong>“An enzyme makes a reaction more favorable.”</strong> It does not. An enzyme lowers the activation energy and leaves <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>G</mi></mrow><annotation encoding="application/x-tex">\Delta G</annotation></semantics></math> alone. It speeds the forward and reverse reactions equally, so it does not shift the equilibrium. An endergonic reaction stays endergonic in the presence of its enzyme; what makes it go forward is coupling to an exergonic reaction such as ATP hydrolysis, through a shared intermediate that the enzyme provides.</p>
+<p><strong>“A bigger <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math> means a faster enzyme.”</strong> Speed at saturation is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math>, a separate number. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math> says how much substrate it takes to get the enzyme halfway there. Two enzymes can share a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math> and differ tenfold in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math>, or the other way round.</p>
+</section>
+<section id="try-it-yourself" class="level2">
+<h2 class="anchored" data-anchor-id="try-it-yourself">Try it yourself</h2>
+<p>This practice is ungraded. Use it to check your own reasoning, and compare your work with a classmate’s.</p>
+<ol type="1">
+<li>An enzyme has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mo>max</mo></msub><mo>=</mo><mn>200</mn></mrow><annotation encoding="application/x-tex">V_{\max} = 200</annotation></semantics></math> nmol/min and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>m</mi></msub><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">K_m = 0.5</annotation></semantics></math> mM. Predict the rate at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">S = 0.5</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.5</mn><annotation encoding="application/x-tex">1.5</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4.5</mn><annotation encoding="application/x-tex">4.5</annotation></semantics></math> mM. What fraction of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math> is each?</li>
+<li>On the saturation curve figure, read the rate at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">S = 5</annotation></semantics></math> mM. Then compute it from the equation with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mo>max</mo></msub><mo>=</mo><mn>120</mn></mrow><annotation encoding="application/x-tex">V_{\max} = 120</annotation></semantics></math> µmol/min and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>m</mi></msub><mo>=</mo><mn>2.5</mn></mrow><annotation encoding="application/x-tex">K_m = 2.5</annotation></semantics></math> mM, and compare.</li>
+<li>With an inhibitor present, an enzyme’s half-saturation point moves from 1 mM to 3 mM, and the inhibited curve creeps up toward the same plateau at high substrate. Which kind of inhibitor is it, and what happens to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math>?</li>
+<li>A reaction has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msup><mi>G</mi><mrow><mi>∘</mi><mi>′</mi></mrow></msup><mo>=</mo><mi>+</mi><mn>20</mn></mrow><annotation encoding="application/x-tex">\Delta G^{\circ\prime} = +20</annotation></semantics></math> kJ/mol. If it is coupled to the hydrolysis of one ATP through a shared intermediate, what is the net standard free-energy change? Is the coupled process favorable?</li>
+<li>Sketch, on one set of axes, an uninhibited saturation curve and the curve with a noncompetitive inhibitor present. Mark <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math> for each, and say in one sentence why they are in the same place.</li>
+</ol>
+</section>
+<section id="where-to-read-more" class="level2">
+<h2 class="anchored" data-anchor-id="where-to-read-more">Where to read more</h2>
+<p>These notes are the course text, and the <a href="../syllabus.html">syllabus</a> lists everything the course uses; the <a href="../resources/index.html">resources page</a> collects the tools. If you want more depth on enzyme mechanisms and on how free energy depends on concentrations, the enzymes and metabolism chapters of any introductory biology or biochemistry textbook in your library cover the same ground with more examples. When you read them, look for the same two numbers, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mo>max</mo></msub><annotation encoding="application/x-tex">V_{\max}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>m</mi></msub><annotation encoding="application/x-tex">K_m</annotation></semantics></math>, and for the table of how competitive and noncompetitive inhibitors change each one.</p>
+</section>
+<section id="where-this-goes-next" class="level2">
+<h2 class="anchored" data-anchor-id="where-this-goes-next">Where this goes next</h2>
+<p>Unit 2 moves from rates to probabilities. The saturation curve taught you to read a biological process from the shape of a graph; inheritance asks you to read it from the chances of each possible outcome. The habit of checking a result two ways, from the graph and from the equation, carries straight over. Continue to <a href="../notes/unit-02.html">Unit 2</a>, or go back to the <a href="../index.html">course home</a>.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2027 Introductory Quantitative Biology</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Draft course site · Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

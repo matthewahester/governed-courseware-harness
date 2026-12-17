@@ -1,0 +1,32 @@
+id: check:run_resolution
+kind: check
+version: 0.1.0
+title: Bounded run resolution (resolver self-test)
+check_type: reference_resolution
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/shared/run_resolution.yml
+executable: scripts/polish_resolver.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  The bounded resolver's read-only --self-test: deterministically resolves the authorized Proof-1 request
+  from v3 canonical records + registry entries into a pinned selected control set + resolved run plan. It
+  expands the requested control profile's inheritance chain into the canonical invariant control floor
+  (add/tighten-only, authority-safe), merges it with the operation-specific controls, and asserts every
+  required negative case fails closed: unknown/unversioned id; registry/record disagreement; missing
+  dependency; duplicate/mismatched template kind or surface; authority-unsafe template; deprecated/retired
+  misuse; control conflict; a human-reserved decision lowered to automated; state raising authorization;
+  authorization raised above the runbook grant; lane/owner/surface incompatibility; a deferred/non-runnable
+  runbook; a legacy-scoped runbook (selection_scope: synthetic_fixture_only) selected ordinarily — the
+  refusal names the recorded successor, and only an explicit legacy_runbook_use:
+  synthetic_fixture_or_history declaration passes the gate; a missing required template-profile slot or a
+  selected template outside a declared slot; a selected
+  control/template omitted from trace evidence; and the invariant-floor cases — a
+  missing invariant, removal of an invariant through inheritance, a weakened boundary, profile settings
+  overriding a control, a lowered human-reserved authority, and an active operation that bypasses the base
+  profile.
+limitations: reference resolution only; certifies no correctness, quality, or release

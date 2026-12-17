@@ -1,0 +1,21 @@
+# SYNTHETIC BAD page — structurally fine but its source is NOT affirmatively public-safe (student_owned
+# material on a public surface). MUST be rejected: public use is default-deny; anything not public/
+# public_with_rules/link_only (or a missing publicity) is unsafe on a public surface.
+schema_type: public_course_page
+fixture_kind: bad
+bad_for: [public_page_structure]
+week: 6
+sections: [Overview, Worked Example, Practice]
+worked_or_example_case: "a worked example"
+source_pointer: "student submission (title only)"
+provenance:
+  source_basis: "a prior student's submitted work"
+  license_note: "no license"
+  adaptation_level: mined
+  provenance_owner: third_party
+  public_private: student_owned                     # BAD: student-owned material may not sit on a public surface
+math_rendering: mathml_live_text
+code_rendering: live_text
+visuals: []
+public_private_boundary_note: "the LMS is authoritative"
+next_week_bridge: "next week"

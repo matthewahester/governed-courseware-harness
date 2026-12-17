@@ -1,0 +1,40 @@
+# v3 foundation record — runbook. NON-EXECUTABLE specification (procedure).
+id: runbook:polish:polish_inspect
+kind: runbook
+version: 0.1.0
+title: Polish inspect (read-only)
+owner: polish
+run_attributes:
+  purpose: polish
+  lane: none
+  authorization: diagnose
+  target_surface: private
+provenance:
+  v2_source: runbooks/refinement/refinement_review.yml
+  disposition: port_with_rewrite
+summary: >
+  Read-only inspection of an existing accepted artifact set. Runs the selected Polish tool families over
+  each artifact baseline and writes prioritized findings into the findings ledger. Writes no course
+  artifact and has no owner lane.
+produces:
+  - contract:polish_workspace
+  - contract:polish_findings_ledger
+  - contract:run_report
+checks:
+  - check:polish_workspace_structure
+  - check:polish_findings_ledger
+  - check:run_report_structure
+steps:
+  - id: inspect.select
+    description: bind the target artifacts by path, role, and status and record their baselines; bind, do not absorb
+  - id: inspect.run_tools
+    description: run the selected read-only tool families; record findings with evidence and a finding_class
+  - id: inspect.prioritize
+    description: write prioritized findings to the ledger; unselected findings remain deferred, resumable
+stop_conditions:
+  - a boundary leak in the inspected set stops and flags
+  - a request to edit private content without a named grant stops and asks
+human_reserved:
+  - every finding touching a human-reserved decision is prepared, never certified
+forbidden_actions:
+  - any course-artifact write (inspection is read-only)

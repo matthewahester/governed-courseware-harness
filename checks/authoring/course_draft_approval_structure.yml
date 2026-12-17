@@ -1,0 +1,38 @@
+id: check:course_draft_approval_structure
+kind: check
+version: 0.2.0
+title: Course Draft approval structure (kernel v0.2; plan-bound, human-decided, interface-recorded)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/course_draft_approval_structure.yml
+executable: scripts/check_course_draft_approval_structure.py
+contract: contract:course_draft_approval
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Course Draft kernel v0.2 was decided by Matt Hester in-session on 2026-08-05: the normal user
+    experience has ONE meaningful authorization, and the hand-authored unsigned-grant/finalize ceremony
+    is retired from the normal Course Draft path. Existing grants, receipts, and exercised ledger state
+    remain valid historical records.
+summary: >
+  Read-only structural check of one contract:course_draft_approval record: every required field present;
+  approved_by passes the repository's single human-authorship gate (authoring_draft_grant.non_human_author,
+  reused rather than re-implemented) and carries no template placeholder; recorded_by is REQUIRED, names
+  the interface/session, and never equals approved_by; the approval question is exactly the one
+  meaningful question; the response is exactly `approved`; the plan and summary digests are well-formed
+  64-hex; the scope is exactly local_draft_and_preview and covers exactly charter confirmation, local
+  draft generation, internal checking and repair, and the disabled-execution local render; the
+  grants_no_authority block is complete with every value false (publication, deployment, LMS, release,
+  private assessment access, correctness acceptance, accessibility sign-off, rights determination, apply,
+  promotion); a capability claim this path cannot honour is refused rather than ignored; and timestamps
+  are unambiguous. BLOCKING for the run an approval would authorize, never for release. Its --self-test
+  builds clean and degraded records and also runs over examples/course_draft_fixtures/.
+limitations: >
+  Structure only: it compares no digest to a resolved plan or summary file, measures no target, reads no
+  attempt history, and certifies nothing. The authorship gate is policy attribution, not identity
+  authentication. Plan-digest equality, drift refusal, retry and idempotency semantics live in
+  scripts/_course_draft.py.

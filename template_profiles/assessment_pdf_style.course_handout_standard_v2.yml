@@ -1,0 +1,57 @@
+# v3 record — Assessment Draft PDF appearance (Assessment Draft v0.2 response-presentation
+# successor, CURR-ASSESSMENT-DRAFT-RESPONSE-PRESENTATION-V02-001).
+#
+# SUCCESSOR, NOT AN EDIT. The v0.1.0 course-handout record
+# (template_profile:assessment_pdf_style_course_handout_standard) is UNTOUCHED and keeps its
+# single-line title forever, which is what lets an approved v0.1 draft recompose byte-for-byte.
+# Every geometry and typography value below is identical to v0.1; the ONLY change is title_layout.
+id: template_profile:assessment_pdf_style_course_handout_standard_v2
+kind: template_profile
+template_kind: assessment_pdf_style
+version: 0.2.0
+title: Assessment PDF appearance — course handout standard (titled with term, v0.2)
+surface: private
+lifecycle: active
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-DRAFT-RESPONSE-PRESENTATION-V02-001: the resolved plan already carried
+    the course term, but the composed page never showed it, so a printed handout could not be told
+    apart from the same assessment in another term. The title block becomes a three-line centered
+    hierarchy built generically from the plan's own course label, assessment title, and term. The
+    measured visual direction is otherwise unchanged from the v0.1 record.
+overrides_controls: false
+does_not_override: [boundary, release, correctness, source, security]
+handout_params:
+  typeface_request: times_new_roman
+  fontsize_pt: 12
+  margin_in: 1.0
+  line_spacing: 1.0
+  title_treatment: centered_large
+  name_date_rule: full_width
+  directions_heading_text: Instructions
+  monochrome: true
+  question_numbering: arabic_period
+  footer_page_number: centered
+  draft_note_text: "Draft — instructor review only."
+  response_rule_spacing_pt: 22.0
+  table_rules: booktabs
+  code_presentation: plain_indent
+  callout_presentation: outline_box
+  list_marker: bullet
+  overflow_guard: true
+  title_layout: stacked_with_term
+intake:
+  appearance_summary: >
+    a restrained black-and-white course handout: Times type at twelve points on US Letter paper with
+    one-inch margins, a centered three-line title carrying the course, the assessment name, and the
+    term, a clean Name and Date line where the assessment uses one, a short bold Instructions
+    heading, plainly numbered questions, well-spaced tables and mathematics, and a centered page
+    number
+selection_decision_ref: decisions/assessment_production/assessment_draft_default_epoch.2026-08-13.yml
+note: >
+  The shared visual identity of every Assessment Draft family: page geometry, type, restraint, and
+  chrome only — never item content, never answer material, and never a claim about accessibility
+  conformance (the measured reference is an untagged PDF, so none is implied).

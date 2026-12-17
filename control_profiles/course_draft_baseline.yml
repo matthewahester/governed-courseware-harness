@@ -1,0 +1,156 @@
+# v3 canonical control profile — the Course Draft kernel v0.2 STANDING INSTRUCTIONAL BASELINE.
+#
+# WHY THIS EXISTS. The Course Draft base case (decisions/authoring/course_draft_kernel_v02.yml, Matt
+# Hester, 2026-08-05) needs a real-course baseline stated as SEMANTIC TEACHING OBLIGATIONS and
+# production-scope ranges, not as a rigid list of H2 labels. This profile is that baseline: the roles an
+# ordinary instructional unit must carry, the prose/visual/example ranges a standard three-credit course
+# plans against, and the recognized modifiers that adjust them VISIBLY — every adjustment surfaces in the
+# pre-approval plan, and silent weakening is refused at plan resolution.
+#
+# WHERE IT IS ENFORCED. Deliberately at the Course Draft production seam (scripts/_course_draft.py),
+# against the ranges the APPROVED PLAN carries: role evidence is verified from the bundle manifest
+# against the staged bytes, and prose words, meaning-bearing visuals, and worked examples are measured by
+# the kernel. Output below its approved production scope is repaired before promotion or refuses — a
+# production-completeness rule the owner decided, NOT a re-litigation of the ratified measurement
+# doctrine: the observed-evidence checks' density/extent/visual-sufficiency findings stay advisory and
+# never gate, exactly as ratified.
+#
+# WHY IT SELECTS NO PAGE ANATOMY. Course Draft pages are flexibly structured by design; their obligations
+# are verified semantically (role anchors from the bundle manifest), not by heading-label binding. This
+# profile therefore deliberately supplies no settings.page_anatomy selection, is NOT evaluable for
+# ordinary weekly production, and never appears in the weekly family-fit or page-construction menus — the
+# weekly composition family and its ratified selections are untouched.
+id: control_profile:course_draft_baseline
+kind: control_profile
+version: 0.2.0
+title: Course Draft standing instructional baseline (kernel v0.2)
+owner: authoring
+profile_kind: child
+lifecycle: active
+# The two-way binding to the record that pins this profile as a standing default: the decision names
+# this profile at exact id AND version, and this profile names the decision back. Verified by
+# check:course_draft_plan_structure, which owns that record.
+selection_decision_ref: decisions/authoring/course_draft_kernel_v02.yml
+selected_by_decision: course_draft_kernel_v02_base_case
+selected_on: "2026-08-05"
+provenance:
+  v2_source: >
+    curriculum-agent-v2's course-quality model (migration/v2-course-quality-model.2026-07-29.yml): the
+    counted visual floors, worked-example cadence, and depth bars that made v2-era builds substantive.
+    The ranges here are the v0.2 production-scope restatement of that recipe for the Course Draft base
+    case.
+  disposition: port_with_rewrite
+summary: >
+  The standing instructional baseline the Course Draft plan resolver selects automatically for an
+  ordinary three-credit course (overridable through the resolved plan). It states the semantic teaching
+  obligations of an ordinary instructional unit, the production-scope ranges the approved plan covers,
+  and the recognized modifiers — statistics/visually intensive material, and two-hour hybrid or
+  studio-supported material — that adjust them with a recorded reason.
+inherits:
+  - control_profile:base_invariant
+selected_controls:
+  - ref: control:worked_examples_cognitive_load@0.1.0
+    required: true
+    invariant: false
+    profile_role: >
+      the worked-example obligation of an ordinary instructional unit — at least one complete worked
+      example, normally two including a transfer example
+    applies_to: course_draft_unit_page
+    reason_selected: >
+      The baseline's example floor is this control's obligation restated as production scope: a lesson
+      page that teaches carries a complete worked example, and the transfer expectation is how the
+      second example earns its place rather than repeating the first.
+    trace_required: true
+  - ref: control:multiple_representations_visual_reasoning@0.1.0
+    required: true
+    invariant: false
+    profile_role: >
+      the meaning-bearing visual obligation — normally 2-5 visuals or representations per ordinary
+      unit, adjusted visibly by the recognized modifiers
+    applies_to: course_draft_unit_page
+    reason_selected: >
+      The visual ranges below are production-scope targets for this control's obligation; every staged
+      figure is manifest-bound, hash-verified, and carries alt text, and rendered accessibility review
+      stays human-reserved.
+    trace_required: true
+resolution_rules:
+  cannot_remove_invariants: true
+  cannot_lower_human_reserved: true
+  cannot_weaken_boundary: true
+  profile_settings_do_not_override_controls: true
+  versions_must_be_pinned: true
+
+settings:
+  production_scope:
+    posture: advisory
+    prose_words_floor: 2400
+    prose_words_target: [2400, 4800]
+    meaning_bearing_visuals_floor: 2
+    meaning_bearing_visuals_target: [2, 5]
+    worked_examples_floor: 1
+    worked_examples_target: 2
+    transfer_example_expected: true
+    evidence: >
+      Approximately 2,400-4,800 substantive prose words, normally 2-5 meaning-bearing visuals or
+      representations, and at least one complete worked example (normally two including a transfer
+      example) per ordinary instructional unit of a standard three-credit course. These are
+      PRODUCTION-SCOPE targets the approved plan covers, enforced at the Course Draft production seam;
+      they are not correctness or release claims, and the observed-evidence measurement doctrine stays
+      advisory exactly as ratified. Do not add filler merely to satisfy length.
+
+  semantic_obligations:
+    posture: advisory
+    required_roles: [orientation, motivation, outcomes, conceptual_exposition, worked_examples,
+                     misconception_treatment, low_stakes_practice, source_guidance, course_navigation]
+    conditional_roles: [vocabulary, transfer_example]
+    evidence: >
+      The obligations of an ordinary instructional unit, stated semantically: meaningful
+      orientation/question and motivation; outcomes; vocabulary where needed; developed conceptual
+      exposition with nested structure; examples and misconception treatment; low-stakes practice;
+      source/read-further guidance; and forward or lateral course navigation. Each is verified through
+      the bundle manifest's role_evidence anchors against the staged bytes — flexible structure, no
+      rigid H2 label list.
+
+  modifier_stats_visual_intensive:
+    posture: advisory
+    meaning_bearing_visuals_floor: 3
+    meaning_bearing_visuals_target: [3, 8]
+    reason_required: true
+    evidence: >
+      Statistics or visually intensive material: normally 3-8 meaningful visuals. Selecting this
+      modifier is a plan-level declaration with its reason, visible in the pre-approval summary.
+
+  modifier_hybrid_studio_supported:
+    posture: advisory
+    prose_words_floor: 1200
+    prose_words_target: [1200, 2800]
+    meaning_bearing_visuals_floor: 0
+    meaning_bearing_visuals_target: [0, 3]
+    reason_required: true
+    evidence: >
+      Two-hour hybrid or studio-supported material: approximately 1,200-2,800 words and 0-3 visual
+      equivalents when companion class activity carries part of the instruction. The reduction is
+      visible in the pre-approval plan with its reason; without the recorded modifier the reduction
+      refuses at resolution.
+
+  unit_exceptions:
+    posture: advisory
+    recognized_kinds: [orientation, exam, review, bridge, capstone]
+    reason_required: true
+    evidence: >
+      Orientation, exam, review, bridge, and capstone units may differ from the ordinary ranges when
+      the plan records why. An exception names its kind, its reason, and its adjusted ranges, and every
+      exception appears in the approval summary.
+
+trace_obligations:
+  profile_id_must_appear_in_selected_set: true
+  selected_controls_must_appear_in_run_report: true
+  settings_must_appear_in_observed_evidence_records: true
+
+limitations: >
+  A production-scope baseline for the Course Draft kernel, not a quality or correctness claim. It grants
+  no authorization; every plan still needs its own human approval. It selects no page anatomy and is
+  deliberately not evaluable for ordinary weekly production — the weekly composition family, its
+  ratified selections, and the advisory measurement doctrine are untouched. Mathematical/statistical
+  correctness, pedagogical adequacy, rendered accessibility conformance, source rights, and release
+  remain human-reserved.

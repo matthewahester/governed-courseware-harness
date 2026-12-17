@@ -1,0 +1,8 @@
+# SYNTHETIC bad fixture — INERT. Two style renders report DIFFERENT body_hash values: the "byte-identical body
+# across styles" invariant is violated (a style was rendered over a different body). Expected: BLOCK.
+schema_type: pdf_body_hash_case
+bad_for: [pdf_pagination_layout]
+expect_error_contains: "body-content hash drift"
+renders:
+  - {style_ref: template_profile:assessment_pdf_style_department_standard, body_hash: "7a24fe76e569b60dc53e7f468c5933d0a2a8a716d8b903d45c2f62bc0a9e4a0a"}
+  - {style_ref: template_profile:assessment_pdf_style_compact_exam, body_hash: "0000000000000000000000000000000000000000000000000000000000000000"}

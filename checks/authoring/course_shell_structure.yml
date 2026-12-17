@@ -1,0 +1,24 @@
+id: check:course_shell_structure
+kind: check
+version: 0.1.0
+title: Course-shell / navigation / syllabus structure
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/course_shell_structure.yml
+executable: scripts/check_course_shell_structure.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/authoring/course_site_shell_structure.yml + course_navigation_structure.yml
+  disposition: port_with_rewrite
+summary: >
+  Read-only structural check of the public shell, navigation, and public syllabus stub: a website-type
+  _quarto config with a navbar + floating sidebar, at least one content-spine page, a declared site_role, and
+  a render allow-list that EXCLUDES every private sibling (a private path on it is a stop-and-flag leak);
+  navigation targets are all public-safe (no private/LMS-only target); the syllabus carries the
+  LMS-authoritative note and NEVER claims to be sealed or release-authorized (sealing/release are
+  human-reserved). Its --self-test runs over examples/authoring_fixtures/ (clean -> 0; missing-nav,
+  private-in-allowlist, private-nav-target, claims-sealed -> rejected).
+limitations: >
+  Structural only — file set + nav config + syllabus shape, not lesson content or rendered quality. Depth is
+  advisory and never gates. Public promotion, sealing, and release are human-reserved.

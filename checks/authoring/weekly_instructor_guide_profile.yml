@@ -1,0 +1,34 @@
+# v3 record — check declaration. CANDIDATE record of the Weekly Instructor Guide kernel v0.1
+# (corrective mission CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-002).
+id: check:weekly_instructor_guide_profile
+kind: check
+version: 0.3.0
+title: Weekly Instructor Guide profile (authoritative document shape)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/weekly_instructor_guide_profile.yml
+executable: scripts/check_weekly_instructor_guide_profile.py
+contract: contract:weekly_instructor_guide_profile
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Corrective mission CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-002 (2026-08-21).
+summary: >
+  Validates one weekly_instructor_guide_profile record: its own closed template kind (a legacy
+  instructor_guide_profile can never satisfy it), the proposed/synthetic-only posture with no
+  fabricated selection, the complete closed register / teaching-control / decision-kind /
+  condition vocabularies, the governed presentation block (footer text, unresolved-question
+  lead, notes lines), the schedule-derived meeting axis with NO declared weekday list, the
+  closed synthetic-only projection reference with workflow_status removed, and the closed role
+  set whose labels, order, multiplicity, applicability, presentation policies, source
+  authorities, and human-control relationships materially govern document validation and
+  rendering. Its --self-test validates the canonical proposed profile, refuses every
+  profile.*.bad.yml fixture for its declared defect, and exercises focused in-memory
+  mutations. BLOCKING wherever a profile is pinned, never for release.
+limitations: >
+  Shape authority only: it proves the record's closure and coherence, never that the shape is
+  pedagogically apt, and it activates nothing.

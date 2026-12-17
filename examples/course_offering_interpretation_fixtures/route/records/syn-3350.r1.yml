@@ -1,0 +1,258 @@
+# SYNTHETIC ordinary-scope course offering interpretation record (route fixture, grammar 0.2.0), written by
+# worker/tools/make_route_fixtures.py of CURR-SYLLABUS-TO-PLAN-V01-001. Wholly synthetic: no real course,
+# person, or decision. Input root: the repository root.
+schema_type: course_offering_interpretation
+grammar_version: 0.2.0
+record_id: coi-syn-3350-fall-2099
+revision: 1
+supersedes: null
+scope: ordinary
+sources:
+  syllabus:
+    role: official
+    path: examples/course_draft_lab_fixtures/syllabus.mixed_bayes.md
+    sha256: 69c21aaea32de67b47eb9709f73e53037908f31706e734cb84e0d4dffd0019e4
+    encoding: utf-8
+  schedule_calendar: null
+facts:
+- fact_id: F-label
+  field: course.label
+  value: SYN 3350
+  evidence:
+  - 'Course: SYN 3350 — Bayesian Reasoning'
+  classification: public_eligible
+- fact_id: F-title
+  field: course.title
+  value: Bayesian Reasoning
+  evidence:
+  - 'Course: SYN 3350 — Bayesian Reasoning'
+  classification: public_eligible
+- fact_id: F-credits
+  field: offering.credit_hours
+  value: 3
+  evidence:
+  - 'Credits: 3 (three lecture hours per week)'
+  classification: public_eligible
+- fact_id: F-term
+  field: offering.term
+  value: Fall 2099
+  evidence:
+  - 'Term: Fall 2099'
+  classification: public_eligible
+- fact_id: F-delivery
+  field: syllabus.statement
+  value: 'Delivery: in-person lecture, standard three-credit pattern'
+  evidence:
+  - 'Delivery: in-person lecture, standard three-credit pattern'
+  classification: public_eligible
+- fact_id: F-meetings
+  field: offering.meeting_pattern
+  value: Monday/Wednesday/Friday, 50 minutes
+  evidence:
+  - 'Meetings: Monday/Wednesday/Friday, 50 minutes'
+  classification: public_eligible
+- fact_id: F-purpose
+  field: course.description
+  value: 'Students learn to reason about uncertainty with probability: stating prior beliefs, updating them with
+    data, and reporting what the updated beliefs support.'
+  evidence:
+  - 'Students learn to reason about uncertainty with probability: stating prior beliefs, updating them with data,
+    and reporting what the updated beliefs support.'
+  classification: public_eligible
+- fact_id: F-labs
+  field: syllabus.statement
+  value: Computational labs appear only where a computation serves a named statistical purpose; they are not a weekly
+    requirement.
+  evidence:
+  - Computational labs appear only where a computation serves a named statistical purpose; they are not a weekly
+    requirement.
+  classification: public_eligible
+- fact_id: F-routes
+  field: syllabus.statement
+  value: Students compute posteriors by more than one route during the term, so that a result reached one way can
+    be checked another way.
+  evidence:
+  - Students compute posteriors by more than one route during the term, so that a result reached one way can be
+    checked another way.
+  classification: public_eligible
+- fact_id: F-out-1
+  field: course.outcome
+  value: Explain what a prior, a likelihood, and a posterior each contribute to a Bayesian analysis.
+  evidence:
+  - Explain what a prior, a likelihood, and a posterior each contribute to a Bayesian analysis.
+  classification: public_eligible
+- fact_id: F-out-2
+  field: course.outcome
+  value: Update a Beta prior for a proportion with binomial data and interpret the result.
+  evidence:
+  - Update a Beta prior for a proportion with binomial data and interpret the result.
+  classification: public_eligible
+- fact_id: F-out-3
+  field: course.outcome
+  value: Check a computed posterior against an exact result and explain any difference.
+  evidence:
+  - Check a computed posterior against an exact result and explain any difference.
+  classification: public_eligible
+- fact_id: F-unit-1
+  field: syllabus.topic
+  value: 'Unit 1 (weeks 1-2): Orientation — what a Bayesian analysis is for.'
+  evidence:
+  - 'Unit 1 (weeks 1-2): Orientation — what a Bayesian analysis is for.'
+  classification: public_eligible
+- fact_id: F-unit-2
+  field: syllabus.topic
+  value: 'Unit 2 (weeks 3-7): Updating beliefs about a proportion — priors, likelihoods, Beta posteriors.'
+  evidence:
+  - 'Unit 2 (weeks 3-7): Updating beliefs about a proportion — priors, likelihoods, Beta posteriors.'
+  classification: public_eligible
+- fact_id: F-start
+  field: calendar.term_start
+  value: '2099-08-24'
+  evidence:
+  - Term runs 2099-08-24 through 2099-12-11.
+  classification: public_eligible
+- fact_id: F-end
+  field: calendar.term_end
+  value: '2099-12-11'
+  evidence:
+  - Term runs 2099-08-24 through 2099-12-11.
+  classification: public_eligible
+- fact_id: F-access
+  field: syllabus.statement
+  value: All course materials are provided on the public course site at no cost.
+  evidence:
+  - All course materials are provided on the public course site at no cost.
+  classification: public_eligible
+- fact_id: F-lms
+  field: syllabus.statement
+  value: Graded work, its timing, and its submission live in the LMS, which remains authoritative for section logistics
+    and graded details.
+  evidence:
+  - Graded work, its timing, and its submission live in the LMS, which remains authoritative for section logistics
+    and graded details.
+  classification: public_eligible
+interpretations:
+- interpretation_id: I-delivery-mode
+  field: offering.delivery_mode
+  value: in_person
+  basis:
+  - F-delivery
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-pattern
+  field: course_draft.delivery_pattern
+  value: standard_three_credit
+  basis:
+  - F-delivery
+  - F-credits
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-contact
+  field: offering.contact_pattern
+  value: three 50-minute lectures per week
+  basis:
+  - F-credits
+  - F-meetings
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-audience
+  field: course_draft.audience
+  value: undergraduate students who have completed a first statistics course
+  basis:
+  - F-purpose
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-constraints
+  field: course_draft.constraints
+  value: Zero student cost; the public course site is the primary source of truth; graded work stays in the LMS,
+    which remains authoritative for section logistics and graded details.
+  basis:
+  - F-access
+  - F-lms
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-units
+  field: course_draft.unit_plan
+  value:
+  - unit_id: unit-01
+    title: 'Orientation: what a Bayesian analysis is for'
+    topics:
+    - priors
+    - likelihoods
+    - posteriors
+    exception:
+      kind: orientation
+      reason: a short opening unit that names the three ingredients of a Bayesian analysis before the first calculation
+      adjusted:
+        prose_words:
+        - 500
+        - 1500
+        meaning_bearing_visuals:
+        - 0
+        - 2
+        worked_examples_floor: 1
+        transfer_example_expected: false
+  - unit_id: unit-02
+    title: Updating beliefs about a proportion
+    topics:
+    - Beta priors
+    - binomial likelihood
+    - conjugate updating
+    - posterior summaries
+    lab:
+      basis: curation
+      basis_note: The syllabus asks for posteriors computed by more than one route; this lab sits beside unit 2
+        because the grid route makes approximation error visible.
+  basis:
+  - F-unit-1
+  - F-unit-2
+  - F-labs
+  - F-routes
+  mode: proposal
+  classification: public_eligible
+- interpretation_id: I-sources
+  field: course_draft.source_posture
+  value:
+    open_sources:
+    - source_id: synthetic-bayes-text
+      title: A synthetic open Bayesian text
+      author_or_org: A synthetic open-textbook collective
+      role: supplemental_reading
+      access_status: open_verified
+      url: https://example.org/synthetic-bayes-text
+      license:
+        label: CC BY-SA 4.0
+        status: verified
+        verified_on: '2099-08-01'
+    supplements_note: An open text supplements the course-site notes; students never have to buy materials or assemble
+      the course from scattered sources.
+  basis:
+  - F-access
+  mode: reading
+  classification: public_eligible
+defaults: []
+decisions:
+- decision_id: D-config
+  field: course_draft.starting_configuration
+  value:
+    configuration: starting_configurations/course_draft_p5_lecture_with_companion_labs.0.1.0.yml
+    sha256: af0ac4f01e3ee5ece877770fb8062129be7cad92e1697a0f8be6246b3a489b38
+    modifier_reasons: {}
+  statement: Use the lecture-with-companion-labs configuration for this course.
+  words: P5, with a lab only where the computation earns it.
+  decided_by: Casey Human Owner
+  decided_on: '2099-08-01'
+  status: passed_by_human
+  classification: public_eligible
+questions: []
+capability_gaps: []
+grants_no_authority:
+  approval: false
+  write_authorization: false
+  private_content_access: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  declassification: false
+notes: SYNTHETIC route fixture for starting configuration P5 (lecture with companion labs), reading the lab fixtures'
+  own mixed syllabus so their bundle serves end to end.

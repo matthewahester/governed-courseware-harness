@@ -1,0 +1,123 @@
+schema_type: assessment_draft_plan
+plan_id: adp-syn-biol-1400-units-1-3-problem-set
+kernel_version: 0.1.0
+course:
+  title: Introductory Quantitative Biology
+  label: SYN-BIOL-1400
+  term: Fall 2027
+public_sources:
+- source_id: syllabus
+  title: Course syllabus (synthetic)
+  role: coverage_basis
+  access: local_file
+  path: syllabus.md
+  sha256: 4f3036e256c391bbd8a4489e7f3478d4bd2cf4c335ed3fd58670a73f4f938009
+  verification: byte_bound
+assessment:
+  family: problem_set
+  title: Units 1 to 3 Problem Set
+  purpose: A 45-minute practice problem set over Units 1 to 3, as a student handout with no answers on
+    it - reading an enzyme saturation curve, Mendelian probability in a two-locus cross, logistic population
+    growth, and the limits of a single-species population model.
+coverage:
+  units:
+  - 'Unit 1: Cellular energetics and enzyme kinetics'
+  - 'Unit 2: Quantitative genetics and inheritance'
+  - 'Unit 3: Population growth and ecological modeling'
+  topics:
+  - The Michaelis-Menten saturation curve
+  - Estimating the half-saturation constant from a graph
+  - How a competitive inhibitor shifts the saturation curve
+  - Independent assortment in a two-locus cross
+  - Expected phenotype proportions and conditional probability
+  - Logistic growth and carrying capacity
+  - Per-capita growth rate and the population growth rate
+  - Assumptions of a single-species population model
+  outcomes:
+  - Interpret enzyme-catalyzed reaction rates using Michaelis-Menten saturation curves, including the
+    shift a competitive inhibitor causes (from course outcome 1).
+  - Predict phenotype probabilities in a two-locus Mendelian cross (from course outcome 2).
+  - Use the logistic growth model and its carrying capacity, and judge where a single-species model's
+    assumptions fail (from course outcome 3).
+expectations:
+  student_time_minutes: 45
+  item_count: 4
+  item_types:
+  - graph reading
+  - multi-part
+  - probability calculation
+  - short written explanation
+balance:
+  interpretation: moderate
+  computation: moderate
+  visual_reasoning: light
+  explanation: moderate
+  transfer: light
+allowed_resources:
+- Non-programmable scientific calculator
+response:
+  medium: on_paper
+  response_space_policy: declared_only
+  location: separate_paper
+  location_resolution: standing_default
+  response_space_resolution: standing_default
+visual_stimuli:
+- stimulus_id: vs-1
+  display_kind: line_chart
+  role: interpretation_target
+  source_relationship: fresh_course_grammar
+  description: Reaction rate of an enzyme against substrate concentration, with dashed lines marking the
+    maximum rate and half the maximum rate.
+  format: svg
+  sha256: 82e009014d358b8ad5bc81a4274a233da640c9d65e7ec74d6ddb5683214dba4b
+  print_constraints:
+    width_fraction: 0.8
+    grayscale: designed_for_grayscale
+  placement:
+    item: item-1
+adjustments: []
+target_root: D:/gcs-exemplars-private/intro-biology/problem-set-units-1-3
+ceiling:
+  draft_only: true
+  no_publication: true
+  no_lms: true
+  no_release: true
+  no_answer_material: true
+unresolved_assumptions:
+- The course notes for Units 1 to 3 are not written yet, so what this set covers rests on the syllabus's
+  unit descriptions and outcomes alone.
+unresolved_blockers: []
+visual_contract:
+  version: 0.2.0
+  contract_record: decisions/assessment_production/assessment_visual_stimulus_contract_v02_proposal.yml
+  contract_sha256: 2c39d5b2517417de6c46406a0c96820f65a276e66a515f581fd22e03c2b41a45
+  activation_record: decisions/assessment_production/assessment_visual_stimulus_contract_v02_activation.2026-08-19.yml
+  activation_sha256: ad0e9e3981dfbb4be0eea7e0dd63a016c768f1bb17b9537875bc5aa38e8c2d36
+document_structure:
+  profile: template_profile:assessment_document_anatomy_problem_set_v6
+  version: 0.6.0
+  resolution: standing_default
+  record_sha256: c6567eb7e5b48f63093b697f4377e0c16b72e163c636de71fbd8473cd9354f1f
+pdf_appearance:
+  profile: template_profile:assessment_pdf_style_course_handout_standard_tagged_v3
+  version: 0.3.0
+  resolution: standing_default
+  record_sha256: 7499f678791372442f9e86be5aa638ea2a7641cec4a7aeac2be64e0c8e3466ed
+structure_description: 'a homework-style problem set: a Name and Date line, one short instructions paragraph,
+  and numbered questions with lettered parts, set close together for work on separate paper; a stem stays
+  with its table or figure, and each part stays whole. Its wording is measured: a setup over 120 words,
+  a part over 70 words, or a part with more than 4 tasks is refused, and the other limits only warn'
+appearance_description: 'a restrained black-and-white course handout: twelve-point Times type on US Letter
+  paper with one-inch margins, a centered three-line title naming the course, assessment, and term, a
+  clean Name and Date line where used, a short bold Instructions heading, plainly numbered questions,
+  well-spaced tables and mathematics, a centered page number, and document structure for reading software'
+spacing_description: compact spacing between questions, so the whole set reads as few pages rather than
+  a stack of blank working areas, at the cost of a gap at the foot of a page wherever a question's stem
+  and display moved to the next one
+resolution:
+  standing_defaults_source: decisions/assessment_production/assessment_draft_default_epoch.2026-11-02.yml
+  decision_record_sha256: 1bc584249b9ad5a7bfee66fb4f975332d7942c72fea02666ddbebc4370452f60
+  family_pairing: standing_default
+  appearance_selection: standing_default
+  note: standing defaults are versioned; this plan re-measures the exact epoch record it resolved from,
+    so repointing the selector can never invalidate this approval

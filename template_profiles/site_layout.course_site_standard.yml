@@ -1,0 +1,138 @@
+# v3 canonical template-profile record — the Course Draft kernel v0.2 STANDING SITE PRESENTATION.
+#
+# THE VERSIONED SUCCESSOR to the skeletal public-course site layout
+# (template_profile:site_layout_quarto_public_course @ 0.1.0), created rather than silently changing the
+# meaning of that record's existing version. The 0.1.0 profile remains active and continues to serve the
+# synthetic AW-0/AW-2 paths and their committed fixtures; THIS profile is the standing default the Course
+# Draft plan resolver selects for the ordinary base case (decisions/authoring/course_draft_kernel_v02.yml),
+# and it MATERIALLY and DETERMINISTICALLY shapes emitted files and rendered evidence: repository-owned CSS,
+# typography and spacing, navbar/sidebar behavior, a substantive landing-page structure with hero
+# parameters, a footer, course navigation, responsive behavior, and sections conditional on the artifact
+# families actually present. No Labs navigation section and no empty Labs scaffold exists when the course
+# has no lab family.
+id: template_profile:site_layout_course_site_standard
+kind: template_profile
+template_kind: site_layout
+version: 0.2.0
+title: Standard public course-site presentation (Course Draft kernel v0.2)
+surface: public
+lifecycle: active
+provenance:
+  v2_source: >
+    the v2-era public course-site presentation quality this repository's own records describe
+    (migration/v2-course-quality-model.2026-07-29.yml and the site-layout chrome of
+    template_profile:site_layout_quarto_public_course), restated as a deterministic,
+    repository-owned presentation profile. No published course site was read during authoring.
+  disposition: port_with_rewrite
+# The two-way binding to the record that pins this profile as a standing default: the decision names
+# this profile at exact id AND version, and this profile names the decision back. Verified by
+# check:course_draft_plan_structure, which owns that record.
+selection_decision_ref: decisions/authoring/course_draft_kernel_v02.yml
+selected_by_decision: course_draft_kernel_v02_base_case
+selected_on: "2026-08-05"
+succeeds:
+  profile: template_profile:site_layout_quarto_public_course
+  version: "0.1.0"
+  note: >
+    A successor, not a supersession: the 0.1.0 record stays active for the synthetic bounded-runtime
+    paths and their committed fixtures. New Course Draft plans resolve THIS profile by standing default.
+# authority-safe: a template SHAPES artifacts; it may not override any control/boundary/release/correctness/source/security
+overrides_controls: false
+does_not_override:
+  - boundary
+  - release
+  - correctness
+  - source
+  - security
+defers_layout_to: control:course_site_family_profile   # the site-family control OWNS house-style authority
+
+# --- AW-0 compatibility projection (the closed site_chrome shape the shared runtime validates) -----------
+# Kept structurally valid so nothing breaks if this record is ever bound through the shared runtime's
+# site_layout slot; the Course Draft kernel itself consumes the site_presentation block below, which is
+# authoritative for kernel v0.2 output. The two blocks state the same presentation.
+site_chrome:
+  navbar:
+    background: dark
+    pinned: true
+    sections: [Home, Syllabus, Schedule, Notes, Resources]
+  sidebar:
+    style: floating
+    sections: [Notes, Resources]
+  theme: cosmo
+  footer_note: "draft course site; the LMS is authoritative for graded work, due dates, and grades"
+  math_rendering: mathml_live_text
+
+# --- the kernel v0.2 presentation (authoritative for Course Draft output) --------------------------------
+site_presentation:
+  presentation_version: "0.2.0"
+  css_asset:
+    # Repository-owned inert stylesheet, staged into the draft tree as styles/course_site_standard.css
+    # and verified by content hash at staging AND at render preflight. Editing the asset means editing
+    # this pin, visibly.
+    path: template_profiles/style_assets/course_site_standard.css
+    staged_as: styles/course_site_standard.css
+    sha256: d3e277a7437a943991d088ea247c6de8566c0f900bc46b64ebb0487f33988688
+  typography:
+    body_family: serif_system_stack
+    heading_family: ui_system_stack
+    base_size: 1.0625rem
+    line_height: 1.65
+    content_max_width: 46rem
+  theme_base: cosmo
+  math_rendering: mathml_live_text
+  navbar:
+    background: dark
+    pinned: true
+    sections:
+      - {section: home, label: Home}
+      - {section: syllabus, label: Syllabus}
+      - {section: schedule, label: Schedule}
+      - {section: notes, label: Notes}
+      - {section: resources, label: Resources}
+      - {section: labs, label: Labs, conditional_on_family: labs}
+  sidebar:
+    style: floating
+    sections:
+      - {section: notes, label: Notes, expand_units: true}
+      - {section: resources, label: Resources}
+      - {section: labs, label: Labs, conditional_on_family: labs}
+  landing:
+    hero:
+      container_class: course-hero
+      show_title: true
+      tagline_source: course_intent
+      fact_row: [credits, delivery_mode, term]
+    sections:
+      - {section: what_you_will_learn, heading: "What you will learn", source: outcomes}
+      - {section: how_the_course_runs, heading: "How the course runs", source: syllabus_facts}
+      - {section: start_here, heading: "Start here", source: first_unit_link}
+      - {section: how_to_use_this_site, heading: "How to use this site", source: site_usage_note}
+  schedule_page:
+    enabled: true
+    heading: "Schedule"
+    source: units_and_calendar
+    logistics_note: "The LMS remains authoritative for section logistics and graded details."
+  resources_page:
+    enabled: true
+    heading: "Resources"
+    source: source_posture
+  footer:
+    text: "Draft course site. The LMS is authoritative for section logistics and graded details."
+  responsive:
+    mobile_navbar_collapse: true
+    breakpoints: [991px, 767px]
+    tables_scroll_on_small_screens: true
+  conditional_sections_rule: >
+    A section or navigation entry marked conditional_on_family appears ONLY when the resolved plan's
+    artifact_families actually carry that family. A course with no lab family gets no Labs navigation
+    section and no empty Labs scaffold, in the emitted _quarto.yml, the staged tree, and the rendered
+    site alike.
+
+checked_by: check:template_profile_structure
+note: >
+  Presentation shape only, materially applied: the Course Draft kernel materializes this record into the
+  emitted _quarto.yml, the staged repository-owned stylesheet, the landing page, the schedule and
+  resources pages, and the navigation — deterministically, so two runs from the same plan and bundle
+  produce identical bytes. It defers house-style authority to control:course_site_family_profile and the
+  render boundary to control:boundary_public_private_lms; it cannot widen the public render surface, and
+  it certifies no accessibility conformance and no release.

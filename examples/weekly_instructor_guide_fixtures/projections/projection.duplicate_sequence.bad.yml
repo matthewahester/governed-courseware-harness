@@ -1,0 +1,37 @@
+# BAD: duplicate sequences are not deterministic ordering.
+expect_error_contains: "unique and strictly increasing"
+schema_type: weekly_instructor_guide_assessment_projection
+projection_id: wigproj-bad-sequence
+course_label: STAT 20100
+term: Fall 2099
+week: 5
+status: available
+authority: synthetic_fixture_only
+produced_on: '2099-09-15'
+provenance:
+  produced_by: Robin Vale
+  method: declared_public_planning_metadata
+  source_scope: planning metadata declared for the synthetic course
+entries:
+- assessment_ref: wk05-a
+  public_label: Quiz 2
+  family: quiz
+  week: 5
+  sequence: 1
+  public_learning_targets:
+  - compare two groups
+  preparation_needs:
+  - review the page
+  resource_conditions:
+  - calculator allowed
+- assessment_ref: wk05-b
+  public_label: Exit ticket
+  family: exit_ticket
+  week: 5
+  sequence: 1
+  public_learning_targets:
+  - set up a comparison
+  preparation_needs:
+  - none beyond the page
+  resource_conditions:
+  - no outside resources

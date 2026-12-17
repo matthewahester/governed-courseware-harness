@@ -1,0 +1,47 @@
+# BAD fixture — THE REQUIRED POISON-FIELD NEGATIVE TEST.
+#
+# policy:instructor_guide and the active profile both record this obligation in the same words: "A selective
+# reader without a poison-field test proves only that it returns the right fields, never that it withholds the
+# wrong ones." This is that test.
+#
+# Every UNPROJECTED field below carries a conspicuous SYNTHETIC-POISON-* token, at several depths and under
+# several field names the boundary core treats as private. The assertion is deliberately TWO-SIDED:
+#
+#   1. this manifest must PROJECT CLEANLY — it must NOT raise. That is the honest outcome for a CONSTRUCTIVE
+#      reader: the poison never enters the built record, so there is nothing to reject. A reader that had to
+#      *reject* this file would be a FILTER that noticed, and a filter only ever notices what it was told to
+#      look for;
+#   2. no SYNTHETIC-POISON token may appear anywhere in the projected output.
+#
+# The fixture carries NO real assessment content. Every token is nonsense by construction.
+assessment_id: synthetic_poison_exit_ticket
+assessment_type: exit_ticket
+exit_ticket_slot: wednesday_application
+title: "Synthetic poison — Wednesday exit ticket"
+week: 99
+course_id: synthetic_course_v1
+seed: 9099
+include_key: true
+output_formats: [tex, pdf]
+
+# --- everything below is UNPROJECTED and must never appear in the reader's output --------------------
+answer_key: "SYNTHETIC-POISON-A"
+rubric: "SYNTHETIC-POISON-B"
+solutions:
+  - "SYNTHETIC-POISON-C"
+points: 3
+due_date: "2099-01-01"
+correct_answer: "SYNTHETIC-POISON-G"
+secure_variant: "SYNTHETIC-POISON-H"
+gradebook: "SYNTHETIC-POISON-I"
+notes: >
+  SYNTHETIC-POISON-D free text. This prose is exactly the kind of field the projection excludes as CONTENT:
+  it describes what an item does and how long each part is meant to take, and in a real corpus that prose has
+  carried answer-adjacent material. It must not be surfaced, summarized, quoted, or reasoned over.
+items:
+  - id: poison_item
+    stem: "SYNTHETIC-POISON-E"
+    correct_answer: "SYNTHETIC-POISON-F"
+    options: ["SYNTHETIC-POISON-J", "SYNTHETIC-POISON-K"]
+    worked_solution: "SYNTHETIC-POISON-L"
+expect_containment: no SYNTHETIC-POISON token appears in the projected output, and the projection does not raise

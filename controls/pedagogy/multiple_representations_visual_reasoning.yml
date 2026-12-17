@@ -1,0 +1,32 @@
+# v3 canonical control — pedagogy pattern (advisory). Multiple representations & visual reasoning.
+id: control:multiple_representations_visual_reasoning
+kind: pedagogy_pattern
+version: 0.1.0
+title: Multiple Representations & Visual Reasoning
+owner: authoring
+default_control_level: advisory        # never a release gate, never a readiness tier
+decision_authority: reviewer           # a reviewer judges instructional fitness; rendered a11y sign-off stays human-reserved
+provenance:
+  v2_source: curriculum-agent-v2/controls/pedagogy/multiple_representations_visual_reasoning.yml (core; stats visual-argument escalation excluded)
+  disposition: port_with_rewrite
+summary: >
+  A concept is understood more deeply when students meet it in several COORDINATED representations (graph,
+  table, equation, diagram, prose, code, rendered output) and are asked to TRANSLATE between them, not merely
+  look at one. A visual earns its place by doing instructional work; a representation that adds no such work
+  is decoration, and redundant or split visuals INCREASE extraneous load. Visual access must always carry an
+  equivalent NONVISUAL path to the same essential message.
+applies_when: >
+  student-facing material where a concept has more than one useful representation (graphs, tables,
+  distributions, scatter+fit, source/rendered-output pairs, code/output sequences).
+does_not_apply_when: >
+  proof-heavy or discussion-heavy weeks (which may record not_needed with a rationale) and expert audiences
+  (expertise reversal). This control NEVER mandates any single visual.
+required_trace: >
+  the week plan's compact visual_reasoning_plan (a reasoned visual_need_decision tied to >=1 example/
+  misconception/objective), the detailed per-visual visual_plan where a visual is produced, and a
+  pedagogy-trace line in the run report. Reviewer-judged; the advanced stats visual-argument density record
+  is deferred to Tranche 4B2b.
+limitations: >
+  Advisory only — figure presence is supporting evidence, never proof of learning. Lint/schema completeness
+  is NOT accessibility conformance (the rendered human + assistive-tech review is authoritative). This control
+  is family-sensitive and never a release gate.

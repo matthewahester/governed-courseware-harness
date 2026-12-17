@@ -1,0 +1,129 @@
+# v3 canonical template-profile record — a SYNTHETIC course-specific presentation identity.
+#
+# WHAT THIS IS. The course-specific half of a Course Draft's appearance (contract:presentation_identity):
+# the course mark, the responsive hero artwork, their alt text, the landing title treatment, the footer
+# attribution, and a human-facing style-reference label. The reusable visual shell — palette, typography,
+# navigation behaviour, footer structure — lives in the site_layout profile a plan selects and is shared by
+# every course in the family.
+#
+# A MADE-UP COURSE. "Example Course", "Example University" and the "Example Course Team" are invented, and
+# every address points at example.org. This record exists so the identity seam (opt-in selection, hash-pinned
+# staging, the mark and banner, the footer attribution, the intake wording) is exercised and documented with
+# artwork that belongs to no real course. It replaced the earlier Intro Statistics identity on 2026-12-12
+# (CURR-HARNESS-V1-AUDIT-FIX-001, decision D7b), when that record and its artwork left the public tree.
+#
+# WHY IT IS SEPARATE AND NEVER A DEFAULT. Selecting the family shell must never make an unrelated course
+# display another course's artwork. This record is therefore selected EXPLICITLY by one plan's
+# presentation_identity slot and is never resolved as a standing default. A plan that selects no identity
+# gets the same shell with a text hero, no navigation mark, and a footer attributing no holder.
+#
+# ASSETS ARE GENERATED, PINNED, AND STAGED FROM THIS REPOSITORY. The three files below were drawn on
+# 2026-12-12 by a deterministic generator script from simple original shapes and a block alphabet defined in
+# that script (no font file, image, or third-party artwork was read), and are pinned here by sha256. An
+# ordinary Course Draft run stages THESE bytes and never reaches outside this repository.
+id: template_profile:presentation_identity_example_course
+kind: template_profile
+template_kind: presentation_identity
+version: 0.1.0
+title: Example Course identity (bar-chart mark and course banner, synthetic)
+surface: public
+lifecycle: active
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-HARNESS-V1-AUDIT-FIX-001 (2026-12-12), decision D7b: the public tree carries a synthetic
+    course identity in place of a real course's artwork, so the identity seam keeps its regression coverage
+    (CD47-CD51 in validate_v3_course_draft, PR12 in validate_v3_course_draft_presentation) without any
+    real course's mark, banner, holder or address.
+# authority-safe: a template SHAPES artifacts; it may not override any control/boundary/release/correctness/source/security
+overrides_controls: false
+does_not_override:
+  - boundary
+  - release
+  - correctness
+  - source
+  - security
+
+presentation_identity:
+  identity_version: "0.1.0"
+
+  course_scope:
+    label: Example Course (a made-up introductory statistics course)
+    note: >
+      This identity carries synthetic artwork for a course that does not exist. It applies only to a plan
+      that selects it by name, so no other course can display this mark or banner by accident or by default.
+
+  # The human-facing appearance name shown in the pre-approval intake. No profile id, version, or digest
+  # ever reaches that surface.
+  style_reference:
+    label: Example University sample course site
+    url: https://example.org/example-course/
+
+  copyright_holder: Example Course Team
+  family_home:
+    label: Example University · example.org
+    url: https://example.org/
+
+  logo:
+    path: template_profiles/identity_assets/example_course/example-course-mark.png
+    staged_as: assets/identity/example-course-mark.png
+    sha256: fb399299e31bb784e7bce8d8e4137a0ebe98074ddf96c02a0ee42d494b83eaad
+    alt: Example Course mark, three rising bars on a navy disc
+
+  hero:
+    full:
+      path: template_profiles/identity_assets/example_course/example-course-hero-web.webp
+      staged_as: assets/identity/example-course-hero-web.webp
+      sha256: 2f9a07394269442c12e7a1b85bccabfef7667b58f2f8f752832eab22748d7f7d
+      width_px: 1400
+    responsive:
+      path: template_profiles/identity_assets/example_course/example-course-hero-web-800.webp
+      staged_as: assets/identity/example-course-hero-web-800.webp
+      sha256: 645ec337aeff78f32441cc8685e3a14d5c9b89aaf276258afd2aef4933736df6
+      width_px: 800
+    sizes: "(min-width: 1200px) 1100px, 92vw"
+    alt: >-
+      Wide banner for the Example Course, with the words EXAMPLE COURSE in white block letters on a navy band
+      above a teal bell-shaped curve, five amber bars rising from left to right, and a scatter of small navy
+      dots along a rising trend.
+
+  title_treatment:
+    style: hero_art_then_selectable_title
+    subtitle_source: course_intent
+    note: >
+      The course name is large lettering inside the hero art, so the page also carries a real, selectable
+      HTML heading immediately below the banner, with a muted one-line description under it. That heading is
+      what a screen reader, a copy/paste, and a search engine actually get.
+
+  asset_provenance:
+    source_repository: none
+    source_commit: none
+    copied_on: "2026-12-12"
+    read_scope: >
+      Nothing was read or copied. The three files were generated for this repository by a deterministic
+      script (Python 3.14.3 with Pillow 12.2.0, zlib-ng 1.3.1 and libwebp 1.6.0; PNG at compress level 9,
+      WebP lossless) from fixed shapes: a bell curve computed from the normal density, five bars, a seeded dot
+      scatter, and a 5x7 block alphabet defined in the script. copied_on records the day the generated files
+      were placed in this repository.
+    files:
+      - repo_path: template_profiles/identity_assets/example_course/example-course-mark.png
+        sha256: fb399299e31bb784e7bce8d8e4137a0ebe98074ddf96c02a0ee42d494b83eaad
+        bytes: 3005
+      - repo_path: template_profiles/identity_assets/example_course/example-course-hero-web.webp
+        sha256: 2f9a07394269442c12e7a1b85bccabfef7667b58f2f8f752832eab22748d7f7d
+        bytes: 2098
+      - repo_path: template_profiles/identity_assets/example_course/example-course-hero-web-800.webp
+        sha256: 645ec337aeff78f32441cc8685e3a14d5c9b89aaf276258afd2aef4933736df6
+        bytes: 1268
+
+checked_by: check:template_profile_structure
+note: >
+  Identity only. The kernel stages these exact bytes (hash-verified at staging), emits the mark as the
+  navigation logo with its alt text, and composes the landing banner as a responsive image with its alt
+  text followed by a selectable heading and subtitle. Selecting or changing this record changes the plan
+  digest, so it takes a fresh human approval.
+limitations: >
+  Names and pins synthetic artwork for a made-up course. Records alt text; certifies no accessibility
+  conformance. Nothing here authorizes publication, and nothing staged from it is release-ready.

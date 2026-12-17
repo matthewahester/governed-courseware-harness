@@ -1,0 +1,46 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape). v3-native.
+id: contract:polish_structural_observation
+kind: artifact_contract
+version: 0.1.0
+title: Polish structural observation (what a page IS)
+owner: polish
+target_surface: public
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  One artifact's observed structure, recorded by a Format and Course Consistency analyzer BEFORE any
+  profile is consulted. It answers "what is on this page" and nothing else. It is deliberately not a parser
+  dump: the analyzer understands the source syntax (Quarto/Markdown today) but the record expresses
+  semantic page structure, so a different page technology can produce the same shape.
+record_fields:
+  - observation_schema         # the contract this record claims (polish_structural_observation)
+  - observation_version
+  - artifact                   # path, profile_scope (the family the page was inspected under), variant_evidence
+  - front_matter_fields        # the front-matter KEY names present (names only — never absorbed content)
+  - title                      # yaml_title, markdown_h1_count, markdown_h1_labels, visible_title_sources
+  - headings                   # each: level, observed_label, normalized_label, anchor, order, line
+  - structural_roles           # the PROFILE-BOUND projection (see below) — evidence, not a verdict
+  - features                   # callout_classes, figure_count, table_count, code_block_count,
+                               #   internal_links, public_asset_refs, div_ids
+  - page_shape                 # opening_pattern, closing_pattern, maximum_heading_depth, heading_count
+structural_roles_note: >
+  `structural_roles` is the one field that is not profile-independent: it is the role BINDING produced by
+  the evaluator when this observation is read against a selected profile (which observed label matched
+  which declared semantic role, by which governed mode, at what confidence). It is recorded alongside the
+  observation as evidence and always carries the profile id it was bound under. Binding a label to a
+  declared role is not a judgement about correctness; deciding whether the resulting anatomy is acceptable
+  is the evaluation layer's job, and it is recorded separately.
+normalized_label_note: >
+  `normalized_label` is a deterministic, closed-rule normalization (drop a trailing attribute/anchor block;
+  NFKC; ampersand to "and"; every unicode dash to "-"; casefold; collapse whitespace; drop trailing
+  punctuation). It performs no stemming, no stop-word removal, and no distance computation, so two labels
+  that differ in wording stay different.
+invariants: >
+  An observation certifies NOTHING — not correctness, not pedagogical quality, not accessibility, not
+  source legality, not release readiness. It is produced read-only and the artifact is re-hashed afterwards
+  to prove it was not modified. It never carries private-marked paths or private item-content field names:
+  a public page observation binds by path, role, and status and does not absorb private material.
+limitations: >
+  Structure only. A page can be observed perfectly and still be wrong.

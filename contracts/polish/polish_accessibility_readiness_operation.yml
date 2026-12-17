@@ -1,0 +1,75 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape). v3-native.
+# The file-supplied spec for one bounded Accessibility Readiness inspection. A DISTINCT entry type from a
+# proof scenario and from an external write operation: it is proof-neutral (never carries a proof_id),
+# read-only toward the course by construction (no writable scope and no write-grant reference at all), and it
+# names an ACTIVE artifact accessibility profile rather than a repair. Structural twin of
+# contract:polish_format_consistency_operation; the profile field is the difference.
+id: contract:polish_accessibility_readiness_operation
+kind: artifact_contract
+version: 0.1.0
+title: Accessibility Readiness operation (read-only inspection spec)
+owner: polish
+target_surface: private        # the OPERATION's OUTPUT surface: findings/state under _state/ (run-model §5).
+                               # The pages it READS are PUBLIC (the selected profile's inspected surface) —
+                               # the two surfaces are DECOUPLED for this lane-less read-only inspection.
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  The file-supplied spec for one bounded, read-only, SOURCE-LEVEL Accessibility Readiness inspection of
+  existing PUBLIC Markdown/Quarto course pages against a selected, ACTIVE artifact accessibility profile
+  (template_kind: artifact_accessibility_profile) for a named WCAG technical target. It has no writable scope
+  and no write-authorization path at all, so preview / approve / apply fail closed on it. It prepares
+  EVIDENCE; it certifies nothing.
+entry_type: accessibility_readiness_operation
+record_fields:
+  - schema_type                 # polish_accessibility_readiness_operation
+  - entry_type                  # accessibility_readiness_operation
+  - operation_id
+  - human_authorization         # authorized_by (a named human), authorization_kind, authorization_ref, date, scope_statement
+  - artifact_root               # the course/artifact root; every scope path resolves inside it
+  - readable_scope              # glob patterns naming the PUBLIC Markdown/Quarto corpus to inspect
+  - excluded_paths              # patterns never opened (private dirs, keys, secure items, LMS material)
+  - operation                   # purpose, owner_lane (none — LANE-LESS), target_surface (private — OUTPUT), authorization_ceiling
+  - analyzers                   # the accessibility analyzers to run (this tranche: [source_accessibility])
+  - accessibility_profile       # the ACTIVE artifact_accessibility_profile id this inspection evaluates against
+  - resolver_selection_request  # the resolver request that pins the runbook/controls/profile at versions
+  - workspace_location
+  - permitted_checks
+  - inspection_depth            # normal | detailed | audit — how much observation evidence is retained
+authorization_kinds: [read_only_inspection]
+forbidden:
+  - a writable_scope, a write_authorization_ref, or write_authorized in any form — this entry type has NO
+    write path at all, so a spec edit can never convert an inspection into a writer
+  - a proof_id, or a resolver request naming a proof-gated pilot runbook
+  - a private_content_grant (an accessibility inspection reads PUBLIC pages only)
+  - an authorization_ceiling above `diagnose`
+  - an excluded_paths list that omits the private markers, or a readable_scope reaching a private path
+  - an artifact_root-escaping scope path
+  - a course_family_profile (this inspection names an artifact_accessibility_profile, not a page-anatomy profile)
+profile_requirement: >
+  accessibility_profile must resolve to an ACTIVE artifact_accessibility_profile (lifecycle: active with a
+  resolvable activation_decision_ref); a proposed profile is refused, so an unselected technical target can
+  never be treated as active. The profile's surface must equal the operation target_surface (public), and a
+  selection for template_kind artifact_accessibility_profile cannot resolve the page-anatomy kind.
+relationship_to_repair: >
+  Repairing something this inspection finds is a SEPARATE, separately-authorized owner-scoped operation
+  (contract:polish_external_operation plus a human-authored, preview-bound write authorization) under lane:
+  authoring, with its own preview, approval, apply, and recheck. The two are deliberately not the same record
+  and not the same run: a read-only inspection has no writer, and a repair has exactly one owner. A passing
+  automated recheck may close a narrow mechanical finding; it never advances the accessibility conformance
+  decision.
+invariants: >
+  Findings, questions, exceptions, and no-change evidence are written into the ordinary Polish workspace and
+  findings ledger (ledger_mode: inspection) — there is no parallel accessibility report object; readiness
+  evidence is ROUTED toward the release-side contract:accessibility_report, never a rival copy. Every
+  inspected artifact is re-hashed after inspection to prove it was not modified; the course working tree is
+  reported and never touched. The operation caps at ready_for_human_review and records
+  control:accessibility_rendered_review as prepared.
+checked_by: check:polish_workspace_structure
+limitations: >
+  Evidence, not certification. A source-level inspection prepares a human decision about a page's
+  accessibility readiness against a selected WCAG target; it certifies no accessibility conformance, no legal
+  applicability, no correctness, no source legality, and no release readiness. The rendered human +
+  assistive-technology conformance review remains human-reserved (control:accessibility_rendered_review).

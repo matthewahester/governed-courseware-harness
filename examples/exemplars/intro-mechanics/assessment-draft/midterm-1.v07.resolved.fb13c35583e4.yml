@@ -1,0 +1,123 @@
+schema_type: assessment_draft_plan
+plan_id: adp-syn-phys-1410-spring-2027-midterm-1
+kernel_version: 0.1.0
+course:
+  title: 'Introductory Physics I: Mechanics'
+  label: SYN-PHYS-1410
+  term: Spring 2027
+public_sources:
+- source_id: syllabus
+  title: Course syllabus (synthetic)
+  role: coverage_basis
+  access: local_file
+  path: syllabus.md
+  sha256: c81da52e31082fdcca34341032ac129be40fc0885bcb19abc210b0ba569b6be9
+  verification: byte_bound
+- source_id: notes-unit-01
+  title: 'Course notes, Unit 1: Motion in One and Two Dimensions (synthetic)'
+  role: coverage_basis
+  access: local_file
+  path: course-draft-bundle/content/notes/unit-01.qmd
+  sha256: 3d9613a4587d62742dd515317c2dbed895ba1b3f5efff42d0471d518abcc62d4
+  verification: byte_bound
+- source_id: notes-unit-02
+  title: 'Course notes, Unit 2: Forces and Newton''s Laws (synthetic)'
+  role: coverage_basis
+  access: local_file
+  path: course-draft-bundle/content/notes/unit-02.qmd
+  sha256: 12f87f26a9b9881aec4bfb9fb244296c91eb1da92dde8068c163ac919b2347de
+  verification: byte_bound
+assessment:
+  family: problem_set
+  title: Midterm 1
+  purpose: A 50-minute midterm over Parts I and II, motion in one and two dimensions and forces and Newton's
+    laws, as a student handout with no answers on it. It opens with a compact mechanics formula table
+    and includes one conceptual question that quotes a student who says heavier objects always fall faster.
+coverage:
+  units:
+  - 'Part I: Motion in one and two dimensions'
+  - 'Part II: Forces and Newton''s laws'
+  topics:
+  - Displacement, velocity and acceleration, and their graphs
+  - The constant-acceleration equations
+  - Free fall and why it does not depend on mass
+  - Projectile motion as independent horizontal and vertical motion
+  - Free-body diagrams and Newton's three laws
+  - Static and kinetic friction
+  - Tension and inclined planes
+  - Circular motion at constant speed
+  outcomes:
+  - Describe 1D and 2D motion using position, velocity and acceleration graphs and the constant-acceleration
+    equations (from course outcome 1).
+  - Draw clean free-body diagrams and apply Newton's three laws to blocks, ramps and friction problems
+    (from course outcome 2).
+expectations:
+  student_time_minutes: 50
+  item_count: 5
+  item_types:
+  - multi-part calculation
+  - free-body diagram drawn by the student
+  - short written explanation
+  - conceptual reasoning about a claim
+balance:
+  interpretation: moderate
+  computation: heavy
+  visual_reasoning: none
+  explanation: moderate
+  transfer: light
+allowed_resources:
+- Non-programmable scientific calculator
+- The formula table printed on the exam
+response:
+  medium: on_paper
+  response_space_policy: declared_only
+  location: separate_paper
+  location_resolution: standing_default
+  response_space_resolution: standing_default
+adjustments: []
+target_root: D:/gcs-exemplars-private/intro-mechanics/midterm-1
+ceiling:
+  draft_only: true
+  no_publication: true
+  no_lms: true
+  no_release: true
+  no_answer_material: true
+unresolved_assumptions:
+- Part II runs through Week 8, so a midterm over Parts I and II assumes it is given after Week 8; the
+  syllabus gives no midterm date and this plan sets none.
+- Students draw their own free-body diagrams on their paper; the exam itself prints no figure.
+unresolved_blockers: []
+visual_contract:
+  version: 0.2.0
+  contract_record: decisions/assessment_production/assessment_visual_stimulus_contract_v02_proposal.yml
+  contract_sha256: 2c39d5b2517417de6c46406a0c96820f65a276e66a515f581fd22e03c2b41a45
+  activation_record: decisions/assessment_production/assessment_visual_stimulus_contract_v02_activation.2026-08-19.yml
+  activation_sha256: ad0e9e3981dfbb4be0eea7e0dd63a016c768f1bb17b9537875bc5aa38e8c2d36
+document_structure:
+  profile: template_profile:assessment_document_anatomy_problem_set_v7
+  version: 0.7.0
+  resolution: standing_default
+  record_sha256: aca50b3b847520dac559846994ecfa9052ec825761721d39e4e789e062c6cb2f
+pdf_appearance:
+  profile: template_profile:assessment_pdf_style_course_handout_standard_tagged_v3
+  version: 0.3.0
+  resolution: standing_default
+  record_sha256: 7499f678791372442f9e86be5aa638ea2a7641cec4a7aeac2be64e0c8e3466ed
+structure_description: 'a homework-style problem set: a Name and Date line, one short instructions paragraph,
+  and numbered questions with lettered parts, set close together for work on separate paper; a stem stays
+  with its table or figure, and each part stays whole. Its wording is measured: a setup over 120 words,
+  a part over 70 words, or a part with more than 4 tasks is refused, and the other limits only warn'
+appearance_description: 'a restrained black-and-white course handout: twelve-point Times type on US Letter
+  paper with one-inch margins, a centered three-line title naming the course, assessment, and term, a
+  clean Name and Date line where used, a short bold Instructions heading, plainly numbered questions,
+  well-spaced tables and mathematics, a centered page number, and document structure for reading software'
+spacing_description: compact spacing between questions, so the whole set reads as few pages rather than
+  a stack of blank working areas, at the cost of a gap at the foot of a page wherever a question's stem
+  and display moved to the next one
+resolution:
+  standing_defaults_source: decisions/assessment_production/assessment_draft_default_epoch.2026-12-09.yml
+  decision_record_sha256: 1bce037a492ed1ae3a048d8e277ae2087d686eb682dfb6d43c719070485168ea
+  family_pairing: standing_default
+  appearance_selection: standing_default
+  note: standing defaults are versioned; this plan re-measures the exact epoch record it resolved from,
+    so repointing the selector can never invalidate this approval

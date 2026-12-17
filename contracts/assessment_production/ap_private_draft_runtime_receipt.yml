@@ -1,0 +1,46 @@
+# v3-native private runtime evidence; no hidden authority is carried by this record.
+id: contract:ap_private_draft_runtime_receipt
+kind: artifact_contract
+version: 0.1.0
+title: Private Assessment Draft Runtime Receipt
+owner: assessment_production
+target_surface: private
+provenance:
+  v3_native: true
+  disposition: v3_native
+summary: >
+  The machine-readable result of one bounded private-draft execution: package path, produced and held
+  inventory, declared private reads, resolver identity and persisted resolver/report artifacts, artifact digest,
+  and explicitly deferred verticals. For a private-read package, its grant reference and root binding are
+  linkage evidence only: the package cannot authenticate its own read authority. It carries no key, answer,
+  solution, rubric, score, security, delivery, LMS, or release authority.
+required_fields:
+  - package_root
+  - package_id
+  - produced
+  - held
+  - private_reads
+  - resolved_runbook
+  - selected_control_set_ref       # selected_control_set.yml in the private package
+  - resolved_run_plan_ref          # resolved_run_plan.yml in the private package
+  - artifact_set_digest
+  - checks                         # run-resolution, run-report, and focused staged-package checks before commit
+  - deferred_verticals
+conditional_fields:
+  private_root_identity and private_root_fingerprint: required when private_reads is non-empty; must agree with plan/package evidence
+standalone_validation_rules: >
+  When private_reads is non-empty, standalone check:ap_private_draft_runtime validation must receive a
+  caller-supplied, out-of-package trusted named private-content access-grant record and the declared private
+  root. The checker compares package evidence to that supplied grant/root; it must not accept a package,
+  receipt, plan, or access_grant_ref as self-authentication and it does not inspect private content.
+package_evidence:
+  - selected_control_set.yml
+  - resolved_run_plan.yml
+  - run_report.md                  # six-section report; evidence, never a human decision
+checked_by: check:ap_private_draft_runtime
+limitations: >
+  Receipt evidence is not a correctness, accessibility, source-rights, security, acceptance, or release
+  determination. Those decisions remain separately gated and human-reserved. The local request/grant fields
+  are explicit runtime inputs, not a substitute for the separate human decision or named access grant itself.
+  The package target is locally confined and marker-checked, not independently certified as a private business
+  classification by its neutral directory name.

@@ -1,0 +1,13 @@
+# SYNTHETIC drift set — a passed_by_human release decision lacking an unmistakable non-production designation
+# (a synthetic passed_by_human fixture must be unmistakably non-production). Expected: >=1 drift.
+schema_type: reconcile_set
+fixture_kind: drift
+expect_error_contains: "non-production designation"
+qa:
+  human_reserved_gate_status: [{gate: release, status: passed_by_human}]
+  release_recommendation: {is_release: false}
+checklist:
+  required_gates: [{gate: release, automated_status: not_applicable, human_reserved_status: passed_by_human}]
+  final_release_decision: {status: passed_by_human, set_by: human_reserved, human_decision_trace_ref: "human_decision_trace#d1"}
+human_decision_trace:
+  decisions: [{decision_id: d1, decision_type: release, status: passed_by_human, decision_maker: "SYNTHETIC reviewer", scope: "syn", date: "2026-07-16"}]

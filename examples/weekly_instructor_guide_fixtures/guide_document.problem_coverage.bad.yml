@@ -1,0 +1,861 @@
+# SYNTHETIC BAD guide-document fixture - ONE declared defect over the clean
+# product-reconciled document; expect_error_contains names WHICH defect it proves.
+schema_type: weekly_instructor_guide_document
+guide_id: wig-stat20100-f2099-week05
+plan_ref: PATCHED-AT-RUN-TIME
+plan_digest: PATCHED-AT-RUN-TIME
+course:
+  label: STAT 20100
+  title: Foundations of Statistical Reasoning
+  term: Fall 2099
+  offering: '02'
+week:
+  number: 5
+  theme: Comparing two groups
+meeting_scopes:
+- scope_id: monday
+  label: Monday
+  order_index: 1
+- scope_id: wednesday
+  label: Wednesday
+  order_index: 2
+- scope_id: friday
+  label: Friday
+  order_index: 3
+dropped_meetings: []
+assessment_refs:
+- wk05-exit-ticket-1
+- wk05-quiz-1
+open_questions:
+- question_id: q-class-time
+  control_ref: class_time_stance
+  question: Should class time re-narrate the page this week, or work past it?
+  status: open
+- question_id: q-focus-monday
+  control_ref: meeting_emphasis
+  meeting_scope: monday
+  question: What is the one move Monday must land?
+  status: open
+- question_id: q-focus-wednesday
+  control_ref: meeting_emphasis
+  meeting_scope: wednesday
+  question: What is the one move Wednesday must land?
+  status: open
+- question_id: q-focus-friday
+  control_ref: meeting_emphasis
+  meeting_scope: friday
+  question: What is the one move Friday must land?
+  status: open
+- question_id: q-scope-monday
+  control_ref: scope_boundary
+  meeting_scope: monday
+  question: Where should Monday deliberately stop?
+  status: open
+- question_id: q-scope-wednesday
+  control_ref: scope_boundary
+  meeting_scope: wednesday
+  question: Where should Wednesday deliberately stop?
+  status: open
+- question_id: q-scope-friday
+  control_ref: scope_boundary
+  meeting_scope: friday
+  question: Where should Friday deliberately stop?
+  status: open
+roles:
+- role_id: week_identity
+  scope: guide
+  status: satisfied
+  claims:
+  - claim_id: wk-meetings
+    register: derived
+    presentation: body
+    source_ref: schedule
+    text: This week meets three times, each in the same morning block the calendar declares.
+  - claim_id: wk-materials
+    register: derived
+    presentation: body
+    source_ref: syllabus:materials-open
+    text: All course materials are provided at no cost.
+- role_id: learning_goals
+  scope: guide
+  status: satisfied
+  claims:
+  - claim_id: lg-display
+    register: derived
+    presentation: body
+    source_ref: public_course:public_course/week05-comparing-groups.md
+    text: Choose and defend a display for a two-group comparison.
+  - claim_id: lg-language
+    register: derived
+    presentation: body
+    source_ref: public_course:public_course/week05-comparing-groups.md
+    text: Describe a difference in context without overclaiming.
+- role_id: week_arc
+  scope: guide
+  status: satisfied
+  claims:
+  - claim_id: arc-open
+    register: selected
+    presentation: body
+    decision_ref: term-interaction
+    text: Plan for a quiet room; structure tasks around individual work first.
+  - claim_id: arc-goal
+    register: derived
+    presentation: body
+    source_ref: public_course:public_course/week05-comparing-groups.md
+    text: The page asks for honest, non-technical language about a difference in context.
+  - claim_id: arc-shape
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    text: Let Monday fix the setup rules, Wednesday price the summaries, and Friday spend both on one
+      overreaching caption.
+- role_id: shared_example
+  scope: guide
+  status: satisfied
+  claims:
+  - claim_id: sx-gardens
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    text: All week, one invented pair of gardens - four squash weights per garden, made up for the board
+      and nothing else - so every display and every summary reads the same eight numbers.
+- role_id: teaching_principles
+  scope: guide
+  status: satisfied
+  claims:
+  - claim_id: tp-doing
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    stands_beside_question: q-class-time
+    text: The page carries the explanation; class time can work past it rather than repeat it.
+  - claim_id: tp-silent
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    text: Expect silence to be ordinary; a written prompt beats a waiting question.
+- role_id: assessment_overview
+  scope: guide
+  status: satisfied
+  claims:
+  - claim_id: ao-ticket
+    register: derived
+    presentation: body
+    source_ref: projection:wk05-exit-ticket-1
+    text: An exit ticket is planned early in the week; it needs nothing beyond the page.
+  - claim_id: ao-quiz
+    register: derived
+    presentation: body
+    source_ref: projection:wk05-quiz-1
+    text: Quiz 2 is planned late in the week; a calculator is allowed and the comparing-groups page is
+      the preparation.
+  - claim_id: ao-weight
+    register: common
+    presentation: record_only
+    source_ref: syllabus:weights-quizzes
+    text: Quizzes together carry twenty percent of the course, as the syllabus commits.
+- role_id: accessibility_preparation
+  scope: guide
+  status: satisfied
+  claims:
+  - claim_id: acc-print
+    register: selected
+    presentation: body
+    decision_ref: term-access-prep
+    text: Bring large-print copies of any handout and read every display aloud when it first appears.
+- role_id: provenance_and_limits
+  scope: guide
+  status: satisfied
+  claims:
+  - claim_id: pl-footer
+    register: derived
+    presentation: body
+    source_ref: profile
+    text: An instructor review copy of private planning material for this course offering. Drafted suggestions
+      and worked numbers are unreviewed and no review event occurs before this document reaches you, so
+      check them before teaching. Pedagogy, pacing, examples, accessibility provisions, and any use with
+      anyone remain the instructor's decisions.
+- role_id: meeting_focus
+  scope: monday
+  status: satisfied
+  claims:
+  - claim_id: mf-mon
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    stands_beside_question: q-focus-monday
+    text: A comparison starts with both groups on the same scale, or it is not yet a comparison.
+- role_id: meeting_opening
+  scope: monday
+  status: satisfied
+  claims:
+  - claim_id: mo-mon
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    text: Put the two-garden table up first and ask what one dot will mean before any plot exists.
+- role_id: meeting_visual
+  scope: monday
+  status: satisfied
+  claims:
+  - claim_id: mv-mon
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    text: The eight weights, tagged so the marked row and the marked cell can be pointed at rather than
+      described.
+- role_id: meeting_prompts
+  scope: monday
+  status: satisfied
+  claims:
+  - claim_id: mp-mon-1
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    text: What does one dot stand for here? Silent write, one sentence.
+  - claim_id: mp-mon-2
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    text: Which garden's spread would you describe first, and why that one?
+- role_id: meeting_flow
+  scope: monday
+  status: satisfied
+  claims:
+  - claim_id: fl-mon
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    text: Setup rules off the page, then the garden table, then the prompts, then the anchor at the board,
+      then the closing check.
+- role_id: meeting_anchor_example
+  scope: monday
+  status: satisfied
+  claims:
+  - claim_id: ma-mon
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    mathematical: true
+    unverified: true
+    text: Garden A sums to 24 across four squash, so its mean is 6 pounds; Garden B sums to 20, so its
+      mean is 5 - one pound apart, while the ranges overlap almost everywhere.
+- role_id: meeting_misconception
+  scope: monday
+  status: satisfied
+  claims:
+  - claim_id: mc-mon
+    register: derived
+    presentation: body
+    source_ref: public_course:public_course/week05-comparing-groups.md
+    text: The most common setup error is comparing a count in one group with a proportion in the other.
+- role_id: meeting_quiet_room
+  scope: monday
+  status: satisfied
+  claims:
+  - claim_id: qr-mon-sel
+    register: selected
+    presentation: body
+    decision_ref: term-interaction
+    text: Plan for a quiet room; structure tasks around individual work first.
+  - claim_id: qr-mon
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    text: Run X1 - five one-line displays, five written sentences, nobody speaking.
+- role_id: meeting_scope_line
+  scope: monday
+  status: satisfied
+  claims:
+  - claim_id: sc-mon
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    stands_beside_question: q-scope-monday
+    text: Setup rules and reading one dot are in; summaries and any difference-versus-spread talk can
+      wait a day.
+- role_id: meeting_assessment_reference
+  scope: monday
+  status: satisfied
+  claims:
+  - claim_id: mar-mon
+    register: derived
+    presentation: body
+    source_ref: projection:wk05-exit-ticket-1
+    text: The planned exit ticket touches this meeting; it needs nothing beyond the page.
+- role_id: meeting_closing_check
+  scope: monday
+  status: satisfied
+  claims:
+  - claim_id: cc-mon
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    text: Name what one dot is, and say the one setup rule you would refuse to break.
+- role_id: meeting_notes_space
+  scope: monday
+  status: satisfied
+  claims:
+  - claim_id: nt-mon
+    register: derived
+    presentation: record_only
+    source_ref: profile
+    text: The rendered writable lines are unnamed blank space belonging to whoever holds the paper; nothing
+      else is asserted.
+- role_id: meeting_focus
+  scope: wednesday
+  status: satisfied
+  claims:
+  - claim_id: mf-wed
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    stands_beside_question: q-focus-wednesday
+    text: The display you choose decides what a reader can see, and every choice hides something.
+- role_id: meeting_visual
+  scope: wednesday
+  status: satisfied
+  claims:
+  - claim_id: mv-wed
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    text: The display chooser as four cards, one blind spot each, adapted from the page's own table.
+- role_id: meeting_prompts
+  scope: wednesday
+  status: satisfied
+  claims:
+  - claim_id: mp-wed-1
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    text: Which display would you pick for seven cases per group, and what does it hide?
+  - claim_id: mp-wed-2
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    text: Two groups, same middle - what would make you call the stories different anyway?
+- role_id: meeting_flow
+  scope: wednesday
+  status: satisfied
+  claims:
+  - claim_id: fl-wed
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    text: Recover Monday with one prompt, then the chooser cards, then the same-middle lists at the board,
+      then the closing check.
+- role_id: meeting_anchor_example
+  scope: wednesday
+  status: satisfied
+  claims:
+  - claim_id: ma-wed
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    mathematical: true
+    unverified: true
+    text: Two reading clubs both sum to 48 finishing counts across four readers, so both means are 12
+      - and every Club A reader sits within one book of that middle while no Club B reader is within two.
+- role_id: meeting_misconception
+  scope: wednesday
+  status: satisfied
+  claims:
+  - claim_id: mc-wed-sel
+    register: selected
+    presentation: body
+    decision_ref: wk05-confusion
+    text: Expect the middles-versus-individuals confusion; fix it by re-reading one dot before any comparison.
+  - claim_id: mc-wed
+    register: derived
+    presentation: body
+    source_ref: public_course:public_course/week05-comparing-groups.md
+    text: Treating overlap as proof of no difference is on the page's own mistakes list.
+- role_id: meeting_quiet_room
+  scope: wednesday
+  status: satisfied
+  claims:
+  - claim_id: qr-wed
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    text: Run W1 - same middle, different stories; it runs on paper with no discussion needed.
+- role_id: meeting_scope_line
+  scope: wednesday
+  status: satisfied
+  claims:
+  - claim_id: sc-wed
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    stands_beside_question: q-scope-wednesday
+    text: Displays and middles are in; anything that sounds like a formal test of the difference is out
+      all week.
+- role_id: meeting_closing_check
+  scope: wednesday
+  status: satisfied
+  claims:
+  - claim_id: cc-wed
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    text: Pick a display for a fresh pair of groups and name the one thing it hides.
+- role_id: meeting_notes_space
+  scope: wednesday
+  status: satisfied
+  claims:
+  - claim_id: nt-wed
+    register: derived
+    presentation: record_only
+    source_ref: profile
+    text: The rendered writable lines are unnamed blank space belonging to whoever holds the paper; nothing
+      else is asserted.
+- role_id: meeting_focus
+  scope: friday
+  status: satisfied
+  claims:
+  - claim_id: mf-fri
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    stands_beside_question: q-focus-friday
+    text: An overreaching caption gets rewritten into the strongest sentence the observations can actually
+      carry.
+- role_id: meeting_visual
+  scope: friday
+  status: satisfied
+  claims:
+  - claim_id: mv-fri
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    text: The two club tracks on one axis, middles marked, so same-middle-different-spread is seen before
+      it is said.
+- role_id: meeting_prompts
+  scope: friday
+  status: satisfied
+  claims:
+  - claim_id: mp-fri-1
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    text: Underline the words in the caption that do the crossing from what was seen to what is claimed.
+  - claim_id: mp-fri-2
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    text: Rewrite the caption once fixing only the verb, once fixing only the reach - which repair changes
+      more?
+- role_id: meeting_flow
+  scope: friday
+  status: satisfied
+  claims:
+  - claim_id: fl-fri
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    text: The ladder one rung at a time with silent writing before each reveal, then the rewrite, then
+      the closing check.
+- role_id: meeting_anchor_example
+  scope: friday
+  status: satisfied
+  claims:
+  - claim_id: ma-fri
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    mathematical: true
+    unverified: true
+    text: Among the plantings, 18 of 24 raised-bed plantings thrived against 12 of 20 ground plantings
+      - three quarters against three fifths - and one garden in one season cannot say the beds did the
+      work.
+- role_id: meeting_misconception
+  scope: friday
+  status: satisfied
+  claims:
+  - claim_id: mc-fri
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    text: Expect the leap from a described difference to a defended cause; the fix is asking what else
+      differed between the groups.
+- role_id: meeting_quiet_room
+  scope: friday
+  status: satisfied
+  claims:
+  - claim_id: qr-fri
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    text: Run F2 - three sentences about the trail counter, labeled in silence in four minutes.
+- role_id: meeting_scope_line
+  scope: friday
+  status: satisfied
+  claims:
+  - claim_id: sc-fri
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    stands_beside_question: q-scope-friday
+    text: Honest language and the ladder are in; naming formal designs or uncertainty machinery is next
+      week's material.
+- role_id: meeting_assessment_reference
+  scope: friday
+  status: satisfied
+  claims:
+  - claim_id: mar-fri
+    register: derived
+    presentation: body
+    source_ref: projection:wk05-quiz-1
+    text: Quiz 2 touches this meeting; a calculator is allowed and the page is the preparation.
+- role_id: meeting_closing_check
+  scope: friday
+  status: satisfied
+  claims:
+  - claim_id: cc-fri
+    register: guide_suggestion
+    presentation: body
+    drafted: true
+    text: Hand the room one fresh caption and ask for the strongest sentence its numbers can carry.
+- role_id: meeting_notes_space
+  scope: friday
+  status: satisfied
+  claims:
+  - claim_id: nt-fri
+    register: derived
+    presentation: record_only
+    source_ref: profile
+    text: The rendered writable lines are unnamed blank space belonging to whoever holds the paper; nothing
+      else is asserted.
+visuals:
+- visual_id: v-arc
+  primitive: ordered_card_flow
+  placement:
+    scope: guide
+    role_id: week_arc
+  description: three cards naming each meeting's role and driving question, joined by arrows, over one
+    habit strip
+  payload:
+    cards:
+    - title: Monday
+      subtitle: Setup
+      question: What makes a comparison fair?
+      note: Same scale, same summary, overlap first.
+    - title: Wednesday
+      subtitle: Displays
+      question: What does the summary hide?
+      note: Chooser cards and the same-middle lists.
+    - title: Friday
+      subtitle: Language
+      question: What can these numbers carry?
+      note: The caption ladder and the rewrite.
+    strip: 'The week''s habit: read the overlap before the difference.'
+- visual_id: v-gardens
+  primitive: semantic_table
+  placement:
+    scope: monday
+    role_id: meeting_visual
+  description: the eight invented squash weights with a tagged case row and a marked value cell, keyed
+    in words
+  payload:
+    header:
+    - Garden
+    - First
+    - Second
+    - Third
+    - Fourth
+    rows:
+    - - A
+      - '4'
+      - '6'
+      - '6'
+      - '8'
+    - - B
+      - '2'
+      - '3'
+      - '5'
+      - '10'
+    row_tags:
+    - row_index: 1
+      tag: CASE
+    cell_marks:
+    - row: 1
+      col: 4
+      mark_label: VALUE
+    legend:
+    - 'CASE - the tagged row: one garden''s four weights.'
+    - 'VALUE - the outlined cell: where one garden and one squash meet.'
+- visual_id: v-displays
+  primitive: card_grid
+  placement:
+    scope: wednesday
+    role_id: meeting_visual
+  description: four display-choice cards, each naming what the display is good for and the one thing it
+    hides
+  adaptation:
+    source_concept: the public week page's display table
+    preserved_information: each display's strength and its blind spot, kept word-for-word in spirit
+  payload:
+    cards:
+    - eyebrow: SMALL GROUPS
+      title: Dot plots
+      line1: Every case stays visible.
+      line2: Crowds badly at scale.
+    - eyebrow: MIDDLES
+      title: Side-by-side boxplots
+      line1: Middles and spread at a glance.
+      line2: Hides gaps and clusters.
+    - eyebrow: SHAPE
+      title: Overlaid histograms
+      line1: Shape and overlap.
+      line2: Bin choices change the look.
+    - eyebrow: COUNTS
+      title: Paired bar charts
+      line1: Category counts side by side.
+      line2: Invites count-versus-proportion slips.
+- visual_id: v-spread
+  primitive: comparison_plot
+  placement:
+    scope: friday
+    role_id: meeting_visual
+  description: two labelled tracks of finishing counts on one axis with the shared middle marked, values
+    printed beneath
+  payload:
+    axis:
+      min: 0
+      max: 24
+      ticks:
+      - 0
+      - 6
+      - 12
+      - 18
+      - 24
+    marker:
+      label: middle 12
+      value: 12
+    tracks:
+    - name: Club A
+      values:
+      - 11
+      - 12
+      - 12
+      - 13
+      note: everyone within one book of the middle
+    - name: Club B
+      values:
+      - 2
+      - 9
+      - 15
+      - 22
+      note: nobody within two books of it
+- visual_id: v-ladder
+  primitive: reasoning_ladder
+  placement:
+    scope: friday
+    role_id: meeting_anchor_example
+  description: the caption autopsy as four rungs, from the claim as read to the sentence the observations
+    support
+  payload:
+    rungs:
+    - step_label: 1 - THE CAPTION AS READ
+      text: '"Raised beds outperform ground plots."'
+      note: The verb is doing the work.
+    - step_label: 2 - WHAT WAS OBSERVED
+      text: One garden, one season, thriving counted per planting.
+      note: No assignment, no second season.
+    - step_label: 3 - THE COMPARISON MADE
+      text: 18 of 24 against 12 of 20 - three quarters against three fifths.
+      note: The arithmetic holds.
+    - step_label: 4 - WHAT IT CAN CARRY
+      text: Among these plantings the raised beds thrived more often; whether the beds did the work is
+        out of reach.
+      note: This is the sentence to defend.
+extra_problems:
+- problem_id: m1
+  order_index: 1
+  title: One question, two displays
+  kind: numerical
+  posture: standard; numbers small enough for the board
+  applicability:
+    status: meeting
+    scope_ids:
+    - monday
+  use_case: right after the fair-setup rules, as the parallel problem with numbers on it
+  prompt: 'Two community gardens each weighed four squash at harvest, in pounds. Garden A recorded 4,
+    6, 6, and 8; Garden B recorded 2, 3, 5, and 10. Draw side-by-side dot plots on one shared scale, then
+    compute each garden''s mean weight and describe the overlap before describing any difference.
+
+    '
+  answer_cue: 'Garden A sums to 24, so its mean is 6 pounds; Garden B sums to 20, so its mean is 5. The
+    middles sit one pound apart while the spreads differ far more - A runs 4 to 8 and B runs 2 to 10 -
+    and the two ranges overlap almost everywhere, which is the sentence worth saying first.
+
+    '
+  wrong_turn: 'Drawing the two plots on different scales, which manufactures a difference before any number
+    is read. Also comparing A''s mean against B''s largest value instead of B''s mean.
+
+    '
+  follow_up: 'Swap one squash between the gardens so the two means become equal. Which swap works, and
+    what happens to the spreads when it does?
+
+    '
+  origin: Authored for this guide. Not an assessment item, and not derived from one.
+  arithmetic_evidence:
+  - expression: (4+6+6+8)/4
+    equals: 6
+  - expression: (2+3+5+10)/4
+    equals: 5
+- problem_id: w1
+  order_index: 3
+  title: Same middle, different stories
+  kind: numerical
+  posture: standard; runs on paper with no discussion needed
+  applicability:
+    status: meeting
+    scope_ids:
+    - wednesday
+  use_case: as the parallel to the same-mean displays, or the day's quiet-room fallback
+  prompt: 'Two reading clubs each logged four finishing counts for the season. Club A logged 11, 12, 12,
+    and 13 books; Club B logged 2, 9, 15, and 22. Compute each club''s mean, then write two sentences:
+    one thing the identical means honestly summarize, and one thing they hide.
+
+    '
+  answer_cue: 'Both lists sum to 48, so both means are 12 books. The means summarize the season totals
+    fairly; they hide that every Club A reader sits within one book of the middle while no Club B reader
+    is within two of it - the clubs read nothing alike.
+
+    '
+  wrong_turn: 'Concluding the clubs are "the same" because the means match, or reaching for a spread word
+    without pointing at the values that carry it.
+
+    '
+  follow_up: 'Which single logged value could you change to make the means differ by exactly one book,
+    and does the story about spread change with it?
+
+    '
+  origin: Authored for this guide. Not an assessment item, and not derived from one.
+  arithmetic_evidence:
+  - expression: (11+12+12+13)/4
+    equals: 12
+  - expression: (2+9+15+22)/4
+    equals: 12
+- problem_id: w2
+  order_index: 4
+  title: Choose the display and defend it
+  kind: verbal
+  posture: standard; asks for reasons rather than pictures
+  applicability:
+    status: meeting
+    scope_ids:
+    - wednesday
+  use_case: when the display table needs a second pass in fresh contexts
+  prompt: 'For each scenario, name the display you would choose for a two-group comparison and give one
+    reason and one thing your choice hides. (a) Seven seedlings per tray, two trays. (b) Two hundred commute
+    distances per neighborhood, two neighborhoods. (c) Two groups whose values cluster at two separate
+    humps.
+
+    '
+  answer_cue: '(a) Dot plots - small groups show every case, though crowding would ruin them at scale.
+    (b) Side-by-side boxplots - middles and spread stay readable at two hundred cases, though gaps and
+    clusters vanish. (c) Overlaid histograms - shape is the story, though bin choices change the look
+    and deserve saying aloud.
+
+    '
+  wrong_turn: 'Choosing one favorite display for all three, which answers a style question instead of
+    the question asked.
+
+    '
+  origin: Authored for this guide. Not an assessment item, and not derived from one.
+- problem_id: f1
+  order_index: 5
+  title: The overreaching caption
+  kind: mixed
+  posture: the hardest here; a forward-edge claim-reading exercise
+  applicability:
+    status: meeting
+    scope_ids:
+    - friday
+  use_case: for a room that took the honest-language work well and wants the hard case
+  prompt: 'A poster caption reads, "Raised beds outperform ground plots." Behind it: one season, one garden,
+    18 of the 24 raised-bed plantings thrived, and 12 of the 20 ground plantings did. Check the proportions,
+    then rewrite the caption into the strongest sentence these plantings can actually carry.
+
+    '
+  answer_cue: 'The proportions are 0.75 for raised beds against 0.6 for ground - the arithmetic holds,
+    so the failure is the verb. Something like: among these plantings, three quarters of the raised-bed
+    group thrived against three fifths of the ground group; one garden and one season cannot say whether
+    the beds did the work.
+
+    '
+  wrong_turn: 'Attacking the arithmetic, which is sound, instead of the leap from what was observed to
+    what is asserted. Also reporting the gap without either proportion.
+
+    '
+  follow_up: 'Which single extra fact about how plantings were assigned to beds would most change the
+    weight the caption can bear?
+
+    '
+  origin: Authored for this guide. Not an assessment item, and not derived from one.
+  arithmetic_evidence:
+  - expression: 18/24
+    equals: 0.75
+  - expression: 12/20
+    equals: 0.6
+- problem_id: f2
+  order_index: 6
+  title: Three sentences about the trail counter
+  kind: verbal
+  posture: fast; produces written evidence from everyone at once
+  applicability:
+    status: meeting
+    scope_ids:
+    - friday
+  use_case: the day's paper fallback, or the closing silent write
+  prompt: 'A trail counter logged an average of 60 crossings per morning over thirty spring mornings.
+    Label each sentence as a description, a generalization, or a causal claim, and underline the exact
+    words that do the crossing. (1) These thirty mornings averaged 60 crossings. (2) About 60 people use
+    this trail on a typical morning. (3) The new signage brought walkers to the trail.
+
+    '
+  answer_cue: '(1) stays with the logged mornings - a description. (2) crosses twice: "typical morning"
+    leaves the observed mornings, and "people" is not what a counter counts - one walker out and back
+    is two crossings. (3) is causal; "brought" asserts the signage produced the walkers, with no comparison
+    anywhere in sight.
+
+    '
+  wrong_turn: 'Catching the generalization in the second sentence and missing that the unit changed from
+    crossings to people.
+
+    '
+  origin: Authored for this guide. Not an assessment item, and not derived from one.
+- problem_id: x1
+  order_index: 7
+  title: Say what one dot is
+  kind: verbal
+  posture: the cheapest repetition here; any dead room
+  applicability:
+    status: flexible
+    scope_ids: []
+  use_case: any meeting, especially to recover the week's earlier moves in three minutes
+  prompt: 'For each display described below, write one sentence saying what a single dot stands for. (1)
+    A dot plot of squash weights from two gardens. (2) A dot plot of finishing counts from two reading
+    clubs. (3) A dot plot of morning crossing totals from one trail.
+
+    '
+  answer_cue: 'One squash, one reader''s season count, one morning''s total. The third catches the most
+    readers: the case is a morning, not a walker.
+
+    '
+  wrong_turn: 'Naming the actor instead of the thing recorded - the garden, the club, the trail - which
+    the third item is built to expose.
+
+    '
+  origin: Authored for this guide. Not an assessment item, and not derived from one.
+provenance_and_limits: 'An instructor review copy of private planning material for this course offering.
+  Drafted suggestions and worked numbers are unreviewed and no review event occurs before this document
+  reaches you, so check them before teaching. Pedagogy, pacing, examples, accessibility provisions, and
+  any use with anyone remain the instructor''s decisions.
+
+  '
+expect_error_contains: reserve floor

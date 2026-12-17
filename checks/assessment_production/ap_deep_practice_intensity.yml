@@ -1,0 +1,34 @@
+id: check:ap_deep_practice_intensity
+kind: check
+version: 0.1.0
+title: AP per-artifact deep-practice intensity (floor + record honesty)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/assessment_production/ap_deep_practice_intensity.yml
+executable: scripts/check_ap_deep_practice_intensity.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/shared/ap_deep_practice_intensity.yml + scripts/check_ap_deep_practice_intensity.py
+  disposition: port_with_rewrite
+summary: >
+  Read-only reconciliation of each deep-practice member's deep_practice_intensity record (on
+  contract:assessment_production_card) against a small course-agnostic by-role floor + the machine-recomputed
+  authored question/code-task counts (on contract:ap_production_plan), so a CLAIMED intensity has observable
+  backing. DECLARED FACTS only. Composes with check:ap_assessment_ecology; changes no ecology count or floor.
+severity_model:
+  mode_signal: deep_practice_intensity.mode   # full_course | unit | intentionally_light ; absent = legacy
+  block:                                       # ERROR
+    - full_course: a missing per-artifact record; a by-role floor shortfall (production_mode/task_count/signals)
+    - INTEGRITY (any mode): missing/unknown production_mode; unknown role signal; bad intensity_review value; missing task count; count != distinct refs; authors_code with no code signal or no machine-recomputed code count; builds_file with no generated_artifact; interpretation_only for a lab/project; a non-counted member carrying a record; a present-but-mode-less block; a generic intensity_waiver rationale; intentionally_light with a rationale < 15 chars
+  warn:                                        # unit mode; the checked-without-notes shortfall; the legacy full_course-no-intensity case (WARN default, --strict ERROR)
+    - the same floor shortfalls, advisory
+  skip:
+    - legacy (no block, no record) unless the package's ecology mode is full_course; intentionally_light (floors/missing-record; a present record's honesty still runs)
+  never_automated:
+    - whether a declared mode/count/floor is apt; whether a `checked` review was performed correctly; validity, difficulty, correctness, release
+limitations: >
+  A per-artifact INTENSITY floor + record-honesty gate over a PRIVATE draft package. The intensity_review flag is
+  EVIDENCE, never a pass condition. It authorizes no production and certifies nothing about validity, difficulty,
+  or correctness. A spec-only/held artifact is never intensity-counted; a floor shortfall clears only under a
+  substantive, member/floor-targeted intensity_waiver (or unit mode's WARN downgrade); integrity is never waived.

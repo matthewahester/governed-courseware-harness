@@ -1,0 +1,49 @@
+application_result:
+  applied_at: 2026-07-16 (synthetic)
+  files_written:
+  - postimage_hash: 024c7517267152a81f8f15c8a7ee6e9e35047c8ee7ae18875a48fda4e8d8befc
+    target_file: working/assessment_review.tex
+  stale: false
+authorization:
+  date: 2026-07-16 (synthetic)
+  granted_by: Matt (ap_polish_proof_2 authorization 2026-07-16)
+  private_content_grant_ref: grant:ap_polish_proof_2
+  value: produce_private
+baseline_manifest:
+- owner: assessment_production
+  preimage_hash: 8fe85763a51448cdd8e9b298fe24ffeb5aa4895adbe4aee94a529ead4a2b0973
+  size: 1976
+  target_file: working/assessment_review.tex
+batch_id: B2
+conformance_evidence_ref: check_result_trace.yml
+governed_by: policy:polish_change_envelope
+ledger_ref: L2
+lifecycle: rechecked
+owner_lane: assessment_production
+preview:
+- body: "--- a/working/assessment_review.tex\n+++ b/working/assessment_review.tex\n@@ -15,9 +15,10 @@\n reasoning only; do not compute or state any numeric result.\n \n \\medskip\n+\\begin{minipage}{\\linewidth}\n \\noindent Your written response \\textbf{SENTRLABEL}:\\par\\smallskip\n-\\vspace{4cm}\n-\\noindent SENTRAREA (write your explanation in this space)\n+\\responsearea{SENTRAREA (write your explanation in this space)}\n+\\end{minipage}\n \n \\medskip\n \\noindent Reference code (synthetic; no result is shown):\n"
+  kind: diff
+  target_file: working/assessment_review.tex
+recheck_result:
+- batch_ref: B2
+  check_id: check:pdf_pagination_layout
+  date: 2026-07-16 (synthetic)
+  gate_status: passed_automated
+- check_id: check:ap_access_grant
+  gate_status: passed_automated
+- check_id: check:polish_change_batch(owner-scope+private+grant)
+  gate_status: passed_automated
+- check_id: check:private_boundary(key-free scan)
+  gate_status: passed_automated
+rollback_info:
+  exercised: false
+  method: inverse_patch
+  note: bounded to the batch's own target files; a byte-exact reversal from the on-disk preimages is AVAILABLE but NOT exercised; never a repository-wide reset
+  restores:
+  - working/assessment_review.tex
+  verifies_against: recorded per-file preimage_hash (byte-for-byte)
+run_report_ref: run_report.md
+selected_fixes:
+- F1
+target_surface: private
+workspace_ref: W2

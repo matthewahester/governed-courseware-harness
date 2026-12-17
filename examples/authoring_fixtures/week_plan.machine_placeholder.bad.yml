@@ -1,0 +1,29 @@
+# SYNTHETIC week plan — INERT, NOT real. ONE mutation away from week_plan.clean: the two pedagogy beats
+# carry the exact canned strings the Authoring runtime used to substitute when the author supplied none
+# ("Human review of misconceptions remains needed." for misconceptions, "No visual is needed for this
+# synthetic draft." for the visual rationale).
+#
+# Those defaults satisfied this check's truthiness test, so a request naming no misconceptions and no
+# visual rationale passed the planning-beat gate with zero pedagogical input: the check verified the form
+# was filled while the harness filled the form. The runtime no longer substitutes anything, and this
+# fixture keeps the second line of defence honest for a HAND-authored record that pastes the same
+# stand-ins.
+#
+# Note what is NOT flagged: week_plan.clean.yml's `known_limitations: "synthetic placeholder week"` is a
+# truthful disclosure that merely contains the word, and it must keep passing. Matching a bare generic
+# token requires it to be the WHOLE value.
+schema_type: week_plan
+fixture_kind: bad
+bad_for: [week_plan_structure]
+expect_error_contains: a machine placeholder
+week: 1
+examples_or_cases_to_use: ["compute a sample mean", "interpret a histogram"]
+common_misconceptions_or_failure_modes: ["Human review of misconceptions remains needed."]
+source_pointers: ["OER ch.2 section 2.1 (title only)"]
+low_stakes_practice: ["three quick interpretation checks"]
+visual_reasoning_plan:
+  visual_need_decision: not_needed
+  rationale: "No visual is needed for this synthetic draft."
+assessment_outline_target: "a problem set on interpretation (shape only)"
+public_private_boundary_note: "the LMS is authoritative for graded specifics"
+known_limitations: "synthetic placeholder week"

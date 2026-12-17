@@ -1,0 +1,52 @@
+# v3 record — shared artifact contract. NON-EXECUTABLE (the release-bar QA evidence account).
+id: contract:qa_report
+kind: artifact_contract
+version: 0.1.0
+title: QA Report (release-bar evidence account)
+owner: shared
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/contracts/shared/qa_report.yml
+  disposition: port_with_rewrite
+summary: >
+  The release-bar QA EVIDENCE account: it gathers, into SEPARATE streams, every evidence family the single
+  release bar needs, and PREPARES a human release decision — it can never grant release. Automated structural
+  evidence, reviewer findings, and human-reserved decisions are kept distinct. It references the package under
+  review by the evidence bundle; it inspects no private content.
+required_fields:
+  - package_under_review              # ref to contract:release_review_evidence_bundle (by path/role/status)
+  - quality_gate_catalogue_status     # per-check automated/structural status across the catalogue (evidence only)
+  - render_structural_evidence        # structural + render evidence where applicable (evidence only; not correctness/accessibility)
+  - source_provenance_status          # per-source verified role + license + allowed-operations + public-use authority (human-reserved verdict)
+  - public_private_lms_boundary_status # the boundary-scan result, each hit classified; a leak is a STOP
+  - correctness_reviewer_status       # math/stat correctness reviewer findings (human-reserved sign-off pending; never from render/lint/generation/reproduction)
+  - pedagogy_reviewer_status          # pedagogical-acceptance reviewer findings (human-reserved; never from verification evidence)
+  - accessibility_status              # pointer to contract:accessibility_report (evidence, never conformance)
+  - assessment_security_status        # where private/LMS artifacts are involved: secure-variant/exam-security status (human-reserved)
+  - human_reserved_gate_status        # each human-reserved gate as ready_for_human_review | passed_by_human | blocked | deferred_with_reason
+  - unresolved_issues                 # blocking_failures + warnings + holds + deferred — kept in DISTINCT streams
+  - release_recommendation            # a RECOMMENDATION (is_release must be false) — it cannot grant release
+evidence_separation_rule: >
+  Automated structural evidence, reviewer findings, and human-reserved decisions are kept in SEPARATE streams
+  and never collapsed. A required evidence family may not be omitted. Source legality / public-use is never
+  inferred from citation, public availability, or an unknown/unverified license; correctness is never inferred
+  from render, lint, generation, or computational reproduction; verification evidence is never treated as
+  pedagogical or rubric acceptance. Warnings, holds, blockers, and deferred work stay in distinct streams (none
+  hidden).
+checked_by: check:qa_report_structure
+also_checked_by:
+  - check:release_gate_status_consistency   # no passed_automated on a human-reserved gate; no cross-source drift
+control_traces:
+  - control:release_human_authority
+  - control:boundary_public_private_lms
+  - control:source_authority_classification
+  - control:accessibility_rendered_review
+gate_effect: >
+  Feeds the SINGLE release bar (control:release_human_authority) as EVIDENCE — it never satisfies it. The
+  release_recommendation is a recommendation, not a release; only a human decision (contract:human_decision_trace,
+  passed_by_human) closes the release gate. A QA report claiming is_release, omitting a required evidence family,
+  or inferring a human-reserved verdict from automated evidence fails closed.
+human_reserved: the four sign-offs — pedagogy; math/stat correctness; source legality/IP + public-use; accessibility conformance; and the release decision.
+limitations: >
+  EVIDENCE, not authority. A green QA report is not a release; passed_automated rows never read as
+  released/accessible/verified-correct/secure/sealed. It inspects no private content and copies no source.

@@ -1,0 +1,43 @@
+# SYNTHETIC bad Course Draft bundle fixture: a declared asset whose source file does not exist, and a
+# clean page left referencing figures the manifest no longer fully accounts for.
+# bad_for: [check:course_draft_bundle]
+schema_type: course_draft_bundle
+bundle_id: cdb-synthetic-missing-asset
+plan_ref: plan.clean.resolved.yml
+plan_digest: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+bundle_root: bundle/content
+pages:
+  - unit_id: unit-01
+    dest: notes/unit-01.qmd
+    source: bundle/content/unit-01-sampling-variability.qmd
+    sha256: 659bd93c121235c210027a4893a8f70fb68184c74594923bfd12909ff88547e3
+    title: Unit 1 — Sampling variability
+    role_evidence:
+      orientation: "## Where this unit starts"
+      motivation: "Why does this matter now?"
+      outcomes: "## What you will be able to do"
+      conceptual_exposition: "## How variability behaves"
+      worked_examples: ["## A worked example"]
+      misconception_treatment: "## The misreading to avoid"
+      low_stakes_practice: "## Try it yourself"
+      source_guidance: "## Where to read more"
+      course_navigation: "## Where this goes next"
+assets:
+  - unit_id: unit-01
+    dest: assets/figures/unit-01/sample-histogram.svg
+    source: bundle/content/assets/nonexistent-figure.svg
+    sha256: 294cdf4cf7b98fc8217c34caca3da648ab478274a18d0d0b93544cc791560ce1
+    alt_text: Histogram of twenty-five synthetic commute times.
+    caption: Histogram of one synthetic sample of commute times
+  - unit_id: unit-01
+    dest: assets/figures/unit-01/means-distribution.svg
+    source: bundle/content/assets/means-distribution.svg
+    sha256: 7eb8d961ea92e55a1f7f2a6179828e996da5e7be0fb19987fa07bfe71a96bca7
+    alt_text: A narrow, symmetric distribution of sample means.
+    caption: Means of many repeated synthetic samples
+  - unit_id: unit-01
+    dest: assets/figures/unit-01/spread-vs-n.svg
+    source: bundle/content/assets/spread-vs-n.svg
+    sha256: 348fa80ca75dd6b1563758466f88475d4bbffc9267105a39c8951c14cf838fe8
+    alt_text: A decreasing curve showing the spread of sample means falling.
+    caption: How the spread of sample means shrinks with sample size

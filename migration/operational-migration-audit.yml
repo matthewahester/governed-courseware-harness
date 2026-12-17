@@ -1,0 +1,88 @@
+# Independent current-state audit of the operational migration, not a release/certification record.
+audit_type: current_operational_migration_audit
+version: 0.1.0
+audited_on: 2026-07-28
+audit_completion: focused_current_tree_complete_canonical_validation_incomplete
+baseline:
+  git_ref: HEAD
+  commit: 63c5520e1c0a51e09f8bc1ea3254fee3585a7731
+  kind: clean_committed_reference
+  method: >
+    The current working tree was compared against the immutable committed HEAD reference without reset,
+    checkout, or overwrite. Existing dirty-tree work was retained and audited as current-tree context.
+current_tree:
+  posture: dirty_preserved
+  course_scope: no Math Stats course/profile/content work by explicit user direction
+  v2_runtime_dependency: none
+independent_basis:
+  - migration/operational-migration-status.yml
+  - scripts/check_operational_migration_status.py
+  - scripts/validate_v3_bootstrap.py
+  - scripts/check_semantic_coverage.py
+  - scripts/validate_v3_authoring_runtime.py
+  - scripts/validate_v3_assessment_runtime.py
+findings:
+  semantic_migration:
+    status: semantic_homed
+    evidence: follow-up semantic audit remains true; historical false audit is preserved unchanged
+  authoring:
+    status: executor_implemented_tested_synthetically_current_tree
+    scope: >
+      Draft-only intake/shell/outline/week generation and explicit local code-disabled Quarto render.
+      No publication, deployment, LMS, correctness, accessibility, source-rights, or release claim.
+  assessment_production:
+    status: executor_implemented_tested_synthetically_current_tree
+    scope: >
+      Authorized private key-free student-draft core only; conditional named private-read grants, manifest/
+      holds/accounting, private-root confinement, and cleanup. No real private assessment material used.
+  later_verticals:
+    status: operator_guided_or_deferred
+    scope: verification/keying, secure variants, student-final, instructor companion, PDF/render, delivery, LMS, release
+  protected_areas:
+    status: narrow_additive_integration_only
+    note: >
+      Pre-existing dirty Polish/Instructor Guide changes were preserved. The only migration-adjacent Polish
+      change is the narrow resolver self-test integration in scripts/polish_resolver.py, which updates active
+      runbook expectations without changing resolver resolve() behavior. Registry/provenance additions are
+      additive; no Polish runtime behavior was redesigned or refactored.
+validation:
+  focused_current_tree:
+    status: passed
+    commands:
+      - python scripts/validate_v3_authoring_runtime.py  # RESULT: 0 ERROR
+      - python scripts/validate_v3_assessment_runtime.py # RESULT: 0 ERROR
+      - python scripts/check_authoring_runtime.py --self-test # RESULT: 0 ERROR
+      - python scripts/check_ap_private_draft_runtime.py --self-test # RESULT: 0 ERROR
+      - python scripts/check_operational_migration_status.py --self-test # RESULT: 0 ERROR
+      - python scripts/check_semantic_coverage.py --self-test # RESULT: 0 ERROR
+      - python scripts/check_course_shell_structure.py --self-test # RESULT: 0 ERROR
+    independent_adversarial_audit: >
+      Completed against the current tree: bounded runtime boundary, malformed-input, malformed-evidence,
+      grant/root, accounting, key-free, render, and cleanup probes found no remaining concrete bypass or raw
+      checker crash.
+  bootstrap:
+    status: failed_current_tree
+    command: python scripts/validate_v3_bootstrap.py
+    result: 1426 errors
+    blocker: >
+      All reported findings are untracked .authoring-render-stage-debug/_site provenance debris. It was not
+      deleted, reset, hidden, or exempted because the working tree is dirty and preservation takes priority.
+  canonical_suite:
+    status: incomplete_timeout_not_green
+    command: python scripts/validate_v3_suite.py --changed-since HEAD
+    timeout_seconds: 900
+    result: timed out before a suite verdict; no green claim is made
+limitations_and_human_decisions:
+  - explicit private-content scope and named access grants for any real material
+  - mathematical/statistical correctness review
+  - accessibility conformance review
+  - source rights and legality review
+  - private-target-root classification for a neutral filesystem directory; path checks do not prove authorization
+  - local Quarto toolchain trust and any separately evidenced code-execution sandbox
+  - security, acceptance, promotion, publication, deployment, LMS, and release decisions
+verdict: >
+  Semantic control-plane migration is complete. Bounded Authoring and private Assessment Production draft
+  runtimes are implemented and their focused current-tree synthetic validators passed. Bootstrap is blocked by
+  untracked render-debug provenance debris and the canonical suite timed out before completion, so neither
+  bootstrap nor canonical-suite green is claimed. This record does not establish course readiness or authority
+  for any human-reserved decision.

@@ -1,0 +1,35 @@
+id: check:verification_record_integrity
+kind: check
+version: 0.1.0
+title: Verification record/key/batch/queue integrity (reconciles recorded evidence; executes nothing)
+check_type: evidence
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/verification/verification_record_integrity.yml
+executable: scripts/check_verification_record_integrity.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/shared/{assessment_verification_records,verification_substrate_structure}.yml
+  disposition: port_with_rewrite
+reuses_shared_core: scripts/_boundary_terms.py   # the private-boundary of verification artifacts uses the ONE shared core
+summary: >
+  Read-only cross-set reconciliation of a PRIVATE verification set (records + key candidates/audit trails +
+  batch + queue). It EXECUTES NO assessment computation and asserts no real answers — it reconciles RECORDED
+  evidence over synthetic values. Render/lint/generation is not correctness; the math/stat sign-off is
+  human-reserved (never passed_automated).
+severity_model:
+  block:                                # ERROR — gates the artifact
+    - a record missing provenance/inputs/environment/faithfulness; an invalid status vocabulary token
+    - a record claiming computed_and_reproduced with no substantive captured evidence (theater)
+    - a record marked verification_status: passing that is not reproduced + human-signed + substantive (overstate)
+    - a correctness sign-off set to passed_automated (human-reserved); a superseded record not archived + linked
+    - a key with no verification_record_ref (or one absent from the set); a key backed by a failed/held/stale/superseded/incomplete record
+    - a key value absent from / inconsistent with the record's captured output
+    - a batch rollup 'verified' while a member is held/failed or lacks a passing record
+    - a queue 'complete' while unresolved pending/blocked work remains
+    - any record/key/batch/queue artifact on a public/render/export surface
+  never_automated:
+    - mathematical/statistical correctness, pedagogy, rubric quality, security, accessibility, release
+limitations: >
+  Reconciliation + evidence only. A passing record means an execution was RECORDED + human-signed, never that
+  the statistics are right; it runs no computation and produces no key. It reuses the shared boundary core.

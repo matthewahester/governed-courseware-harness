@@ -1,0 +1,98 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (Course Draft: course identity).
+id: contract:presentation_identity
+kind: artifact_contract
+version: 0.1.0
+title: Course presentation identity (course mark, hero art, title treatment, family attribution)
+owner: authoring
+target_surface: public
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-COURSE-DRAFT-LIVE-PRESENTATION-INTAKE-001 (2026-08-08): the standing Course Draft
+    presentation must reproduce the live course-family shell, and course-specific identity must be
+    SEPARATE from that reusable shell so selecting the family can never make an unrelated course display
+    another course's artwork.
+summary: >
+  The course-specific half of a Course Draft's appearance: the course mark shown in the navigation bar,
+  the full and responsive hero artwork shown on the landing page, the alt text a screen reader announces
+  for each, the landing title/subtitle treatment, the copyright holder and family home link the footer
+  attributes, a human-facing style-reference label, and the repository-owned asset paths with their
+  pinned sha256 digests and safe staged destinations. It is selected EXPLICITLY by one plan; it is never
+  a standing default and is never inferred.
+what_it_does_not_do: >
+  It carries no layout, no palette, and no typography — that is the site_layout shell's job. It grants no
+  authority, determines no rights in the artwork it points at, and publishes nothing. Selecting an
+  identity does not assert that the course owns, licenses, or may redistribute the assets it names.
+
+required_fields:
+  - id                               # template_profile:presentation_identity_<course>
+  - kind                             # template_profile
+  - template_kind                    # presentation_identity
+  - version
+  - title
+  - surface                          # public
+  - lifecycle                        # active | supported
+  - presentation_identity            # the block below
+
+identity_fields:
+  - identity_version
+  - course_scope                     # {label, note} — which course this artwork belongs to, in words
+  - style_reference                  # {label, url?} — the human-facing appearance name shown at intake
+  - copyright_holder                 # attributed in the footer's left part
+  - family_home                      # {label, url} — the footer's centre link; optional
+  - logo                             # {path, staged_as, sha256, alt}
+  - hero                             # {full:{path,staged_as,sha256,width_px}, responsive:{...}, sizes, alt}
+  - title_treatment                  # {style, subtitle_source}
+  - asset_provenance                 # {source_repository, source_commit, copied_on, files:[{repo_path, sha256, bytes}]}
+
+# --- assets are repository-owned, pinned, and staged to safe destinations ---------------------------------
+asset_rules: >
+  Every asset `path` is REPOSITORY-RELATIVE and resolves under this repository's own
+  template_profiles/identity_assets/ tree — never under a course tree, a publication surface, or any
+  path outside the repository, and never through a symlink or junction. Every asset is pinned by
+  sha256 over its bytes and re-verified at staging: a drifted asset refuses rather than staging
+  silently different bytes, exactly as the stylesheet pin does. Every `staged_as` destination is
+  measured with the same suspicion as a bundle destination — traversing, empty, absolute,
+  drive-qualified, and UNC forms refuse, and the destination must sit under the identity asset route
+  the kernel owns. Sizes are bounded. The admitted asset suffixes are .png, .webp, .jpg, and .svg;
+  an SVG identity asset answers to the same inertness scan a staged figure does.
+  ASSETS ARE COPIED, NEVER READ LIVE: `asset_provenance` records where each file came from and at which
+  commit, so the copy is auditable, but no ordinary run reaches outside this repository for a byte.
+
+alt_text_rules: >
+  The logo alt and the hero alt are REQUIRED, bounded, single-line, and are announced to a screen
+  reader. An identity that names artwork without describing it is refused. Alt text is student-visible
+  and answers to the same private-content and machine/governance lexicons every other student-visible
+  string does.
+
+external_url_rules: >
+  `style_reference.url` and `family_home.url` are https-only, single-line, and free of spaces,
+  brackets, and parentheses — they are interpolated as markdown link targets on student-visible
+  surfaces. They join the plan's approved source URLs as the closed set of external destinations a
+  composed page or the emitted site configuration may carry; anything else refuses.
+
+selection_rules: >
+  An identity is selected only through the resolved plan's `presentation_identity` slot, resolved TYPED
+  (a template_profile of template_kind presentation_identity on the public surface, lifecycle active or
+  supported) and bound by record digest — so editing a selected identity after approval is MATERIAL
+  DRIFT, and changing or removing the identity changes the plan digest and takes a fresh approval.
+  There is NO standing default: a plan that selects no identity renders the family shell with a text
+  hero, no navigation mark, and a footer that attributes no holder.
+
+checked_by: check:course_draft_plan_structure
+executable: scripts/_course_draft.py
+validator: scripts/validate_v3_course_draft.py
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+  - control:accessibility_rendered_review
+
+human_reserved: >
+  rights in the artwork, whether an identity may be used for a given course, accessibility adequacy of
+  the alt text, and every publication decision.
+limitations: >
+  EVIDENCE substrate. A resolved identity is evidence that named, hash-pinned, repository-owned assets
+  were staged to safe destinations with alt text. It certifies no rights, no accessibility conformance,
+  and no readiness.

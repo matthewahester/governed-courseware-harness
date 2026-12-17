@@ -1,0 +1,33 @@
+id: check:pdf_pagination_layout
+kind: check
+version: 0.1.0
+title: Rendered PDF pagination / layout (inspects actual rendered page evidence)
+check_type: rendered_layout
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/assessment_production/pdf_pagination_layout.yml
+executable: scripts/check_pdf_pagination.py
+provenance:
+  v2_source: curriculum-agent-v2 assessment_pdf_style showcase + pagination/layout hardening
+  disposition: port_with_rewrite
+summary: >
+  Read-only check that reconciles PAGE-LEVEL / positional evidence extracted from an ACTUAL rendered private
+  assessment PDF (page assignment + reading order of layout sentinels via _pdf_render over plain pdftotext), for
+  the one constant synthetic body rendered through each private assessment_pdf_style. It inspects the rendered
+  PDF's page evidence — successful compilation, source macros, and declared page counts are INSUFFICIENT. The
+  render happens in the SEPARATE --render generator (isolated temp; fixture-only); the check writes nothing.
+severity_model:
+  block:                                # ERROR — gates the run
+    - a missing / unreadable / malformed rendered PDF (no page-level sentinel evidence)
+    - an orphaned prompt heading (heading separated from its associated content)
+    - a response label separated from its response area
+    - a code or table block split across a page break
+    - a private-review PDF missing its required draft marking
+    - body-content hash drift between styles (the constant body was not byte-identical)
+    - a pagination claim supported only by source macros or a declared page count
+  never_automated:
+    - correctness; accessibility conformance; student-final readiness; LMS readiness; release
+limitations: >
+  Rendered page-level EVIDENCE only, over synthetic key-free fixtures. It certifies no correctness, accessibility,
+  student-final readiness, LMS readiness, or release; it is not a general PDF generator or production renderer.

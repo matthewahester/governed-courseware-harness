@@ -1,0 +1,33 @@
+id: check:ap_content_leakage
+kind: check
+version: 0.1.0
+title: AP content leakage — public crib overlap + answer-leakage over-scaffold (never a release gate)
+check_type: reconciliation
+automated_or_reviewer: automated
+blocking: false
+severity: conditional
+descriptive_only: false
+canonical_path: checks/assessment_production/ap_content_leakage.yml
+executable: scripts/check_ap_content_leakage.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/shared/ap_public_crib_overlap.yml + ap_answer_leakage_over_scaffold.yml + their scripts
+  disposition: port_with_rewrite
+summary: >
+  Read-only advisory detectors reconciling DECLARED FACTS: (A) PUBLIC crib overlap between a produced graded
+  artifact and a public worked example (via a declared public_prep_slice_separation + a declared overlap marker),
+  and (B) answer-leakage over-scaffold ("we ask for X" vs "we already print/show X", contract-aware via
+  reveals_allowed/reveals_prohibited). It scans no sibling public tree, opens no PDF, runs no code, does no NLP —
+  the numeric-fingerprint EXTRACTION is a runtime-executor concern, not this reconciliation.
+severity_model:
+  never_a_release_gate: true
+  answer_leakage: advisory — WARN-only in every mode (exit 0); a contract-cleared benign feature is suppressed
+  public_crib_overlap: conditional — WARN by default; ERROR (exit 1, a declare-or-waive gate on the DRAFT) ONLY when the slice public axis is enforce AND a `would_error` overlap is not waived by a substantive public_overlap_waiver
+  allowed:
+    - shared_world_shared_numbers for a NON-exam / non-final member (no finding)
+  never_automated:
+    - the real numeric-fingerprint match (runtime); whether a declared distinctness is apt; release
+limitations: >
+  Advisory content-leakage reconciliation over a PRIVATE draft package + its declared public-separation axis. It
+  detects no keys/rubrics/solutions and never removes accessibility text. Answer-leakage findings NEVER gate; a
+  public-crib overlap gates only the DRAFT under enforce, NEVER release. An advisory finding is never silently
+  promoted to a release status.

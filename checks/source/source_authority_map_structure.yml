@@ -1,0 +1,24 @@
+id: check:source_authority_map_structure
+kind: check
+version: 0.1.0
+title: Source-authority-map structure (source safety)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/source/source_authority_map_structure.yml
+executable: scripts/check_source_authority_map_structure.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/intake/source_authority_map_structure.yml
+  disposition: port_with_rewrite
+summary: >
+  Read-only structural + boundary check of contract:source_authority_map: each in-scope source carries a
+  role, an allowed-operations set (from the enum), a license/access status, a public/private class, a tier,
+  and an assessment-use rule; an UNKNOWN/UNVERIFIED license is blocked-for-public (no adapt_* op, no public
+  class — public access is not remix permission, citation is not adaptation permission); a Tier >= 4 source
+  is never-public; no field value mines a raw source file (.pdf/.html/.docx/.epub); and an EMPTY map is a
+  valid vacuous pass for a syllabus-only build. Its --self-test runs over the synthetic
+  examples/intake_fixtures/ (clean -> 0; the unknown-license-public map -> rejected; empty -> vacuous pass).
+limitations: >
+  Structural only — it checks the map is well-formed and operations are within tier/license bounds; it does
+  not verify the license itself. Verified-license confirmation for public-bound material is human-reserved.

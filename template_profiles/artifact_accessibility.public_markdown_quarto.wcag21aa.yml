@@ -1,0 +1,154 @@
+# v3 canonical template profile — artifact accessibility profile (template_kind: artifact_accessibility_profile).
+# The FIRST instance: public Markdown/Quarto course pages, WCAG 2.1 AA required, WCAG 2.2 AA advisory forward.
+# Prepares SOURCE-LEVEL accessibility READINESS evidence; certifies nothing (docs/accessibility-readiness-model.md).
+id: template_profile:artifact_accessibility_public_markdown_quarto_wcag21aa
+kind: template_profile
+template_kind: artifact_accessibility_profile
+version: 0.1.0
+title: Public Markdown/Quarto course pages — WCAG 2.1 AA accessibility readiness
+surface: public
+lifecycle: active
+activation_decision_ref: decisions/accessibility/wcag_2_1_aa_technical_target_selection.yml
+lifecycle_note: >
+  ACTIVE. Activated by a recorded human TECHNICAL-TARGET selection (activation_decision_ref) — Matt Hester
+  selecting WCAG 2.1 Level AA as the required technical inspection target for this profile, with WCAG 2.2
+  Level AA as a separate ADVISORY forward target. `lifecycle` still grounds nothing on its own: the runnable
+  Accessibility Readiness operation treats this profile as active ONLY because a resolvable
+  activation_decision_ref binds a human selection to this profile id + version; a proposed profile carries
+  none and can never be silently treated as active. Activation is a TECHNICAL-TARGET selection; it is not
+  institutional policy, the required-vs-advisory posture grounding of any check, legal applicability,
+  coverage, or accessibility conformance — those remain human/legal decisions recorded outside this profile
+  (docs/accessibility-readiness-model.md §12; control:accessibility_rendered_review).
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+intended_artifact_family: public course pages authored as Markdown/Quarto source
+selection_evidence: >
+  The first intended instance in docs/accessibility-readiness-model.md §3: artifact_type public_course_page,
+  technology markdown_quarto, surface public. This is a design PROPOSAL of the technical target; a confirmed
+  institutional selection and legal applicability are separate human decisions (§12) decided by neither this
+  profile nor its source register.
+artifact_type: public_course_page
+technology: markdown_quarto
+selected_technical_target: wcag_2_1_AA
+forward_targets:
+  - target: wcag_2_2_AA
+    posture: advisory
+    note: >
+      Newer W3C Recommendation (and ISO/IEC 40500:2025); NOT the operative U.S. legal standard, so advisory
+      only unless a human institutional posture decision adopts it. Never silently substituted for wcag_2_1_AA.
+overrides_controls: false
+does_not_override: [boundary, release, correctness, source, security]
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+inherited_controls:
+  - control:accessibility_rendered_review
+  - control:boundary_public_private_lms
+source_register_ref: registries/accessibility_source_register.v3.yml
+conformance:
+  verdict_authority: control:accessibility_rendered_review
+  claim_ceiling: ready_for_human_review
+  human_review_required: true
+  assistive_technology_review_required: true
+  note: >
+    This profile prepares EVIDENCE only. The accessibility conformance verdict requires BOTH a human review
+    AND an assistive-technology review and is reserved to control:accessibility_rendered_review. No output of
+    an operation using this profile may say "accessible" or "WCAG/ADA compliant".
+# Each check carries THREE independent axes (model §§3,5): posture (required | advisory — whether the review
+# must happen), evidence_class (automated | advisory | assisted — HOW evidence is produced), and satisfied_by
+# (automation | human — who may SATISFY it). Automation may satisfy ONLY an `automated` check; an `assisted`
+# review is satisfied by a human whether it is required or advisory — automation never satisfies it.
+checks:
+  - check_id: page_title_present
+    condition: the page declares a title (front-matter `title` or exactly one non-empty H1)
+    wcag_basis: "WCAG 2.4.2 Page Titled"
+    posture: required
+    evidence_class: automated
+    satisfied_by: automation
+    claim_ceiling: a title source is present
+    non_claim: it does not prove the title is descriptive
+  - check_id: document_language_declared
+    condition: a document language is declared (front-matter `lang`, or the Quarto project `lang`)
+    wcag_basis: "WCAG 3.1.1 Language of Page"
+    posture: required
+    evidence_class: automated
+    satisfied_by: automation
+    claim_ceiling: a language is declared
+    non_claim: it does not prove the declared language is correct, nor per-passage language
+  - check_id: heading_structure
+    condition: exactly one H1 and no skipped heading levels
+    wcag_basis: "WCAG 1.3.1 Info and Relationships; 2.4.6 Headings and Labels"
+    posture: required
+    evidence_class: automated
+    satisfied_by: automation
+    claim_ceiling: the heading outline is well-formed
+    non_claim: it does not prove logical reading order, nor that headings are meaningful
+  - check_id: image_text_alternative_present
+    condition: every meaning-bearing figure/image has a present, non-empty text alternative
+    wcag_basis: "WCAG 1.1.1 Non-text Content"
+    posture: required
+    evidence_class: automated
+    satisfied_by: automation
+    claim_ceiling: a text alternative is present
+    non_claim: it does not prove the alternative is adequate or meaningful (that is assisted human review)
+  - check_id: math_live_text
+    condition: mathematics is live text (MathML), not an image
+    wcag_basis: "WCAG 1.1.1 Non-text Content; 1.3.1 Info and Relationships"
+    posture: required
+    evidence_class: automated
+    satisfied_by: automation
+    claim_ceiling: math is live text, not image-only
+    non_claim: it does not prove the math is verbalized correctly by assistive technology
+  - check_id: boundary_safety
+    condition: no private/graded content in a text alternative or an accessible-alternative target
+    wcag_basis: "boundary invariant (control:boundary_public_private_lms) — accessibility is never a boundary override"
+    posture: required
+    evidence_class: automated
+    satisfied_by: automation
+    claim_ceiling: no private-content leak was found in the scanned alternatives
+    non_claim: it does not prove the page is boundary-clean overall; a leak is an ERROR, not advisory
+  - check_id: link_text_discernible
+    condition: link text is discernible and non-generic (not empty, "click here", or a bare URL)
+    wcag_basis: "WCAG 2.4.4 Link Purpose (In Context)"
+    # WCAG 2.1 Level AA makes 2.4.4 (Level A) REQUIRED; posture is required and INDEPENDENT of satisfied_by.
+    # It is an ASSISTED review, so it is satisfied by a human, not by automation (a REQUIRED assisted review).
+    posture: required
+    evidence_class: assisted
+    satisfied_by: human
+    claim_ceiling: link text is present and non-generic (evidence for a human reviewer)
+    non_claim: it does not prove the link purpose is clear in context; automation never satisfies this review
+  - check_id: media_review_routing
+    condition: embedded audio/video carries a caption/transcript reference
+    wcag_basis: "WCAG 1.2.2 Captions (Prerecorded); 1.2.3 Audio Description or Media Alternative"
+    # WCAG 2.1 Level AA makes 1.2.2 / 1.2.3 (Level A) REQUIRED; a REQUIRED assisted review, satisfied by a human.
+    posture: required
+    evidence_class: assisted
+    satisfied_by: human
+    claim_ceiling: a caption/transcript reference is present (evidence for a human reviewer)
+    non_claim: it does not prove captions exist rendered, are accurate, or are synchronized — routed to human review
+excluded_checks:
+  - check_id: contrast_minimum
+    wcag_basis: "WCAG 1.4.3 / 1.4.11 Contrast"
+    reason: requires the RENDERED artifact and resolved colors, which page source does not carry
+    routed_to: control:accessibility_rendered_review
+  - check_id: use_of_color
+    wcag_basis: "WCAG 1.4.1 Use of Color"
+    reason: requires rendered visual judgement
+    routed_to: control:accessibility_rendered_review
+  - check_id: data_table_semantics
+    wcag_basis: "WCAG 1.3.1 Info and Relationships"
+    reason: a Markdown table's header row is almost always syntactically present, so a source-level check is low-signal
+    routed_to: control:accessibility_rendered_review
+applicability_note: >
+  The selected_technical_target is a TECHNICAL selection. It does not decide whether any institution or
+  artifact is legally covered, which population tier applies, which compliance date governs, or whether an
+  exception applies — those are human/legal determinations recorded outside this profile (model §12). The
+  source register (source_register_ref) carries the legal sources as EVIDENCE, not authority.
+limitations: >
+  Structural, SOURCE-LEVEL accessibility readiness only. Evidence, not certification. The rendered human +
+  assistive-technology conformance review is human-reserved (control:accessibility_rendered_review).

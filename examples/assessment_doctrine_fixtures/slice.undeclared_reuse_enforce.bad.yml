@@ -1,0 +1,29 @@
+assessment_slice_policy:
+  mode: enforce
+bad_for:
+- ap_slice_policy
+expect_error_contains: undeclared_risky_reuse
+members:
+- assessment_role: homework_problem_set
+  card_ref: hw1
+  is_cumulative_final: false
+  is_graded: true
+  slice_inventory:
+  - family: G
+    slice_id: S1
+    source_role: prompt_data
+    variant_id: S1_v
+  slice_reuse:
+    variant: fresh_required
+- assessment_role: homework_problem_set
+  card_ref: hw2
+  is_cumulative_final: false
+  is_graded: true
+  slice_inventory:
+  - family: G
+    slice_id: S1
+    source_role: prompt_data
+    variant_id: S1_v
+  slice_reuse:
+    variant: ''
+schema_type: ap_slice

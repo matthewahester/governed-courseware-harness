@@ -1,0 +1,23 @@
+id: check:accessibility_static_lint
+kind: check
+version: 0.1.0
+title: Accessibility static lint (evidence, not conformance)
+check_type: structural
+automated_or_reviewer: automated
+blocking: false
+descriptive_only: false
+canonical_path: checks/authoring/accessibility_static_lint.yml
+executable: scripts/check_accessibility_static_lint.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/authoring/accessibility_static_lint.yml
+  disposition: port_with_rewrite
+summary: >
+  Read-only static accessibility lint over a public page source — author-time hygiene EVIDENCE: exactly one
+  H1 with no skipped levels, live-text math (not images), and alt text on meaning-bearing figures. A boundary
+  LEAK in alt text or an "accessible alternative" pointing to a private surface is an ERROR: accessibility is
+  NEVER a boundary override. It does not render, run assistive technology, or certify WCAG/ADA conformance
+  (the rendered human review is human-reserved). Its --self-test runs over examples/accessibility_fixtures/
+  (clean -> 0; image-only math / missing alt / a boundary leak in alt -> findings).
+limitations: >
+  Static source evidence only — a clean lint is not accessibility certification. The rendered human +
+  assistive-technology conformance sign-off remains human-reserved; the lint alone gates nothing.

@@ -1,0 +1,104 @@
+# Lab 2: Fitting a line to apartment rents
+
+::: {.callout-note}
+This lab belongs to a synthetic demonstration course. An AI model wrote it, and its dataset was generated to look like real rental listings; no real apartment or renter is described. No text is copied from a published book or website.
+:::
+
+## What this lab is for
+
+Anyone who has hunted for an apartment knows that bigger places cost more. This lab asks how much more, and how reliably. You have thirty listings, each with a size in square feet and a monthly rent in US dollars. You will plot rent against size, measure how tightly the points follow a straight line, fit the least-squares line, and then check that line by looking at what it leaves unexplained: the residuals.
+
+The dataset is synthetic. It was made to behave like real listings from one neighborhood, with the scatter that real rents show. The lab is ungraded practice for your own learning.
+
+By the end of the lab you will be able to:
+
+- make a scatter plot and describe the direction, form and strength of a relationship;
+- compute and interpret the correlation and the share of variation in rent that size accounts for;
+- fit a least-squares line and interpret its slope and intercept in context, with units;
+- read a residual plot to judge whether a straight line suits the data;
+- use the line to predict, and say when a prediction should not be trusted.
+
+## Before you start: setup and tools
+
+You need the free R language, run in a console or an editor of your choice. The commands below use only base R, so no extra packages are needed. They are shown, not run, on this page; type or paste them into your own session. If you would rather work in a spreadsheet, the functions `CORREL`, `SLOPE`, `INTERCEPT` and a scatter plot with a linear trend line do the same job.
+
+You should already be able to make a plot and compute a mean and a standard deviation, as in Lab 1. Allow about one class meeting, in class or at home.
+
+## Files you need for this lab
+
+Download one file:
+
+- [apartment_rents.csv](../downloads/unit-02/apartment_rents.csv) holds thirty listings, one per row.
+
+It has three columns. `unit_id` labels the listing, from A01 to A30. `size_sqft` is the floor area in square feet, from 470 to 1290. `rent_usd` is the monthly rent in US dollars, from 1010 to 2095.
+
+Save the file in your working folder and read it in:
+
+```r
+rents <- read.csv("apartment_rents.csv")
+str(rents)
+summary(rents)
+```
+
+You should see 30 observations of 3 variables, with a mean size of about 875 square feet and a mean rent of about 1557 dollars.
+
+## Watch it once: a worked demonstration
+
+Here is the method on five made-up listings, small enough to check by hand:
+
+| size (sq ft) | 500 | 600 | 700 | 800 | 900 |
+|---|---|---|---|---|---|
+| rent (dollars) | 1100 | 1250 | 1300 | 1450 | 1500 |
+
+The mean size is $\bar{x} = 700$ and the mean rent is $\bar{y} = 1320$. The least-squares slope compares how size and rent move away from their means together:
+
+$$b_1 = \frac{\sum (x - \bar{x})(y - \bar{y})}{\sum (x - \bar{x})^2} = \frac{100000}{100000} = 1.0$$
+
+so each extra square foot goes with one more dollar of rent, on average. The line passes through the point of means, which gives the intercept $b_0 = \bar{y} - b_1 \bar{x} = 1320 - 700 = 620$. The fitted line is
+
+$$\widehat{\text{rent}} = 620 + 1.0 \times \text{size}.$$
+
+For the 600 square foot listing the line predicts $620 + 600 = 1220$ dollars. The actual rent is 1250, so the residual, actual minus predicted, is $+30$ dollars: this listing rents for 30 dollars more than the line expects. Doing the same for all five listings gives residuals of $-20$, $+30$, $-20$, $+30$ and $-20$. They add to zero, as least-squares residuals always do, and they show no trend with size, so a straight line is a fair summary of these five listings.
+
+## Your task, step by step
+
+1. Make a scatter plot with size on the horizontal axis and rent on the vertical axis, using `plot(rent_usd ~ size_sqft, data = rents)`. Describe the direction, form and strength of the relationship in one sentence before computing anything.
+2. Compute the correlation with `cor(rents$size_sqft, rents$rent_usd)`, and square it.
+3. Fit the least-squares line with `fit <- lm(rent_usd ~ size_sqft, data = rents)` and read its intercept and slope with `coef(fit)`.
+4. Add the line to your scatter plot with `abline(fit)`.
+5. Write one sentence interpreting the slope and one interpreting the intercept, each with units, and say whether the intercept means anything for these listings.
+6. Make a residual plot with `plot(rents$size_sqft, resid(fit))` followed by `abline(h = 0, lty = 2)`, and describe what you see.
+7. Find the two listings with the most negative residuals and the one with the most positive residual, using `rents[order(resid(fit)), ]`.
+8. Predict the rent of a 1000 square foot apartment with `predict(fit, newdata = data.frame(size_sqft = 1000))`, then predict a 2000 square foot apartment and explain why the second prediction is much less trustworthy.
+
+### Checkpoint 1: the line itself
+
+The scatter plot should rise from lower left to upper right in a narrow band with no curve. The correlation should be about 0.974, and its square about 0.949: size accounts for about 95 percent of the variation in rent among these listings. The intercept should be about 513.25 and the slope about 1.1935. If your slope is near 0.8 instead, you have regressed size on rent: the variable you want to predict goes on the left of the tilde.
+
+### Checkpoint 2: the residuals
+
+The residual plot should show a shapeless horizontal band around zero, roughly from minus 140 to plus 100 dollars, with no curve and no fan shape. The residual standard deviation, which `sigma(fit)` reports, should be about 74 dollars. The two most negative residuals belong to A09, 940 square feet at 1495 dollars, about 140 dollars below the line, and A21, about 139 dollars below. The most positive is A30, about 99 dollars above. The prediction for 1000 square feet should be about 1707 dollars.
+
+![Scatter plot of monthly rent against size with the least-squares line](../assets/figures/unit-02/rent-size-scatter.svg){fig-alt="Scatter plot of 30 apartment listings, monthly rent in US dollars against size in square feet from 470 to 1290; the dots follow a rising straight band closely, with the dashed least-squares line through them."}
+
+![Residual plot for the rent line](../assets/figures/unit-02/rent-residuals.svg){fig-alt="Residual plot: 30 residuals from the least-squares rent line plotted against size; they scatter evenly around a dashed zero line between about minus 140 and plus 100 dollars, with no curve or fan shape."}
+
+## What the line tells you
+
+The slope is the heart of the result. Among these listings, each additional square foot goes with about 1.19 dollars more in monthly rent, so 100 extra square feet go with about 119 dollars more. That is a statement about averages across listings, not a promise about any one apartment: a renter who finds a place 100 square feet larger will not necessarily pay exactly 119 dollars more.
+
+The intercept, about 513 dollars, is the line's height at zero square feet. No apartment has zero floor area, and the smallest listing here is 470 square feet, so the intercept has no meaning of its own for these data. It is needed to place the line, and nothing more.
+
+A correlation of 0.974 is very strong, and the residual plot backs it up: no curve, no fan, no listing far from the rest. The residual standard deviation, about 74 dollars, is the typical size of a prediction miss, which is a more useful measure of accuracy for a renter than the correlation. Listing A09 rents for about 140 dollars less than its size predicts. A large negative residual flags a listing worth a closer look, perhaps a bargain, perhaps a place with a problem the size column cannot show.
+
+The 2000 square foot prediction, about 2900 dollars, is an extrapolation: it lies far outside the range of sizes the line was fitted to. Nothing in these thirty listings says the straight-line pattern continues that far, and large luxury units often follow different pricing. Predict only within the range of the data unless you have a separate reason to trust the line beyond it.
+
+Finally, the line describes an association. Size does push rent up, but larger apartments may also be newer or in better buildings, and the line credits all of that to size.
+
+## What you will have at the end
+
+You will have an R script that reads the data, makes the scatter plot with its fitted line and the residual plot, and computes the correlation, the coefficients, the residual standard deviation and two predictions, plus a short written interpretation of the slope, the intercept, the residuals and the extrapolation. Keep the script: Lab 3 reuses the same commands for reading data and summarizing a column.
+
+## Where to go next
+
+[Lab 3: Resampling a cafe spending sample](unit-03.qmd) asks how much a summary would change from one sample to the next. [Lab 1](unit-01.qmd) has the one-variable summaries this lab built on.

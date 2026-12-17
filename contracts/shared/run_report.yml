@@ -1,0 +1,55 @@
+# v3 record — shared artifact contract. The honest run report every run/pilot operation ends in.
+id: contract:run_report
+kind: artifact_contract
+version: 0.1.0
+title: Run report (honest, separated account)
+owner: shared
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/contracts/shared/run_report.yml + docs/trace-reporting.md section 5
+  disposition: port_with_rewrite
+summary: >
+  Every run and pilot operation ends in an honest run report that SEPARATES, without blurring: run
+  identity, changed files, unresolved issues, warnings, gates, and human-reserved decisions. A draft is
+  never reported release-ready; an unmet gate is reported unmet; a skipped step is reported skipped.
+required_sections:
+  - Run identity
+  - Changed files
+  - Unresolved issues
+  - Warnings
+  - Gates
+  - Human-reserved decisions
+conditional_projections:                 # additive report projections — NOT separate primary artifacts
+  visual_argument:
+    applies_when: an Authoring run that authored one or more statistics-family pages.
+    shape: >
+      one row PER PAGE — page, visual_intensity, required roles, planned artifact ids, actual page evidence
+      by category, worked examples with/without visuals, and any below-target (unmet_visual_standard) warning.
+      Below-target is REPORTABLE, never silently reclassified; a code_scaffold / notation_table /
+      decorative_image is never reported as counted visual evidence.
+    governed_by: control:statistics_visual_argument_standard
+  visual_decision_summary:
+    applies_when: >
+      a FULL-COURSE / express batched Authoring run (authoring_run_scope full_course|full_course_express). A
+      single week-slice run may carry only the relevant week or no summary at all (partial coverage is not an
+      error).
+    shape: >
+      one row PER SCHEDULED WEEK — week_id, a visual_need_decision (required|recommended|optional|not_needed),
+      an explicit rationale (not_needed included), and, for required/recommended, a named/planned/deferred
+      asset. Week ids are unique and contiguous; a declared scheduled count or totals tally must reconcile
+      with the rows.
+    severity: >
+      BLOCK — a full-course run report missing the summary, omitting a scheduled week/decision/rationale, or
+      counting an eval:false SOURCE chunk as rendered visual evidence. It requires no optional visual and no
+      rendered figure for every week.
+    checked_by: check:visual_decision_summary
+checked_by: check:run_report_structure
+also_checked_by:
+  - check:visual_decision_summary          # the conditional full-course visual_decision_summary projection
+private_public_boundary: >
+  a private record; it must not leak _state paths or gate-BLOCKED prose onto a public surface. The
+  executable-claims evidence it summarizes stays private (contract:executable_claims_evidence).
+limitations: >
+  Evidence, not authority. A run report may not grant authorization or certify a human-reserved gate. The
+  visual projections are structural/advisory accounting — they certify no visual quality, correctness,
+  accessibility, or release.

@@ -1,0 +1,46 @@
+# v3 record — shared artifact contract. NON-EXECUTABLE (the release checklist over the single release bar).
+id: contract:release_checklist
+kind: artifact_contract
+version: 0.1.0
+title: Release Checklist (single release bar; no self-release)
+owner: shared
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/contracts/shared/release_checklist.yml
+  disposition: port_with_rewrite
+summary: >
+  The checklist that ORGANIZES the SINGLE release bar (control:release_human_authority) — every gate, its
+  evidence source, and its automated / reviewer / human-reserved status kept DISTINCT — and stages the final
+  release decision for a human. No self-release: automation may not set the final release decision; a complete
+  checklist with all automated rows green is still ready_for_human_review, never released. It reuses the existing
+  gate-status vocabulary and adds no release-readiness ladder.
+required_fields:
+  - required_gates                    # every gate in the bar + evidence_source + automated_status / reviewer_status / human_reserved_status (kept distinct)
+  - release_tier                      # minimum_viable_release | department_ready (evidence organization, NOT a new ladder)
+  - human_reserved_decision_status    # ready_for_human_review | passed_by_human | blocked | deferred_with_reason per human-reserved gate
+  - final_release_decision_ref        # ref to contract:human_decision_trace (decision_type: release) — NOT settable by automation
+  - unresolved_items                  # blockers + holds + warnings + deferred surfaced, never hidden
+  - no_self_release_statement         # explicit: the checklist/run cannot release/deploy/seal/publish; only a human does
+final_decision_rule: >
+  The final release decision lives in a contract:human_decision_trace entry (decision_type: release); it is
+  passed_by_human only with a decision_maker + scope + date, and may never be set by automation, state, a report,
+  a check result, a profile, a delivery record, or a prior output. A clean automated suite may move a
+  human-reserved gate only to ready_for_human_review; it may never produce passed_by_human. No unresolved
+  blocker, hold, warning, or deferred item may be hidden.
+checked_by: check:release_checklist_structure
+also_checked_by:
+  - check:release_gate_status_consistency   # no passed_automated on a human-reserved gate; no cross-source drift; release needs a human decision
+control_traces:
+  - control:release_human_authority
+  - control:boundary_public_private_lms
+  - control:accessibility_rendered_review
+  - control:source_authority_classification
+gate_effect: >
+  Organizes the single release bar. It is satisfied at the release tier ONLY when every gate's evidence is
+  present AND the final release decision (human_decision_trace) is passed_by_human. A passed_automated on a
+  human-reserved gate, an automation-set final decision, a hidden blocker/hold/warning/deferred item, or a
+  release claimed without a valid human-decision trace fails closed.
+human_reserved: the final release decision; the four sign-offs; the diagnostic-grade vs course-grade promotion call.
+limitations: >
+  EVIDENCE + ORGANIZATION, not authority. The checklist cannot release, seal, deploy, or publish; it stages the
+  decision for a human. It carries no production lane and owns no artifact domain.

@@ -1,0 +1,86 @@
+# Lab 1: Cart on an Inclined Track
+
+::: {.callout-note}
+This lab belongs to a synthetic demonstration course. An AI model wrote it, and its dataset was generated to behave like real measurements; no real cart was measured. No text is copied from a published book or website. The lab is ungraded practice: nothing from it is handed in.
+:::
+
+## What this lab is for
+
+The Unit 1 notes show that the slope of a velocity-time graph is the acceleration. This lab puts that idea to work on data. A motion sensor at the top of a low-friction track, tilted at 4.0° to the horizontal, watched a cart roll down the track and recorded its position and velocity twenty-five times in a little over a second. You will plot the readings, read the cart's acceleration from the slope of the velocity-time graph, check it a second way, and compare it with the acceleration that the tilt alone predicts, $g\sin\theta$.
+
+The comparison is the heart of the lab. If the track were perfectly frictionless and the cart a sliding block, its acceleration down the slope would be $g\sin\theta$ exactly. Real carts do not quite reach that value, and deciding whether your measured value is close enough, and why it falls short, is the kind of judgment experimental physics asks for.
+
+By the end of the lab you will be able to:
+
+- read an acceleration from the slope of a velocity-time graph, and a starting velocity from its intercept;
+- check one estimate of an acceleration against an independent one made from the positions;
+- compare a measured acceleration with a prediction, as a percentage difference, and give a physical reason for the gap;
+- explain why a straight-line fit to many points is steadier than the slope between two neighbouring points.
+
+## Before you start: setup and tools
+
+You need a spreadsheet program that can make a scatter plot and add a trend line with its equation shown, such as a free office suite or an online spreadsheet. Every common spreadsheet has this option in its chart menu: look for "trend line" or "trendline", choose linear, and tick the box that displays the equation. Step 6 also uses a second-order polynomial trend line, which sits in the same menu.
+
+Read the Unit 1 sections on the velocity-time graph and on the constant-acceleration equations first. You will also need a calculator for $g\sin\theta$, with $g = 9.8$ m/s². Allow about an hour, in class or at home.
+
+## Files you need for this lab
+
+Download one file:
+
+- [cart_incline_motion.csv](../downloads/unit-01/cart_incline_motion.csv) holds twenty-five readings from the motion sensor, one per row.
+
+It has three columns. The column `time_s` is the time in seconds since the sensor started recording, in steps of 0.05 s. The column `position_m` is the cart's distance in metres down the track from where it was when recording began. The column `velocity_m_s` is the sensor's own reading of the cart's velocity down the track, in metres per second. Positions are given to the nearest millimetre. The cart was released a moment before recording began, so it is already moving in the first row.
+
+Open the file and plot position against time before you do anything else. Your plot should look like the figure: the points rise slowly at first and then faster, curving upward, because the cart speeds up.
+
+![Position readings from the motion sensor](../assets/figures/unit-01/lab-cart-positions.svg){fig-alt="Twenty-five position readings plotted against time from 0 to 1.2 s. The points rise from zero to just over 0.6 m, and the rise gets steeper as time goes on, so the points curve upward."}
+
+## Watch it once: a worked demonstration
+
+Here is the whole method on a small, made-up dataset that is easy to check by hand. A different cart on a track tilted at 3.0° gives these velocity readings:
+
+| time (s) | velocity (m/s) |
+|---|---|
+| 0.0 | 0.30 |
+| 0.5 | 0.56 |
+| 1.0 | 0.79 |
+| 1.5 | 1.06 |
+| 2.0 | 1.29 |
+
+Plotted against time, the five points lie close to a straight line. A linear trend line through them has a slope of about 0.50 m/s² and crosses the time axis's zero at about 0.30 m/s. The slope is the acceleration; the intercept is the velocity when recording began.
+
+![Velocity against time for the demonstration data](../assets/figures/unit-01/lab-demo-velocity.svg){fig-alt="Five velocity readings from 0.30 m/s at time zero to 1.29 m/s at 2.0 s, lying close to a dashed straight line. A label gives the slope as about 0.50 m/s squared and the intercept as about 0.30 m/s."}
+
+Now the prediction. For a 3.0° tilt, $g\sin\theta = 9.8 \times \sin 3.0^\circ = 0.513$ m/s². The measured 0.50 m/s² is lower by $(0.513 - 0.50)/0.513$, about 3 percent. A measured value a few percent below $g\sin\theta$ is typical for a rolling cart: a little friction in the wheel bearings, a little air drag, and the energy that goes into spinning the wheels all hold it back slightly. A measured value well above $g\sin\theta$ would be a warning sign of a mistake, since nothing in the setup pushes the cart down the slope harder than gravity does.
+
+## Your task, step by step
+
+1. Open the data and make a scatter plot of velocity against time, with time on the horizontal axis and velocity on the vertical axis.
+2. Add a linear trend line to the velocity plot and display its equation. Record the slope as your first estimate of the acceleration and the intercept as the cart's velocity when recording began, each with its unit.
+3. Fit separate linear trend lines to the first thirteen and the last thirteen velocity points, sharing the middle point, and record both slopes.
+4. Compute the predicted acceleration $g\sin\theta$ for the track's tilt of 4.0°, using $g = 9.8$ m/s².
+5. Compute the percentage difference between your first estimate and the prediction, as the difference divided by the prediction.
+6. As an independent check, add a second-order polynomial trend line to your position-time plot. For constant acceleration, position follows $x = v_0 t + \tfrac12 a t^2$, so twice the coefficient of $t^2$ is a second estimate of the acceleration. Record it.
+7. Write down your two estimates of the acceleration, the prediction, the percentage difference, and three or four sentences on how well they agree and why the measured value differs from the prediction.
+
+### Checkpoint 1: the plots look right before you fit anything
+
+Your velocity points should rise from a little above 0.1 m/s in the first row to about 0.9 m/s in the last, lying close to a straight line but not exactly on it: a few points sit slightly above or below their neighbours. If your velocities fall instead of rise, check that you plotted the velocity column and not the time column on the vertical axis. If your position plot is a straight line rather than a curve, you have probably plotted velocity against position by mistake.
+
+### Checkpoint 2: independent estimates agree
+
+Your slope from all the velocity points should come out a little above 0.6 m/s², and your intercept a little above 0.1 m/s. The two half-data slopes should agree with each other and with the full slope to within about ten percent. The polynomial estimate from the positions should agree with the velocity-time slope to within a few percent. The prediction for 4.0° is about 0.68 m/s², so your measured acceleration should fall a few percent below it. If the polynomial estimate is about half of the others, you have not yet doubled the $t^2$ coefficient.
+
+## What the numbers tell you
+
+Your velocity points scatter a little around their trend line. That scatter is measurement noise, the small random errors every sensor makes. A trend line copes with noise by using all twenty-five points at once, so its slope is far steadier than the slope between any two neighbouring points, which could be thrown off by a single unlucky reading. The half-data fits show this directly: each uses fewer points, so the two slopes differ from each other more than either differs from the full fit.
+
+The polynomial fit is a different way of averaging, applied to the positions instead of the velocities. That it agrees with the velocity-time slope is evidence that the acceleration really was constant over the run. If the acceleration had changed, for example because of a rough patch on the track, the velocity points would bend away from a straight line, and the two halves would give clearly different slopes.
+
+The gap between your measured acceleration and $g\sin\theta$ is the most interesting result. The prediction treats the cart as a block sliding without friction. A real cart has wheels that must be set spinning, bearings with a little friction, and a body that pushes air aside. Each takes a small share of the work that gravity does, so the cart speeds up a little less than a frictionless block would. Unit 2 will let you describe this as a small friction force up the slope, and Unit 3 as energy turned to heat and to the wheels' rotation. A difference of a few percent is consistent with these effects. A difference of twenty or thirty percent would suggest something else, such as a tilt angle that was measured wrongly.
+
+Finally, write down one change to the experiment that would give a more reliable estimate of the acceleration, and say why it would help.
+
+## What you will have at the end
+
+You will have two plots, position against time with its polynomial fit and velocity against time with its linear fit; two estimates of the cart's acceleration with their units; the predicted value $g\sin\theta$ and the percentage difference from it; and a short paragraph explaining the agreement between your estimates and the gap between measurement and prediction. Keep them with your Unit 1 notes: the [Unit 1 notes](../notes/unit-01.qmd) explain the slope and area ideas the lab uses, and the [Unit 2 notes](../notes/unit-02.qmd) return to this same cart when they explain where its acceleration comes from.

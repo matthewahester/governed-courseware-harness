@@ -1,0 +1,22 @@
+# SYNTHETIC bad fixture — INERT. A record whose verification_status is superseded but whose supersedes is
+# 'none' (no archived predecessor link). Expected: BLOCK (a superseded record is archived + LINKED).
+schema_type: verification_set
+bad_for: [verification_record_integrity]
+expect_error_contains: "archived + LINKED"
+records:
+  - record_id: r1
+    target_ref: {target_id: t1, path: _state/verification/w6, role: lab, status: referenced}
+    verification_method: reproduce_script
+    script_provenance: {script_ref: scripts/verify_w6.R, tool: R, version: "4.4.1", script_status: executed}
+    inputs: {seed: 200}
+    environment: {runtime: R, version: "4.4.1"}
+    captured_output: "perm_p reproduced as 0.058 (synthetic)"
+    captured_values: [{ref: v1, value: "0.058"}]
+    asserted_values: {relation: subset_of_captured, values: ["0.058"]}
+    faithfulness_review: "the transcription faithfully reflects the recorded run output"
+    computed_evidence_status: computed_and_reproduced
+    verification_status: superseded
+    correctness_signoff_status: ready_for_human_review
+    supersedes: none
+    surface: private
+    boundary_statement: "PRIVATE verification record."

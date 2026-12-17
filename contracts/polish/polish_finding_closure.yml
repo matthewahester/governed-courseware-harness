@@ -1,0 +1,93 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape). v3-native.
+id: contract:polish_finding_closure
+kind: artifact_contract
+version: 0.2.0
+title: Polish finding closure
+owner: polish
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+version_note: >
+  `version` is the CANONICAL RECORD (shape) version of this contract. It is a DIFFERENT thing from the
+  `protocol_version` field an instance carries, which is the RUNTIME closure-protocol version it was
+  produced under (polish_closure.PROTOCOL_VERSION, currently 0.2.0). They are aligned at 0.2.0 today and
+  move together, but a record-shape change and a protocol change are distinct events. Structural validation
+  and runtime re-derivation accept only the current protocol_version; a record at a historical version
+  (e.g. 0.1.0) is preserved as history and does not re-derive a current verified_closed until a real
+  operation re-records it.
+summary: >
+  The reconciled CURRENT answer to "what is known about this finding right now", derived from the handoff,
+  the applied change batch, the recheck receipts, and the live artifact. It exists because the same finding
+  could otherwise sit `selected` in one ledger and `resolved` in another with no precedence rule and no
+  record of which is right.
+relationship_to_the_ledger_disposition: >
+  The findings-ledger `disposition` is a WORKFLOW POSITION (open, selected, deferred, resolved...). This is
+  a separate, evidence-derived statement about verification. They are never conflated: a finding can be
+  `resolved` in a repair ledger while its closure is `repair_applied_unverified`, and that disagreement is
+  precisely the thing this record exists to surface rather than hide.
+required_fields:
+  - schema_type                 # polish_finding_closure
+  - protocol_version
+  - finding_ref
+  - current_disposition
+  - reasons                     # why this disposition, in plain language
+  - original_observation        # preserved history; never overwritten
+  - required_checks
+  - receipts                    # one summary row per receipt considered
+  - closure_digest              # recomputed on load
+optional_fields:
+  - current_observation
+  - handoff_digest
+  - repair_operation_id
+  - repair_batch_ref
+  - closure_history             # every prior reading, in order; append-only
+  - historical_verified_closure # the fact of a past `verified_closed`, preserved across later readings
+  - governing_episode_seq       # which recheck episode this reading rests on
+  - recheck_episode_count       # how many episodes the ledger holds
+  - superseded_episodes         # every episode set aside, with the reason it cannot speak for the present
+  - date
+  - limitations
+current_disposition_enum:
+  - verified_closed             # handoff bound + batch applied + every required check executed and passed in the governing episode + live matches + the analyzer agrees
+  - repair_applied_unverified   # the write happened and verification ANSWERED NO, or was never attempted
+  - verification_incomplete     # an episode exists, nothing in it failed, and it still does not satisfy the requirement against the CURRENT basis
+  - reproduced_after_repair     # the originating analyzer still reports it
+  - closure_invalidated         # it was closed, and the artifact or the evidence no longer holds
+  - not_closed                  # no repair evidence at all
+disposition_rule: >
+  `verified_closed` requires ALL FIVE of: a handoff that binds, a change batch in an applied state, an
+  executed passing receipt for EVERY required check in the GOVERNING recheck episode, a live artifact
+  still holding the approved output bytes, and the originating analyzer's own current account agreeing
+  that the finding no longer reproduces. Any shortfall takes the honest lesser disposition and records the
+  reason. A closure is never claimed from the write succeeding.
+disjointness_rule: >
+  `repair_applied_unverified` and `verification_incomplete` are DISJOINT and neither is ever
+  `verified_closed`. The axis between them is whether verification returned an ANSWER: a required check
+  that executed and FAILED, or no recheck episode at all, is `repair_applied_unverified` — something is
+  known and it is not good enough. An episode that exists with nothing failed but a required check
+  missing, inapplicable, or resting on a basis that no longer matches reality is `verification_incomplete`
+  — the answer is unknown. They are separated because they call for different human actions.
+governing_episode_rule: >
+  Dispositions are derived from the LATEST APPLICABLE episode of the append-only recheck ledger
+  (`contract:polish_recheck_episode`), by ONE canonical derivation that every report level reads. A stale
+  pass may not mask a current failure; a stale failure may not veto a current pass. A ledger whose
+  recorded chain does not re-walk — including one TRUNCATED to its final episode, whose surviving entry
+  still names a predecessor that is gone — supports no closure and invalidates it.
+history_rule: >
+  `original_observation` is retained across every reconciliation. Repeated inspection reconciles with the
+  existing finding identity — one closure per finding — rather than duplicating unchanged findings.
+  Every prior closure READING is retained in `closure_history`, and a historical `verified_closed` is
+  preserved in `historical_verified_closure` across every later reading — so a repair that was verified
+  and later broke reports `closure_invalidated` without erasing that it once held, and a recovery is
+  distinguishable from a first success.
+does_not_certify: >
+  `verified_closed` means the approved repair was made and the required checks passed. It is EVIDENCE THAT
+  PREPARES A HUMAN DECISION. It is not a commit, not a publication, not a release, and not a certification
+  of correctness, pedagogy, accessibility, or source legality.
+checked_by: check:polish_repair_closure
+governed_by: policy:polish_recheck_and_closure
+limitations: >
+  A verification statement about one finding and one bounded repair. It says nothing about any other
+  finding, artifact, or quality dimension.

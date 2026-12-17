@@ -1,0 +1,87 @@
+# v3 foundation record — runbook. NON-EXECUTABLE specification (procedure).
+# The reusable Format and Course Consistency Polish OPERATION. Proof-neutral: it carries no proof_pilot,
+# it is not a scenario, and it adds no operational proof.
+id: runbook:polish:polish_format_consistency
+kind: runbook
+version: 0.1.0
+title: Polish — format and course consistency (read-only inspection)
+owner: polish
+run_attributes:
+  purpose: polish
+  lane: authoring
+  authorization: diagnose
+  target_surface: public
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  A bounded, READ-ONLY inspection of an existing public artifact set against a selected COURSE-FAMILY
+  profile, using the selected Format and Course Consistency analyzers. It observes structure, evaluates it
+  against the profile, and writes typed findings, targeted questions, and preserved negative evidence into
+  the Polish workspace. It writes no course artifact and assembles no change batch.
+lane_note: >
+  The lane binds the OWNER and SURFACE the inspected artifacts belong to (Authoring / public), which is how
+  the resolver pins the surface; it does NOT make this run a writer. The `diagnose` authorization is the
+  read-only ceiling: a repair of anything found here is a SEPARATE, separately-authorized owner-scoped
+  operation with its own preview, preview-bound approval, and recheck.
+assembled_from:
+  - artifact_scope                # the artifact root plus the readable page globs, minus the excluded paths
+  - selected_analyzers            # the Format/Consistency analyzers to run (this tranche: page_anatomy)
+  - selected_course_family_profile  # exactly one, pinned by the resolver at a version
+  - inherited_controls            # the invariant control floor plus the operation's selected controls
+  - inspection_depth              # how much observation evidence is retained (normal | detailed | audit)
+  - finding_behavior              # which typed outcomes become findings, and at what severity
+  - target_surface                # public
+governed_by:
+  - policy:polish_format_consistency
+  - policy:polish_route_and_disposition
+produces:
+  - contract:polish_workspace
+  - contract:polish_findings_ledger
+  - contract:polish_structural_observation
+  - contract:run_report
+  - contract:check_result_trace
+checks:
+  - check:course_family_page_profile
+  - check:polish_workspace_structure
+  - check:polish_findings_ledger
+  - check:run_report_structure
+steps:
+  - id: fc.scope
+    description: >
+      bind the artifact scope from the operation spec; refuse any path that escapes the artifact root or
+      matches an excluded/private path; record the corpus manifest with a per-file hash
+  - id: fc.observe
+    description: >
+      run the selected analyzers read-only over each artifact; record one structural observation per
+      artifact; an observation judges nothing
+  - id: fc.evaluate
+    description: >
+      resolve each artifact's variant from durable profile rules; bind observed labels to semantic roles;
+      compare with the selected profile; emit typed evaluation outcomes with their evidence
+  - id: fc.record
+    description: >
+      write findings for the finding-bearing outcomes only; raise one targeted question per unresolved
+      family decision; preserve intentional exceptions, no-change evaluations, and refuted candidates in
+      the no-change ledger; re-inspection refines an existing finding rather than duplicating it
+  - id: fc.report
+    description: >
+      assemble the normal / detailed / audit views and the run report from the same durable state; report
+      honestly that no course file was changed
+stop_conditions:
+  - no course-family profile is selected, or the selected profile does not resolve, or it is not applicable
+    to this artifact family
+  - a page's variant cannot be resolved (ambiguous, or no default) — the page is reported for review rather
+    than evaluated against a guessed variant
+  - an artifact path escapes the declared artifact root or matches an excluded/private path
+  - a boundary leak in the inspected set stops and flags
+human_reserved:
+  - the posture of any expectation whose family decision is still unresolved (recorded as a question, never answered by the run)
+  - pedagogical quality, mathematical/statistical correctness, accessibility conformance, source legality, release
+forbidden_actions:
+  - any course-artifact write (this operation is read-only; repair is a separate authorized operation)
+  - assembling or applying a change batch
+  - opening private assessment/key/rubric/secure/LMS material
+  - rendering, publishing, or deploying the course
+  - treating a profile expectation as a certification or a release gate

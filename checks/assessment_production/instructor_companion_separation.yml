@@ -1,0 +1,29 @@
+id: check:instructor_companion_separation
+kind: check
+version: 0.1.0
+title: Instructor-companion separation (separately inventoried; never merged into the student package)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/assessment_production/instructor_companion_separation.yml
+executable: scripts/check_instructor_companion_separation.py
+provenance:
+  v2_source: curriculum-agent-v2/runbooks/assessment/assessment_production_private.yml (instructor-only outputs) + docs/33
+  disposition: port_with_rewrite
+summary: >
+  Read-only check that the instructor-only companion is SEPARATELY inventoried and never merged into the student
+  package. It reuses the SHARED boundary core (on_public_render_surface); it executes nothing and inspects no
+  real content (synthetic fixtures only).
+severity_model:
+  block:                                # ERROR — gates the run
+    - instructor-companion assembly without its named instructor_companion_assembly operation grant
+    - the companion not separately inventoried (empty companion inventory)
+    - the companion included in / listed inside the student package
+    - the companion on a public/render/export surface (or a non-private surface)
+    - mixed student-facing and instructor-only ownership in one artifact
+  never_automated:
+    - approving the companion; whether a key/solution/rubric is accepted; delivery; release
+limitations: >
+  Separation EVIDENCE, not authority. It certifies no correctness and grants no release; it reuses the shared
+  boundary core and adds no new authorization ladder.

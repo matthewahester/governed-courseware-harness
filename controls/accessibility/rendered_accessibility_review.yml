@@ -1,0 +1,29 @@
+# v3 canonical INVARIANT control — the human-reserved rendered-accessibility verdict.
+id: control:accessibility_rendered_review
+kind: accessibility_control
+version: 0.1.0
+title: Rendered accessibility review
+owner: shared
+invariant: true
+default_control_level: blocking_gate
+decision_authority: human_reserved
+provenance:
+  v2_source: curriculum-agent-v2/controls/accessibility/rendered_accessibility_review.yml
+  disposition: port_with_rewrite
+summary: >
+  Accessibility conformance on rendered artifacts is a human-reserved verdict. Static lint and alt-text
+  presence are evidence, not certification; the harness may never emit "WCAG/ADA compliant" or
+  "screen-reader certified". Accessibility is never a boundary override — nothing moves private/LMS to a
+  public surface "for accessibility".
+applies_when: any operation that prepares or reports accessibility evidence on a rendered artifact.
+does_not_apply_when: >
+  an operation that makes no accessibility claim exercises no accessibility verdict; the invariant remains
+  present and its authority is never lowered.
+enforced_in_v3:
+  - docs/authority-model.md section 3 (accessibility conformance sign-off human-reserved)
+  - OPERATING_RULES.md section 9 (checks are evidence, not certification)
+required_trace: the run report's accessibility-conformance human-reserved decision, PREPARED never finalized.
+limitations: >
+  Evidence, not certification. The static-lint / alt-presence layer is automated EVIDENCE; the rendered
+  conformance verdict is human_reserved and may never be lowered. The a11y lint/report substrate is ported
+  by obligation with the accessibility tool family.

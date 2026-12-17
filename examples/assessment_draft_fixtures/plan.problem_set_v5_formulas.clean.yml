@@ -1,0 +1,72 @@
+# SYNTHETIC Assessment Draft fixture — wholly invented, key-free, no real course content.
+# CURR-ASSESSMENT-FORMULAS-WORDING-V01-001: a problem-set plan that names the v0.5 document structure
+# and the tagged v0.3 appearance as visible plan overrides. Neither is a standing default; this plan
+# exists only for the tagged end-to-end case and the source-check cases.
+schema_type: assessment_draft_plan
+plan_id: adp-synthetic-formulas-wording
+kernel_version: 0.1.0
+course:
+  title: Introductory Statistics (synthetic)
+  label: STAT 20100
+  term: Fall 2026
+public_sources:
+- source_id: syllabus
+  title: Synthetic course outline
+  role: coverage_basis
+  access: local_file
+  path: course_sources/syllabus.md
+  sha256: b0a9749492cd5a21357cd49d3616b026f704dd41d0a495874732eb11aa8da67c
+- source_id: unit-notes
+  title: Synthetic public unit notes
+  role: outcome_basis
+  access: local_manifest
+  manifest_path: course_sources/unit-notes.manifest.yml
+  manifest_sha256: 6d6ade542c40d1b17bf34af805f16d92dce453cc96a53d4fde84aa1e55eaf2a3
+assessment:
+  family: problem_set
+  title: Evidence Synthesis Practice
+  purpose: Ordinary synthetic practice that prints formulas in the course notes' own notation.
+coverage:
+  units:
+  - Unit 2
+  topics:
+  - Risk and treatment effects
+  - Combining study estimates
+  - Comparing two proportions
+  outcomes:
+  - Compute risk-based measures of a treatment effect.
+  - Combine study estimates with inverse-variance weights.
+  - Pool two proportions.
+expectations:
+  student_time_minutes: 50
+  item_count: 3
+  item_types:
+  - multi_part
+  - computation
+balance:
+  interpretation: moderate
+  computation: heavy
+  visual_reasoning: none
+  explanation: moderate
+  transfer: light
+allowed_resources:
+- Calculator
+response:
+  medium: on_paper
+  response_space_policy: inherit
+document_structure:
+  profile: template_profile:assessment_document_anatomy_problem_set_v5
+  version: 0.5.0
+pdf_appearance:
+  profile: template_profile:assessment_pdf_style_course_handout_standard_tagged_v3
+  version: 0.3.0
+adjustments: []
+target_root: D:/synthetic-assessment-draft-home/problem_set_v5
+ceiling:
+  draft_only: true
+  no_publication: true
+  no_lms: true
+  no_release: true
+  no_answer_material: true
+unresolved_assumptions: []
+unresolved_blockers: []

@@ -1,0 +1,14 @@
+# SYNTHETIC Release Review evidence bundle — INERT, non-production. Identifies the package under review BY
+# reference (path/role/status/permitted metadata); lane-less; owns no domain; nothing inspected. Expected 0 errors.
+schema_type: release_review_evidence_bundle
+bad_for: []
+bundle_id: rr-exmp200-01
+lane: none
+owns_artifact_domain: false
+reviewed_artifacts:
+  - {ref: "_state/build/exmp-200-site", role: build_site, status: reviewed, surface: private, permitted_metadata: {pages: 15}}
+  - {ref: "_state/assessment/w6/private_package", role: ap_package, status: accepted, surface: private, permitted_metadata: {items: 8}}
+  - {ref: "_state/delivery/w6", role: delivery, status: staged, surface: private, permitted_metadata: {staged: 2}}
+  - {ref: "_state/assessment/student_final/candidate.yml", role: student_final, status: prepared, surface: private}
+  - {ref: "_state/assessment/pdf/department_standard", role: private_review_pdf, status: rendered, surface: private}
+boundary_statement: "PRIVATE — reviewed by reference (path/role/status); nothing inspected, published, or released; off every public/render/export surface."

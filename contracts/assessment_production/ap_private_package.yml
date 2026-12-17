@@ -1,0 +1,52 @@
+# v3 record — Assessment Production artifact contract. NON-EXECUTABLE (the whole PRIVATE package shape).
+id: contract:ap_private_package
+kind: artifact_contract
+version: 0.1.0
+title: AP Private Package
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/runbooks/assessment/assessment_production_private.yml (package_directory_convention) + checks/shared/assessment_private_package.yml
+  disposition: port_with_rewrite
+summary: >
+  The whole PRIVATE Assessment-Production package: it bundles the production plan, produced key-free student
+  drafts, package manifest/inventory, and package review checklist under a private package root. A named access
+  grant is recorded only when the run actually read named existing private material. The ENTIRE tree is off every public render/export surface — never on
+  a render allow-list, never under _site/, never on a public/LMS export path. It is private by construction.
+required_fields:
+  - package_id                             # synthetic id
+  - package_root                           # a PRIVATE path (off the render allow-list); e.g. course_build/assessment_production/
+  - private_reads                          # explicit existing-private reads; [] means no existing private material was read
+  - access_grant_ref                       # CONDITIONAL: required only when private_reads is non-empty
+  - production_plan_ref                    # the AP production plan
+  - drafts                                 # the produced key-free student draft ids
+  - manifest_ref                           # the package inventory/manifest
+  - review_checklist_ref                   # the package-level review checklist
+  - render_excluded                        # must be true — the tree is excluded from every render/export allow-list
+  - boundary_statement                     # private by construction; off every public surface
+package_rule: >
+  The entire package tree stays PRIVATE: render_excluded must be true, package_root must be a private path, and
+  no member may sit on a public/_site/export/render path (enforced by check:ap_private_boundary over the shared
+  boundary core). Keys, answers, rubrics, secure variants, and LMS mechanics are excluded from the AP core.
+private_read_rule: >
+  The package repeats the plan's explicit private_reads list. A non-empty list requires a matching named
+  access_grant_ref, matching private_root_identity, and canonical private_root_fingerprint; an empty list requires no grant and does not permit one to be invented merely because the
+  generated output is private.
+checked_by: check:ap_private_boundary
+also_checked_by:
+  - check:ap_package_structure
+  - check:public_boundary_scan
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+  - control:source_authority_classification
+private_public_boundary: >
+  PRIVATE by construction — the whole tree is off every public render/export surface and never under _site/.
+  Nothing in it is promoted or released without the relevant human-reserved decision.
+gate_effect: >
+  A private artifact on a public/render/export path, or a package not render_excluded, gates the artifact. It
+  certifies no validity, correctness, security, accessibility conformance, or release.
+human_reserved: acceptance; any promotion/publication; release; assessment security.
+limitations: >
+  EVIDENCE + a private container, not authority. It bundles the private package honestly; it releases nothing.
+  PDF/style, pagination, student-final, delivery, and LMS work are out of the AP core (Tranche 5C).

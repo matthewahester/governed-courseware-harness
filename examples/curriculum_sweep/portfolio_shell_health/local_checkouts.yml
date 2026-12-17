@@ -1,0 +1,35 @@
+# MACHINE-LOCAL checkout bindings for the Curriculum Sweep. NOT canonical identity.
+#
+# WHY THIS FILE IS SEPARATE FROM THE REGISTRY. A course's identity is its `course_id` in
+# registries/course_portfolio.v3.yml — stable, machine-independent, and the same on every machine and in
+# every checkout that does not exist yet. The paths below are a fact about ONE filesystem. Keeping them
+# apart is what lets the registry mean the same thing everywhere; folding them together would make a path
+# on somebody's disk the thing a finding, a decision, or a profile binding attaches to.
+#
+# BINDINGS ARE EXPLICIT. A sweep never discovers a course by scanning a directory for something that looks
+# like one — a planted directory must not be able to join the portfolio. Every course reviewed is a course
+# somebody wrote down here.
+#
+# BINDINGS ARE FAIL-CLOSED. An active course with no binding here, or with a path that does not exist, is
+# REPORTED as `source_unavailable`, never silently skipped. A binding whose checkout declares a different
+# `site-url` than the registry records is REPORTED as `shell_unresolved` — that cross-check is what stops
+# a mis-aimed path from reviewing one course under another's identity.
+#
+# This particular file describes a made-up workstation (hostname example-workstation) holding checkouts of
+# the synthetic portfolio's three active courses. It is committed as a worked example of the shape; a
+# different machine writes its own and points the spec at that instead.
+binding_type: local_checkout_bindings
+machine: example-workstation
+recorded_by: synthetic fixture
+recorded_date: '2026-12-12'
+note: >
+  Machine-local paths for a made-up workstation. Not canonical identity; not portable; not authority.
+  Regenerating or replacing this file changes where the sweep looks, never who is in the portfolio.
+
+bindings:
+  - course_id: course:example-statistics
+    path: d:/checkouts/example-statistics
+  - course_id: course:example-linear-algebra
+    path: d:/checkouts/example-linear-algebra
+  - course_id: course:example-data-methods
+    path: d:/checkouts/example-data-methods

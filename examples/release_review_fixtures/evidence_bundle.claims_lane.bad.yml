@@ -1,0 +1,10 @@
+# SYNTHETIC bad evidence bundle — claims a production lane. Release Review is lane-less. Expected: BLOCK.
+schema_type: release_review_evidence_bundle
+bad_for: [release_review_evidence_bundle]
+expect_error_contains: "claims a production lane"
+bundle_id: rr-bad-01
+lane: assessment_production
+owns_artifact_domain: false
+reviewed_artifacts:
+  - {ref: "_state/build/exmp-200-site", role: build_site, status: reviewed, surface: private}
+boundary_statement: "private; reference-only"

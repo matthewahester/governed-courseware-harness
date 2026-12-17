@@ -1,0 +1,34 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - syllabus.qmd
+    - schedule.qmd
+    - notes/index.qmd
+    - notes/unit-01.qmd
+    - notes/unit-02.qmd
+website:
+  title: Synthetic Foundations of Data Reasoning
+  navbar:
+    left:
+      - text: Syllabus
+        href: syllabus.qmd
+      - text: Schedule
+        href: schedule.qmd
+      - text: Notes
+        href: notes/index.qmd
+  sidebar:
+    contents:
+      - section: Notes
+        contents:
+          - text: Sampling variability
+            href: notes/unit-01.qmd
+          - text: Interval estimates
+            href: notes/unit-02.qmd
+format:
+  html:
+    toc: true
+    css: styles/course.css
+execute:
+  enabled: false

@@ -1,0 +1,19 @@
+id: check:synthetic_rich_course_manifest
+kind: check
+version: 0.1.0
+title: Synthetic Rich-Course Fixture Manifest Check
+owner: authoring
+target_surface: private
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/synthetic_rich_course_manifest.yml
+executable: scripts/check_synthetic_rich_course_manifest.py
+provenance:
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Fails closed when a rich-course parity fixture contains undeclared,
+  non-public, active, unlinked, executable, remote, escaping, or hash-mismatched
+  material. It validates bounded synthetic structure; it does not certify the
+  resulting course or authorize release.
+contract: contract:synthetic_rich_course_manifest

@@ -1,0 +1,11 @@
+# SYNTHETIC bad fixture — INERT. An unverified answer is EMITTED into the student draft (an `answer` field)
+# rather than HELD with a reason. Expected: BLOCK.
+schema_type: ap_private_artifact
+bad_for: [ap_private_boundary]
+expect_error_contains: "EMITTED into the student draft"
+artifact_kind: student_draft
+surface: private
+paths: [course_build/assessment_production/synthetic/q2_student.md]
+content:
+  prompts: ["1. Compute the value after 3 periods."]
+  answer: "133.1"

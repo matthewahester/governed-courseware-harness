@@ -1,0 +1,432 @@
+[
+  {
+    "objectID": "labs/unit-03.html",
+    "href": "labs/unit-03.html",
+    "title": "Lab 3: Resampling a cafe spending sample",
+    "section": "",
+    "text": "Note\n\n\n\nThis lab belongs to a synthetic demonstration course. An AI model wrote it, and its dataset was generated to look like real cafe purchases; no real customer is described. No text is copied from a published book or website.\n\n\n\n\nA cafe owner wants to know how much a customer spends on a typical visit. She cannot track every customer, so she records forty purchases and computes their mean. But a different forty customers would have given a different mean. How different? This lab answers that question in two ways. First you will resample the forty purchases on a computer, thousands of times, and watch how much the mean moves: the bootstrap. Then you will compute an interval from a formula, using the standard error and a critical value, and compare the two.\nThe dataset is synthetic. It was made to behave like real purchases, with many small orders and a few large ones. The lab is ungraded practice for your own learning.\nBy the end of the lab you will be able to:\n\ndescribe the shape of a sample and explain why the mean and median differ;\nbuild a bootstrap distribution of the sample mean and read its spread as a standard error;\ncompute a 95 percent bootstrap percentile interval and a 95 percent t interval for a mean;\nexplain in plain words what the confidence level promises and what it does not.\n\n\n\n\nYou need the free R language, as in Lab 2. The commands are shown, not run, on this page; type or paste them into your own session. Resampling is random, so your bootstrap numbers will differ a little from the ones quoted here, and from a classmate’s. That variation is part of what the lab is about. Setting a seed with set.seed makes your own run repeatable.\nYou should be comfortable reading a CSV file into R and computing a mean, a median and a standard deviation. Allow about one class meeting, in class or at home.\n\n\n\nDownload one file:\n\ncafe_spending.csv holds forty purchases, one per row.\n\nIt has three columns. customer_id labels the purchase, from C01 to C40. spend_usd is the amount spent, in US dollars and cents. part_of_day is morning or afternoon.\nRead it in and pull out the amounts:\ncafe &lt;- read.csv(\"cafe_spending.csv\")\nspend &lt;- cafe$spend_usd\nlength(spend)\nsummary(spend)\nYour dot plot of the amounts should look like this one: a crowd of purchases below 15 dollars and a thin tail to the right.\n\n\n\nDot plot of the forty purchase amounts\n\n\n\n\n\nHere is the bootstrap on five made-up purchases, small enough to follow by hand: 4, 6, 7, 9 and 14 dollars. Their mean is 40/5=840/5 = 8 dollars.\nA bootstrap resample draws five values from these five, with replacement: each draw picks any of the five, and the same value can come up more than once. Three resamples might be:\n\n\n\nresample\nvalues drawn\nmean\n\n\n\n\nfirst\n6, 6, 9, 14, 4\n7.8\n\n\nsecond\n7, 4, 4, 9, 7\n6.2\n\n\nthird\n14, 9, 14, 6, 7\n10.0\n\n\n\nEach resample imitates drawing a fresh sample from the population, using the sample as a stand-in for that population. Repeat this thousands of times and the means form the bootstrap distribution. Its standard deviation estimates the standard error of the mean, and its middle 95 percent gives a bootstrap percentile interval.\nThe formula route uses the same idea without resampling. The sample standard deviation of the five purchases is s≈3.81s \\approx 3.81 dollars, so the standard error is\nSE=sn=3.815≈1.70 dollars.\\text{SE} = \\frac{s}{\\sqrt{n}} = \\frac{3.81}{\\sqrt{5}} \\approx 1.70 \\text{ dollars}.\nA 95 percent t interval is x‾±t*×SE\\bar{x} \\pm t^* \\times \\text{SE}, where t*t^* is the critical value of the t distribution with n−1n - 1 degrees of freedom. With 4 degrees of freedom t*=2.776t^* = 2.776, giving 8±4.738 \\pm 4.73, or about 3.27 to 12.73 dollars. Five purchases is far too few to trust either interval; the forty in your file do much better.\n\n\n\n\nCompute the mean, median and standard deviation of spend, and make a dot plot or histogram with stripchart(spend, method = \"stack\") or hist(spend). Describe the shape in one sentence.\nSet a seed, for example set.seed(2100), so your run can be repeated.\nDraw one resample with sample(spend, replace = TRUE) and compute its mean. Do it twice more by hand to see the mean move.\nBuild 2000 resample means with boot_means &lt;- replicate(2000, mean(sample(spend, replace = TRUE))) and make a histogram of them.\nCompute the bootstrap standard error with sd(boot_means) and the 95 percent percentile interval with quantile(boot_means, c(0.025, 0.975)).\nCompute the formula standard error, se &lt;- sd(spend) / sqrt(length(spend)), and the critical value, t_star &lt;- qt(0.975, df = length(spend) - 1).\nCompute the 95 percent t interval with mean(spend) + c(-1, 1) * t_star * se, and compare it with the bootstrap interval.\nWrite two or three sentences stating your interval in context and explaining what the 95 percent refers to.\n\n\n\nThe sample mean should be 12.205 dollars, the median 9.475 dollars, and the standard deviation about 8.12 dollars, with amounts from 3.25 to 36.20. The mean sits above the median because of the right tail. The histogram of resample means should look very different from the sample itself: a single mound, nearly symmetric, centered close to 12.2 dollars, with nearly all of the means between about 9 and 16 dollars. If your resample means are all exactly 12.205, you left out replace = TRUE, and every resample is the original sample in a new order.\n\n\n\nThe bootstrap standard error should be between about 1.22 and 1.30 dollars, and the formula standard error is 1.284 dollars. With 39 degrees of freedom, t*≈2.023t^* \\approx 2.023, so the t interval runs from about 9.61 to 14.80 dollars. A bootstrap percentile interval from one run of 2000 resamples came out at about 9.86 to 14.77 dollars; yours should land within about 0.2 dollars of that at each end. If your t interval is much narrower, check that you divided the standard deviation by the square root of 40, not by 40.\n\n\n\nHistogram of 2000 bootstrap means with the percentile interval marked\n\n\n\n\n\n\nThe two routes agree closely, and that agreement is reassuring. The bootstrap makes almost no assumptions: it only asks that the forty purchases be a fair sample of the cafe’s customers. The t interval leans on the sampling distribution of the mean being close to normal, which the central limit theorem supports for a sample of forty even though the purchases themselves are skewed. The histogram of resample means shows that support directly: the purchases are skewed, but their means are not, or not much.\nHere is what the interval says, in context: based on this sample, we are 95 percent confident that the mean amount spent per purchase at this cafe is between about 9.61 and 14.80 dollars. The 95 percent describes the method, not this one interval. If the owner repeated the whole study many times, each time recording forty new purchases and building an interval the same way, about 95 percent of those intervals would capture the true mean. Any one interval either captures it or does not, and we cannot tell which.\nThe interval is about the mean, not about individual customers. Most single purchases fall outside it: a customer spending 4 dollars or 30 dollars is entirely ordinary. Nor does a wider interval mean more spending; it means less information. Collecting more purchases would shrink the interval, because the standard error falls with the square root of the sample size: four times as many purchases would roughly halve its width.\nFinally, the interval is only as good as the sample. If the forty purchases all came from mornings, when customers here spend more on average, the interval would describe morning customers, not all customers. Compare the two parts of the day with tapply(spend, cafe$part_of_day, mean) and think about what that means for how the sample was taken.\n\n\n\nYou will have an R script that reads the purchases, summarizes them, builds 2000 bootstrap means, and computes both intervals, plus the histogram of resample means and a short written statement of your interval in context with an explanation of the confidence level. Keep it: the same resampling idea works for a median, a proportion or a slope, and swapping mean for another summary is the only change it needs.\n\n\n\nGo back to Lab 2 and try the idea on the rent data: resample the listings and refit the line many times to see how much the slope moves. Lab 1 has the summaries this lab started from.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 3: Resampling a cafe spending sample"
+    ]
+  },
+  {
+    "objectID": "labs/unit-03.html#what-this-lab-is-for",
+    "href": "labs/unit-03.html#what-this-lab-is-for",
+    "title": "Lab 3: Resampling a cafe spending sample",
+    "section": "",
+    "text": "A cafe owner wants to know how much a customer spends on a typical visit. She cannot track every customer, so she records forty purchases and computes their mean. But a different forty customers would have given a different mean. How different? This lab answers that question in two ways. First you will resample the forty purchases on a computer, thousands of times, and watch how much the mean moves: the bootstrap. Then you will compute an interval from a formula, using the standard error and a critical value, and compare the two.\nThe dataset is synthetic. It was made to behave like real purchases, with many small orders and a few large ones. The lab is ungraded practice for your own learning.\nBy the end of the lab you will be able to:\n\ndescribe the shape of a sample and explain why the mean and median differ;\nbuild a bootstrap distribution of the sample mean and read its spread as a standard error;\ncompute a 95 percent bootstrap percentile interval and a 95 percent t interval for a mean;\nexplain in plain words what the confidence level promises and what it does not.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 3: Resampling a cafe spending sample"
+    ]
+  },
+  {
+    "objectID": "labs/unit-03.html#before-you-start-setup-and-tools",
+    "href": "labs/unit-03.html#before-you-start-setup-and-tools",
+    "title": "Lab 3: Resampling a cafe spending sample",
+    "section": "",
+    "text": "You need the free R language, as in Lab 2. The commands are shown, not run, on this page; type or paste them into your own session. Resampling is random, so your bootstrap numbers will differ a little from the ones quoted here, and from a classmate’s. That variation is part of what the lab is about. Setting a seed with set.seed makes your own run repeatable.\nYou should be comfortable reading a CSV file into R and computing a mean, a median and a standard deviation. Allow about one class meeting, in class or at home.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 3: Resampling a cafe spending sample"
+    ]
+  },
+  {
+    "objectID": "labs/unit-03.html#files-you-need-for-this-lab",
+    "href": "labs/unit-03.html#files-you-need-for-this-lab",
+    "title": "Lab 3: Resampling a cafe spending sample",
+    "section": "",
+    "text": "Download one file:\n\ncafe_spending.csv holds forty purchases, one per row.\n\nIt has three columns. customer_id labels the purchase, from C01 to C40. spend_usd is the amount spent, in US dollars and cents. part_of_day is morning or afternoon.\nRead it in and pull out the amounts:\ncafe &lt;- read.csv(\"cafe_spending.csv\")\nspend &lt;- cafe$spend_usd\nlength(spend)\nsummary(spend)\nYour dot plot of the amounts should look like this one: a crowd of purchases below 15 dollars and a thin tail to the right.\n\n\n\nDot plot of the forty purchase amounts",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 3: Resampling a cafe spending sample"
+    ]
+  },
+  {
+    "objectID": "labs/unit-03.html#watch-it-once-a-worked-demonstration",
+    "href": "labs/unit-03.html#watch-it-once-a-worked-demonstration",
+    "title": "Lab 3: Resampling a cafe spending sample",
+    "section": "",
+    "text": "Here is the bootstrap on five made-up purchases, small enough to follow by hand: 4, 6, 7, 9 and 14 dollars. Their mean is 40/5=840/5 = 8 dollars.\nA bootstrap resample draws five values from these five, with replacement: each draw picks any of the five, and the same value can come up more than once. Three resamples might be:\n\n\n\nresample\nvalues drawn\nmean\n\n\n\n\nfirst\n6, 6, 9, 14, 4\n7.8\n\n\nsecond\n7, 4, 4, 9, 7\n6.2\n\n\nthird\n14, 9, 14, 6, 7\n10.0\n\n\n\nEach resample imitates drawing a fresh sample from the population, using the sample as a stand-in for that population. Repeat this thousands of times and the means form the bootstrap distribution. Its standard deviation estimates the standard error of the mean, and its middle 95 percent gives a bootstrap percentile interval.\nThe formula route uses the same idea without resampling. The sample standard deviation of the five purchases is s≈3.81s \\approx 3.81 dollars, so the standard error is\nSE=sn=3.815≈1.70 dollars.\\text{SE} = \\frac{s}{\\sqrt{n}} = \\frac{3.81}{\\sqrt{5}} \\approx 1.70 \\text{ dollars}.\nA 95 percent t interval is x‾±t*×SE\\bar{x} \\pm t^* \\times \\text{SE}, where t*t^* is the critical value of the t distribution with n−1n - 1 degrees of freedom. With 4 degrees of freedom t*=2.776t^* = 2.776, giving 8±4.738 \\pm 4.73, or about 3.27 to 12.73 dollars. Five purchases is far too few to trust either interval; the forty in your file do much better.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 3: Resampling a cafe spending sample"
+    ]
+  },
+  {
+    "objectID": "labs/unit-03.html#your-task-step-by-step",
+    "href": "labs/unit-03.html#your-task-step-by-step",
+    "title": "Lab 3: Resampling a cafe spending sample",
+    "section": "",
+    "text": "Compute the mean, median and standard deviation of spend, and make a dot plot or histogram with stripchart(spend, method = \"stack\") or hist(spend). Describe the shape in one sentence.\nSet a seed, for example set.seed(2100), so your run can be repeated.\nDraw one resample with sample(spend, replace = TRUE) and compute its mean. Do it twice more by hand to see the mean move.\nBuild 2000 resample means with boot_means &lt;- replicate(2000, mean(sample(spend, replace = TRUE))) and make a histogram of them.\nCompute the bootstrap standard error with sd(boot_means) and the 95 percent percentile interval with quantile(boot_means, c(0.025, 0.975)).\nCompute the formula standard error, se &lt;- sd(spend) / sqrt(length(spend)), and the critical value, t_star &lt;- qt(0.975, df = length(spend) - 1).\nCompute the 95 percent t interval with mean(spend) + c(-1, 1) * t_star * se, and compare it with the bootstrap interval.\nWrite two or three sentences stating your interval in context and explaining what the 95 percent refers to.\n\n\n\nThe sample mean should be 12.205 dollars, the median 9.475 dollars, and the standard deviation about 8.12 dollars, with amounts from 3.25 to 36.20. The mean sits above the median because of the right tail. The histogram of resample means should look very different from the sample itself: a single mound, nearly symmetric, centered close to 12.2 dollars, with nearly all of the means between about 9 and 16 dollars. If your resample means are all exactly 12.205, you left out replace = TRUE, and every resample is the original sample in a new order.\n\n\n\nThe bootstrap standard error should be between about 1.22 and 1.30 dollars, and the formula standard error is 1.284 dollars. With 39 degrees of freedom, t*≈2.023t^* \\approx 2.023, so the t interval runs from about 9.61 to 14.80 dollars. A bootstrap percentile interval from one run of 2000 resamples came out at about 9.86 to 14.77 dollars; yours should land within about 0.2 dollars of that at each end. If your t interval is much narrower, check that you divided the standard deviation by the square root of 40, not by 40.\n\n\n\nHistogram of 2000 bootstrap means with the percentile interval marked",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 3: Resampling a cafe spending sample"
+    ]
+  },
+  {
+    "objectID": "labs/unit-03.html#what-the-intervals-tell-you",
+    "href": "labs/unit-03.html#what-the-intervals-tell-you",
+    "title": "Lab 3: Resampling a cafe spending sample",
+    "section": "",
+    "text": "The two routes agree closely, and that agreement is reassuring. The bootstrap makes almost no assumptions: it only asks that the forty purchases be a fair sample of the cafe’s customers. The t interval leans on the sampling distribution of the mean being close to normal, which the central limit theorem supports for a sample of forty even though the purchases themselves are skewed. The histogram of resample means shows that support directly: the purchases are skewed, but their means are not, or not much.\nHere is what the interval says, in context: based on this sample, we are 95 percent confident that the mean amount spent per purchase at this cafe is between about 9.61 and 14.80 dollars. The 95 percent describes the method, not this one interval. If the owner repeated the whole study many times, each time recording forty new purchases and building an interval the same way, about 95 percent of those intervals would capture the true mean. Any one interval either captures it or does not, and we cannot tell which.\nThe interval is about the mean, not about individual customers. Most single purchases fall outside it: a customer spending 4 dollars or 30 dollars is entirely ordinary. Nor does a wider interval mean more spending; it means less information. Collecting more purchases would shrink the interval, because the standard error falls with the square root of the sample size: four times as many purchases would roughly halve its width.\nFinally, the interval is only as good as the sample. If the forty purchases all came from mornings, when customers here spend more on average, the interval would describe morning customers, not all customers. Compare the two parts of the day with tapply(spend, cafe$part_of_day, mean) and think about what that means for how the sample was taken.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 3: Resampling a cafe spending sample"
+    ]
+  },
+  {
+    "objectID": "labs/unit-03.html#what-you-will-have-at-the-end",
+    "href": "labs/unit-03.html#what-you-will-have-at-the-end",
+    "title": "Lab 3: Resampling a cafe spending sample",
+    "section": "",
+    "text": "You will have an R script that reads the purchases, summarizes them, builds 2000 bootstrap means, and computes both intervals, plus the histogram of resample means and a short written statement of your interval in context with an explanation of the confidence level. Keep it: the same resampling idea works for a median, a proportion or a slope, and swapping mean for another summary is the only change it needs.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 3: Resampling a cafe spending sample"
+    ]
+  },
+  {
+    "objectID": "labs/unit-03.html#where-to-go-next",
+    "href": "labs/unit-03.html#where-to-go-next",
+    "title": "Lab 3: Resampling a cafe spending sample",
+    "section": "",
+    "text": "Go back to Lab 2 and try the idea on the rent data: resample the listings and refit the line many times to see how much the slope moves. Lab 1 has the summaries this lab started from.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 3: Resampling a cafe spending sample"
+    ]
+  },
+  {
+    "objectID": "labs/unit-01.html",
+    "href": "labs/unit-01.html",
+    "title": "Lab 1: Summarizing bike-share trip durations",
+    "section": "",
+    "text": "Note\n\n\n\nThis lab belongs to a synthetic demonstration course. An AI model wrote it, and its dataset was generated to look like real trip records; no real rider is described. No text is copied from a published book or website.\n\n\n\n\nA city bike-share system logs every trip: who took it, on what kind of day, and how long the bike was out. This lab hands you forty of those trips and asks a plain question: how long is a typical trip, and how much do trips vary? Answering it well takes more than one number. You will draw the shape of the data first, then choose summaries that suit that shape, and then compare two groups of riders, members who pay for a year and casual riders who pay by the trip.\nThe dataset is synthetic. It was made to behave like real trip records, including a few very long trips of the kind every real system has. The lab is ungraded practice for your own learning.\nBy the end of the lab you will be able to:\n\nmake a histogram of a quantitative variable and describe its shape, center and spread in words;\ncompute the mean, median, quartiles, interquartile range and standard deviation, and say which of them a few extreme values move;\nflag unusually long trips with the 1.5 times IQR rule;\ncompare two groups with side-by-side box plots and the right summaries.\n\n\n\n\nYou need a spreadsheet program, such as a free office suite or an online spreadsheet. Every common program has the functions this lab uses: AVERAGE, MEDIAN, QUARTILE.INC, STDEV.S, MIN, MAX and COUNTIFS. If your program names them a little differently, its help page lists the equivalent.\nOne warning before you start. Programs do not all compute quartiles the same way. QUARTILE.INC uses the same method as the R language’s default, and the numbers in this lab come from it. If you use another function, such as QUARTILE.EXC, your quartiles may differ from ours by a minute or so, which is not a mistake. Allow about one class meeting, in class or at home.\n\n\n\nDownload one file:\n\nbike_trips.csv holds forty trips, one per row.\n\nIt has four columns. trip_id labels the trip, from T01 to T40. rider_type is member or casual. day_type is weekday or weekend. duration_min is how long the bike was out, in whole minutes.\nOpen the file and scroll through it before you compute anything. Most trips are short, between about six and twenty-five minutes, but a handful are much longer. Your histogram in step 2 should look like this one: a tall peak on the left and a long tail stretching to the right.\n\n\n\nHistogram of the forty trip durations\n\n\n\n\n\nHere is the whole method on nine made-up trips, small enough to check by hand. Sorted from shortest to longest, the durations in minutes are:\n\n\n\ntrip\n1\n2\n3\n4\n5\n6\n7\n8\n9\n\n\n\n\nminutes\n4\n6\n7\n8\n9\n11\n12\n15\n34\n\n\n\nThe mean adds the nine values and divides by nine: 106/9≈11.8106/9 \\approx 11.8 minutes. The median is the middle value of the sorted list, the fifth, which is 9 minutes. The mean sits well above the median because one long trip, 34 minutes, pulls the total up.\nQUARTILE.INC places the first quartile a quarter of the way along the sorted list and the third quartile three quarters of the way along. With nine values those positions land exactly on the third and seventh values, so Q1=7Q_1 = 7 and Q3=12Q_3 = 12. The interquartile range is IQR=Q3−Q1=5\\text{IQR} = Q_3 - Q_1 = 5 minutes: the middle half of the trips spans five minutes.\nThe 1.5 times IQR rule flags any value more than 1.5×IQR1.5 \\times \\text{IQR} beyond a quartile. Here that distance is 7.5 minutes, so the upper fence is 12+7.5=19.512 + 7.5 = 19.5 minutes. The 34-minute trip lies beyond it and is flagged as unusual. The rule does not say the trip is an error. It says the trip deserves a second look.\nNow remove the 34-minute trip and recompute. The mean of the other eight is 72/8=9.072/8 = 9.0 minutes, down 2.8 minutes. The median of eight values is the average of the fourth and fifth, (8+9)/2=8.5(8+9)/2 = 8.5 minutes, down only half a minute. That contrast is the whole reason to know both summaries: the median resists a few extreme values, and the mean does not.\n\n\n\n\nOpen the data and sort a copy of the duration_min column from shortest to longest, so you can see the smallest and largest trips at a glance.\nMake a histogram with ten-minute bins, 0 to 10, 10 to 20, and so on up to 80. Count each bin with COUNTIFS, putting a trip of exactly 10 minutes in the 10 to 20 bin, and chart the counts as columns with no gaps.\nCompute the mean, median, standard deviation, minimum and maximum of all forty durations.\nCompute the first and third quartiles with QUARTILE.INC, then the IQR and the upper fence, Q3+1.5×IQRQ_3 + 1.5 \\times \\text{IQR}. List the trips beyond the fence.\nRemove the single longest trip from a copy of the column and recompute the mean and the median. Write down how far each one moved.\nSplit the trips by rider_type. For members and for casual riders separately, compute the count, the median, both quartiles and the mean.\nDraw a box plot for each group on one shared scale, or sketch them by hand from your five-number summaries, with any trip beyond its group’s fence marked as a separate point.\nWrite three or four sentences comparing the groups: their centers, their spreads, and which summaries you chose to report and why.\n\n\n\nYour histogram should have counts 7, 19, 8, 3, 1, 1, 0 and 1 from left to right, forty trips in all. The mean should be 19.85 minutes and the median 15.5 minutes, with a standard deviation of about 14.0 minutes, a shortest trip of 6 minutes and a longest of 74. With QUARTILE.INC the quartiles are 11 and 23.25 minutes, so the IQR is 12.25 minutes and the upper fence is 41.625 minutes. Three trips lie beyond it: 46, 58 and 74 minutes. Dropping the 74-minute trip should move the mean to about 18.5 minutes and the median to 15. If your bin counts add to more or fewer than forty, check how your formulas treat a trip that falls exactly on a bin edge.\n\n\n\nThere are 24 member trips and 16 casual trips. For members the median is 12 minutes, the quartiles are 9.75 and 16.25, and the mean is about 13.6. For casual riders the median is 24 minutes, the quartiles are 17.75 and 34.25, and the mean is about 29.2. Each group has one trip beyond its own fence: a 31-minute member trip and the 74-minute casual trip. Your box plots should look like the figure. If your casual median is not 24, remember that with sixteen values the median is the average of the eighth and ninth.\n\n\n\nSide-by-side box plots of trip duration by rider type\n\n\n\n\n\n\nThe histogram is skewed to the right: most trips are short, and a few long ones stretch the tail. In a right-skewed distribution the mean sits above the median, and here it sits more than four minutes above. Neither number is wrong, but they answer different questions. The median says that half of all trips last 15.5 minutes or less, which is what a rider planning a typical trip wants to know. The mean says that the total bike time divided by forty trips is about 20 minutes each, which is what the system needs to plan how many bikes are out at once.\nThe same reasoning chooses the measure of spread. The standard deviation is computed from distances to the mean, so the three long trips inflate it. The IQR describes the middle half of the trips and ignores the tails. For skewed data with outliers, report the median with the IQR, and add the mean and standard deviation when a total matters.\nThe group comparison is the most useful result of the lab. Casual riders’ trips run about twice as long as members’ trips at the median, and they vary far more: the casual IQR is more than twice the member IQR. A plausible reading is that members ride to get somewhere, while many casual riders are sightseeing. The data cannot confirm that reading. Day type might matter as well; try splitting by day_type and see whether weekend trips look different. With only seven weekend trips, be cautious about any pattern you find.\n\n\n\nYou will have a spreadsheet holding the forty trips, your histogram, a table of overall summaries, the recomputed mean and median without the longest trip, a five-number summary for each rider group, two box plots on one scale, and a short written comparison. Keep it: Lab 2 asks you to describe a relationship between two variables, and the habit of looking at a plot before choosing a summary carries straight over.\n\n\n\nLab 2: Fitting a line to apartment rents moves from one variable to two. The syllabus shows how the three labs fit together.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 1: Summarizing bike-share trip durations"
+    ]
+  },
+  {
+    "objectID": "labs/unit-01.html#what-this-lab-is-for",
+    "href": "labs/unit-01.html#what-this-lab-is-for",
+    "title": "Lab 1: Summarizing bike-share trip durations",
+    "section": "",
+    "text": "A city bike-share system logs every trip: who took it, on what kind of day, and how long the bike was out. This lab hands you forty of those trips and asks a plain question: how long is a typical trip, and how much do trips vary? Answering it well takes more than one number. You will draw the shape of the data first, then choose summaries that suit that shape, and then compare two groups of riders, members who pay for a year and casual riders who pay by the trip.\nThe dataset is synthetic. It was made to behave like real trip records, including a few very long trips of the kind every real system has. The lab is ungraded practice for your own learning.\nBy the end of the lab you will be able to:\n\nmake a histogram of a quantitative variable and describe its shape, center and spread in words;\ncompute the mean, median, quartiles, interquartile range and standard deviation, and say which of them a few extreme values move;\nflag unusually long trips with the 1.5 times IQR rule;\ncompare two groups with side-by-side box plots and the right summaries.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 1: Summarizing bike-share trip durations"
+    ]
+  },
+  {
+    "objectID": "labs/unit-01.html#before-you-start-setup-and-tools",
+    "href": "labs/unit-01.html#before-you-start-setup-and-tools",
+    "title": "Lab 1: Summarizing bike-share trip durations",
+    "section": "",
+    "text": "You need a spreadsheet program, such as a free office suite or an online spreadsheet. Every common program has the functions this lab uses: AVERAGE, MEDIAN, QUARTILE.INC, STDEV.S, MIN, MAX and COUNTIFS. If your program names them a little differently, its help page lists the equivalent.\nOne warning before you start. Programs do not all compute quartiles the same way. QUARTILE.INC uses the same method as the R language’s default, and the numbers in this lab come from it. If you use another function, such as QUARTILE.EXC, your quartiles may differ from ours by a minute or so, which is not a mistake. Allow about one class meeting, in class or at home.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 1: Summarizing bike-share trip durations"
+    ]
+  },
+  {
+    "objectID": "labs/unit-01.html#files-you-need-for-this-lab",
+    "href": "labs/unit-01.html#files-you-need-for-this-lab",
+    "title": "Lab 1: Summarizing bike-share trip durations",
+    "section": "",
+    "text": "Download one file:\n\nbike_trips.csv holds forty trips, one per row.\n\nIt has four columns. trip_id labels the trip, from T01 to T40. rider_type is member or casual. day_type is weekday or weekend. duration_min is how long the bike was out, in whole minutes.\nOpen the file and scroll through it before you compute anything. Most trips are short, between about six and twenty-five minutes, but a handful are much longer. Your histogram in step 2 should look like this one: a tall peak on the left and a long tail stretching to the right.\n\n\n\nHistogram of the forty trip durations",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 1: Summarizing bike-share trip durations"
+    ]
+  },
+  {
+    "objectID": "labs/unit-01.html#watch-it-once-a-worked-demonstration",
+    "href": "labs/unit-01.html#watch-it-once-a-worked-demonstration",
+    "title": "Lab 1: Summarizing bike-share trip durations",
+    "section": "",
+    "text": "Here is the whole method on nine made-up trips, small enough to check by hand. Sorted from shortest to longest, the durations in minutes are:\n\n\n\ntrip\n1\n2\n3\n4\n5\n6\n7\n8\n9\n\n\n\n\nminutes\n4\n6\n7\n8\n9\n11\n12\n15\n34\n\n\n\nThe mean adds the nine values and divides by nine: 106/9≈11.8106/9 \\approx 11.8 minutes. The median is the middle value of the sorted list, the fifth, which is 9 minutes. The mean sits well above the median because one long trip, 34 minutes, pulls the total up.\nQUARTILE.INC places the first quartile a quarter of the way along the sorted list and the third quartile three quarters of the way along. With nine values those positions land exactly on the third and seventh values, so Q1=7Q_1 = 7 and Q3=12Q_3 = 12. The interquartile range is IQR=Q3−Q1=5\\text{IQR} = Q_3 - Q_1 = 5 minutes: the middle half of the trips spans five minutes.\nThe 1.5 times IQR rule flags any value more than 1.5×IQR1.5 \\times \\text{IQR} beyond a quartile. Here that distance is 7.5 minutes, so the upper fence is 12+7.5=19.512 + 7.5 = 19.5 minutes. The 34-minute trip lies beyond it and is flagged as unusual. The rule does not say the trip is an error. It says the trip deserves a second look.\nNow remove the 34-minute trip and recompute. The mean of the other eight is 72/8=9.072/8 = 9.0 minutes, down 2.8 minutes. The median of eight values is the average of the fourth and fifth, (8+9)/2=8.5(8+9)/2 = 8.5 minutes, down only half a minute. That contrast is the whole reason to know both summaries: the median resists a few extreme values, and the mean does not.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 1: Summarizing bike-share trip durations"
+    ]
+  },
+  {
+    "objectID": "labs/unit-01.html#your-task-step-by-step",
+    "href": "labs/unit-01.html#your-task-step-by-step",
+    "title": "Lab 1: Summarizing bike-share trip durations",
+    "section": "",
+    "text": "Open the data and sort a copy of the duration_min column from shortest to longest, so you can see the smallest and largest trips at a glance.\nMake a histogram with ten-minute bins, 0 to 10, 10 to 20, and so on up to 80. Count each bin with COUNTIFS, putting a trip of exactly 10 minutes in the 10 to 20 bin, and chart the counts as columns with no gaps.\nCompute the mean, median, standard deviation, minimum and maximum of all forty durations.\nCompute the first and third quartiles with QUARTILE.INC, then the IQR and the upper fence, Q3+1.5×IQRQ_3 + 1.5 \\times \\text{IQR}. List the trips beyond the fence.\nRemove the single longest trip from a copy of the column and recompute the mean and the median. Write down how far each one moved.\nSplit the trips by rider_type. For members and for casual riders separately, compute the count, the median, both quartiles and the mean.\nDraw a box plot for each group on one shared scale, or sketch them by hand from your five-number summaries, with any trip beyond its group’s fence marked as a separate point.\nWrite three or four sentences comparing the groups: their centers, their spreads, and which summaries you chose to report and why.\n\n\n\nYour histogram should have counts 7, 19, 8, 3, 1, 1, 0 and 1 from left to right, forty trips in all. The mean should be 19.85 minutes and the median 15.5 minutes, with a standard deviation of about 14.0 minutes, a shortest trip of 6 minutes and a longest of 74. With QUARTILE.INC the quartiles are 11 and 23.25 minutes, so the IQR is 12.25 minutes and the upper fence is 41.625 minutes. Three trips lie beyond it: 46, 58 and 74 minutes. Dropping the 74-minute trip should move the mean to about 18.5 minutes and the median to 15. If your bin counts add to more or fewer than forty, check how your formulas treat a trip that falls exactly on a bin edge.\n\n\n\nThere are 24 member trips and 16 casual trips. For members the median is 12 minutes, the quartiles are 9.75 and 16.25, and the mean is about 13.6. For casual riders the median is 24 minutes, the quartiles are 17.75 and 34.25, and the mean is about 29.2. Each group has one trip beyond its own fence: a 31-minute member trip and the 74-minute casual trip. Your box plots should look like the figure. If your casual median is not 24, remember that with sixteen values the median is the average of the eighth and ninth.\n\n\n\nSide-by-side box plots of trip duration by rider type",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 1: Summarizing bike-share trip durations"
+    ]
+  },
+  {
+    "objectID": "labs/unit-01.html#what-the-summaries-tell-you",
+    "href": "labs/unit-01.html#what-the-summaries-tell-you",
+    "title": "Lab 1: Summarizing bike-share trip durations",
+    "section": "",
+    "text": "The histogram is skewed to the right: most trips are short, and a few long ones stretch the tail. In a right-skewed distribution the mean sits above the median, and here it sits more than four minutes above. Neither number is wrong, but they answer different questions. The median says that half of all trips last 15.5 minutes or less, which is what a rider planning a typical trip wants to know. The mean says that the total bike time divided by forty trips is about 20 minutes each, which is what the system needs to plan how many bikes are out at once.\nThe same reasoning chooses the measure of spread. The standard deviation is computed from distances to the mean, so the three long trips inflate it. The IQR describes the middle half of the trips and ignores the tails. For skewed data with outliers, report the median with the IQR, and add the mean and standard deviation when a total matters.\nThe group comparison is the most useful result of the lab. Casual riders’ trips run about twice as long as members’ trips at the median, and they vary far more: the casual IQR is more than twice the member IQR. A plausible reading is that members ride to get somewhere, while many casual riders are sightseeing. The data cannot confirm that reading. Day type might matter as well; try splitting by day_type and see whether weekend trips look different. With only seven weekend trips, be cautious about any pattern you find.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 1: Summarizing bike-share trip durations"
+    ]
+  },
+  {
+    "objectID": "labs/unit-01.html#what-you-will-have-at-the-end",
+    "href": "labs/unit-01.html#what-you-will-have-at-the-end",
+    "title": "Lab 1: Summarizing bike-share trip durations",
+    "section": "",
+    "text": "You will have a spreadsheet holding the forty trips, your histogram, a table of overall summaries, the recomputed mean and median without the longest trip, a five-number summary for each rider group, two box plots on one scale, and a short written comparison. Keep it: Lab 2 asks you to describe a relationship between two variables, and the habit of looking at a plot before choosing a summary carries straight over.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 1: Summarizing bike-share trip durations"
+    ]
+  },
+  {
+    "objectID": "labs/unit-01.html#where-to-go-next",
+    "href": "labs/unit-01.html#where-to-go-next",
+    "title": "Lab 1: Summarizing bike-share trip durations",
+    "section": "",
+    "text": "Lab 2: Fitting a line to apartment rents moves from one variable to two. The syllabus shows how the three labs fit together.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 1: Summarizing bike-share trip durations"
+    ]
+  },
+  {
+    "objectID": "resources/index.html",
+    "href": "resources/index.html",
+    "title": "Resources",
+    "section": "",
+    "text": "Resources\nThe course site is the primary source of truth for this course, at no cost to students. These open sources support and extend it:\n\nnone recorded\n\nThe labs and their datasets are the course text; students never have to buy materials.",
+    "crumbs": [
+      "Home",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "syllabus.html",
+    "href": "syllabus.html",
+    "title": "Syllabus summary",
+    "section": "",
+    "text": "Introductory Data Science (SYN-DATA-2100) — 3 credits.\n\n\n\nStudents learn to work with real-looking data from start to finish: to clean and summarize a table, to describe how two variables move together, and to say how much a number computed from a sample could change from one sample to the next.\n\n\n\n\nSummarize a quantitative variable with a histogram, a box plot, and the mean, median, standard deviation and interquartile range, and choose the summary that suits its shape.\nDescribe the relationship between two quantitative variables with a scatter plot, the correlation and a least-squares line, and check the line with a residual plot.\nEstimate a mean or a proportion with a confidence interval, by resampling and by formula, and explain what the confidence level does and does not promise.\n\n\n\n\nAll course materials are provided on this site at no cost. Open sources in support:\n\nnone recorded\n\n\n\n\nThis is a draft site. Your section’s meeting days and times are in its syllabus and in your course’s learning management system. The LMS remains authoritative for section logistics and graded details."
+  },
+  {
+    "objectID": "syllabus.html#course-identity",
+    "href": "syllabus.html#course-identity",
+    "title": "Syllabus summary",
+    "section": "",
+    "text": "Introductory Data Science (SYN-DATA-2100) — 3 credits."
+  },
+  {
+    "objectID": "syllabus.html#purpose",
+    "href": "syllabus.html#purpose",
+    "title": "Syllabus summary",
+    "section": "",
+    "text": "Students learn to work with real-looking data from start to finish: to clean and summarize a table, to describe how two variables move together, and to say how much a number computed from a sample could change from one sample to the next."
+  },
+  {
+    "objectID": "syllabus.html#outcomes-overview",
+    "href": "syllabus.html#outcomes-overview",
+    "title": "Syllabus summary",
+    "section": "",
+    "text": "Summarize a quantitative variable with a histogram, a box plot, and the mean, median, standard deviation and interquartile range, and choose the summary that suits its shape.\nDescribe the relationship between two quantitative variables with a scatter plot, the correlation and a least-squares line, and check the line with a residual plot.\nEstimate a mean or a proportion with a confidence interval, by resampling and by formula, and explain what the confidence level does and does not promise."
+  },
+  {
+    "objectID": "syllabus.html#materials-and-access",
+    "href": "syllabus.html#materials-and-access",
+    "title": "Syllabus summary",
+    "section": "",
+    "text": "All course materials are provided on this site at no cost. Open sources in support:\n\nnone recorded"
+  },
+  {
+    "objectID": "syllabus.html#logistics",
+    "href": "syllabus.html#logistics",
+    "title": "Syllabus summary",
+    "section": "",
+    "text": "This is a draft site. Your section’s meeting days and times are in its syllabus and in your course’s learning management system. The LMS remains authoritative for section logistics and graded details."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Introductory Data Science",
+    "section": "",
+    "text": "Students learn to work with real-looking data from start to finish: to clean and summarize a table, to describe how two variables move together, and to say how much a number computed from a sample could change from one sample to the next."
+  },
+  {
+    "objectID": "index.html#what-you-will-learn",
+    "href": "index.html#what-you-will-learn",
+    "title": "Introductory Data Science",
+    "section": "What you will learn",
+    "text": "What you will learn\n\nSummarize a quantitative variable with a histogram, a box plot, and the mean, median, standard deviation and interquartile range, and choose the summary that suits its shape.\nDescribe the relationship between two quantitative variables with a scatter plot, the correlation and a least-squares line, and check the line with a residual plot.\nEstimate a mean or a proportion with a confidence interval, by resampling and by formula, and explain what the confidence level does and does not promise."
+  },
+  {
+    "objectID": "index.html#how-the-course-runs",
+    "href": "index.html#how-the-course-runs",
+    "title": "Introductory Data Science",
+    "section": "How the course runs",
+    "text": "How the course runs\nIntroductory Data Science runs in Spring 2027, from January 19 to April 30, 2027. Classes meet in person. Your section’s meeting days and times are in its syllabus and in your course’s learning management system. It is organized in 3 units. Zero student cost; the public course site is the primary source of truth; graded work stays in the LMS, which remains authoritative for section logistics and graded details. This is a synthetic demonstration course: no real offering, institution, instructor, or student stands behind it."
+  },
+  {
+    "objectID": "index.html#start-here",
+    "href": "index.html#start-here",
+    "title": "Introductory Data Science",
+    "section": "Start here",
+    "text": "Start here\nBegin with Lab 1: Summarizing bike-share trip durations, then follow the unit list in the sidebar."
+  },
+  {
+    "objectID": "index.html#how-to-use-this-site",
+    "href": "index.html#how-to-use-this-site",
+    "title": "Introductory Data Science",
+    "section": "How to use this site",
+    "text": "How to use this site\nEverything you need is on this site, at no cost: the labs and the files they use, the syllabus summary, the schedule, and supporting resources. The LMS remains authoritative for section logistics and graded details."
+  },
+  {
+    "objectID": "schedule.html",
+    "href": "schedule.html",
+    "title": "Schedule",
+    "section": "",
+    "text": "Schedule\nSpring 2027 runs from January 19 to April 30, 2027. Your section’s meeting days and times are in its syllabus and in your course’s learning management system.\n\n\n\nUnit\nTopic focus\nLab\n\n\n\n\nExploring and summarizing data\ndistributions, center and spread, histograms and box plots, comparing groups\nthis unit is a lab\n\n\nRelationships and fitted lines\nscatter plots, correlation, least-squares lines, residuals\nthis unit is a lab\n\n\nSampling variability and confidence intervals\nsampling distributions, the standard error, bootstrap intervals, intervals built with a critical value\nthis unit is a lab\n\n\n\nThe LMS remains authoritative for section logistics and graded details."
+  },
+  {
+    "objectID": "labs/index.html",
+    "href": "labs/index.html",
+    "title": "Labs",
+    "section": "",
+    "text": "Labs\nEach lab below is a hands-on session. Its page says what the lab is for, what to set up, which files to download, the steps to work through, how to check your progress, and what you will have made by the end. Labs are ungraded practice; graded work stays in the LMS.\n\nLab 1: Summarizing bike-share trip durations — Summarize forty synthetic bike-share trip durations with a histogram, a box plot and numerical summaries, and compare members with casual riders. Time: about one class meeting, in class or at home. Setup: a spreadsheet program. Files: bike_trips.csv.\nLab 2: Fitting a line to apartment rents — Describe how monthly rent rises with apartment size in thirty synthetic listings, fit a least-squares line, and check it with a residual plot. Time: about one class meeting, in class or at home. Setup: R. Files: apartment_rents.csv.\nLab 3: Resampling a cafe spending sample — Resample forty synthetic cafe purchases to see how much a sample mean varies, and build a bootstrap interval and a critical-value interval for the mean amount spent. Time: about one class meeting, in class or at home. Setup: R. Files: cafe_spending.csv.",
+    "crumbs": [
+      "Home",
+      "Labs"
+    ]
+  },
+  {
+    "objectID": "labs/unit-02.html",
+    "href": "labs/unit-02.html",
+    "title": "Lab 2: Fitting a line to apartment rents",
+    "section": "",
+    "text": "Note\n\n\n\nThis lab belongs to a synthetic demonstration course. An AI model wrote it, and its dataset was generated to look like real rental listings; no real apartment or renter is described. No text is copied from a published book or website.\n\n\n\n\nAnyone who has hunted for an apartment knows that bigger places cost more. This lab asks how much more, and how reliably. You have thirty listings, each with a size in square feet and a monthly rent in US dollars. You will plot rent against size, measure how tightly the points follow a straight line, fit the least-squares line, and then check that line by looking at what it leaves unexplained: the residuals.\nThe dataset is synthetic. It was made to behave like real listings from one neighborhood, with the scatter that real rents show. The lab is ungraded practice for your own learning.\nBy the end of the lab you will be able to:\n\nmake a scatter plot and describe the direction, form and strength of a relationship;\ncompute and interpret the correlation and the share of variation in rent that size accounts for;\nfit a least-squares line and interpret its slope and intercept in context, with units;\nread a residual plot to judge whether a straight line suits the data;\nuse the line to predict, and say when a prediction should not be trusted.\n\n\n\n\nYou need the free R language, run in a console or an editor of your choice. The commands below use only base R, so no extra packages are needed. They are shown, not run, on this page; type or paste them into your own session. If you would rather work in a spreadsheet, the functions CORREL, SLOPE, INTERCEPT and a scatter plot with a linear trend line do the same job.\nYou should already be able to make a plot and compute a mean and a standard deviation, as in Lab 1. Allow about one class meeting, in class or at home.\n\n\n\nDownload one file:\n\napartment_rents.csv holds thirty listings, one per row.\n\nIt has three columns. unit_id labels the listing, from A01 to A30. size_sqft is the floor area in square feet, from 470 to 1290. rent_usd is the monthly rent in US dollars, from 1010 to 2095.\nSave the file in your working folder and read it in:\nrents &lt;- read.csv(\"apartment_rents.csv\")\nstr(rents)\nsummary(rents)\nYou should see 30 observations of 3 variables, with a mean size of about 875 square feet and a mean rent of about 1557 dollars.\n\n\n\nHere is the method on five made-up listings, small enough to check by hand:\n\n\n\nsize (sq ft)\n500\n600\n700\n800\n900\n\n\n\n\nrent (dollars)\n1100\n1250\n1300\n1450\n1500\n\n\n\nThe mean size is x‾=700\\bar{x} = 700 and the mean rent is y‾=1320\\bar{y} = 1320. The least-squares slope compares how size and rent move away from their means together:\nb1=∑(x−x‾)(y−y‾)∑(x−x‾)2=100000100000=1.0b_1 = \\frac{\\sum (x - \\bar{x})(y - \\bar{y})}{\\sum (x - \\bar{x})^2} = \\frac{100000}{100000} = 1.0\nso each extra square foot goes with one more dollar of rent, on average. The line passes through the point of means, which gives the intercept b0=y‾−b1x‾=1320−700=620b_0 = \\bar{y} - b_1 \\bar{x} = 1320 - 700 = 620. The fitted line is\nrent̂=620+1.0×size.\\widehat{\\text{rent}} = 620 + 1.0 \\times \\text{size}.\nFor the 600 square foot listing the line predicts 620+600=1220620 + 600 = 1220 dollars. The actual rent is 1250, so the residual, actual minus predicted, is +30+30 dollars: this listing rents for 30 dollars more than the line expects. Doing the same for all five listings gives residuals of −20-20, +30+30, −20-20, +30+30 and −20-20. They add to zero, as least-squares residuals always do, and they show no trend with size, so a straight line is a fair summary of these five listings.\n\n\n\n\nMake a scatter plot with size on the horizontal axis and rent on the vertical axis, using plot(rent_usd ~ size_sqft, data = rents). Describe the direction, form and strength of the relationship in one sentence before computing anything.\nCompute the correlation with cor(rents$size_sqft, rents$rent_usd), and square it.\nFit the least-squares line with fit &lt;- lm(rent_usd ~ size_sqft, data = rents) and read its intercept and slope with coef(fit).\nAdd the line to your scatter plot with abline(fit).\nWrite one sentence interpreting the slope and one interpreting the intercept, each with units, and say whether the intercept means anything for these listings.\nMake a residual plot with plot(rents$size_sqft, resid(fit)) followed by abline(h = 0, lty = 2), and describe what you see.\nFind the two listings with the most negative residuals and the one with the most positive residual, using rents[order(resid(fit)), ].\nPredict the rent of a 1000 square foot apartment with predict(fit, newdata = data.frame(size_sqft = 1000)), then predict a 2000 square foot apartment and explain why the second prediction is much less trustworthy.\n\n\n\nThe scatter plot should rise from lower left to upper right in a narrow band with no curve. The correlation should be about 0.974, and its square about 0.949: size accounts for about 95 percent of the variation in rent among these listings. The intercept should be about 513.25 and the slope about 1.1935. If your slope is near 0.8 instead, you have regressed size on rent: the variable you want to predict goes on the left of the tilde.\n\n\n\nThe residual plot should show a shapeless horizontal band around zero, roughly from minus 140 to plus 100 dollars, with no curve and no fan shape. The residual standard deviation, which sigma(fit) reports, should be about 74 dollars. The two most negative residuals belong to A09, 940 square feet at 1495 dollars, about 140 dollars below the line, and A21, about 139 dollars below. The most positive is A30, about 99 dollars above. The prediction for 1000 square feet should be about 1707 dollars.\n\n\n\nScatter plot of monthly rent against size with the least-squares line\n\n\n\n\n\nResidual plot for the rent line\n\n\n\n\n\n\nThe slope is the heart of the result. Among these listings, each additional square foot goes with about 1.19 dollars more in monthly rent, so 100 extra square feet go with about 119 dollars more. That is a statement about averages across listings, not a promise about any one apartment: a renter who finds a place 100 square feet larger will not necessarily pay exactly 119 dollars more.\nThe intercept, about 513 dollars, is the line’s height at zero square feet. No apartment has zero floor area, and the smallest listing here is 470 square feet, so the intercept has no meaning of its own for these data. It is needed to place the line, and nothing more.\nA correlation of 0.974 is very strong, and the residual plot backs it up: no curve, no fan, no listing far from the rest. The residual standard deviation, about 74 dollars, is the typical size of a prediction miss, which is a more useful measure of accuracy for a renter than the correlation. Listing A09 rents for about 140 dollars less than its size predicts. A large negative residual flags a listing worth a closer look, perhaps a bargain, perhaps a place with a problem the size column cannot show.\nThe 2000 square foot prediction, about 2900 dollars, is an extrapolation: it lies far outside the range of sizes the line was fitted to. Nothing in these thirty listings says the straight-line pattern continues that far, and large luxury units often follow different pricing. Predict only within the range of the data unless you have a separate reason to trust the line beyond it.\nFinally, the line describes an association. Size does push rent up, but larger apartments may also be newer or in better buildings, and the line credits all of that to size.\n\n\n\nYou will have an R script that reads the data, makes the scatter plot with its fitted line and the residual plot, and computes the correlation, the coefficients, the residual standard deviation and two predictions, plus a short written interpretation of the slope, the intercept, the residuals and the extrapolation. Keep the script: Lab 3 reuses the same commands for reading data and summarizing a column.\n\n\n\nLab 3: Resampling a cafe spending sample asks how much a summary would change from one sample to the next. Lab 1 has the one-variable summaries this lab built on.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 2: Fitting a line to apartment rents"
+    ]
+  },
+  {
+    "objectID": "labs/unit-02.html#what-this-lab-is-for",
+    "href": "labs/unit-02.html#what-this-lab-is-for",
+    "title": "Lab 2: Fitting a line to apartment rents",
+    "section": "",
+    "text": "Anyone who has hunted for an apartment knows that bigger places cost more. This lab asks how much more, and how reliably. You have thirty listings, each with a size in square feet and a monthly rent in US dollars. You will plot rent against size, measure how tightly the points follow a straight line, fit the least-squares line, and then check that line by looking at what it leaves unexplained: the residuals.\nThe dataset is synthetic. It was made to behave like real listings from one neighborhood, with the scatter that real rents show. The lab is ungraded practice for your own learning.\nBy the end of the lab you will be able to:\n\nmake a scatter plot and describe the direction, form and strength of a relationship;\ncompute and interpret the correlation and the share of variation in rent that size accounts for;\nfit a least-squares line and interpret its slope and intercept in context, with units;\nread a residual plot to judge whether a straight line suits the data;\nuse the line to predict, and say when a prediction should not be trusted.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 2: Fitting a line to apartment rents"
+    ]
+  },
+  {
+    "objectID": "labs/unit-02.html#before-you-start-setup-and-tools",
+    "href": "labs/unit-02.html#before-you-start-setup-and-tools",
+    "title": "Lab 2: Fitting a line to apartment rents",
+    "section": "",
+    "text": "You need the free R language, run in a console or an editor of your choice. The commands below use only base R, so no extra packages are needed. They are shown, not run, on this page; type or paste them into your own session. If you would rather work in a spreadsheet, the functions CORREL, SLOPE, INTERCEPT and a scatter plot with a linear trend line do the same job.\nYou should already be able to make a plot and compute a mean and a standard deviation, as in Lab 1. Allow about one class meeting, in class or at home.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 2: Fitting a line to apartment rents"
+    ]
+  },
+  {
+    "objectID": "labs/unit-02.html#files-you-need-for-this-lab",
+    "href": "labs/unit-02.html#files-you-need-for-this-lab",
+    "title": "Lab 2: Fitting a line to apartment rents",
+    "section": "",
+    "text": "Download one file:\n\napartment_rents.csv holds thirty listings, one per row.\n\nIt has three columns. unit_id labels the listing, from A01 to A30. size_sqft is the floor area in square feet, from 470 to 1290. rent_usd is the monthly rent in US dollars, from 1010 to 2095.\nSave the file in your working folder and read it in:\nrents &lt;- read.csv(\"apartment_rents.csv\")\nstr(rents)\nsummary(rents)\nYou should see 30 observations of 3 variables, with a mean size of about 875 square feet and a mean rent of about 1557 dollars.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 2: Fitting a line to apartment rents"
+    ]
+  },
+  {
+    "objectID": "labs/unit-02.html#watch-it-once-a-worked-demonstration",
+    "href": "labs/unit-02.html#watch-it-once-a-worked-demonstration",
+    "title": "Lab 2: Fitting a line to apartment rents",
+    "section": "",
+    "text": "Here is the method on five made-up listings, small enough to check by hand:\n\n\n\nsize (sq ft)\n500\n600\n700\n800\n900\n\n\n\n\nrent (dollars)\n1100\n1250\n1300\n1450\n1500\n\n\n\nThe mean size is x‾=700\\bar{x} = 700 and the mean rent is y‾=1320\\bar{y} = 1320. The least-squares slope compares how size and rent move away from their means together:\nb1=∑(x−x‾)(y−y‾)∑(x−x‾)2=100000100000=1.0b_1 = \\frac{\\sum (x - \\bar{x})(y - \\bar{y})}{\\sum (x - \\bar{x})^2} = \\frac{100000}{100000} = 1.0\nso each extra square foot goes with one more dollar of rent, on average. The line passes through the point of means, which gives the intercept b0=y‾−b1x‾=1320−700=620b_0 = \\bar{y} - b_1 \\bar{x} = 1320 - 700 = 620. The fitted line is\nrent̂=620+1.0×size.\\widehat{\\text{rent}} = 620 + 1.0 \\times \\text{size}.\nFor the 600 square foot listing the line predicts 620+600=1220620 + 600 = 1220 dollars. The actual rent is 1250, so the residual, actual minus predicted, is +30+30 dollars: this listing rents for 30 dollars more than the line expects. Doing the same for all five listings gives residuals of −20-20, +30+30, −20-20, +30+30 and −20-20. They add to zero, as least-squares residuals always do, and they show no trend with size, so a straight line is a fair summary of these five listings.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 2: Fitting a line to apartment rents"
+    ]
+  },
+  {
+    "objectID": "labs/unit-02.html#your-task-step-by-step",
+    "href": "labs/unit-02.html#your-task-step-by-step",
+    "title": "Lab 2: Fitting a line to apartment rents",
+    "section": "",
+    "text": "Make a scatter plot with size on the horizontal axis and rent on the vertical axis, using plot(rent_usd ~ size_sqft, data = rents). Describe the direction, form and strength of the relationship in one sentence before computing anything.\nCompute the correlation with cor(rents$size_sqft, rents$rent_usd), and square it.\nFit the least-squares line with fit &lt;- lm(rent_usd ~ size_sqft, data = rents) and read its intercept and slope with coef(fit).\nAdd the line to your scatter plot with abline(fit).\nWrite one sentence interpreting the slope and one interpreting the intercept, each with units, and say whether the intercept means anything for these listings.\nMake a residual plot with plot(rents$size_sqft, resid(fit)) followed by abline(h = 0, lty = 2), and describe what you see.\nFind the two listings with the most negative residuals and the one with the most positive residual, using rents[order(resid(fit)), ].\nPredict the rent of a 1000 square foot apartment with predict(fit, newdata = data.frame(size_sqft = 1000)), then predict a 2000 square foot apartment and explain why the second prediction is much less trustworthy.\n\n\n\nThe scatter plot should rise from lower left to upper right in a narrow band with no curve. The correlation should be about 0.974, and its square about 0.949: size accounts for about 95 percent of the variation in rent among these listings. The intercept should be about 513.25 and the slope about 1.1935. If your slope is near 0.8 instead, you have regressed size on rent: the variable you want to predict goes on the left of the tilde.\n\n\n\nThe residual plot should show a shapeless horizontal band around zero, roughly from minus 140 to plus 100 dollars, with no curve and no fan shape. The residual standard deviation, which sigma(fit) reports, should be about 74 dollars. The two most negative residuals belong to A09, 940 square feet at 1495 dollars, about 140 dollars below the line, and A21, about 139 dollars below. The most positive is A30, about 99 dollars above. The prediction for 1000 square feet should be about 1707 dollars.\n\n\n\nScatter plot of monthly rent against size with the least-squares line\n\n\n\n\n\nResidual plot for the rent line",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 2: Fitting a line to apartment rents"
+    ]
+  },
+  {
+    "objectID": "labs/unit-02.html#what-the-line-tells-you",
+    "href": "labs/unit-02.html#what-the-line-tells-you",
+    "title": "Lab 2: Fitting a line to apartment rents",
+    "section": "",
+    "text": "The slope is the heart of the result. Among these listings, each additional square foot goes with about 1.19 dollars more in monthly rent, so 100 extra square feet go with about 119 dollars more. That is a statement about averages across listings, not a promise about any one apartment: a renter who finds a place 100 square feet larger will not necessarily pay exactly 119 dollars more.\nThe intercept, about 513 dollars, is the line’s height at zero square feet. No apartment has zero floor area, and the smallest listing here is 470 square feet, so the intercept has no meaning of its own for these data. It is needed to place the line, and nothing more.\nA correlation of 0.974 is very strong, and the residual plot backs it up: no curve, no fan, no listing far from the rest. The residual standard deviation, about 74 dollars, is the typical size of a prediction miss, which is a more useful measure of accuracy for a renter than the correlation. Listing A09 rents for about 140 dollars less than its size predicts. A large negative residual flags a listing worth a closer look, perhaps a bargain, perhaps a place with a problem the size column cannot show.\nThe 2000 square foot prediction, about 2900 dollars, is an extrapolation: it lies far outside the range of sizes the line was fitted to. Nothing in these thirty listings says the straight-line pattern continues that far, and large luxury units often follow different pricing. Predict only within the range of the data unless you have a separate reason to trust the line beyond it.\nFinally, the line describes an association. Size does push rent up, but larger apartments may also be newer or in better buildings, and the line credits all of that to size.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 2: Fitting a line to apartment rents"
+    ]
+  },
+  {
+    "objectID": "labs/unit-02.html#what-you-will-have-at-the-end",
+    "href": "labs/unit-02.html#what-you-will-have-at-the-end",
+    "title": "Lab 2: Fitting a line to apartment rents",
+    "section": "",
+    "text": "You will have an R script that reads the data, makes the scatter plot with its fitted line and the residual plot, and computes the correlation, the coefficients, the residual standard deviation and two predictions, plus a short written interpretation of the slope, the intercept, the residuals and the extrapolation. Keep the script: Lab 3 reuses the same commands for reading data and summarizing a column.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 2: Fitting a line to apartment rents"
+    ]
+  },
+  {
+    "objectID": "labs/unit-02.html#where-to-go-next",
+    "href": "labs/unit-02.html#where-to-go-next",
+    "title": "Lab 2: Fitting a line to apartment rents",
+    "section": "",
+    "text": "Lab 3: Resampling a cafe spending sample asks how much a summary would change from one sample to the next. Lab 1 has the one-variable summaries this lab built on.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 2: Fitting a line to apartment rents"
+    ]
+  }
+]

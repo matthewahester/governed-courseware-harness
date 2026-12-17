@@ -1,0 +1,128 @@
+# SYNTHETIC Assessment Draft fixture — wholly invented, key-free, no real course content.
+# Separate-paper practice set: carries NO response_space blocks, because the v0.2 standing
+# problem-set arrangement resolves work onto separate paper.
+schema_type: assessment_draft_source
+source_id: ads-synthetic-unit2-practice
+plan_ref: PATCHED-AT-RUN-TIME
+plan_digest: PATCHED-AT-RUN-TIME
+figures_root: figures
+document:
+  directions:
+  - Show work when requested. Give units where appropriate. Calculators allowed; no outside sources.
+  sections:
+  - items:
+    - id: item-1
+      intro:
+      - kind: text
+        runs:
+        - text: 'Given the data set '
+        - math: x = 12 , 15 , 9 , 11 , 13 , 10
+        - text: ', compute the sample mean, the sample variance, and the sample standard deviation. Show
+            your work.'
+    - id: item-2
+      intro:
+      - kind: text
+        text: The sample standard deviation below is computed from a sample of n observations.
+      - kind: math
+        notation: sigmahat = sqrt(frac(1, n - 1) sum_(i=1)^(n) (x_(i) - xbar)^(2))
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          text: Explain what the quantity under the square root measures, in one or two sentences.
+      - id: part-2
+        blocks:
+        - kind: text
+          runs:
+          - text: 'For the data in the previous problem, evaluate '
+          - math: sigmahat
+          - text: ' to two decimal places.'
+    - id: item-3
+      intro:
+      - kind: text
+        text: A short study records group membership and completion counts. Use the table below.
+      - kind: table
+        columns:
+        - Group
+        - Completed
+        - Did not complete
+        rows:
+        - - First
+          - '24'
+          - '6'
+        - - Second
+          - '18'
+          - '12'
+        caption: Completion counts by group.
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          runs:
+          - text: 'Compute '
+          - math: P(C | F)
+          - text: ' and '
+          - math: P(C | S)
+          - text: .
+      - id: part-2
+        blocks:
+        - kind: text
+          text: Which group completed at the higher rate? Justify briefly.
+    - id: item-4
+      intro:
+      - kind: text
+        text: The histogram below shows hours studied for one synthetic section.
+      - kind: figure
+        source: figures/hist-hours.png
+        format: png
+        sha256: 859ab30747276604861ee879449274f09de09acca7e4244e59d0ce4a417ee615
+        description: Histogram of hours studied with six bars, tallest in the ten to fourteen hour range.
+        width_fraction: 0.6
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          text: Describe the overall shape in ordinary language.
+      - id: part-2
+        blocks:
+        - kind: text
+          text: Between the mean and the median, which is likely larger here? Explain from the shape.
+    - id: item-5
+      intro:
+      - kind: text
+        text: The scatterplot below shows practice hours against a skill measure for twelve synthetic
+          participants.
+      - kind: figure
+        source: figures/scatter-practice.png
+        format: png
+        sha256: 25081699a3301f13d0493484a8ddcf22c24c70d348062f680ffb4103cd6c9923
+        description: Scatterplot of twelve points rising from lower left to upper right.
+        width_fraction: 0.6
+      - kind: code
+        language: r
+        lines:
+        - practice <- c(2, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15)
+        - skill <- c(51, 55, 60, 58, 64, 66, 71, 69, 74, 79, 78, 84)
+        - cor(practice, skill)
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          text: Describe the direction, form, and strength of the association.
+      - id: part-2
+        blocks:
+        - kind: text
+          text: The command above reports a value near 0.98. Interpret that value in context, in one sentence.
+    - id: item-6
+      intro:
+      - kind: callout
+        callout_kind: data
+        title: Recorded values
+        body:
+        - kind: text
+          text: 'Eight synthetic weekly readings: 42, 58, 47, 63, 51, 55, 39, 61.'
+      - kind: list
+        entries:
+        - State the five-number summary.
+        - Compute the interquartile range.
+        - Say whether any reading is unusual, and why.

@@ -1,0 +1,105 @@
+# curriculum-agent-v3 — OWNER ACTIVATION: the Assessment Program guide planning export seam.
+#
+# WHAT THIS IS. Matt Hester's explicit in-session decision of 2026-09-23 ("ok lets integrate and
+# activate, then summarize for me what we have done and what our next steps should be") making the
+# Assessment Production-owned guide planning export (contract:assessment_program_guide_planning_export)
+# an ACTIVE seam for its two existing consumers: ordinary Weekly Instructor Guide planning and ordinary
+# Instructor Guide Program planning. It binds the activated contract and check records by exact path
+# and SHA-256, so a later edit to either is visible as drift against this decision and the seam
+# refuses INACTIVE SEAM until a new owner decision binds the new bytes. Matt gave the instruction to
+# Codex, which recorded it in the DISPOSITION.md of mission
+# CURR-ASSESSMENT-GUIDE-TIMING-INTEGRATION-ACTIVATION-V01-001; this record was written by that
+# mission's implementer session. The recording interface wrote down a decision the owner had already
+# made, and decided nothing.
+#
+# HOW A SEAM IS ACTIVATED (the rule the gateway record of 2026-09-11 first applied, from Matt's
+# 2026-09-10 direction "both"): a seam whose versions a plan would inherit is selected through a
+# selector and an immutable epoch; a specific seam switched on for a specific consumer is activated by
+# the contract's own lifecycle field plus an owner decision record like this one. This export is the
+# second case. No selector, epoch, profile, or standing default changes.
+#
+# WHAT THIS IS NOT. Not a real-course run and not authorization for one; not the selection of any live
+# Assessment Program; not access to any private assessment, key, rubric, instructor, LMS, or student
+# material; not approval of any guide or Program plan; not the activation of any other seam; not
+# publication or release; not a correctness, timing, or accessibility certification.
+schema_type: integration_seam_activation
+activation_id: assessment-program-guide-planning-export-2026-09-23
+seam: contract:assessment_program_guide_planning_export
+decision_maker: Matt Hester
+decision_source: explicit_decision_in_session
+decided_on: "2026-09-23"
+recorded_by: >-
+  operating assistant session (Claude Code, the implementer of mission
+  CURR-ASSESSMENT-GUIDE-TIMING-INTEGRATION-ACTIVATION-V01-001)
+relayed_through: >-
+  the mission's DISPOSITION.md, recorded by Codex on 2026-09-23 in the curriculum-agent-v3 evidence
+  record curr-assessment-guide-timing-integration-activation-v01-001; Codex prepared the mission and
+  reviews its execution, and decided nothing
+status: recorded
+response_verbatim: ok lets integrate and activate, then summarize for me what we have done and what our next steps should be
+activates:
+  contract:
+    id: contract:assessment_program_guide_planning_export
+    version: "0.3.0"
+    record: contracts/assessment_production/assessment_program_guide_planning_export.yml
+    sha256: bc72f8cfb7ae959940e5a1622353c8c016d093f01f3e16ef803cf04060b82a8d
+  check:
+    id: check:assessment_program_guide_planning_export
+    version: "0.3.0"
+    record: checks/assessment_production/assessment_program_guide_planning_export.yml
+    sha256: 1cf34027dfdf408265abd7d1db687851165c1a11632a8dbf2edd31233b7693ec
+  export_grammar: weekly_instructor_guide_assessment_projection record_version 0.3.0
+consumers:
+  - >-
+    ordinary Weekly Instructor Guide planning: the weekly kernel's ordinary plan, approve, produce,
+    revise, and rerender seams (reached through authoring_cli.py weekly-guide-*) admit an ORDINARY
+    export bound by path and digest, against the exact calendar the plan binds
+    (contract:weekly_instructor_guide_assessment_projection, execution_scope_admission)
+  - >-
+    ordinary Instructor Guide Program planning: weekly-guide-program-plan, -approve, and -produce
+    resolve each week's child on that same ordinary path, so a Program week may bind its week's
+    ordinary export and carry its class-time allocations (contract:instructor_guide_program_plan)
+effect_on_historical_descriptions: >
+  controls/policy/instructor_guide_program.yml and runbooks/authoring/instructor_guide_program.yml,
+  pinned by raw SHA-256 in the 2026-08-29-r1 owner epoch, describe the Program's per-week assessment
+  projection as the closed synthetic-only projection. That wording is creation-time context (grammar
+  0.1.0, still admitted only under its synthetic-fixture literal); this record supplements it with an
+  explicit owner activation of grammar 0.3.0 planning exports for the two consumers above. Both
+  pinned records keep their bytes and the epoch keeps its pins. The parent's privacy doctrine is
+  unchanged: no assessment name or content is hoisted into a parent record, and each consumer binds
+  planning metadata only.
+evidence_basis: >
+  Synthetic engineering evidence only, at its own identities: the accepted timing chain eaede8fc ->
+  8018dbea -> e5ca834d (validation retained in curr-assessment-guide-program-timing-v01-001 and
+  -v01-002; accepted on 2026-09-23 with its documented report-format provenance limit) and this
+  mission's stage validation over wholly synthetic inputs, including the official-shaped STAT 20100
+  fixture program and its clearly simulated approval. No real course, program, or guide has used the
+  ordinary path. Activation is an owner authority decision and does not relabel that evidence.
+human_reserved:
+  - each real-course planning export, beginning with selecting the authoritative live Assessment
+    Program and its sources
+  - every decision about what a real course's planning metadata should say
+  - every real weekly guide or Program plan and its one named-human approval
+  - any private-content access (this seam never needs one)
+  - the still-deferred items - same-input-root re-planning, conservative family-word matching, and
+    assessment names in the Program approval summary
+  - publication, deployment, LMS action, release, correctness or timing acceptance, and
+    accessibility sign-off
+grants_no_authority:
+  real_course_run: false
+  live_program_selection: false
+  private_content_read: false
+  plan_approval: false
+  profile_or_default_change: false
+  other_seam_activation: false
+  publication: false
+  release: false
+  correctness_certification: false
+  accessibility_certification: false
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+limitations: >
+  A recorded decision, not a run. It certifies nothing about any course, assessment, timing, or page,
+  and it changes no exporter, consumer, grammar, allowlist, or algorithm.

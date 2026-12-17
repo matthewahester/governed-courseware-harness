@@ -1,0 +1,130 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (Course Draft kernel v0.2: the
+# runtime-emitted records).
+id: contract:course_draft_runtime_records
+kind: artifact_contract
+version: 0.2.0
+title: Course Draft runtime records (receipt, render evidence, unit records, observations, attempt history, rerender transaction)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Course Draft corrective mission 002 (2026-08-06). The kernel emits five runtime record types whose
+    shapes previously existed only as string literals in scripts/_course_draft.py. This contract is
+    their governed home; check:course_draft_runtime_records is their executable owner; and the kernel
+    validates its OWN output against that check before writing it.
+summary: >
+  The five record types one Course Draft production lifecycle emits, all private, none student-visible:
+  course_draft_production_receipt (the durable record of one staged, verified, atomically promoted
+  draft — kernel version, runbook reference, plan/approval bindings, REVISION LINEAGE with the
+  predecessor receipt digest, digest-bound profile pins, per-unit measurements, staged inventories,
+  check ledger, provenance, render summary, source digest, the draft-only ceiling, and the honest
+  limitations); course_draft_render_evidence (one disabled-execution local render: Quarto identity by
+  path and digest, the --no-execute command, and the output digest of the staged site that was scanned
+  BEFORE it replaced the previous preview); course_draft_unit_record (per-unit structural measurements
+  against the approved scope, with a MEASURED within_approved_scope verdict); course_draft_observations
+  (the observed checks per staged page, each not_started property carrying its reason); and
+  course_draft_approval_exercise (the hash-chained per-approval attempt history at ledger_version
+  0.4.0, chain seed course_draft_approval_exercise/0.4.0, under the harness repository's
+  _state/course_draft/approval_exercises/<approval_id>.yml — events attempt_started / produced /
+  attempt_failed / recognized_prior_success / rerendered, with lifecycle modes initial / revision /
+  recovery on attempts and productions, at most one initial production per approval, and revision
+  lineage recorded by predecessor receipt digest).
+what_it_does_not_do: >
+  These records authorize nothing, publish nothing, and certify no pedagogy, correctness,
+  accessibility conformance, source rights, or readiness. The receipt is evidence that one approved
+  draft was staged, measured, and locally rendered; the history is LOCAL single-operator evidence,
+  hash-chained so edits of a surviving file are detectable — not cryptographic identity and not
+  tamper-proof storage. A malformed or foreign-version record is reported and left byte-identical,
+  never repaired, normalized, or obeyed.
+
+# --- the canonical authority source and the rerender transaction ------------------------------------------
+authority_source_binding: >
+  The production receipt records the CANONICAL AUTHORITY SOURCE the draft was produced from: the
+  input-root identity and the exact approval, resolved-plan, and summary filenames. A later rerender
+  must resolve its supplied input root and artifact paths to EXACTLY that source — a copied or
+  relocated packet is not the live record, so a stale clone cannot stand in for a canonical approval
+  that has since been revoked. The rerender also parses the live resolved plan and proves its
+  canonical digest equals the approval's plan digest; a drifted plan refuses.
+  The binding is NOT self-certifying. The receipt sits inside the draft tree and is editable, so what
+  makes it authority is the produced event's receipt_sha256 in the hash-chained attempt history: the
+  receipt's bytes are corroborated against that record BEFORE its authority_source is believed, so an
+  edited receipt cannot re-point the canonical source, and the refusal lands before the substituted
+  authority is measured and before any recovery write. A REVISION rewrites the receipt, and with it
+  the binding, so a revision likewise runs only from the bound canonical source — a clone may not be
+  revised into the record. That comparison happens BEFORE any write, and it resolves the binding from
+  whichever tree actually holds the governed draft: the target normally, or the displaced tree beside
+  it after a revision interrupted between its two moves (link-swept before it is read), so a missing
+  target is never an excuse to skip it and no clone can buy a restoration write.
+rerender_transaction: >
+  The preview swap is two renames, and a process can die between them. schema_type
+  course_draft_render_transaction is the OWNED marker that makes the swap explainable without relying
+  on any except/finally block having run: written atomically before the first rename, naming the
+  deterministic staged-output and displaced-preview paths (both draft-private, under
+  _state/course_draft/), the expected promoted-output digest, and the render-evidence digest; removed
+  only after the swap completes. On the next invocation, under the per-approval lock and after the
+  canonical live authority is verified, the marker plus the on-disk state resolves to exactly one of:
+  settle an already-promoted preview, restore the previous good preview, remove the owned remnants of
+  a recovery whose terminal is ALREADY recorded, or refuse STOP-AND-FLAG when the state is not
+  uniquely explainable. Nothing unowned, symlinked, or junction-backed is ever followed, removed, or
+  overwritten.
+  RECOVERY IS ITSELF INTERRUPTIBLE, and the kernel does not pretend otherwise. It records its
+  terminal before it removes the remnants, so a death between those two steps leaves a valid
+  terminal with the marker still standing and no unsettled attempt. That state is LIFECYCLE-PRODUCED,
+  not impossible: the next invocation recognizes it — requiring exactly one rerender-mode attempt and
+  exactly one rerendered terminal for the run, and exact agreement among the marker, the recorded
+  terminal, the standing preview, and the standing render evidence — and settles it by cleanup alone,
+  appending nothing a second time. A run with no terminal, several, a duplicated or foreign mix, or
+  any digest disagreement still refuses STOP-AND-FLAG with nothing removed.
+
+emitted_records:
+  - schema_type: course_draft_production_receipt
+    path: <target_root>/_state/course_draft/production_receipt.yml
+    note: superseded receipts are preserved under _state/course_draft/receipts/ as recorded lineage
+  - schema_type: course_draft_render_evidence
+    path: <target_root>/_state/course_draft/local_render_evidence.yml
+  - schema_type: course_draft_unit_record
+    path: <target_root>/_state/course_draft/units/<unit_id>.yml
+  - schema_type: course_draft_observations
+    path: <target_root>/_state/course_draft/page_observations.yml
+  - schema_type: course_draft_render_transaction
+    path: <target_root>/_state/course_draft/render_transaction.yml
+    note: >
+      present only while a preview swap may be unfinished; its deterministic companions are
+      _state/course_draft/previous-site, _state/course_draft/previous_render_evidence.yml, and
+      _state/course_draft/render-stage/
+  - schema_type: course_draft_approval_exercise
+    path: <harness_repo>/_state/course_draft/approval_exercises/<approval_id>.yml
+    note: >
+      named by the approval id itself, whose safe vocabulary (cda-[a-z0-9][a-z0-9.-]{2,80}) both the
+      approval checker and the kernel enforce by refusal — never by sanitizing onto a possibly
+      colliding filename
+
+candidate_lab_extension: >
+  The instructional-lab family (contract:course_draft_instructional_lab; proposed 2026-09-25, activated for ordinary
+  plans on 2026-09-26). Only for a plan declaring the instructional_labs family: the receipt carries an optional `instructional_labs` block (the admitting
+  authority, the proposal, and the lab baseline by digest; every staged lab page and download by digest and size;
+  the lab measurements; the statement that no student code was executed), one course_draft_lab_record is written
+  per lab under _state/course_draft/labs/, and lab pages appear in the observations with a reasoned not_started.
+  All are validated by check:course_draft_runtime_records before they are written. Kernel 0.2.0 and ledger 0.4.0
+  are unchanged, and every record of a notes-only draft is exactly as before.
+checked_by: check:course_draft_runtime_records
+executable: scripts/_course_draft.py
+validator: scripts/validate_v3_course_draft.py
+reuses: >
+  authoring_draft_grant._chain_link (the SINGLE chain-link primitive) for the attempt-history chain;
+  polish_workbench.canonical_digest for every canonical digest; authoring_draft_grant.file_digest for
+  byte digests. No second digest or chain implementation is introduced.
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+
+human_reserved: >
+  evaluating any draft the records describe; publication, deployment, LMS writes, release, correctness
+  acceptance, accessibility sign-off, and rights determinations.
+limitations: >
+  EVIDENCE substrate. Valid records are evidence that one approved production lifecycle ran and was
+  measured; they are never acceptance, and nothing they describe is release-ready until a human,
+  outside this path, says so.

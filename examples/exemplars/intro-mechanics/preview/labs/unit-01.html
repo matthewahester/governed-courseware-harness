@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>unit-01 – Introductory Physics I: Mechanics</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-ea57450cf74576ca82fdc8fc810d29ae.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../styles/course_family_sections.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Introductory Physics I: Mechanics</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../syllabus.html"> 
+<span class="menu-text">Syllabus</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../schedule.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../labs/index.html">Labs</a></li><li class="breadcrumb-item"><a href="../labs/unit-01.html">Lab 1: Cart on an Inclined Track</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../notes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 — Motion in One and Two Dimensions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 — Forces and Newton’s Laws</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 — Work, Energy and Momentum</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 — Oscillations and Review</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../labs/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Labs</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../labs/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../labs/unit-01.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Lab 1: Cart on an Inclined Track</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../labs/unit-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 2: Spring Stretch and Energy Conservation</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Resources</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="2">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#lab-1-cart-on-an-inclined-track" id="toc-lab-1-cart-on-an-inclined-track" class="nav-link active" data-scroll-target="#lab-1-cart-on-an-inclined-track">Lab 1: Cart on an Inclined Track</a>
+  <ul class="collapse">
+  <li><a href="#what-this-lab-is-for" id="toc-what-this-lab-is-for" class="nav-link" data-scroll-target="#what-this-lab-is-for">What this lab is for</a></li>
+  <li><a href="#before-you-start-setup-and-tools" id="toc-before-you-start-setup-and-tools" class="nav-link" data-scroll-target="#before-you-start-setup-and-tools">Before you start: setup and tools</a></li>
+  <li><a href="#files-you-need-for-this-lab" id="toc-files-you-need-for-this-lab" class="nav-link" data-scroll-target="#files-you-need-for-this-lab">Files you need for this lab</a></li>
+  <li><a href="#watch-it-once-a-worked-demonstration" id="toc-watch-it-once-a-worked-demonstration" class="nav-link" data-scroll-target="#watch-it-once-a-worked-demonstration">Watch it once: a worked demonstration</a></li>
+  <li><a href="#your-task-step-by-step" id="toc-your-task-step-by-step" class="nav-link" data-scroll-target="#your-task-step-by-step">Your task, step by step</a>
+  <ul class="collapse">
+  <li><a href="#checkpoint-1-the-plots-look-right-before-you-fit-anything" id="toc-checkpoint-1-the-plots-look-right-before-you-fit-anything" class="nav-link" data-scroll-target="#checkpoint-1-the-plots-look-right-before-you-fit-anything">Checkpoint 1: the plots look right before you fit anything</a></li>
+  <li><a href="#checkpoint-2-independent-estimates-agree" id="toc-checkpoint-2-independent-estimates-agree" class="nav-link" data-scroll-target="#checkpoint-2-independent-estimates-agree">Checkpoint 2: independent estimates agree</a></li>
+  </ul></li>
+  <li><a href="#what-the-numbers-tell-you" id="toc-what-the-numbers-tell-you" class="nav-link" data-scroll-target="#what-the-numbers-tell-you">What the numbers tell you</a></li>
+  <li><a href="#what-you-will-have-at-the-end" id="toc-what-you-will-have-at-the-end" class="nav-link" data-scroll-target="#what-you-will-have-at-the-end">What you will have at the end</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../labs/index.html">Labs</a></li><li class="breadcrumb-item"><a href="../labs/unit-01.html">Lab 1: Cart on an Inclined Track</a></li></ol></nav></header>
+
+
+
+
+<section id="lab-1-cart-on-an-inclined-track" class="level1">
+<h1>Lab 1: Cart on an Inclined Track</h1>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This lab belongs to a synthetic demonstration course. An AI model wrote it, and its dataset was generated to behave like real measurements; no real cart was measured. No text is copied from a published book or website. The lab is ungraded practice: nothing from it is handed in.</p>
+</div>
+</div>
+<section id="what-this-lab-is-for" class="level2">
+<h2 class="anchored" data-anchor-id="what-this-lab-is-for">What this lab is for</h2>
+<p>The Unit 1 notes show that the slope of a velocity-time graph is the acceleration. This lab puts that idea to work on data. A motion sensor at the top of a low-friction track, tilted at 4.0° to the horizontal, watched a cart roll down the track and recorded its position and velocity twenty-five times in a little over a second. You will plot the readings, read the cart’s acceleration from the slope of the velocity-time graph, check it a second way, and compare it with the acceleration that the tilt alone predicts, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>sin</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">g\sin\theta</annotation></semantics></math>.</p>
+<p>The comparison is the heart of the lab. If the track were perfectly frictionless and the cart a sliding block, its acceleration down the slope would be <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>sin</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">g\sin\theta</annotation></semantics></math> exactly. Real carts do not quite reach that value, and deciding whether your measured value is close enough, and why it falls short, is the kind of judgment experimental physics asks for.</p>
+<p>By the end of the lab you will be able to:</p>
+<ul>
+<li>read an acceleration from the slope of a velocity-time graph, and a starting velocity from its intercept;</li>
+<li>check one estimate of an acceleration against an independent one made from the positions;</li>
+<li>compare a measured acceleration with a prediction, as a percentage difference, and give a physical reason for the gap;</li>
+<li>explain why a straight-line fit to many points is steadier than the slope between two neighbouring points.</li>
+</ul>
+</section>
+<section id="before-you-start-setup-and-tools" class="level2">
+<h2 class="anchored" data-anchor-id="before-you-start-setup-and-tools">Before you start: setup and tools</h2>
+<p>You need a spreadsheet program that can make a scatter plot and add a trend line with its equation shown, such as a free office suite or an online spreadsheet. Every common spreadsheet has this option in its chart menu: look for “trend line” or “trendline”, choose linear, and tick the box that displays the equation. Step 6 also uses a second-order polynomial trend line, which sits in the same menu.</p>
+<p>Read the Unit 1 sections on the velocity-time graph and on the constant-acceleration equations first. You will also need a calculator for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>sin</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">g\sin\theta</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>9.8</mn></mrow><annotation encoding="application/x-tex">g = 9.8</annotation></semantics></math> m/s². Allow about an hour, in class or at home.</p>
+</section>
+<section id="files-you-need-for-this-lab" class="level2">
+<h2 class="anchored" data-anchor-id="files-you-need-for-this-lab">Files you need for this lab</h2>
+<p>Download one file:</p>
+<ul>
+<li><a href="../downloads/unit-01/cart_incline_motion.csv">cart_incline_motion.csv</a> holds twenty-five readings from the motion sensor, one per row.</li>
+</ul>
+<p>It has three columns. The column <code>time_s</code> is the time in seconds since the sensor started recording, in steps of 0.05 s. The column <code>position_m</code> is the cart’s distance in metres down the track from where it was when recording began. The column <code>velocity_m_s</code> is the sensor’s own reading of the cart’s velocity down the track, in metres per second. Positions are given to the nearest millimetre. The cart was released a moment before recording began, so it is already moving in the first row.</p>
+<p>Open the file and plot position against time before you do anything else. Your plot should look like the figure: the points rise slowly at first and then faster, curving upward, because the cart speeds up.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-01/lab-cart-positions.svg" class="img-fluid figure-img" alt="Twenty-five position readings plotted against time from 0 to 1.2 s. The points rise from zero to just over 0.6 m, and the rise gets steeper as time goes on, so the points curve upward."></p>
+<figcaption>Position readings from the motion sensor</figcaption>
+</figure>
+</div>
+</section>
+<section id="watch-it-once-a-worked-demonstration" class="level2">
+<h2 class="anchored" data-anchor-id="watch-it-once-a-worked-demonstration">Watch it once: a worked demonstration</h2>
+<p>Here is the whole method on a small, made-up dataset that is easy to check by hand. A different cart on a track tilted at 3.0° gives these velocity readings:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>time (s)</th>
+<th>velocity (m/s)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.0</td>
+<td>0.30</td>
+</tr>
+<tr class="even">
+<td>0.5</td>
+<td>0.56</td>
+</tr>
+<tr class="odd">
+<td>1.0</td>
+<td>0.79</td>
+</tr>
+<tr class="even">
+<td>1.5</td>
+<td>1.06</td>
+</tr>
+<tr class="odd">
+<td>2.0</td>
+<td>1.29</td>
+</tr>
+</tbody>
+</table>
+<p>Plotted against time, the five points lie close to a straight line. A linear trend line through them has a slope of about 0.50 m/s² and crosses the time axis’s zero at about 0.30 m/s. The slope is the acceleration; the intercept is the velocity when recording began.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-01/lab-demo-velocity.svg" class="img-fluid figure-img" alt="Five velocity readings from 0.30 m/s at time zero to 1.29 m/s at 2.0 s, lying close to a dashed straight line. A label gives the slope as about 0.50 m/s squared and the intercept as about 0.30 m/s."></p>
+<figcaption>Velocity against time for the demonstration data</figcaption>
+</figure>
+</div>
+<p>Now the prediction. For a 3.0° tilt, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>sin</mo><mi>θ</mi><mo>=</mo><mn>9.8</mn><mo>×</mo><mo>sin</mo><msup><mn>3.0</mn><mo>∘</mo></msup><mo>=</mo><mn>0.513</mn></mrow><annotation encoding="application/x-tex">g\sin\theta = 9.8 \times \sin 3.0^\circ = 0.513</annotation></semantics></math> m/s². The measured 0.50 m/s² is lower by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.513</mn><mo>−</mo><mn>0.50</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>0.513</mn></mrow><annotation encoding="application/x-tex">(0.513 - 0.50)/0.513</annotation></semantics></math>, about 3 percent. A measured value a few percent below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>sin</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">g\sin\theta</annotation></semantics></math> is typical for a rolling cart: a little friction in the wheel bearings, a little air drag, and the energy that goes into spinning the wheels all hold it back slightly. A measured value well above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>sin</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">g\sin\theta</annotation></semantics></math> would be a warning sign of a mistake, since nothing in the setup pushes the cart down the slope harder than gravity does.</p>
+</section>
+<section id="your-task-step-by-step" class="level2">
+<h2 class="anchored" data-anchor-id="your-task-step-by-step">Your task, step by step</h2>
+<ol type="1">
+<li>Open the data and make a scatter plot of velocity against time, with time on the horizontal axis and velocity on the vertical axis.</li>
+<li>Add a linear trend line to the velocity plot and display its equation. Record the slope as your first estimate of the acceleration and the intercept as the cart’s velocity when recording began, each with its unit.</li>
+<li>Fit separate linear trend lines to the first thirteen and the last thirteen velocity points, sharing the middle point, and record both slopes.</li>
+<li>Compute the predicted acceleration <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>sin</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">g\sin\theta</annotation></semantics></math> for the track’s tilt of 4.0°, using <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>9.8</mn></mrow><annotation encoding="application/x-tex">g = 9.8</annotation></semantics></math> m/s².</li>
+<li>Compute the percentage difference between your first estimate and the prediction, as the difference divided by the prediction.</li>
+<li>As an independent check, add a second-order polynomial trend line to your position-time plot. For constant acceleration, position follows <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mi>t</mi><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mi>a</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x = v_0 t + \tfrac12 a t^2</annotation></semantics></math>, so twice the coefficient of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>t</mi><mn>2</mn></msup><annotation encoding="application/x-tex">t^2</annotation></semantics></math> is a second estimate of the acceleration. Record it.</li>
+<li>Write down your two estimates of the acceleration, the prediction, the percentage difference, and three or four sentences on how well they agree and why the measured value differs from the prediction.</li>
+</ol>
+<section id="checkpoint-1-the-plots-look-right-before-you-fit-anything" class="level3">
+<h3 class="anchored" data-anchor-id="checkpoint-1-the-plots-look-right-before-you-fit-anything">Checkpoint 1: the plots look right before you fit anything</h3>
+<p>Your velocity points should rise from a little above 0.1 m/s in the first row to about 0.9 m/s in the last, lying close to a straight line but not exactly on it: a few points sit slightly above or below their neighbours. If your velocities fall instead of rise, check that you plotted the velocity column and not the time column on the vertical axis. If your position plot is a straight line rather than a curve, you have probably plotted velocity against position by mistake.</p>
+</section>
+<section id="checkpoint-2-independent-estimates-agree" class="level3">
+<h3 class="anchored" data-anchor-id="checkpoint-2-independent-estimates-agree">Checkpoint 2: independent estimates agree</h3>
+<p>Your slope from all the velocity points should come out a little above 0.6 m/s², and your intercept a little above 0.1 m/s. The two half-data slopes should agree with each other and with the full slope to within about ten percent. The polynomial estimate from the positions should agree with the velocity-time slope to within a few percent. The prediction for 4.0° is about 0.68 m/s², so your measured acceleration should fall a few percent below it. If the polynomial estimate is about half of the others, you have not yet doubled the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>t</mi><mn>2</mn></msup><annotation encoding="application/x-tex">t^2</annotation></semantics></math> coefficient.</p>
+</section>
+</section>
+<section id="what-the-numbers-tell-you" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-numbers-tell-you">What the numbers tell you</h2>
+<p>Your velocity points scatter a little around their trend line. That scatter is measurement noise, the small random errors every sensor makes. A trend line copes with noise by using all twenty-five points at once, so its slope is far steadier than the slope between any two neighbouring points, which could be thrown off by a single unlucky reading. The half-data fits show this directly: each uses fewer points, so the two slopes differ from each other more than either differs from the full fit.</p>
+<p>The polynomial fit is a different way of averaging, applied to the positions instead of the velocities. That it agrees with the velocity-time slope is evidence that the acceleration really was constant over the run. If the acceleration had changed, for example because of a rough patch on the track, the velocity points would bend away from a straight line, and the two halves would give clearly different slopes.</p>
+<p>The gap between your measured acceleration and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>sin</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">g\sin\theta</annotation></semantics></math> is the most interesting result. The prediction treats the cart as a block sliding without friction. A real cart has wheels that must be set spinning, bearings with a little friction, and a body that pushes air aside. Each takes a small share of the work that gravity does, so the cart speeds up a little less than a frictionless block would. Unit 2 will let you describe this as a small friction force up the slope, and Unit 3 as energy turned to heat and to the wheels’ rotation. A difference of a few percent is consistent with these effects. A difference of twenty or thirty percent would suggest something else, such as a tilt angle that was measured wrongly.</p>
+<p>Finally, write down one change to the experiment that would give a more reliable estimate of the acceleration, and say why it would help.</p>
+</section>
+<section id="what-you-will-have-at-the-end" class="level2">
+<h2 class="anchored" data-anchor-id="what-you-will-have-at-the-end">What you will have at the end</h2>
+<p>You will have two plots, position against time with its polynomial fit and velocity against time with its linear fit; two estimates of the cart’s acceleration with their units; the predicted value <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>sin</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">g\sin\theta</annotation></semantics></math> and the percentage difference from it; and a short paragraph explaining the agreement between your estimates and the gap between measurement and prediction. Keep them with your Unit 1 notes: the <a href="../notes/unit-01.html">Unit 1 notes</a> explain the slope and area ideas the lab uses, and the <a href="../notes/unit-02.html">Unit 2 notes</a> return to this same cart when they explain where its acceleration comes from.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2027 Introductory Physics I: Mechanics</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Draft course site · Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

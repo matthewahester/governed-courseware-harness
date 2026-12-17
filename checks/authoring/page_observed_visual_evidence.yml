@@ -1,0 +1,89 @@
+id: check:page_observed_visual_evidence
+kind: check
+version: 0.1.0
+title: Observed page visual and executable-claim evidence
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/page_observed_visual_evidence.yml
+executable: scripts/check_page_observed_visual_evidence.py
+provenance:
+  v2_source: >
+    curriculum-agent-v2/scripts/check_page_visual_evidence.py (planned-artifact presence by id / caption /
+    placement signal; eval:false and unlabelled plotting-chunk detection) and
+    scripts/check_executable_claims_evidence.py (detect_claims_qmd's C1-C4 claim grammar and
+    page_digest/stale_digest).
+  disposition: port_with_rewrite
+  artifact_evidence: migration/v2-course-quality-model.2026-07-29.yml
+  restores: >
+    migration/v2-v3-enforcement-comparison.2026-07-29.yml rows
+    `week_visual_links_is_tautological` (TAUTOLOGICAL), `source_without_output_has_no_producer` (LOST),
+    `executable_claims_detection_is_self_declared` (TAUTOLOGICAL),
+    `executable_claims_staleness_is_self_declared` (TAUTOLOGICAL), and `interpretation_cues_lost` (LOST —
+    restored as structural adjacency, NOT as v2's keyword list).
+  not_restored_here:
+    - claim_not_on_page
+    - ambiguous_anchor_refusal
+summary: >
+  Reconciles a course page's visual and executable-claim evidence, as INDEPENDENTLY OBSERVED from the
+  artifact's own bytes, against the plan that declared it. Reports six properties, each with its own
+  gate_status disposition and an evidence reference: declared visuals actually observed on the page, whether
+  each observed visual's rendered output exists, plotting source shown without rendered output, an
+  explanatory carrier beside each visual, evidence for detected numeric promises including its freshness
+  against the page digest, and observed visual frequency against the family profile's advisory target.
+what_it_does_not_do: >
+  It renders nothing and executes nothing. It observes that a locally referenced asset EXISTS — a strictly
+  stronger observation than the frozen v2 reconciler had, which was source-text only by its own declaration —
+  and it never claims a figure is correct, well drawn, or accessible. Unexecuted code is never counted as
+  rendered evidence. v2's INTERPRETATION_CUES keyword list is deliberately NOT ported: an automated
+  prose-quality verdict is out of bounds under control:multiple_representations_visual_reasoning, so what is
+  observed is the presence, kind, distance, and length of an explanatory carrier, never its merit.
+evidence_policy_vocabulary: >
+  NARROWED 2026-07-30. `visual_source_vs_rendered: passed_automated` means every LOCAL asset target the source
+  names resolves to a file inside the artifact root. It does NOT mean a figure renders, renders correctly, or
+  is accessible. The seven distinguished states are declared in control_profile:base_invariant
+  settings.evidence_observation_policy: source_declaration_observed (yes), local_output_asset_probe (yes,
+  existence only), render_time_output_disposition (NOT EVALUATED — a `fig-` labelled executable chunk's output
+  exists only after Quarto runs and is never reported `absent`), final_rendering_inspected (NO),
+  code_execution_performed (NO), interpretation_evidence_observed (structural adjacency only), and
+  interpretation_quality (HUMAN-RESERVED). The setting this check reads was renamed accordingly:
+  `rendered_output_required_for_declared_visual` -> `local_output_asset_must_resolve`, with the
+  declared-versus-observed reconciliation split out into its own key
+  `declared_visual_must_be_observed_in_artifact`. The old name promised RENDERING, which nothing in v3
+  performs; a whole published course (bayesian-statistics) produces every figure at render time and reports
+  all 27 `not_evaluated`.
+claim_integrity_thresholds_come_from_the_invariant_layer: >
+  `minimum_anchor_length`, `blanket_anchor_distinct_line_limit` and the two numeric tolerances are read from
+  settings.claim_evidence_integrity on control_profile:base_invariant, a group marked `invariant_layer: true`
+  that no descendant profile may re-declare in either direction. They decide whether EVIDENCE counts rather
+  than what a course looks like, and two of them are CEILINGS whose weakening would have read as a tightening
+  to the resolver's direction-sensitive no-weakening guard.
+posture_model: >
+  Posture comes from the control-profile composition. The two visual-EVIDENCE properties are `structural` in
+  the base default and cannot be relaxed by a family child (they live in their own settings group precisely so
+  that adjusting visual counts cannot weaken them). Visual FREQUENCY and interpretation are `advisory`, in
+  agreement with v2, whose own standard said density and visual sufficiency never gate.
+severity_model:
+  block:
+    - a declared visual that no id/anchor, asset-target, or caption signal ties to anything on the page
+    - a declared visual whose LOCAL asset target resolves to no file (never a render-time figure, which is not_evaluated)
+    - plotting source shown with neither execution nor an adjacent rendered visual
+    - a detected numeric promise with no executable-claims evidence record
+    - an evidence record whose cited source_digest does not match the artifact's observed digest
+  warning:
+    - a labelled page visual reconciled to no declared plan artifact (unplanned — review)
+    - observed visual count below an advisory family floor
+    - a visual with no adjacent explanatory carrier, or one shorter than the advisory expectation
+  not_started:
+    - asset-existence probing was disabled, so rendered-output existence was NOT evaluated
+    - an evidence record citing no source_digest, whose freshness therefore cannot be established
+    - the composition selects no expectation for a property
+  not_applicable:
+    - no declared visual, no visual construct, or no plotting chunk exists for the property to reconcile
+    - the claim grammar detected no numeric promise in the artifact
+limitations: >
+  Source-level observation only. A clean result is evidence that prepares a human decision, never a
+  certification that a figure renders correctly, that its numbers are right, that the page is accessible, or
+  that anything is releasable. Where rendering evidence is unavailable the property is reported `not_started`
+  or `not_applicable` with its reason and is never upgraded to a pass.

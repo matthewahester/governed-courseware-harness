@@ -1,0 +1,273 @@
+# Unit 3: Thermochemistry and Enthalpy
+
+::: {.callout-note}
+These notes belong to a synthetic demonstration course. An AI model wrote them. The situations, samples and measurements in them are invented for teaching; constants such as molar masses, the gas constant and standard enthalpies are ordinary reference values, and no text is copied from a published book or website.
+:::
+
+## The question this unit answers
+
+Squeeze an instant cold pack until the inner pouch bursts and within a minute it is cold enough for a sprained ankle. Pour sodium hydroxide into hydrochloric acid in a foam cup and the cup grows warm in your hand. Eat a spoonful of sugar and your cells slowly turn it into carbon dioxide and water, releasing the energy that keeps you warm. All three changes move energy as heat.
+
+This unit answers four questions. How much heat flows when a sample warms or cools by a measured amount? How can a thermometer and a foam cup give the heat of a reaction per mole? How can you find the heat of a reaction you never ran, such as the many-step oxidation of glucose in a cell? And where does the energy come from: what does it have to do with the bonds that break and form?
+
+### Why chemists keep an energy ledger
+
+Energy is conserved. Every joule that leaves a reacting mixture shows up somewhere else: in the water around it, the cup, the air, your hand. That gives a bookkeeping rule as firm as the conservation of mass behind the stoichiometry of [Unit 1](unit-01.qmd). It tells an engineer how much fuel a furnace burns and a nutrition scientist how much energy a gram of carbohydrate supplies. The ledger also has a direction: some processes push energy out and some pull it in, and the sign of the enthalpy change records which. That sign returns in the next unit, where it decides whether heating a reaction mixture favors products or reactants.
+
+## What you will be able to do
+
+By the end of this unit you should be able to:
+
+- choose a system and its surroundings, and give the sign of the heat from the system's point of view;
+- use $q = mc\Delta T$ to find a heat from a temperature change, or the reverse;
+- analyze a coffee-cup calorimetry run, extending the cooling curve back to the moment of mixing, and turn the heat into an enthalpy change per mole;
+- read and draw enthalpy diagrams, and classify a process as exothermic or endothermic;
+- use Hess's law and standard enthalpies of formation to compute an enthalpy of reaction;
+- estimate an enthalpy of reaction from average bond enthalpies and say why the estimate is rough;
+- explain why breaking a bond always costs energy, and where the energy of an exothermic reaction comes from.
+
+## Words we will use carefully
+
+- **System and surroundings.** The system is the part of the world you study, usually the reacting substances; the surroundings are everything that exchanges energy with it, such as the water, the cup and the air.
+- **Heat, $q$.** Energy that moves because of a temperature difference: positive when the named system gains heat, negative when it loses heat.
+- **Specific heat, $c$.** The heat that raises one gram of a substance by one degree Celsius, in J/(g °C). Water's value, 4.184 J/(g °C), is unusually large.
+- **Calorimeter.** An insulated container in which a heat is measured from a temperature change, such as two nested foam cups with a lid and a thermometer.
+- **Enthalpy change, $\Delta H$.** The heat a process exchanges at constant pressure, as in an open cup. Beside a balanced equation, it refers to the moles the equation shows.
+- **Exothermic and endothermic.** An exothermic process releases heat to its surroundings ($\Delta H$ negative); an endothermic process absorbs heat from them ($\Delta H$ positive).
+- **State function.** A property whose change depends only on the starting and ending states, not on the route. Enthalpy is one.
+- **Standard enthalpy of formation, $\Delta H_f^\circ$.** The enthalpy change when one mole of a compound forms from its elements in their most stable forms, at 1 bar and, in this unit's table, 25 °C. It is zero for an element in its most stable form.
+- **Bond enthalpy.** The enthalpy needed to break one mole of a given bond in gas-phase molecules. It is always positive, and tables list averages over many molecules.
+
+## Heat, temperature and calorimetry
+
+### System and surroundings
+
+To track energy, first draw a boundary. In the foam cup, the system is the acid and base that react; the surroundings are the water the ions are dissolved in, the cup and the air. For the cold pack, the system is the dissolving ammonium nitrate and the surroundings are the water in the pack and, through the plastic, your ankle. Energy conservation then gives
+
+$$q_{\text{system}} = -\,q_{\text{surroundings}}.$$
+
+That minus sign is the most important symbol in this unit. A thermometer in a reacting mixture reads the surroundings, not the system. When it climbs, the water gained heat, so the reaction lost it and its $q$ is negative. When it falls, as in the cold pack, the water lost heat to the dissolving salt, whose $q$ is positive. "The reaction got hot, so it gained heat" gets the sign backwards.
+
+Heat and temperature differ. Temperature tracks the average kinetic energy of the particles, as in [Unit 2](unit-02.qmd); heat is energy in transit, flowing on its own from hotter to cooler. A bathtub and a mug of water at the same temperature have the same average molecular motion, but the bathtub can deliver far more heat to a cold room. Energy is measured in joules, or kilojoules for most reactions. The calorie is exactly 4.184 J, and the food Calorie on nutrition labels is a kilocalorie, 4.184 kJ.
+
+### Specific heat: how much heat a temperature change takes
+
+The heat needed to change a sample's temperature depends on how much there is, what it is made of, and how far its temperature moves:
+
+$$q = m\,c\,\Delta T, \qquad \Delta T = T_{\text{final}} - T_{\text{initial}}.$$
+
+Here $m$ is in grams, $c$ in J/(g °C), and $\Delta T$ is always final minus initial, so warming gives positive $\Delta T$ and $q$, and cooling gives negative values of both. A kelvin and a Celsius degree are the same size, so a temperature change has the same number in either scale. Heating 250.0 g of water from 20.0 °C to 90.0 °C for tea takes
+
+$$q = (250.0\ \mathrm{g})\,(4.184\ \mathrm{J\,g^{-1}\,{}^\circ C^{-1}})\,(70.0\ {}^\circ\mathrm{C}) = 7.32 \times 10^{4}\ \mathrm{J} = 73.2\ \mathrm{kJ}.$$
+
+Grams and degrees cancel, leaving joules, as an energy must.
+
+![Specific heat decides how far a temperature moves when 100.0 g of each substance absorbs the same 1.00 kJ](../assets/figures/unit-03/specific-heat-comparison.svg){fig-alt="Bar chart of the temperature rise when 100.0 g absorbs 1.00 kJ: water 2.4 °C, aluminum 11.1 °C, iron 22.3 °C, copper 26.0 °C. Their specific heats are 4.184, 0.897, 0.449 and 0.385 J/(g °C)."}
+
+The figure gives the same kilojoule to four 100.0 g samples. Copper, with the smallest specific heat, warms by 26.0 °C; water warms by only 2.4 °C, about one eleventh as much. Rearranged as $\Delta T = q/(mc)$, the equation shows why: with heat and mass fixed, the temperature change is inversely proportional to the specific heat. Water's large value is why a body that is mostly water resists sudden temperature swings, and why water serves well in a calorimeter: it absorbs a lot of heat while its temperature changes by an easily measured amount.
+
+### Coffee-cup calorimetry
+
+Because a coffee-cup calorimeter is open to the air, the pressure stays constant, so the heat measured is the enthalpy change. The reaction is the system and the solution around it is the surroundings, so
+
+$$q_{\text{rxn}} = -\,q_{\text{soln}} = -\,m_{\text{soln}}\,c_{\text{soln}}\,\Delta T.$$
+
+Three assumptions make this work, and you should state them whenever you use it. The dilute solutions take water's density and specific heat, 1.00 g/mL and 4.184 J/(g °C). The cup absorbs a negligible share of the heat. And no heat escapes to the room during the reaction.
+
+The last assumption is never quite true, so a careful run corrects for it by reading the thermometer at regular intervals before and after mixing. The figure shows such a run, with invented readings that the first worked example analyzes.
+
+![Invented temperature readings in a coffee-cup calorimeter, with the cooling line extended back to the moment of mixing](../assets/figures/unit-03/calorimetry-temperature-time.svg){fig-alt="Invented readings: 21.4 °C for 2 minutes, base added at 2.0 min, a rise to a highest reading of 27.9 °C, then slow cooling. The cooling line, extended back to 2.0 min, meets it at 28.1 °C: a rise of 6.7 °C."}
+
+The curve has three stretches. Before mixing, the acid holds steady at 21.4 °C. At 2.0 minutes the base goes in and the temperature jumps as the reaction runs and the stirrer spreads the heat. Afterwards the readings drift down about 0.12 °C per minute as the warm mixture leaks heat to the room. The highest reading, 27.9 °C, comes after some heat is already lost. So draw a straight line through the slow cooling readings and extend it back to the moment of mixing. It meets that time at 28.1 °C, the temperature the mixture would have reached with no loss. The change to use is $28.1 - 21.4 = 6.7$ °C, not the 6.5 °C the highest reading suggests.
+
+## Enthalpy of reaction
+
+### What an enthalpy change means, and its sign
+
+Enthalpy, $H$, is a property of a sample, but its absolute value cannot be measured. What chemists measure is the change from reactants to products:
+
+$$\Delta H = H_{\text{products}} - H_{\text{reactants}}.$$
+
+If the products have less enthalpy, $\Delta H$ is negative: the difference left as heat, warming the surroundings, and the process is exothermic. If the products have more, $\Delta H$ is positive: the system drew heat in, and the process is endothermic. The sign comes from the system's point of view, the same one that sets the sign of $q$.
+
+A balanced equation with its $\Delta H$ is a thermochemical equation, and three rules apply. The value scales with the coefficients: $\mathrm{2\,H_2(g) + O_2(g) \longrightarrow 2\,H_2O(l)}$ has $\Delta H = -571.6$ kJ, twice the $-285.8$ kJ for one mole of liquid water. Reversing the equation reverses the sign. And states matter: forming the same two moles of water as a gas gives $-483.6$ kJ, because $\mathrm{H_2O(g)}$ lies 44.0 kJ per mole above $\mathrm{H_2O(l)}$.
+
+![Enthalpy diagrams for an exothermic process and an endothermic process, drawn on one scale](../assets/figures/unit-03/enthalpy-diagram-exo-endo.svg){fig-alt="Left: hydrogen and hydroxide ions sit 56 kJ above liquid water, a downward arrow, ΔH about −56 kJ, heat out. Right: solid ammonium nitrate sits 25.7 kJ below its dissolved ions, an upward arrow, ΔH +25.7 kJ, heat in."}
+
+An enthalpy diagram draws reactants and products as levels, higher meaning more enthalpy, with an arrow from reactants to products. On the left is the foam-cup neutralization: the ions end as liquid water about 56 kJ lower, so the arrow points down and the difference flows out as heat. On the right is the cold pack: dissolved ions end 25.7 kJ above the solid, so the arrow points up and the energy comes in from the water. Both share one scale, so you can see that the neutralization moves about twice as much heat per mole. The arrow's direction, not the levels' heights on the page, gives the sign.
+
+### Hess's law and standard enthalpies of formation
+
+Because enthalpy is a state function, its change between a given start and finish does not depend on the route. Hess's law makes that a tool: if a reaction is the sum of steps, its $\Delta H$ is the sum of the steps' values.
+
+Carbon monoxide shows why the tool is needed. Burning carbon in limited oxygen gives a mixture of carbon monoxide and carbon dioxide, so the enthalpy of forming carbon monoxide alone is hard to measure. Two other reactions run cleanly to carbon dioxide in excess oxygen and are easy to measure. Write the first as measured and the second reversed, with its sign changed:
+
+$$\mathrm{C(s) + O_2(g) \longrightarrow CO_2(g)} \qquad \Delta H = -393.5\ \mathrm{kJ}$$
+
+$$\mathrm{CO_2(g) \longrightarrow CO(g) + \tfrac{1}{2}\,O_2(g)} \qquad \Delta H = +283.0\ \mathrm{kJ}$$
+
+Adding them cancels the carbon dioxide and half a mole of oxygen:
+
+$$\mathrm{C(s) + \tfrac{1}{2}\,O_2(g) \longrightarrow CO(g)} \qquad \Delta H = -393.5 + 283.0 = -110.5\ \mathrm{kJ}.$$
+
+![Hess's law: two routes from carbon and oxygen to carbon dioxide give the same total enthalpy change](../assets/figures/unit-03/hess-law-two-routes.svg){fig-alt="Enthalpy levels to scale: C(s) + O2(g) at 0, CO(g) + ½ O2(g) at −110.5 kJ, CO2(g) at −393.5 kJ. One step gives −393.5 kJ; two steps of −110.5 kJ and −283.0 kJ add to the same −393.5 kJ."}
+
+The figure draws both routes to scale between the same two levels. Route 1 is a single drop; route 2 stops at carbon monoxide and then drops the rest of the way. However you break up the descent, the total fall is the same.
+
+Formation enthalpies make Hess's law systematic. Run any reaction by an imagined route: take every reactant apart into its elements, contributing $-\Delta H_f^\circ$ each, then build every product from those elements, contributing $+\Delta H_f^\circ$ each. Elements in their most stable forms contribute nothing. So
+
+$$\Delta H^\circ_{\text{rxn}} = \sum n\,\Delta H_f^\circ(\text{products}) - \sum n\,\Delta H_f^\circ(\text{reactants}),$$
+
+with each $n$ a coefficient from the balanced equation. This unit uses these standard reference values:
+
+| Substance | $\Delta H_f^\circ$ (kJ/mol) |
+|---|---|
+| $\mathrm{CO_2(g)}$ | $-393.5$ |
+| $\mathrm{CO(g)}$ | $-110.5$ |
+| $\mathrm{H_2O(l)}$ | $-285.8$ |
+| $\mathrm{H_2O(g)}$ | $-241.8$ |
+| $\mathrm{CH_4(g)}$ | $-74.6$ |
+| $\mathrm{C_6H_{12}O_6(s)}$ | $-1273.3$ |
+| $\mathrm{O_2(g)}$, $\mathrm{H_2(g)}$, graphite | $0$ |
+
+For methane, the main component of natural gas, burning to liquid water, $\mathrm{CH_4(g) + 2\,O_2(g) \longrightarrow CO_2(g) + 2\,H_2O(l)}$,
+
+$$\Delta H^\circ = [-393.5 + 2(-285.8)] - [-74.6 + 2(0)] = -890.5\ \mathrm{kJ}.$$
+
+With the water left as vapor, using $-241.8$ instead gives $-802.5$ kJ. Keep both numbers for the next subsection.
+
+### Estimating from bond enthalpies, and why the estimate is rough
+
+Without formation enthalpies you can still estimate by another imagined route: break every reactant bond, leaving separate gas-phase atoms, then form every product bond. Breaking takes energy in; forming gives energy out. The estimate is the difference:
+
+$$\Delta H \approx \sum (\text{enthalpies of bonds broken}) - \sum (\text{enthalpies of bonds formed}).$$
+
+For methane burning to gaseous water, the display below uses tabulated average bond enthalpies: 415 kJ/mol for C–H, 498 for O=O, 799 for C=O in carbon dioxide and 464 for O–H.
+
+![Bond-enthalpy accounting for burning methane: energy in to break bonds against energy out as new bonds form](../assets/figures/unit-03/bond-enthalpy-methane.svg){fig-alt="Two bars for CH4 + 2 O2 forming CO2 + 2 H2O(g): breaking 4 C–H and 2 O=O bonds takes 2656 kJ; forming 2 C=O and 4 O–H bonds releases 3454 kJ; the estimate is ΔH ≈ −798 kJ."}
+
+The top bar is what you pay to break four C–H and two O=O bonds, 2656 kJ; the bottom bar is what returns as two C=O and four O–H bonds form, 3454 kJ. The bottom bar is 798 kJ longer, so $\Delta H \approx 2656 - 3454 = -798$ kJ. The reaction is exothermic because the bonds in carbon dioxide and water are, in total, stronger than those in methane and oxygen.
+
+Against $-802.5$ kJ for gaseous water the estimate agrees within about one percent. Against $-890.5$ kJ for liquid water it misses by about 90 kJ, which shows the first limit: bond enthalpies describe gas-phase molecules and ignore the attractions between molecules in liquids and solids, so the 88.0 kJ released when two moles of water vapor condense is invisible to them. The second limit is that the values are averages. An O–H bond in water differs a little from one in ethanol, and even methane's four C–H bonds take different energies to break one after another; carbon dioxide gets its own C=O value because that bond is unusually strong. Trust a bond-enthalpy estimate for the sign and rough size of $\Delta H$ in gas-phase reactions, and use formation enthalpies whenever they exist.
+
+## Worked example: the heat of neutralization in a foam cup
+
+A student puts 50.0 mL of 1.00 M hydrochloric acid in a coffee-cup calorimeter and reads its temperature every half minute. At 2.0 minutes the student adds 50.0 mL of 1.10 M sodium hydroxide, also at 21.4 °C, stirs, and keeps reading; the readings are those in the temperature-time figure. Find $\Delta H$ for the neutralization per mole of water formed. Assume the mixture has water's density and specific heat and the cup absorbs no heat.
+
+**Step 1: find which reactant runs out.** The reaction $\mathrm{H^+(aq) + OH^-(aq) \longrightarrow H_2O(l)}$ is one to one. The acid supplies
+
+$$n_{\mathrm{H^+}} = (0.0500\ \mathrm{L})(1.00\ \mathrm{mol/L}) = 0.0500\ \mathrm{mol},$$
+
+and the base supplies $(0.0500\ \mathrm{L})(1.10\ \mathrm{mol/L}) = 0.0550$ mol. The acid limits, so 0.0500 mol of water forms; the extra hydroxide simply warms with everything else.
+
+**Step 2: read the temperature change.** The extended cooling line gives 28.1 °C at the moment of mixing:
+
+$$\Delta T = 28.1\ {}^\circ\mathrm{C} - 21.4\ {}^\circ\mathrm{C} = 6.7\ {}^\circ\mathrm{C}.$$
+
+**Step 3: the mass of the mixture.** The two solutions make 100.0 mL, and at 1.00 g/mL that gives $m_{\text{soln}} = 100.0$ g. Both count, because both warm.
+
+**Step 4: the heat gained by the mixture.**
+
+$$q_{\text{soln}} = (100.0\ \mathrm{g})\,(4.184\ \mathrm{J\,g^{-1}\,{}^\circ C^{-1}})\,(6.7\ {}^\circ\mathrm{C}) = 2803\ \mathrm{J} = 2.803\ \mathrm{kJ}.$$
+
+Carry the extra digits and round at the end.
+
+**Step 5: the heat of the reaction.** The mixture gained what the reaction gave up:
+
+$$q_{\text{rxn}} = -\,q_{\text{soln}} = -2.803\ \mathrm{kJ}.$$
+
+**Step 6: per mole of water.**
+
+$$\Delta H = \frac{-2.803\ \mathrm{kJ}}{0.0500\ \mathrm{mol}} = -56\ \mathrm{kJ/mol}.$$
+
+The temperature change has two significant figures, so the result has two.
+
+**Checking the result.** The sign is negative and the cup warmed, which agree. With any strong acid and strong base the reaction is the same, hydrogen ion plus hydroxide ion giving water, and careful measurements put it close to $-56$ kJ per mole of water. Two slips are worth testing. Using the highest reading, 27.9 °C, gives a rise of 6.5 °C and $-54$ kJ/mol, about 3 percent low. Using only the 50.0 g of acid as the mass halves the heat and gives about $-28$ kJ/mol, far enough off that the check catches it.
+
+## Worked example: how much energy glucose supplies
+
+Your cells oxidize glucose through a long chain of enzyme-controlled steps rather than a flame, storing part of the energy in ATP that is later spent. Counting that ATP as made and then used, the starting substances and final products are the same as in a flame:
+
+$$\mathrm{C_6H_{12}O_6(s) + 6\,O_2(g) \longrightarrow 6\,CO_2(g) + 6\,H_2O(l)}.$$
+
+By Hess's law the total enthalpy change is the same by either route. Find it from the table, then per gram.
+
+**Step 1: the products.**
+
+$$\sum n\,\Delta H_f^\circ(\text{products}) = 6(-393.5\ \mathrm{kJ}) + 6(-285.8\ \mathrm{kJ}) = -2361.0\ \mathrm{kJ} - 1714.8\ \mathrm{kJ} = -4075.8\ \mathrm{kJ}.$$
+
+**Step 2: the reactants.** Oxygen is an element in its most stable form and contributes zero:
+
+$$\sum n\,\Delta H_f^\circ(\text{reactants}) = 1(-1273.3\ \mathrm{kJ}) + 6(0\ \mathrm{kJ}) = -1273.3\ \mathrm{kJ}.$$
+
+**Step 3: subtract, minding the double negative.**
+
+$$\Delta H^\circ_{\text{rxn}} = -4075.8\ \mathrm{kJ} - (-1273.3\ \mathrm{kJ}) = -2802.5\ \mathrm{kJ},$$
+
+about $-2803$ kJ per mole of glucose.
+
+**Step 4: the molar mass.**
+
+$$M = [6(12.011) + 12(1.008) + 6(15.999)]\ \mathrm{g/mol} = 180.156\ \mathrm{g/mol}.$$
+
+**Step 5: per gram.**
+
+$$\frac{-2802.5\ \mathrm{kJ/mol}}{180.156\ \mathrm{g/mol}} = -15.56\ \mathrm{kJ/g}.$$
+
+Each gram of glucose oxidized releases 15.56 kJ, or $15.56 \div 4.184 = 3.72$ food Calories.
+
+**Checking the result.** The negative sign fits a reaction that keeps a body warm, and 3.72 Calories per gram sits close to the rounded 4 Calories per gram that nutrition labels use for carbohydrates. Notice where the energy comes from: glucose's own formation enthalpy is large and negative, and the big release comes from making carbon dioxide and water, two very stable molecules. The body works at 37 °C with glucose and the gases dissolved, so the value in a cell differs slightly from the standard one, but not enough to change the conclusion.
+
+### The same reasoning in a new setting: predicting how cold an instant cold pack gets
+
+A cold pack holds 25.0 g of solid ammonium nitrate and a pouch of 100.0 mL of water, all at 22.0 °C. Squeezing it breaks the pouch and the salt dissolves:
+
+$$\mathrm{NH_4NO_3(s) \longrightarrow NH_4^+(aq) + NO_3^-(aq)} \qquad \Delta H_{\mathrm{soln}} = +25.7\ \mathrm{kJ/mol}.$$
+
+Predict the lowest temperature, with the foam-cup assumptions: water's specific heat, no heat to or from the plastic or the room, and the tabulated $\Delta H$ even in this fairly concentrated mixture.
+
+**Step 1: moles of salt.**
+
+$$n = \frac{25.0\ \mathrm{g}}{80.04\ \mathrm{g/mol}} = 0.3123\ \mathrm{mol}.$$
+
+**Step 2: heat absorbed by the dissolving salt,** the system:
+
+$$q_{\text{process}} = (0.3123\ \mathrm{mol})(+25.7\ \mathrm{kJ/mol}) = +8.027\ \mathrm{kJ}.$$
+
+**Step 3: heat lost by the water.** By the boundary rule, $q_{\text{soln}} = -8.027$ kJ $= -8027$ J.
+
+**Step 4: the temperature change.** Taking the water as 100.0 g, the mixture's mass is $100.0 + 25.0 = 125.0$ g, so
+
+$$\Delta T = \frac{q_{\text{soln}}}{m\,c} = \frac{-8027\ \mathrm{J}}{(125.0\ \mathrm{g})(4.184\ \mathrm{J\,g^{-1}\,{}^\circ C^{-1}})} = -15.3\ {}^\circ\mathrm{C}.$$
+
+**Step 5: the final temperature.** $T_{\text{final}} = 22.0\ {}^\circ\mathrm{C} - 15.3\ {}^\circ\mathrm{C} = 6.7$ °C.
+
+This is the foam-cup reasoning with the sign reversed. There the system released heat, so the water's $q$ was positive and the temperature rose; here the system absorbs heat, so the water's $q$ is negative and the temperature falls. A real pack will not quite reach 6.7 °C, because heat flows in from the air and from whatever it rests on; on a sprain, that inflow is heat drawn out of the ankle.
+
+## A misreading to avoid
+
+A belief that survives many chemistry courses is that breaking chemical bonds releases energy. It often arrives from biology: ATP is said to hold a "high-energy phosphate bond" that releases energy when it breaks. The picture is vivid, and it is backwards.
+
+A bond forms because the bonded atoms have lower energy together than apart, so pulling them apart always costs energy. That is why every bond enthalpy in every table is positive. If breaking bonds released energy, hydrogen molecules would fly apart into atoms on their own; in fact separating one mole of $\mathrm{H_2}$ into atoms takes 436 kJ.
+
+The energy of an exothermic reaction comes from the bonds that form. In the methane accounting, breaking every reactant bond costs 2656 kJ, forming the product bonds returns 3454 kJ, and the 798 kJ surplus is the heat released. An exothermic reaction is one whose products are held together, in total, more strongly than its reactants.
+
+ATP hydrolysis follows the same rule. ATP reacts with water, so bonds in ATP and water break, which costs energy, and new bonds form in ADP and phosphate, which also interact strongly with the surrounding water. The products together are more stable than the reactants, so the overall change releases energy. A "high-energy bond" is shorthand for a bond whose replacement by products releases a lot of energy, not a store that empties when snapped. Biology courses usually quote a free-energy change for this reaction, a related quantity, but the bookkeeping is the same: breaking costs, forming pays, and the net decides.
+
+## Try it yourself
+
+These are for practice; nothing here is handed in. Work each on paper with units on every line.
+
+1. A 25.0 g block of aluminum at 95.0 °C drops into 100.0 g of water at 20.0 °C in an insulated cup. Using $q_{\text{aluminum}} = -\,q_{\text{water}}$ and the bar chart's specific heats, find the temperature where both settle. It should be only a few degrees above 20 °C; explain why the water barely moves.
+2. Repeat the foam-cup neutralization with 50.0 mL of 0.500 M HCl and 50.0 mL of 0.500 M NaOH, both at 22.0 °C. Using $-56$ kJ per mole of water, predict the temperature rise. It should be about half of 6.7 °C; explain why, given that the total volume is unchanged.
+3. Using $\Delta H_f^\circ = -103.8$ kJ/mol for $\mathrm{C_3H_8(g)}$ and the table, find $\Delta H^\circ$ for $\mathrm{C_3H_8(g) + 5\,O_2(g) \longrightarrow 3\,CO_2(g) + 4\,H_2O(l)}$, then kilojoules per gram. Per gram, propane should release roughly three times what glucose does; suggest a reason from how much oxygen each formula already contains.
+4. Nitrogen dioxide, a brown gas, combines into colorless dinitrogen tetroxide: $\mathrm{2\,NO_2(g) \longrightarrow N_2O_4(g)}$. With formation enthalpies of $+33.2$ kJ/mol for $\mathrm{NO_2(g)}$ and $+9.16$ kJ/mol for $\mathrm{N_2O_4(g)}$, find $\Delta H$, say whether the reaction is exothermic or endothermic, and give $\Delta H$ for the reverse. The size is a few tens of kilojoules; keep it for Unit 4.
+5. Estimate $\Delta H$ for $\mathrm{N_2(g) + 3\,H_2(g) \longrightarrow 2\,NH_3(g)}$ from the average bond enthalpies N≡N 946, H–H 436 and N–H 390 kJ/mol, then compute it from $\Delta H_f^\circ = -45.9$ kJ/mol for $\mathrm{NH_3(g)}$. The two should agree in sign and lie within about ten percent. Which do you trust more, and why?
+
+## Where to read more
+
+For a second explanation and more practice, read [OpenStax Chemistry 2e](https://openstax.org/books/chemistry-2e/pages/1-introduction). Chapter 5, Thermochemistry, covers energy basics, calorimetry and enthalpy, including Hess's law and formation enthalpies. The section on the strengths of ionic and covalent bonds in Chapter 7, Chemical Bonding and Molecular Geometry, treats bond enthalpies. The [syllabus](../syllabus.qmd) shows where this unit sits, and the [resources page](../resources/index.qmd) lists the course's free tools and help.
+
+## Where this goes next
+
+Every reaction now has a sign: exothermic ones push heat out, endothermic ones pull it in. [Unit 4](unit-04.qmd) turns to reactions that run both ways and settle at an equilibrium, where the sign of $\Delta H$ decides which way a temperature change pushes the mixture. For an exothermic reaction heat acts like a product, so warming shifts the mixture toward the reactants; for an endothermic reaction heat acts like a reactant, so warming shifts it toward the products. That is Le Chatelier's principle applied to temperature. For moles and limiting reactants, revisit [Unit 1](unit-01.qmd); for temperature and molecular motion, [Unit 2](unit-02.qmd).

@@ -1,0 +1,185 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (shape + obligations).
+# ADDED by mission CURR-WEEKLY-INSTRUCTOR-GUIDE-NORMAL-PATH-ACTIVATION-V01-019 (2026-08-28), the
+# activation that made this kernel the selected normal private authoring path. It governs the two
+# records that carry that selection.
+#
+# AMENDED 0.3.0 -> 0.4.0 by mission CURR-INSTRUCTOR-GUIDE-PROGRAM-ACTIVATION-PIN-REPAIR-V01-005A
+# (2026-08-29). The live-check obligation changed: the depth at which the checker validates a
+# listed epoch is now keyed to that epoch's recorded STATUS. Nothing about either record's own
+# grammar changed, and no obligation was dropped.
+id: contract:weekly_instructor_guide_default_authority
+kind: artifact_contract
+version: 0.4.0
+title: Weekly Instructor Guide default authority (immutable epoch + current-default selector)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-WEEKLY-INSTRUCTOR-GUIDE-NORMAL-PATH-ACTIVATION-V01-019 (2026-08-28). The
+    epoch-plus-selector structure is the one the Course Draft
+    (decisions/authoring/course_draft_current_default.yml) and Assessment Draft
+    (decisions/assessment_production/assessment_draft_current_default.yml) families already use:
+    standing defaults are VERSIONED rather than mutated, so repointing the default can never
+    invalidate an approval that already resolved.
+summary: >
+  The two records that decide which content profile and which print profile a NEW Weekly Instructor
+  Guide plan resolves from. The IMMUTABLE DATED EPOCH is a recorded owner decision naming a human,
+  selecting exactly one content profile and exactly one print profile at exact versions, and stating
+  the accepted product direction, the honest evidence posture, the deferred hardening questions, and
+  everything it does not certify. The CURRENT-DEFAULT SELECTOR is a small mutable pointer naming
+  which epoch is current, pinned by exact decision id, epoch version, governed path, and SHA-256.
+  A resolved plan durably binds the epoch by path and digest and the selector by IDENTITY, so later
+  default drift can never silently change an approved plan.
+why_its_own_contract: >
+  This family already decomposes one-contract-one-checker across its eleven other records, and the
+  default authority is not plan grammar: it is the authority the plan CONSUMES, it also governs both
+  profiles' lifecycle through a two-way binding, and the runbook's runnability rests on it. Folding
+  it into contract:weekly_instructor_guide_plan would have hidden three separate sets of obligations
+  inside one record's grammar. The family count moving from eleven to twelve is a consequence of
+  that reasoning, not a target; no existing record was split to reach a number, and the delivery
+  bracket still extends the runtime-records contract rather than adding a family of its own.
+what_it_does_not_do: >
+  It approves no plan, authorizes no run, and certifies nothing. Selecting the standing profiles is
+  an EXTENT AND AUDIENCE decision about which recorded shapes a new plan inherits; it is not a
+  statistical, pedagogical, accessibility, or timing judgment, and it does not authorize a
+  real-course run. Epoch grammar 0.3.0 may additionally carry the exact Program authority Matt
+  selected; that selection still grants no plan approval or real-course execution. The selector
+  grants nothing at all — it is a pointer.
+required_fields_epoch:
+  - schema_type              # the closed literal weekly_instructor_guide_owner_decision
+  - decision_id              # a plain lowercase identifier, unique across epochs
+  - epoch_version            # exact major.minor.patch; the selector pins it
+  - decision_maker           # a NAMED HUMAN; a machine, model, session, or harness refuses
+  - decision_source
+  - decided_on               # ISO date
+  - recorded_by              # the interface that WROTE it; never equal to decision_maker
+  - status                   # the closed literal recorded
+  - decision                 # the decision in plain language
+  - standing_defaults        # content_profile and print_profile, each an EXACT four-fact pin:
+                             #   profile id, exact version, governed record path, raw SHA-256
+  - decision_effects         # closed; what the activation DID, every value exactly true
+  - product_direction        # product, layers, appendix, audience_posture, extent_posture
+  - evidence_posture         # synthetic_kernel_evidence, human_product_evidence, no_real_course_run
+  - deferred_hardening_questions   # a non-empty list; an activation that defers nothing stopped naming them
+  - human_reserved
+  - grants_no_authority      # every declared key exactly false
+  - provenance
+  - limitations
+program_authority_at_epoch_0_3_0: >
+  Required exactly at epoch grammar 0.3.0: the closed Program id, selected kernel version,
+  synthetic_fixture_only evidence scope, and exact id/version/path/raw-SHA-256 pins for the active
+  operator-guided runbook and active policy. Both pinned records are digest-checked before parsing.
+  Earlier epochs remain valid history and must not carry this successor-only block.
+required_fields_selector:
+  - schema_type              # the closed literal weekly_instructor_guide_default_selector
+  - selector_version         # exact major.minor.patch; a resolved plan binds it as identity
+  - recorded_by
+  - recorded_on              # ISO date
+  - current_epoch            # decision_id, epoch_version, record, sha256
+  - known_epochs             # every recorded epoch, newest first, exactly one marked current
+  - human_reserved
+  - grants_no_authority      # every declared key exactly false
+obligations:
+  exact_standing_selection: >
+    CORRECTED V01-019A. Each standing selection carries FOUR facts — profile id, exact version,
+    governed record path, and raw SHA-256 — and the digest is verified BEFORE the record's bytes are
+    parsed. The earlier id-and-version pin was not exact: a same-id, same-version REWRITE of either
+    profile resolved silently as the selected record. Resolution goes through the exact pinned path,
+    never through a scan for a matching identity, and applies the full lexical, per-segment
+    link/junction/reparse, real-path containment, and ordinary-regular-file screens first. A missing,
+    moved, link-backed, wrong-kind, stale-version, wrong-path, or wrong-digest profile REFUSES, and an
+    explicitly pinned plan and an inherited one therefore resolve to the same exact object or refuse.
+  decision_effects_are_recorded: >
+    ADDED V01-019A. The epoch carries a CLOSED `decision_effects` mapping whose every value must be
+    exactly true — content_profile_selection, print_profile_selection, profile_lifecycle_activation,
+    runbook_activation, normal_private_authoring_default_selection. Epoch grammar 0.3.0 adds the
+    four closed Program effects: selection, lifecycle activation, runbook activation, and exact CLI
+    exposure. An activation that only ever denies reads as though it changed nothing; this mapping
+    is the durable record of what was decided. Its counterpart `grants_no_authority` is CLOSED,
+    every value exactly false, and is NOT the inverse: no individual Weekly or Program plan
+    approval, no real-course execution, NO WRITE MERELY FROM RESOLVING A DEFAULT, no publication,
+    LMS action, release, correctness certification, or accessibility certification. Both mappings
+    refuse an unknown key under their epoch version.
+  two_way_selection_binding: >
+    Each pinned profile must be lifecycle `active`, on the private surface, of this family's own
+    closed template kind, and must name a decision record back in `selection_decision_ref` that
+    selects it at exactly that version.
+    Neither side may claim a selection alone. A profile naming nothing, naming something outside the
+    governed decisions/ route, naming a record that does not exist, or naming a record that does not
+    select it binds nothing and REFUSES.
+  epoch_immutability: >
+    A recorded epoch's bytes never change. The selector pins the epoch by SHA-256 and a drifted
+    record is reported as a DEFECT, not accepted as an update. A superseded epoch stays listed,
+    stays on disk, and stays the resolution authority for every plan that recorded it.
+  digest_before_content: >
+    The epoch's digest is compared BEFORE its bytes are parsed, so a substituted record never
+    reaches the YAML loader and no refusal message is derived from unverified bytes.
+  governed_route_only: >
+    Every reference resolves under decisions/ through lexical screens, a per-segment link/junction/
+    reparse sweep, and a REAL-PATH containment test. A link-backed route is never followed, opened,
+    or hashed.
+  selector_identity_not_bytes: >
+    A resolved plan records the selector's governed path, schema_type, and selector_version — never
+    its digest. Binding the selector's bytes would make every repoint invalidate every prior
+    approval, which is the defect the epoch structure exists to prevent. Binding its IDENTITY still
+    refuses a plan re-measured against a differently versioned authority structure.
+  why_the_profiles_are_now_lf_pinned: >
+    SUPERSEDES the V01-019 reasoning, which is kept here as history because it was the wrong call.
+    That version argued the profiles should NOT be digest-pinned precisely because doing so would
+    make them byte-exact under check:fixture_line_endings and oblige a line-ending policy. That
+    avoided a small chore at the cost of the exactness the selection is for, and it left a same-id,
+    same-version rewrite resolving silently. The obligation is now met head on: both selected
+    profiles ARE digest-pinned, and `.gitattributes` pins exactly those two paths `text eol=lf` so
+    the recorded digests reproduce on every checkout. The pins are exact-path rules, never a
+    directory rule — template_profiles/ holds many records that are not byte-exact and carry CRLF in
+    the working tree, and a broader rule would rewrite their committed bytes as a side effect.
+  honest_evidence_labels: >
+    `evidence_posture.synthetic_kernel_evidence` must describe the kernel's lifecycle evidence as
+    SYNTHETIC; `evidence_posture.human_product_evidence` must name itself product evidence AND state
+    that it is not validation evidence; `evidence_posture.no_real_course_run` must state that no
+    real-course run has occurred. These are mechanically required so a later epoch cannot quietly
+    promote a product pilot into validation evidence.
+  live_scope_is_status_based: >
+    ADDED 0.4.0 (V01-005A). The live check measures every listed epoch, but not every listed epoch to
+    the same depth, and the only input to that choice is the status the selector records — never a
+    decision id, a digest, an error string, whether the epoch selects a Program, or whether any plan
+    ever used it. Four obligations, stated exactly.
+
+    FIRST, immutable identity and complete internal grammar are checked for EVERY listed epoch,
+    current or superseded alike. Each is resolved through the governed route, loaded digest before
+    content, and required to carry the decision id and epoch grammar version the selector lists, to
+    appear exactly once, and to satisfy its whole closed field set — the named-human decider distinct
+    from the recorder, the all-true effects mapping, the all-false negative-authority mapping, the
+    governed product-direction vocabulary, the honest evidence labels, the non-empty deferred list,
+    and the exact four-fact SHAPE of every pin it carries.
+
+    SECOND, standing cross-record authority is checked for the CURRENT DEFAULT only. The current
+    epoch's pins must additionally still RESOLVE and still MATCH the records standing in this
+    repository today — both selected profiles through the two-way binding, and at epoch grammar 0.3.0
+    the active Program runbook and policy. This is the binding that decides what a NEW plan inherits,
+    so it must be true now. The pointer's own target is treated as standing authority whatever the
+    listing says, so a mislabelled entry cannot lower the bar on the live default.
+
+    THIRD, a historical plan re-establishes FULL contextual authority against its own bound epoch at
+    the moment it is used. The runtime seam validates the exact epoch a plan recorded with the same
+    contextual call this contract requires for the current default, so a plan bound to an epoch that
+    is unsound, drifted, or whose pinned records have moved on still REFUSES. Scoping the live sweep
+    weakens nothing about executing a historical plan.
+
+    FOURTH, and consequently, `--live` answers CURRENT-DEFAULT HEALTH. It is not a promise that every
+    historical plan remains executable forever, and it must not be read as one. An epoch is immutable
+    by construction, so a superseded record can never be brought back into agreement with a record
+    that has since changed; the only ways to clear such a finding would be to edit an immutable
+    record or to stop listing it, and this contract forbids both. Holding history to today's bytes
+    would convert a permanent, unfixable fact into a standing error and train readers to ignore the
+    check. The status vocabulary stays exactly `current` and `superseded`: there is deliberately no
+    defective, waived, or ignored status, because a status that excuses a record is an exception
+    mechanism and this is a scoping rule.
+checked_by: check:weekly_instructor_guide_default_authority
+limitations: >
+  A shape and cross-record-agreement authority. It proves the two records are closed, coherent, and
+  mutually bound; it proves nothing about whether the selected shapes are pedagogically apt, and it
+  certifies no correctness, accessibility, timing, publication, or real-course readiness.

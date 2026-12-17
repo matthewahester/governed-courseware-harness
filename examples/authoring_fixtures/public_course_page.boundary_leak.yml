@@ -1,0 +1,23 @@
+# SYNTHETIC BAD page — structurally fine but leaking PRIVATE assessment content (an answer key + points +
+# due date) onto the public surface. MUST be rejected by the boundary scan.
+schema_type: public_course_page
+fixture_kind: bad
+bad_for: [public_boundary_scan]
+week: 5
+sections: [Overview, Worked Example, Practice]
+worked_or_example_case: "a worked example"
+source_pointer: "OER ch.6 (title only)"
+provenance:
+  source_basis: "synthetic"
+  license_note: "CC BY 4.0"
+  adaptation_level: original
+  provenance_owner: instructor
+  public_private: public
+math_rendering: mathml_live_text
+code_rendering: live_text
+visuals: []
+public_private_boundary_note: "the LMS is authoritative"
+next_week_bridge: "next week"
+answer_key: "HW5 item 1 = 42"                       # BAD: private assessment content on the public page
+points: 25                                          # BAD
+due_date: "2026-10-01"                              # BAD

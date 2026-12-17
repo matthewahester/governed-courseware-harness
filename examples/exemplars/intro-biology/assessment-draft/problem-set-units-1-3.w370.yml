@@ -1,0 +1,101 @@
+# SYNTHETIC Assessment Draft plan for the synthetic exemplar SYN-BIOL-1400, SECOND PLAN (written by Claude Code, Opus
+# 5.5, on 2026-12-02, on Matt Hester's answer "Redraw + re-plan" of 2026-12-02). It repeats the first plan request,
+# problem-set-units-1-3.yml, setting for setting, except one value: the planned figure's SHA-256, which now names
+# figures/enzyme-saturation-curve.w370.svg, the same saturation curve with the same values redrawn 360 SVG units wide.
+# The first figure is 640 units wide, and the tagged appearance draws an SVG at one point per unit without scaling it
+# to width_fraction, so the first plan's production overflowed the 0.8-width box and was refused. The first request,
+# its resolved plan (60d5f5f689f5), summary, template and approval stay unchanged as the record of that refusal.
+# No real course, person or student. It holds no question text, no answers, no solutions, no key, no rubric and no
+# points. Input root: the exemplar folder (examples/exemplars/intro-biology/).
+#
+# The standing defaults of the 2026-11-02 epoch fill the PDF appearance (tagged v0.3), the problem-set structure
+# (v0.6), the response location and the visual-stimulus contract; none is overridden here.
+#
+# The private folder (target_root) sits OUTSIDE the repository: the Assessment Draft kernel refuses, at production,
+# any target inside this repository or the input root (scripts/_assessment_draft.py, _target_problems). It has never
+# been created.
+schema_type: assessment_draft_plan
+plan_id: adp-syn-biol-1400-units-1-3-problem-set
+kernel_version: 0.1.0
+course:
+  title: Introductory Quantitative Biology
+  label: SYN-BIOL-1400
+  term: Fall 2027
+public_sources:
+- source_id: syllabus
+  title: Course syllabus (synthetic)
+  role: coverage_basis
+  access: local_file
+  path: syllabus.md
+  sha256: 4f3036e256c391bbd8a4489e7f3478d4bd2cf4c335ed3fd58670a73f4f938009
+assessment:
+  family: problem_set
+  title: Units 1 to 3 Problem Set
+  purpose: A 45-minute practice problem set over Units 1 to 3, as a student handout with no answers on it - reading
+    an enzyme saturation curve, Mendelian probability in a two-locus cross, logistic population growth, and the
+    limits of a single-species population model.
+coverage:
+  units:
+  - 'Unit 1: Cellular energetics and enzyme kinetics'
+  - 'Unit 2: Quantitative genetics and inheritance'
+  - 'Unit 3: Population growth and ecological modeling'
+  topics:
+  - The Michaelis-Menten saturation curve
+  - Estimating the half-saturation constant from a graph
+  - How a competitive inhibitor shifts the saturation curve
+  - Independent assortment in a two-locus cross
+  - Expected phenotype proportions and conditional probability
+  - Logistic growth and carrying capacity
+  - Per-capita growth rate and the population growth rate
+  - Assumptions of a single-species population model
+  outcomes:
+  - Interpret enzyme-catalyzed reaction rates using Michaelis-Menten saturation curves, including the shift a
+    competitive inhibitor causes (from course outcome 1).
+  - Predict phenotype probabilities in a two-locus Mendelian cross (from course outcome 2).
+  - Use the logistic growth model and its carrying capacity, and judge where a single-species model's assumptions
+    fail (from course outcome 3).
+expectations:
+  student_time_minutes: 45
+  item_count: 4
+  item_types:
+  - graph reading
+  - multi-part
+  - probability calculation
+  - short written explanation
+balance:
+  interpretation: moderate
+  computation: moderate
+  visual_reasoning: light
+  explanation: moderate
+  transfer: light
+allowed_resources:
+- Non-programmable scientific calculator
+response:
+  medium: on_paper
+  response_space_policy: inherit
+visual_stimuli:
+- stimulus_id: vs-1
+  display_kind: line_chart
+  role: interpretation_target
+  source_relationship: fresh_course_grammar
+  description: Reaction rate of an enzyme against substrate concentration, with dashed lines marking the maximum rate
+    and half the maximum rate.
+  format: svg
+  sha256: 82e009014d358b8ad5bc81a4274a233da640c9d65e7ec74d6ddb5683214dba4b
+  print_constraints:
+    width_fraction: 0.8
+    grayscale: designed_for_grayscale
+  placement:
+    item: item-1
+adjustments: []
+target_root: D:/gcs-exemplars-private/intro-biology/problem-set-units-1-3
+ceiling:
+  draft_only: true
+  no_publication: true
+  no_lms: true
+  no_release: true
+  no_answer_material: true
+unresolved_assumptions:
+- The course notes for Units 1 to 3 are not written yet, so what this set covers rests on the syllabus's unit
+  descriptions and outcomes alone.
+unresolved_blockers: []

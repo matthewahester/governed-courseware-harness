@@ -1,0 +1,36 @@
+# v3 canonical template-profile record — SITE LAYOUT for a public Quarto course site. Shape only.
+id: template_profile:site_layout_quarto_public_course
+kind: template_profile
+template_kind: site_layout
+version: 0.1.0
+title: Quarto public course-site layout
+surface: public
+lifecycle: active
+provenance:
+  v2_source: curriculum-agent-v2/templates/template_profiles/site_layout.quarto_public_course.yml
+  disposition: port_with_rewrite
+# authority-safe: a template SHAPES artifacts; it may not override any control/boundary/release/correctness/source/security
+overrides_controls: false
+does_not_override:
+  - boundary
+  - release
+  - correctness
+  - source
+  - security
+defers_layout_to: control:course_site_family_profile   # the site-family control OWNS house-style/navbar/sidebar/theme
+# the chrome SHAPE (records the shape; owns no authority and no render path)
+site_chrome:
+  navbar:
+    background: dark
+    pinned: true
+    sections: [Home, Syllabus, Schedule, Notes, Labs, Resources]
+  sidebar:
+    style: floating
+    sections: [Notes, Labs, Resources]
+  theme: cosmo
+  footer_note: "public course notes; the LMS is authoritative for graded work, due dates, and grades"
+  math_rendering: mathml_live_text
+note: >
+  Chrome/shape only. It defers house-style/navbar/sidebar/theme authority to control:course_site_family_profile
+  and the render allow-list to control:boundary_public_private_lms; it cannot widen the public render surface.
+  Certifies no accessibility conformance or release.

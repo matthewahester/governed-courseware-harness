@@ -1,0 +1,60 @@
+# v3-native receipt for the synthetic-only Assessment private-review render vertical.
+id: contract:assessment_private_review_render_receipt
+kind: artifact_contract
+version: 0.1.0
+title: Synthetic Assessment Private-Review Render Receipt
+owner: assessment_production
+target_surface: private
+provenance:
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Private runtime evidence for one rendered copy of the canonical synthetic key-free fixture. It binds the
+  selected control set, resolver-pinned plan, exact applied PDF-style profile, rendered page evidence, PDF
+  hash, local toolchain facts, and artifact-set digest. It carries no real assessment material and no authority
+  for delivery, LMS, student-final promotion, or release.
+required_fields:
+  - schema_type                    # assessment_private_review_render_receipt
+  - request_id
+  - render_root
+  - render_id
+  - synthetic_fixture
+  - body_sha256
+  - resolved_runbook
+  - selected_control_set_ref
+  - resolved_run_plan_ref
+  - template_profile_application_ref
+  - layout_evidence_ref
+  - pdf_ref
+  - pdf_sha256
+  - artifact_set_digest
+  - toolchain
+  - checks
+  - deferred_verticals
+  - limitations
+evidence_members:
+  - selected_control_set.yml
+  - resolved_run_plan.yml
+  - template_profile_application.yml
+  - layout_evidence.yml
+  - synthetic-private-review.pdf
+  - run_report.md
+binding_rule: >
+  template_profile_application_ref must point to a contract:template_profile_application record whose single
+  profile entry exactly matches the resolved plan's one assessment_pdf_style/private pin and names the PDF it
+  materially shaped. layout_evidence_ref must identify that same profile and actual PDF hash; both evidence
+  records are checked against the rendered PDF, not merely declared metadata.
+deferred_verticals:
+  - real_assessment_content_rendering
+  - verification_and_keying
+  - secure_variants
+  - student_final
+  - instructor_companion
+  - delivery
+  - LMS
+  - release
+checked_by: check:assessment_private_review_render
+limitations: >
+  Receipt evidence is not a correctness, accessibility, source-rights, security, acceptance, delivery, LMS,
+  student-final, or release determination. A neutral directory name does not independently certify a private
+  business classification; target selection remains an operator/human scope decision.

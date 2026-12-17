@@ -1,0 +1,308 @@
+# v3 canonical template-profile record - the Course Draft STANDING SITE PRESENTATION from 2026-12-12.
+#
+# WHAT THIS IS. The neutral v1.0 successor of template_profile:site_layout_course_family_sections_quiet_math_standing
+# @ 0.6.0, the standing record of the 2026-09-10 epoch, with presentation wording changed only: the family label, in
+# the title and in style_reference.label, reads "Governed Courseware live course-site family", and the stylesheet pin
+# moves to template_profiles/style_assets/course_family_sections_quiet_math_v2.css, which carries the original
+# stylesheet's rules byte for byte under a neutral header comment. Navigation shape, palette, typography, the
+# conditional-family rule, the shell pages, the page options, the responsive protections, and the emitted project
+# config are 0.6.0's, declaration for declaration, so a draft produced under this record composes the same site pages
+# and configuration as a 0.6.0 draft and stages the same stylesheet rules; the stylesheet's leading comment and the
+# appearance name the approval summary shows are what differ.
+#
+# HOW IT IS SELECTED. By decisions/authoring/course_draft_default_epoch.2026-12-12.yml, which pins it as the standing
+# site presentation at this exact id and version; this record names that epoch back (selection_decision_ref and
+# selected_by_decision), and check:course_draft_plan_structure verifies the binding two-way. Matt Hester approved that
+# epoch on 2026-12-12 (mission CURR-HARNESS-V1-AUDIT-FIX-001, decision D1).
+#
+# WHY A NEW RECORD RATHER THAN AN EDIT. Add, never edit (docs/production-profiles.md section 7). The 0.6.0 record
+# stays ACTIVE and byte-unchanged and stays the standing selection of the 2026-09-10 epoch, so every plan resolved
+# from that epoch, or pinning 0.6.0 by digest, resolves it and stages exactly the bytes it always did. 0.6.0 and the
+# records before it keep the history of this shell (its sectioned navigation, its stylesheet lineage, and the
+# inline-mathematics repair); read them for it.
+#
+# WHAT IT DELIBERATELY DOES NOT CARRY. Course-specific identity (the course mark, the hero art, their alt text, the
+# copyright holder, and the family home link) lives in a separate, explicitly selected template_profile of
+# template_kind presentation_identity. This shell carries no one course's artwork, and a plan that selects no identity
+# gets it with a text hero, no navbar mark, and a two-part footer.
+id: template_profile:site_layout_course_family_sections_quiet_math_standing_v2
+kind: template_profile
+template_kind: site_layout
+version: 0.8.0
+title: Governed Courseware live course-site family, sectioned navigation, quiet inline mathematics (standing record)
+surface: public
+lifecycle: active
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    The neutral v1.0 successor of template_profile:site_layout_course_family_sections_quiet_math_standing 0.6.0, with
+    presentation wording changed only: the family label reads "Governed Courseware live course-site family", and the
+    pinned stylesheet is course_family_sections_quiet_math_v2.css, whose rules are the original's byte for byte under
+    a neutral header comment. Matt Hester approved it on 2026-12-12 as the standing Course Draft site presentation
+    from the 2026-12-12 epoch on (decisions/authoring/course_draft_default_epoch.2026-12-12.yml, mission
+    CURR-HARNESS-V1-AUDIT-FIX-001, decision D1). The predecessor's provenance, kept in its own record, is the history
+    of this shell.
+# The two-way binding to the IMMUTABLE EPOCH that pins this profile as a standing default: the epoch
+# names this profile at exact id AND version, and this profile names the epoch back. Verified by
+# check:course_draft_plan_structure. It points at the epoch that introduced it, never at whichever
+# epoch is current.
+selection_decision_ref: decisions/authoring/course_draft_default_epoch.2026-12-12.yml
+selected_by_decision: course_draft_default_epoch_2026_12_12
+succeeds:
+  profile: template_profile:site_layout_course_family_sections_quiet_math_standing
+  version: "0.6.0"
+  record: template_profiles/site_layout.course_family_sections_quiet_math_standing.yml
+  sha256: 4821580f18281a728e5e63c2057e06ac10ad729eb6b61bff9913335599d9a191
+  note: >
+    A successor, not a supersession. 0.6.0 stays ACTIVE and byte-unchanged, and every plan that pinned it resolves it
+    and stages exactly the bytes it always did. This record differs from it in its identity, version, header,
+    provenance, succession note, title and style_reference label (the family label), presentation_version, stylesheet
+    pin (the v2 stylesheet, whose rules are the original's), and standing-default binding to the 2026-12-12 epoch;
+    every other declaration is the same.
+# authority-safe: a template SHAPES artifacts; it may not override any control/boundary/release/correctness/source/security
+overrides_controls: false
+does_not_override:
+  - boundary
+  - release
+  - correctness
+  - source
+  - security
+defers_layout_to: control:course_site_family_profile   # the site-family control OWNS house-style authority
+
+# --- AW-0 compatibility projection (the closed site_chrome shape the shared runtime validates) -----------
+site_chrome:
+  navbar:
+    background: dark
+    pinned: true
+    sections: [Home, Syllabus, Schedule]
+  sidebar:
+    style: floating
+    sections: [Notes, Resources]
+  theme: cosmo
+  footer_note: "draft course site; the LMS is authoritative for graded work, due dates, and grades"
+  math_rendering: mathml_live_text
+
+# --- the kernel presentation (authoritative for Course Draft output) -------------------------------------
+site_presentation:
+  presentation_version: "0.8.0"
+
+  # What the pre-approval intake may say about NAVIGATION, in ordinary language. Gated on this key
+  # rather than assumed, so a plan resolved against a profile that does not declare it keeps exactly
+  # the resolved shape — and therefore exactly the plan digest — it always had.
+  intake:
+    describe_navigation: true
+
+  # The human-facing name and description of this appearance, shown in the pre-approval intake. No
+  # profile id, version, or digest ever reaches that surface.
+  style_reference:
+    label: Governed Courseware live course-site family
+    palette_summary: warm stone paper, near-black headings, one iron-orange accent, muted crystal-blue quote rule
+    typography_summary: Inter and system sans for text, JetBrains Mono for code, relaxed 1.65 line height
+    description: >
+      The same shell as the published course sites in this family: a dark pinned top bar carrying the
+      course mark, a floating left sidebar of units, a wide illustrated banner on the front page with
+      the course name and a one-line description under it, a contents rail on lesson pages, and a
+      three-part footer.
+
+  css_asset:
+    # Repository-owned inert stylesheet, staged into the draft tree and verified by content hash at
+    # staging AND at render preflight. Editing the asset means editing this pin, visibly.
+    # PROVENANCE, stated precisely: this is the 0.3.0 stylesheet adopted UNCHANGED, plus four further
+    # rules written for the markup this kernel actually emits — display mathematics and long inline
+    # mathematics each scrolling inside their own box, wide tables scrolling at EVERY width rather than
+    # only below 767px (a twelve-column table pushed the whole page sideways on a desktop under the
+    # inherited rule), and figures held to the reading column. The math selectors target MathML
+    # elements because site_presentation.math_rendering below emits MathML; a MathJax selector would
+    # match nothing here and is deliberately absent. Nothing in this asset hides overflow at the
+    # document level. It is NOT byte-identical to the reference stylesheet and is not claimed to be.
+    # NEUTRAL v1.0 SUCCESSOR (2026-12-12): the pin names course_family_sections_quiet_math_v2.css,
+    # which is course_family_sections_quiet_math.css with a neutral header comment and every rule
+    # byte for byte unchanged; the original stays byte-unchanged for the records that pin it.
+    path: template_profiles/style_assets/course_family_sections_quiet_math_v2.css
+    staged_as: styles/course_family_sections.css
+    sha256: 43fccc5cf3884196e71b10f0d67ac3f27f245b6e0b31d2cf539565c73e905eaf
+
+  # Only values the stylesheet actually declares are pinned here; base size and the font stacks are
+  # emitted into the Quarto config instead (see `fonts`), so nothing is pinned twice or pinned idly.
+  typography:
+    body_family: inter_system_sans
+    heading_family: inter_system_sans
+    mono_family: jetbrains_mono_system
+    line_height: "1.65"
+  fonts:
+    main: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    mono: "JetBrains Mono, Consolas, Menlo, monospace"
+    size: 1.05em
+
+  theme_base: cosmo
+  math_rendering: mathml_live_text
+  document_language: en
+
+  page_options:
+    toc: true
+    toc_location: right
+    anchor_sections: true
+    smooth_scroll: true
+    link_external_newwindow: true
+
+  # The masthead is FIXED at three entries for every course in this family. A lab family, when a plan
+  # declares one, appears in the left sidebar and not here: the top bar is the family's signature and
+  # does not change shape from one course to the next.
+  navbar:
+    background: dark
+    pinned: true
+    show_identity_logo: true
+    sections:
+      - {section: home, label: Home}
+      - {section: syllabus, label: Syllabus}
+      - {section: schedule, label: Schedule}
+
+  # Each family is a collapsible SECTION whose first child is its Overview page. `overview_label` is
+  # what makes the section's first child read "Overview" rather than repeating the section's own name;
+  # a profile that omits it keeps the older shape. `number_units` prefixes each unit entry with its
+  # position in the approved unit plan, so the sidebar reads as an ordered spine. `expand_units` and
+  # `expand_pages` fill a section from what the plan actually contains — never from a fixed list — so a
+  # family with no pages produces no scaffold at all.
+  sidebar:
+    style: floating
+    collapse_level: 2
+    sections:
+      - {section: notes, label: Notes, grouped: true, overview_label: Overview,
+         expand_units: true, number_units: true}
+      - {section: labs, label: Labs, grouped: true, overview_label: Overview,
+         expand_pages: true, conditional_on_family: labs}
+      - {section: resources, label: Resources, grouped: true, overview_label: Overview,
+         expand_pages: true}
+
+  landing:
+    # THE ONE compiler-owned metadata block, emitted for index.qmd only, over a closed key vocabulary
+    # (pagetitle, description, toc, page-layout). The live family's front page is a full-width banner
+    # page with no contents rail; lesson pages keep the right-hand rail from page_options above.
+    metadata:
+      enabled: true
+      pagetitle_from_course_title: true
+      description_source: public_site_then_intent
+      toc: false
+      page_layout: full
+    hero:
+      style: image_hero
+      # image_hero renders the identity's responsive hero art, then a real selectable H1 and a muted
+      # human-language subtitle beneath it. With no identity selected the shell falls back to text_hero,
+      # which is the 0.2.0 structure — no course's artwork is ever assumed.
+      fallback_style: text_hero
+      image_class: course-hero-img
+      title_class: course-landing-title
+      subtitle_class: course-landing-subtitle
+      subtitle_source: course_intent
+      container_class: course-hero
+      show_title: true
+      tagline_source: course_intent
+      fact_row: [credits, delivery_mode, term]
+    sections:
+      - {section: what_you_will_learn, heading: "What you will learn", source: outcomes}
+      - {section: how_the_course_runs, heading: "How the course runs", source: syllabus_facts}
+      - {section: start_here, heading: "Start here", source: first_unit_link}
+      - {section: how_to_use_this_site, heading: "How to use this site", source: site_usage_note}
+
+  schedule_page:
+    enabled: true
+    heading: "Schedule"
+    source: units_and_calendar
+    logistics_note: "The LMS remains authoritative for section logistics and graded details."
+  resources_page:
+    enabled: true
+    heading: "Resources"
+    source: source_posture
+    # The compiler-owned overview moves into a directory of its own, so every public family is one
+    # directory and the render allow-list is one glob per family. A profile that omits `route` keeps
+    # the older root-level resources.qmd, which is what 0.3.0 and 0.2.0 plans continue to stage.
+    route: resources/index.qmd
+
+  footer:
+    style: three_part
+    # `{year}` is the calendar start year the plan records, `{holder}` the identity's copyright holder,
+    # `{course}` the course title. With no identity the left part drops the holder and the centre part
+    # is omitted entirely; the footer stays honest rather than inventing an owner.
+    left_template: "© {year} {holder} · {course}"
+    left_template_no_identity: "© {year} {course}"
+    center_source: identity_family_home
+    right_template: "Draft course site · Built with [{builder_label}]({builder_url})"
+    builder_link:
+      label: Quarto
+      url: https://quarto.org
+
+  open_graph:
+    # Open-graph metadata is emitted ONLY when the plan records a real public URL. A draft with no
+    # recorded public address gets no site-url and no open-graph block rather than a fabricated one.
+    emit_when_public_url_recorded: true
+    # DISPOSITION (2026-08-08). When an approved public_site URL is present, Quarto also generates
+    # robots.txt and sitemap.xml into the local preview. They are NONBLOCKING local-preview artifacts:
+    # the rendered-site boundary scan already reads them, because .txt and .xml are admitted scan
+    # suffixes, and nothing about them publishes or deploys anything. One honest consequence: sitemap
+    # lastmod values are wall-clock stamps, so RENDERED _site bytes are NOT deterministic across
+    # separate renders — only the staged source tree and the private governed records are. SEO
+    # behaviour is deliberately not redesigned here.
+    generated_preview_artifacts: [robots.txt, sitemap.xml]
+
+  responsive:
+    mobile_navbar_collapse: true
+    breakpoints: [991px, 767px]
+    # Retained from 0.3.0 for continuity; the rule it named is superseded below by tables_scroll, which
+    # applies at every width rather than only under 767px.
+    tables_scroll_on_small_screens: true
+    hero_full_width: true
+    # Each of these names one rule in the pinned stylesheet that confines ONE wide element to its own
+    # scroll box. None of them hides overflow at the document level. Two of them — the inline-mathematics
+    # rule and the table rule — deliberately apply at EVERY width, because a sixty-term inline run and a
+    # twelve-column table each overflowed a 1440-pixel viewport, so a small-screen-only rule would have
+    # left the desktop broken. They are listed here so the pinned presentation states what it protects,
+    # and so a regression case can assert the claim against a really rendered page rather than against
+    # this record.
+    display_math_scrolls_in_place: true
+    inline_math_cannot_widen_document: true
+    figures_scale_to_reading_column: true
+    navbar_brand_shrinks_and_ellipsizes: true
+    never_hides_document_overflow: true
+    tables_scroll: true
+
+  conditional_sections_rule: >
+    A section or navigation entry marked conditional_on_family appears ONLY when the resolved plan's
+    artifact_families actually carry that family. A course with no lab family gets no Labs navigation
+    entry and no empty Labs scaffold, in the emitted _quarto.yml, the staged tree, and the rendered site
+    alike. This shell deliberately declares no Activities, Assignments, or Projects sections, and the
+    reason is about THIS KERNEL, not about any other site: the ordinary Course Draft plan contains no
+    such supported families, so there is nothing for such a section to hold. A Course Draft emits
+    navigation only for families a plan actually declares. The ordinary base case is therefore Notes and
+    Resources and nothing else — Resources being a single Overview page until a plan genuinely carries
+    more — and a section is never emitted merely because this record can describe it. Labs is the one
+    conditional section this record carries; it is presentation machinery held ready, and its presence
+    here is not a claim that this kernel can originate a lab family, which it cannot.
+
+checked_by: check:template_profile_structure
+note: >
+  Presentation shape only, materially applied: the Course Draft kernel materializes this record into the
+  emitted _quarto.yml, the staged repository-owned stylesheet, the staged identity assets, the navbar
+  mark, the landing hero and title treatment, the sidebar grouping and collapse behavior, the page
+  contents and navigation options, the footer, and the responsive resources — deterministically, so two
+  runs from the same plan and bundle produce identical bytes. It defers house-style authority to
+  control:course_site_family_profile and the render boundary to control:boundary_public_private_lms; it
+  cannot widen the public render surface, and it certifies no accessibility conformance and no release.
+limitations: >
+  A presentation shell, not a claim about the live site. The landing page DOES reproduce the reference
+  landing's own metadata — pagetitle, description, toc: false, and page-layout: full — through the one
+  compiler-owned block described under landing.metadata above; lesson pages keep the right-hand contents
+  rail. That block is composed by the kernel from the approved plan and this profile over a closed key
+  vocabulary: authored bundle pages still carry no front matter, and nothing a bundle, a model, or a
+  caller supplies can widen or reach it. The narrow-viewport claims under `responsive` above were
+  MEASURED against a really rendered draft — document scroll width never exceeds the viewport, and no
+  element crosses it — rather than asserted from the stylesheet; the regression that measures them is
+  part of the Course Draft validator, so the claim fails loudly if a later edit breaks it. Even so, NO
+  pixel parity with any published site is claimed or demonstrated, no accessibility conformance is
+  certified, and rights in any course artwork stay with their owner. Known deliberate differences from the
+  reference remain: a serif-free Inter body stack, no Part-grouped sidebar, a Resources section that is a
+  single Overview page until a plan carries more, and navigation sections only for the artifact families a
+  plan actually declares. One honest limitation of the Labs section: this kernel still produces no lab
+  family, so that section is presentation machinery held ready for a family the kernel does not yet
+  originate, exercised only by a synthetic regression — not a claim that labs can be produced.

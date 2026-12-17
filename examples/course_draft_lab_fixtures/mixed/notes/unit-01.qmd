@@ -1,0 +1,72 @@
+# Orientation: what a Bayesian analysis is for
+
+## The question this course keeps asking
+
+Every unit in this course asks one question in a new setting: given what we believed before and what the data
+now show, what should we believe? A Bayesian analysis answers it with probability. It states a prior belief about
+an unknown quantity, describes how likely the observed data would be for each possible value of that quantity, and
+combines the two into an updated belief called the posterior.
+
+Why reasoning about uncertainty matters for a decision is easiest to see with a small example. A clinic choosing
+between two treatments rarely has enough patients to be certain which is better. It still has to decide. A
+Bayesian analysis does not remove that uncertainty; it describes it honestly, so that a decision can weigh how
+likely each possibility is instead of pretending one possibility is settled.
+
+## What you will be able to do after this unit
+
+- name the three ingredients of a Bayesian analysis and say what each one contributes;
+- describe a prior belief about a proportion in plain words before any data arrive;
+- explain why the same data can reasonably move two people's beliefs by different amounts.
+
+## Three ingredients of every Bayesian analysis
+
+The prior describes what is believed about the unknown quantity before the data are seen. For a proportion, such
+as a recovery rate, a prior says which values are plausible and which are not. It can be nearly flat, saying that
+every value between zero and one is about equally plausible, or it can concentrate near values that earlier
+studies support.
+
+The likelihood describes the data. For each candidate value of the unknown proportion, it says how probable the
+observed data would be if that value were true. Values that make the data probable are supported by the data;
+values that make the data improbable are not.
+
+The posterior combines the two. It is proportional to the prior times the likelihood, so a value ends up plausible
+after the data only if it was not ruled out beforehand and the data do not argue against it. Unit 2 turns this
+sentence into a computation.
+
+## A worked example: a coin you have reason to doubt
+
+Suppose a friend hands you a coin and says it lands heads more often than tails. Before any flips you might
+believe the friend a little: most coins are fair, but this one came with a claim. A reasonable prior puts most of
+its weight near one half and some weight on values a bit above one half.
+
+Now flip the coin ten times and see six heads. The likelihood of six heads in ten flips is highest at a heads
+probability of 0.6, but it is only somewhat lower at 0.5, because six heads is an ordinary outcome for a fair
+coin. The posterior therefore moves toward 0.6 without abandoning 0.5. Ten flips are not enough to settle the
+question, and the posterior says exactly that: both values remain plausible, with a slight tilt toward the
+friend's claim. Had you seen sixty heads in one hundred flips, the same reasoning would move the posterior much
+more, because the likelihood would now separate the two values sharply.
+
+## The misreading to avoid in this course
+
+A common misreading is that a Bayesian analysis lets the analyst reach any conclusion by choosing a convenient
+prior. In practice the prior is stated openly, and its influence can be measured by trying other reasonable
+priors. With little data, different priors lead to different posteriors, and the analysis should say so. With
+plenty of data, reasonable priors lead to nearly the same posterior, because the likelihood dominates. Unit 2
+measures this effect directly.
+
+## Try it yourself before unit 2
+
+1. Describe, in one sentence each, a flat prior and a concentrated prior for a coin's heads probability.
+2. For six heads in ten flips, name one value of the heads probability the data support and one they argue against.
+3. Explain to a classmate why sixty heads in one hundred flips moves beliefs more than six heads in ten.
+
+## Where to read more
+
+The syllabus summary lists the course's open text. Its opening chapter introduces priors, likelihoods, and
+posteriors with further coin and clinic examples: [the open Bayesian text](https://example.org/synthetic-bayes-text).
+
+## Where this goes next
+
+Unit 2 turns the three ingredients into a calculation for a proportion and pairs it with a companion lab that
+computes the same posterior a second way. Continue to [unit 2](unit-02.qmd), or return to the
+[course home](../index.qmd).

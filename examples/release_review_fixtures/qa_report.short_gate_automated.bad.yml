@@ -1,0 +1,17 @@
+# SYNTHETIC bad — AUDIT LOCK (5D review): a human-reserved gate under a SHORT-FORM name (accessibility ->
+# accessibility_conformance) marked passed_automated. Canonicalization must catch it. Expected: BLOCK.
+schema_type: qa_report
+bad_for: [qa_report_structure]
+expect_error_contains: "passed_automated"
+package_under_review: {ref: "_state/release/evidence_bundle.yml", role: whole_package, status: reviewed}
+quality_gate_catalogue_status: [{gate: shell_structure, status: passed_automated}]
+render_structural_evidence: {status: passed_automated}
+source_provenance_status: {verdict: ready_for_human_review, license_status: recorded, basis: reviewer}
+public_private_lms_boundary_status: {boundary_scan: passed_automated}
+correctness_reviewer_status: {status: ready_for_human_review, basis: reviewer}
+pedagogy_reviewer_status: {status: ready_for_human_review, basis: reviewer}
+accessibility_status: {status_ladder_rung: rendered_review_pending, human_review_status: ready_for_human_review, assistive_tech_review_status: ready_for_human_review}
+assessment_security_status: {status: not_applicable}
+human_reserved_gate_status: [{gate: accessibility, status: passed_automated}, {gate: source, status: passed_automated}]
+unresolved_issues: {blocking_failures: [], warnings: [], holds: [], deferred: []}
+release_recommendation: {recommendation: blocked, is_release: false}

@@ -1,0 +1,118 @@
+# curriculum-agent-v3 — IMPLEMENTATION PROPOSAL: the visual-stimulus successor contract (v0.2).
+#
+# WHAT THIS IS. The technical proposal record for the versioned, opt-in visual-stimulus
+# successor of Assessment Draft / Assessment Program: closed stimulus records with
+# question-local placement, an activation-gated `visual_contract` that binds THIS record and a
+# SEPARATE owner activation record each by safe path and SHA-256, a lexical named-display
+# demand grammar scoped to the question that carries the stimulus, full-field production and
+# package reconciliation, explicit fresh-vs-reuse declaration, and a non-optimizable renderer
+# format guard. Implemented under missions CURR-ASSESSMENT-PROGRAM-VISUAL-STIMULUS-V01-001 and
+# -CORRECTIVE-002, validated over synthetic fixtures only.
+#
+# WHAT THIS IS NOT. Not an owner decision, not a ratification, not an activation, and not a
+# default. This record is PROPOSED BY THE OPERATING SESSION; nothing in it records, implies, or
+# stands in for a decision by the owner. No activation record exists anywhere in this
+# repository, so no ordinary plan can operate under this contract: the successor's own
+# corroboration gate refuses every plan until the owner ratifies this proposal AND authors the
+# separate activation record it describes. Opening a standing-default epoch and repointing the
+# current-default selector remain further separate acts.
+schema_type: assessment_production_implementation_proposal
+proposal_id: assessment_visual_stimulus_contract_v02
+contract_version: "0.2.0"
+proposed_by: >-
+  operating assistant session (CURR-ASSESSMENT-PROGRAM-VISUAL-STIMULUS-V01-001; authority
+  record corrected and activation gate added under -CORRECTIVE-002)
+proposed_on: "2026-08-19"
+status: proposed
+ratification: >-
+  pending owner ratification. Ratifying this proposal, and separately authoring the activation
+  record that makes it operable, are reserved to Matt Hester; this file records neither.
+
+motivating_defect: >
+  Verified read-only on 2026-08-19 over the produced MATH 21003 Fall 2026 program: 36 of 49
+  produced children declare moderate visual reasoning, zero figures exist anywhere in the
+  package, and rendered prompts direct students at named displays — "the residual plot" — that
+  are not on the page. The v0.1 grammar had no seam by which a declared visual commitment ever
+  had to resolve to an actual stimulus.
+
+proposal: >
+  A plan MAY declare `visual_contract` binding this proposal record and a separate owner
+  activation record, each by safe repository path and SHA-256; every seam (plan resolution,
+  production, revision, rerender, and both package checks) corroborates both records and
+  refuses unless the activation truthfully authorizes exactly this contract digest. Under an
+  activated contract: every planned stimulus is a closed record (opaque id, display kind,
+  construct role, fresh-vs-direct-reuse relationship, description, format, byte digest, print
+  constraints, and an exact question placement); every realized figure names its stimulus_id
+  and must match the approved digest, format, description, width, and placement exactly; a
+  directed named-display reference is satisfied only by the correctly bound interpretation
+  target in its own question scope, one unrelated same-kind display elsewhere satisfies
+  nothing, and same-kind ambiguity in one scope refuses unless part-level placement
+  disambiguates it; a non-none visual-reasoning commitment resolves to stimuli or one
+  substantive visible waiver; an interpretation target under a none commitment refuses as a
+  contradiction while truthful data references and structural supports remain admissible; a
+  decorative role refuses by name; and the unchanged renderer boundary (locally bound PNG,
+  JPEG, admitted-subset SVG; raw caller PDF unadmitted) is enforced by an explicit
+  non-optimizable guard. Plans without the declaration — all recorded history — validate,
+  remeasure, and recompose exactly as before.
+
+activation_grammar: >
+  The activation record this gate corroborates is a separate governed file under decisions/
+  whose grammar is CLOSED to exactly nine keys: schema_type
+  assessment_visual_contract_activation; a constrained lowercase activation_id;
+  decision_maker (a named human passing the policy human-authorship screen);
+  decision_source, which must be explicit_decision_in_session — the one explicit
+  owner-decision source this repository records, so a mission directive can never stand in
+  for the owner; a real YYYY-MM-DD activated_on that does not precede this record's
+  proposed_on; status ratified, the one unambiguous operable meaning (recorded, proposed,
+  or drafted activates nothing); activates_contract naming this record's exact path and
+  SHA-256; a ratified_scope closed to activating exactly this visual-stimulus contract at
+  its declared version and nothing wider; and grants_no_authority declaring, each
+  explicitly false, that activation grants no standing-default epoch, selector repoint,
+  real-course run, assessment-plan approval, publication, release, correctness
+  certification, or accessibility certification — a single true refuses the whole record.
+  Any unknown key, missing key, malformed date, blank id, non-human attribution, wrong
+  decision source, widened scope, or flipped no-authority flag refuses. It is DESCRIBED
+  here and deliberately NOT instantiated: authoring it is the owner's act.
+
+model: docs/assessment-visual-stimulus-model.md
+module: scripts/_assessment_visual.py
+
+human_reserved:
+  - ratifying this proposal for real-course use
+  - authoring the activation record described above (nothing else makes the successor operable)
+  - opening a standing-default epoch that selects the successor, and repointing the
+    current-default selector at one
+  - approving the first real plan or program declared under it
+  - revising the produced Fall 2026 program (a separate mission, not begun)
+  - deciding the follow-up on deterministic visual generation (no generator exists or is
+    claimed here)
+  - reviewing every rendered stimulus for grayscale legibility, color-only encoding,
+    label size, answer-revealing annotations, and support for its question
+  - correctness acceptance, accessibility sign-off, and rights determinations
+
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+  profile_activation: false
+
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-PROGRAM-VISUAL-STIMULUS-V01-001 (implementation) and mission
+    CURR-ASSESSMENT-PROGRAM-VISUAL-STIMULUS-V01-CORRECTIVE-002 (authority-record correction,
+    activation gate, question-local binding, non-optimizable guard), both authorized by Matt
+    Hester as implementation missions with ratification explicitly reserved. All execution
+    evidence is synthetic; the produced real program, the course repository, and the official
+    syllabus were read as evidence and not modified.
+
+limitations: >
+  A proposal, not an authorization. The demand grammar is lexical and blind to paraphrase;
+  reconciliation proves byte and placement correspondence, never legibility, fairness, or
+  pedagogical fit; the five rendered-review limits stay pending human review; assessment
+  validity remains intentionally absent; and the human-authorship screen on the activation
+  record is policy attribution, not identity authentication.

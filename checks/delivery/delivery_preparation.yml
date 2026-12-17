@@ -1,0 +1,30 @@
+id: check:delivery_preparation
+kind: check
+version: 0.1.0
+title: Delivery Preparation (private staging only; no publish/release/lms_ready/human-acceptance)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/delivery/delivery_preparation.yml
+executable: scripts/check_delivery_preparation.py
+provenance:
+  v2_source: curriculum-agent-v2 assessment_delivery contract concept (Assessment Polish & Delivery) + docs/34 delivery preparation
+  disposition: port_with_rewrite
+summary: >
+  Read-only check that Delivery Preparation only STAGES / INVENTORIES / LABELS / VALIDATES a private package
+  within a declared PRIVATE staging root — it writes to / simulates no LMS, publishes nothing, releases nothing,
+  claims no lms_ready and no human acceptance. It reuses the SHARED boundary core (on_public_render_surface +
+  surface_decision); it executes nothing and inspects no real content (synthetic fixtures only).
+severity_model:
+  block:                                # ERROR — gates the run
+    - delivery preparation without its named delivery_preparation operation grant
+    - staged output outside the declared private staging root (or on a public/render/export surface, or a missing/public root)
+    - a claim of LMS publication, release, lms_ready, or human acceptance
+    - a produced artifact omitted from the delivery manifest
+    - a private-content read inferred from the delivery (write) grant (read != write)
+  never_automated:
+    - LMS publication; final release; whether a package is delivery-accepted; human acceptance
+limitations: >
+  Staging + validation EVIDENCE, not authority. It certifies no LMS readiness, accessibility, or release; it
+  reuses the shared boundary core and adds no new authorization ladder.

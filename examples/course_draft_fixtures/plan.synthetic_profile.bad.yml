@@ -1,0 +1,73 @@
+# SYNTHETIC bad Course Draft plan fixture: a REAL-COURSE plan selecting the generated-draft control
+# profile (the old flat compiler's composition). Refused by check:course_draft_plan_structure and by the
+# kernel before any target or lifecycle-state mutation — the flat compiler is preserved only for
+# explicitly synthetic regression fixtures.
+# bad_for: [check:course_draft_plan_structure]
+schema_type: course_draft_plan
+plan_id: cdp-synthetic-forbidden-profile
+kernel_version: "0.2.0"
+course:
+  title: Foundations of Statistical Reasoning
+  course_id: STAT-20100
+  credits: 3
+  contact_pattern: three 50-minute lectures per week
+  delivery_mode: in_person
+syllabus:
+  path: syllabus.standard_three_credit.md
+  sha256: 51dce0949d21ddf7c68e311feeb9c041de767144ed7a897f56e6be1840106c29
+  status: syllabus_like
+syllabus_facts:
+  credit_hours: 3
+  delivery_pattern: standard_three_credit
+  meeting_pattern: Monday/Wednesday/Friday, 50 minutes
+  term: Fall 2099
+  calendar:
+    start_date: "2099-08-24"
+    end_date: "2099-12-11"
+    unit_count: 2
+course_intent: Students learn to reason from data.
+audience: undergraduate students
+outcomes:
+  - {id: OUT_01, outcome: Describe variability in a dataset.}
+constraints: zero student cost
+units:
+  - unit_id: unit-01
+    title: Sampling variability
+    topics: [sampling distributions]
+    families: [weekly_notes]
+    exception: null
+artifact_families:
+  - family_id: weekly_notes
+    basis: lecture-based units taught through course-site notes
+site_presentation:
+  profile: template_profile:page_anatomy_rich_course_notes_labs
+  version: "0.1.0"
+  resolution: plan_override
+instructional_baseline:
+  profile: control_profile:authoring_weekly_course_page_v3_generated_draft
+  version: "0.1.0"
+  resolution: plan_override
+  modifiers: []
+production_scope:
+  default:
+    prose_words: [2400, 4800]
+    meaning_bearing_visuals: [2, 5]
+    worked_examples_floor: 1
+    worked_examples_target: 2
+    transfer_example_expected: true
+  per_unit_exceptions: {}
+source_posture:
+  student_cost: zero_cost_required
+  primary_source_of_truth: course_site
+  open_sources: []
+  supplements_note: none
+target_root: out/synthetic-forbidden-profile-draft
+local_preview:
+  intent: true
+  mode: disabled_execution_quarto
+ceiling:
+  draft_only: true
+  no_publish: true
+  no_lms: true
+  no_release: true
+unresolved_blockers: []

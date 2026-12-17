@@ -1,0 +1,32 @@
+# v3 canonical template-profile record. Governs the page-anatomy a public course page conforms to.
+id: template_profile:page_anatomy_public_course_page
+kind: template_profile
+template_kind: page_anatomy
+version: 0.1.0
+title: Public course page anatomy (method note)
+surface: public
+lifecycle: active
+provenance:
+  v2_source: curriculum-agent-v2/templates/template_profiles/page_anatomy.method_note.yml + the Proof-1 page_anatomy_expectation
+  disposition: port_with_rewrite
+# authority-safe: a template SHAPES artifacts; it may not override any control/boundary/release/correctness/source/security
+overrides_controls: false
+does_not_override:
+  - boundary
+  - release
+  - correctness
+  - source
+  - security
+# the anatomy expectation (consumed by check:template_conformance)
+title_level: 1
+required_sections:
+  - name: Overview
+    level: 2
+  - name: Worked Example
+    level: 2
+  - name: Practice
+    level: 2
+checked_by: check:template_conformance
+note: >
+  A Polish repair aligns headings to this profile. Structural anatomy only; certifies no pedagogy,
+  accessibility, or release.

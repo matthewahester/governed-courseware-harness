@@ -1,0 +1,921 @@
+# SYNTHETIC Weekly Teaching Guide document for the synthetic course SYN-PHYS-1410 (Introductory Physics I:
+# Mechanics), Spring 2027, Week 6 "Forces, free-body diagrams and friction", drafted by Claude Code (Opus 5.5)
+# on 2026-12-14 under the approved plan ac02f37146d9 and the Weekly Teaching Guide 0.2.0 content profile.
+# ONE GUIDE FOR THE WHOLE WEEK, organized by three learning objectives the Unit 2 notes page states. It carries
+# no graded work and no assessment content: its practice is ungraded teaching examples and reserve problems
+# written for this guide. Every object and number is invented for teaching.
+schema_type: weekly_instructor_guide_document
+guide_id: wig-syn-phys-1410-s2027-01-week06
+plan_ref: plan.week06.request.resolved.ac02f37146d9.yml
+plan_digest: ac02f37146d94d63ae251a11abf0e66455ba954c40ef7a71e92f5232d2737461
+course:
+  label: SYN-PHYS-1410
+  title: 'Introductory Physics I: Mechanics'
+  term: Spring 2027
+  offering: "01"
+week:
+  number: 6
+  theme: Forces, free-body diagrams and friction
+meeting_scopes:
+  - {scope_id: monday, label: Monday, order_index: 1}
+  - {scope_id: wednesday, label: Wednesday, order_index: 2}
+  - {scope_id: friday, label: Friday, order_index: 3}
+dropped_meetings: []
+objective_scopes:
+  - {scope_id: o1, order_index: 1, objective_claim: lg-1, stopping_points: [e1]}
+  - {scope_id: o2, order_index: 2, objective_claim: lg-2, stopping_points: [e3]}
+  - {scope_id: o3, order_index: 3, objective_claim: lg-3, stopping_points: [lecture]}
+open_questions: []
+roles:
+  # ======================== the week overview ========================
+  - role_id: week_arc
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: arc-goal
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/notes/unit-02.qmd
+        text: >-
+          This unit asks what causes motion. Newton's three laws answer with one idea: the acceleration
+          of an object is set by the net force on it, divided by its mass.
+      - claim_id: arc-build
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          Unit 1 described motion without asking what causes it. Students already handle acceleration as
+          a vector, and this week they learn to find it from the forces on one object at a time.
+      - claim_id: arc-shape
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          The three objectives build in order. The first is bookkeeping: every force on one object, each
+          with the object that exerts it. The second turns a diagram into equations along well-chosen axes. The third adds
+          friction, where static friction adjusts and kinetic friction does not. One crate runs through
+          the first and third objectives.
+  - role_id: week_learning_goals
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: lg-1
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/notes/unit-02.qmd
+        text: Draw a clean free-body diagram for one object, and for each object of a connected system.
+      - claim_id: lg-2
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/notes/unit-02.qmd
+        text: Write Newton's second law along chosen axes, including axes tilted along an incline, and solve for an acceleration or an unknown force.
+      - claim_id: lg-3
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/notes/unit-02.qmd
+        text: Decide whether static friction can hold an object at rest, and use kinetic friction once it slides.
+  - role_id: shared_example
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: sx-crate
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          The warehouse crate, an invented object, has a mass of 25 kg, so its weight is 25 × 9.8 = 245 N.
+          On the warehouse floor the coefficients of friction are μs = 0.50 and μk = 0.40. The loading
+          ramp beside the floor is tilted at 20°, with the same coefficients. The numbers are made up for
+          the board and describe no real warehouse.
+  - role_id: week_materials
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: wm-figures
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/notes/unit-02.qmd
+        text: The course page draws three figures for this unit - a free-body diagram of a crate dragged by a rope, a graph of friction against push for a box, and a free-body diagram of a block on a ramp.
+      - claim_id: wm-props
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Bring a small box and a board that can be tilted, so the class can watch static friction hold and then give way.
+      - claim_id: wm-colors
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Have two colors of marker ready, one for forces and one for axes and components, so the board diagrams stay easy to read.
+  - role_id: accessibility_preparation
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: acc-read
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Read every free-body diagram aloud as a list, naming each force, what exerts it and its direction, so the diagram is complete without seeing the board.
+  - role_id: homework_questions
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: hw-week
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          Take questions on last week's work. If nobody asks, the idea most worth revisiting is that
+          acceleration and velocity can point in different directions; braking is the everyday case,
+          and this week's forces explain it.
+  - role_id: provenance_and_limits
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: pl-footer
+        register: derived
+        presentation: body
+        source_ref: profile
+        text: An instructor review copy of private planning material for this course offering. Drafted suggestions and worked numbers are unreviewed and no review event occurs before this document reaches you, so check them before teaching. Pedagogy, pacing, examples, accessibility provisions, and any use with anyone remain the instructor's decisions.
+  # ======================== Objective 1: free-body diagrams ========================
+  - role_id: objective_takeaways
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: tk-1-exerter
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Every force is exerted by some object; if you cannot name it, the force is not there.
+      - claim_id: tk-1-one
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: A free-body diagram shows one object and only the forces on that object.
+      - claim_id: tk-1-normal
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: The normal force is whatever the surface must supply; it equals the weight only in special cases.
+  - role_id: objective_warm_up
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: wu-1-q
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        topic: The book on the table
+        text: "Put this question on the board as the class settles:"
+        board: >-
+          A book rests on a table. List every force on the book, and for each one say what object
+          exerts it.
+      - claim_id: wu-1-listen
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          Take three answers and listen for a force that nothing exerts, such as the force of the table's
+          weight. Ask who exerts it. Only Earth and the table touch the book.
+  - role_id: objective_lecture
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: lc-1-page
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/notes/unit-02.qmd
+        text: A force is a push or a pull exerted on one object by another.
+      - claim_id: lc-1-kinds
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: Four forces and what exerts them
+        text: >-
+          In this course four forces cover almost everything. Earth pulls down with the weight. A surface
+          pushes perpendicular to itself with the normal force and along itself with friction. A rope
+          pulls along its length with tension. The table lists what exerts each one and its direction.
+      - claim_id: lc-1-procedure
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: The procedure, step by step
+        text: >-
+          Draw the object alone as a box. Walk around it and list every contact, then add the weight.
+          Draw each force as an arrow starting on the object and label it with what exerts it. Write the
+          procedure on the board and leave it up all week:
+        board: |-
+          1. One object, drawn alone.
+          2. Every contact: normal, friction, tension.
+          3. Add the weight, mg down.
+          4. Label each arrow with what exerts it.
+      - claim_id: lc-1-pairs
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: Two objects, two diagrams
+        text: >-
+          When objects touch, draw a diagram for each. The push of one on the other appears on the
+          second diagram, and its third-law partner on the first. The two arrows of a pair never share a
+          diagram, so they never cancel.
+  - role_id: objective_worked_examples
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: we-1
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Work both examples at the board, drawing each diagram before writing any equation.
+  - role_id: objective_confusions
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: cf-1-motion
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: A thrown ball has a force of the throw pushing it forward.
+        text: Ask what touches the ball now. Once it leaves the hand, only Earth acts on it; it keeps moving by the first law.
+      - claim_id: cf-1-normal
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: The normal force always equals the weight.
+        text: Only on a level surface with nothing else pushing up or down. Stack a box on the crate and the floor pushes harder.
+      - claim_id: cf-1-pair
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: The weight and the normal force are a third-law pair.
+        text: Both act on the same object, so they cannot be. The partner of the weight is the object pulling up on Earth.
+  - role_id: objective_quick_check
+    scope: o1
+    status: satisfied
+    claims: []
+  - role_id: objective_notes_space
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: nt-1
+        register: derived
+        presentation: record_only
+        source_ref: profile
+        text: The rendered writable lines are unnamed blank space belonging to whoever holds the paper; nothing else is asserted.
+  # ======================== Objective 2: Newton's second law along chosen axes ========================
+  - role_id: objective_takeaways
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: tk-2-axis
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Choose one axis along the acceleration, so the acceleration has only one component.
+      - claim_id: tk-2-zero
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Along an axis with no acceleration the forces balance, and that is usually how the normal force is found.
+      - claim_id: tk-2-tilt
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: On a ramp, tilt the axes along the slope; then only the weight needs splitting.
+  - role_id: objective_warm_up
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: wu-2-q
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        topic: Which way is the acceleration?
+        text: "Put this question on the board as the class settles:"
+        board: >-
+          A car moving east brakes to a stop. Which way does its acceleration point, and which way does
+          the net force on it point?
+      - claim_id: wu-2-listen
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          Listen for answers that tie the force to the motion. The net force points west, along the
+          acceleration, while the car still moves east. That is the second law's first lesson.
+  - role_id: objective_lecture
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: lc-2-page
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/notes/unit-02.qmd
+        text: Newton's second law is a vector equation, so in practice we use it one component at a time.
+      - claim_id: lc-2-law
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: One law, one component at a time
+        text: >-
+          The sum runs over the forces on one object only, the ones on its diagram. Write the law once
+          for each axis, and write a zero for the acceleration along any axis the object does not move
+          along.
+        board: |-
+          ΣFx = m ax
+          ΣFy = m ay
+      - claim_id: lc-2-axes
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: Choosing the axes
+        text: >-
+          Put one axis along the acceleration. On a level floor that is horizontal. On a ramp it runs
+          along the slope, and the other axis is perpendicular to the surface, so the normal force and
+          friction already lie on axes.
+      - claim_id: lc-2-ramp
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: Splitting the weight on a ramp
+        text: >-
+          On a ramp tilted at angle θ, the weight splits into a part down the slope and a part into the
+          surface. Draw the small triangle that shows why the sine goes with the slope, and check it at
+          θ = 0, where nothing pulls down the slope.
+        board: |-
+          Down the slope: mg sin θ
+          Into the surface: mg cos θ
+  - role_id: objective_worked_examples
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: we-2
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Work both examples at the board, naming the axes before writing any component.
+  - role_id: objective_confusions
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: cf-2-ma
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: I put ma on the diagram as another force.
+        text: The diagram holds forces only. The product ma is what their sum equals; it is never an arrow of its own.
+      - claim_id: cf-2-sincos
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: The part of the weight along the ramp is mg cos θ.
+        text: Check a flat ramp. At θ = 0 nothing pulls the object down the slope, and sin 0 = 0, so the sine goes with the slope.
+      - claim_id: cf-2-motion
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: The object moves right, so the net force must point right.
+        text: The net force points along the acceleration. A sliding object that is slowing down has a net force against its motion.
+  - role_id: objective_quick_check
+    scope: o2
+    status: satisfied
+    claims: []
+  - role_id: objective_notes_space
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: nt-2
+        register: derived
+        presentation: record_only
+        source_ref: profile
+        text: The rendered writable lines are unnamed blank space belonging to whoever holds the paper; nothing else is asserted.
+  # ======================== Objective 3: static and kinetic friction ========================
+  - role_id: objective_takeaways
+    scope: o3
+    status: satisfied
+    claims:
+      - claim_id: tk-3-adjust
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Static friction is only as large as it needs to be, up to μs times the normal force.
+      - claim_id: tk-3-compare
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: To decide whether an object slides, compare the friction it needs with the most friction can give.
+      - claim_id: tk-3-kinetic
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Once the object slides, friction is μk times the normal force, whatever the push.
+  - role_id: objective_warm_up
+    scope: o3
+    status: satisfied
+    claims:
+      - claim_id: wu-3-q
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        topic: A gentle push that does nothing
+        text: "Put this question on the board as the class settles:"
+        board: >-
+          You push gently on a heavy crate and it does not move. How big is the friction force on it?
+          What happens to the friction as you push harder?
+      - claim_id: wu-3-listen
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          Listen for the answer μs times the weight. Ask what the friction would be with no push at all.
+          It is zero, so static friction cannot always equal μsN.
+  - role_id: objective_lecture
+    scope: o3
+    status: satisfied
+    claims:
+      - claim_id: lc-3-page
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/notes/unit-02.qmd
+        text: Always find N from the forces perpendicular to the surface before you compute friction.
+      - claim_id: lc-3-static
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: Static friction adjusts
+        text: >-
+          Static friction matches whatever is needed to keep the surfaces from slipping, up to a largest
+          value. That largest value is the only place the formula applies. Below it, find static
+          friction from the force balance.
+        board: |-
+          Static: fs ≤ μs N
+          Kinetic: fk = μk N
+      - claim_id: lc-3-test
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: The test for sliding
+        text: >-
+          Find the friction the object would need to stay at rest. Find the most static friction can
+          give, μs N. If the need is smaller, the object stays and the friction equals the need. If it
+          is larger, the object slides and friction becomes μk N.
+      - claim_id: lc-3-mass
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: Does a heavier crate slide sooner?
+        text: >-
+          On a ramp, both the pull down the slope and the most friction can give are proportional to the
+          mass, so the mass cancels, while a steeper tilt raises the pull and lowers the normal force. The diagram marks the arrow students most often draw, from mass to
+          sliding, as the one to question.
+  - role_id: objective_worked_examples
+    scope: o3
+    status: satisfied
+    claims:
+      - claim_id: we-3
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Work both examples at the board with the warehouse crate, and tilt the demonstration board after the second.
+  - role_id: objective_confusions
+    scope: o3
+    status: satisfied
+    claims:
+      - claim_id: cf-3-always
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: Static friction is always μs times N.
+        text: Only at the point of slipping. A crate nobody pushes has no friction on it at all.
+      - claim_id: cf-3-weight
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: Friction is μ times the weight.
+        text: Friction uses the normal force. On a ramp the normal force is mg cos θ, smaller than the weight.
+      - claim_id: cf-3-direction
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: Friction always points backward, against the motion.
+        text: It opposes slipping between the surfaces. A box riding in a truck that speeds up is pushed forward by friction.
+  - role_id: objective_quick_check
+    scope: o3
+    status: satisfied
+    claims: []
+  - role_id: objective_notes_space
+    scope: o3
+    status: satisfied
+    claims:
+      - claim_id: nt-3
+        register: derived
+        presentation: record_only
+        source_ref: profile
+        text: The rendered writable lines are unnamed blank space belonging to whoever holds the paper; nothing else is asserted.
+visuals:
+  - visual_id: v-forces
+    primitive: semantic_table
+    placement: {scope: o1, role_id: objective_lecture}
+    description: The four forces of this course, with what exerts each one and its direction.
+    adaptation:
+      source_concept: the course page's definitions of weight, normal force, tension and friction
+      preserved_information: what exerts each force and its direction, as the page defines them, row for row
+      source_ref: public_course:course-draft-bundle/content/notes/unit-02.qmd
+    payload:
+      header: [Force, Exerted by, Direction]
+      rows:
+        - [Weight, Earth, Straight down]
+        - [Normal force, The surface, Perpendicular to the surface]
+        - [Friction, The surface, Parallel to the surface]
+        - [Tension, The rope, Along the rope away from the object]
+  - visual_id: v-slide
+    primitive: causal_diagram
+    placement: {scope: o3, role_id: objective_lecture}
+    description: What decides whether the crate on the ramp slides, and the one arrow to question.
+    payload:
+      nodes:
+        - {node_id: angle, label: Ramp angle}
+        - {node_id: mass, label: Crate mass}
+        - {node_id: downslope, label: Pull down the slope}
+        - {node_id: normal, label: Normal force}
+        - {node_id: maxfs, label: Most static friction can give}
+        - {node_id: slides, label: Whether the crate slides}
+      edges:
+        - {from: angle, to: downslope, label: raises it}
+        - {from: mass, to: downslope, label: scales it}
+        - {from: mass, to: normal, label: scales it}
+        - {from: normal, to: maxfs, label: sets it}
+        - {from: downslope, to: slides, label: pushes toward sliding}
+        - {from: maxfs, to: slides, label: holds it back}
+        - {from: mass, to: slides, label: "heavier slides sooner?", in_question: true}
+worked_examples:
+  - example_id: e1
+    order_index: 1
+    objective_scope: o1
+    title: The crate that will not budge
+    setting: The warehouse crate on a level floor
+    statement: >-
+      A worker pushes horizontally on a 25 kg crate on a level floor with a force of 60 N, and the crate
+      does not move. Draw the crate's free-body diagram, name what exerts each force, and find the size
+      of each force.
+    steps:
+      - title: List the contacts
+        text: The floor and the worker's hands touch the crate. The floor gives a normal force and friction; the hands give the push.
+      - title: Add the weight
+        text: Earth pulls down with the weight, 25 × 9.8 = 245 N.
+      - title: Balance each axis
+        text: The crate does not accelerate, so the forces balance along both axes.
+        table:
+          header: [Force, Exerted by, Direction, Size]
+          rows:
+            - [Weight, Earth, Down, 245 N]
+            - [Normal force, Floor, Up, 245 N]
+            - [Push, Worker, Forward, 60 N]
+            - [Static friction, Floor, Backward, 60 N]
+    ask_the_class:
+      - question: Why is the friction 60 N and not some fixed amount set by the floor?
+        expected_answer: Static friction is only as large as it needs to be. With no acceleration it must cancel the 60 N push.
+        at_step: 3
+    answer: Four forces act. The weight, 245 N down, from Earth; the normal force, 245 N up, and static friction, 60 N backward, from the floor; and the push, 60 N forward, from the worker.
+    emphasize: Name what exerts every arrow. If nothing touches the crate in that direction, the arrow does not belong.
+    common_error: Drawing a forward force of motion or leaving out friction because the crate is not moving.
+    arithmetic_evidence:
+      - {expression: 25*9.8, equals: 245}
+  - example_id: e2
+    order_index: 2
+    objective_scope: o1
+    title: A box on top of the crate
+    setting: A box stacked on the warehouse crate
+    statement: >-
+      A 10 kg box rests on top of the 25 kg crate, which rests on a level floor. Nothing else pushes on
+      either. Draw a free-body diagram for each object, and find the normal force from the floor on the
+      crate.
+    steps:
+      - title: The box alone
+        text: Earth pulls the box down with 10 × 9.8 = 98 N. The crate pushes it up with a normal force of 98 N.
+      - title: The crate alone
+        text: The crate has its own weight of 245 N, the box pushing down on it with 98 N, and the floor pushing up.
+      - title: Balance the crate
+        text: The crate is at rest, so the floor pushes up with 245 + 98 = 343 N.
+    ask_the_class:
+      - question: Which force on the crate is the third-law partner of the crate's push on the box?
+        expected_answer: The box's 98 N downward push on the crate. The pair acts on two different objects, so each appears on a different diagram.
+        at_step: 2
+    answer: The box has its 98 N weight down and a 98 N normal force up from the crate. The crate has 245 N of weight and 98 N from the box down, and 343 N up from the floor.
+    emphasize: One diagram per object. The box's weight never appears on the crate's diagram; the box's push does.
+    common_error: Putting the box's weight on the crate's diagram, which gives the right number for the wrong reason.
+    arithmetic_evidence:
+      - {expression: 10*9.8, equals: 98}
+      - {expression: 245+98, equals: 343}
+  - example_id: e3
+    order_index: 3
+    objective_scope: o2
+    title: A sled across level snow
+    setting: A sled pulled across level snow
+    statement: >-
+      A sled and its rider, 36 kg together, are pulled across level snow by a horizontal rope with a
+      tension of 90 N. The coefficient of kinetic friction between the runners and the snow is 0.10.
+      Find the sled's acceleration.
+    steps:
+      - title: Choose the axes
+        text: Horizontal along the motion, vertical perpendicular to the snow.
+      - title: Vertical axis
+        text: No vertical acceleration, so N = mg = 36 × 9.8 = 352.8 N.
+      - title: Friction
+        text: fk = μk N = 0.10 × 352.8 = 35.28 N, backward.
+      - title: Horizontal axis
+        text: 90 − 35.28 = 54.72 N forward, so a = 54.72 / 36 = 1.52 m/s².
+    ask_the_class:
+      - question: If the rider stepped off, would the acceleration rise or fall?
+        expected_answer: It would rise. Friction and mass both drop, but the 90 N pull stays, so the pull is a larger share of the total.
+        at_step: 4
+    answer: The sled accelerates at 1.52 m/s² in the direction of the pull.
+    emphasize: Finish the axis with no acceleration first. It gives the normal force, and friction needs it.
+    common_error: Using 90 N as the net force and forgetting friction.
+    arithmetic_evidence:
+      - {expression: 36*9.8, equals: 352.8}
+      - {expression: 0.10*352.8, equals: 35.28}
+      - {expression: 90-35.28, equals: 54.72}
+      - {expression: 54.72/36, equals: 1.52}
+  - example_id: e4
+    order_index: 4
+    objective_scope: o2
+    title: A cart held on a steep chute
+    setting: A cart held on a smooth loading chute
+    statement: >-
+      A 15 kg cart is held at rest on a smooth loading chute tilted at 40° by a rope parallel to the
+      chute. Use sin 40° = 0.643 and cos 40° = 0.766. Find the tension in the rope and the normal force,
+      then the cart's acceleration if the rope is released.
+    steps:
+      - title: Tilt the axes
+        text: One axis down the chute, one perpendicular to it. Only the weight, 15 × 9.8 = 147 N, needs splitting.
+      - title: Along the chute
+        text: At rest, the tension balances the pull down the chute, T = 147 × 0.643 = 94.521 N, about 94.5 N.
+      - title: Perpendicular to the chute
+        text: N = 147 × 0.766 = 112.602 N, about 113 N, less than the weight.
+      - title: Release the rope
+        text: Only the pull down the chute remains, so a = 9.8 × 0.643 = 6.3014, about 6.30 m/s² down the chute.
+    ask_the_class:
+      - question: Does the normal force change when the rope is released?
+        expected_answer: No. The rope pulls along the chute, so nothing perpendicular to the chute changes, and N stays about 113 N.
+        at_step: 4
+    answer: The tension is about 94.5 N and the normal force about 113 N. Released, the cart accelerates at 6.30 m/s² down the chute.
+    emphasize: Tilted axes leave only one force to split. Check the split at a flat chute, where nothing pulls along it.
+    common_error: Swapping sine and cosine, which makes the tension larger than the normal force on this chute.
+    arithmetic_evidence:
+      - {expression: 15*9.8, equals: 147}
+      - {expression: 147*0.643, equals: 94.521}
+      - {expression: 147*0.766, equals: 112.602}
+      - {expression: 9.8*0.643, equals: 6.3014}
+  - example_id: e5
+    order_index: 5
+    objective_scope: o3
+    title: Push harder until it goes
+    setting: The warehouse crate pushed across the floor
+    statement: >-
+      The 25 kg crate rests on a level floor with μs = 0.50 and μk = 0.40. A worker pushes horizontally
+      with 110 N, then with 150 N. For each push, does the crate move, and what is the friction on it?
+      If it slides, find its acceleration.
+    steps:
+      - title: The most static friction can give
+        text: N = 245 N, so the largest static friction is 0.50 × 245 = 122.5 N.
+      - title: The 110 N push
+        text: 110 N is less than 122.5 N, so the crate stays. Static friction is 110 N backward.
+      - title: The 150 N push
+        text: 150 N exceeds 122.5 N, so the crate slides. Kinetic friction is 0.40 × 245 = 98 N.
+      - title: The acceleration
+        text: 150 − 98 = 52 N forward, so a = 52 / 25 = 2.08 m/s².
+    ask_the_class:
+      - question: With the 110 N push, why is the friction not 122.5 N?
+        expected_answer: Then the net force would be 12.5 N backward and the crate would speed up toward the worker. Static friction only matches the push.
+        at_step: 2
+    answer: At 110 N the crate stays, held by 110 N of static friction. At 150 N it slides, with 98 N of kinetic friction, and accelerates at 2.08 m/s².
+    emphasize: Compare first, then compute. The formula μs N gives the limit, not the friction.
+    common_error: Writing friction as 122.5 N for the 110 N push.
+    arithmetic_evidence:
+      - {expression: 0.50*245, equals: 122.5}
+      - {expression: 0.40*245, equals: 98}
+      - {expression: 150-98, equals: 52}
+      - {expression: 52/25, equals: 2.08}
+  - example_id: e6
+    order_index: 6
+    objective_scope: o3
+    title: The crate on the ramp
+    setting: The warehouse crate on the loading ramp
+    statement: >-
+      The 25 kg crate sits on the loading ramp, tilted at 20°, with μs = 0.50. Use sin 20° = 0.342 and
+      cos 20° = 0.940. Does it stay at rest? What is the steepest tilt at which it can rest?
+    steps:
+      - title: Split the weight
+        text: Down the slope, 245 × 0.342 = 83.79 N. Into the surface, 245 × 0.940 = 230.3 N, so N = 230.3 N.
+      - title: Compare
+        text: The most static friction can give is 0.50 × 230.3 = 115.15 N, more than the 83.79 N needed, so the crate stays.
+      - title: The steepest tilt
+        text: The mass cancels, so the crate slips when tan θ exceeds 0.50, at θ = 26.6°.
+    ask_the_class:
+      - question: Would a 50 kg crate on the same ramp slide?
+        expected_answer: No. Both the pull down the slope and the most friction can give double, so it still holds.
+        at_step: 3
+    answer: The crate stays at rest, held by 83.79 N of static friction up the slope. It can rest on any tilt up to 26.6°.
+    emphasize: The mass cancels, so whether an object slides on a ramp depends only on the tilt and the surfaces.
+    common_error: Using the full weight, 245 N, as the normal force on the ramp.
+    arithmetic_evidence:
+      - {expression: 245*0.342, equals: 83.79}
+      - {expression: 245*0.940, equals: 230.3}
+      - {expression: 0.50*230.3, equals: 115.15}
+quick_checks:
+  - objective_scope: o1
+    topic: A hanging plant
+    question: >-
+      A 3.0 kg plant hangs at rest from a hook by a single cord. Name each force on the plant, what
+      exerts it, and its size. What is the third-law partner of the plant's weight?
+    expected_answer: >-
+      The weight, 3.0 × 9.8 = 29.4 N down, from Earth, and the tension, 29.4 N up, from the cord. The
+      partner of the weight is the plant pulling up on Earth with 29.4 N.
+    arithmetic_evidence:
+      - {expression: 3.0*9.8, equals: 29.4}
+  - objective_scope: o2
+    topic: Rising in an elevator
+    question: >-
+      A 70 kg person stands in an elevator that speeds up while rising, with an acceleration of 1.2 m/s²
+      upward. Find the normal force from the floor on the person.
+    expected_answer: >-
+      Taking up as positive, N − mg = ma, so N = 70 × (9.8 + 1.2) = 770 N, more than the 686 N weight.
+    arithmetic_evidence:
+      - {expression: 70*(9.8+1.2), equals: 770}
+      - {expression: 70*9.8, equals: 686}
+  - objective_scope: o3
+    topic: A desk that may or may not move
+    question: >-
+      A 40 kg desk rests on a level floor with μs = 0.55 and μk = 0.32. A horizontal push of 200 N is
+      applied. Does the desk move, and what is the friction on it?
+    expected_answer: >-
+      The largest static friction is 0.55 × 392 = 215.6 N, more than 200 N, so the desk stays. Static
+      friction is 200 N, opposite the push.
+    arithmetic_evidence:
+      - {expression: 40*9.8, equals: 392}
+      - {expression: 0.55*392, equals: 215.6}
+extra_problems:
+  - problem_id: x1
+    order_index: 1
+    title: A picture held against a wall
+    setting: A framed picture pressed against a wall
+    task_type: construct
+    level: standard
+    objectives: [o1]
+    prompt: A hand presses a 2.4 kg framed picture against a vertical wall with a horizontal push of 35 N, and the picture stays at rest.
+    parts:
+      - label: a
+        prompt: Draw the picture's free-body diagram, naming what exerts each force.
+        walkthrough: Four forces. Weight down, from Earth. Push toward the wall, from the hand. Normal force away from the wall and static friction up, both from the wall.
+      - label: b
+        prompt: Find the normal force and the friction force.
+        walkthrough: Horizontally, N = 35 N. Vertically, friction balances the weight, 2.4 × 9.8 = 23.52 N, so friction is 23.52 N up.
+      - label: c
+        prompt: What is the smallest coefficient of static friction that can hold the picture?
+        walkthrough: Need 23.52 ≤ μs × 35, so μs is at least 23.52 / 35 = 0.672.
+    walkthrough: Here the normal force is horizontal and has nothing to do with the weight; the push sets it.
+    wrong_turn: Setting the normal force equal to the weight, as if the wall were a floor.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: 2.4*9.8, equals: 23.52}
+      - {expression: 23.52/35, equals: 0.672}
+  - problem_id: x2
+    order_index: 2
+    title: The basketball at the top of its arc
+    setting: A tossed basketball in flight
+    task_type: critique
+    level: quick
+    objectives: [o1]
+    prompt: >-
+      A student draws the free-body diagram of a 0.62 kg basketball at the top of its arc, moving
+      horizontally toward the hoop. The diagram has the weight, 6.08 N, pointing down and a second arrow
+      pointing forward labeled force of the throw. Ignore air resistance. Critique the diagram.
+    walkthrough: >-
+      The weight is right: 0.62 × 9.8 = 6.076 N, about 6.08 N, from Earth. Nothing exerts the forward
+      arrow, because the hand stopped touching the ball when it let go. The ball keeps moving toward the
+      hoop by the first law. The correct diagram has one arrow, the weight.
+    wrong_turn: Keeping the forward arrow because the ball is moving forward.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: 0.62*9.8, equals: 6.076}
+  - problem_id: x3
+    order_index: 3
+    title: A braking car
+    setting: A car braking on a dry level road
+    task_type: compute
+    level: standard
+    objectives: [o2]
+    prompt: >-
+      A 1,200 kg car moving at 20 m/s brakes on a level road. The road exerts a constant backward
+      friction force of 7,800 N on the tires.
+    parts:
+      - label: a
+        prompt: Find the car's acceleration.
+        walkthrough: Along the road, −7800 = 1200 a, so a = −7800 / 1200 = −6.5 m/s², against the motion.
+      - label: b
+        prompt: How far does the car travel before it stops?
+        walkthrough: From v² = v0² + 2aΔx with v = 0, Δx = 20² / (2 × 6.5) = 400 / 13, about 30.8 m.
+    walkthrough: The second law gives the acceleration, and Unit 1's constant-acceleration equations take it from there.
+    wrong_turn: Giving the acceleration the sign of the velocity because the car is still moving forward.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: 7800/1200, equals: 6.5}
+      - {expression: 20*20, equals: 400}
+      - {expression: 2*6.5, equals: 13}
+  - problem_id: x4
+    order_index: 4
+    title: Finding the hidden friction
+    setting: A lab cart pulled by a spring scale
+    task_type: interpret
+    level: harder
+    objectives: [o2]
+    prompt: >-
+      A student pulls a 2.5 kg cart along a level track with a spring scale held horizontal and measures
+      its acceleration for four pulls. The table gives the results. Interpret the data: is there a
+      friction force on the cart, and if so how large is it?
+    table:
+      header: [Pull, Acceleration]
+      rows:
+        - [3.0 N, 0.40 m/s²]
+        - [5.0 N, 1.20 m/s²]
+        - [7.0 N, 2.00 m/s²]
+        - [9.0 N, 2.80 m/s²]
+    walkthrough: >-
+      Each extra 2.0 N of pull adds 0.80 m/s², so the cart responds as a 2.0 / 0.80 = 2.5 kg mass. If
+      there were no friction, a 3.0 N pull would give 3.0 / 2.5 = 1.2 m/s², not 0.40. Writing pull − f =
+      m a for each row gives f = 3.0 − 2.5 × 0.40 = 2.0 N, and the other rows give the same, for example
+      9.0 − 2.5 × 2.80 = 2.0 N. A steady friction force of 2.0 N acts on the cart.
+    wrong_turn: Dividing each pull by its acceleration and calling the result the mass.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: 2.0/0.80, equals: 2.5}
+      - {expression: 3.0/2.5, equals: 1.2}
+      - {expression: 3.0-2.5*0.40, equals: 2.0}
+      - {expression: 9.0-2.5*2.80, equals: 2.0}
+  - problem_id: x5
+    order_index: 5
+    title: Static or kinetic?
+    setting: A bookcase on a carpet
+    task_type: classify
+    level: quick
+    objectives: [o3]
+    prompt: |-
+      A 32 kg bookcase stands on a level carpet with μs = 0.70 and μk = 0.52, so N = 313.6 N. For each case, say whether the friction is static or kinetic and give its size.
+      (a) The bookcase is at rest and a horizontal push of 150 N is applied.
+      (b) The bookcase is at rest and a horizontal push of 250 N is applied.
+      (c) The bookcase is already sliding and the push is 180 N.
+    walkthrough: |-
+      The largest static friction is 0.70 × 313.6 = 219.52 N.
+      (a) Static, 150 N, since 150 N is below the limit.
+      (b) Kinetic, since 250 N exceeds 219.52 N. It is 0.52 × 313.6 = 163.072 N, about 163.07 N.
+      (c) Kinetic, 163.07 N. The bookcase speeds up at (180 − 163.072) / 32 = 0.529 m/s².
+    wrong_turn: Writing 219.52 N for case (a), where the push needs only 150 N.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: 32*9.8, equals: 313.6}
+      - {expression: 0.70*313.6, equals: 219.52}
+      - {expression: 0.52*313.6, equals: 163.072}
+      - {expression: (180-163.072)/32, equals: 0.529}
+  - problem_id: x6
+    order_index: 6
+    title: Measuring a shoe's grip
+    setting: A running shoe on a tilting board
+    task_type: design
+    level: stretch
+    objectives: [o3]
+    prompt: >-
+      Design an experiment that measures the coefficient of static friction between a running shoe and
+      a wooden board, using only the board, a protractor, and some coins to add mass. Say what you would
+      measure, how you would turn it into μs, and how you would show that the result does not depend on
+      the shoe's mass.
+    walkthrough: >-
+      Lay the shoe on the board and tilt the board slowly until the shoe starts to slip, reading the
+      angle. At slipping, mg sin θ = μs mg cos θ, so μs = tan θ. Repeat five times and average; slipping
+      angles of 37°, 38°, 39°, 38° and 38° give (37 + 38 + 39 + 38 + 38) / 5 = 38°, so μs = tan 38° =
+      0.781. Then add coins inside the shoe and repeat; the slipping
+      angle stays the same within the scatter, because the mass cancels.
+    wrong_turn: Reading the angle after the shoe is already sliding, which gives a kinetic coefficient instead.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: (37+38+39+38+38)/5, equals: 38}
+  - problem_id: x7
+    order_index: 7
+    title: The box in the truck bed
+    setting: A box riding in a pickup truck bed
+    task_type: explain
+    level: standard
+    objectives: [o1, o3]
+    prompt: >-
+      A box rides in the flat bed of a pickup truck that speeds up gently from a stop. The coefficient of
+      static friction between the box and the bed is 0.42. Explain which force makes the box speed up
+      with the truck and which way it points, then find the largest acceleration the truck can have
+      before the box slips.
+    walkthrough: >-
+      Only the bed touches the box sideways, so static friction from the bed must supply the forward
+      force, and it points forward, in the direction of motion. It opposes slipping, not motion: without
+      it the box would stay behind as the bed moves forward. The most it can give is μs m g, so the
+      largest acceleration is μs g = 0.42 × 9.8 = 4.116, about 4.12 m/s², whatever the box's mass.
+    wrong_turn: Drawing friction backward because friction is thought to always oppose the motion.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: 0.42*9.8, equals: 4.116}
+provenance_and_limits: An instructor review copy of private planning material for this course offering. Drafted suggestions and worked numbers are unreviewed and no review event occurs before this document reaches you, so check them before teaching. Pedagogy, pacing, examples, accessibility provisions, and any use with anyone remain the instructor's decisions.

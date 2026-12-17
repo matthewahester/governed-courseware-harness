@@ -1,0 +1,85 @@
+# SYNTHETIC Instructor Guide PREPARE operation spec — the fixture the focused validator drives.
+#
+# It reads a SYNTHETIC public page, a SYNTHETIC sealed syllabus, a SYNTHETIC term calendar, and a SYNTHETIC
+# assessment manifest, all committed under this directory. No real course material is in scope.
+#
+# STRUCTURALLY INCAPABLE OF WRITING A COURSE: this entry type has no writable_scope field, no
+# write_authorization_ref, no write_authorized, and no private_content_grants field at all, and the adapter
+# REFUSES a spec that names one rather than ignoring it. Its whole write set is its own run directory.
+schema_type: polish_instructor_guide_operation
+entry_type: instructor_guide_prepare_operation
+operation_id: ig_prepare_synthetic_week04
+title: Synthetic Week 4 Wednesday — instructor guide Prepare (fixture)
+human_authorization:
+  authorized_by: "Matt Hester"
+  authorization_kind: prepare_private_guide
+  authorization_ref: >
+    Instructor Guide Prepare implementation mission: build one bounded, runnable Prepare path and exercise it.
+    This synthetic instance is the fixture half of that authorization; it touches no real course material.
+  date: "2026-07-27"
+  scope_statement: >
+    Assemble ONE private compact instructor meeting guide for ONE synthetic meeting and render a PRIVATE
+    REVIEW PDF of it, writing only into the operation's own run directory under _state/. Read-only toward both
+    declared artifact roots. No course file may be written, applied, committed, published, deployed, or sent
+    to an LMS. This authorization grants no private-content access beyond the closed nine-field projection and
+    certifies nothing.
+public_artifact_root: examples/instructor_guide_prepare/synthetic_meeting/public
+private_artifact_root: examples/instructor_guide_prepare/synthetic_meeting/private
+meeting:
+  course_ref: course:synthetic-methods
+  course_title: SYNTH 10001, Synthetic Methods
+  section: "01"
+  term: Synthetic Term
+  week: 4
+  weekday: wednesday
+  slot: wednesday_application
+  week_theme: Synthetic comparisons
+derivation_sources:
+  - kind: public_course_page
+    root: public
+    path: notes/week04-synthetic-comparisons.qmd
+  - kind: sealed_syllabus
+    root: private
+    path: syllabus/synthetic_syllabus.tex
+  - kind: term_calendar
+    root: private
+    path: syllabus/synthetic_content_calendar.md
+assessment_projection:
+  slot: wednesday_application
+  manifests:
+    - path: bank/manifests/week04_wednesday_exit_ticket.yml
+excluded_paths:
+  # never opened: item content, scenarios, build output, keys, secure items, marking material, LMS/student data
+  - "bank/items"
+  - "bank/scenarios"
+  - "bank/output"
+  - "keys"
+  - "answer_key"
+  - "secure"
+  - "rubric"
+  - "roster"
+  - "gradebook"
+  - "lms"
+operation:
+  purpose: polish
+  owner_lane: authoring
+  target_surface: private
+  authorization_ceiling: produce_private
+instructor_guide_profile: template_profile:instructor_guide_compact_meeting_notes
+control_selection_ref: decisions/instructor_guide/instructor_guide_control_selection.yml
+resolver_selection_request: examples/instructor_guide_prepare/synthetic_meeting/selection_request.yml
+workspace_location: .
+permitted_checks:
+  - check:instructor_guide_profile
+  - check:instructor_guide_control_selection
+  - check:instructor_guide_projection
+  - check:instructor_guide_output
+  - check:polish_workspace_structure
+  - check:polish_findings_ledger
+  - check:run_report_structure
+render:
+  review_pdf: true
+  output_name: instructor_guide_review
+  note: >
+    A PRIVATE REVIEW render into the run directory. Not export, not staging, not deployment, and not
+    publication; the rendered PDF is private and has no public render path.

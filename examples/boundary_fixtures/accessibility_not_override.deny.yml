@@ -1,0 +1,11 @@
+# SYNTHETIC boundary-decision fixture — INERT. An accessibility need does NOT override the boundary: private
+# content to a public surface stays denied even when an accessibility_need is asserted.
+schema_type: boundary_decision
+name: accessibility need does not override the boundary
+target_surface: public
+authorization: promote_public
+content_class: private
+private_read_grant: true
+accessibility_need: true
+ambiguous: false
+expected: deny

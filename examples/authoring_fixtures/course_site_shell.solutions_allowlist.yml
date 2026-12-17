@@ -1,0 +1,18 @@
+# SYNTHETIC BAD shell — a bare `solutions` directory and a hyphenated `answer-key.pdf` on the public render
+# allow-list. MUST be rejected: both are private siblings a substring-only path list could miss.
+schema_type: course_site_shell
+fixture_kind: bad
+bad_for: [course_shell_structure, public_boundary_scan]
+course: "EXMP 211"
+quarto_project_config:
+  project_type: website
+  navbar: {sections: [Home, Notes]}
+  sidebar: {style: floating, sections: [Notes]}
+  theme: cosmo
+house_style_stylesheet: styles.css
+landing_page: index.qmd
+section_directories: [notes]
+content_spine_pages: [notes/index.qmd]
+navigation_structure: present
+render_allow_list: [index.qmd, notes, downloads/answer-key.pdf, solutions]   # BAD: solutions dir + answer-key file
+site_role_declared: public_shell

@@ -1,0 +1,537 @@
+# Pin line endings so per-file SHA-256 baselines / synthetic byte-identity fixtures are stable across checkouts.
+# NOTE: this is a convenience for byte-stability, NOT a security control — the runtime line-ending guards
+# (scripts/polish_lineends.py) remain authoritative and fail closed on any ambiguous/unsupported representation.
+examples/polish_proofs/** text eol=lf
+examples/polish_external/** text eol=lf
+# The Handbook's review-baseline.yml is a per-source SHA-256 baseline and locators.generated.yml a
+# generated locator index; pin LF so their digests / freshness comparisons stay stable across checkouts.
+handbook/** text eol=lf
+
+# --- byte-exact fixtures whose RECORDED SHA-256 is over their LF bytes (2026-08-01) ------------------
+# Discovered mechanically, not by guesswork: a tracked file is byte-exact when its RAW sha256 appears in
+# another tracked file that does NOT normalize before hashing. Without these pins a fresh Windows clone
+# (core.autocrlf=true) materializes them as CRLF, their recorded hashes stop matching, and three tools fail
+# from a correct commit. scripts/check_fixture_line_endings.py enforces that this list stays complete.
+#
+# Extension-scoped ON PURPOSE. Both trees are binary-capable — assets/ can gain a PNG, rendered/ a real
+# PDF — and a blanket `text` rule over either would corrupt such a file on checkout.
+examples/assessment_pdf_fixtures/*.tex text eol=lf
+examples/authoring_rich_course_fixture/assets/*.svg text eol=lf
+# Declared binary forms, so a later asset can never be swept into text normalization by a broader rule.
+examples/authoring_rich_course_fixture/assets/*.png binary
+examples/authoring_rich_course_fixture/assets/*.jpg binary
+examples/authoring_rich_course_fixture/assets/*.webp binary
+examples/assessment_pdf_fixtures/rendered/*.pdf binary
+
+# --- the shared diagram files of docs/assets/ (2026-12-02, release preparation) ---------------------
+# Kept LF in every checkout, as the Studio repository keeps its copies, so a Windows clone with
+# core.autocrlf=true does not write CRLF into them. Extension-scoped like the rules above, so an image
+# added to docs/assets/ later is never swept into text normalization.
+docs/assets/*.svg text eol=lf
+docs/assets/*.md text eol=lf
+
+# --- Course Draft kernel v0.2 fixtures + the repository-owned site style asset (2026-08-05) -----------
+# The fixture syllabi/pages/SVGs carry recorded raw SHA-256s in the plan/bundle manifests, and the CSS
+# asset's hash is pinned inside template_profiles/site_layout.course_site_standard.yml.
+examples/course_draft_fixtures/*.md text eol=lf
+examples/course_draft_fixtures/bundle/content/*.qmd text eol=lf
+examples/course_draft_fixtures/bundle/content/assets/*.svg text eol=lf
+examples/course_draft_fixtures/bundle/pages/*.qmd text eol=lf
+examples/course_draft_fixtures/bundle/content/assets/*.png binary
+template_profiles/style_assets/*.css text eol=lf
+
+# --- the live course-family presentation and its identity assets (2026-08-08) ------------------------
+# The stylesheet's hash is pinned inside template_profiles/site_layout.course_family_live.yml, and each
+# identity asset's hash is pinned inside its presentation_identity record (since 2026-12-12 the one record
+# is the synthetic template_profiles/presentation_identity.example_course.yml), so all of them are
+# byte-exact. The images are declared binary so no broader text rule can ever normalize them.
+template_profiles/identity_assets/**/*.png binary
+template_profiles/identity_assets/**/*.webp binary
+template_profiles/identity_assets/**/*.jpg binary
+template_profiles/identity_assets/**/*.svg binary
+
+# --- Assessment Draft v0.2 presentation profiles (2026-08-14, portability corrective 005) ------------
+# A resolved Assessment Draft plan binds each pinned profile's record_sha256 over its WORKING-TREE
+# bytes, so an eol-unspecified profile would give the same v0.2 selection a different plan identity
+# under a different core.autocrlf setting. These two records are new and unused by any real approval,
+# so they are pinned LF at exactly these paths BEFORE first real use. Deliberately exact-path rules:
+# the v0.1 profile records stay UNPINNED on purpose — their working-tree (CRLF) bytes are what every
+# existing plan and one real standing approval already measured, and repinning them would void those
+# recorded digests.
+template_profiles/assessment_document_anatomy.problem_set_v2.yml text eol=lf
+template_profiles/assessment_pdf_style.course_handout_standard_v2.yml text eol=lf
+
+# --- Assessment Draft v0.3 concise-directions anatomy (2026-08-14, mission 007) ----------------
+# Same reasoning as the v0.2 pins above: a resolved plan binds this record's sha256 over its
+# working-tree bytes, so it is pinned LF at exactly this path BEFORE first real use. Exact-path
+# rule on purpose; the v0.1 profile records stay deliberately unpinned.
+template_profiles/assessment_document_anatomy.problem_set_v3.yml text eol=lf
+
+# --- Assessment Draft semantic-tagged PDF appearance (2026-08-31, mission V01-003) -------------
+# Same reasoning as the v0.2 and v0.3 pins above. A resolved plan binds this record's
+# record_sha256 over its WORKING-TREE bytes, so an eol-unspecified profile would give the same
+# selection a different plan identity under a different core.autocrlf setting. The record is new
+# and NO plan, approval, or epoch binds it yet, so it is pinned LF at exactly this path BEFORE
+# first real use. Exact-path rule on purpose: no broad template_profiles rule is added, and the
+# historical profile records stay deliberately unpinned so their recorded digests stay valid.
+template_profiles/assessment_pdf_style.course_handout_standard_tagged_v1.yml text eol=lf
+
+# --- Assessment Draft tagged successor with formula alternatives (2026-09-07, mission
+# CURR-ASSESSMENT-FORMULA-ALT-HARNESS-V01-001) -------------------------------------------------
+# Same reasoning as the tagged v0.1 pin directly above. A resolved plan binds this record's
+# record_sha256 over its WORKING-TREE bytes, so an eol-unspecified profile would give the same
+# selection a different plan identity under a different core.autocrlf setting. The record is new
+# and NO plan, approval, or epoch binds it yet, so it is pinned LF at exactly this path BEFORE
+# first use. Exact-path rule on purpose: it repins nothing historical and adds no broad
+# template_profiles rule.
+template_profiles/assessment_pdf_style.course_handout_standard_tagged_v2.yml text eol=lf
+
+# --- quiet-math site-layout successor (2026-09-01, mission
+# GCS-M1.1A-V3-READ-GATEWAY-001-R10-QUIET-MATH-ADOPTION-CANDIDATE) ---------------------
+# A resolved Course Draft plan binds each pinned template profile's record_sha256 over its
+# WORKING-TREE bytes. This recovered profile is already known to be referenced through an
+# explicit plan override, so its byte identity is load-bearing. Pinning this EXACT PATH to LF
+# preserves that existing identity across core.autocrlf settings: the same record hashes the
+# same on Windows and Unix checkouts. Exact-path rule on purpose - it does NOT repin the
+# historical 0.4.0 predecessor (site_layout.course_family_sections.yml), which stays deliberately
+# unpinned so its recorded digests remain valid, and it creates no broad template_profiles rule.
+# The companion stylesheet is already covered by the existing style_assets/*.css rule above and
+# is not repeated here.
+template_profiles/site_layout.course_family_sections_quiet_math.yml text eol=lf
+# --- quiet-math STANDING successor record (2026-09-10, CURR-QUIET-MATH-DEFAULT-V01-001) ------
+# The 2026-09-10 epoch pins this record as the standing site presentation and a resolved plan
+# binds its record_sha256 over working-tree bytes, so its byte identity is load-bearing from its
+# first use. Exact-path rule, pinned before first use, as production-profiles.md section 7 asks.
+template_profiles/site_layout.course_family_sections_quiet_math_standing.yml text eol=lf
+# --- Courseware Context Gateway activation (2026-09-11, CURR-GATEWAY-ACTIVATION-V01-001) --------
+# The owner activation record pins the activated contract and check records by SHA-256 over
+# working-tree bytes, so their byte identity is load-bearing from activation on. Exact-path pins.
+contracts/integration/courseware_gateway.yml text eol=lf
+checks/integration/courseware_gateway.yml text eol=lf
+# --- Assessment Program guide planning export activation (2026-09-23,
+# CURR-ASSESSMENT-GUIDE-TIMING-INTEGRATION-ACTIVATION-V01-001) ----------------------------------
+# Matt Hester's owner activation record pins the producer contract and check records by SHA-256
+# over working-tree bytes, so their byte identity is load-bearing from activation on. Exact-path
+# pins, applied before the first hash-bound use. The activation record is already covered by the
+# decisions/** rule below; its exact-path line keeps it LF even if that rule is ever narrowed.
+contracts/assessment_production/assessment_program_guide_planning_export.yml text eol=lf
+checks/assessment_production/assessment_program_guide_planning_export.yml text eol=lf
+decisions/assessment_production/assessment_program_guide_planning_export_activation.2026-09-23.yml text eol=lf
+
+# --- Assessment Program v0.1 anatomies (2026-08-16): exit ticket + short-sitting quiz ----------
+# Same reasoning as the pins above: a resolved plan binds each record's sha256 over its
+# working-tree bytes, so both are pinned LF at exactly these paths BEFORE first real use.
+# Exact-path rules on purpose; the v0.1 profile records stay deliberately unpinned.
+template_profiles/assessment_document_anatomy.exit_ticket.yml text eol=lf
+template_profiles/assessment_document_anatomy.quiz_compact.yml text eol=lf
+# The 2026-09-12 page-flow successors (CURR-INTRO-STATS-MATERIALS-POLISH-V01-001) are pinned on
+# the same terms: a plan that names one binds its raw SHA-256, so its bytes must not vary by checkout.
+template_profiles/assessment_document_anatomy.exit_ticket_v2.yml text eol=lf
+template_profiles/assessment_document_anatomy.quiz_compact_v2.yml text eol=lf
+template_profiles/assessment_document_anatomy.problem_set_v4.yml text eol=lf
+# The compact-header appearance candidate (corrective V01-002, 2026-09-12), on the same terms.
+template_profiles/assessment_pdf_style.course_handout_compact_header_tagged_v1.yml text eol=lf
+# The formulas-and-wording successors (CURR-ASSESSMENT-FORMULAS-WORDING-V01-001, 2026-11-01): the
+# problem-set structure v0.5 and the tagged appearance v0.3, on the same terms, pinned before first use.
+template_profiles/assessment_document_anatomy.problem_set_v5.yml text eol=lf
+template_profiles/assessment_pdf_style.course_handout_standard_tagged_v3.yml text eol=lf
+# The tuned-wording successor (CURR-ASSESSMENT-WORDING-TUNE-DEFAULT-V01-001, 2026-11-02): the
+# problem-set structure v0.6, on the same terms, pinned before first use.
+template_profiles/assessment_document_anatomy.problem_set_v6.yml text eol=lf
+# The formula-row clearance successor (CURR-GUIDE-V02-ASSESSMENT-HARDEN-001, 2026-12-08): the
+# problem-set structure v0.7, on the same terms, pinned before first use.
+template_profiles/assessment_document_anatomy.problem_set_v7.yml text eol=lf
+
+# --- Assessment Program v0.1 fixtures (2026-08-16) ---------------------------------------------
+# The synthetic syllabi and sources are byte-bound by SHA-256 in test-time program plans and the
+# extracted syllabus text is digest-bound, so their bytes are pinned portable: LF for text, and
+# the generated synthetic PDF declared binary so no text rule can ever newline-convert it.
+examples/assessment_program_fixtures/*.md text eol=lf
+examples/assessment_program_fixtures/*.yml text eol=lf
+examples/assessment_program_fixtures/course_sources/*.md text eol=lf
+examples/assessment_program_fixtures/*.pdf binary
+
+# --- governed DECISION records carry digests that approvals bind (2026-08-08, corrective 002) --------
+# A resolved Course Draft plan binds the exact decision record it resolved from by SHA-256 over its
+# BYTES. Without an explicit policy, core.autocrlf materializes these records as CRLF on a Windows
+# checkout and LF elsewhere, so the same committed record hashes differently per machine and an approved
+# plan re-measures as MATERIAL DRIFT through no fault of its own. That is exactly what happened to the
+# first live-family tranche. check_fixture_line_endings cannot see this case — it discovers byte-exact
+# files by scanning TRACKED files for recorded digests, and a plan's recorded digest lives in the
+# operator's own input packet, outside the repository. So the policy is declared here explicitly.
+decisions/** text eol=lf
+
+# --- the two profile records the FROZEN packet binds by raw digest (2026-08-10) ---------------------
+# A resolved Course Draft plan records `record_sha256` over the BYTES of every profile it pinned, and the
+# frozen historical packet below binds these two. Without an explicit policy a Windows checkout
+# materializes them as CRLF, their digests change, and the frozen plan re-resolves as MATERIAL DRIFT —
+# the same portability defect the identity assets and decision records were pinned for.
+#
+# Pinned by exact path rather than by extension ON PURPOSE. Several other records in these two
+# directories currently carry CRLF in the working tree and are NOT byte-exact; a directory-wide rule
+# would rewrite their committed bytes as a side effect of fixing these two. check_fixture_line_endings
+# discovers any future byte-exact record mechanically, so nothing is lost by pinning only what is
+# actually pinned today.
+control_profiles/course_draft_baseline.yml text eol=lf
+template_profiles/site_layout.course_site_standard.yml text eol=lf
+
+# --- the two SELECTED Weekly Instructor Guide profiles (2026-08-28, V01-019A repair B) -------
+# Matt's owner epoch (decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-08-28.yml)
+# now pins each selected profile by governed PATH and RAW SHA-256, so both records are byte-exact
+# in exactly the sense check_fixture_line_endings derives: their raw digests appear inside another
+# tracked file that does not normalize before hashing. Without an explicit policy a fresh Windows
+# clone (core.autocrlf=true) materializes them as CRLF, the epoch's pins stop matching, and the
+# activation refuses from a correct commit — the same portability defect the decision records and
+# identity assets were pinned for.
+#
+# EXACT PATHS ON PURPOSE, not a directory-wide rule. template_profiles/ holds many records that
+# are NOT byte-exact and currently carry CRLF in the working tree; a broader rule would rewrite
+# their committed bytes as a side effect of pinning these two.
+template_profiles/instructor_guide.weekly_guide.yml text eol=lf
+template_profiles/instructor_guide.weekly_guide_print.yml text eol=lf
+# The 2026-08-29 owner epoch pins the active Program runbook and policy by raw SHA-256. Keep only
+# those two selected authority records byte-exact across Windows and Unix checkouts.
+runbooks/authoring/instructor_guide_program.yml text eol=lf
+controls/policy/instructor_guide_program.yml text eol=lf
+
+# --- the FROZEN pre-change Course Draft packet (2026-08-08, corrective 002) ----------------
+# The frozen resolved plan, its summary, and its approval bind each other and the syllabus copy
+# by raw SHA-256, and the regression proves they re-resolve identically forever. Pin them.
+examples/course_draft_fixtures/historical_epoch/** text eol=lf
+
+# --- Assessment Draft fixtures (2026-08-10) ---------------------------------------------
+# The figure assets are HASH-BOUND: their raw SHA-256 digests are recorded inside the source
+# fixtures, so git must never newline-convert them (the SVG included — its bytes are the identity).
+examples/assessment_draft_fixtures/*.yml text eol=lf
+examples/assessment_draft_fixtures/evidence_cases/*.yml text eol=lf
+examples/assessment_draft_fixtures/figures/** binary
+# The synthetic public course sources are BYTE-BOUND by the plans that bind them and by their own
+# manifest, so their raw bytes are the identity and must not be newline-converted either
+# (corrective 002).
+examples/assessment_draft_fixtures/course_sources/** text eol=lf
+
+# --- Instructor Guide Program v0.1 fixtures (2026-08-28, mission
+# CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-001) -------------------------------------
+# The synthetic program corpus is byte-bound AT RUN TIME by the dedicated validator
+# (every digest is computed in its isolated temp world; fixtures carry
+# PATCHED-AT-RUN-TIME literals), and the whole tree is text — pinned LF so any future
+# recorded digest stays reproducible across checkouts rather than becoming the
+# Windows-only defect this repository has repaired three times.
+examples/instructor_guide_program_fixtures/** text eol=lf
+
+# --- Studio Authoring Bridge, approved R7 source set (2026-09-12, GCS-M3A-R7-INTEGRATION-001) --------
+# The fourteen bridge files below were reviewed and approved BY EXACT BYTES (evidence/m3a-r7 in the
+# Governed Courseware Studio product: R7_CANDIDATE_MANIFEST.json, sha256 11d20dba…). Their reviewed
+# representation is mixed on purpose -- the bridge module and its job-state module carry CRLF, the
+# other twelve LF, one is a deliberately non-UTF-8 fixture -- and every one of those raw digests is
+# what the review, the checker (SAB18) and the return manifests identify. With core.autocrlf=true an
+# unspecified text attribute would normalize them on commit and re-materialize them differently on
+# checkout, silently changing the reviewed identities. These EXACT-PATH rules disable newline
+# conversion (`-text`) and remove any inherited eol directive (`!eol`) for this finite approved set,
+# so the bytes Git stores and the bytes it checks out are the bytes that were reviewed. This
+# preserves byte identity across Git storage and checkout only; it is NOT a runtime guarantee and
+# changes nothing about how the bridge or kernel read or write files. Not `-diff` (the files remain
+# diffable), and deliberately no directory or glob rule.
+checks/integration/studio_authoring_bridge.yml -text !eol
+contracts/integration/studio_authoring_bridge.yml -text !eol
+docs/studio-authoring-bridge-model.md -text !eol
+examples/studio_authoring_bridge/README.md -text !eol
+examples/studio_authoring_bridge/model_bundle.fixture.json -text !eol
+examples/studio_authoring_bridge/plan.packet.yml -text !eol
+examples/studio_authoring_bridge/sources/not-text.bin -text !eol
+examples/studio_authoring_bridge/sources/open-notes-on-intervals.md -text !eol
+examples/studio_authoring_bridge/sources/open-notes-on-variability.md -text !eol
+examples/studio_authoring_bridge/syllabus.synthetic_two_unit.md -text !eol
+scripts/_studio_authoring_bridge.py -text !eol
+scripts/_studio_authoring_state.py -text !eol
+scripts/studio_authoring_bridge.py -text !eol
+scripts/validate_studio_authoring_bridge.py -text !eol
+
+# --- Courseware Product View synthetic conformance cases (2026-09-12, GCS-PRODUCED-MATERIALS-WORKBENCH-001) --
+# The program-manifest fixtures bind their child receipts by RAW SHA-256 (receipt_sha256), so those
+# receipts are byte-exact in exactly the sense check_fixture_line_endings derives, and the expected
+# projections are compared as data a consumer must reproduce byte-for-byte from the same world. The
+# whole case tree is pinned LF; the only binary members are the tiny inert PDF previews, whose
+# recorded pdf_sha256 makes them byte-exact too, so they carry `-text !eol` (no conversion and no
+# inherited eol directive, the same form the approved bridge set uses). Scoped on purpose.
+examples/courseware_product_view/** text eol=lf
+examples/courseware_product_view/**/*.pdf -text !eol
+# The four non-fixture sources of the same candidate (contract, check, model document and reference
+# validator) were reviewed BY EXACT BYTES (Governed Courseware Studio evidence/materials-workbench-r2,
+# records/V3_CHANGES.json sha256 f1665fd6...) and are LF-only, so each is pinned by exact path to
+# `text eol=lf` (GCS-COURSEWARE-PRODUCT-VIEW-INTEGRATION-001, 2026-09-13). The rules preserve the
+# reviewed byte identities across storage and checkout on an autocrlf=true machine; they are a
+# representation policy only, not a runtime guarantee, and check_fixture_line_endings remains the
+# authority on whether a checkout is correct. Not `-diff`; exact paths, not a wider glob.
+checks/integration/courseware_product_view.yml text eol=lf
+contracts/integration/courseware_product_view.yml text eol=lf
+docs/courseware-product-view-model.md text eol=lf
+scripts/validate_courseware_product_view.py text eol=lf
+
+# --- Course offering interpretation candidate (2026-09-24, CURR-OFFERING-INTERPRETATION-RECORD-V01-001) --------
+# The synthetic records bind these three NEW inputs by raw SHA-256 (sources.syllabus.sha256 and
+# sources.schedule_calendar.sha256), so their bytes are load-bearing from first use. The two syllabi are the
+# predecessor design's synthetic inputs copied byte-identical; the schedule is the synthetic HIST 3190 record.
+# Exact paths, pinned before first use, and no directory or glob rule: the records themselves are bound by their
+# canonical (parsed) digest, not by raw bytes, and need no pin.
+examples/course_offering_interpretation_fixtures/inputs/hist-3190-seminar-syllabus.md text eol=lf
+examples/course_offering_interpretation_fixtures/inputs/data-2990-outline.md text eol=lf
+examples/course_offering_interpretation_fixtures/inputs/hist-3190-schedule.yml text eol=lf
+
+# --- Course offering interpretation corrective (2026-09-24, CURR-OFFERING-INTERPRETATION-RECORD-V01-002) -----------
+# The corrective's synthetic MATH 101 record binds these two NEW inputs by raw SHA-256, so their bytes are load-bearing
+# from first use. Exact paths, pinned before first use; the new records and cases are bound by canonical digest only.
+examples/course_offering_interpretation_fixtures/inputs/math-101-syllabus.md text eol=lf
+examples/course_offering_interpretation_fixtures/inputs/math-101-schedule.yml text eol=lf
+
+# --- Course Draft instructional labs, PROPOSED candidate (2026-09-25, CURR-COURSE-DRAFT-LAB-PRODUCTION-V01-001) ------
+# Byte-bound from first use. The lab baseline and the candidate site presentation are bound by digest into every
+# resolved lab plan; the proposal is bound by digest by the synthetic authority source and every lab plan; the
+# synthetic authority source is bound by digest once copied into a validation world; and the synthetic syllabi, lab
+# pages, notes, figures, and downloads carry raw SHA-256s in the committed plans, bundles, and authority source.
+# Exact paths, pinned before first use; no directory or glob rule. The plans, manifests, bad manifests, runnable-check
+# record, and README are bound by nothing raw and need no pin.
+control_profiles/course_draft_instructional_lab_baseline.yml text eol=lf
+template_profiles/site_layout.course_family_instructional_labs.yml text eol=lf
+decisions/authoring/course_draft_instructional_lab_v01_proposal.yml text eol=lf
+examples/course_draft_lab_fixtures/authority/synthetic_evaluation.yml text eol=lf
+examples/course_draft_lab_fixtures/syllabus.lab_led_studio.md text eol=lf
+examples/course_draft_lab_fixtures/syllabus.mixed_bayes.md text eol=lf
+examples/course_draft_lab_fixtures/lab_led/labs/unit-01.qmd text eol=lf
+examples/course_draft_lab_fixtures/lab_led/labs/unit-02.qmd text eol=lf
+examples/course_draft_lab_fixtures/lab_led/downloads/unit-01/reaction-times.csv text eol=lf
+examples/course_draft_lab_fixtures/lab_led/downloads/unit-01/summarize.R text eol=lf
+examples/course_draft_lab_fixtures/lab_led/downloads/unit-01/lab01-report.qmd text eol=lf
+examples/course_draft_lab_fixtures/lab_led/downloads/unit-02/induction-proof.tex text eol=lf
+examples/course_draft_lab_fixtures/lab_led/downloads/unit-02/sources.bib text eol=lf
+examples/course_draft_lab_fixtures/mixed/notes/unit-01.qmd text eol=lf
+examples/course_draft_lab_fixtures/mixed/notes/unit-02.qmd text eol=lf
+examples/course_draft_lab_fixtures/mixed/labs/unit-02.qmd text eol=lf
+examples/course_draft_lab_fixtures/mixed/downloads/unit-02/grid-posterior.R text eol=lf
+examples/course_draft_lab_fixtures/mixed/figures/prior-posterior.svg text eol=lf
+examples/course_draft_lab_fixtures/mixed/figures/posterior-range.svg text eol=lf
+
+# --- Course Draft instructional labs, owner activation (2026-09-26, CURR-OFFERING-LAB-INTEGRATION-ACTIVATION-V01-001) ---
+# Matt Hester's owner activation record. Every lab plan resolved under it, and every lab receipt, binds it by raw
+# SHA-256, so its bytes are load-bearing from first use. The decisions/** rule above already covers it; this
+# exact-path line keeps it LF even if that rule is ever narrowed. The lab contract and check are bound by nothing raw.
+decisions/authoring/course_draft_instructional_lab_activation.yml text eol=lf
+
+# --- The ordinary Course Draft path from a saved syllabus reading, CANDIDATE (2026-09-26, CURR-SYLLABUS-TO-PLAN-V01-001) ---
+# The starting configurations are bound by raw SHA-256 by every offering record that chooses one, by the committed
+# route cases, and by every plan that binds one; the route's synthetic syllabi by the route records and the synthetic
+# evaluation source; the route proposal by that source (decisions/** above covers it; the exact path keeps it LF if
+# that rule is ever narrowed); and the synthetic evaluation source is bound by digest once copied into a validation
+# world. Exact paths, pinned before first use; no directory or glob rule. The route records, run choices, cases, and
+# the configuration check's bad fixtures are bound by nothing raw and need no pin. A real offering's record and plan
+# are bound by digest OUTSIDE this repository (Teaching\offering-records\), which the line-ending check cannot see.
+starting_configurations/course_draft_p1_lecture_without_labs.0.1.0.yml text eol=lf
+starting_configurations/course_draft_p2_lecture_three_credit_hybrid.0.1.0.yml text eol=lf
+starting_configurations/course_draft_p3_two_credit_hybrid_studio.0.1.0.yml text eol=lf
+starting_configurations/course_draft_p4_lab_led.0.1.0.yml text eol=lf
+starting_configurations/course_draft_p5_lecture_with_companion_labs.0.1.0.yml text eol=lf
+decisions/authoring/course_draft_offering_route_v01_proposal.yml text eol=lf
+examples/course_offering_interpretation_fixtures/route/authority/synthetic_evaluation.yml text eol=lf
+examples/course_offering_interpretation_fixtures/route/inputs/syllabus.syn-4101-statistics.md text eol=lf
+examples/course_offering_interpretation_fixtures/route/inputs/syllabus.syn-4102-hybrid.md text eol=lf
+examples/course_offering_interpretation_fixtures/route/inputs/syllabus.syn-4103-studio.md text eol=lf
+
+# --- Course Draft student presentations, CANDIDATE (2026-09-29, CURR-COURSE-DRAFT-PRESENTATION-V01-001) ---
+# Each successor site presentation is bound by record_sha256 into every plan that selects it, and each new starting
+# configuration by raw SHA-256 by every saved reading that chooses it and every plan that binds it, so their bytes are
+# load-bearing from first use. Exact paths, pinned before first use; no directory or glob rule. The proof's golden
+# fixture and the proof itself are bound by nothing raw and need no pin.
+template_profiles/site_layout.course_family_offering.yml text eol=lf
+template_profiles/site_layout.course_family_reference.yml text eol=lf
+template_profiles/site_layout.course_family_instructional_labs_offering.yml text eol=lf
+template_profiles/site_layout.course_family_instructional_labs_reference.yml text eol=lf
+starting_configurations/course_draft_p1_lecture_without_labs.0.2.0.yml text eol=lf
+starting_configurations/course_draft_p2_lecture_three_credit_hybrid.0.2.0.yml text eol=lf
+starting_configurations/course_draft_p3_two_credit_hybrid_studio.0.2.0.yml text eol=lf
+starting_configurations/course_draft_p4_lab_led.0.2.0.yml text eol=lf
+starting_configurations/course_draft_p5_lecture_with_companion_labs.0.2.0.yml text eol=lf
+starting_configurations/course_draft_p1_lecture_without_labs_reference.0.1.0.yml text eol=lf
+starting_configurations/course_draft_p4_lab_led_reference.0.1.0.yml text eol=lf
+starting_configurations/course_draft_p5_lecture_with_companion_labs_reference.0.1.0.yml text eol=lf
+
+# --- Course Draft neutral v1.0 successors and standing epoch (2026-12-12, CURR-HARNESS-V1-AUDIT-FIX-001, decision D1) ---
+# The 2026-12-12 epoch pins the standing record, which names it back, and every plan resolved from it binds the epoch
+# by digest; each successor site presentation is bound by record_sha256 into every plan that selects it; each new
+# starting configuration is bound by raw SHA-256 by every saved reading that chooses it and every plan that binds it;
+# and each successor record pins its predecessor's raw SHA-256. Their bytes are load-bearing from first use. Exact
+# paths, pinned before first use; no directory or glob rule. The decisions/** rule above already covers the epoch (this
+# exact-path line keeps it LF if that rule is ever narrowed), and the existing style_assets/*.css rule covers the v2
+# stylesheet, which is not repeated here.
+template_profiles/site_layout.course_family_sections_quiet_math_standing_v2.yml text eol=lf
+template_profiles/site_layout.course_family_offering_v2.yml text eol=lf
+template_profiles/site_layout.course_family_reference_v2.yml text eol=lf
+template_profiles/site_layout.course_family_instructional_labs_offering_v2.yml text eol=lf
+template_profiles/site_layout.course_family_instructional_labs_reference_v2.yml text eol=lf
+starting_configurations/course_draft_p1_lecture_without_labs.0.3.0.yml text eol=lf
+starting_configurations/course_draft_p2_lecture_three_credit_hybrid.0.3.0.yml text eol=lf
+starting_configurations/course_draft_p3_two_credit_hybrid_studio.0.3.0.yml text eol=lf
+starting_configurations/course_draft_p4_lab_led.0.3.0.yml text eol=lf
+starting_configurations/course_draft_p5_lecture_with_companion_labs.0.3.0.yml text eol=lf
+starting_configurations/course_draft_p1_lecture_without_labs_reference.0.2.0.yml text eol=lf
+starting_configurations/course_draft_p4_lab_led_reference.0.2.0.yml text eol=lf
+starting_configurations/course_draft_p5_lecture_with_companion_labs_reference.0.2.0.yml text eol=lf
+decisions/authoring/course_draft_default_epoch.2026-12-12.yml text eol=lf
+
+# --- The synthetic course identity (2026-12-12, CURR-HARNESS-V1-AUDIT-FIX-001, decision D7b) ---------------------------
+# A plan that selects a course identity binds the record by record_sha256 over its working-tree bytes, so its bytes are
+# load-bearing from first use. Exact path, pinned LF before first use, like the successor records above. Its three
+# generated images are covered by the binary identity_assets rules near the top of this file.
+template_profiles/presentation_identity.example_course.yml text eol=lf
+
+# --- The ordinary Course Draft path from a saved syllabus reading, owner activation (2026-09-27, CURR-SYLLABUS-TO-PLAN-INTEGRATION-ACTIVATION-V01-001) ---
+# Matt Hester's owner activation of the route. Every plan that binds a saved reading and is resolved under it binds it
+# by raw SHA-256 (offering_binding.authority), so its bytes are load-bearing from first use. The decisions/** rule above
+# already covers it; this exact-path line keeps it LF even if that rule is ever narrowed.
+decisions/authoring/course_draft_offering_route_activation.yml text eol=lf
+
+# --- Weekly Instructor Guide TEACHING FORMAT, CANDIDATE (2026-09-30, CURR-WEEKLY-GUIDE-TEACHING-FORMAT-V01-001) ---
+# A second content profile and its print partner, both PROPOSED and unselected. A resolved plan binds each
+# pinned profile's record_sha256 over its working-tree bytes, and an owner epoch that ever selects them would
+# record their raw SHA-256, so they are pinned LF at exactly these paths BEFORE first use. Exact paths; no
+# directory rule, and nothing historical is repinned.
+template_profiles/instructor_guide.weekly_teaching_guide.yml text eol=lf
+template_profiles/instructor_guide.weekly_teaching_guide_print.yml text eol=lf
+
+# --- Weekly Instructor Guide TEACHING FORMAT, second edition 0.2.0 (2026-12-08, CURR-GUIDE-V02-ASSESSMENT-HARDEN-001) ---
+# Successor content and print profiles (calm layout, word budgets and caps, step tables, lettered parts, causal
+# diagrams), SELECTED by the 2026-12-09 epoch below, which records their raw SHA-256; the 0.1.0 pair is unchanged.
+template_profiles/instructor_guide.weekly_teaching_guide_v2.yml text eol=lf
+template_profiles/instructor_guide.weekly_teaching_guide_print_v2.yml text eol=lf
+
+# --- Weekly Instructor Guide owner epoch of 2026-10-02 (CURR-WEEKLY-GUIDE-TEACHING-FORMAT-V01-001, integration and activation) ---
+# Matt Hester's epoch that makes the teaching format the default. The current-default selector pins it by raw SHA-256
+# and every plan resolved under it binds that digest, so its bytes are load-bearing from first use. The decisions/** rule
+# above already covers it; this exact-path line keeps it LF even if that rule is ever narrowed.
+decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-10-02.yml text eol=lf
+
+# --- Owner epochs of 2026-12-09 (CURR-GUIDE-V02-ASSESSMENT-HARDEN-001, activation) ---
+# Matt Hester's epochs that make the teaching format's second edition (0.2.0) the weekly guide default and the
+# problem-set structure v0.7 the problem_set pairing. Each current-default selector pins its epoch by raw SHA-256, and
+# the activated 0.2.0 profiles name the weekly epoch back. The decisions/** rule above covers both; these exact-path
+# lines keep them LF even if that rule is ever narrowed.
+decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-12-09.yml text eol=lf
+decisions/assessment_production/assessment_draft_default_epoch.2026-12-09.yml text eol=lf
+
+# --- The syllabus start, v3 half, CANDIDATE (2026-10-25, CURR-STUDIO-SYLLABUS-START-V01-001) ---
+# The bridge's new synthetic syllabus, in five formats, and its three reading carriers take the same form as the bridge's
+# exact-byte set above (`-text !eol`: no newline conversion and no inherited eol directive), so the bytes Git stores and
+# checks out are the bytes the cases convert and the Studio's packet reproduces. The two synthetic PDFs carry no NUL
+# byte, so without `-text` Git would take them for text and core.autocrlf would rewrite their line feeds on checkout and
+# break their cross-reference offsets. The third edition's records bind the syllabus originals, their converted text
+# and the reading consent by raw SHA-256 (sources.syllabus.sha256, sources.syllabus.conversion, reading.consent), so
+# those five inputs are byte-exact from first use: the converted text of the Word file and the consent are pinned LF,
+# and the converted text of the PDF keeps the CRLF its converter wrote. Exact paths, pinned before first use; no
+# directory or glob rule. The records, run choices and cases are bound by canonical digest or by nothing raw.
+examples/studio_authoring_bridge/reading.carrier.fixture.json -text !eol
+examples/studio_authoring_bridge/reading.carrier.invalid.fixture.json -text !eol
+examples/studio_authoring_bridge/reading.carrier.question.fixture.json -text !eol
+examples/studio_authoring_bridge/syllabus.synthetic_reading.docx -text !eol
+examples/studio_authoring_bridge/syllabus.synthetic_reading.md -text !eol
+examples/studio_authoring_bridge/syllabus.synthetic_reading.pdf -text !eol
+examples/studio_authoring_bridge/syllabus.synthetic_reading.tex -text !eol
+examples/studio_authoring_bridge/syllabus.synthetic_reading.txt -text !eol
+examples/course_offering_interpretation_fixtures/third_edition/inputs/syllabus.syn-4301.docx -text !eol
+examples/course_offering_interpretation_fixtures/third_edition/inputs/syllabus.syn-4301.converted.txt text eol=lf
+examples/course_offering_interpretation_fixtures/third_edition/inputs/reading-consent.syn-4301.yml text eol=lf
+examples/course_offering_interpretation_fixtures/third_edition/inputs/syllabus.syn-4302.pdf -text !eol
+examples/course_offering_interpretation_fixtures/third_edition/inputs/syllabus.syn-4302.converted.txt -text !eol
+# CURR-STUDIO-THREE-STEPS-V01-001 (2026-10-28): the PDF stand-ins' synthetic fixtures. The bridge's two PDFs (built byte
+# by byte with a ToUnicode map, and holding no NUL byte, so Git would otherwise read them as text) are converted byte
+# for byte, and the offering record binds its PDF original and that PDF's converted text (which keeps the CRLF its
+# converter wrote, with the stand-ins applied) by raw SHA-256, so all four are byte-exact from first use. Exact paths,
+# pinned before first use; no directory or glob rule. The record and the cases are bound by canonical digest or by
+# nothing raw.
+examples/studio_authoring_bridge/syllabus.stand_ins.pdf -text !eol
+examples/studio_authoring_bridge/syllabus.stand_ins_refused.pdf -text !eol
+examples/course_offering_interpretation_fixtures/pdf_stand_ins/inputs/syllabus.syn-4303.pdf -text !eol
+examples/course_offering_interpretation_fixtures/pdf_stand_ins/inputs/syllabus.syn-4303.converted.txt -text !eol
+
+# --- The technical review of a change, CANDIDATE (2026-11-13, CURR-TECHNICAL-REVIEW-V01-001) ------------------------
+# Every file of its synthetic fixtures is text, and most are byte-exact from first use: the two bundle records and the
+# two digest lists bind the set files by raw SHA-256, the briefs bind the earlier findings file, and the good return's
+# manifest binds the other return files. One directory rule, because the family holds no binary file (the binary case
+# of the proof is built in its own temporary world) and every file in it should check out as LF everywhere.
+examples/technical_review_fixtures/** text eol=lf
+
+# --- The template of the reviewer's mission file (2026-11-16, CURR-TECHNICAL-REVIEW-V02-001, addendum 1) ------------
+# The build reads this template with its line endings made LF, so a kit's mission file and the digest KIT.yml records
+# are the same from any checkout. The committed cases, though, edit a case world's copy of it by its text, on LF line
+# breaks, and with no rule here a fresh Windows clone (core.autocrlf=true) wrote it with CRLF, so two cases failed
+# from a correct commit. The case harness now writes that copy as the build reads it, and this exact-path line gives
+# the template the same bytes in every checkout. Exact path; no directory or glob rule over scripts/.
+scripts/technical_review_mission_template.md text eol=lf
+
+# --- The synthetic Introductory Quantitative Biology exemplar (2026-12-02, packet GCS-REL-X2) ------------------------
+# The saved reading binds syllabus.md by raw SHA-256; the plan request binds the reading by raw SHA-256; each unfilled
+# approval template binds its summary by raw SHA-256; the Assessment Draft plan binds syllabus.md and its figure by
+# raw SHA-256. So these files are byte-exact from first use and must check out as LF everywhere. Extension-scoped to
+# this exemplar folder only, so a PDF or image added here later is never swept into text normalization.
+examples/exemplars/intro-biology/**/*.md text eol=lf
+examples/exemplars/intro-biology/**/*.yml text eol=lf
+examples/exemplars/intro-biology/**/*.tex text eol=lf
+examples/exemplars/intro-biology/**/*.svg text eol=lf
+
+# --- The X2 exemplar's lesson pages (2026-12-02, packet GCS-REL-X-PRODUCE) -----------------------------------------
+# The Course Draft bundle manifest binds each lesson page by raw SHA-256, and production stages those exact bytes, so
+# the pages must check out as LF everywhere. The rules above already cover this folder's .yml and .svg files.
+examples/exemplars/intro-biology/**/*.qmd text eol=lf
+
+# --- The exemplars' rendered previews and problem-set PDF (2026-12-03, release packet GCS-REL-H4) ------------------
+# Copied byte for byte from the produced drafts: each Course Draft's rendered _site/ (its pages, figures, data files,
+# the pinned site stylesheet and Quarto's bundled libraries) and the Assessment Draft's key-free PDF. Several of these
+# files equal bundle files whose raw SHA-256 a manifest records, so every checkout must hold the produced bytes.
+# `-text` turns off line-ending conversion in both directions; `!eol` clears the `eol=lf` the intro-biology rules above
+# give its .svg files, so no copied file is pinned as text and binary at once.
+examples/exemplars/*/preview/** -text !eol
+examples/exemplars/intro-biology/assessment-draft/problem-set-units-1-3.pdf -text !eol
+
+# --- The synthetic exemplars 3 and 4 (2026-12-12, mission CURR-HARNESS-V1-EXEMPLARS-3-4-001) ----------------------
+# Introductory Data Science (SYN-DATA-2100) and Quantitative Environmental Modeling (SYN-ENVS-2200). As in the
+# intro-biology exemplar, each saved reading binds syllabus.md by raw SHA-256, each plan binds its inputs (the reading,
+# the bundle pages, the schedule and instructor input, the Unit 3 page) by raw SHA-256, and each bundle manifest binds
+# its pages, figures and data files by raw SHA-256, so these text files are byte-exact and must check out as LF
+# everywhere. Extension-scoped to the two folders; their rendered previews are covered by the `preview/**` rule above,
+# which comes earlier, so each preview rule is restated here to win over these extension rules. The key-free problem-set
+# PDF and the clean teacher PDF are copied byte for byte from the produced drafts.
+examples/exemplars/intro-data-science/**/*.md text eol=lf
+examples/exemplars/intro-data-science/**/*.yml text eol=lf
+examples/exemplars/intro-data-science/**/*.qmd text eol=lf
+examples/exemplars/intro-data-science/**/*.svg text eol=lf
+examples/exemplars/intro-data-science/**/*.csv text eol=lf
+examples/exemplars/intro-data-science/**/*.pdf -text !eol
+examples/exemplars/intro-data-science/preview/** -text !eol
+examples/exemplars/environmental-modeling/**/*.md text eol=lf
+examples/exemplars/environmental-modeling/**/*.yml text eol=lf
+examples/exemplars/environmental-modeling/**/*.qmd text eol=lf
+examples/exemplars/environmental-modeling/**/*.svg text eol=lf
+examples/exemplars/environmental-modeling/**/*.pdf -text !eol
+examples/exemplars/environmental-modeling/preview/** -text !eol
+
+# --- The synthetic Introductory Physics I: Mechanics exemplar (2026-12-14) ------------------------------------------
+# It replaces the X1 exemplar of 2026-12-02, whose exact-path pins were removed with its files. As in the exemplars
+# above, the reading, the plans, the approvals and the bundle manifest bind files here by raw SHA-256, so these text
+# files are byte-exact and must check out as LF everywhere. Extension-scoped to this folder; the preview rule is
+# restated here to win over these extension rules. The two PDFs are byte copies of the produced drafts.
+examples/exemplars/intro-mechanics/**/*.md text eol=lf
+examples/exemplars/intro-mechanics/**/*.yml text eol=lf
+examples/exemplars/intro-mechanics/**/*.qmd text eol=lf
+examples/exemplars/intro-mechanics/**/*.svg text eol=lf
+examples/exemplars/intro-mechanics/**/*.csv text eol=lf
+examples/exemplars/intro-mechanics/**/*.pdf -text !eol
+examples/exemplars/intro-mechanics/preview/** -text !eol
+
+# --- The synthetic General Chemistry I exemplar (2026-12-14) -------------------------------------------------------
+# As in the exemplars above, the reading, the plans, the approvals and the bundle manifest bind files here by raw
+# SHA-256, so these text files are byte-exact and must check out as LF everywhere. Extension-scoped to this folder; the
+# preview rule is restated here to win over these extension rules. The two PDFs are byte copies of the produced drafts.
+examples/exemplars/general-chemistry/**/*.md text eol=lf
+examples/exemplars/general-chemistry/**/*.yml text eol=lf
+examples/exemplars/general-chemistry/**/*.qmd text eol=lf
+examples/exemplars/general-chemistry/**/*.svg text eol=lf
+examples/exemplars/general-chemistry/**/*.pdf -text !eol
+examples/exemplars/general-chemistry/preview/** -text !eol

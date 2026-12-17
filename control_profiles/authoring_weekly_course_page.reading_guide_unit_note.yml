@@ -1,0 +1,181 @@
+# v3 canonical control profile — the READING-GUIDE UNIT NOTE family.
+#
+# RENAMED 2026-07-30 from `..._derivation_note`, on the owner's ratified decision
+# `derivation_family_is_misnamed` (option A). The old name asserted a discipline; the published
+# corpus shows the family is a house style. Its best-fitting PUBLISHED member is nonparametrics, a
+# statistics course. Nothing but the id, filename and title changed.
+#
+# WHY THIS EXISTS. Without it, "the default weekly page" would silently mean "the mature statistics weekly
+# page", and this family would be measured against a standard that was never designed for it. v2
+# avoided that by binding its visual-intensive standard to statistics course-family stems and leaving other
+# disciplines on the generic standard; this profile is that same separation, made visible as a profile
+# composition instead of living inside a checker's stem list.
+#
+# WHAT IT CHANGES. Three things, and nothing else:
+#   1. a different anatomy profile — this family has its own ten-beat spine, already homed in v3;
+#   2. a lower instructional-extent expectation, matching what derivation units actually run;
+#   3. an explicit statement that the statistics visual-argument standard does NOT bind, with its reason.
+# It does not pin control:statistics_visual_argument_standard, and it may not: a child may add or tighten,
+# never remove, so the stats standard is simply absent here rather than weakened.
+#
+# A FINDING WORTH RECORDING. This family is not visually thin. Observed counted visuals are 4-5 per
+# unit, all resolving to real files — it MEETS a visual standard that never applied to it. Family binding
+# predicts what may be DEMANDED, not what a course actually does, and this profile is careful not to read a
+# missing demand as a missing property.
+id: control_profile:authoring_weekly_course_page_reading_guide_unit_note
+kind: control_profile
+version: 0.1.0
+title: Reading-guide unit note (course family)
+owner: authoring
+profile_kind: child
+lifecycle: active
+# --- SUPERSEDED IDENTITIES (added 2026-07-31) ---------------------------------------------------------
+# A RENAME IS A BREAKING CHANGE TO HISTORY, and the previous tranche discovered that the hard way. Retiring
+# this record's former id made every durable record that pinned it unreadable: polish_supersession classified
+# a real historical operation `unsupported` — correctly, and for the reason its own code gives, that "a pin
+# naming a record that no longer exists also breaks the CURRENT resolution ... what changed cannot be shown,
+# so the earlier operation cannot be honestly described." Three reinspection cases had to be skipped.
+#
+# The fix is not to rewrite `_state/` to match the new name. That would make history read as though the
+# rename never happened, which is the one thing the supersession layer exists to prevent. It is to keep the
+# retired id RESOLVABLE as a superseded alias, so:
+#   * historical receipts, decisions and migration evidence stay readable;
+#   * the supersession delta can report an identity_change instead of an unreadable pin;
+#   * the retired id is REFUSED for new selection (polish_resolver._pin), so nothing new binds to it;
+#   * there are never two ACTIVE identities — the alias carries lifecycle `superseded`, not `active`.
+superseded_ids:
+  - id: control_profile:authoring_weekly_course_page_derivation_note
+    superseded_on: "2026-07-30"
+    superseded_by_decision: derivation_family_is_misnamed
+    decision_record: decisions/authoring/weekly_course_profile_ratification.yml
+    reason: >
+      The retired name asserted a discipline the published corpus contradicts: this family's best-fitting
+      published member is nonparametrics, a STATISTICS course. Only the identity changed - no role, label,
+      anchor, applicability, posture or threshold moved with it.
+    selectable_for_new_work: false
+provenance:
+  v2_source: >
+    curriculum-agent-v2/templates/authoring/page_standards/page_standard.yml (the family-AGNOSTIC generic
+    standard, family: math_derivation) — the branch a non-statistics course stayed on when the Patch-51
+    stats escalation did not bind.
+  disposition: port_with_rewrite
+  artifact_evidence: migration/v2-course-quality-model.2026-07-29.yml
+summary: >
+  The derivation/mathematical-methods adaptation of the weekly page default. It selects the derivation
+  family's own page anatomy, sets the extent expectation from that family's observed practice, and records
+  explicitly that the statistics visual-argument standard does not bind — so the non-binding is a visible
+  profile fact rather than an invisible absence.
+inherits:
+  - control_profile:authoring_weekly_course_page
+# A child must make its own selection rather than existing purely as a settings override — otherwise a
+# profile could shape what a run is measured against while naming no control it answers to. This child
+# re-affirms the multiple-representations control under a FAMILY-SCOPED role, which is a tightening rather
+# than a restatement: it records that a derivation unit is held to visual-reasoning expectations even though
+# the statistics visual-argument standard does not bind it. That distinction is the whole point of this
+# profile, and the corpus supports it — the family carries 4-5 resolving figures per unit.
+selected_controls:
+  - ref: control:multiple_representations_visual_reasoning@0.1.0
+    required: true
+    invariant: false
+    profile_role: >
+      reading-guide-family visual-reasoning expectation, standing in place of the statistics visual-argument
+      standard that does not bind this family
+    applies_to: public_weekly_page
+    reason_selected: >
+      A unit in this family still owes the reader a picture of the object being transformed — a region of
+      convergence, a pole diagram, a decay comparison — and the produced family supplies one 4-5 times per
+      unit with an adjacent notice callout. Selecting this control here makes that obligation explicit for a
+      family the stats standard never reached, so "the stats standard does not apply" cannot be read as "no
+      visual expectation applies".
+    trace_required: true
+resolution_rules:
+  cannot_remove_invariants: true
+  cannot_lower_human_reserved: true
+  cannot_weaken_boundary: true
+  profile_settings_do_not_override_controls: true
+  versions_must_be_pinned: true
+
+settings:
+  page_anatomy:
+    anatomy_profile: template_profile:course_family_page_anatomy_reading_guide_unit_note
+    posture: structural
+    evidence: >
+      This family's own spine (learning goals / the idea / worked example / convention trap /
+      check your understanding / convention and verification audit / reading guide / accessibility notes /
+      assessment / looking ahead), already homed in v3 from a completed read-only analysis of its 15 units.
+      Verified in this tranche: the shared observer binds 10/10 of its roles on a real unit with zero
+      unmatched headings, and role-sequence agreement across the 15 units is 0.93 — the single divergent unit
+      being week 01, whose only missing beat is the convention warning, which is exactly the
+      `orientation_unit` permitted exception that profile already documents.
+    note: >
+      This is a REUSE of an existing profile, not a new one. A second derivation course would either select
+      the same profile or declare its own family profile; it would not bend this setting.
+
+  instructional_extent:
+    minimum_prose_words: 1900
+    target_prose_words: [1900, 2900]
+    posture: advisory
+    evidence: >
+      RELAXES the parent's 2400 — permitted because extent is advisory in both profiles, so this changes what
+      is REPORTED and nothing that is enforced. Observed reading-guide-family prose extent is 1932-2821. A
+      derivation unit carries a large share of its instruction in displayed mathematics, which a prose-word
+      measure does not see, so holding it to a prose floor set from stats courses would report thinness that
+      is not there.
+    posture_note: >
+      Because this setting is advisory in the parent, lowering it weakens no enforcement. A child may never
+      relax a `structural` setting, and none is relaxed here.
+
+  # As with the stats child: this profile sets visual COUNTS (advisory) and does not touch the parent's
+  # structural `visual_evidence` group. A unit's declared visual must still be observed in the
+  # artifact, and its unrendered plotting source must still be reported.
+  visual_frequency:
+    expectation: recommended
+    minimum_counted_visuals: 3
+    target_counted_visuals: [3, 6]
+    statistics_visual_argument_standard_binds: false
+    posture: advisory
+    non_binding_reason: >
+      The statistics visual-argument standard binds by course_family stem (statistic / probability /
+      inference / data_science / biostat / regression / bayes / stochastic). A reading-guide or transform-methods
+      course matches none of them, so the standard does not apply. That is recorded here as an explicit
+      profile fact with its reason, rather than being left as a silent gap — the same repair the previous
+      tranche made when it stopped an undeclared course_family from reading as a considered non-applicability.
+    evidence: >
+      v2's course_family_binding stems. The floors here come from the family's OWN observed practice (4-5
+      counted visuals per unit, all resolving) and from v2's `derivation_heavy` page-profile floor of 3 —
+      which the family comfortably exceeds.
+
+  worked_example_cadence:
+    expected_instances: 1
+    transfer_example_expected: false
+    posture: advisory
+    posture_reasoning: >
+      The parent's STRUCTURAL `worked_examples` group (presence) is inherited unchanged. Only the advisory
+      CADENCE is lowered, because one worked derivation per unit is this family's design rather than a
+      shortfall.
+    evidence: >
+      14/15 units in this family carry exactly one fully worked derivation, titled "Worked example - <topic>" and
+      matched by governed label prefix so the per-unit topic suffix is never a difference. The orientation
+      unit carries the same anchor on a differently-titled section. There is no transfer-example convention
+      in this family; the equivalent move is the convention trap, which the anatomy profile carries as its own
+      role.
+
+  interpretation:
+    required_near_visual: true
+    maximum_carrier_distance_lines: 8
+    minimum_carrier_words: 20
+    posture: advisory
+    evidence: >
+      Inherited value, restated for legibility. The family carries a notice callout after each figure;
+      observed carriers on the sampled unit are present for 4/4 visuals with none absent.
+
+trace_obligations:
+  profile_id_must_appear_in_selected_set: true
+  selected_controls_must_appear_in_run_report: true
+  settings_must_appear_in_observed_evidence_records: true
+
+limitations: >
+  A family adaptation of authoring expectations. It grants no authorization and certifies nothing. It selects
+  no additional control and removes none: the statistics visual-argument standard is absent because it does
+  not bind this family, not because this profile weakened it. Mathematical correctness, accessibility
+  conformance, source rights, and release readiness remain human-reserved.

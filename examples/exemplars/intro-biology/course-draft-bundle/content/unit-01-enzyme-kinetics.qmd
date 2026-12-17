@@ -1,0 +1,288 @@
+# Unit 1 — Cellular energetics and enzyme kinetics
+
+::: {.callout-note}
+**About these notes.** This is a synthetic example course, built to show how a course site is put together. An AI model (Claude) wrote these notes, and the instructor reviews them for correctness. The enzymes and measurements in the examples are invented for teaching; a value is a real measured one only where the text says it is a standard value.
+:::
+
+## Where this unit starts
+
+A living cell runs thousands of chemical reactions at the same time, and almost every one of them is sped up by an enzyme. Measure how fast one of those reactions goes while you add more and more of its starting material, and you will see a shape that turns up again and again in biology: the rate climbs quickly at first, then bends, then levels off. Past a certain point, doubling the starting material no longer doubles the output.
+
+This unit is about that curve and about the energy that makes it possible. We start with where cells get the energy to drive reactions that would not run on their own. Then we look at what an enzyme does to a reaction, and what it cannot do. Finally we read the saturation curve itself: what its two numbers mean, how to read them off a graph, how to use them to predict a rate, and how drugs and poisons that block enzymes change the curve's shape.
+
+### Why rates that level off matter
+
+Saturation is not a laboratory curiosity. It explains why the liver clears alcohol at a nearly constant rate once blood alcohol is above a low level: the main enzyme that breaks ethanol down is close to saturated, so more ethanol in the blood does not make it work faster. The same curve shape describes how the effect of many drugs levels off as the dose rises, which is why doubling a dose often buys far less than double the benefit. It also explains how a cell can control a pathway by making more or less of one enzyme. If you can read a saturation curve, you can predict where adding more substrate helps and where it is wasted, and that habit of reading a graph for where it is steep and where it is flat carries through the whole course.
+
+## What you will be able to do
+
+By the end of this unit you should be able to:
+
+- explain, with free-energy changes, how ATP hydrolysis lets a cell carry out a reaction that is unfavorable on its own;
+- describe what an enzyme changes about a reaction (its activation energy) and what it leaves alone (its overall free-energy change);
+- read the maximum rate $V_{\max}$ and the half-saturation constant $K_m$ from a saturation curve, and use the Michaelis-Menten equation to predict a rate;
+- tell a competitive inhibitor from a noncompetitive one by how each changes the curve.
+
+## Words worth owning
+
+| Term | What it means in this unit |
+|------|----------------------------|
+| Free-energy change, $\Delta G$ | The energy a reaction releases or requires, in kilojoules per mole (kJ/mol) |
+| Exergonic | A reaction with negative $\Delta G$: it can proceed without an energy input |
+| Endergonic | A reaction with positive $\Delta G$: it needs energy from somewhere else |
+| Energy coupling | Driving an endergonic reaction with an exergonic one through a shared step |
+| Activation energy, $E_a$ | The energy barrier reactants must get over before they can become products |
+| Enzyme | A protein (occasionally an RNA) that speeds a reaction by lowering its activation energy |
+| Substrate | The molecule an enzyme acts on; its concentration is written $S$ (many books write $[S]$) |
+| Active site | The pocket on the enzyme where the substrate binds and reacts |
+| Initial rate, $v$ | The reaction rate measured early, before much substrate is used up |
+| $V_{\max}$ | The rate the enzyme approaches when it is saturated with substrate |
+| $K_m$ | The substrate concentration at which the rate is half of $V_{\max}$ |
+| Inhibitor | A molecule that binds an enzyme and slows the reaction it catalyzes |
+
+## Energy in cells
+
+### Free energy tells you which way a reaction can go
+
+Every chemical reaction has a free-energy change, $\Delta G$, measured in kilojoules per mole. When $\Delta G$ is negative the reaction is **exergonic**: the products hold less free energy than the reactants, and the reaction can run on its own. When $\Delta G$ is positive the reaction is **endergonic**: it cannot run forward on its own, because it would have to end up with more free energy than it started with.
+
+"Can run on its own" is a statement about direction, not speed. A sugar cube in air is exergonic to burn, yet it sits on the table for years. Whether a reaction is favorable and how fast it goes are separate questions, and this unit deals with both: free energy decides the first, activation energy and enzymes decide the second.
+
+Biochemistry tables list a standard value, written $\Delta G^{\circ\prime}$, measured under fixed conditions (one molar concentrations, pH 7). The actual $\Delta G$ inside a cell depends on the real concentrations of reactants and products, so it can differ a good deal from the table value. For the comparisons in this unit the standard values are enough.
+
+### ATP couples an uphill reaction to a downhill one
+
+Many of the reactions a cell needs are endergonic. A standard example is building the amino acid glutamine from glutamate and ammonia, with $\Delta G^{\circ\prime} \approx +14.2$ kJ/mol. On its own this reaction runs backward, not forward.
+
+Cells solve the problem by **coupling** it to a strongly exergonic reaction, the hydrolysis of ATP:
+
+$$
+\text{ATP} + \text{H}_2\text{O} \rightarrow \text{ADP} + \text{P}_i, \qquad \Delta G^{\circ\prime} \approx -30.5 \text{ kJ/mol}.
+$$
+
+Under the conditions inside a typical cell this value is closer to $-50$ kJ/mol, because the cell keeps ATP concentrated and ADP and phosphate dilute.
+
+The coupling is chemical, not a loose sharing of energy. The enzyme that makes glutamine first transfers a phosphate group from ATP onto glutamate, making a high-energy phosphorylated intermediate. Ammonia then displaces the phosphate to form glutamine. Because the two reactions share that intermediate, they behave as one overall reaction, and their free-energy changes add:
+
+$$
+\Delta G^{\circ\prime}_{\text{coupled}} = (+14.2) + (-30.5) = -16.3 \text{ kJ/mol}.
+$$
+
+The coupled process is exergonic, so it can run forward.
+
+![Free-energy changes for an unfavorable reaction, ATP hydrolysis, and the two coupled](../assets/figures/unit-01/atp-coupling.svg){fig-alt="Bar chart of standard free-energy change: making glutamine is +14.2 kJ per mol, ATP hydrolysis is -30.5, and the coupled reaction is -16.3, below zero."}
+
+Read the bar chart from left to right. The first bar sits above zero: on its own, glutamine synthesis is uphill. The second bar sits far below zero. The third bar is the sum of the first two, and it lands below zero, so the overall process is downhill. The same bookkeeping explains muscle contraction, active transport across membranes and the building of every large molecule in the cell.
+
+One caution keeps this honest. Free energies add only when the reactions are actually linked through a shared intermediate. ATP being hydrolyzed somewhere else in the cell does nothing for glutamine synthesis. The enzyme is what links them.
+
+### Activation energy and what an enzyme changes
+
+Even an exergonic reaction must pass through a high-energy, unstable arrangement of atoms, the **transition state**, on its way from reactants to products. The energy needed to reach it is the **activation energy**, $E_a$. The higher the barrier, the smaller the fraction of molecules with enough energy to get over it at any moment, and the slower the reaction.
+
+An enzyme binds its substrate in the active site and holds it in a way that stabilizes the transition state. That lowers the barrier. It does not change the energy of the reactants or of the products, so it does not change $\Delta G$.
+
+![Energy profile of a reaction with and without an enzyme](../assets/figures/unit-01/activation-energy.svg){fig-alt="Free energy against reaction progress: the uncatalyzed path climbs a tall peak, the catalyzed path a much lower one; both start at the same reactant level and end at the same product level."}
+
+The figure shows both paths. They start at the same level and end at the same level, so $\Delta G$ is the same with or without the enzyme. Only the height of the hump changes.
+
+How much does a lower barrier matter? A lot, because the rate depends exponentially on the barrier. For two barriers that differ by $\Delta E_a$, the ratio of rates at the same temperature is about
+
+$$
+\frac{\text{rate with the lower barrier}}{\text{rate with the higher barrier}} = e^{\Delta E_a / (RT)},
+$$
+
+where $R = 8.314$ J/(mol·K) is the gas constant and $T$ is the temperature in kelvin. At body temperature, $T = 310$ K, lowering the barrier by just 10 kJ/mol gives $e^{10{,}000/(8.314 \times 310)} = e^{3.88} \approx 48$, close to a fifty-fold speed-up. Real enzymes lower barriers by much more than that, and many speed their reactions by factors of a million or more.
+
+Because the enzyme lowers the barrier for the forward and the reverse reaction alike, it speeds up both directions equally. It helps a reaction reach equilibrium sooner. It does not move the equilibrium.
+
+## The Michaelis-Menten saturation curve
+
+### Why the rate levels off
+
+Picture a fixed amount of enzyme in a test tube, and suppose you measure the initial rate of the reaction at several substrate concentrations. Each enzyme molecule can work on only one substrate molecule at a time.
+
+At low substrate concentration most active sites are empty at any moment. An enzyme molecule spends most of its time waiting for a substrate to arrive, so adding substrate cuts the waiting and the rate rises almost in proportion.
+
+At high substrate concentration nearly every active site is occupied. The enzyme molecules are already working as fast as they can, and the rate is limited by how quickly each one converts its substrate and releases the product. Adding more substrate cannot make them work faster. The enzyme is **saturated**.
+
+A grocery store with a fixed number of open checkout lanes behaves the same way. With few shoppers, the number checked out per hour rises with the number of shoppers. Once every lane has a line, more shoppers only make the lines longer.
+
+### The equation and its two numbers
+
+Leonor Michaelis and Maud Menten described this behavior in 1913 with an equation that still anchors enzyme kinetics:
+
+$$
+v = \frac{V_{\max}\, S}{K_m + S}.
+$$
+
+Here $v$ is the initial rate, measured early before product builds up, and $S$ is the substrate concentration. The equation has two numbers that describe the enzyme.
+
+**$V_{\max}$, the maximum rate**, is the rate the reaction approaches when the enzyme is saturated. It is proportional to the amount of enzyme present: twice as much enzyme gives twice the $V_{\max}$. Written out, $V_{\max} = k_{\text{cat}} \times (\text{total enzyme})$, where $k_{\text{cat}}$, the turnover number, counts how many substrate molecules one enzyme molecule converts per second when it is saturated.
+
+**$K_m$, the half-saturation constant**, is the substrate concentration at which the rate is exactly half of $V_{\max}$. You can check this by putting $S = K_m$ into the equation:
+
+$$
+v = \frac{V_{\max}\, K_m}{K_m + K_m} = \frac{V_{\max}}{2}.
+$$
+
+A smaller $K_m$ means the enzyme reaches half its top speed at a lower substrate concentration. Books often describe a small $K_m$ as high affinity for the substrate. That is a fair rough reading for many enzymes, but $K_m$ is defined by the rate curve, not by binding alone.
+
+Dividing both sides by $V_{\max}$ gives the fraction of top speed at any substrate concentration, $v/V_{\max} = S/(K_m + S)$. A short table shows how slowly that fraction approaches one:
+
+| Substrate concentration | Fraction of $V_{\max}$ |
+|-------------------------|------------------------|
+| $S = K_m$ | $1/2$ |
+| $S = 3K_m$ | $3/4$ |
+| $S = 9K_m$ | $9/10$ |
+| $S = 99K_m$ | $99/100$ |
+
+Going from half speed to 90 percent of top speed takes nine times as much substrate. The curve never quite reaches $V_{\max}$; it only gets closer.
+
+Two limits are worth seeing in the equation. When $S$ is much smaller than $K_m$, the denominator is close to $K_m$ and $v \approx (V_{\max}/K_m)\, S$: the curve starts out as a nearly straight line through the origin. When $S$ is much larger than $K_m$, the denominator is close to $S$ and $v \approx V_{\max}$: the curve is nearly flat.
+
+The equation rests on assumptions you should know about. The rates are initial rates. The enzyme is much scarcer than its substrate. The amount of enzyme bound to substrate stays steady while the rate is measured. When those hold, the equation describes a great many enzymes well.
+
+### Reading $K_m$ and $V_{\max}$ from a graph
+
+Given a saturation curve, you can read both numbers in four steps.
+
+1. Find the level the curve approaches at high substrate. That level is $V_{\max}$.
+2. Halve it.
+3. From the half value on the rate axis, go across to the curve.
+4. From that point, drop straight down to the substrate axis. The value there is $K_m$.
+
+![Michaelis-Menten saturation curve for a hypothetical enzyme](../assets/figures/unit-01/saturation-curve.svg){fig-alt="Initial rate against substrate concentration: the curve rises steeply, then levels off toward a dashed line at 120; a dashed line at 60 meets the curve where a dotted drop line marks 2.5 mM."}
+
+For the hypothetical enzyme in the figure, the curve levels off toward 120 µmol/min, half of that is 60 µmol/min, and the curve reaches 60 at a substrate concentration of 2.5 mM. So $V_{\max} = 120$ µmol/min and $K_m = 2.5$ mM.
+
+A practical caution: if the measurements stop before the curve has leveled off, the highest measured rate is below the true $V_{\max}$. Halving a value that is too low gives a half-rate that is too low, and the $K_m$ you read will be too small. In research the equation is fitted to all the measurements at once; in this course, reading the graph carefully is enough.
+
+## How inhibitors shift the curve
+
+### Competitive inhibitors compete for the active site
+
+A **competitive inhibitor** resembles the substrate closely enough to bind in the active site, but the enzyme cannot convert it. While the inhibitor occupies the site, substrate cannot bind. Substrate and inhibitor compete for the same place, so the outcome depends on their relative concentrations.
+
+That competition has a clear signature on the saturation curve. With the inhibitor present, more substrate is needed to reach any given rate, so the curve rises more slowly and the substrate concentration at half speed moves to the right: the **apparent $K_m$ increases**. At very high substrate concentration, though, substrate molecules vastly outnumber inhibitor molecules and win nearly every active site, so the enzyme still reaches the same top speed: **$V_{\max}$ is unchanged**.
+
+The size of the shift depends on how much inhibitor is present and how tightly it binds. Writing $I$ for the inhibitor concentration and $K_I$ for its dissociation constant (the inhibitor concentration that occupies half the enzyme when no substrate is present),
+
+$$
+K_m^{\text{apparent}} = K_m \left(1 + \frac{I}{K_I}\right).
+$$
+
+![A competitive inhibitor shifts the saturation curve to the right](../assets/figures/unit-01/competitive-inhibition.svg){fig-alt="Two saturation curves approach the same maximum rate, 120. Without inhibitor, half the maximum is reached at 2.5 mM; with a competitive inhibitor, at 6.25 mM. The curves converge at high substrate."}
+
+In the figure the inhibitor multiplies $K_m$ by 2.5, from 2.5 mM to 6.25 mM. Both curves head toward the same plateau of 120 µmol/min.
+
+Competitive inhibition is common in medicine and in the laboratory. Malonate, which resembles succinate, is a classic competitive inhibitor of the enzyme succinate dehydrogenase. The statin drugs used to lower blood cholesterol are competitive inhibitors of HMG-CoA reductase, an enzyme on the pathway that makes cholesterol.
+
+### Noncompetitive inhibitors act away from the active site
+
+A **noncompetitive inhibitor** binds the enzyme at a different site. In the simplest case, called pure noncompetitive inhibition, the enzyme can still bind its substrate with the inhibitor attached, but it cannot convert it. Every enzyme molecule with inhibitor bound is effectively out of service.
+
+Taking enzyme molecules out of service lowers the top speed: the **apparent $V_{\max}$ decreases**. The enzyme molecules that remain free behave exactly as before, so they still reach half of their own top speed at the same substrate concentration: **$K_m$ is unchanged**. Adding more substrate cannot help, because substrate does not compete with an inhibitor that sits somewhere else:
+
+$$
+V_{\max}^{\text{apparent}} = \frac{V_{\max}}{1 + I/K_I}.
+$$
+
+![A noncompetitive inhibitor lowers the plateau without moving the half-saturation point](../assets/figures/unit-01/noncompetitive-inhibition.svg){fig-alt="Two saturation curves: without inhibitor the plateau is 120, with a noncompetitive inhibitor it is 60. Each reaches half of its own plateau at the same 2.5 mM, so K sub m is unchanged."}
+
+In the figure the inhibitor halves $V_{\max}$, from 120 to 60 µmol/min, while $K_m$ stays at 2.5 mM.
+
+Many real inhibitors fall between these two pure cases and change both numbers; they are called mixed inhibitors. This course works with the two pure cases, because together they show what each number in the equation means.
+
+### Telling them apart on a graph
+
+The two kinds of inhibition leave different fingerprints:
+
+| What you see | Competitive inhibitor | Noncompetitive inhibitor |
+|--------------|-----------------------|--------------------------|
+| Plateau, $V_{\max}$ | Unchanged | Lowered |
+| Half-saturation point, $K_m$ | Moves to higher $S$ | Unchanged |
+| Curves at very high substrate | Converge | Stay apart |
+| Can more substrate restore the rate? | Yes | No |
+
+The quickest test is to look at the right-hand end of the graph. If the inhibited curve is creeping up toward the same plateau, the inhibitor is competitive. If it has flattened out at a lower level, the inhibitor is noncompetitive.
+
+## Worked example 1: reading and using a saturation curve
+
+**Setting.** The saturation curve figure above shows the initial rate of a hypothetical enzyme at a fixed enzyme concentration. Use it to (a) find $V_{\max}$ and $K_m$, (b) predict the rate at $S = 10$ mM, and (c) find the substrate concentration needed for 90 percent of the top speed.
+
+**Step 1: read the plateau.** The curve levels off toward the dashed line at 120 µmol/min, so $V_{\max} = 120$ µmol/min.
+
+**Step 2: read $K_m$.** Half of $V_{\max}$ is 60 µmol/min. Going across at 60 meets the curve at 2.5 mM, so $K_m = 2.5$ mM.
+
+**Step 3: predict the rate at 10 mM.** Put the two numbers into the equation:
+
+$$
+v = \frac{120 \times 10}{2.5 + 10} = \frac{1200}{12.5} = 96 \text{ µmol/min}.
+$$
+
+Check it against the graph: at 10 mM the curve sits just below the gridline at 100. It agrees. Notice that 10 mM is four times $K_m$, and $4/(1+4) = 0.8$, so the enzyme runs at 80 percent of its top speed there.
+
+**Step 4: find the concentration for 90 percent of top speed.** We need $v/V_{\max} = 0.9$, so
+
+$$
+\frac{S}{2.5 + S} = 0.9 \;\Rightarrow\; S = 0.9(2.5 + S) \;\Rightarrow\; 0.1\,S = 2.25 \;\Rightarrow\; S = 22.5 \text{ mM}.
+$$
+
+Check: $120 \times 22.5 / (2.5 + 22.5) = 2700/25 = 108$, which is 90 percent of 120.
+
+**Step 5: interpret.** Going from half speed at 2.5 mM to 90 percent at 22.5 mM takes nine times as much substrate, exactly as the table in the previous section predicts for $S = 9K_m$. The units also check out: rates come out in µmol/min, the units of $V_{\max}$, and concentrations in mM, the units of $K_m$.
+
+## Worked example 2: a drug that competes with the substrate
+
+This example carries the same reasoning into a new setting, a drug acting inside a cell instead of an enzyme in a test tube.
+
+**Setting.** A hypothetical liver enzyme has $K_m = 0.8$ mM and $V_{\max} = 50$ nmol/min per milligram of protein. In the liver cell its substrate sits at about 0.8 mM. A drug is a competitive inhibitor of this enzyme, and at the dose given its concentration in the cell is twice its $K_I$. What does the drug do to the rate, and could extra substrate undo it?
+
+**Step 1: the rate without the drug.** Here $S = K_m$, so the enzyme runs at half its top speed: $v = 50/2 = 25$ nmol/min per mg.
+
+**Step 2: the apparent $K_m$ with the drug.** With $I = 2K_I$,
+
+$$
+K_m^{\text{apparent}} = 0.8 \times (1 + 2) = 2.4 \text{ mM}.
+$$
+
+**Step 3: the rate with the drug.** $V_{\max}$ is unchanged for a competitive inhibitor, so
+
+$$
+v = \frac{50 \times 0.8}{2.4 + 0.8} = \frac{40}{3.2} = 12.5 \text{ nmol/min per mg}.
+$$
+
+The drug halves the rate.
+
+**Step 4: could more substrate restore it?** The original rate, 25, is half of the unchanged $V_{\max}$, and a curve reaches half its top speed when $S$ equals its (apparent) $K_m$. So the substrate would have to rise to 2.4 mM, three times its usual level, to bring the rate back to 25.
+
+**Step 5: compare a noncompetitive drug.** Suppose instead the drug were a pure noncompetitive inhibitor with the same factor of 3. Then $V_{\max}^{\text{apparent}} = 50/3 \approx 16.7$, and at $S = K_m = 0.8$ mM the rate would be half of that, about 8.3 nmol/min per mg. No amount of substrate could bring the rate back to 25, because the top speed itself is now below 25.
+
+**What carried over.** The equation is the same one as in the first example, and so is the habit that makes it easy to use: find where the substrate concentration sits relative to $K_m$, or to the apparent $K_m$ when an inhibitor is present, before doing any arithmetic.
+
+## The misreading to avoid
+
+**"$K_m$ is where the curve levels off."** It is not. $K_m$ is the substrate concentration at half of $V_{\max}$, and it usually sits on the steep, early part of the curve. At $S = K_m$ the enzyme is running at only half its top speed. If you find yourself reading $K_m$ from the flat part of a graph, go back to the rate axis, halve the plateau, and read across.
+
+**"An enzyme makes a reaction more favorable."** It does not. An enzyme lowers the activation energy and leaves $\Delta G$ alone. It speeds the forward and reverse reactions equally, so it does not shift the equilibrium. An endergonic reaction stays endergonic in the presence of its enzyme; what makes it go forward is coupling to an exergonic reaction such as ATP hydrolysis, through a shared intermediate that the enzyme provides.
+
+**"A bigger $K_m$ means a faster enzyme."** Speed at saturation is $V_{\max}$, a separate number. $K_m$ says how much substrate it takes to get the enzyme halfway there. Two enzymes can share a $V_{\max}$ and differ tenfold in $K_m$, or the other way round.
+
+## Try it yourself
+
+This practice is ungraded. Use it to check your own reasoning, and compare your work with a classmate's.
+
+1. An enzyme has $V_{\max} = 200$ nmol/min and $K_m = 0.5$ mM. Predict the rate at $S = 0.5$, $1.5$ and $4.5$ mM. What fraction of $V_{\max}$ is each?
+2. On the saturation curve figure, read the rate at $S = 5$ mM. Then compute it from the equation with $V_{\max} = 120$ µmol/min and $K_m = 2.5$ mM, and compare.
+3. With an inhibitor present, an enzyme's half-saturation point moves from 1 mM to 3 mM, and the inhibited curve creeps up toward the same plateau at high substrate. Which kind of inhibitor is it, and what happens to $V_{\max}$?
+4. A reaction has $\Delta G^{\circ\prime} = +20$ kJ/mol. If it is coupled to the hydrolysis of one ATP through a shared intermediate, what is the net standard free-energy change? Is the coupled process favorable?
+5. Sketch, on one set of axes, an uninhibited saturation curve and the curve with a noncompetitive inhibitor present. Mark $K_m$ for each, and say in one sentence why they are in the same place.
+
+## Where to read more
+
+These notes are the course text, and the [syllabus](../syllabus.qmd) lists everything the course uses; the [resources page](../resources/index.qmd) collects the tools. If you want more depth on enzyme mechanisms and on how free energy depends on concentrations, the enzymes and metabolism chapters of any introductory biology or biochemistry textbook in your library cover the same ground with more examples. When you read them, look for the same two numbers, $V_{\max}$ and $K_m$, and for the table of how competitive and noncompetitive inhibitors change each one.
+
+## Where this goes next
+
+Unit 2 moves from rates to probabilities. The saturation curve taught you to read a biological process from the shape of a graph; inheritance asks you to read it from the chances of each possible outcome. The habit of checking a result two ways, from the graph and from the equation, carries straight over. Continue to [Unit 2](unit-02.qmd), or go back to the [course home](../index.qmd).

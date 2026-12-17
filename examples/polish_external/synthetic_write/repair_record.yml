@@ -1,0 +1,18 @@
+# DECLARATIVE change request (bounded, unique-match; NO executable code). Resolves into a polish_change_batch.
+# The pre/postimage SHA-256 are over the LF-normalized staged working copy (deterministic). The one bounded
+# transformation is the exact old-text -> new-text replacement with an asserted UNIQUE match (occurrences: 1);
+# a single-file unified_diff is the accepted alternative.
+schema_type: polish_declarative_repair
+target_file: page.qmd
+selected_fixes:
+  - EXT-WF1
+preimage_sha256: "0d1630ba899c6f333c3971f11b5a9af16f04e41f0090569c2a05986c00ad3944"
+postimage_sha256: "29062305f00d395150aa8ff2aeab643925157bb6eadfadb5a0f3f311b42a9cd0"
+transforms:
+  - anchor: "W(alpha, beta)"
+    replacement: "W(beta, alpha)"
+    occurrences: 1
+required_checks:
+  - check:polish_change_batch
+  - check:public_boundary(key-free)
+  - check:external_repair_applied

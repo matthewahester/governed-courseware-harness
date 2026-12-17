@@ -1,0 +1,93 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (shape + obligations).
+# CANDIDATE record of the Instructor Guide Program kernel v0.1 (operating-session proposal,
+# mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-001, 2026-08-28). Nothing here is ratified,
+# selected, or activated.
+id: contract:instructor_guide_program_runtime_records
+kind: artifact_contract
+version: 0.2.0
+title: Instructor Guide Program runtime records (attempt history, marker, receipt)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Operating-session proposal, mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-001
+    (2026-08-28). The hash-chained, lock-serialized attempt-history discipline mirrors
+    contract:weekly_instructor_guide_runtime_records, and the split of runtime records into
+    their own contract follows this family's own one-contract-one-checker decomposition. The
+    PARENT LEDGER IS ITS OWN RECORD FAMILY WITH ITS OWN SEED, deliberately: the weekly ledger's
+    version and chain seed move only when what a weekly terminal MEANS changes, and a parent
+    that shared them would couple the two grammars this mission requires stay independent. No
+    weekly runtime constant moves here.
+summary: >
+  The runtime records of ONE Instructor Guide Program approval: the append-only, hash-chained,
+  lock-serialized PROGRAM attempt history in the harness repository's own private state; the
+  owned INCOMPLETENESS MARKER that stands inside the program target from before the first child
+  act until after the parent records promote, so no partial program can validate, be recognized,
+  or be reported complete; and the PROGRAM RECEIPT that binds the reconciled manifest by byte
+  digest. Child runtime records — receipts, ledgers, brackets, transactions — remain entirely
+  the weekly kernel's own, unchanged and untouched.
+what_it_does_not_do: >
+  It moves no weekly runtime version, seed, event, mode, or receipt key; it records no weekly
+  event in the program ledger and no program event in any weekly ledger; it repairs no corrupt
+  history (corruption is reported and left byte-identical); and it proves no correctness of
+  anything a record describes.
+attempt_history: >
+  {schema_type: instructor_guide_program_attempt_history, ledger_version "0.1.0", approval_id,
+  events, chain_head, meaning}. One ledger per program approval, at
+  _state/instructor_guide_program/approval_exercises/<approval_id>.yml under the harness
+  execution root, guarded by a per-approval O_EXCL lock a dead run never auto-releases. Events
+  are contiguous from seq 1, each {seq, event, run_id, at, chain_sha256, per-event fields}; the
+  chain links each event to its predecessor through the ONE chain primitive
+  (authoring_draft_grant._chain_link) over the event minus its own chain field, seeded
+  "instructor_guide_program_approval_exercise/0.1.0", so a gap, edit, reorder, or truncation
+  refuses. EVENT VOCABULARY, closed: program_attempt_started | program_produced |
+  program_attempt_failed | program_recognized_prior_success. Terminals are the three
+  non-started events; a run carries at most one attempt_started and at most one terminal; only
+  the most recent run may stand unsettled; a program_produced terminal binds the reconciled
+  manifest and the receipt by byte digest (manifest_sha256, receipt_sha256); a
+  program_attempt_failed names the failed week and the honest detail; a
+  program_recognized_prior_success binds the standing manifest digest and is recognition, never
+  an attempt.
+the_incompleteness_marker: >
+  {schema_type: instructor_guide_program_incomplete_marker, approval_id, plan_digest,
+  target_root, records_staging, pid, started, meaning} — every key required, the grammar
+  closed, the meaning an exact literal. Written atomically inside the program target BEFORE the
+  first child act; if it cannot be created, no child is produced. A MATCHING marker resumes
+  deterministically; a foreign, malformed, drifted, link-backed, or uncorroborated marker
+  refuses without touching the target; and target content carrying neither a corroborated
+  marker nor a corroborated completed program is NEVER adopted. The parent records are
+  assembled in the owned records-staging subtree the marker names and promoted by ONE atomic
+  rename only after every produce week's child exists, the inventory reconciles, and the whole
+  package validates; the marker is removed LAST, and a terminal missing after that removal is
+  settled exactly once from the completed evidence on disk. This is a completion DECLARATION,
+  not whole-tree filesystem atomicity: a failed run may leave real, individually governed child
+  guide packages standing privately in their approved locations, and the guarantee is that no
+  partial program can validate, be recognized, or be reported complete while the marker stands.
+the_program_receipt: >
+  {schema_type: instructor_guide_program_receipt, program_kernel_version, approval_id, plan_ref,
+  plan_digest, produced_on, manifest_sha256, checks} — closed. PROGRAM_KERNEL_VERSION is
+  declared ONCE, in this contract's checker, and imported everywhere else; it begins at 0.1.0
+  and moves only when what a program record means moves. The receipt binds the exact manifest
+  bytes; the manifest (governed by contract:instructor_guide_program_package) binds every child
+  by identity and by the digests observed at completion; and the checks list names exactly the
+  program check ids that gated the run.
+checked_by: check:instructor_guide_program_runtime_records
+executable: scripts/_instructor_guide_program.py
+validator: scripts/validate_v3_instructor_guide_program.py
+reuses: >
+  authoring_draft_grant._chain_link as the ONE chain primitive, with this family's own seed;
+  the weekly kernel's atomic-write and serialization helpers. No second chain implementation
+  and no shared seed is introduced.
+control_traces:
+  - control:boundary_public_private_lms
+human_reserved: >
+  Inspecting and removing a dead run's lock; every disposition of a STOP-AND-FLAG state.
+limitations: >
+  Local single-operator evidence, not tamper-proof storage. A verified chain proves the history
+  was appended to rather than edited; it certifies nothing about the quality of what any event
+  describes.
+repaired_at_v01_002: >
+  Mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-002 (2026-08-29). THE DURABLE MARKER BINDING: every program_attempt_started event now REQUIRES marker_sha256 — the exact intended-byte digest of the incompleteness marker that attempt consumed — beside its plan_digest and target_root, and the recognized terminal binds the receipt bytes beside the manifest's. Both change what a ledger event MEANS, so LEDGER_VERSION and CHAIN_SEED moved together (0.1.0 -> 0.2.0, seed instructor_guide_program_approval_exercise/0.2.0) and PROGRAM_KERNEL_VERSION moved with them (0.2.0). No tolerant reader exists, deliberately: this Program has never been selected or run for a real course, so no recorded history is stranded. The marker itself is an EXACT TRANSACTION: composed and serialized once, its digest computed from intended bytes before the atomic write, verified standing, rechecked (complete chain, kind, exact bytes) before every child act, before parent staging and promotion, and immediately before the shed's unlink; a marker written but never bound is an explicit human-inspection ceiling that authorizes no child work.

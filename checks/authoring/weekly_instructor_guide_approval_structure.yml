@@ -1,0 +1,40 @@
+# v3 record — check declaration. CANDIDATE record of the Weekly Instructor Guide kernel v0.1
+# (operating-session proposal, mission CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-001).
+id: check:weekly_instructor_guide_approval_structure
+kind: check
+version: 0.2.0
+title: Weekly Instructor Guide approval structure
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/weekly_instructor_guide_approval_structure.yml
+executable: scripts/check_weekly_instructor_guide_approval_structure.py
+contract: contract:weekly_instructor_guide_approval
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Operating-session proposal, mission CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-001 (2026-08-21);
+    contract:weekly_instructor_guide_approval.
+summary: >
+  Validates one recorded Weekly Instructor Guide approval: the closed field set; the exact approval
+  question, affirmative response, scope, and covers list; the digest-scoped plan and summary
+  bindings; the wiga- id vocabulary; the named-human approver through the repository's union
+  human-authorship gate; the recorder distinct from the approver; template and placeholder refusals;
+  the complete all-false grants_no_authority block with no extra truthy key; and the revocation
+  shape. At 0.2.0 (V01-022) it additionally enforces the program-projection grammar: the third
+  decision source program_approval_projection, the source-dependent question literal (the PROGRAM
+  question under a projection, the weekly question otherwise), and the closed program_authority
+  block required exactly under the projection source and forbidden under both standalone sources,
+  with every member bound and digest-scoped. Its --self-test validates the clean standalone AND
+  clean projected fixtures, refuses every *.bad.yml approval fixture for its declared defect, and
+  exercises focused in-memory degradations of both shapes (machine approver, recorder equals
+  approver, unfilled template, drifted digests, truthy denial key, projection without its block,
+  a block under a standalone source, the wrong question for the source). BLOCKING for every seam
+  that honors an approval, never for release.
+limitations: >
+  Structure only. Whether the bound plan and summary still verify against the world is the kernel's
+  world-measurement seam; and no check can prove a named human actually decided — attribution is
+  policy-screened, not authenticated.

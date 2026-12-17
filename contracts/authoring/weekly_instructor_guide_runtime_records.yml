@@ -1,0 +1,435 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (shape + obligations).
+# CANDIDATE record of the Weekly Instructor Guide kernel v0.1 (operating-session proposal, mission
+# CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-001).
+# Product-reconciled under CURR-WEEKLY-INSTRUCTOR-GUIDE-PRODUCT-RECONCILIATION-V01-003
+# (2026-08-23): the product is ONE private Weekly Instructor Guide for ONE ACTUAL COURSE
+# OFFERING. Nothing here is ratified or activated.
+id: contract:weekly_instructor_guide_runtime_records
+kind: artifact_contract
+version: 0.11.0
+title: Weekly Instructor Guide runtime records (receipt, render evidence, attempt history, markers)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Operating-session proposal, mission CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-001 (2026-08-21). The
+    hash-chained, lock-serialized, exactly-one-terminal attempt-history discipline mirrors
+    contract:course_draft_runtime_records and contract:assessment_draft_runtime_records; the chain
+    primitive is reused, never reimplemented.
+summary: >
+  The runtime evidence of the Weekly Instructor Guide lifecycle: the production receipt inside the
+  produced tree, the render evidence of the standing preview, the ownership and transaction markers,
+  and the per-approval append-only hash-chained attempt history in the harness repository. Together
+  they let every later act — revision, rerender, recovery, settlement — explain the disk from the
+  disk alone and refuse whatever it cannot uniquely explain.
+what_it_does_not_do: >
+  Runtime records are implementation EVIDENCE, not authority: they cannot raise an authorization,
+  stand in for the live approval, or certify anything. Corrupt or foreign-version records are
+  reported and left byte-identical — never repaired, normalized, or obeyed.
+emitted_records:
+  - schema_type: weekly_instructor_guide_production_receipt
+    path: _state/weekly_instructor_guide/production_receipt.yml
+    note: >
+      binds kernel_version, approval_id, plan_ref + plan_digest, target_root, the clean-PDF
+      delivery target, mode
+      (initial | revision | recovery), revision_seq (and revision_of: the predecessor receipt's file
+      digest, for revisions), the governed digest over the frozen governed inputs, the composed
+      markdown digest, the composed HTML digest, the pdf digest, the honestly MEASURED
+      pdf_reproducible boolean (two
+      independent compiles under the recorded toolchain, compared byte-for-byte and never rewritten
+      into agreement), the toolchain record, and the declared-check discharge list; and, from
+      2026-12-12 (CURR-HARNESS-V1-AUDIT-FIX-001, decision D4), an optional composer_revision (1, 2 or
+      3, revision 3 from 2026-12-13 under CURR-HARNESS-V1-FINAL-POLISH-001; absent means 1) naming the
+      composer revision the package's HTML was composed at, which the package check recomposes with,
+      so a receipt written before it still verifies
+  - schema_type: weekly_instructor_guide_render_evidence
+    path: _state/weekly_instructor_guide/render_evidence.yml
+    note: >
+      describes the STANDING preview: pdf digest, measured page count, the extent target read from
+      the pinned profile as evidence only (a preference, never a gate), toolchain record, and the
+      reproducibility observation of ITS render; equal to the receipt's at production, legitimately
+      divergent after a rerender of a non-reproducible production
+  - schema_type: weekly_instructor_guide_staging_marker
+    path: _state/weekly_instructor_guide/staging_marker.yml
+    note: >
+      the ownership proof of a staging tree — approval_id, plan_digest, pid, started; a staging tree
+      without THIS approval's marker is somebody's work and is never reclaimed or deleted.
+      .
+      EVERY DIRECT MARKER DELETION CARRIES AN EXACT IDENTITY (V01-013), structurally: successful
+      production and revision shed against the marker's creation-time intended-bytes digest — the
+      same identity their failure handlers settle against — and the post-terminal finisher sheds
+      against its survey-bound admission digest. Before deletion the marker must pass link/reparse
+      classification, exist, be a direct regular file, satisfy the COMPLETE canonical marker
+      checker with exact approval and plan identity, and hash to the exact expected identity; it
+      is then reclassified and re-hashed immediately before chmod/unlink. A missing, null,
+      malformed, rewritten, link-backed, non-regular, or wrong-record marker refuses WITHOUT
+      deleting the marker and WITHOUT fabricating attempt_failed, produced, or delivery-bearing
+      terminal events — and because these refusals fire after promotion, they describe the
+      promoted state truthfully rather than claiming the world unchanged; restoring the exact
+      creation-time marker lets governed re-entry settle.
+      .
+      ANCESTRY-CLOSED, NOT MERELY FINAL-ENTRY-CLASSIFIED (V01-014): before any marker read or
+      hash, and again immediately before chmod/unlink, the promoted tree root, EVERY intervening
+      component, and the marker itself are classified through the ONE canonical ancestry-aware
+      chain classification. A detector-positive or wrong-kind root or intermediate component
+      leaves the marker standing byte-for-byte and appends no fabricated event.
+  - schema_type: weekly_instructor_guide_render_transaction
+    path: _state/weekly_instructor_guide/render_transaction.yml
+    note: >
+      the rerender bracket, record_version 0.2.0 at V01-009 — VERSIONED, TWO-PHASE, and
+      SCRATCH-BOUND. Closed shape: {schema_type, record_version, approval_id, run_id, state,
+      scratch_root, staged_pdf_sha256, displaced_pdf_sha256, evidence_sha256, meaning}; every key
+      always present, the three digests null in `rendering` and required in `swapping`.
+      .
+      `rendering` is written BEFORE the first byte is printed and names the attempt-owned private
+      scratch root. Before V01-009 the bracket was written only after both prints had already
+      landed in an anonymous system temporary directory, so between the first printed byte and the
+      swap NO governed record said where the private HTML, the two PDFs, and the browser profile
+      lived; a hard kill stranded instructor-facing bytes nothing could attribute. `swapping`
+      replaces it once the staged preview and evidence exist. It is removed only after the durable
+      rerendered terminal exists, and that terminal binds its exact bytes.
+      .
+      THE BRACKET OUTLIVES ITS SCRATCH (V01-010). Independent review reproduced the inversion the
+      V01-009 failure handler carried: incomplete scratch removal raised PARTIAL CLEANUP, the
+      handler then deleted this bracket — the only durable record NAMING that scratch — and
+      appended an attempt_failed event claiming both were removed. The lifecycle is now: a render
+      transaction is never deleted while its recorded scratch root still stands; no event claims
+      scratch removal unless absence was positively verified; incomplete cleanup leaves the exact
+      bracket standing and appends NO terminal, so the run stays dangling and re-entry settles it
+      truthfully once the obstruction clears; and a failure after successful scratch cleanup may
+      clear its own bracket and record failure only after re-verifying scratch absence and bracket
+      identity. A rewritten, foreign, malformed, or wrong-run bracket refuses before mutation.
+  - schema_type: weekly_instructor_guide_cleanup_transaction
+    path: _state/weekly_instructor_guide/cleanup_transaction.yml
+    note: >
+      the PREDECESSOR-CLEANUP AUTHORITY (added V01-011; composer-canonical at V01-012),
+      record_version 0.2.0 — no tolerant reader for 0.1.0 exists and none may be added. Closed shape:
+      {schema_type, record_version, approval_id, plan_digest, run_id, mode "revision",
+      target_root, predecessor_root, standing_receipt_sha256, predecessor_receipt_sha256,
+      predecessor_revision_seq, predecessor_governed_digest, predecessor_pdf_sha256, manifest,
+      meaning}. The manifest is the CLOSED DETERMINISTIC TOPOLOGY of the complete predecessor —
+      every directory recorded, every regular file bound by canonical forward-slash relative path
+      and SHA-256, sorted, unique, with links and special entries refused at manifest time.
+      .
+      Written ONCE, atomically, OUTSIDE the predecessor, BEFORE the terminal that owes the
+      cleanup — and therefore before the first destructive predecessor byte. IMMUTABLE: never
+      updated in place. The revision terminal binds its exact SHA-256. It remains standing until
+      every remaining predecessor member reconciles as an exact byte-identical SUBSET of the
+      manifest (missing members mean this attributed cleanup already removed them; an extra or
+      changed member refuses), no unrecorded entry stands, and the predecessor root is verified
+      absent — and it is removed only then, with its exact terminal-bound digest rechecked
+      immediately before the unlink. A PRE-TERMINAL transaction authorizes no deletion: until the
+      governed terminal exists the predecessor must still validate complete and match the
+      manifest in full, or settlement refuses with the predecessor untouched. This is what makes
+      a PARTIALLY removed predecessor recoverable: the durable authority outlives even the
+      predecessor's own internal receipt.
+      .
+      EVERY FIELD IS MATERIAL, FROM AN EXPLICIT SOURCE (V01-012; the verification split stated
+      exactly at V01-013). ONE deterministic COMPLETE-WORLD composer serves CREATION and
+      PRE-TERMINAL ADOPTION — it operates only over a complete predecessor: schema_type and
+      record_version from this contract; approval_id and plan_digest from the live unchanged
+      approval and resolved plan; run_id and mode from the actual revision attempt; target_root
+      and predecessor_root from the resolved locations; standing_receipt_sha256 from the standing
+      revised package (and its produced terminal where one exists); predecessor_receipt_sha256
+      from revision_of; predecessor_revision_seq and predecessor_governed_digest from the
+      predecessor's own receipt; predecessor_pdf_sha256 from the recorded earlier history
+      (era-exact); the manifest recomposed from the complete predecessor; and meaning as the ONE
+      canonical literal, never arbitrary nonblank prose. Pre-terminal ADOPTION is byte equality
+      with the composer's output, so a valid-looking same-run record with ANY altered declared
+      field refuses — shape validity alone is never authority.
+      .
+      POST-TERMINAL VERIFICATION DOES NOT RECOMPOSE (V01-013). The V01-012 wording that the
+      composer is also "used for terminalization and post-terminal verification" overstated the
+      mechanism and is corrected here: after an authorized partial cleanup, a predecessor's
+      missing members cannot honestly be recomposed as a complete original tree, and no code path
+      manufactures their bytes. Terminalization binds the INTENDED serialized bytes (below); the
+      ONE canonical post-terminal verifier then re-establishes the standing authority from
+      durable current context — exact transaction bytes against the terminal-bound digest;
+      grammar and the canonical meaning; approval and plan identity; the terminal's run and
+      revision mode; both roots; the standing revised receipt's agreement with the transaction
+      AND its terminal; the predecessor receipt digest from revision_of; the predecessor revision
+      sequence and governed digest from the exact earlier recorded history; the era-exact
+      predecessor preview binding from recorded earlier history; and manifest validity, closure,
+      and exact standing-subset reconciliation — at initial post-terminal settlement and again
+      after every mutation hook, immediately before the first predecessor mutation. The manifest
+      is the frozen terminal-bound original topology; missing members may mean prior authorized
+      cleanup. THE AUTHORITY CARRIERS THEMSELVES ARE ANCESTRY-CLOSED (V01-014): the verifier
+      first re-establishes — after every mutation hook — the target root's own upward ancestry,
+      the cleanup transaction's and the standing receipt's complete root-to-member component
+      chains, and the predecessor root's upward ancestry, all through the one canonical
+      ancestry-aware mechanism; a link/reparse-backed carrier refuses before any record is read
+      or hashed and before any predecessor byte moves, with the terminal and the standing
+      transaction untouched.
+      .
+      INTENDED BYTES, NOT MEASURED BYTES (V01-012). The record is serialized once; its expected
+      SHA-256 is computed from those intended serialized bytes BEFORE writing; exactly those
+      bytes are written atomically; the standing path must then be a direct regular non-link file
+      equal to the intended bytes; and that precomputed digest is the ONLY digest a terminal may
+      later bind, rechecked immediately before the terminal append and immediately before
+      deletion. A digest measured from whatever stands after a write never defines identity. The
+      same discipline governs both render-transaction phases and the staging marker.
+      .
+      PRE-TERMINAL COMPLETENESS AND POST-TERMINAL SUBSET RECOVERY ARE DIFFERENT OBLIGATIONS,
+      stated separately: BEFORE the terminal exists, the predecessor must validate as a COMPLETE
+      package and match the manifest IN FULL, or settlement refuses with the predecessor
+      untouched — a pre-terminal transaction authorizes nothing. AFTER the terminal binds the
+      transaction, the standing remainder must be an exact byte-identical SUBSET of the recorded
+      manifest, reconciled afresh at the destructive boundary immediately before the first
+      predecessor mutation. KIND CLOSURE AT THAT BOUNDARY IS EXACT (V01-013), through one
+      canonical direct-entry classifier (absent | ordinary regular file | ordinary directory |
+      link/reparse-backed | special): the predecessor root must be an ordinary directory — a
+      wrong-kind root no longer yields a vacuously empty reconciliation — every standing entry
+      must carry its exact manifest kind, a special entry is NEVER opened or hashed, and every
+      file, the receipt, every directory, and the root are reclassified immediately before their
+      own chmod/unlink/rmdir. A wrong-kind or changed entry discovered mid-execution STOPS
+      deletion immediately: the prior removals are reported as honest partial cleanup and
+      unrelated entries are not deleted. ANCESTRY-CLOSED, NOT MERELY FINAL-ENTRY-CLASSIFIED
+      (V01-014): the reconciliation walk PRUNES a link-, special-, unrecorded-, or wrong-kind
+      directory before descent — nothing below it is ever enumerated, opened, or hashed — and
+      every destructive operation reclassifies the COMPLETE root-to-member component chain plus
+      the final direct kind immediately before its own hash/chmod/unlink/rmdir; an intermediate
+      component that became link/reparse-backed or wrong-kind stops deletion at once with prior
+      removals reported honestly and the durable authority standing. Exact manifest-subset
+      recovery for legitimate partial cleanup is unchanged.
+  - schema_type: weekly_instructor_guide_delivery_transaction
+    path: _state/weekly_instructor_guide/delivery_transaction.yml
+    note: >
+      the CLEAN-PDF DELIVERY BRACKET (added V01-004; CROSS-BOUND at V01-005), record_version 0.3.0.
+      THE VERSION HERE WAS STALE UNTIL V01-008: the runtime has written and read 0.3.0 since V01-007
+      replaced the ambiguous single prior field with the two exact facts below, and this contract
+      still said 0.2.0. A contract that names a version the runtime does not write is not a
+      specification of that runtime.
+      Closed shape: {schema_type, record_version, approval_id, run_id, mode, plan_digest,
+      target_root, destination, package_pdf_sha256, receipt_sha256, governed_digest,
+      prior_recorded_delivery_sha256, prior_standing_destination_sha256, state,
+      delivered_sha256, meaning}. EVERY key must be PRESENT — a closed shape is not a complete
+      one, and a nullable VALUE is not an optional KEY.
+      .
+      THE TWO PRIOR FACTS ARE SEPARATE AND EXACT (V01-007). `prior_recorded_delivery_sha256`
+      is the latest delivery-bearing ledger binding BEFORE this run, null only where none
+      exists; `prior_standing_destination_sha256` is the digest that stood at the approved
+      destination immediately before this delivery wrote, null only where nothing stood. The
+      single earlier field accepted EITHER meaning, which is not a binding. A per-mode table
+      says which combination each governed mode may record — an initial production displaces
+      nothing; a revision or rerender replaces its own intact recorded delivery; a delivery
+      recovery finds its recorded delivery missing; a recovery may find it standing or find
+      nothing — and any combination no governed mode explains refuses.
+      .
+      EVERY DELIVERY-BEARING TERMINAL additionally binds `delivery_transaction_sha256`, the
+      exact bytes of the delivered bracket it completed.
+      .
+      HONEST LIMIT: the standing prior is verified against the live destination only while it
+      is still observable — before this run's own write lands. Afterwards it is corroborated by
+      the per-mode table, by the bracket's package/receipt/governed bindings, and, once a
+      terminal exists, by that terminal's exact delivery_transaction_sha256. Two states:
+      `delivering` (written atomically BEFORE the destination is touched) and `delivered` (promoted
+      only after the delivered bytes verify against the package's own PDF). It is validated not as
+      a shape but AGAINST THE WORLD IT CLAIMS TO BELONG TO: the live unchanged approval, the run and
+      mode being settled, the approved plan identity, the target tree it stands in, the approved
+      destination, the standing package PDF and receipt, the governed-input digest, and — at
+      delivery time, where no terminal shadows it — the attempt history's latest delivery binding.
+      A bracket that merely parses is not evidence of anything: a stale same-approval bracket, or
+      one naming another run, mode, plan, target, destination, package, or receipt, is STOP AND FLAG
+      and is left byte-for-byte intact. It is removed ONLY by the run that wrote it, only in state
+      `delivered`, and only when its delivered digest equals the one the terminal binds.
+  - schema_type: weekly_instructor_guide_approval_exercise
+    path: _state/weekly_instructor_guide/approval_exercises/<approval_id>.yml   # in the HARNESS repository
+    note: >
+      the per-approval attempt history; see attempt_history
+attempt_history: >
+  {schema_type, ledger_version "0.5.0", approval_id, events, chain_head, meaning}. Events are
+  contiguous from seq 1, each {seq, event, run_id, at, chain_sha256, per-event fields}; the chain
+  seed is weekly_instructor_guide_approval_exercise/0.5.0 and each link is the shared chain primitive
+  over the event minus its own chain field, so a gap, edit, reorder, or truncation refuses. Event
+  vocabulary: attempt_started | produced | attempt_failed | recognized_prior_success | rerendered |
+  delivery_recovered. Modes: initial | revision | recovery | rerender | delivery_recovery.
+  THE LEDGER VERSION AND ITS CHAIN SEED MOVED TOGETHER AT V01-005, AGAIN AT V01-007 (to 0.3.0,
+  when every delivery-bearing terminal began binding the exact bytes of the delivery bracket it
+  completed), AND AGAIN AT V01-009 (to 0.4.0, when the RERENDERED terminal began binding the exact
+  bytes of the render bracket it completed — the same closure, applied to the one bracket that had
+  been left deriving its expected digest by hashing itself), AND AGAIN AT V01-011 (to 0.5.0: every
+  produced terminal now carries `cleanup_transaction_sha256` as a REQUIRED key whose absence is a
+  grammar refusal, never read as null — 64-hex for mode revision, the one mode that owes
+  predecessor cleanup; an EXPLICIT null for modes that cannot own it; and refused outright on any
+  non-produced event). This contract carried the pre-V01-007
+  numbers until V01-008 corrected them. They did NOT move at V01-008: cleanup semantics changed,
+  the ledger grammar did not. The consequence is stated
+  rather than left to be discovered: V01-004 changed what a terminal MEANS (delivery_recovered and
+  delivery_recovery entered the vocabulary, and delivery_pdf_target + delivery_pdf_sha256 became
+  mandatory on every delivery-bearing terminal) while the version stayed 0.1.0, so a history written
+  under the older grammar declared the same version as one written under the newer and could not be
+  told apart. Bumping the version re-seeds every chain, which means a history of the OLDER grammar
+  is unreadable by this kernel and has NO governed remedy here — a human archives it. This kernel is
+  synthetic-fixture-only and unactivated, so no real history exists to strand today; that is the
+  reason the bump is affordable, not a reason it is invisible. No version-tolerant reader and no
+  re-seeding act exists: either would weaken the chain guarantee. Per run: exactly one
+  attempt_started and at most
+  one terminal (a lone recognized_prior_success is recognition, not an attempt); only the most
+  recent run may be unsettled; at most ONE initial production ever exists per approval (a matching
+  success is recognized idempotently, and recognition validates the COMPLETE standing package —
+  records, membership, markdown recomposition, preview and evidence bindings, ledger relationship
+  — never just a receipt); a revision terminal carries revision_of; produced AND rerendered
+  terminals carry receipt/governed/preview/evidence digests, so an edited runtime record is
+  detectable against the history. The history is lock-serialized
+  (<ledger>.lock, O_EXCL; a dead run's lock is never auto-released — a human reads the holder
+  information it records and deletes it), appended through verify-then-extend with atomic whole-file
+  replacement, and TERMINALS FOLLOW THE EVIDENCE: a promoted tree whose terminal append was denied is
+  left unsettled for deterministic settlement, never falsified as failed.
+one_post_terminal_cleanup_path: >
+  ADDED V01-007; ITS CENTRAL CLAIM IMPLEMENTED AT V01-008. Every successful delivery-bearing
+  terminal — production, revision, rerender, delivery recovery, and both settlement routes — is
+  followed by the SAME planner. It reloads the ledger from disk, performs the complete read-only
+  world survey, builds one affirmative cleanup plan, validates the complete standing package and
+  every object the plan would touch, executes, and appends NOTHING. There is no second
+  implementation, so no path can apply weaker ownership rules merely because execution was
+  uninterrupted; the bespoke sequences that previously combined the bracket, predecessor,
+  render-transient, and marker removals directly are gone.
+  .
+  "VALIDATES THE COMPLETE STANDING PACKAGE" WAS A CLAIM UNTIL V01-008 AND IS A GATE AFTER IT. The
+  V01-007 planner corroborated each leftover against the standing terminal and corroborated nothing
+  about the package those leftovers stood inside, so an extra member, an absent member, a tampered
+  frozen record, or tampered render evidence left the tree "explained" and cleanup proceeded to
+  destroy the bracket, the render residue, the displaced predecessor, and the marker — the only
+  surviving evidence of the act. The package check now runs as the last gate before the first
+  mutation, as the single authority for exact membership and canonical-record validation, and the
+  preview binding it measures against is the STANDING TERMINAL's, not the production-era receipt's,
+  so a legitimately rerendered package is not forced back to a preview its receipt never named.
+  .
+  THE SETTLEMENT ADMISSION SET replaced a blanket widening. `settling=True` used to admit the
+  delivery bracket unconditionally and check nothing about it. The planner now passes an EXPLICIT,
+  CLOSED mapping naming each temporarily tolerated member and the exact digest the record that
+  explains it binds: the delivery bracket against its terminal's delivery_transaction_sha256, the
+  displaced preview against its render transaction's displaced_pdf_sha256, and — with the honest
+  limit stated — the render transaction and the owned staging marker by NAME only, because no
+  record binds their bytes and measuring a file against itself proves nothing. A staged preview or
+  staged evidence is NEVER admitted in any state, because the swap consumes both before the
+  rerender terminal is appended. An admitted member that does not stand, or that stands with other
+  bytes, is a refusal.
+  .
+  Ownership before removal, in every class: the delivery bracket must hash to the digest its
+  terminal binds; render transients are removed only from a validated digest plan and re-checked
+  immediately before the unlink, because a known filename is never ownership; the displaced
+  predecessor must validate as a COMPLETE package against its era-exact preview binding, which is
+  the same gate the uninterrupted revision path applies; a staging sibling standing beneath a
+  completed terminal is REFUSED rather than accepted or removed in EVERY non-absent state — owned,
+  foreign, malformed, unaccounted, and link-backed — because approval and plan identity say whose
+  it is and not which run made it, and after a terminal no dangling attempt remains to own it; and
+  stranded atomic-write residue is refused for human disposition, including link-backed and
+  malformed prefix matches, which are classified rather than filtered away.
+  .
+  THE REFUSAL IS UNCONDITIONAL AFTER V01-008, WHICH IT WAS NOT BEFORE. V01-007 classified the
+  staging sibling and the foreign or malformed target marker in the survey and then omitted both
+  from the residue census, so a world whose ONLY anomaly was one of them produced an empty residue
+  set, the finisher answered "nothing to do", and the two checks written to refuse those exact
+  states were unreachable. An ordinary re-entry then went on to append `recognized_prior_success`
+  over an unexplained staging sibling. The finisher may now answer "nothing to do" only after every
+  state class it can refuse has been classified clean.
+  .
+  Every root is classified with the canonical link/junction/reparse detector BEFORE it is stat-ed,
+  opened, hashed, or walked, so a link-backed target or staging tree refuses before an outside byte
+  is read. TEST CEILING, stated honestly: creating a real symlink or junction on this platform needs
+  elevation, so the seam is proven by driving the detector directly and auditing that no byte inside
+  the classified root was opened; the detector's own behaviour against a real reparse point is NOT
+  re-proven here.
+settlement_and_stop_and_flag: >
+  Settlement is FULL-STATE-FIRST and RE-ENTRANT (rebuilt V01-005). It reads the whole world before
+  touching any of it — the target package, the promoted staging marker, the staging tree, the
+  displaced predecessor, the attempt history, both transaction records, the preview transients, this
+  kernel's own stranded write temporaries, the approved destination, and the destination's siblings
+  — and only a state with EXACTLY ONE supported explanation is allowed to mutate.
+  .
+  It finishes before it derives. The first act of settlement is to complete an OWNED POST-TERMINAL
+  CLEANUP: a terminal that already stands with its bracket, render transients, or displaced
+  predecessor still beside it is finished — removing only the records that terminal corroborates and
+  appending NOTHING, because the terminal already stands. Entering settlement over a half-finished
+  settlement therefore finishes it rather than re-deriving it, which is what makes a hard stop
+  anywhere inside settlement survivable. Before this repair, a stop between a terminal append and
+  its cleanup left no dangling attempt while ordinary package validation refused the leftover
+  transient, and the valid world became unrecoverable through every seam.
+  .
+  The recognized states are: promotion completed before delivery; a bracket in `delivering`;
+  delivery completed before the terminal; a terminal standing over its own uncleaned bracket; a
+  delivery-recovery terminal before its bracket cleanup; a revision terminal before its predecessor
+  cleanup; a rerender terminal before its delivery or render cleanup; a fully settled package and
+  delivery; and a recorded terminal whose delivered PDF is missing.
+  .
+  Anything else is STOP AND FLAG with nothing written, removed, moved, or appended: a foreign or
+  malformed marker or bracket, a link-backed tree, a digest disagreement, a bracket naming another
+  run/mode/plan/target/destination/package/receipt, a `delivering` bracket beneath a terminal, an
+  unexplained transient, a receipt-bearing tree that does not validate, a tree carrying no receipt
+  this kernel can attribute, a foreign or malformed staging marker or staging sibling, a displaced
+  predecessor that does not validate as a complete package, stranded atomic-write residue no record
+  can attribute, an unaccounted DIRECTORY (including an empty one), a lineage archive that is not a
+  direct regular file or that no earlier produced event recorded, a run report that does not equal
+  its deterministic recomposition, a temporary member whose bytes changed between the pass that
+  validated it and its own deletion, or any state with two explanations.
+  .
+  RECURSIVE REMOVAL IS FAIL-CLOSED (V01-009), AND ORDERED (V01-010). No destructive helper
+  swallows an error. Every destructive target is resolved, link-classified, and affirmatively
+  attributed before the first byte is removed, and its ABSENCE is verified afterwards. THE
+  OWNERSHIP EVIDENCE FALLS LAST: the staging marker is not deleted before all other staging
+  content is gone, a displaced predecessor's receipt is not deleted before all its other content
+  is gone, and a rerender bracket standing outside the render scratch remains until the scratch is
+  verifiably absent — so an interruption or an obstruction at any point BEFORE THE EVIDENCE FALLS
+  leaves exactly the record a re-entry needs to attribute the remainder. AFTER the evidence falls
+  the guarantee is the documented ceiling, not survival: cleanup is MONOTONIC AND
+  NON-ENUMERATING (V01-012; made literal at V01-013) — no enumeration of any kind ever runs
+  again: no walk, no directory listing, no child discovery, no globbing, and no recursive
+  deletion; retries attempt only non-recursive, kind-reclassified rmdir of the known canonical
+  evidence ancestors and root. Because nothing is enumerated, no surviving child is named or
+  claimed known: a non-empty or wrong-kind result refuses with a truthful report of exactly what
+  IS known — the evidence is absent, the prior removals really occurred, a known canonical
+  directory or the root remains non-empty or otherwise unremovable, and unexpected content
+  remains for human inspection. Where evidence_rel is supplied, its exact identity is mandatory
+  — optional evidence identity is not permitted — and staging markers carry creation-time
+  intended-bytes identity, so a failure handler never recovers authority by hashing whatever
+  marker happens to stand, and EVERY direct marker deletion (successful production and revision
+  included, V01-013) binds that exact identity structurally. Where anything survives BEFORE the
+  evidence falls, the refusal says PARTIAL
+  CLEANUP, names how many entries were actually removed and which paths survive, and never claims
+  zero mutation after bytes were removed. Absence is classified from lexists AFTER link
+  classification, so a dangling link or reparse-point entry is never reported absent and never
+  counted as a successful removal, and link posture is re-checked before every retry. A bounded
+  retry is allowed only where a transient handle has a real cause: a headless print child can hold
+  one for a moment after its parent returns.
+  .
+  RE-ENTRY OVER PARTIAL RESIDUE COMPLETES WHERE ATTRIBUTION IS PROOF. A partially removed
+  staging tree still carries its marker, and reclamation needs nothing more, so re-entry finishes
+  it. A partially removed displaced predecessor is completed under its terminal-bound cleanup
+  transaction: the durable authority binds every byte the cleanup may delete, so the remainder is
+  proven an exact manifest subset and finished — the V01-010 refuse-the-remnant asymmetry that
+  previously stood in this paragraph was SUPERSEDED by the V01-011 cleanup transaction and is
+  preserved only as history in the proposal record, not as behavior here. The staging marker is shed LAST, so the
+  refusals ENUMERATED above are genuinely zero-mutation, and the dedicated validator proves that set
+  by whole-world byte snapshot. ZERO MUTATION IS NOT ASSERTED AS A UNIVERSAL PROPERTY of every
+  refusal path in the kernel: the unenumerated ones share the message discipline and have no case
+  behind them. Where an owned post-terminal cleanup was completed before a later refusal, the
+  refusal SAYS SO rather than asserting nothing happened.
+recovery_honesty: >
+  Exact recovery reconstructs the governed guide source and records from their bound bytes and must
+  reproduce the recorded governed digest byte-for-byte; the recorded PDF hash is additionally
+  required exactly when the recorded production MEASURED byte-reproducible under the recorded
+  toolchain. The receipt's produced-on stamp and the render evidence sit honestly outside the
+  byte-identity guarantee, exactly as they sit outside the governed digest.
+# CORRECTED V01-006: this contract pointed at the PACKAGE check, so that check was claimed by TWO
+# contracts while check:weekly_instructor_guide_runtime_records — which exists, names this
+# contract back, and carries its own registered distinct executable — was claimed by NONE. That
+# was the single asymmetry in the 11/11 set, and it falsified the repeatedly asserted
+# "eleven contracts, each with its own registered executable checker".
+checked_by: check:weekly_instructor_guide_runtime_records
+executable: scripts/_weekly_instructor_guide.py
+validator: scripts/validate_v3_weekly_instructor_guide.py
+reuses: >
+  authoring_draft_grant._chain_link and file_digest (the chain and byte-digest primitives);
+  polish_workbench.canonical_digest (the canonical payload digest inside each link). No second chain
+  or digest implementation is introduced.
+control_traces:
+  - control:release_human_authority
+human_reserved: >
+  Deleting a dead run's lock; inspecting anything STOP AND FLAG names; every acceptance decision.
+limitations: >
+  Local single-operator evidence, not tamper-proof storage; policy-attributed, not cryptographically
+  authenticated. The records prove the bounded path did what they say — never that any guide is good.

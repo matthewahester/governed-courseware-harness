@@ -1,0 +1,535 @@
+id: check:v3_studio_authoring_bridge
+kind: check
+version: 0.16.0
+title: Studio Authoring Bridge - activation boundary, source-use permit, job ownership, and real-kernel drafting proof (candidate v0.1)
+check_type: behavioral
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/integration/studio_authoring_bridge.yml
+executable: scripts/validate_studio_authoring_bridge.py
+contract: contract:studio_authoring_bridge
+lifecycle: proposed
+status: candidate
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Governed Courseware Studio M3 tranche A (mission GCS-M3A-SYNTHETIC-AUTHORING-BRIDGE-001,
+    2026-09-07). The bridge candidate needed an executable owner of its own: the Course Draft
+    checkers govern records and the gateway checker governs a READ-ONLY transport, and neither can
+    say whether a write-capable protocol refused a production entry, kept a job attached to its
+    course, or re-established a source-use permit before generating.
+summary: >
+  The focused synthetic proof of the Studio Authoring Bridge, driven end to end through the REAL
+  one-request-per-process transport and the REAL, UNCHANGED Course Draft kernel v0.2, against a
+  wholly synthetic world materialized in an isolated temporary root OUTSIDE this repository.
+
+  POSITIVE: capabilities reports the contract's own lifecycle, status, activation and (since 0.15.0's
+  commit A2) surface as the record states them (SAB01, for the checkout under test; this repository's contract is active
+  for routes A, B and C at 0.16.0, for each installation's own owner in the standalone local Studio, across the five
+  workflows amendment 5 names, by the record of 2026-12-07), advertises exactly the closed sixteen-operation set the
+  contract lists, in its order (and, since 0.16.0, the four workflows' thirty-two operations apart from it, SAB102),
+  and declares that the bridge calls no model; a prepared plan packet resolves
+  through the real kernel and returns plan and summary digests plus safe display metadata only; a
+  simulated affirmative is recorded by the kernel's own recorder and is labelled simulated; a bounded
+  source selection binds with both RAW and DELIVERED digests; a complete two-unit bundle stages and
+  the real kernel produces a two-page draft and a local Quarto preview with execution disabled; a
+  revision under the SAME unchanged approval changes the staged page bytes and both diff sides are
+  retained as immutable bundle versions; render re-runs the preview; job_status restores metadata and
+  declares that it launched nothing.
+
+  NEGATIVE (each asserted by REFUSAL CODE, not by exit status or a title): the normal PRODUCTION
+  entry follows the checkout's own contract (SAB02): while it is inactive the entry refuses
+  `contract_inactive` and resolves no plan first, and while it is active it reaches its first step;
+  the synthetic path refuses when the
+  request token is wrong, when the ambient environment fact is absent, when it is wrong, and when the
+  declared evaluationRoot is this repository - three independent facts, each failed alone; an input
+  root outside the declared evaluation root refuses `path_rejected`; a command-line argument, a
+  foreign protocol identity, an unknown operation, an unknown top-level key, a duplicate JSON key, a
+  trailing second JSON value, a JSON array, and a NaN constant each refuse; a decline records nothing
+  and creates neither approval record nor target tree, asserted at the moment of the decline; a
+  synthetic evaluation may not name a real approver and the recorder may not be the approver; a stale
+  or rewritten shown-summary digest refuses `scope_drift`; a non-UTF-8 source, a missing source, a
+  traversing source path, and more sources than the ceiling each refuse; a permitted source whose
+  bytes change after selection refuses `scope_drift` before any target exists; a job presented under
+  another course refuses `job_conflict`; production without a recorded approval refuses and creates
+  no target; an unknown job refuses `job_unknown` rather than being created; an exhausted generation
+  allowance refuses `limit_exceeded`; and no existing v3 tracked file changed.
+
+  R1 ADDITIONS (SAB19-SAB25), each a behavioural counterexample that the M3A source failed: a
+  resolved plan whose own `target_root` lies outside the granted evaluationRoot refuses
+  `path_rejected` and creates nothing; a redirected `_bridge` ancestor refuses before a byte is
+  written through it; a permit expiring in the past, and one whose lifetime is unbounded, are both
+  refused, and a permit that expires during a job refuses the next generation; the allowance is
+  charged at RESERVATION rather than at kernel success, a failed generation does not hand it back,
+  a consumed reservation cannot buy a second, and rebinding does not reset it; an ordinary
+  registered UUID course id works end to end and cross-course refusal is preserved; a malformed
+  later page leaves no published version and no transaction directory, a corrected retry succeeds,
+  the produced version is the one whose manifest was supplied rather than a count of staged
+  versions, an older manifest supplied after a newer version refuses `scope_drift`, and two jobs
+  sharing one prepared input root neither collide nor overwrite each other's manifest; and
+  reconciliation reports `recoverable` for a complete job and `refused` — naming what is missing —
+  for a damaged one, without rewriting history.
+
+  R2 ADDITIONS (SAB26-SAB31), each a behavioural counterexample that the R1 source failed: a rebind
+  to different sources says plainly that the standing decision does not cover it and then refuses
+  the reservation `authorization_absent`, while an UNCHANGED scope still reserves under its
+  standing decision with no new ceremony, and a declined replacement authorizes nothing; an
+  approval record whose bytes changed after the decision, and a resolved plan that has been
+  deleted, each refuse `scope_drift` before any reservation and create no target; two genuinely
+  overlapping reservations against a one-generation allowance grant exactly one and the job counts
+  exactly one, with the loser refused cleanly rather than colliding; a deliberately held job lock
+  yields `job_conflict` within its bounded wait and is neither broken nor removed by the operation
+  that waited on it, and an unreadable job record refuses `job_unknown` and is left exactly as it
+  was rather than rebuilt; reconciliation reports the produced version and the newest merely staged
+  version as separate facts, reports the produced version's own pages, calls an intact draft
+  resolvable, and — with every produced page removed while the staged bundle and its manifest stay
+  intact, which is precisely the state R1 called resolvable — refuses, names `producedPages` as
+  what is missing, and still declares that it launched nothing, while a produced page edited
+  outside the harness is reported as changed rather than missing; and `job_status` recovers the
+  bound set by identity and digest, without its relative paths and without source text, reports a
+  decision that covers the current scope, and the in-scope revision it advertises then actually
+  succeeds.
+
+  R3 ADDITIONS (SAB32-SAB36), each a behavioural counterexample that the R2 source failed: a rebind
+  mints a new proposal identity and an answer given for the superseded one records nothing and
+  leaves the replacement scope unauthorized, while the answer to the proposal that now stands is
+  recorded and reserves exactly the source set it named; a re-affirmation over a resolved plan whose
+  bytes changed refuses `scope_drift`, does not re-baseline the job's recorded identity to the
+  altered file, and authorizes no generation; a render started before a reservation and a staged
+  bundle settles without touching the produced version, its manifest, its receipt or the settlement
+  counter, keeps both the newer reservation and the newer staged bundle, and reports which produced
+  version it actually rendered from; reconciliation reports the SUCCESSFUL production history, names
+  the previous PRODUCED version where the newest staged one is a bundle nothing was produced from,
+  and answers a complete revision-availability verdict; and an exhausted allowance and an expired
+  permit each leave an intact, resolvable draft that does NOT advertise a revision, naming why.
+
+  R4 ADDITIONS (SAB37-SAB39), each a behavioural counterexample that the R3 source failed: the
+  staged figures are reported by identity and stand at the target at their recorded digests with
+  their labels, `job_status` reports the produced version's figures by identity and reconciliation
+  reports them known and verified, and a figure removed at the target refuses the draft naming
+  `producedAssets`, withdraws the revision context, and returns when the bytes are restored; a
+  render's provenance is the receipt the target holds after the kernel finishes, matched to the
+  recorded production (version 1 after a produce, version 2 after a revise, with different
+  receipts) and cross-checked against the render evidence; and a render after a revision whose
+  kernel work completed but whose settlement never happened is reported UNVERIFIED with reason
+  `receipt_unrecorded`, attributed to no version, with the pre-kernel observation named separately,
+  while reconciliation refuses the same target.
+
+  R5 ADDITIONS (SAB40-SAB42) and restatements (SAB38, SAB39), for the render-provenance BINDING
+  that Codex's review of R4 found missing: a version-1 receipt substituted at the target after the
+  kernel rendered version 2 and before the bridge's own provenance step is NOT attributed to
+  version 1 - the render is bound to version 2 through the kernel's own attempt history (its last
+  `rerendered` terminal carrying the in-process output digest, the `produced` event before it, and
+  the ONE settled production of this job carrying that event's receipt and source digests), the
+  substituted receipt is reported as a target observation that disagrees with the binding, the note
+  says the target drifted after the render, and `job_status` keeps the attribution and the
+  observation apart; missing evidence (a kernel result without an output digest; an absent
+  history), changed evidence (a settled production whose recorded source digest no longer matches
+  the kernel's produced event), ambiguous evidence (two settled productions recording the same
+  digests), and a real revision landing between the kernel's return and the bridge's settlement
+  each leave the preview attributed to no version, with the closed reason naming the failed link
+  (`render_output_unreported`, `history_absent`, `production_unrecorded`, `production_ambiguous`,
+  `render_event_unbound`), the note presenting the provenance as UNKNOWN without asserting anything
+  about the target, and the produced preview standing; a reservation and a staged bundle landing
+  while the kernel renders survive the render's settlement with every decision, permit, counter,
+  version and receipt identical before and after; SAB38 now asserts the binding's event identities
+  and the agreeing observations after a produce and after a revise; and SAB39's unsettled
+  production is now reported with reason `production_unrecorded`, the reason detail naming the
+  unsettled production's receipt, and no receipt claimed as the render's own.
+
+  R6 ADDITIONS (SAB43-SAB44), for the render-event IDENTITY that Codex's review of R5 found
+  inferred rather than established: R5 took the last history event whose output digest matched the
+  kernel's in-process result to be this render, but the kernel returns no run identity with a
+  render and the same source promotes the same digest, so that event can be another operation's.
+  SAB43: after one production, an ORIGINAL kernel render completes and, before the bridge's own
+  provenance step, a SECOND legitimate render of the same source completes through the kernel's
+  own CLI entry (the kernel unchanged, its approval lock taken in turn); both output digests are
+  MEASURED and equal; the bridge reports the original render as UNKNOWN with reason
+  `render_event_ambiguous`, names neither attempt as this call's (the detail carries the two
+  attempts' sequence numbers as observations only), attributes no version, keeps the preview, and
+  `job_status` carries no binding; a following SEQUENTIAL render is then bound to its own events,
+  its binding stating the bracket that identified it (`historyEventCountAtStart` equal to the
+  history as the two earlier renders left it, `rerenderAttemptsAfterStart` of exactly one, and its
+  own attempt and terminal sequence numbers), and its note states the bracket. SAB44, part A (real
+  fixture): after one production, the original render of version 1 completes and, before the
+  provenance step, a whitespace-only revision is produced through the transport (a different
+  production: different bundle bytes and source digest) and a direct kernel render of it completes;
+  output equality across the two productions is MEASURED and reported (an inequality is reported as
+  a limitation of the real fixture, never as a pass), and the original render is reported
+  `render_event_ambiguous`, attributed to neither version 1 nor the later version 2. SAB44, part B
+  (a LABELLED SYNTHETIC VERIFIER FIXTURE, not a kernel history, hand-built in a temporary root
+  outside this repository): with a history holding a version-1 production, a rerender of it, a
+  version-2 production, and a rerender of version 2 carrying the SAME output digest, the verifier
+  bracketed at the version-1 production reports `render_event_ambiguous` with both attempts
+  observed and names no version; bracketed at the version-2 production it binds to version 2
+  through its one rerender attempt; bracketed after the version-1 rerender across the later
+  production it binds to version 2 likewise; a history holding only the rerender and the later
+  production is `render_event_unbound` with the identified render reported as an observation; the
+  ordinary one-production-one-rerender history binds to version 1; an observed prefix that is not
+  a prefix of the history now is `history_unreadable`; and an unobserved start is
+  `render_event_unbound`. Every earlier case (SAB01-SAB42) is preserved, and SAB38, SAB40 and SAB42
+  now pass through the bracket as well.
+
+  R7 ADDITION (SAB45), for the history parse/hash race that Codex's static inspection of R6 found
+  (finding C1): R6 parsed one read of the kernel's attempt history and then hashed the PATH again,
+  so a history that another legitimate kernel operation atomically replaced between the two reads
+  was reported with one snapshot's events and a later snapshot's digest. SAB45 uses a LABELLED
+  SYNTHETIC HISTORY FIXTURE (not a kernel history) in a temporary root outside this repository and
+  interposes the replacement DETERMINISTICALLY at the reader's parse point and at R6's digest point
+  (instrumentation, not a measurement of Windows scheduling): the reader must report the SHA-256 of
+  the bytes its parsed events came from even though the path holds the newer history afterwards,
+  must hand YAML the bytes it already read rather than an open stream, must have no handle open on
+  the history at the parse point (an atomic replacement succeeds there, which on Windows a handle
+  without FILE_SHARE_DELETE would refuse), and must not hash the path again; the binding a
+  bracketed render reports must carry the consumed snapshot's digest beside its own event count;
+  histories identical but for CRLF and LF line endings must parse to the same events and each
+  report the digest of its own raw bytes; and invalid UTF-8, malformed, empty, foreign and absent
+  histories must keep their UNKNOWN reasons. Every earlier case (SAB01-SAB44) is preserved and no
+  assertion is weakened.
+
+  PRODUCTION-PREPARATION ADDITIONS (SAB46-SAB54, CURR-STUDIO-BRIDGE-PRODUCTION-V01-001 with its
+  addenda 01 and 02), with SAB01 and SAB02 reworded to state their rule for both states. SAB46: this
+  checkout's contract state and its owner decision record agree: an inactive contract states
+  lifecycle proposed, status candidate and source_use.status proposed_and_inactive, and no activation
+  record of this seam exists anywhere under decisions/; an active one states the active form and has
+  exactly one valid record. The active-state cases run in TEST WORLDS only: byte copies of the
+  checkout inside this check's own validation world, never the checkout and never canonical. SAB47:
+  the inactive test world satisfies the rule, its capabilities report inactive with the inactive
+  sentence, and its production entry refuses `contract_inactive` before resolving a plan. SAB48: the
+  active test world (the contract's active lines, its version 0.16.0, which a later activation of this
+  inactive 0.16.0 keeps (0.15.0 for the inactive 0.15.0, 0.14.0 for the inactive 0.14.0, 0.13.0 for the inactive
+  0.13.0, 0.12.0 for the inactive 0.12.0, 0.11.0 for 0.10.0, 0.9.0 before), the records the
+  contract's activation_history lists, and one labelled fixture
+  record rendered from examples/studio_authoring_bridge/activation_record.template.yml, pinning that
+  contract and this check record by SHA-256) satisfies the rule, its capabilities report active with
+  the sentence for routes A, B and C (routes A and C before 0.15.0's commit A2), and production reaches its first step as a production job. SAB49: the rule
+  refuses, each by its own finding, an active contract without a record, a record that pins another
+  digest, a record that pins another version, two records, a decision maker v3's name screen refuses,
+  an inactive contract with a record, an active line without the rest of the active form, a record
+  that also activates a route beyond the admitted ones (route B beside routes A and C, by ACT-SCOPE in 0.13.0 and
+  by its own code, ACT-SCOPE-ROUTE-B, in 0.14.0; since 0.15.0, which admits route B, an unknown route D, by
+  ACT-SCOPE-ROUTE-UNKNOWN), a record that grants publication, and the
+  unfilled template; and it
+  holds for a sound active world and a sound inactive one. SAB50: in the active test world a
+  production job is resolved, approved through the kernel's own recorder as "Jane Abbott" (a name the
+  old substring screen refused), reserved, staged and produced; a later decision naming another person
+  refuses `authorization_mismatch`, changes nothing and authorizes nothing, and a later decision
+  naming the same person, with surrounding spaces, is bound. SAB51: every operation on an existing job
+  refuses `authorization_mismatch`, with the job record and the job's world unchanged, both for a
+  synthetic job continued as production and for a production job continued as synthetic; and every
+  job lookup in the engine passes the request's authorization, with resolve looking an existing job
+  up before the kernel runs. SAB52: a non-ASCII course title is resolved and approved through
+  production and comes back intact in the display, the kernel's resolved plan, summary and approval
+  record, and the job record; and the kernel's own draft-plan stdout is measured (finding F5): its
+  bytes, the platform's default decoding against strict UTF-8, and the bridge's own decoding. SAB53:
+  while a job has not produced, an existing target refuses `path_rejected` at resolve (no job is
+  recorded) and at every reservation (nothing is reserved), on both paths, and a produced job's next
+  reservations, a revision and units drafted again, are still reserved. SAB54: the kernel's whole
+  target rule, which the bridge CALLS (the kernel's own `resolve_target`, never reimplemented), refuses
+  at resolve a target inside a Quarto project, under a public-surface manifest, beside a render-output
+  folder, under a publication or LMS folder name, reached through a junction, or holding a traversal
+  segment, and on the production path one that overlaps the engine or sits in a Quarto project, each
+  `path_rejected` naming its rule with no job recorded; an existing folder still refuses, as
+  `existing_target`; a marker that appears after resolve refuses the next reservation with nothing
+  reserved; a target outside every public tree is accepted and produced as before; and every rule's
+  label is held to the kernel's own refusal.
+
+  SYLLABUS-START ADDITIONS (SAB55-SAB69, CURR-STUDIO-SYLLABUS-START-V01-001, version 0.10.0), with SAB01
+  restated for the sixteen operations and SAB46 for the activation's history; SAB51 now probes the six new
+  operations as well, and the active test world moves its version to 0.11.0. SAB55: the contract states each
+  operation's deadline group (30 s or 300 s) and the reading's bounds as the engine holds them, and
+  capabilities report both. SAB56: prepare_syllabus converts a synthetic syllabus in each of the five formats
+  to exactly the converter's own output (for a PDF, computed from the first pdftotext on the machine, whichever
+  it is, and named by its own version answer), writes the text and its conversion record immutably and named by
+  digest, recognizes the same file prepared again, removes and records a byte-order mark, and returns no text.
+  SAB57: it refuses another format, undecodable text, a package that is not one, each screen (Cf, Co and Cn
+  characters, a control, U+FFFD, "ultrathink" and "ultracode" in any case, an empty text) and the 64 KiB bound,
+  content-free, writing nothing and recording no job. SAB58: the consent binds the text, the conversion record,
+  its route (route A here; route C, admitted since 0.13.0, in SAB79; route B, admitted since 0.15.0, in SAB92), the
+  setting, the cap, the name and the date, expires within 24 hours, records only `approved`, and refuses a route
+  outside the admitted ones (route B, by the rule routes_a_and_c_only, from 0.13.0; route D, by the rule
+  routes_a_and_b_and_c_only, since 0.15.0), a changed text, the recorder as the approver, the name screen and, on the synthetic
+  path, a real-looking name; a text changed after it refuses the reservation. SAB59: a reservation needs a
+  standing consent, charges each attempt up to the cap, never hands one back through a new preparation and
+  consent, and refuses an expired consent. SAB60: record_reading consumes its reservation either way, keeps the
+  carrier, refuses an invalid reading by its codes only and writes no record, records a valid one as revision 1
+  of an ordinary 0.3.0 record with v3's classifications (a private-by-kind field private_lms), returns the
+  bounded card, and refuses each break of the carrier's own grammar by its code. SAB61: record_answers writes
+  revision 2 superseding revision 1 by digest, each answer a decision kept or changed in the one person's name,
+  answers a blocking configuration question, and refuses a missing or unexpected answer, another person, the
+  recorder as the decider, P4, a changed answer marked kept and changed words that do not state their value, by
+  code. SAB62: request_plan
+  refuses an existing target, a public tree and a target outside the evaluation root before writing, refuses P4
+  and P5, returns a blocked derivation's blocker codes, writes the plan request, and resolve_plan then takes
+  exactly that plan. SAB63: the whole front half, through resolve_plan, bind_sources with no sources and
+  record_decision, in each of the five formats, with job_status reporting it and the production gates refusing
+  a front-half job. SAB64: one person per job on both paths, and the name screen on the production path. SAB65:
+  the activation's history (since 0.16.0 its six entries, the 2026-10-24, 2026-10-27, 2026-10-30, 2026-11-06,
+  2026-12-02 and 2026-12-05 records; five at 0.15.0):
+  inactive with its history holds, a historical record whose bytes changed or that is missing fails, an unlisted
+  record fails, and active with its history and one current record holds. SAB66:
+  every syllabus-start response is content-free: no syllabus text, carrier text or path beyond the card's
+  bounded values. SAB67: the Word reader's rules and refusals, on packages built in memory. SAB68: a job that
+  holds a plan takes no syllabus start: each of the six front-half operations refuses it `job_conflict`, and its
+  record and input root are unchanged. SAB69: while the contract is inactive, each of the six refuses a production
+  request `contract_inactive`, writing nothing and recording no job (while it is active, SAB64 proves the
+  production path).
+
+  ADDENDUM 01 ADDITIONS (SAB70-SAB72, CURR-STUDIO-SYLLABUS-START-V01-001 addendum 01, 2026-10-26, Matt Hester's A1 to
+  A4; the version stays 0.10.0). SAB70: every string of the reading's carrier passes the syllabus text's screens but
+  the empty-text rule. In the engine, every string position of the fixture carrier, at every depth and keys included,
+  with every sample of every screen (Cf, Co and Cn characters, controls, U+FFFD, "ultrathink" and "ultracode" in any
+  case), gives CARRIER_CHARACTER; through the transport, each screen in a fact's value, a proposal's words, a
+  question, an outcome, a unit title and a key is refused CARRIER_CHARACTER by code alone, with nothing composed or
+  recorded, the carrier kept and the attempt spent; a clean carrier records as before, and the card's own cleaning
+  stands as a second line. SAB71: every string of record_answers' answers passes the same screens: each screen in an
+  answer's words, in a string and a key inside its value, deep inside its value, and in a blocking question's answer,
+  refuses malformed_request naming the answer's id, the part and the screen, with none of its content and nothing
+  written; clean answers record as before. SAB72: the Word reader refuses every damaged or unusual package by its own
+  reason and raises nothing else. That covers the review's seven edge cases (a valid control, a corrupt deflate
+  stream in the document part and in _rels/.rels, content nested 3,000 deep, a UTF-16 and a UTF-8 part with an
+  internal entity, bytes that are not a ZIP archive), further damage (bzip2, LZMA and Zstandard corruption, a
+  compression method zipfile does not read, an encrypted member, a truncated archive), a UTF-16 _rels/.rels with a
+  document type, encodings the parser cannot read, and nesting at the bound and one level past it; a deterministic
+  sweep of 600 damaged packages raises nothing else; and prepare_syllabus answers each bad package with
+  source_rejected and the reader's reason, writing nothing and recording no job. SAB66 now runs after every other
+  case, so its sweep covers every syllabus-start response of the run, SAB67 to SAB72 included.
+
+  ADDENDUM 02 ADDITIONS (SAB70 and SAB71 extended, CURR-STUDIO-SYLLABUS-START-V01-001 addendum 02, 2026-10-26, Matt
+  Hester's A5 to A7; the version stays 0.10.0): lone surrogates, Unicode category Cs, which strict JSON admits as
+  escapes. SAB70, in the engine: U+D800, U+DBFF, U+DC00 and U+DFFF are each invisible_character; at every string
+  position of the fixture carrier, keys included, each gives exactly the codes a zero-width space gives there,
+  CARRIER_CHARACTER among them, so a lone surrogate alone adds no CARRIER_SHAPE or CARRIER_LIMIT; a lone high and a
+  lone low surrogate in a fact's value, a question and a key each give CARRIER_CHARACTER alone, and the kept copy is
+  the same JSON with ASCII escapes, which reads back to the carrier, as do five escape sequences parsed by the
+  transport's own strict parser; a clean carrier's kept copy, ASCII or not, is byte for byte as before. Through the
+  transport, the same six variants, each sent as a JSON escape, are refused CARRIER_CHARACTER alone, the attempt
+  spent, the attempt's folder holding only the kept carrier.json, which reads back to the carrier sent, and no record
+  written; a clean carrier that is not ASCII records, its kept copy in UTF-8 as before. SAB71: a lone high and a lone
+  low surrogate in an answer's words, in a string inside its value and in a key inside it are each refused
+  malformed_request with screen invisible_character, the answer's id and the part, and nothing written. SAB66's sweep
+  covers those responses and holds that no response carries a lone surrogate.
+
+  THREE-STEPS ADDITIONS (SAB73-SAB78, CURR-STUDIO-THREE-STEPS-V01-001, version 0.12.0, on Matt Hester's "Three steps v3
+  mission: T1–T5 as recommended, go, subagent approved"; the contract inactive again). Every expectation is computed
+  from the converter's own output, never from the engine's. SAB73: a synthetic PDF whose ToUnicode map gives five U+0088
+  and two U+200B is prepared with each U+0088 read as U+2022 and each U+200B removed, under the first pdftotext on the
+  machine, whichever it is: the stored text, its size and digest, the counts in the response (pdfStandIns), in the
+  conversion record beside byte_order_mark_removed (pdf_stand_ins) and again on a second preparation, the converter's
+  own name and version, and the screens passing; and two PDFs built in memory straddle the 64 KiB bound across the
+  stand-ins, the one within it only before them refused limit_exceeded with nothing written, the one over it only before
+  them prepared at its stored size. SAB74: a PDF that also holds a character the screens refuse (the committed fixture's
+  two U+0090, and in memory a direction override, a word joiner, a private-use character and U+FFFD) is still refused
+  source_rejected, with detail exactly {where, screen, codePoint, occurrences} for the first refused character of the
+  text after the stand-ins, integers both, no pointer to a text, nothing written, no job recorded and no text carried.
+  SAB75: in the text formats, each character screen names its first refused character in text order (U+200B in
+  Markdown, a private-use, an unassigned and a direction-override character, a control, U+0088 outside a PDF, U+FFFD),
+  and the empty-text and hidden-word refusals keep exactly {where, screen}. SAB76: through the whole front half, the
+  counts stand in the response, in job_status's syllabusStart, in the conversion record and in both revisions of the
+  composed offering record, which offering-check passes. SAB77: Markdown, plain text, TeX and Word give pdfStandIns null
+  and a conversion record of exactly its four keys, a TeX syllabus's composed record carries no entry, and a PDF holding
+  neither character records both counts as zero; it prints the exact shapes. SAB78: the activation's history lists the
+  2026-10-27 record (sha256 b29bbcc3..., 0.11.0, superseded by 0.12.0) beside the 2026-10-24 record, and since 0.13.0
+  the 2026-10-30 record after them (SAB83), three entries in all; inactive with that history holds, a changed or
+  missing 2026-10-27 record fails (ACT-HISTORY), an unlisted fourth record fails while inactive
+  (ACT-INACTIVE-WITH-RECORD) and an unlisted second current record while active (ACT-RECORDS), and active with its
+  history and one current record holds. SAB65 expected that two-entry history at 0.12.0 and expects the three-entry
+  history since 0.13.0, and the active test world stated 0.12.0 and states 0.13.0 since. Carrier refusals (SAB70) and
+  answer refusals (SAB71) are unchanged.
+
+  ROUTE C ADDITIONS (SAB79-SAB84, CURR-STUDIO-ROUTE-C-V01-001, version 0.13.0, on Matt Hester's "Route C v3 mission:
+  VC1–VC6 as recommended, go, subagent approved"; the contract inactive again, admitting routes A and C). Every route C
+  case uses a visibly synthetic connection identity (all zeros); no connection exists and nothing is sent. SAB79: a
+  consent on route C with the connection's identity as its setting is recorded, with route C and the identity in the
+  consent record, the job's block and job_status's syllabusStart, and route C's own words, which hold no address and
+  no identity; at one frozen instant, on one text, its id differs from a route A consent's and from the same
+  connection's at a new revision, and equals a second consent of the same route and setting, so the route and the
+  setting are among the id's inputs. SAB80: through the whole front half on route C, reserve_reading returns route C
+  and the identity, both revisions of the composed offering record carry them in the reading block, and
+  offering-check passes each. SAB81: refused before anything is written, each with detail exactly {where, rule} and no
+  setting in the response, the job record and the input root unchanged: route C with a drafting setting, route A with
+  an identity (malformed_request), route C with an upper-case, short, long or revision-less identity or a capitalized
+  prefix (malformed_request), route B and route c (authorization_mismatch, rule routes_a_and_c_only). SAB82: capabilities
+  report contract.routes and reading.routes as ["A", "C"], with no reading.route, in the checkout, the inactive and the
+  active test world, and in a copy whose one activation line is flipped; the lists equal the contract's
+  source_use.routes and source_use.reading.routes and the engine's one tuple, which the capabilities and the consent
+  both use; between the worlds the answers differ only in the state they report. SAB83: the activation's history at
+  0.13.0: three entries, the 2026-10-30 record (sha256 3d7b8975..., 0.12.0, superseded by 0.13.0) pinning contract
+  and check 0.12.0; inactive with it holds, a changed or missing 2026-10-30 record fails (ACT-HISTORY), an unlisted
+  fourth record fails while inactive (ACT-INACTIVE-WITH-RECORD); active with one current record of routes A and C
+  holds; a record of route A only, of route C only, of routes A, B and C, for other users or for another surface
+  fails ACT-SCOPE, each naming its own field, and one that grants route B fails ACT-GRANTS. SAB84: the active
+  sentence names routes A and C, drafting and the syllabus reading, and keeps "Nothing is published"; the inactive
+  world carries no active sentence. SAB01, SAB47 and SAB48 hold an active sentence to routes A and C, SAB46 to SAB49
+  read the new forms (ACTIVE_FORM's accepted_for_routes_a_and_c, SCOPE_FORM's routes [A, C] with route_a and route_c,
+  the grant key model_permission_beyond_routes_a_and_c, the active test world's 0.13.0), SAB55 the capabilities'
+  routes, SAB58 the refused route's rule, and SAB65 and SAB78 the three-entry history; no existing case changes its
+  verdict.
+
+  OWNER SCOPE ADDITIONS (SAB85-SAB90, GCS-REL-G1, version 0.14.0, on Matt Hester's D13 of 2026-12-01, "D13: amend
+  activation scope to each installation's own owner via G1"; amendment 3 to the source-use posture; the contract
+  inactive again). The users scope of a current record is each installation's own owner, installation_owner_only
+  (SCOPE_FORM), and the bridge's run-time behaviour is unchanged. Each case edits the fixture record's scope in small
+  negative test worlds, holds the unedited record as its control, and holds that the check refuses each edit by
+  exactly its own code, naming the field. SAB85: users decision_maker_only, the scope before the amendment, plain or
+  quoted (ACT-SCOPE-USERS-OLD). SAB86: no users line (ACT-SCOPE-USERS-MISSING). SAB87: any other users value, among
+  them a near miss, another case, a list and an empty value (ACT-SCOPE-USERS-OTHER). SAB88: a surface that names the
+  web site (ACT-SCOPE-WEB-SITE), while a surface that is neither the installed Studio nor the web site stays
+  ACT-SCOPE. SAB89: route B among the routes, in any place or case, or a route_b description in the scope
+  (ACT-SCOPE-ROUTE-B); a record that grants route B still fails ACT-GRANTS (SAB83). SAB90: the activation's history
+  at 0.14.0: four entries, the 2026-11-06 record (sha256 86f75b6b..., 0.13.0, superseded by 0.14.0) pinning contract
+  and check 0.13.0, its users scope decision_maker_only read by its pin and not refused; inactive with it holds, a
+  changed or missing 2026-11-06 record fails (ACT-HISTORY), an unlisted fifth record fails while inactive
+  (ACT-INACTIVE-WITH-RECORD), and active with one current record of each installation's own owner holds; the
+  contract's source_use.users is installation_owner_only, with its users_scope and users_basis, and the template's
+  scope is SCOPE_FORM. SAB49 and SAB83 now expect ACT-SCOPE-ROUTE-B for a record that admits route B, and SAB83
+  ACT-SCOPE-USERS-OTHER for other users and ACT-SCOPE-WEB-SITE for a public web site surface, in place of ACT-SCOPE;
+  each is still refused. SAB65, SAB78 and SAB83 expect the four-entry history, and the active test world states
+  0.14.0. SAB84's active sentence is unchanged: the bridge's words are run-time behaviour, which this version does not
+  change.
+
+  AMENDMENT 4 ADDITIONS (SAB91-SAB98, GCS-REL-G1B, version 0.15.0, on Matt Hester's Gate 3 of 2026-12-05, "Harness
+  bridge contract 0.15.0 (G1b): Widen scope for users: installation_owner_only on surface:
+  standalone_local_governed_courseware_studio across three routes"; amendment 4 to the source-use posture; the
+  contract inactive again). A current record's scope is routes exactly [A, B, C], each described, for
+  installation_owner_only, on standalone_local_governed_courseware_studio (SCOPE_FORM), and its grants_no_authority
+  holds hosted_multi_user_service and model_permission_beyond_routes_a_b_c, each false. At run time the bridge admits
+  route B, whose setting is exactly the API connection's identity (api:<16 hex>@<12 hex>), refuses a route A setting
+  that begins with api: as it refuses one that begins with endpoint:, names the admitted routes in the rule
+  routes_a_and_b_and_c_only and the words "routes A, B and C only", and gives routes A and B their own consent words;
+  nothing else changes. Every route B case uses a visibly synthetic API identity (all zeros); no API connection, key
+  or provider exists, and nothing is sent. SAB91: the contract, the check, the bridge and the template state 0.15.0,
+  routes A, B and C, each installation's own owner, the standalone local Studio and the new grants, and the inactive
+  and the active test world each hold. SAB92: a route B consent with the API identity is recorded, with route B's
+  words and the identity in the record, the job and job_status, its id moving with the route and with the API
+  connection's revision; route A refuses a setting that begins with api: or endpoint: (malformed_request,
+  route_a_setting_not_connection_identity). SAB93: route B with an upper-case, short, long, revision-less, empty or
+  non-hexadecimal identity, a capitalized or upper-case prefix, route C's identity or a drafting setting, and route C
+  with an API identity, are refused malformed_request by their route's rule; routes D, b, 'B ', ' B', route_b and AB
+  are refused authorization_mismatch by the rule routes_a_and_b_and_c_only; each with its words, nothing written and
+  no setting in the response. SAB94: users other than installation_owner_only, among them a list, a mapping, a null
+  and another case (ACT-SCOPE-USERS-OTHER), decision_maker_only (ACT-SCOPE-USERS-OLD) and no users
+  (ACT-SCOPE-USERS-MISSING). SAB95: a route outside A, B and C, in any case or form (ACT-SCOPE-ROUTE-UNKNOWN), and
+  any other list of the three, among them [A, C], an empty or missing list, a repeated route and another order
+  (ACT-SCOPE-ROUTES-OTHER); the three, quoted, hold. SAB96: a surface that names a hosted or multi-user web service
+  (ACT-SCOPE-HOSTED-SERVICE) or the web site (ACT-SCOPE-WEB-SITE), the 0.14.0 surface
+  installed_governed_courseware_studio (ACT-SCOPE-SURFACE-OLD), and any other surface or none
+  (ACT-SCOPE-SURFACE-OTHER). SAB97: a record that grants, lacks, or gives any value but false to either new grant key
+  (ACT-GRANTS). SAB98: the activation's history at 0.15.0: five entries, the 2026-12-02 record (sha256
+  eaeee4b2..., 0.14.0, superseded by 0.15.0) pinning contract and check 0.14.0, read by its pin and not refused
+  though its routes are [A, C], its surface the installed Studio and its grants route_b: false; a changed or missing
+  2026-12-02 record and a changed pin fail (ACT-HISTORY); taken out of the history it fails while inactive
+  (ACT-INACTIVE-WITH-RECORD) and, as the current record while active, by its pins, routes, surface, missing route B
+  description and grants; an unlisted sixth record fails while inactive; and its scope or its grants in a current
+  record are refused. ACT-SCOPE-ROUTE-B is retired. Changed expectations, each still a refusal of what stays
+  refused: SAB49's extra route is D (ACT-SCOPE-ROUTE-UNKNOWN); SAB58's refused route is D, by
+  routes_a_and_b_and_c_only; SAB81 refuses route B with a drafting setting or with route C's identity by route B's
+  rule (malformed_request) and route c by routes_a_and_b_and_c_only; SAB55 and SAB82 expect routes [A, B, C]; in
+  SAB83 a record of route A only or of route C only fails ACT-SCOPE-ROUTES-OTHER beside ACT-SCOPE, one of routes A
+  and C fails ACT-SCOPE-ROUTES-OTHER, and one that grants a hosted multi-user service fails ACT-GRANTS; SAB88's other
+  surface fails ACT-SCOPE-SURFACE-OTHER; SAB89 holds routes A, B and C and refuses routes A, C and B and routes A and
+  C (ACT-SCOPE-ROUTES-OTHER), routes A, C and b (ACT-SCOPE-ROUTE-UNKNOWN) and a missing route B description
+  (ACT-SCOPE). SAB65, SAB78, SAB83 and SAB90 expect the five-entry history, and the active test world states 0.15.0,
+  with the active form's source_use.status accepted_for_routes_a_b_and_c. At commit A, SAB84's active sentence was
+  unchanged and still named routes A and C; commit A2 changes it (below).
+
+  COMMIT A2 ADDITIONS (SAB99-SAB100, GCS-REL-G1B-B, version 0.15.0 still, on Matt Hester's twelfth disposition of
+  2026-12-05, item 1, Q4; the contract still inactive). Three run-time changes before his sentence activates 0.15.0,
+  and nothing else. SAB84: the active sentence names routes A, B and C, each in amendment 4's words, for each
+  installation's own owner in the standalone local Studio, under the recorded owner decision, and keeps its closing
+  claims (nothing is published; no publication, deployment, LMS write or release path; a produced draft is not an
+  accepted course); it no longer says routes A and C only or the decision maker's own use, and holds no identity or
+  address; SAB01, SAB47 and SAB48 hold an active sentence to routes A, B and C. SAB99 (RR2): route A refuses a
+  setting that begins with api: or endpoint: in any letter case, Api:, API:, Endpoint:, ENDPOINT: and mixed cases
+  among them, each malformed_request with route_a_setting_not_connection_identity and route A's words, nothing
+  written and no setting in the response; in-process, every letter case of either prefix (8 and 256 spellings) is
+  refused; routes B and C keep their own rules exactly; a route A drafting setting, and one that begins with API but
+  no colon, still record. SAB100: capabilities report contract.surface, the contract's own source_use.surface line,
+  equal to the parsed source_use.surface in the checkout and both test worlds; through the real transport, in one
+  more test world, "unknown" when the line is missing, empty, outside source_use or only a decoy elsewhere, or the
+  record is missing or unreadable, and another value as the record states it. SAB01, SAB47 and SAB48 also hold
+  contract.surface to the parsed source_use.surface.
+
+  WAVE 1 ADDITIONS (SAB101-SAB110, Studio Authoring Bridge 0.16.0, commit A, inactive). Four more workflows beside the
+  Course Draft, each driving its UNCHANGED kernel through its own command-line entry, through the real transport, in
+  synthetic worlds outside this repository built from each kernel's own synthetic fixtures. SAB101: in the inactive
+  test world every one of the thirty-two workflow operations under production authorization is refused
+  `contract_inactive`, writing nothing under the root it names and leaving no job record, while in the active test
+  world the same production requests reach their job lookup (`job_unknown`); the synthetic path resolves a plan for
+  each workflow in the inactive world. SAB102: capabilities report the five workflows, each workflow's closed
+  operation list and deadline groups (30 for bind_sources, reserve_generation and job_status, and for a guide's stage_source, which runs no
+  kernel; 300 for the rest), the
+  workflow limits and yes-or-no toolchain flags with no path, as the contract's `workflows` lists them; the sixteen
+  Course Draft operations and their deadlines are unchanged; a name outside the set (a program's revise or render
+  among them) is `unknown_operation`. SAB103: the Assessment Draft from plan to render, untagged through XeLaTeX: a
+  plan carrying an answer key or a rubric (`source_rejected`, private_material), a ceiling short of key-free
+  (`authorization_mismatch`, ceiling) and a target not in the platform's own form (`path_rejected`) are refused before
+  the kernel; a source under a rubrics folder is refused (private_path); drafted content carrying an answer key is
+  refused; a tagged toolchain root for an untagged plan is refused; the draft is produced, revised under the same
+  approval to new bytes and rendered, each output the reported bytes; job_status restores the history; a changed plan
+  under the same job is refused (`scope_drift`, material_plan_change), and so are a render and a reservation after
+  the resolved plan changed. SAB104: a tagged Assessment Draft without its tagged toolchain root, with an XeLaTeX
+  folder alone, or with a missing root is refused before the reservation is consumed and before the kernel runs (the
+  target never appears), with no fallback to an untagged profile; with V3_TAGGED_TOOLCHAIN_ROOT naming a folder it is
+  produced and rendered tagged, and a render without the root is refused. SAB105: the Assessment Program from its
+  synthetic syllabus world: a revise reservation, a stage missing a child and a child carrying solutions are refused;
+  every produce child is staged, checked by the kernel and produced, with the program's accounting (producedEquals
+  Planned, the plan's dispositions, the program's records). SAB106: the Weekly Instructor Guide from plan to its clean
+  PDF, an Edge render and a revision; a target under assessments/ (assessment_path), private assessment paths in the
+  plan (private_material) and a document bound to another plan (document_plan_mismatch) are refused; in a shared
+  evaluation root a guide target inside an assessment job's target (assessment_path_collision) and an assessment
+  target inside a guide job's target (guide_path_collision) are refused before the kernel. SAB107: the Instructor
+  Guide Program: a plan without no_binder true, or with it false, is refused (`authorization_mismatch`, ceiling)
+  before the kernel; a revise reservation and a stage missing a week are refused; both produce weeks are produced
+  with their clean PDFs and no binder. SAB108: a job id belongs to the workflow whose ledger holds it: every other
+  workflow's job_status and resolve_plan, and the Course Draft's job_status, resolve_plan and reserve_generation,
+  refuse it `job_conflict` (job_belongs_to_another_workflow), in both directions, before any kernel runs, and each
+  ledger holds only its own jobs. SAB109: a sitecustomize audit on PYTHONPATH observes the transport and every Python
+  kernel process the workflow requests started and records no network event of the transport's own set; no workflow
+  response carries a machine path outside the declared evaluation roots, a traceback, or drafted content (a staged
+  guide document's plan binding, the resolved plan's file name and digest, is the job's identity, not drafted
+  content; Edge is not a Python process, and its no-network flags are the kernel's). SAB110: the 2026-12-05 record is history, read by
+  its pin (sha256 1bbdec28..., 0.15.0, superseded by 0.16.0); a changed or missing record and a changed pin fail
+  (ACT-HISTORY); out of the history it fails while inactive (ACT-INACTIVE-WITH-RECORD) and, as the current record
+  while active, by its pins (ACT-PIN). Changed expectations: SAB65, SAB78, SAB83, SAB90 and SAB98 expect the six-entry
+  history and an unlisted seventh record; SAB91 the 0.16.0 versions, the forms 0.15.0 introduced being unchanged; SAB18
+  admits the three new modules.
+
+  WAVE 1 COMMIT A2 ADDITIONS (SAB111, Studio Authoring Bridge 0.16.0 still, on Matt Hester's answers of 2026-12-07 to
+  commit A's questions 1 and 2; the contract still inactive). Amendment 5 to the source-use posture
+  (source_use.workflows, workflows_scope, workflows_basis): the five workflows, on routes A, B and C, for each
+  installation's own owner in the standalone local Studio, from public or instructor-selected course sources only,
+  private assessment banks, answer keys, rubrics and student records excluded. SCOPE_FORM gains workflows, exactly
+  [course_draft, assessment_draft, assessment_program, weekly_instructor_guide, instructor_guide_program] in that
+  order, and a current record whose scope.workflows is anything else is refused ACT-SCOPE-WORKFLOWS. SAB111: the
+  contract's source_use.workflows, SCOPE_FORM and capabilities' workflows are the same five, the scope and basis say
+  what amendment 5 admits and excludes and whose decision it is, and the template carries the five; a current record
+  with no workflows, the Course Draft alone, the four added workflows alone, the five and a sixth, the five in another
+  order, a name in another case, a name repeated, a workflow outside the five in place of one, or one word for all is
+  refused ACT-SCOPE-WORKFLOWS and by nothing else, naming scope.workflows; the unedited record holds. SAB84: the active
+  sentence also names the five workflows and amendment 5's sources ("from public or instructor-selected course sources
+  only (no private assessment bank, answer key, rubric or student record)"). Changed expectations: SAB98's 2026-12-02
+  record and its scope, and SAB110's 2026-12-05 record, read as the current record, also fail ACT-SCOPE-WORKFLOWS.
+
+what_it_does_not_establish: >
+  It calls no model, opens no network connection, reads no real course, and runs no existing gateway.
+  A passing run is engineering evidence that the bridge's declared boundaries hold. It is not
+  acceptance, not integration, not selection, not activation, not permission to transmit any real
+  source, and not a finding about the factual, pedagogical, accessibility, rights, or release status
+  of anything the kernel staged. The fixture bundle it uses declares in its own record that it is not
+  model output. The active-state cases run in test worlds only, with a labelled fixture decision record
+  that is nobody's decision; they activate nothing in this repository. The syllabus-start cases convert
+  synthetic syllabi only and read hand-written carrier fixtures that declare in their own files that they
+  are not model output; nothing is sent to any model, and no real syllabus is read. The route C cases name
+  a visibly synthetic connection identity (all zeros); no model connection exists, is made or is read.
+
+runtime_records: >
+  Execution creates only mission-owned records: job metadata and its per-job lock file under
+  _state/studio_authoring_bridge/jobs/ and (since 0.16.0) _state/studio_authoring_bridge/workflows/, whatever the
+  unchanged kernels themselves write under their own _state folders for their synthetic attempts, and everything else inside the
+  isolated temporary evaluation roots, which the validator discards. No pre-existing ledger is reused,
+  repaired, or deleted. The two test worlds and SAB49's small negative worlds are built inside the
+  check's own validation world, each with its own _state, and the discard of that world removes them.

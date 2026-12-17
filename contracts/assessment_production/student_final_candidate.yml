@@ -1,0 +1,61 @@
+# v3 record — Assessment-Production artifact contract. NON-EXECUTABLE (student-facing final assessment candidate).
+id: contract:student_final_candidate
+kind: artifact_contract
+version: 0.1.0
+title: Student-Final Assessment Candidate (student-facing content only)
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2 student-final assessment concept (runbooks/assessment/assessment_production_private.yml student-facing package) + docs/33 surface/artifact-maturity
+  disposition: port_with_rewrite
+summary: >
+  A candidate for the STUDENT-FACING final form of a produced assessment. It contains student-facing material
+  ONLY — the item stems/prompts a student sees. It is prepared under an explicit named
+  `student_final_preparation` operation grant. Keys, correct answers, worked solutions, rubric internals,
+  scoring detail, verification records, instructor notes, secure metadata, and draft-only markings NEVER enter
+  it. Visible point values / scoring labels appear ONLY when explicitly authorized and backed by the applicable
+  rubric/scoring decision. Due dates, submission mechanics, gradebook settings, and authoritative LMS
+  configuration are NOT inferred into it (the LMS stays authoritative for those). It is staged privately until a
+  separately authorized Delivery Preparation + human release.
+required_fields:
+  - candidate_id                       # synthetic id
+  - base_assessment_ref               # the produced assessment this student form derives from (by ref)
+  - operation_grant_ref               # the named student_final_preparation grant this work sits under
+  - student_package                   # student-facing content ONLY (item stems/prompts a student sees)
+  - ownership                         # single owner: student_facing (never mixed student + instructor)
+  - manifest_inventory                # every produced student artifact is inventoried (no omission)
+  - boundary_statement                # private staging; off every public render/export surface
+content_rule: >
+  The student package holds student-facing content ONLY. It carries NO answer key, correct answer, worked
+  solution, rubric internals, scoring detail, verification record/evidence, instructor note, secure variant/
+  metadata, or draft-only marking. A single artifact may not mix student-facing and instructor-only ownership.
+scoring_rule: >
+  A visible point value or scoring label appears ONLY when explicitly authorized and backed by the applicable
+  rubric/scoring decision (a rubric_scoring-grant-backed basis). Absent that authorized basis, no scoring is
+  shown.
+lms_and_dates_rule: >
+  Due dates, submission mechanics, gradebook settings, and authoritative LMS configuration are NOT inferred into
+  the student candidate. The LMS is authoritative for those; the student package neither states nor synthesizes
+  them.
+authorization_rule: >
+  Student-final preparation requires an explicit named `student_final_preparation` operation grant
+  (contract:ap_operation_grant) under the produce_private ceiling — human-granted, never fabricated, never
+  raising authorization. Reading named existing private material additionally requires a separate private-content
+  access grant (read is distinct from write). It adds no new authorization ladder.
+checked_by: check:student_final_boundary
+control_traces:
+  - control:boundary_public_private_lms
+  - control:verification_record_key_audit_trail
+  - control:release_human_authority
+private_public_boundary: >
+  PRIVATE staging until Delivery Preparation + release. Student-facing content only; every instructor-only or
+  private field is excluded; it is off every public render/export surface.
+gate_effect: >
+  It scopes the student-facing candidate. A key/solution/rubric-internal/verification-evidence/instructor-note/
+  secure-metadata/draft marking in the package, visible scoring without an authorized rubric/scoring basis,
+  inferred due-date/submission/gradebook/LMS content, mixed student+instructor ownership, or a produced artifact
+  omitted from the manifest fails closed. It certifies no assessment validity and grants no release.
+human_reserved: approving the student-final form; authorizing visible scoring; delivery; release.
+limitations: >
+  PRIVATE student-facing artifact substrate, not a released exam. It carries student-facing content by
+  reference; it produces no keys and certifies no correctness, difficulty, accessibility, or release.

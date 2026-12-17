@@ -1,0 +1,365 @@
+# SYNTHETIC course offering interpretation record (grammar 0.2.0, scope ordinary) for the synthetic exemplar
+# SYN-DATA-2100, Introductory Data Science. A MODEL READING: written by Claude Code (Opus 5.5) on 2026-12-12, not by a
+# person. Every fact quotes the synthetic syllabus beside it. No real course, institution, instructor, student or
+# offering is represented. The two decisions are Matt Hester's: on 2026-12-12 he adopted, as written, the sentences
+# each decision quotes. Nothing else here is a human decision. Input root: this folder.
+# The grading table is read with the headed-table and decimal-weight shapes the record contract admits since
+# 2026-12-12; its four components and weights are private (private_lms) and no public field carries them.
+schema_type: course_offering_interpretation
+grammar_version: 0.2.0
+record_id: coi-syn-data-2100-spring-2027
+revision: 1
+supersedes: null
+scope: ordinary
+sources:
+  syllabus:
+    role: official
+    path: syllabus.md
+    sha256: 61a24bc77f0489aa0d120171ef5b97e1c0524e34195ebc0a2cdbc9079d548063
+    encoding: utf-8
+  schedule_calendar: null
+facts:
+- fact_id: F-label
+  field: course.label
+  value: SYN-DATA-2100
+  evidence:
+  - 'Course: SYN-DATA-2100, Introductory Data Science'
+  classification: public_eligible
+- fact_id: F-title
+  field: course.title
+  value: Introductory Data Science
+  evidence:
+  - 'Course: SYN-DATA-2100, Introductory Data Science'
+  classification: public_eligible
+- fact_id: F-credits
+  field: offering.credit_hours
+  value: 3
+  evidence:
+  - 'Credits: 3 credit hours'
+  classification: public_eligible
+- fact_id: F-term
+  field: offering.term
+  value: Spring 2027
+  evidence:
+  - 'Term: Spring 2027'
+  classification: public_eligible
+- fact_id: F-meetings
+  field: offering.meeting_pattern
+  value: Tuesday and Thursday, 75 minutes
+  evidence:
+  - 'Meetings: Tuesday and Thursday, 75 minutes, in a computer lab'
+  classification: public_eligible
+- fact_id: F-delivery
+  field: syllabus.statement
+  value: 'Delivery: in person; every meeting is a hands-on lab session, so the course is lab-led'
+  evidence:
+  - 'Delivery: in person; every meeting is a hands-on lab session, so the course is lab-led'
+  classification: public_eligible
+- fact_id: F-audience
+  field: syllabus.statement
+  value: 'Audience: first- and second-year undergraduates in any major; college algebra is the only prerequisite.'
+  evidence:
+  - 'Audience: first- and second-year undergraduates in any major; college algebra is the only prerequisite.'
+  classification: public_eligible
+- fact_id: F-start
+  field: calendar.term_start
+  value: '2027-01-19'
+  evidence:
+  - Classes begin Jan. 19, 2027.
+  classification: public_eligible
+- fact_id: F-end
+  field: calendar.term_end
+  value: '2027-04-30'
+  evidence:
+  - Classes end Apr. 30, 2027.
+  classification: public_eligible
+- fact_id: F-purpose
+  field: course.description
+  value: 'Students learn to work with real-looking data from start to finish: to clean and summarize a table, to
+    describe how two variables move together, and to say how much a number computed from a sample could change from
+    one sample to the next.'
+  evidence:
+  - 'Students learn to work with real-looking data from start to finish: to clean and summarize a table, to describe
+    how two variables move together, and to say how much a number computed from a sample could change from one sample
+    to the next.'
+  classification: public_eligible
+- fact_id: F-out-1
+  field: course.outcome
+  value: Summarize a quantitative variable with a histogram, a box plot, and the mean, median, standard deviation and
+    interquartile range, and choose the summary that suits its shape.
+  evidence:
+  - Summarize a quantitative variable with a histogram, a box plot, and the mean, median, standard deviation and
+    interquartile range, and choose the summary that suits its shape.
+  classification: public_eligible
+- fact_id: F-out-2
+  field: course.outcome
+  value: Describe the relationship between two quantitative variables with a scatter plot, the correlation and a
+    least-squares line, and check the line with a residual plot.
+  evidence:
+  - Describe the relationship between two quantitative variables with a scatter plot, the correlation and a
+    least-squares line, and check the line with a residual plot.
+  classification: public_eligible
+- fact_id: F-out-3
+  field: course.outcome
+  value: Estimate a mean or a proportion with a confidence interval, by resampling and by formula, and explain what
+    the confidence level does and does not promise.
+  evidence:
+  - Estimate a mean or a proportion with a confidence interval, by resampling and by formula, and explain what the
+    confidence level does and does not promise.
+  classification: public_eligible
+- fact_id: F-unit-1
+  field: syllabus.topic
+  value: 'Unit 1 (weeks 1-5): Exploring and summarizing data - distributions, center and spread, histograms and box
+    plots, and comparing groups. Lab 1, Summarizing bike-share trip durations.'
+  evidence:
+  - 'Unit 1 (weeks 1-5): Exploring and summarizing data - distributions, center and spread, histograms and box plots,
+    and comparing groups. Lab 1, Summarizing bike-share trip durations.'
+  classification: public_eligible
+- fact_id: F-unit-2
+  field: syllabus.topic
+  value: 'Unit 2 (weeks 6-10): Relationships and fitted lines - scatter plots, correlation, least-squares lines, and
+    residuals. Lab 2, Fitting a line to apartment rents.'
+  evidence:
+  - 'Unit 2 (weeks 6-10): Relationships and fitted lines - scatter plots, correlation, least-squares lines, and
+    residuals. Lab 2, Fitting a line to apartment rents.'
+  classification: public_eligible
+- fact_id: F-unit-3
+  field: syllabus.topic
+  value: 'Unit 3 (weeks 11-15): Sampling variability and confidence intervals - sampling distributions, the standard
+    error, bootstrap intervals, and intervals built with a critical value. Lab 3, Resampling a cafe spending sample.'
+  evidence:
+  - 'Unit 3 (weeks 11-15): Sampling variability and confidence intervals - sampling distributions, the standard error,
+    bootstrap intervals, and intervals built with a critical value. Lab 3, Resampling a cafe spending sample.'
+  classification: public_eligible
+- fact_id: F-labs
+  field: syllabus.statement
+  value: 'Every unit is taught through one lab. The labs are ungraded practice: nothing from them is handed in.'
+  evidence:
+  - 'Every unit is taught through one lab. The labs are ungraded practice: nothing from them is handed in.'
+  classification: public_eligible
+- fact_id: F-lab-time
+  field: syllabus.statement
+  value: Each lab takes about one class meeting and uses a free spreadsheet program or the free R language.
+  evidence:
+  - Each lab takes about one class meeting and uses a free spreadsheet program or the free R language.
+  classification: public_eligible
+- fact_id: C-problem-sets
+  field: assessment.component
+  value: Problem sets
+  evidence:
+  - '| Component | Count | Weight | |---|---|---| | Problem sets | 6 | 25% | | Reading quizzes | 10 | 12.5% | | Midterm
+    exam | 1 | 25% | | Final project | 1 | 37.5% |'
+  classification: private_lms
+- fact_id: W-problem-sets
+  field: assessment.weight
+  about: C-problem-sets
+  value: 25
+  evidence:
+  - '| Component | Count | Weight | |---|---|---| | Problem sets | 6 | 25% | | Reading quizzes | 10 | 12.5% | | Midterm
+    exam | 1 | 25% | | Final project | 1 | 37.5% |'
+  classification: private_lms
+- fact_id: C-reading-quizzes
+  field: assessment.component
+  value: Reading quizzes
+  evidence:
+  - '| Component | Count | Weight | |---|---|---| | Problem sets | 6 | 25% | | Reading quizzes | 10 | 12.5% | | Midterm
+    exam | 1 | 25% | | Final project | 1 | 37.5% |'
+  classification: private_lms
+- fact_id: W-reading-quizzes
+  field: assessment.weight
+  about: C-reading-quizzes
+  value: 12.5
+  evidence:
+  - '| Component | Count | Weight | |---|---|---| | Problem sets | 6 | 25% | | Reading quizzes | 10 | 12.5% | | Midterm
+    exam | 1 | 25% | | Final project | 1 | 37.5% |'
+  classification: private_lms
+- fact_id: C-midterm
+  field: assessment.component
+  value: Midterm exam
+  evidence:
+  - '| Component | Count | Weight | |---|---|---| | Problem sets | 6 | 25% | | Reading quizzes | 10 | 12.5% | | Midterm
+    exam | 1 | 25% | | Final project | 1 | 37.5% |'
+  classification: private_lms
+- fact_id: W-midterm
+  field: assessment.weight
+  about: C-midterm
+  value: 25
+  evidence:
+  - '| Component | Count | Weight | |---|---|---| | Problem sets | 6 | 25% | | Reading quizzes | 10 | 12.5% | | Midterm
+    exam | 1 | 25% | | Final project | 1 | 37.5% |'
+  classification: private_lms
+- fact_id: C-final-project
+  field: assessment.component
+  value: Final project
+  evidence:
+  - '| Component | Count | Weight | |---|---|---| | Problem sets | 6 | 25% | | Reading quizzes | 10 | 12.5% | | Midterm
+    exam | 1 | 25% | | Final project | 1 | 37.5% |'
+  classification: private_lms
+- fact_id: W-final-project
+  field: assessment.weight
+  about: C-final-project
+  value: 37.5
+  evidence:
+  - '| Component | Count | Weight | |---|---|---| | Problem sets | 6 | 25% | | Reading quizzes | 10 | 12.5% | | Midterm
+    exam | 1 | 25% | | Final project | 1 | 37.5% |'
+  classification: private_lms
+- fact_id: F-graded-lms
+  field: syllabus.statement
+  value: The due dates and instructions for all graded work are posted in the LMS.
+  evidence:
+  - The due dates and instructions for all graded work are posted in the LMS.
+  classification: public_eligible
+- fact_id: F-materials
+  field: syllabus.statement
+  value: The labs on the public course site are the course text; no textbook is required.
+  evidence:
+  - The labs on the public course site are the course text; no textbook is required.
+  classification: public_eligible
+- fact_id: F-access
+  field: syllabus.statement
+  value: All course materials are on the public course site at no cost; graded work stays in the LMS.
+  evidence:
+  - All course materials are on the public course site at no cost; graded work stays in the LMS.
+  classification: public_eligible
+- fact_id: F-synthetic
+  field: syllabus.statement
+  value: This is a wholly synthetic syllabus, written as a demonstration input for the governed course-authoring
+    harness.
+  evidence:
+  - This is a wholly synthetic syllabus, written as a demonstration input for the governed course-authoring harness.
+  classification: public_eligible
+interpretations:
+- interpretation_id: I-delivery-mode
+  field: offering.delivery_mode
+  value: in_person
+  basis:
+  - F-delivery
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-pattern
+  field: course_draft.delivery_pattern
+  value: standard_three_credit
+  basis:
+  - F-delivery
+  - F-credits
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-contact
+  field: offering.contact_pattern
+  value: two 75-minute lab sessions per week
+  basis:
+  - F-delivery
+  - F-meetings
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-audience
+  field: course_draft.audience
+  value: first- and second-year undergraduates in any major; college algebra is the only prerequisite
+  basis:
+  - F-audience
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-constraints
+  field: course_draft.constraints
+  value: 'Zero student cost; the public course site is the primary source of truth; graded work stays in the LMS,
+    which remains authoritative for section logistics and graded details. This is a synthetic demonstration course:
+    no real offering, institution, instructor, or student stands behind it.'
+  basis:
+  - F-access
+  - F-graded-lms
+  - F-synthetic
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-units
+  field: course_draft.unit_plan
+  value:
+  - unit_id: unit-01
+    title: Exploring and summarizing data
+    topics:
+    - distributions
+    - center and spread
+    - histograms and box plots
+    - comparing groups
+    lab:
+      basis: syllabus
+      basis_note: The syllabus teaches Unit 1 through Lab 1, Summarizing bike-share trip durations, an ungraded lab.
+  - unit_id: unit-02
+    title: Relationships and fitted lines
+    topics:
+    - scatter plots
+    - correlation
+    - least-squares lines
+    - residuals
+    lab:
+      basis: syllabus
+      basis_note: The syllabus teaches Unit 2 through Lab 2, Fitting a line to apartment rents, an ungraded lab.
+  - unit_id: unit-03
+    title: Sampling variability and confidence intervals
+    topics:
+    - sampling distributions
+    - the standard error
+    - bootstrap intervals
+    - intervals built with a critical value
+    lab:
+      basis: syllabus
+      basis_note: The syllabus teaches Unit 3 through Lab 3, Resampling a cafe spending sample, an ungraded lab.
+  basis:
+  - F-unit-1
+  - F-unit-2
+  - F-unit-3
+  - F-labs
+  mode: proposal
+  classification: public_eligible
+- interpretation_id: I-sources
+  field: course_draft.source_posture
+  value:
+    open_sources: []
+    supplements_note: The labs and their datasets are the course text; students never have to buy materials.
+  basis:
+  - F-materials
+  mode: reading
+  classification: public_eligible
+defaults: []
+decisions:
+- decision_id: D-config
+  field: course_draft.starting_configuration
+  value:
+    configuration: starting_configurations/course_draft_p4_lab_led.0.3.0.yml
+    sha256: a89730d271acabec23da414c4dcf52d291dd702ce1fc1dae5381c4d3ae9477c4
+    modifier_reasons: {}
+  statement: Use the lab-led starting configuration (P4, version 0.3.0, no modifiers) for this course.
+  words: SYN-DATA-2100 uses P4, lab-led, version 0.3.0, with no modifiers.
+  decided_by: Matt Hester
+  decided_on: '2026-12-12'
+  status: passed_by_human
+  classification: public_eligible
+- decision_id: D-graded
+  statement: The graded problem sets, reading quizzes, midterm exam and final project are not produced by the course
+    draft; they stay in the LMS as graded work.
+  words: Graded work in either syllabus stays out of the draft.
+  decided_by: Matt Hester
+  decided_on: '2026-12-12'
+  status: passed_by_human
+  classification: public_eligible
+  disposes:
+  - G-graded
+questions: []
+capability_gaps:
+- gap_id: G-graded
+  workflow: course_draft
+  requirement:
+  - F-graded-lms
+  harness_rule: Course Draft produces lecture notes and ungraded instructional labs only; graded problem sets,
+    quizzes, exams and projects have no Course Draft route and belong to Assessment Production
+  disposition: proceed_without
+  decision: D-graded
+grants_no_authority:
+  approval: false
+  write_authorization: false
+  private_content_access: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  declassification: false
+notes: SYNTHETIC exemplar reading for starting configuration P4 0.3.0 (lab-led), three units each taught through one
+  ungraded lab. A model reading by Claude Code; the two decisions are Matt Hester's, adopted as written on 2026-12-12.

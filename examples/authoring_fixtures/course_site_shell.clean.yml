@@ -1,0 +1,17 @@
+# SYNTHETIC course site shell — INERT, NOT real. Placeholder EXMP 200. Structurally clean, boundary-clean.
+schema_type: course_site_shell
+fixture_kind: clean
+bad_for: []
+course: "EXMP 200"
+quarto_project_config:
+  project_type: website
+  navbar: {sections: [Home, Syllabus, Schedule, Notes, Resources]}
+  sidebar: {style: floating, sections: [Notes, Resources]}
+  theme: cosmo
+house_style_stylesheet: styles.css
+landing_page: index.qmd
+section_directories: [notes, resources]
+content_spine_pages: [notes/index.qmd, resources/index.qmd]
+navigation_structure: present
+render_allow_list: [index.qmd, syllabus.qmd, notes, resources]
+site_role_declared: public_shell

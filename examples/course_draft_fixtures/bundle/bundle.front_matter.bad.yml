@@ -1,0 +1,25 @@
+# SYNTHETIC bad Course Draft bundle fixture: the page carries YAML front matter that tries to enable
+# execution (correct hash, so the grammar refusal — not a hash mismatch — is what rejects it).
+# bad_for: [check:course_draft_bundle]
+schema_type: course_draft_bundle
+bundle_id: cdb-synthetic-front-matter
+plan_ref: plan.clean.resolved.yml
+plan_digest: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+bundle_root: bundle/pages
+pages:
+  - unit_id: unit-92
+    dest: notes/unit-92.qmd
+    source: bundle/pages/unit-92-front-matter.bad.qmd
+    sha256: b7c482892a63a9917a357d0e26a52258892bae47afa0c61e56e5e538d3f33a23
+    title: Unit 92 — a page with front matter (bad fixture)
+    role_evidence:
+      orientation: "# Unit 92"
+      motivation: "deliberately BAD fixture"
+      outcomes: "complete markdown document"
+      conceptual_exposition: "mutable YAML front matter"
+      worked_examples: ["tries to enable execution"]
+      misconception_treatment: "refused by the v0.2 grammar"
+      low_stakes_practice: "before the target boundary"
+      source_guidance: "title is its H1"
+      course_navigation: "front matter"
+assets: []

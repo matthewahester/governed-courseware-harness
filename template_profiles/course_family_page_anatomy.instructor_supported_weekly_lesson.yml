@@ -1,0 +1,588 @@
+# v3 canonical template-profile record — the INSTRUCTOR-SUPPORTED WEEKLY LESSON anatomy.
+#
+# NAMED ON THE OWNER'S RATIFIED DECISION (2026-07-30, `taught_lesson_family_exists`, option A with a naming
+# qualification). The working name was "taught weekly lesson", and it was wrong in a way worth recording:
+# it implied the other eight published courses are NOT taught, which is not a claim the evidence supports and
+# not a distinction anybody wants the harness making. What actually separates this family is that its pages
+# are read ALONGSIDE A CLASS MEETING an instructor runs — which is why its exposition is topic-named rather
+# than beat-named (the beats happen in the room), and why its required practice is delivered by companion
+# artifacts the instructor hands out rather than enumerated on the page. `instructor_supported` names that
+# property directly, and it is the same property that makes `companion_routed` practice delivery coherent
+# here and nowhere else.
+#
+# WHY THIS EXISTS, AND WHY IT WAS NOT FOUND EARLIER. The previous tranche reconstructed the weekly page
+# shape from `D:/My Drive School/Teaching/courses/*-build-*` — eight harness BUILDS, 120 pages, all sharing
+# one 12-beat spine. It concluded that spine was "the house style of the strong live courses", and within
+# that corpus it was.
+#
+# The corpus was not the live courses. The published Git-backed course repositories under `D:/Github` are,
+# and reading them separates the portfolio in a way the build corpus could not show, because the repositories
+# say so themselves in their own READMEs:
+#
+#   * eight repositories describe themselves as "assembled course material" / "assembled by Matt Hester" —
+#     applied-statistics, bayesian-statistics, intro-probability, modern-sas, nonparametrics,
+#     statistical-design, statistical-inference, statistical-modeling. These are the builds, promoted. They
+#     carry the 12-beat spine and are already described by
+#     template_profile:course_family_page_anatomy_weekly_course_note.
+#   * TWO describe themselves as "taught by Matt Hester at UA Little Rock" — intro-stats and math-software.
+#     intro-stats is MATH 21003, the course the signed Instructor Guide selection
+#     (decisions/instructor_guide/instructor_guide_control_selection.yml) names for Fall 2026. Its README
+#     records that every page under `notes/` "has already been authored, reviewed, and approved for public
+#     release" through a private rendered review.
+#
+# The taught pages do not carry the assembled spine. Measured against it, intro-stats Week 5 binds 1 of 14
+# roles and reports eight required roles absent — on a page that opens by naming the week's question in
+# prose, develops five topics, works an example through, names five characteristic errors, states four
+# capabilities, routes the graded work, and cites its sources. The page is not defective. The profile was
+# describing a different artifact family.
+#
+# WHAT THIS PROFILE IS. The observed shape of the taught weekly lesson: a FRAME of five recurring beats
+# around a body of TOPIC-NAMED exposition sections. The frame is what recurs; the body deliberately does not,
+# because its headings are the week's actual ideas rather than a fixed vocabulary.
+#
+# WHAT IT DOES NOT DO. It does not relax anything. It declares an independent-practice role that the taught
+# corpus does NOT satisfy — 0 of 15 pages carry an on-page ungraded practice set — precisely so the gap is
+# REPORTED rather than defined away. Whether that gap is a defect to fix or a deliberate delivery choice
+# (practice lives in linked exit-ticket sheets and Blackboard) is a pedagogy decision recorded below and
+# reserved for the owner. A profile that silently dropped the role would have answered it.
+#
+# EVIDENCE BASIS. Read-only observation of `D:/Github/intro-stats/notes/*.qmd` (15 weekly pages) and
+# `D:/Github/math-software/notes/*.qmd` (16), measured with scripts/_artifact_observation.py. Full
+# per-property record: migration/live-course-profile-calibration.2026-07-30.yml.
+#
+# It SHAPES review. It certifies nothing and authorizes nothing.
+id: template_profile:course_family_page_anatomy_instructor_supported_weekly_lesson
+kind: template_profile
+template_kind: course_family_page_anatomy
+version: 0.1.0
+title: Instructor-supported weekly lesson anatomy (topic-headed body inside a recurring frame)
+surface: public
+lifecycle: active
+intended_artifact_family: >
+  Public weekly lesson pages of a course Matt is TEACHING in a term, whose exposition sections are named for
+  the week's ideas rather than drawn from a fixed beat vocabulary, and whose recurring structure is a frame
+  of five beats around that body. Observed in intro-stats (MATH 21003) and, far more loosely, math-software.
+  It is NOT the default for a new course page: an assembled course-materials site uses
+  template_profile:course_family_page_anatomy_weekly_course_note, and which of the two a course is held to is
+  a recorded human selection.
+selection_evidence: >
+  template_profile:course_family_page_anatomy_weekly_course_note, applied to intro-stats, binds 1 of 14 roles
+  on Week 5 and 1 of 14 on Week 12, reporting eight required roles absent on each. Applied to
+  statistical-inference Week 8 the same profile binds 12 of 14 with zero required roles absent. The two
+  constructions are separated by structure, not by degree, which is what distinguishes a family from a
+  variant. This profile records the anatomy the taught pages actually have.
+# --- ACTIVATION (human-reserved, recorded outside this profile) --------------------------------------
+# A profile may not approve itself. This block NAMES the independent decision record that activated it; the
+# record names this profile id and this exact version back, and check:authoring_profile_ratification refuses
+# the signature unless both halves hold and this profile is `lifecycle: active`. A stale-version signature
+# binds nothing.
+selection_decision_ref: decisions/authoring/weekly_course_profile_ratification.yml
+activated_by_decision: taught_lesson_family_exists
+activated_option: A_accept_and_select
+activated_on: "2026-07-30"
+activation_consequence: >
+  Its six roles now produce BLOCKING structural findings for a page selected onto this family. Before activation every role-derived finding was demoted to advisory with its reason recorded
+  (check:page_observed_anatomy). Activation is what turns them blocking; nothing else changed.
+provenance:
+  v3_native: >
+    Derived in this tranche from read-only observation of the published taught courses. It has no v2 source:
+    v2's page standards and week contract describe the assembled spine, and no v2 mechanism ever measured a
+    taught topic-headed page. Recorded as v3_native rather than attributed to a v2 record it did not come
+    from.
+  artifact_evidence: migration/live-course-profile-calibration.2026-07-30.yml
+# authority-safe: a template SHAPES artifacts; it may not override any control/boundary/release/correctness/source/security
+overrides_controls: false
+does_not_override:
+  - boundary
+  - release
+  - correctness
+  - source
+  - security
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+inherited_controls:
+  - control:boundary_public_private_lms
+  - control:source_authority_classification
+  - control:course_site_family_profile
+  - control:worked_examples_cognitive_load
+  - control:multiple_representations_visual_reasoning
+
+# --- title model -----------------------------------------------------------------------------------
+title_policy:
+  yaml_title: required
+  markdown_h1: prohibited_as_duplicate
+  permitted_title_source_combinations:
+    - [yaml_title]
+  expectation_group: instructor_supported_frame
+  authority_basis:
+    kind: inherited_control
+    ref: control:course_site_family_profile
+    evidence: >
+      15/15 intro-stats and 16/16 math-software weekly pages carry a YAML front-matter `title` and a Markdown
+      H1 count of 0. Identical to the assembled family on this point; the two constructions differ in body
+      structure, not in how a page is titled.
+
+# --- deterministic label matching -------------------------------------------------------------------
+match_policy:
+  default_mode: normalized
+  prefix_separators: ["-", ":"]
+
+# --- variants ---------------------------------------------------------------------------------------
+trusted_metadata_fields:
+  - week
+  - page_mode
+# TWO variants, and the second is evidenced rather than speculative. intro-stats week 15 is a closing review
+# meeting page: it drops the misconception, outcomes, and assignment beats and opens on "This is the last
+# class meeting" instead of "Why this week matters". That is one page, which is a thin basis for a variant —
+# so the variant relaxes ONLY the three beats that page actually drops, is selected by an explicit declared
+# metadata field rather than by a filename pattern, and is NOT reachable by inference.
+#
+# The filename-pattern route is deliberately refused. The weekly-note profile already recorded what happens
+# when a `*workshop*`-shaped selector meets a full-spine page named "workshop": the relaxing variant fires on
+# a page that needs no relaxation. A `*review*` selector would do the same here — statistical-inference
+# week-15 is named "final-review-and-synthesis" and carries the FULL assembled spine.
+variants:
+  - variant_id: instructional_week
+    default: true
+    title: Instructional week (the ordinary taught week)
+    selection_rules: []
+    evidence: >
+      14/15 intro-stats weekly pages. The modal shape, and the one this profile principally claims.
+  - variant_id: closing_review_meeting
+    title: Closing review meeting (declared, never inferred)
+    selection_rules:
+      - source: artifact_metadata
+        field: page_mode
+        equals: closing_review_meeting
+    evidence: >
+      intro-stats week 15 ("final-review"): 8 level-2 sections, opening on "This is the last class meeting",
+      carrying the arc of the course, a responsible-claim checklist, one end-to-end scenario, study guidance,
+      a where-things-live pointer, and "Read more". It drops misconception, outcomes, and assignments.
+    honest_limit: >
+      ONE observed page. Recorded as a variant rather than as a permitted exception because the page is a
+      recognisably different artifact rather than an incomplete week, and recorded as DECLARED-ONLY because
+      one page cannot justify an inferring selector. No intro-stats page currently declares `page_mode`, so
+      this variant does not fire on the live course today: week 15 is measured as an instructional week and
+      reports its three missing beats. That is the conservative behaviour, and it is deliberate.
+unresolved_variant_behavior: review_required
+order_policy: advisory
+
+# --- semantic structural roles ----------------------------------------------------------------------
+# role_id is the SEMANTIC identity within this family. `instructional_function` is the ENGINE-level job the
+# role performs and is what the observed-evidence checks consume, so this family keeps its own vocabulary
+# while answering to the same functions as every other family.
+structural_roles:
+  - role_id: week_motivation
+    instructional_function: fn_orientation
+    expectation_group: instructor_supported_frame
+    preferred_label: "Why this week matters"
+    accepted_labels:
+      - "Why this week matters"
+      - "Why this matters"
+      - "This is the last class meeting"
+    label_policy: aliases_equal
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 10
+    applicability:
+      default: required
+    authority_basis:
+      kind: human_profile_decision
+      evidence: >
+        15/15 intro-stats weekly pages open with this beat, 14 of them under the identical label. It carries
+        the week's question, its connection to the prior weeks, and what the student should be able to do by
+        Friday — the orienting work the assembled family splits across "The week question" and "Why this
+        matters". Awaiting human approval of this profile.
+    rationale: >
+      The opening beat. In this family it FOLDS orientation and motivation into one section, which is why
+      this profile declares one role where the assembled family declares two. Splitting it to match the other
+      family would manufacture a missing beat on every page of a course that is not missing anything.
+    evidence: "15/15 at H2 in opening position; 14/15 labelled 'Why this week matters'."
+
+  - role_id: worked_example
+    instructional_function: fn_worked_example
+    expectation_group: instructor_supported_body
+    preferred_label: "Worked example"
+    accepted_labels:
+      - "Worked example"
+      - "A worked example"
+      - "A clinical worked example"
+      - "Example"
+      - "Worked examples"
+    match_mode: normalized_prefix
+    prefix_separators: ["-", ":"]
+    label_policy: aliases_equal
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 40
+    applicability:
+      default: advisory
+    rationale: >
+      An example worked through under a heading that says so. The topic follows the label after a governed
+      separator ("A worked example: meat consumption and life expectancy"), which is why the match is by
+      PREFIX — the per-week topic suffix is never a difference.
+    evidence: >
+      6/15 intro-stats pages carry a labelled worked-example heading (weeks 1-6, in four label dialects:
+      "Example: ...", "Worked example: ...", "A worked example: ...", "A clinical worked example: ..."). From
+      week 7 the examples move INSIDE the topic sections and carry no heading of their own, which a heading
+      observer cannot see. ADVISORY for exactly that reason: 9/15 is not evidence that nine weeks lack a
+      worked example, it is evidence that the observation cannot reach one. Reporting it structurally would
+      convert a limit of the instrument into a finding about the course.
+
+  - role_id: common_mistakes
+    instructional_function: fn_misconception
+    expectation_group: instructor_supported_frame
+    preferred_label: "Common mistakes"
+    accepted_labels: ["Common mistakes", "A common mistake", "Common mistake"]
+    label_policy: aliases_equal
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 60
+    applicability:
+      default: required
+      closing_review_meeting: advisory
+    authority_basis:
+      kind: human_profile_decision
+      evidence: >
+        14/15 intro-stats pages, always immediately before the outcomes beat, as an enumerated list of the
+        specific errors that week produces ("$r$ near 0 means no relationship", "Big $r$ means causation").
+        The one page without it is the closing review meeting. Awaiting human approval of this profile.
+    rationale: "Naming the error a student is most likely to make is teaching, not decoration."
+    evidence: "14/15 at H2; absent only from the closing review page."
+
+  - role_id: learning_outcomes
+    instructional_function: fn_learning_outcomes
+    expectation_group: instructor_supported_frame
+    preferred_label: "What you should be able to do by Friday"
+    accepted_labels:
+      - "What you should be able to do by Friday"
+      - "What you should be able to do"
+      - "What you'll be able to do"
+    label_policy: aliases_equal
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 70
+    applicability:
+      default: required
+      closing_review_meeting: advisory
+    authority_basis:
+      kind: human_profile_decision
+      evidence: >
+        14/15 intro-stats pages, as an enumerated list of capabilities each opening with a verb ("Read a
+        scatterplot ... and describe its direction, form, strength"). Awaiting human approval of this profile.
+    rationale: >
+      The page states what the student will be able to DO. This family states it at the END, after the
+      exposition, where the assembled family states it before — which is why `order_policy` is advisory in
+      both. Position is a teaching choice; presence is the property.
+    order_reasoning: >
+      Recorded rather than enforced. A profile that required outcomes-before-exposition would report 14 order
+      findings against a course that states its outcomes deliberately as a closing summary of the week's work.
+    evidence: "14/15 at H2 in penultimate-or-later position, with 4-6 enumerated capability statements."
+
+  # ONE BEAT, ONE ROLE, TWO JOBS — and that is the family, not a compromise. An earlier draft declared
+  # `independent_practice` (never bound: no intro-stats page carries an ungraded-practice heading) AND a
+  # separate `assignments_and_boundary` bound to the same section. Two roles cannot claim one heading — the
+  # binder refuses the ambiguity — and declaring a role that can never bind is how a profile reports a gap
+  # that is really its own shape. The owner's ratified decision `taught_lesson_independent_practice_gap`
+  # (option D: practice REQUIRED, companion delivery PERMITTED) settles which job is primary: this beat is
+  # where the week's required practice is ROUTED, and the boundary marking rides on the same routing.
+  - role_id: practice_and_assignments
+    instructional_function: fn_independent_practice
+    expectation_group: instructor_supported_frame
+    preferred_label: "Assignments this week"
+    accepted_labels:
+      - "Assignments this week"
+      - "Assignments"
+      - "What you'll do this week"
+      - "Practice (ungraded)"
+      - "Low-stakes self-checks (ungraded)"
+      - "Check your understanding (ungraded)"
+    label_policy: aliases_equal
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 80
+    applicability:
+      default: required
+      closing_review_meeting: advisory
+    authority_basis:
+      kind: inherited_control
+      ref: control:boundary_public_private_lms
+      evidence: >
+        14/15 intro-stats pages. The beat names each of the week's checks, links the student sheet for the
+        in-class ones, and marks every graded item with a lock glyph plus an explicit "posted and submitted
+        through Blackboard ... the quiz prompt is not posted here". Keeping the public/LMS boundary legible
+        where the student reads it is that control's remit, not this profile's preference — which is why the
+        role is control-grounded rather than resting on a profile-only preference.
+    rationale: >
+      The week's practice, routed. This family delivers its required independent practice through companion
+      artifacts — two timed in-class checks per week with linked student sheets, plus LMS-held graded work —
+      and this beat is where the page routes to them and marks their stakes. It does the job the assembled
+      family splits across "Low-stakes self-checks (ungraded)" and "Public vs. graded", in one place and a
+      different voice: per-item routing instead of a standing disclaimer.
+    delivery_reasoning: >
+      The control profile selects `practice.delivery_mode: companion_routed`, a mode
+      control_profile:authoring_weekly_course_page blesses in `permitted_delivery`. A family may SELECT a
+      blessed mode; it may not declare one, and check:page_observed_anatomy refuses a mode outside the
+      permitted set. The REQUIREMENT is untouched: a page carrying no practice beat of any kind is still a
+      finding here, exactly as in every other family.
+    what_this_role_does_not_establish: >
+      That the practice exists. Nothing in v3 opens the linked sheet or the LMS item, so binding this role
+      proves the page ROUTES to practice and marks stakes — never that the companion is there, is ungraded,
+      or is adequate. The check records that limit on the row and reports item volume `not_counted`.
+    evidence: >
+      14/15 intro-stats pages at H2. Zero pages in either instructor-supported course carry an on-page
+      enumerated ungraded practice set, against 15/15 in each of the eight assembled published courses.
+
+  - role_id: reading_and_sources
+    instructional_function: fn_source_provenance
+    expectation_group: instructor_supported_frame
+    preferred_label: "Read more in IMS / ISLBS"
+    accepted_labels: ["Read more in IMS / ISLBS", "Read more", "Reading and sources", "Reading guide"]
+    label_policy: aliases_equal
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 100
+    applicability:
+      default: required
+    authority_basis:
+      kind: inherited_control
+      ref: control:source_authority_classification
+      evidence: >
+        15/15 intro-stats pages close with the cited-reading beat, naming chapter and section of the two
+        OpenIntro texts and where to stop. The licence position is carried in front matter ("Adapted in part
+        from OpenIntro IMS ... both under CC BY-SA 3.0. Course adaptations by Matt Hester."). Source role,
+        licence, and permitted use is that control's remit; this role asserts only that the disclosure is on
+        the page.
+    rationale: "A public page discloses its grounding. The licence and rights VERDICT stays human-reserved."
+    evidence: "15/15 at H2 in final position."
+
+# --- common but non-required patterns (advisory; never a gate) ---------------------------------------
+# THE BODY IS DELIBERATELY UNDESCRIBED, and that is this family's defining feature rather than a gap in
+# this record. Its exposition sections are named for the week's ideas — "A scatterplot reads two columns at
+# once", "Correlation: a single number for a single idea", "Monday: the same answer, by formula" — and every
+# one is unique to its page. Observed body counts run 3-11 per page. No role can bind them because there is no
+# vocabulary to bind, so they appear in the projection as `unmatched_headings`, which is the honest record of
+# a section this profile does not claim to describe.
+#
+# Their absence from the role set is NOT permission to omit exposition, and their presence is NOT evidence
+# that the exposition is any good. Whether the week is well developed is reviewer work no heading observer
+# can do. `finding_behavior.unmatched_heading` below sets their severity to `none` for exactly this reason.
+body_structure:
+  named_by: week_topic
+  observed_sections_per_page: [3, 11]
+  bindable_by_role: false
+  evidence: >
+    15/15 intro-stats pages and 16/16 math-software pages. Zero body headings recur across weeks in either
+    course, against 12 recurring beats per page in each of the eight assembled published courses.
+
+optional_patterns:
+  - pattern_id: opt_front_matter_subtitle
+    kind: front_matter_field
+    value: subtitle
+    posture: advisory
+    evidence: >
+      15/15 intro-stats pages carry a subtitle naming the course, term, week number and calendar dates
+      ("MATH 21003 - Introduction to Statistical Methods - Fall 2026 - Week 5 (Sep 21-25, 2026)"). Absent
+      from the assembled family, which carries no term-specific data at all.
+  - pattern_id: opt_front_matter_license
+    kind: front_matter_field
+    value: license
+    posture: advisory
+    evidence: >
+      15/15 carry an explicit adaptation/licence line in front matter rather than in a prose beat. Recorded
+      because it is where this family puts a disclosure the other family puts in a section — the property is
+      present, in a different place.
+
+# --- permitted structural exceptions ------------------------------------------------------------------
+# NONE. The one page that departs from the frame is the closing review meeting, and it is carried as a
+# DECLARED variant rather than as an exception, because it is a different artifact rather than an excused
+# omission. Nothing here excuses a role on an ordinary week.
+permitted_exceptions: []
+
+# --- open human decisions (recorded, NOT answered) ----------------------------------------------------
+unresolved_decisions:
+  - decision_id: taught_lesson_independent_practice_gap
+    status: answered
+    resolved_by: decisions/authoring/weekly_course_profile_ratification.yml
+    resolved_on: "2026-07-30"
+    question: >
+      The taught courses carry NO on-page ungraded practice set — 0/15 in intro-stats and 0/16 in
+      math-software — while all eight assembled published courses carry one on every page, explicitly marked
+      ungraded. Is that a gap to close in the taught courses, or a deliberate delivery choice in which
+      practice lives in the linked exit-ticket sheets and Blackboard and the public page is reference?
+    why_human_input_is_needed: >
+      Both readings are defensible from the artifacts alone and they lead to opposite work. If it is a gap,
+      fifteen live pages of a course being taught this term need new sections, which is course-material
+      authoring against a public repository. If it is a design, the harness must stop reporting it and the
+      distinction belongs in the profile. Nothing observable settles it: the exit-ticket PDFs exist and are
+      linked, so the practice is real either way — what is at issue is whether it should also be ON the page.
+      It caps at a pedagogy-and-delivery decision.
+    affects_roles:
+      - practice_and_assignments
+    decision_options:
+      - option_id: A_report_the_gap
+        label: "Keep the role required; the taught courses report it until practice is added"
+        supporting_evidence: >
+          Every other published course does it, and the boundary control's own logic favours it: an ungraded
+          practice set on the public page is where a student learns what is study material and what is graded.
+        counter_evidence: >
+          It reports a finding on all 15 pages of a course that has been taught and reviewed as it stands, and
+          the finding cannot be discharged by anything except editing live course material.
+        consequence: >
+          intro-stats and math-software carry a standing practice finding on every weekly page until on-page
+          ungraded practice is authored. No profile changes.
+      - option_id: B_practice_may_be_off_page
+        label: "Practice may be delivered off-page; make the role advisory for this family"
+        supporting_evidence: >
+          The practice exists, is linked from the page, and is explicitly timed ("about 3-5 minutes"). The
+          public site is a curated reference, not the LMS, which the repository README states directly.
+        counter_evidence: >
+          It makes this family the only one where an invariant of the portfolio does not apply, on the basis
+          of what the family currently does — which is the reasoning a calibration pass exists to resist.
+        consequence: >
+          The finding stops. A future taught course could ship with no practice anywhere and nothing would
+          notice, because the off-page delivery is not observable from the page.
+      - option_id: C_observe_the_linked_sheet
+        label: "Treat a linked, marked practice artifact as satisfying the role"
+        supporting_evidence: "It matches what the course actually does and keeps a real expectation."
+        counter_evidence: >
+          Nothing in v3 opens a linked PDF, and asset EXISTENCE is not evidence that the linked artifact is
+          ungraded practice. This option needs a capability that does not exist and a boundary decision about
+          reading assignment sheets.
+        consequence: "Deferred work, not a decision that can take effect now."
+      # ADDED BY THE DECIDER, 2026-07-30. This option was NOT on the menu the assistant offered (A, B, C).
+      # It is recorded as a declared option so the signed answer references something real, and it is
+      # attributed to its author so the record does not imply the assistant proposed it.
+      - option_id: D_practice_required_companion_delivery_permitted
+        label: "Practice stays REQUIRED; delivery by a companion artifact is permitted"
+        authored_by: decider
+        supporting_evidence: >
+          It separates the two things A and B conflated. A treated on-page enumeration as the requirement, so
+          a course delivering real practice through instructor-run companions reported a permanent defect. B
+          would have dropped the requirement to fix that, losing the harness's ability to see a course with
+          no practice at all. D keeps the requirement and moves only the DELIVERY: the page must still route
+          to the practice and mark its stakes.
+        consequence: >
+          control_profile:authoring_weekly_course_page declares `permitted_delivery: [on_page_enumerated,
+          companion_routed]`; a family SELECTS a blessed mode and may not declare one. The
+          instructor-supported family selects `companion_routed`, so its routing beat satisfies the
+          requirement while the check records on the row that the companion was never opened and reports
+          item volume `not_counted`.
+    recommended_option: A_report_the_gap
+    recommendation_reasoning: >
+      Reporting costs nothing and decides nothing, and it is reversible in a way that B is not: a standing
+      advisory finding can be answered later by either editing the pages or changing the profile, whereas
+      switching the role to advisory now removes the harness's ability to notice a future course that has no
+      practice at all. The recommendation is to LEAVE THE QUESTION OPEN while the evidence stays visible, not
+      to add practice sections to a live course — no course file is touched by this profile.
+    conservative_behavior: advisory
+    answered_with: >
+      OPTION D, an option the decider authored rather than one the assistant offered. The assistant had
+      recommended A (keep reporting the gap); D is better and the reason is worth keeping: A and B both
+      assumed on-page enumeration WAS the requirement, so A reported a permanent defect against a course
+      that delivers real practice, and B would have surrendered the requirement to stop it. D separates the
+      requirement from its delivery, which is the distinction the corpus was actually showing.
+    behavior_now_that_it_is_answered: >
+      `practice.independent_practice_required` is untouched and still structural in every family. This family
+      selects `practice.delivery_mode: companion_routed` from the parent's `permitted_delivery`, its
+      `practice_and_assignments` role binds the routing beat, and check:page_observed_anatomy records the
+      limit of the permission on the row: the companion artifact was never opened, so nothing here is
+      evidence that the practice exists, is ungraded, or is adequate.
+
+  - decision_id: taught_versus_assembled_is_the_house_default
+    status: answered
+    resolved_by: decisions/authoring/weekly_course_profile_ratification.yml
+    resolved_on: "2026-07-30"
+    question: >
+      Which construction is the harness's DEFAULT for a new weekly course page — the assembled 12-beat spine
+      (template_profile:course_family_page_anatomy_weekly_course_note) or this taught topic-headed lesson?
+    why_human_input_is_needed: >
+      The portfolio splits 8 to 2 by page count and 2 to 8 the other way by what is actually taught to
+      students in a term. Neither majority is the answer. This is a decision about what the next course
+      should look like, which is a statement of intent that no count of existing pages can supply.
+    affects_roles:
+      - week_motivation
+      - worked_example
+      - learning_outcomes
+      - practice_and_assignments
+      - reading_and_sources
+    affects_reasoning: >
+      Every role in this profile, and in a way worth naming. Today they describe a DECLARED family: a course
+      is measured against them only because a selection record says so. If the taught lesson became the house
+      default they would become the shape a page gets when nobody has said, which is a materially stronger
+      claim than any of them currently makes on the evidence of two courses.
+    decision_options:
+      - option_id: A_assembled_is_default
+        label: "The assembled weekly note stays the default; taught lessons are a declared family"
+        supporting_evidence: >
+          It is what the harness produces, what eight published courses carry, and what every v2 page
+          standard and week contract describes. Its spine is fully role-bindable, so it is the construction
+          the observed-evidence layer can actually measure.
+        consequence: >
+          A new course gets the 12-beat spine unless its selection record says otherwise. intro-stats and
+          math-software are held to this profile by explicit selection.
+      - option_id: B_taught_is_default
+        label: "The taught lesson is the default; assembled material is the exception"
+        supporting_evidence: >
+          It is the construction that has actually met students, and the one whose repository records a human
+          rendered review before publication.
+        counter_evidence: >
+          Its body is unbindable by design, so the default would be a shape the harness can check least. The
+          assembled family would then need its own selection on eight courses.
+        consequence: "Inverts every current selection; the largest change of the three."
+      - option_id: C_no_default_selection_is_always_explicit
+        label: "Neither is a default; every course records a page-construction selection"
+        supporting_evidence: >
+          It is the honest position given a split portfolio, and the capability layer already refuses to
+          proceed without a selection rather than defaulting one.
+        counter_evidence: "Every new course carries one more required decision before any page can be measured."
+        consequence: >
+          Weekly Authoring blocks on an unmade selection rather than inheriting one. This is already the
+          implemented behaviour for a composition that supplies no page-construction profile.
+    recommended_option: A_assembled_is_default
+    recommendation_reasoning: >
+      Its spine is the one the harness produces and the one it can fully observe, and eight of the ten
+      published courses already carry it. Recommending it as the DEFAULT is not a claim that it is better
+      teaching than the taught lesson — it is a claim about which shape a page gets when nobody has said, and
+      the assembled spine is the shape the rest of the system is already built around. Option C remains the
+      conservative fallback and is what the harness does today.
+    conservative_behavior: advisory
+    answered_with: >
+      OPTION C — no default — with the decider's qualification that the blocking decision must RECOMMEND the
+      assembled weekly note while still requiring explicit confirmation. The assistant had recommended C on
+      the grounds that the previous pass's "established default" rested on eight harness builds; the
+      qualification adds the part C was missing, which is that refusing to default is not a reason to refuse
+      to advise.
+    behavior_now_that_it_is_answered: >
+      No default is installed anywhere. A composition supplying no page-construction profile produces a
+      BLOCKING human-reserved selection decision that now carries a RECOMMENDED selection
+      (control_profile:authoring_weekly_course_page) plus an explicit statement that the recommendation is
+      not a default and does not proceed unconfirmed
+      (_observed_expectations.page_construction_capability).
+
+# --- severity tuning ---------------------------------------------------------------------------------
+finding_behavior:
+  preferred_label_difference:
+    severity: low
+    note: >
+      A display-vocabulary difference in a role whose semantic identity is unambiguously present. This family
+      carries four dialects of the worked-example label alone and none of them is wrong.
+  unmatched_heading:
+    severity: none
+    note: >
+      Unmatched headings are EXPECTED in this family and are not a finding. Its exposition sections are named
+      for the week's ideas and this profile declares no role for them, so 3-11 unmatched headings per page is
+      the normal reading. A profile that treated them as drift would report the construction as a defect.
+
+limitations: >
+  Structural page anatomy and the instructional-function mapping only. This profile certifies no pedagogy, no
+  mathematical or statistical correctness, no accessibility conformance, no source legality, and no release
+  readiness, and it confers no authorization of any kind. Its `required` expectations are grounded only where
+  authority_basis names a control the run actually pins, or an active human-approved profile; while this
+  profile is `proposed`, role-derived findings are reported at advisory posture with that reason recorded.
+  The counts cited as evidence are observations of what IS published, not a claim about what must be
+  published — and one of its roles is deliberately NOT satisfied by the corpus it was drawn from.

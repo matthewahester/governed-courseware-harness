@@ -1,0 +1,95 @@
+# v3-native autonomous executor for one deliberately narrow AP vertical.
+id: runbook:assessment_production:produce_private_drafts_core
+kind: runbook
+version: 0.1.0
+title: Produce private key-free student drafts (bounded core executor)
+owner: assessment_production
+runnable: true
+lifecycle: active
+execution_classification: autonomous_executor
+runtime_command: scripts/assessment_production_cli.py produce-private-drafts
+run_attributes:
+  purpose: assess
+  lane: assessment_production
+  authorization: produce_private
+  target_surface: private
+provenance:
+  v3_native: true
+  behavioral_reference_only: curriculum-agent-v2/scripts/ap_generate_drafts.py
+  disposition: v3_native_rewrite_of_frozen_behavior
+summary: >
+  The smallest safe v3-native Assessment Production executor vertical. Under an explicit named-human
+  produce_private authorization it consumes an Authoring-owned public outline, reads existing private material
+  only when every named read has a matching named grant, then transactionally writes key-free private student
+  drafts, reason-coded holds, cards, plan, manifest, checklist, selected control set, resolved run plan, and
+  six-section report under an explicit private target root. The frozen v2 generator is behavioral reference
+  only and is never imported or executed.
+entry_conditions:
+  - an explicit human produce_private authorization for this bounded scope
+  - an Authoring-owned public assessment outline below the CLI-supplied public root
+  - when existing private material is read: an explicit private root and a matching named private-content access grant carrying the matching canonical root fingerprint
+  - for standalone validation of a completed package with nonempty private_reads: a caller-supplied, out-of-package trusted named access-grant record and that declared private root; package evidence alone cannot authenticate the read
+  - a new, safe package id under a private target root
+required_inputs:
+  - contract:ap_private_draft_execution_request
+  - contract:assessment_plan_public_outline
+  - contract:selected_control_set
+  - contract:private_content_access_grant # conditional only when private_reads is non-empty
+governed_by:
+  - control:assessment_before_lessons
+  - control:boundary_public_private_lms
+  - control:source_authority_classification
+  - control:release_human_authority
+  - policy:narrative_charter_wins
+produces:
+  - contract:ap_production_plan
+  - contract:assessment_production_card
+  - contract:ap_student_draft
+  - contract:ap_package_manifest
+  - contract:ap_package_review_checklist
+  - contract:ap_private_package
+  - contract:ap_private_draft_runtime_receipt
+  - contract:selected_control_set
+  - contract:run_report
+checks:
+  - check:ap_access_grant
+  - check:ap_package_structure
+  - check:ap_private_boundary
+  - check:ap_private_draft_runtime
+  - check:public_assessment_outline_structure
+  - check:public_boundary_scan
+  - check:run_resolution
+  - check:run_report_structure
+steps:
+  - id: ap_core.authorize
+    description: Confirm exact named-human produce_private authorization, explicit private_reads, and an inline ingress grant matched to the canonical private-root fingerprint before any private read; no state or write authority can imply a read grant. For later standalone package validation, require a separately supplied trusted grant record plus declared private root; the package's access_grant_ref is linkage evidence, never its own authorization.
+    checks: [check:ap_access_grant, check:run_resolution]
+  - id: ap_core.plan_and_draft
+    description: Build a private plan, real numbered key-free student drafts, and reason-coded holds from safe new cards or named granted private material.
+    checks: [check:ap_package_structure, check:ap_private_boundary]
+  - id: ap_core.account_and_commit
+    description: Validate inventory and actual private package paths, persist selected_control_set.yml, resolved_run_plan.yml, and run_report.md, then atomically commit the newly generated package below the explicit target root. For a private-read package, the bounded checker later compares its evidence to the caller-supplied trusted grant/root without inspecting private material.
+    checks: [check:run_report_structure, check:ap_private_draft_runtime]
+stop_conditions:
+  - missing, inferred, automated, or mismatched produce_private/private-read authority
+  - any public/_site/render/export/LMS write, traversal, symlink escape, or existing-target overwrite
+  - targeting a detectable public-course root (Quarto/public-manifest/render markers); a neutral directory name is not proof of private classification
+  - a key, answer, solution, rubric, score, point, date, secure, delivery, LMS, or release leak
+  - semantic card/prompt identifiers that could encode a value in student-visible metadata
+  - missing reason-coded hold or an inventory silent gap
+human_reserved:
+  - private assessment-content scope and any non-synthetic private material access
+  - correctness, pedagogical quality, accessibility review, source rights, security, acceptance, promotion, and release
+deferred_verticals:
+  - verification_and_keying
+  - secure_variants
+  - student_final
+  - instructor_companion
+  - PDF_or_render
+  - delivery
+  - LMS
+  - release
+forbidden_actions:
+  - importing, executing, or reading v2 as a runtime dependency
+  - emitting keys, solutions, rubrics, scoring, points, due dates, secure variants, student-final, delivery, LMS, or release artifacts
+  - reading ungranted real private material, publishing, deploying, pushing, or releasing

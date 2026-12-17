@@ -1,0 +1,221 @@
+# Pinned snapshots of published course pages - fixture provenance (machine-readable).
+#
+# Written by mission CURR-SUITE-BASELINE-V01-001 (2026-09-15). Every file under this tree is an EXACT copy
+# of one git blob from a published course repository, identified below by repository, commit, path,
+# and blob object id, so the copy can be re-derived and verified with `git cat-file blob <source_blob>`
+# in a clone of <source_repo>. The source repositories were opened read-only and were not written,
+# staged, committed, rendered, or moved.
+#
+# WHY A SNAPSHOT AND NOT THE LIVE PAGE. Six validator cases (run_plan RP09, authoring_preview AW32,
+# profile_calibration C1, C2, D3, E5) were calibrated against these pages as they stood in July 2026 and
+# read them live from a local checkout of the published repositories. The intro-stats repository was rewritten on 2026-08-10 (commits ea8e16a
+# and b4a2cac: "by Friday" became "by the end of this week", the public coursework apparatus was removed),
+# and from then on the four calibration cases and the two run-plan/preview cases failed on DRIFT in the
+# published site, not on any harness defect (measured 2026-09-11). Pinning what the cases were calibrated
+# against restores each case's original meaning without changing what it asserts. Whether these pinned
+# bytes become the STANDING meaning of the calibration cases is a human decision recorded in the author's
+# private development records, not something this record decides. Each validator keeps ONE advisory, never-failing case that
+# compares the live page with its snapshot and reports drift by name.
+#
+# WHICH COMMIT. intro-stats is pinned at 8b221ea (2026-07-26), the last commit before the 2026-08-10
+# rewrite and the state the 2026-07-30 live-course calibration record observed. statistical-inference is
+# pinned at its HEAD 47f059a (2026-07-11); its two pages are unchanged since a880596 (2026-07-02).
+#
+# WHAT IS INCLUDED. Exactly the pages the six cases read, plus the local figure assets those pages
+# reference: the observer probes a referenced asset for EXISTENCE (never content), so the figures must be
+# present for the visual_source_vs_rendered property to read as it did live. Nothing else from the course
+# roots is copied: no site shell, no other pages, no assessment material of any kind.
+#
+# LINE ENDINGS. The .qmd blobs are LF in their source repositories. They are read in text mode by every
+# consumer (universal newlines), so a CRLF checkout does not change any observation, and no raw SHA-256 of
+# these files is recorded anywhere in this repository (identity is the git blob id above).
+id: fixture_provenance:published_page_snapshots
+kind: fixture_provenance
+version: 0.1.0
+captured: '2026-09-15'
+captured_by: mission CURR-SUITE-BASELINE-V01-001 (Claude Code implementer session)
+posture: read_only_copy_of_published_public_pages
+sources:
+  - course: intro-stats
+    source_repo: github.com/matthewahester/intro-stats
+    source_commit: 8b221ea7890cd0f1bb4c6deee8af6473edc3daaf
+    source_commit_date: '2026-07-26'
+    repo_head_at_capture: f6c66f2ac8f433af127612e50aa3903554a9b5d8
+    repo_head_date: '2026-08-21'
+    fixture_root: examples/published_page_snapshots/intro-stats
+  - course: statistical-inference
+    source_repo: github.com/matthewahester/statistical-inference
+    source_commit: 47f059a45bf639445e85562ff387564677ef6f63
+    source_commit_date: '2026-07-11'
+    repo_head_at_capture: 47f059a45bf639445e85562ff387564677ef6f63
+    repo_head_date: '2026-07-11'
+    fixture_root: examples/published_page_snapshots/statistical-inference
+files:
+  - fixture_path: examples/published_page_snapshots/intro-stats/notes/week05-association.qmd
+    course: intro-stats
+    source_path: notes/week05-association.qmd
+    source_commit: 8b221ea7890cd0f1bb4c6deee8af6473edc3daaf
+    source_blob: 9dade9c31f3e90d2b564c23007dcd22e4c563c71
+    bytes: 15394
+    role: page
+    read_by:
+      - profile_calibration C1
+      - profile_calibration C2
+      - profile_calibration D3
+  - fixture_path: examples/published_page_snapshots/intro-stats/notes/week12-classical-hypothesis-testing.qmd
+    course: intro-stats
+    source_path: notes/week12-classical-hypothesis-testing.qmd
+    source_commit: 8b221ea7890cd0f1bb4c6deee8af6473edc3daaf
+    source_blob: 5f11f8f85d389d0362abc6ebe31c28586ea4b41f
+    bytes: 22101
+    role: page
+    read_by:
+      - run_plan RP09
+      - authoring_preview AW32
+      - profile_calibration E5
+  - fixture_path: examples/published_page_snapshots/intro-stats/assets/figures/wk05_direction_strength.png
+    course: intro-stats
+    source_path: assets/figures/wk05_direction_strength.png
+    source_commit: 8b221ea7890cd0f1bb4c6deee8af6473edc3daaf
+    source_blob: e4d4e393d8bfd06932a82799e17c71aa79662e14
+    bytes: 96272
+    role: referenced_figure_asset
+  - fixture_path: examples/published_page_snapshots/intro-stats/assets/figures/wk05_meat_life.png
+    course: intro-stats
+    source_path: assets/figures/wk05_meat_life.png
+    source_commit: 8b221ea7890cd0f1bb4c6deee8af6473edc3daaf
+    source_blob: b0729396802e1f9d32ff77b544b38e516f393c0e
+    bytes: 83214
+    role: referenced_figure_asset
+  - fixture_path: examples/published_page_snapshots/intro-stats/assets/figures/wk05_r_linear_only.png
+    course: intro-stats
+    source_path: assets/figures/wk05_r_linear_only.png
+    source_commit: 8b221ea7890cd0f1bb4c6deee8af6473edc3daaf
+    source_blob: ae52cb51b2574a4f7ffe45e46791b0c3fc59312c
+    bytes: 83913
+    role: referenced_figure_asset
+  - fixture_path: examples/published_page_snapshots/intro-stats/assets/figures/week12-reading-t-output.png
+    course: intro-stats
+    source_path: assets/figures/week12-reading-t-output.png
+    source_commit: 8b221ea7890cd0f1bb4c6deee8af6473edc3daaf
+    source_blob: 50b76d48ac29d861e5a79bda28338f4f017e894d
+    bytes: 32844
+    role: referenced_figure_asset
+  - fixture_path: examples/published_page_snapshots/intro-stats/assets/figures/week12-simulation-vs-formula.png
+    course: intro-stats
+    source_path: assets/figures/week12-simulation-vs-formula.png
+    source_commit: 8b221ea7890cd0f1bb4c6deee8af6473edc3daaf
+    source_blob: 2fea5e55295e4ad4a9f93bf6b4c6a671d16c0cda
+    bytes: 25177
+    role: referenced_figure_asset
+  - fixture_path: examples/published_page_snapshots/intro-stats/assets/figures/week12-test-statistic-normal.png
+    course: intro-stats
+    source_path: assets/figures/week12-test-statistic-normal.png
+    source_commit: 8b221ea7890cd0f1bb4c6deee8af6473edc3daaf
+    source_blob: bfb596dd07ba9b9fe8ff590596dd307f6ecead0d
+    bytes: 24716
+    role: referenced_figure_asset
+  - fixture_path: examples/published_page_snapshots/intro-stats/assets/figures/week12-type-I-II-errors.png
+    course: intro-stats
+    source_path: assets/figures/week12-type-I-II-errors.png
+    source_commit: 8b221ea7890cd0f1bb4c6deee8af6473edc3daaf
+    source_blob: 13d914143d3ec9a3026afaa193811d9e35232ce5
+    bytes: 34617
+    role: referenced_figure_asset
+  - fixture_path: examples/published_page_snapshots/statistical-inference/notes/week-08-hypothesis-tests-and-p-values.qmd
+    course: statistical-inference
+    source_path: notes/week-08-hypothesis-tests-and-p-values.qmd
+    source_commit: 47f059a45bf639445e85562ff387564677ef6f63
+    source_blob: 31c6de4166d5066eab58e99eef85b66c3bf81184
+    bytes: 27327
+    role: page
+    read_by:
+      - profile_calibration C1
+      - profile_calibration C2
+      - profile_calibration E5
+  - fixture_path: examples/published_page_snapshots/statistical-inference/notes/week-14-inference-project-workshop.qmd
+    course: statistical-inference
+    source_path: notes/week-14-inference-project-workshop.qmd
+    source_commit: 47f059a45bf639445e85562ff387564677ef6f63
+    source_blob: f064c0e27396b0df2147ba5e53d0d8fe12b9b95a
+    bytes: 23848
+    role: page
+    read_by:
+      - profile_calibration E5
+  - fixture_path: examples/published_page_snapshots/statistical-inference/assets/figures/wk08_alpha_boundary.png
+    course: statistical-inference
+    source_path: assets/figures/wk08_alpha_boundary.png
+    source_commit: 47f059a45bf639445e85562ff387564677ef6f63
+    source_blob: 9e23c2150eca386bc35452618d3fe275ade5fa64
+    bytes: 24552
+    role: referenced_figure_asset
+  - fixture_path: examples/published_page_snapshots/statistical-inference/assets/figures/wk08_ci_test_duality.png
+    course: statistical-inference
+    source_path: assets/figures/wk08_ci_test_duality.png
+    source_commit: 47f059a45bf639445e85562ff387564677ef6f63
+    source_blob: f77c0ef2ae0943eb0dd0a9447ccb1eab5c9c5917
+    bytes: 13329
+    role: referenced_figure_asset
+  - fixture_path: examples/published_page_snapshots/statistical-inference/assets/figures/wk08_coin_null_bars.png
+    course: statistical-inference
+    source_path: assets/figures/wk08_coin_null_bars.png
+    source_commit: 47f059a45bf639445e85562ff387564677ef6f63
+    source_blob: 470fe1f3e05541b46be29b199caf2a820d9b05d6
+    bytes: 28905
+    role: referenced_figure_asset
+  - fixture_path: examples/published_page_snapshots/statistical-inference/assets/figures/wk08_null_density_mac.png
+    course: statistical-inference
+    source_path: assets/figures/wk08_null_density_mac.png
+    source_commit: 47f059a45bf639445e85562ff387564677ef6f63
+    source_blob: 75acd3ce43541a2b61741adc24c19c6191c77032
+    bytes: 24437
+    role: referenced_figure_asset
+  - fixture_path: examples/published_page_snapshots/statistical-inference/assets/figures/wk08_pipeline.png
+    course: statistical-inference
+    source_path: assets/figures/wk08_pipeline.png
+    source_commit: 47f059a45bf639445e85562ff387564677ef6f63
+    source_blob: 8724661a0b0c0245d98bdb817c171f4a6ac1189e
+    bytes: 12600
+    role: referenced_figure_asset
+  - fixture_path: examples/published_page_snapshots/statistical-inference/assets/figures/wk08_pvalue_not_prob_h0.png
+    course: statistical-inference
+    source_path: assets/figures/wk08_pvalue_not_prob_h0.png
+    source_commit: 47f059a45bf639445e85562ff387564677ef6f63
+    source_blob: 0783f28a1677ef26bf2fe8d39d210979f2f2c94d
+    bytes: 45775
+    role: referenced_figure_asset
+  - fixture_path: examples/published_page_snapshots/statistical-inference/assets/figures/wk08_sim_null_hist.png
+    course: statistical-inference
+    source_path: assets/figures/wk08_sim_null_hist.png
+    source_commit: 47f059a45bf639445e85562ff387564677ef6f63
+    source_blob: b6e02bb2f41bfad7b92f32c48592e847fb4026f6
+    bytes: 26943
+    role: referenced_figure_asset
+  - fixture_path: examples/published_page_snapshots/statistical-inference/assets/figures/wk08_tail_shade_mac.png
+    course: statistical-inference
+    source_path: assets/figures/wk08_tail_shade_mac.png
+    source_commit: 47f059a45bf639445e85562ff387564677ef6f63
+    source_blob: 3c4f8e46087b1e8678a10c96d08e3af453e8f40b
+    bytes: 24155
+    role: referenced_figure_asset
+  - fixture_path: examples/published_page_snapshots/statistical-inference/assets/figures/wk14_assumption_scaffold.png
+    course: statistical-inference
+    source_path: assets/figures/wk14_assumption_scaffold.png
+    source_commit: 47f059a45bf639445e85562ff387564677ef6f63
+    source_blob: 9d077af54afb65e4e2b34b95676fd3192402f8ac
+    bytes: 45174
+    role: referenced_figure_asset
+  - fixture_path: examples/published_page_snapshots/statistical-inference/assets/figures/wk14_method_selection_diagram.png
+    course: statistical-inference
+    source_path: assets/figures/wk14_method_selection_diagram.png
+    source_commit: 47f059a45bf639445e85562ff387564677ef6f63
+    source_blob: 977a082253ceaa361f9a95a17c5979133cf6d41d
+    bytes: 49803
+    role: referenced_figure_asset
+  - fixture_path: examples/published_page_snapshots/statistical-inference/assets/figures/wk14_project_workflow.png
+    course: statistical-inference
+    source_path: assets/figures/wk14_project_workflow.png
+    source_commit: 47f059a45bf639445e85562ff387564677ef6f63
+    source_blob: 1310a2ead4f14ad1d862dd363b5f05721b26fcd6
+    bytes: 21898
+    role: referenced_figure_asset

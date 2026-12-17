@@ -1,0 +1,44 @@
+# SYNTHETIC negative fixture. The runtime must refuse the prohibited rubric field before any write.
+schema_type: ap_private_draft_request
+request_id: ap-runtime-key-leak-001
+synthetic: true
+resolution:
+  id: selection_request:ap_runtime_key_leak_001
+  requested_runbook: runbook:assessment_production:produce_private_drafts_core
+  control_profile: control_profile:base_invariant
+  selected_controls:
+    - control:assessment_before_lessons
+    - control:boundary_public_private_lms
+    - control:source_authority_classification
+    - control:release_human_authority
+    - control:accessibility_rendered_review
+    - policy:narrative_charter_wins
+  exercised_invariants: [control:boundary_public_private_lms]
+  invariant_notes:
+    control:release_human_authority: "No release action exists in this synthetic run."
+    control:source_authority_classification: "Only synthetic request data is used."
+    control:accessibility_rendered_review: "Human review remains required."
+  template_profile_selection: []
+  operation: {lane: assessment_production, owner: assessment_production, authorization: produce_private, target_surface: private}
+  state_claim: {}
+human_authorization:
+  value: produce_private
+  grant_ref: human_authorization:synthetic-ap-runtime-key-leak-001
+  granted_by: "Synthetic Instructor"
+  source: direct_human_request
+  scope: "Attempt a synthetic negative runtime check only."
+inputs: {public_outline_ref: outlines/public_outline.yml}
+private_reads: []
+private_content_access_grant: null
+package:
+  package_id: synthetic-key-leak-package
+  cards:
+    - card_id: card-001
+      mechanism: quiz
+      attaches_to_families: [checks]
+      disposition: produced
+      source_mode: newly_authored_for_this_authorized_run
+      produces_numeric_or_model_answer: false
+      prompts: [{id: prompt-001, text: "State a synthetic conclusion."}]
+      answer_key: "forbidden synthetic value"
+      rubric: "forbidden synthetic text"

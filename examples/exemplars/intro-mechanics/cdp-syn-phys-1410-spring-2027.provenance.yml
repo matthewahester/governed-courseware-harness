@@ -1,0 +1,403 @@
+schema_type: course_offering_interpretation_plan_request_provenance
+grammar_version: 0.2.0
+record:
+  record_id: coi-syn-phys-1410-spring-2027
+  revision: 1
+  record_digest: fae52c907badf314c9ddc744c434a8f98353a809a032472b6e340e8ab0f9956d
+  scope: ordinary
+record_file:
+  path: offering-reading.r1.yml
+  sha256: 0c5a3039bc7853e620653c70fe268cfd5894f6fcd26957d6fffcdfcc9fb46521
+status: derived
+blockers: []
+provenance:
+  artifact_families:
+    governing:
+    - I-units
+    class: derived
+    support: []
+    origins:
+    - F-lab-1
+    - F-lab-1-ungraded
+    - F-lab-2
+    - F-lab-2-ungraded
+    - F-part-1
+    - F-part-2
+    - F-part-3
+    - F-part-4
+    - I-units
+    classification: public_eligible
+    derived_from: the chosen configuration's family shape and the unit plan's labs
+  audience:
+    governing:
+    - I-audience
+    class: interpretation
+    support: []
+    origins:
+    - F-audience
+    - F-prerequisites
+    - I-audience
+    classification: public_eligible
+  constraints:
+    governing:
+    - I-constraints
+    class: interpretation
+    support: []
+    origins:
+    - F-access
+    - F-calculator
+    - F-synthetic
+    - I-constraints
+    classification: public_eligible
+  course.contact_pattern:
+    governing:
+    - I-contact
+    class: interpretation
+    support: []
+    origins:
+    - F-meetings
+    - I-contact
+    classification: public_eligible
+  course.course_id:
+    governing:
+    - F-label
+    class: fact
+    support:
+    - F-label
+    origins:
+    - F-label
+    classification: public_eligible
+  course.credits:
+    governing:
+    - F-credits
+    class: fact
+    support:
+    - F-credits
+    origins:
+    - F-credits
+    classification: public_eligible
+  course.delivery_mode:
+    governing:
+    - I-delivery-mode
+    class: interpretation
+    support: []
+    origins:
+    - F-meetings
+    - I-delivery-mode
+    classification: public_eligible
+  course.title:
+    governing:
+    - F-title
+    class: fact
+    support:
+    - F-title
+    origins:
+    - F-title
+    classification: public_eligible
+  course_intent:
+    governing:
+    - F-purpose
+    class: fact
+    support:
+    - F-purpose
+    origins:
+    - F-purpose
+    classification: public_eligible
+  instructional_baseline:
+    governing:
+    - D-config
+    class: configuration
+    support: []
+    origins:
+    - D-config
+    classification: public_eligible
+    derived_from: the chosen starting configuration starting_configurations/course_draft_p5_lecture_with_companion_labs.0.3.0.yml
+  instructional_labs:
+    governing:
+    - I-units
+    class: derived
+    support: []
+    origins:
+    - F-lab-1
+    - F-lab-1-ungraded
+    - F-lab-2
+    - F-lab-2-ungraded
+    - F-part-1
+    - F-part-2
+    - F-part-3
+    - F-part-4
+    - I-units
+    classification: public_eligible
+    derived_from: units and lab bases from the record, role from the configuration's
+      shape, and each lab's title, purpose, workload, setup, demonstration and files
+      from the run
+  outcomes[0]:
+    governing:
+    - F-out-1
+    class: fact
+    support:
+    - F-out-1
+    origins:
+    - F-out-1
+    classification: public_eligible
+  outcomes[1]:
+    governing:
+    - F-out-2
+    class: fact
+    support:
+    - F-out-2
+    origins:
+    - F-out-2
+    classification: public_eligible
+  outcomes[2]:
+    governing:
+    - F-out-3
+    class: fact
+    support:
+    - F-out-3
+    origins:
+    - F-out-3
+    classification: public_eligible
+  outcomes[3]:
+    governing:
+    - F-out-4
+    class: fact
+    support:
+    - F-out-4
+    origins:
+    - F-out-4
+    classification: public_eligible
+  site_presentation:
+    governing:
+    - D-config
+    class: configuration
+    support: []
+    origins:
+    - D-config
+    classification: public_eligible
+    derived_from: the chosen starting configuration starting_configurations/course_draft_p5_lecture_with_companion_labs.0.3.0.yml
+  source_posture:
+    governing:
+    - I-sources
+    class: interpretation
+    support: []
+    origins:
+    - F-access
+    - I-sources
+    classification: public_eligible
+  syllabus.path:
+    governing: []
+    class: source
+    support: []
+    origins: []
+    classification: public_eligible
+    derived_from: sources.syllabus.path (the record's own binding, relative to the
+      same input root)
+  syllabus.sha256:
+    governing: []
+    class: source
+    support: []
+    origins: []
+    classification: public_eligible
+    derived_from: sources.syllabus.sha256 (re-measured byte identity)
+  syllabus.status:
+    governing: []
+    class: source
+    support: []
+    origins: []
+    classification: public_eligible
+    derived_from: sources.syllabus.role 'official'
+  syllabus_facts.calendar.end_date:
+    governing:
+    - D-term-end
+    class: decision
+    support: []
+    origins:
+    - D-term-end
+    classification: public_eligible
+  syllabus_facts.calendar.start_date:
+    governing:
+    - F-start
+    class: fact
+    support:
+    - F-start
+    origins:
+    - F-start
+    classification: public_eligible
+  syllabus_facts.credit_hours:
+    governing:
+    - F-credits
+    class: fact
+    support:
+    - F-credits
+    origins:
+    - F-credits
+    classification: public_eligible
+  syllabus_facts.delivery_pattern:
+    governing:
+    - I-pattern
+    class: interpretation
+    support: []
+    origins:
+    - F-credits
+    - F-meetings
+    - I-pattern
+    classification: public_eligible
+  syllabus_facts.meeting_pattern:
+    governing:
+    - F-meetings
+    class: fact
+    support:
+    - F-meetings
+    origins:
+    - F-meetings
+    classification: public_eligible
+  syllabus_facts.term:
+    governing:
+    - F-term
+    class: fact
+    support:
+    - F-term
+    origins:
+    - F-term
+    classification: public_eligible
+  units:
+    governing:
+    - I-units
+    class: interpretation
+    support: []
+    origins:
+    - F-lab-1
+    - F-lab-1-ungraded
+    - F-lab-2
+    - F-lab-2-ungraded
+    - F-part-1
+    - F-part-2
+    - F-part-3
+    - F-part-4
+    - I-units
+    classification: public_eligible
+summary_rows:
+- topic: Course
+  text: 'Introductory Physics I: Mechanics (SYN-PHYS-1410): the name from the syllabus
+    ("SYN-PHYS-1410 — Introductory Physics I: Mechanics"); the number from the syllabus
+    ("SYN-PHYS-1410 — Introductory Physics I: Mechanics")'
+- topic: Term and dates
+  text: 'Spring 2027, 2027-01-19 to 2027-04-30: the term from the syllabus ("Spring
+    2027 (Synthetic Demonstration Course — no real university, instructor, or students)");
+    the start from the syllabus ("Classes start Jan. 19, 2027."); the end from your
+    decision of 2026-12-14 ("The last day of class is April 30, 2027.")'
+- topic: Credits and meetings
+  text: '4 credit hours, meeting Lecture: MWF 10:00–10:50 AM (50 min) | Lab: Thursdays
+    2:00–3:50 PM (in-person, Science Hall 204): the credits from the syllabus ("Credits:
+    4 credit hours."); the meetings from the syllabus ("Lecture: MWF 10:00–10:50 AM
+    (50 min) | Lab: Thursdays 2:00–3:50 PM (in-person, Science ...")'
+- topic: Delivery
+  text: 'in person, read as other, meeting as three 50-minute lectures and one weekly
+    in-person lab session per week: from my reading of the syllabus ("Lecture: MWF
+    10:00–10:50 AM (50 min) | Lab: Thursdays 2:00–3:50 PM (in-person, Science ...");
+    the delivery form from my reading of the syllabus ("Lecture: MWF 10:00–10:50 AM
+    (50 min) | Lab: Thursdays 2:00–3:50 PM (in-person, Science ..."); the contact
+    pattern from my reading of the syllabus ("Lecture: MWF 10:00–10:50 AM (50 min)
+    | Lab: Thursdays 2:00–3:50 PM (in-person, Science ...")'
+- topic: Purpose, audience and constraints
+  text: the purpose from the syllabus ("Students learn to read motion graphs, draw
+    free-body diagrams, track forces and momentum, ..."); the audience from my reading
+    of the syllabus ("This is a first-semester algebra- and trig-based mechanics course
+    for pre-health, biology, ..."); the constraints from my reading of the syllabus
+    ("Everything students need to study is posted on the free public course site (zero
+    textbook ...")
+- topic: Outcomes
+  text: '4 outcomes: 4 from the syllabus'
+- topic: Unit plan
+  text: '4 units, unit-01, unit-02, unit-03, unit-04: from my proposal from the syllabus
+    ("Part I (Weeks 1-4): Motion in 1D and 2D — displacement, velocity, acceleration
+    graphs, ..."); the starting configuration asks for one unit per unit the syllabus
+    names'
+- topic: Starting configuration
+  text: '"Lecture course with companion labs on chosen units", chosen for this course
+    only and never a default: your decision of 2026-12-14 ("Use P5, lecture with companion
+    labs, version 0.3.0, with Lab 1 on Part ...")'
+- topic: Site appearance and teaching depth
+  text: set by that starting configuration
+- topic: Course shape
+  text: 'lecture notes for every unit, with a companion lab on the units the unit
+    plan chooses: from the starting configuration'
+- topic: Labs
+  text: 'Motion in One and Two Dimensions, Work, Energy and Momentum each carry a
+    lab, placed in the unit plan I proposed from the syllabus: Motion in One and Two
+    Dimensions rests on the syllabus ("The syllabus names Lab 1, Cart on an Inclined
+    Track, as the ungraded ..."); Work, Energy and Momentum rests on the syllabus
+    ("The syllabus names Lab 2, Spring Stretch and Energy Conservation, as ...").
+    Each lab''s title, purpose, workload, setup and files, any demonstration, and
+    any lab-target adjustment with its reason were supplied for this run'
+- topic: Sources
+  text: '0 source(s): from my reading of the syllabus ("Everything students need to
+    study is posted on the free public course site (zero textbook ...")'
+- topic: Not produced by this draft
+  text: a syllabus requirement (kept private), which this draft does not produce,
+    as you decided on 2026-12-14
+- topic: Not produced by this draft
+  text: a syllabus requirement (kept private), which this draft does not produce,
+    as you decided on 2026-12-14
+- topic: Not produced by this draft
+  text: a syllabus requirement (kept private), which this draft does not produce,
+    as you decided on 2026-12-14
+- topic: Not produced by this draft
+  text: a syllabus requirement (kept private), which this draft does not produce,
+    as you decided on 2026-12-14
+authority:
+  kind: ordinary_activation
+  record: decisions/authoring/course_draft_offering_route_activation.yml
+  sha256: 1ae8b46a8afdf1986f7a79170830d857e6b88484561e88b1d6e6b1037bd43122
+capability:
+  record: decisions/authoring/course_draft_offering_route_v01_proposal.yml
+  sha256: 27a55bdbbb0e7b9b6ae33956acc4aece6e33178ebb81d7277bfb70a6b4fe7448
+configuration:
+  path: starting_configurations/course_draft_p5_lecture_with_companion_labs.0.3.0.yml
+  sha256: 640f6c7b8b74123fba7729cb124784e91f22c367604fb845e5e11799cb84b712
+  configuration_id: course_draft_p5_lecture_with_companion_labs
+  version: 0.3.0
+  title: Lecture course with companion labs on chosen units
+catalog_identity:
+  status: not_applicable
+  settled_by: nothing_to_compare
+  entries: []
+  detail: the record resolves no catalog label and section to compare
+open_questions_not_blocking: []
+accepted_capability_gaps:
+- gap: G-homework
+  decision: D-graded-work
+  requirement:
+  - F-graded-homework
+- gap: G-quizzes
+  decision: D-graded-work
+  requirement:
+  - F-graded-quizzes
+- gap: G-lab-work
+  decision: D-graded-work
+  requirement:
+  - F-graded-lab-work
+- gap: G-exams
+  decision: D-graded-work
+  requirement:
+  - F-graded-midterms
+  - F-graded-final
+grants_no_authority:
+  approval: false
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  private_content_access: false
+  declassification: false
+limitations:
+- 'The request is complete in the Course Draft plan grammar and resolves under the
+  kernel, but it is not a plan anyone approved: draft-plan resolves it, the one plain-language
+  approval decides it, and nothing here approves, produces, or publishes anything.'
+- Record-backed values come from one saved reading of one syllabus; quote occurrence
+  and typed corroboration are bounded mechanical evidence, not certification that
+  the reading is right.
+- 'Pages, lab text, and downloads are never derived: they are authored per run under
+  the approved plan.'
+request: cdp-syn-phys-1410-spring-2027.yml

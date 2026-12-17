@@ -1,0 +1,420 @@
+# Retained-obligation inventory — v3-LOCAL, machine-readable, hash-pinned to frozen v2. Derived from
+# curriculum-agent-v2/migration/v2-to-v3-disposition.yml (port_*/merge entries) + the independent final
+# migration audit. Every RETAINED frozen-v2 canonical family maps EXACTLY ONCE to a v3 disposition_class,
+# a coverage_ref (an entry in v2-v3-semantic-coverage.yml), and (for a home/consolidation) real backing.
+# check:semantic_coverage reconciles THIS file at validation time and reads NO v2 file. The source_hash
+# values are the git blob hashes of the v2 records at commit 8036db0 (provenance; not re-read at runtime).
+# A disposition_class describes semantic ownership of the frozen v2 family, not the current executor posture.
+# Current executor classifications and test posture live only in operational-migration-status.yml.
+inventory_type: retained_obligation_inventory
+v2_pin:
+  commit: 8036db0
+  tag: v2-frozen-baseline
+  note: read-only migration evidence; the hashes pin the derivation source, they are not re-verified at runtime (v3 validation reads no v2 file)
+# `deferred_not_homed` added 2026-07-29: a RETAINED v2 obligation that is openly not yet homed. The first
+# four classes could only say done, retired, or not-really-retained, so an honest "still owed" had no
+# representation — which is how an unsupported completeness claim survived. Its guards in
+# scripts/check_semantic_coverage.py require migration_closure=required (it keeps the migration OPEN), a
+# non-completion status, a justification, and a named restoration_path.
+disposition_classes: [direct_home, complete_consolidation, justified_retirement, safe_runtime_deferral, deferred_not_homed]
+families:
+  - id: authority_spine
+    coverage_ref: authority_spine
+    disposition_class: direct_home
+    v2_objects:
+      - {path: OPERATING_RULES.md, source_hash: 0b8233aa070e64b95e4c3f17c14413abc53eef56}
+      - {path: docs/authority-model.md, source_hash: f5d070096e4856478a1e7a45bdd56724c6dfefae}
+    backing_paths: [OPERATING_RULES.md, docs/authority-model.md]
+    backing_checks: []
+  - id: security_instruction_integrity
+    coverage_ref: security_instruction_integrity
+    disposition_class: direct_home
+    v2_objects:
+      - {path: docs/security-model.md, source_hash: eb32bff899008073b1be01dae2adec3d0369ee21}
+      - {path: checks/security/instruction_integrity_fixture_scan.yml, source_hash: 1bb85897ac1c46105ebf60b65055dd17fb5db8c3}
+    backing_paths: [docs/security-model.md, checks/security/instruction_integrity_scan.yml]
+    backing_checks: [check:instruction_integrity_scan]
+  - id: vocabulary_and_run_grammar
+    coverage_ref: vocabulary_and_run_grammar
+    disposition_class: direct_home
+    v2_objects:
+      - {path: docs/vocabulary.md, source_hash: 2e926f0ef01c41913937abd78a3f3a956e3a656f}
+      - {path: docs/run-model.md, source_hash: 7818ea60498d6b4a68b8f0da277bb942c1baedd8}
+    backing_paths: [docs/vocabulary.md, docs/run-model.md]
+    backing_checks: []
+  - id: control_model
+    coverage_ref: control_model
+    disposition_class: direct_home
+    v2_objects:
+      - {path: docs/controls.md, source_hash: 418221e27be35f4f1240f5d5d06a3661e9df2d54}
+    backing_paths: [docs/control-model.md, scripts/_control_model.py, checks/shared/control_model.yml]
+    backing_checks: [check:control_model]
+  - id: selected_control_set_and_resolution
+    coverage_ref: selected_control_set_and_resolution
+    disposition_class: direct_home
+    v2_objects:
+      - {path: contracts/shared/selected_control_set.yml, source_hash: a70d2351067f1560ecb3e965f2106586ec1ab2f7}
+      - {path: docs/resolver-contract.md, source_hash: ec23ba0d70e4a09bf1630208014cef72d8d478c1}
+    backing_paths: [contracts/shared/selected_control_set.yml, contracts/shared/resolved_run_plan.yml, scripts/polish_resolver.py]
+    backing_checks: [check:run_resolution]
+  - id: registries_model
+    coverage_ref: registries_model
+    disposition_class: complete_consolidation
+    v2_objects:
+      - {path: docs/registries.md, source_hash: 2215ab13911c676d49ea999518a3b564c295371a}
+      - {path: registries/available_checks.pilot.yml, source_hash: 88e4e69880199fb29b4ed88a206a00de95d510d3}
+    backing_paths: [registries/available_foundation.v3.yml]
+    backing_checks: []
+  - id: contract_model_and_gates
+    coverage_ref: contract_model_and_gates
+    disposition_class: complete_consolidation
+    v2_objects:
+      - {path: docs/contracts.md, source_hash: b4624c88f388442cefae4f389a26fe044907b686}
+    backing_paths: [docs/vocabulary.md]
+    backing_checks: []
+  - id: trace_reporting_and_traces
+    coverage_ref: trace_reporting_and_traces
+    disposition_class: direct_home
+    v2_objects:
+      - {path: docs/trace-reporting.md, source_hash: 69f530ccd87705f2dce023b2678361cef86b8452}
+    backing_paths: [contracts/shared/check_result_trace.yml, contracts/shared/human_decision_trace.yml, checks/shared/trace_evidence_structure.yml]
+    backing_checks: [check:trace_evidence_structure]
+  - id: run_report_contract
+    coverage_ref: run_report_contract
+    disposition_class: direct_home
+    v2_objects:
+      - {path: contracts/shared/run_report.yml, source_hash: b0517d2b6dfcae9b910b9e70d55c243f73747673}
+    backing_paths: [contracts/shared/run_report.yml, checks/shared/run_report_structure.yml]
+    backing_checks: [check:run_report_structure]
+  - id: durable_state
+    coverage_ref: durable_state
+    disposition_class: complete_consolidation
+    v2_objects:
+      - {path: templates/state/decisions_log.md, source_hash: 54b285f160789e74c9a49ddeeea1875a8d110732}
+    backing_paths: [docs/state-model.md]
+    backing_checks: []
+  - id: invariant_control_floor
+    coverage_ref: invariant_control_floor
+    disposition_class: direct_home
+    v2_objects:
+      - {path: docs/control-profiles.md, source_hash: ce54a80036ef20042761aad91f97c32098e5a4f5}
+    backing_paths: [control_profiles/base_invariant.yml, docs/control-floor.md]
+    backing_checks: []
+  - id: control_profiles
+    coverage_ref: control_profiles
+    disposition_class: direct_home
+    v2_objects:
+      - {path: templates/control_profiles/base_authoring_safety.yml, source_hash: e844a289bc7bb403f8e942f45ef1e4c07f22330c}
+    backing_paths: [contracts/shared/control_profile.yml, control_profiles/base_invariant.yml]
+    backing_checks: [check:control_profile_structure]
+  - id: template_profiles_and_conformance
+    coverage_ref: template_profiles_and_conformance
+    disposition_class: direct_home
+    v2_objects:
+      - {path: docs/template-profiles.md, source_hash: f03cbc75c039aca0f1f87513f2cb9c929dde5e7e}
+      - {path: templates/template_profiles/page_anatomy.method_note.yml, source_hash: 90be84fc0e8fd63c3ac087dc04a17948023db9fd}
+    backing_paths: [contracts/authoring/template_profile.yml, template_profiles/page_anatomy.public_course_page.yml]
+    backing_checks: [check:template_profile_structure, check:template_conformance]
+  - id: boundary_control_and_scan
+    coverage_ref: boundary_control_and_scan
+    disposition_class: direct_home
+    v2_objects:
+      - {path: controls/boundary/public_private_lms_boundary.yml, source_hash: d4da681044aa73ad6ddac59098b8341f8f15c67c}
+      - {path: checks/authoring/public_private_boundary_scan.yml, source_hash: db7283a6d00df941007de51de7b3485c63ab2fc5}
+      - {path: checks/authoring/boundary_render_allowlist.yml, source_hash: 51c887e97cb8876d59a753720d2f0df447a9641b}
+    backing_paths: [controls/boundary/public_private_lms_boundary.yml, docs/boundary-model.md, scripts/_boundary_terms.py]
+    backing_checks: [check:boundary_model, check:public_boundary_scan]
+  - id: source_authority
+    coverage_ref: source_authority
+    disposition_class: direct_home
+    v2_objects:
+      - {path: controls/source/source_authority_classification.yml, source_hash: 3ceb49085cbc437ed1a47e6ead379fdd18c9d5a3}
+      - {path: checks/source/source_boundary_audit.yml, source_hash: eaab64907c86dea4c5b38df2dd63bfb0bc103424}
+    backing_paths: [controls/source/source_authority.yml, contracts/intake/source_authority_map.yml]
+    backing_checks: [check:source_authority_map_structure]
+  - id: accessibility
+    coverage_ref: accessibility
+    disposition_class: complete_consolidation
+    v2_objects:
+      - {path: controls/accessibility/rendered_accessibility_review.yml, source_hash: ce309e161ee52906a4c8263ea4db97d9023f0109}
+      - {path: checks/authoring/accessibility_static_lint.yml, source_hash: 9a3c9cd5b403d6c8c726d5c1137cf8f7cb4016cc}
+    backing_paths: [controls/accessibility/rendered_accessibility_review.yml, checks/authoring/accessibility_static_lint.yml]
+    backing_checks: [check:accessibility_static_lint]
+  - id: correctness_and_verification
+    coverage_ref: correctness_and_verification
+    disposition_class: direct_home
+    v2_objects:
+      - {path: controls/correctness/verification_record_key_audit_trail.yml, source_hash: 8afaf55f75ffe9f7a1fee26348098b02e3f7e140}
+      - {path: contracts/verification/verification_record.yml, source_hash: 88a048bcc59004e69efc9e1467da0fd8c7796e7f}
+      - {path: contracts/verification/verification_key_audit_trail.yml, source_hash: 7d1ee096ac8d8cc1472a83bb3e77371830aa9be1}
+      - {path: contracts/verification/verification_batch.yml, source_hash: cd279c7644b4df5108462ebac11b242ea8afb9eb}
+      - {path: contracts/verification/verification_queue.yml, source_hash: 01afcc1f19acb51960ec76dafad0cb500826002b}
+    backing_paths: [controls/correctness/verification_record_key_audit_trail.yml, contracts/verification/verification_record.yml]
+    backing_checks: [check:verification_record_integrity, check:ap_operation_grant, check:rubric_key_separation]
+  - id: release
+    coverage_ref: release
+    disposition_class: direct_home
+    v2_objects:
+      - {path: controls/release/human_release_authority.yml, source_hash: 1446f6e99aced26f2fc6bf8b59260484e6925e6e}
+    backing_paths: [controls/release/human_release_authority.yml]
+    backing_checks: []
+  - id: intake
+    coverage_ref: intake
+    disposition_class: direct_home
+    v2_objects:
+      - {path: contracts/intake/course_brief.yml, source_hash: 279560476c64502ae33f5dfb9ae9b69eee2110ee}
+      - {path: contracts/intake/course_charter.yml, source_hash: e629af74c573f224d7c968be46a52a2c4f12ccf0}
+      - {path: contracts/intake/derived_course_model.yml, source_hash: df11ec08e3d7c4abf71c05d379077ae5b55b99f7}
+      - {path: contracts/intake/production_strategy.yml, source_hash: 3a0cfa70ad2724286ba04e577bf3204ff157929b}
+      - {path: runbooks/intake/intake_diagnose.yml, source_hash: fd4b188efe163871238c58f61617581005b4191e}
+    backing_paths: [contracts/intake/course_brief.yml, runbooks/intake/intake_diagnose.yml, docs/intake-model.md]
+    backing_checks: [check:course_brief_structure, check:derived_model_charter_consistency]
+  - id: authoring_shell_and_outline
+    coverage_ref: authoring_shell_and_outline
+    disposition_class: direct_home
+    v2_objects:
+      - {path: contracts/authoring/course_site_shell.yml, source_hash: a3505ee23377c522bc8733732bdf07911080b808}
+      - {path: contracts/authoring/course_navigation.yml, source_hash: 8efb0383e1e856f843b3c5b0f3b624ccc4249044}
+      - {path: contracts/authoring/public_syllabus_stub.yml, source_hash: 180c9e74bc6f9efba27a218596a893c2370e424e}
+      - {path: contracts/authoring/assessment_plan_public_outline.yml, source_hash: a86da31c0993cb00fb62d5b62e34235f4aa07f06}
+      - {path: controls/profile/course_site_family_profile.yml, source_hash: 3b9d7fd7b8b43d5cd13477080392d0cd020737aa}
+      - {path: controls/assessment/assessment_before_lessons.yml, source_hash: a159502ceb83c0d60b69589bc65349eb819932e2}
+    backing_paths: [contracts/authoring/course_site_shell.yml, controls/assessment/assessment_before_lessons.yml, docs/authoring-model.md]
+    backing_checks: [check:course_shell_structure, check:public_assessment_outline_structure]
+  - id: authoring_page_anatomy_contract
+    coverage_ref: authoring_page_anatomy_contract
+    disposition_class: direct_home
+    v2_objects: []
+    backing_paths: [contracts/authoring/course_page_anatomy.yml]
+    backing_checks: [check:template_conformance]
+  - id: authoring_week_page_visual_core
+    coverage_ref: authoring_week_page_visual_core
+    disposition_class: direct_home
+    v2_objects:
+      - {path: contracts/authoring/week_plan.yml, source_hash: cad69ce517046dfc8d3e018b37bbb427615accb7}
+      - {path: contracts/authoring/visual_plan.yml, source_hash: b65ac4ecd9ceda5c3e6b5529733d1cf46a71ed8c}
+      - {path: contracts/authoring/public_course_page.yml, source_hash: 23c7c4216e5cac82ca35ac93722558f76e8e77f8}
+      - {path: controls/pedagogy/worked_examples_cognitive_load.yml, source_hash: 8dab0ebffdee8df78a961e207640b04068f4ee3d}
+      - {path: controls/pedagogy/multiple_representations_visual_reasoning.yml, source_hash: 5f052fe65626cfd1c2d7957c19ed32cd0fa6f53a}
+    backing_paths: [contracts/authoring/week_plan.yml, controls/pedagogy/worked_examples_cognitive_load.yml, docs/authoring-week-visual-model.md]
+    backing_checks: [check:week_plan_structure, check:public_page_structure]
+  # ADDED 2026-07-29 (repair-closure addendum) as `deferred_not_homed`; RECLASSIFIED 2026-07-30 to
+  # `direct_home`. The PAGE-OBSERVED half of the week/visual/page chain, split out of
+  # authoring_week_page_visual_core because at the time it was honestly not homed: v2 obtained this evidence by
+  # PARSING the authored .qmd, and v3 had ported the detector but not its input, so the reconciliation read a
+  # record the runtime wrote from its own request and `page_source_only` had no producer at all.
+  #
+  # It is now homed. One shared read-only observer derives the evidence from the artifact's own bytes, two
+  # registered checks consume it, the week-slice runbook declares them, and the bounded runtime invokes them
+  # over the page it has just written. The reclassification is recorded rather than quietly applied, and the
+  # original justification is kept below under `historical_justification` so the reason this family was ever
+  # open stays legible.
+  - id: authoring_page_observed_evidence
+    coverage_ref: authoring_page_observed_evidence
+    disposition_class: direct_home
+    # All three frozen-v2 objects this obligation descends from. The two CHECK RECORDS were pinned by no
+    # inventory family at all before this entry existed, so the universe map had a real hole exactly where
+    # the unsupported completeness claim sat: the records defining the obligation were unaccounted while the
+    # obligation was being called migrated.
+    v2_objects:
+      - {path: scripts/check_page_visual_evidence.py, source_hash: e821b21d1819c234cfccb697320ac94dba308edb}
+      - {path: checks/authoring/page_visual_evidence.yml, source_hash: 8cd1cfa701ca3c1c746f4443f0ba7837e0905009}
+      - {path: checks/authoring/week_visual_links.yml, source_hash: 627ce3882051bf052b5e97cfc2283a9fd539e66c}
+    justification: >
+      HOMED 2026-07-30. The obligation's three parts are each carried by artifact-derived evidence and are
+      exercised on the ordinary governed Authoring path: a planned visual is attributed to the page only by an
+      id/anchor, asset-target or caption signal OBSERVED in it; `page_source_only` has a real producer (v2's
+      eval:false / unlabelled plotting detector, ported and sharpened with the pairing rule the produced corpus
+      relies on); and interpretation is observed as structural adjacency, deliberately NOT by porting v2's
+      cue-phrase list, which would have rendered the prose-quality verdict
+      control:multiple_representations_visual_reasoning reserves to a reviewer. v2's two claim-integrity guards
+      (`claim_not_on_page` and the blanket-anchor refusal) are additionally operational, plus its orphan-anchor
+      case. The per-property discharge is reconciled by the declared-versus-discharged accounting model, and a
+      missing discharge produces `evidence_missing` and blocks closure.
+    historical_justification: >
+      AS RECORDED 2026-07-29, when this family was `deferred_not_homed`: "The DETECTOR migrated and is
+      registered (check:week_visual_links), but its INPUT did not. v2's check_page_visual_evidence.py read the
+      authored page text to obtain figure divs, chunk labels, plot calls, eval:false chunks and interpretation
+      cues; v3 reads three id lists off a record that scripts/_authoring_runtime.py derives from the SAME
+      request field, and writes `page_source_only` as a hardcoded empty list. So the plan-to-page
+      reconciliation cannot observe drift it did not itself encode, and source-without-output can never fire
+      even though runbooks/authoring/author_week_slice.yml still names it as a stop condition. Nothing in v3
+      opens a page for visual evidence, and interpretation cues have no v3 counterpart." Every clause of that
+      is now false, which is the point of keeping it.
+    restoration_path_completed: >
+      The "Authoring Artifact Observation Restoration" path this entry named was carried out in two tranches:
+      2026-07-29 built the shared observer, the profile composition and the two checks; 2026-07-30 declared them
+      in the runbook, wired them into the bounded runtime with per-property discharge, and added the claim
+      integrity guards. The predicted mechanism was used as predicted — the observer EXTENDS
+      scripts/polish_page_anatomy.py rather than adding a second parser — and the interpretation exclusion the
+      path called out was resolved in the conservative direction rather than by porting the keyword list.
+    backing_paths:
+      - scripts/_artifact_observation.py
+      - contracts/authoring/page_instructional_observation.yml
+      - scripts/_observed_expectations.py
+      - control_profiles/authoring_weekly_course_page.yml
+      - template_profiles/course_family_page_anatomy.weekly_course_note.yml
+      - runbooks/authoring/author_week_slice.yml
+    backing_checks:
+      - check:page_observed_anatomy
+      - check:page_observed_visual_evidence
+      - check:week_visual_links
+  - id: authoring_advanced_visual_and_reports
+    coverage_ref: authoring_advanced_visual_and_reports
+    disposition_class: direct_home
+    v2_objects:
+      - {path: checks/authoring/visual_argument_plan.yml, source_hash: ccc58376cbb82f5b5dbf4e0d522933e9fd7c8de1}
+      - {path: checks/shared/executable_claims_evidence.yml, source_hash: 96ef0c952534502adf0f47cc5d120d5f53cdc33c}
+      - {path: checks/authoring/visual_decision_summary_completeness.yml, source_hash: 8f30a965223ed80b18e22da8250e8bb581461b2b}
+    backing_paths: [controls/pedagogy/statistics_visual_argument_standard.yml, contracts/authoring/executable_claims_evidence.yml]
+    backing_checks: [check:visual_argument_plan, check:executable_claims_evidence, check:visual_decision_summary]
+  - id: assessment_production_module
+    coverage_ref: assessment_production_module
+    disposition_class: complete_consolidation
+    v2_objects:
+      - {path: contracts/assessment/assessment_card.yml, source_hash: 1f14f5a2100e63ab72ed8e8d6c1f6cb413e516d9}
+      - {path: contracts/assessment/assessment_package_inventory.yml, source_hash: e39db6dc6cc9abcbf1a43b40fada7d32f793440a}
+      - {path: contracts/assessment/assessment_hold_deferral_ledger.yml, source_hash: 91199878bc943453c34928c45b1d0f769b9f7dcd}
+      - {path: runbooks/assessment/assessment_production_private.yml, source_hash: 663ed77297aab3ac41c5d552c467388d2e02c2e4}
+    backing_paths: [contracts/assessment_production/ap_production_plan.yml, contracts/assessment_production/ap_package_manifest.yml, runbooks/assessment_production/produce_private_package.yml]
+    backing_checks: [check:ap_package_structure, check:ap_private_boundary, check:ap_access_grant]
+  - id: assessment_doctrine_controls_and_plans
+    coverage_ref: assessment_doctrine_controls_and_plans
+    disposition_class: direct_home
+    v2_objects:
+      - {path: controls/assessment/assessment_ecology.yml, source_hash: 6e9ace682a1ca9f12e8165374f30703afce9f678}
+      - {path: controls/assessment/assessment_deep_practice_intensity.yml, source_hash: 214331644eb86c93fe5e9452b223feb847715e92}
+      - {path: controls/assessment/assessment_slice_freshness.yml, source_hash: 2495323c3db02251394ea40a02a13775b05373a9}
+      - {path: controls/assessment/assessment_validity.yml, source_hash: 8e6faa1cd8d6909da606581bb1466b37f2fcf34e}
+      - {path: contracts/assessment/assessment_ecology_plan.yml, source_hash: e80da61a3b38ae3b86d4691fdec319a4b1d01edd}
+      - {path: contracts/assessment/assessment_deep_practice_intensity_plan.yml, source_hash: 6e4ecdcaed0e52eb23888baa39729cd52ed9e7f4}
+      - {path: contracts/assessment/assessment_slice_policy.yml, source_hash: bad3d630add52059361f027a701ecac2f83d2200}
+      - {path: contracts/assessment/assessment_stimulus_semantics.yml, source_hash: 86ee9b2942bf74479cdc03fb321b6d3e89ee6eac}
+      - {path: contracts/assessment/assessment_coverage_ledger.yml, source_hash: bc37775f4174405b62603fb16a1bea9d39e86788}
+      - {path: contracts/assessment/assessment_artifact_spec.yml, source_hash: 803a7e8b51b52c749409af77ac1fadc6c8dd7692}
+      - {path: contracts/assessment/rendered_semantic_review.yml, source_hash: 597a2d21900ffbd3067fe189727535464d6dea16}
+      - {path: contracts/assessment/assessment_delivery.yml, source_hash: 44762442c8e056807fefa4bc949f3cfcfcf2acc0}
+      - {path: checks/shared/ap_assessment_ecology.yml, source_hash: 843101d830a5a9deb61dba022798c89632f9cca2}
+      - {path: checks/shared/ap_deep_practice_intensity.yml, source_hash: 68f1777b924645daea89c3656b421ba968d5d736}
+      - {path: checks/shared/ap_assessment_validity.yml, source_hash: 08c4e367c03a05ff9035f86a03a5da8300e29161}
+      - {path: checks/shared/ap_internal_slice_reuse.yml, source_hash: 4539545ea79d6126c176443c2cdf1053014e215e}
+      - {path: checks/shared/ap_public_crib_overlap.yml, source_hash: c1b18a7d3f9d31d8d10aba57af70f439c1c1499c}
+      - {path: checks/shared/ap_answer_leakage_over_scaffold.yml, source_hash: 93e838a047fc8b09051c6aea0b52fed2be5ab6ee}
+    backing_paths: [controls/assessment/assessment_ecology.yml, controls/assessment/assessment_deep_practice_intensity.yml, controls/assessment/assessment_slice_freshness.yml, controls/assessment/assessment_validity.yml, contracts/assessment_production/rendered_semantic_review.yml, docs/assessment-production-model.md]
+    backing_checks: [check:ap_assessment_ecology, check:ap_deep_practice_intensity, check:ap_assessment_validity, check:ap_slice_policy, check:ap_content_leakage, check:ap_coverage_binding]
+  - id: secure_studentfinal_delivery_semantics
+    coverage_ref: secure_studentfinal_delivery_semantics
+    disposition_class: direct_home
+    v2_objects: []
+    backing_paths: [contracts/assessment_production/secure_variant_plan.yml, contracts/assessment_production/student_final_candidate.yml, contracts/delivery/delivery_preparation_plan.yml]
+    backing_checks: [check:secure_variant_boundary, check:student_final_boundary, check:instructor_companion_separation, check:delivery_preparation]
+  - id: assessment_pdf_styles_and_pagination
+    coverage_ref: assessment_pdf_styles_and_pagination
+    disposition_class: direct_home
+    v2_objects:
+      - {path: examples/ap_pdf_style_showcase/01_department_standard/main.tex, source_hash: 2398bf84a24d3b380a35262c64630cd7236868d4}
+    backing_paths: [template_profiles/assessment_pdf_style.department_standard.yml, contracts/assessment_production/assessment_pdf_layout_evidence.yml]
+    backing_checks: [check:pdf_pagination_layout]
+  - id: polish_public_path
+    coverage_ref: polish_public_path
+    disposition_class: direct_home
+    v2_objects:
+      - {path: controls/policy/refinement_route_back_required.yml, source_hash: 4dc24d34aed409eeb58dfcad3be1921d4ee4b303}
+      - {path: controls/policy/refinement_safe_change_envelope.yml, source_hash: 3ec7244aaae7401ba60cba257b0a5d474d4684d0}
+      - {path: contracts/refinement/refinement_review_report.yml, source_hash: 9c004d46463da0cd3464900f3a5c5a9b5b796c84}
+      - {path: runbooks/refinement/refinement_review.yml, source_hash: 3aa1969d03ee60e50b8d1362ab5712e0693de3ef}
+    backing_paths: [controls/policy/polish_change_envelope.yml, controls/policy/polish_route_and_disposition.yml, contracts/polish/polish_change_batch.yml, scripts/polish_engine.py]
+    backing_checks: [check:polish_workspace_structure, check:polish_findings_ledger, check:polish_change_batch]
+  - id: fail_closed_rehearsal
+    coverage_ref: fail_closed_rehearsal
+    disposition_class: complete_consolidation
+    v2_objects:
+      - {path: checks/shared/synthetic_rehearsal_manifest.yml, source_hash: 22471f44d36588e2168aaa2d9f1d7fe1f8acd02a}
+      - {path: checks/shared/synthetic_rehearsal_fail_closed.yml, source_hash: d3583594a934d0a6397056e0a99f48015ddc4ab8}
+    backing_paths: [scripts/validate_v3_proofs.py]
+    backing_checks: []
+  - id: checker_identity_invariant
+    coverage_ref: checker_identity_invariant
+    disposition_class: direct_home
+    v2_objects:
+      - {path: scripts/validate_v2_integrity.py, source_hash: f1043b3310a13d084a0f438162d4e1a108889704}
+    backing_paths: [scripts/validate_v3_bootstrap.py]
+    backing_checks: []
+  - id: template_and_fixture_families
+    coverage_ref: template_and_fixture_families
+    disposition_class: complete_consolidation
+    v2_objects:
+      - {path: templates/state/run_history.md, source_hash: 1096d490c04e10f6db5bcc3665341d67cf4c5ed8}
+    backing_paths: [scripts/validate_v3_bootstrap.py]
+    backing_checks: []
+  - id: release_review_seam
+    coverage_ref: release_review_seam
+    disposition_class: direct_home
+    v2_objects:
+      - {path: runbooks/shared/release_review.yml, source_hash: fd3f8e8bdf4b86b8fb364908be07f47fc9441c06}
+      - {path: contracts/shared/qa_report.yml, source_hash: d653e3cebfe4c07494ced80facac0fd2b037018f}
+      - {path: contracts/shared/accessibility_report.yml, source_hash: 0e7727e926fa161e76d5456b8ebe57ad391c2a4e}
+      - {path: contracts/shared/release_checklist.yml, source_hash: f677248f85cfc3b8f4df616e0c3c9a5227bea38c}
+    backing_paths: [runbooks/review/release_review.yml, contracts/shared/release_review_evidence_bundle.yml, docs/release-review-model.md]
+    backing_checks: [check:qa_report_structure, check:accessibility_report_structure, check:release_checklist_structure, check:release_gate_status_consistency, check:release_review_evidence_bundle]
+  - id: verification_keying_rubrics
+    coverage_ref: verification_keying_rubrics
+    disposition_class: justified_retirement
+    v2_objects: []
+    backing_paths: []
+    backing_checks: []
+    justification: >-
+      The 'Assessment Polish & Delivery' module NAME is retired (v2 Patch 58/59); its genuine verification/key/rubric SEMANTICS are homed under correctness_and_verification (Tranche 5C1), so only the name retires.
+  - id: generator_protection
+    coverage_ref: generator_protection
+    disposition_class: justified_retirement
+    v2_objects:
+      - {path: scripts/ap_generate_drafts.py, source_hash: 10713ba3dc106504fde6442d22b8fbd49a54c5db}
+    backing_paths: []
+    backing_checks: []
+    justification: >-
+      The literal frozen v2 file-writing draft generator (ap_generate_drafts.py) is retired for Polish (Polish
+      uses the bounded owner-scoped polish_engine, not a production generator). Its useful private key-free
+      draft behavior is now ported separately into the bounded v3-native Assessment Production core; v2 remains
+      frozen behavioral reference only and is never a runtime dependency. Verification/keying, secure variants,
+      student-final, delivery, LMS, and release remain separately gated runtime work.
+    operational_successor: v3_native_private_drafts_core_ported
+  - id: retired_tokens
+    coverage_ref: retired_tokens
+    disposition_class: justified_retirement
+    v2_objects: []
+    backing_paths: []
+    backing_checks: []
+    justification: >-
+      The removed words (refine purpose, refinement lane, the flat runbook id, the 'Assessment Polish & Delivery' module name) are replaced by purpose polish + the two-owner lane enum + the Polish Toolkit + AP ownership; no retained semantic is carried.
+  - id: authoring_and_intake_executors
+    coverage_ref: authoring_and_intake_executors
+    disposition_class: safe_runtime_deferral
+    v2_objects: []
+    backing_paths: []
+    backing_checks: []
+    justification: >-
+      Authoring/Intake execution is a v3 runtime concern, not a retained v2 semantic — the Authoring + Intake
+      SEMANTICS are homed under the intake / authoring_* families. A bounded v3-native intake/shell/outline/week
+      executor and code-disabled local render now exist; broad unattended production, publication, deployment,
+      LMS, and release do not. This semantic disposition remains safe_runtime_deferral because it classifies the
+      non-v2 runtime category, not the current execution classification; see operational-migration-status.yml.
+  - id: ap_polish_repair_substrate
+    coverage_ref: ap_polish_repair_substrate
+    disposition_class: safe_runtime_deferral
+    v2_objects: []
+    backing_paths: []
+    backing_checks: []
+    justification: >-
+      Polish Proof 2 is a narrowly authorized runtime demonstration, not a retained v2 semantic — the AP
+      semantics it exercises are homed under assessment_production_module + boundary_control_and_scan. Its
+      proof-gated pilot is active only for the named synthetic proof and is not a general AP production,
+      verification, keying, rendering, delivery, or release executor.
+  - id: polish_discovery_resumption
+    coverage_ref: polish_discovery_resumption
+    disposition_class: safe_runtime_deferral
+    v2_objects: []
+    backing_paths: []
+    backing_checks: []
+    justification: >-
+      The discovery/deferral-without-loss/persistent-workspace SEMANTIC is homed (polish_workspace + polish_findings_ledger + docs/state-model.md); cross-session RESUMPTION is Polish Proof 3, a RUNTIME demonstration (not a retained semantic) now DEMONSTRATED by validate_v3_proof3.py under a narrow gate authorization — obligation_class runtime_proof_or_executor.

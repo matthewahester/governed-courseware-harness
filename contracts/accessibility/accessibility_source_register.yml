@@ -1,0 +1,78 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape). v3-native.
+# The shape of the OFFLINE accessibility SOURCE REGISTER an artifact accessibility profile pins as EVIDENCE.
+id: contract:accessibility_source_register
+kind: artifact_contract
+version: 0.1.0
+title: Accessibility source register (evidence, not authority)
+owner: shared
+target_surface: public
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+governing_model: docs/accessibility-readiness-model.md
+summary: >
+  A small VERSIONED, OFFLINE register of the external accessibility standards and legal sources an
+  accessibility profile pins (docs/accessibility-readiness-model.md §8). It is EVIDENCE, NOT operating or
+  legal authority: it records what each source IS, its version and dates, and a retrieval date + a citation basis, so
+  a source that moves can be shown stale (maintenance_state review_required). It decides NO applicability,
+  NO conformance, and NO legal question. There is NO live network dependency — entries are a pinned snapshot
+  recorded from verified PRIMARY sources on the retrieval date.
+authority: evidence_only
+required_top_fields:
+  - id
+  - kind                      # accessibility_source_register
+  - version
+  - authority                 # must be exactly evidence_only
+  - provenance
+  - retrieved_on              # the date this snapshot was taken from primary sources (offline pin)
+  - sources                   # the register entries
+entry_fields:
+  - source_id
+  - official_publisher
+  - exact_title
+  - source_type               # legal_rule | regulation_text | technical_standard | official_guidance | informative_method
+  - authority_posture         # normative | binding_if_applicable | informative | advisory
+  - publication_date
+  - revision_date             # optional; null if none
+  - effective_or_compliance_date   # optional; null for a standard that sets none
+  - artifact_surface_scope
+  - normative_target          # a governed WCAG version id, or null
+  - conformance_level         # A | AA | AAA | null
+  - human_confirmed_applicability  # a NOTE that applicability is a human/legal determination — never a decision
+  - retrieval_date
+  - source_basis              # a recorded citation basis (publisher / id / URL identity); NOT a byte digest, NOT fetched live
+  - supersedes                # optional source_id(s); null if none
+  - superseded_by             # optional source_id(s); null if none
+  - maintenance_state         # active | superseded | watch_only | review_required
+  - changelog                 # what changed vs the prior version
+governed_vocabularies:
+  maintenance_state: [active, superseded, watch_only, review_required]
+  source_type: [legal_rule, regulation_text, technical_standard, official_guidance, informative_method]
+  authority_posture: [normative, binding_if_applicable, informative, advisory]
+  normative_target: [wcag_2_0, wcag_2_1, wcag_2_2]
+  conformance_level: [A, AA, AAA]
+separations:
+  # The register carries legal sources as EVIDENCE; it decides none of these (model §§4, 12).
+  technical_target: a governed WCAG version+level a profile may SELECT (data)
+  institutional_policy: a human decision (adoption) — not recorded as a decision here
+  legal_applicability: human/legal — the register records the source, never the applicability decision
+  human_reserved_conformance: control:accessibility_rendered_review — never decided here
+update_behavior: >
+  When a source or the selected target moves, the affected entry becomes maintenance_state review_required;
+  the register is NOT silently rewritten; a human reviews the delta and records a new version. Prior
+  inspection evidence remains historical (docs/reinspection-model.md).
+forbidden:
+  - deciding legal applicability, coverage, a population tier, or which compliance date governs
+  - certifying accessibility conformance or naming a conformance verdict
+  - a gate_status, a release/write authorization, or any operating authority
+  - a live network fetch or a runtime URL dependency (the register is a pinned offline snapshot)
+  - recording human_confirmed_applicability as a boolean truth (it is a note, never a decision)
+  - a field named digest / sha256 / source_digest (a byte-hash name) — the register captures no bytes; use
+    source_basis (a citation identity), never a cryptographic-digest name it did not derive
+checked_by: check:accessibility_source_register
+consumed_by: an artifact accessibility profile's source_register_ref (evidence only)
+limitations: >
+  Evidence, not authority. Recording a source here neither adopts it institutionally nor establishes that
+  any law applies to any entity or artifact. Freshness is tracked (maintenance_state); a moved source
+  becomes review_required and a human reviews the delta — the register is never silently rewritten.

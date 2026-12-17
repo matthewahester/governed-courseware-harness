@@ -1,0 +1,56 @@
+id: check:authoring_profile_ratification
+kind: check
+version: 0.1.0
+title: Authoring profile ratification governance (structure + named decider + two-way binding)
+check_type: structural
+automated_or_reviewer: automated
+blocking: false
+descriptive_only: false
+canonical_path: checks/authoring/authoring_profile_ratification.yml
+executable: scripts/check_authoring_profile_ratification.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  discharges: >
+    the `governance_residual` block the ratification package carried while it was staged, which recorded that
+    `decisions/` is an obliged surface but that no validator covered this schema_type, and that a checker
+    became OWED at the moment any decision in the package was signed.
+summary: >
+  Read-only STRUCTURAL + BINDING check of a recorded human ratification of Authoring control and
+  course-family profiles. It exists for the same ACTIVATION INVARIANT that
+  check:instructor_guide_control_selection exists for: a ratification record is harmless while staged and
+  consequential the moment it is signed, because signing it flips a profile to `lifecycle: active` and turns
+  that profile's `required` roles from advisory reports into blocking structural findings. No such record may
+  become operative unless a canonical validator covers its structure and its bindings, and the suite's
+  governance-obligation map names that validator for the surface. This is that validator. It enforces the
+  record shape and its governed statuses; that the decider is a NAMED HUMAN and not a model, a process, or a
+  runtime; that every signed answer references one of that decision's own declared option_ids, so an answer
+  can be audited later; that an option the DECIDER authored rather than the assistant is attributed as such;
+  that the mandatory grants_no_authority block declares every key exactly false; and, for every activation a
+  signed decision claims, a TWO-WAY binding — the profile exists, is at the exact version signed against, is
+  `lifecycle: active`, and points its selection_decision_ref back at this record — so neither side can claim
+  activation alone and a stale-version signature binds nothing.
+what_it_does_not_do: >
+  It governs the ratification RECORD's shape, vocabulary, and bindings only. It does not decide whether a
+  ratified profile describes a good course, does not certify pedagogy, mathematical correctness,
+  accessibility conformance, source rights, or release readiness, does not evaluate any page, and does not
+  make an unsigned record operative. A clean result is evidence that a signature binds what it claims to
+  bind — never that the choice behind it was the right one.
+severity_model:
+  block:
+    - a signed package whose decision_maker is absent, or is a model / process / runtime rather than a person
+    - a signed answer naming an option the decision never declared
+    - a human_answer recorded without a signature
+    - an activation naming a profile without its exact version
+    - an activation whose profile is missing, at a different version, or not lifecycle:active
+    - an activated profile that does not point selection_decision_ref back at the signing record
+    - any grants_no_authority key that is not exactly false
+    - a package signed while not one decision in it is signed
+  not_applicable:
+    - a record under decisions/ whose schema_type belongs to another checker
+limitations: >
+  Evidence about a decision RECORD, not about a course. A clean result means a signature is structurally
+  sound and its bindings hold in both directions. Every pedagogical, mathematical, accessibility,
+  source-rights, and release judgment named in the package it governs remains human-reserved under
+  OPERATING_RULES.md sections 8 and 9.

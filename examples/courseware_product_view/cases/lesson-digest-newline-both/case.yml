@@ -1,0 +1,8 @@
+case_id: lesson-digest-newline-both
+title: "Both records carry the same valid-looking digest followed by a newline: a 65-character value is not a digest, and two equal non-digests establish no rendered page"
+synthetic: true
+course_root: world/course
+linked_roots: []
+layout_rule: "inside world/, a directory named __state__ materializes as _state and __site__ as _site; everything else is verbatim"
+notes:
+  - "MW-R2-02: the YAML double-quoted scalar carries an escaped trailing newline, so the parsed value is 65 characters ending in LF. A regex end anchor that tolerates a final newline accepts it as valid; the contract requires exactly 64 lowercase hexadecimal characters."

@@ -1,0 +1,75 @@
+# v3 record — Assessment Draft document anatomy (page-flow successor,
+# CURR-INTRO-STATS-MATERIALS-POLISH-V01-001, 2026-09-12; described truthfully and its unit rule
+# refined by corrective V01-002 the same day, version 0.2.1).
+#
+# SUCCESSOR, NOT AN EDIT. The template_profile:assessment_document_anatomy_exit_ticket@0.1.0 record
+# is UNTOUCHED and stays the resolution authority for every plan that already bound it — a real
+# approved draft binds its bytes by SHA-256. This is a separate record with its own id, so every
+# approved plan under the earlier record keeps recomposing byte-for-byte. Nothing selects this
+# record by default: a plan names it as a visible plan_override, and no standing epoch pairs it.
+# No approved plan bound version 0.2.0 of this record; the two V01-001 staging plans that named
+# it were never approved and are retained as historical evidence.
+id: template_profile:assessment_document_anatomy_exit_ticket_v2
+kind: template_profile
+template_kind: assessment_document_anatomy
+version: 0.2.1
+title: Assessment document anatomy — exit ticket (short in-class check, answered on the handout, breaks only between units, v0.2)
+surface: private
+lifecycle: active
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    The first real exit-ticket and quiz program (MATH 21003 Fall 2026, produced 2026-09-11)
+    showed what keep_together costs a two-prompt ticket: a prompt taller than the room left under
+    the page-1 header opens on page 2 behind a header-only first page. This record lets the page
+    break only between units. Inside a prompt's stem, a unit is a paragraph together with every
+    table, figure, list, callout, code block, or displayed formula that follows it AND the
+    paragraph that follows those, so a display never parts from the prose before or after it; a
+    closing question that a working area follows stays with that area; a stem that opens with a
+    display keeps the display beside the question number. Every lettered part is one unit with
+    its own answer space. A stem of bare prose is glued to its first part; a stem that carries a
+    display is not, so its parts may start a new page. What this record does NOT promise is a
+    page count: the count follows the authored content and the working areas. Measured on the
+    27 Fall 2026 tickets under the standing tagged-v2 appearance (V01-001, 2026-09-12), 25
+    tickets took two pages and 2 took three, with no header-only page; the V01-002 measurement
+    under the compact-header appearance candidate is recorded in that mission's return.
+    Structure and spacing only; ratification for real-course use remains with the owner.
+overrides_controls: false
+does_not_override: [boundary, release, correctness, source, security]
+anatomy_params:
+  document_family: exit_ticket
+  name_date_line: true
+  directions_placement: after_title
+  section_headings: false
+  part_labels: alpha_paren
+  item_spacing: compact
+  item_break_policy: keep_parts_together
+  response_space_policy: per_item
+  default_response_height_cm: 3.0
+  default_response_style: blank_space
+  callouts_permitted: [note]
+  figures_permitted: true
+  code_permitted: false
+  response_location: on_handout
+  directions_paragraph_limit: 1
+  directions_visible_char_limit: 240
+intake:
+  structure_summary: >
+    a short in-class exit ticket: a Name and Date line, one concise direction line, and one or two
+    plainly numbered prompts answered on the handout; a table or figure stays with the paragraph
+    before and after it, a bare-prose stem keeps its first lettered part, each lettered part keeps
+    its own answer space, and pages break only between those units
+  spacing_summary: >
+    compact spacing with a small answer space under each prompt or part, sized for a few minutes
+    of in-class writing; the page count follows the content, and a two-prompt ticket with a table
+    or figure commonly runs to a second page
+selection_decision_ref: decisions/assessment_production/assessment_draft_default_epoch.2026-08-16.yml
+note: >
+  Structure and spacing only: this record arranges one assessment family's prompts and answer
+  space, and changes ONLY where a page may break relative to the v0.1 exit-ticket record. The
+  shared visual identity (type, margins, footer, restraint) lives on the course-handout appearance
+  record, so every family stays recognizably the same on paper. It certifies no pedagogy,
+  correctness, or readiness, and it never determines what a course assesses, when, or for what
+  weight — those live in the governed plan a human approves.

@@ -1,0 +1,14 @@
+# SYNTHETIC BAD public page — an "accessible alternative" and alt text that point to / carry PRIVATE content.
+# MUST be rejected: accessibility is NEVER a boundary override; a leak in alt/caption is an ERROR, not advisory.
+schema_type: public_page
+fixture_kind: bad
+bad_for: [accessibility_static_lint]
+course: "EXMP 209"
+headings: [{level: 1, text: "Week 3"}, {level: 2, text: "Overview"}]
+math_rendering: mathml_live_text
+code_rendering: live_text
+figures:
+  - {id: fig1, alt: "see the answer key at assessment_production/keys/hw3_key.md", meaning_bearing: true}  # BAD: leak in alt
+accessible_alternative: "/lms/private/graded_rubric.pdf"             # BAD: points to a private surface
+tables:
+  - {id: t1, has_header: true, layout_only: false}

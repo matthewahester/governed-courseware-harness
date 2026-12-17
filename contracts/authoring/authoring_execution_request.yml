@@ -1,0 +1,70 @@
+# v3-native, bounded runtime input. It is a request, not a grant or release record.
+id: contract:authoring_execution_request
+kind: artifact_contract
+version: 0.1.0
+title: Bounded Authoring Execution Request
+owner: authoring
+target_surface: private
+provenance:
+  v3_native: true
+  disposition: v3_native
+summary: >
+  A human-authorized bounded v3 request consumed by scripts/authoring_cli.py. It names only the four
+  implemented Authoring operations, carries one v3 resolver request for each operation, and confines all
+  generated records/source to a new root below the CLI-supplied target root. An intake-only request is a
+  diagnose operation; any request that also writes Authoring artifacts is draft-only. It is not a
+  publication, deployment, LMS, source-license, correctness, or accessibility authorization.
+required_fields:
+  - schema_type                   # authoring_execution_request
+  - request_id
+  - authority                    # named human + source + substantive scope; authorization is operation-set specific
+  - operations                   # subset of intake_diagnose, author_course_shell, author_public_assessment_outline, author_week_slice
+  - resolver_requests            # one v3 selection request for each operation; each satisfies that runbook's required_template_profiles
+  - course
+  - output                       # {course_root: target-root-relative new path}
+conditional_fields:
+  intake_brief: >
+    Required when intake_diagnose is selected. It must be an explicit contract:course_brief record with
+    schema_type: course_brief and requested_authorization matching authority.authorization; the runtime does
+    not infer a syllabus or source evidence from a title/outcome list.
+  charter_confirmation: >
+    Required for author_course_shell or author_week_slice. It must explicitly state human_confirmed with a
+    named confirmation reference, source, scope, and confirmer; a provisional or invented charter cannot
+    authorize either operation.
+  weeks: required and non-empty when author_week_slice is selected.
+  rich_course_manifest: >
+    Optional only for the representative wholly synthetic parity fixture. It
+    requires the bounded intake, shell, public-outline, and week operations
+    together; may name only checked local inert SVG assets and compiler-owned
+    note/lab/resource routes; and keeps code_execution disabled. It is not a
+    general asset/embed or course-import path.
+runtime_rules:
+  explicit_roots: true
+  target_root_is_cli_supplied: true
+  new_course_root_only: true
+  authorization_by_operation_set:
+    - operations exactly [intake_diagnose] require authority.authorization: diagnose
+    - any other permitted operation set requires authority.authorization: draft
+    - a combined draft request may include the intake resolver operation with authorization: diagnose; that does not elevate the intake operation into production authority
+  supported_operations:
+    - intake_diagnose
+    - author_course_shell
+    - author_public_assessment_outline
+    - author_week_slice
+  template_profile_binding: >
+    Template-profile requirements belong to the selected canonical runbook. When a runbook declares
+    required_template_profiles, its resolver request must select one matching canonical profile for each
+    declared kind/surface slot. The request supplies the swappable profile id and expected kind/surface; the
+    runtime does not hard-code a profile id or treat a profile as authority.
+  rejects:
+    - absolute paths, traversal, symlink escape, existing output roots, and public/render/export/LMS/AP destination names
+    - invented, automated, promote_public, release, deploy, publish, or LMS authority
+    - private assessment/key/rubric/score/date fields or labelled key/answer/solution content in public Authoring input
+    - Quarto/Pandoc include/filter directives, active HTML, presentation/link/layout TeX, remote resources, or user-supplied embedded resources
+    - any asset/embed input except contract:synthetic_rich_course_manifest's hash-checked local inert SVG grammar
+checked_by: check:authoring_runtime
+limitations: >
+  This request can create only local structured records and, when a shell is selected, a local draft
+  candidate. Rendering is a separate explicit command and is disabled-code evidence only. Neither command
+  establishes mathematical correctness, accessibility conformance, source legality, publication, deployment,
+  LMS, or release authority.

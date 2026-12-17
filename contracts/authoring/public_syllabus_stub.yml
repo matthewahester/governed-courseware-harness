@@ -1,0 +1,36 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (public-safe syllabus summary).
+id: contract:public_syllabus_stub
+kind: artifact_contract
+version: 0.1.0
+title: Public Syllabus Stub
+owner: authoring
+target_surface: public
+provenance:
+  v2_source: curriculum-agent-v2/contracts/authoring/public_syllabus_stub.yml
+  disposition: port_with_rewrite
+summary: >
+  A PUBLIC-SAFE syllabus stub/page in the shell — a public SUMMARY only unless a human explicitly decides the
+  sealed syllabus is public. It is NOT itself production authorization and NEVER seals itself; the LMS stays
+  authoritative for graded specifics. Descriptive, never contractual.
+required_fields:
+  - course_identity_summary        # title / term / audience (public-safe)
+  - outcomes_overview              # high-level outcomes (no graded specifics)
+  - public_policy_summary          # AI-use / accessibility / general policy SUMMARY (no LMS operational mechanics)
+  - assessment_overview_descriptive # categories/cadence SHAPE only — defers to the public assessment outline + LMS
+  - lms_authoritative_note         # states the LMS is authoritative for graded specifics
+  - sealed_status                  # summary_only | sealed_public (default summary_only; sealed_public is a HUMAN decision)
+safety_rule: >
+  The stub is a summary, not the sealed syllabus and not production authorization. It may never claim to be
+  sealed or release-authorized by itself (sealed_public and release are human-reserved). No LMS-only due dates,
+  submission mechanics, locked points, private rubrics, or secure assessment detail on the public summary.
+checked_by: check:course_shell_structure
+also_checked_by:
+  - check:public_boundary_scan
+  - check:accessibility_static_lint
+private_public_boundary: >
+  PUBLIC summary only. No LMS-only due dates, submission mechanics, locked points, private rubrics, secure
+  assessment details, or student data. The LMS is authoritative for graded specifics.
+human_reserved: whether the sealed syllabus may be exposed publicly (vs summary-only); sealing; the public-release decision.
+limitations: >
+  A public-safe SUMMARY. Sealing and the expose-the-sealed-syllabus decision are human-reserved; the LMS
+  remains authoritative for graded work.

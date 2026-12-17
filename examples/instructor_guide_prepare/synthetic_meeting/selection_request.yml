@@ -1,0 +1,35 @@
+# SYNTHETIC resolver request for the Instructor Guide PREPARE operation. Resolves against v3 canonical records
+# only, pinning policy:instructor_guide and the runbook at their canonical versions.
+#
+# THIS IS THE FIRST LANE-BOUND, PRIVATE-SURFACE POLISH REQUEST IN THE REPOSITORY. `authoring` + `private` is
+# already permitted by the ONE surface map (_boundary_terms.LANE_PERMITTED_SURFACES) and already proven by the
+# resolver's own self-test; what is new here is that it is exercised at `produce_private` rather than `draft`.
+id: selection_request:instructor_guide_prepare_synthetic_meeting
+requested_runbook: runbook:polish:polish_instructor_guide
+control_profile: control_profile:base_invariant
+selected_controls:
+  - policy:instructor_guide
+  - policy:polish_route_and_disposition
+exercised_invariants:
+  - control:boundary_public_private_lms      # the guide is PRIVATE and has no public render path
+  - control:release_human_authority          # handing a guide over is PREPARED here, never advanced
+invariant_notes:
+  control:source_authority_classification: >
+    The course's own public page, sealed syllabus, and term calendar are read as EVIDENCE only. No external
+    source is adapted, nothing is reproduced, and no source-legality or attribution judgment is made.
+  control:accessibility_rendered_review: >
+    Not exercised. This operation asserts nothing about the accessibility of the guide it produces or of
+    anything the guide links to; that verdict stays where it already lives.
+  policy:narrative_charter_wins: >
+    A Prepare binds an existing course basis; no intake or charter is present to conflict. Where a recorded
+    direction and the sealed syllabus disagree, BOTH are disclosed and NEITHER is resolved.
+template_profile_selection:
+  - template_profile: template_profile:instructor_guide_compact_meeting_notes
+    expected_kind: instructor_guide_profile
+    expected_surface: private      # a lane-BOUND run additionally requires this to equal target_surface
+operation:
+  lane: authoring            # OWNER-SCOPED: Authoring owns course material, and a teaching guide is course
+                             # material that happens not to be student-facing
+  authorization: produce_private   # exactly "may produce a private artifact"; below promote_public
+  target_surface: private
+  owner: authoring           # must equal `lane` byte-for-byte

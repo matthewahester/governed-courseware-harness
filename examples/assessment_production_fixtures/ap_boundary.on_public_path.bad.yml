@@ -1,0 +1,10 @@
+# SYNTHETIC bad fixture — INERT. A private AP artifact placed on a public render/export path. Expected: BLOCK
+# (the AP tree stays off every public/render/export surface).
+schema_type: ap_private_artifact
+bad_for: [ap_private_boundary]
+expect_error_contains: "public/render/export path"
+artifact_kind: student_draft
+surface: private
+paths: [_site/assessment/q1_student.html]
+content:
+  prompts: ["1. A synthetic problem."]

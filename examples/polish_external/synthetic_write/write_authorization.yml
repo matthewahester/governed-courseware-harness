@@ -1,0 +1,26 @@
+# SYNTHETIC, clearly-marked human WRITE-AUTHORIZATION grant — the SEPARATE record that is the ONLY source of
+# write authority. The operation spec REFERENCES it (write_authorization_ref) but does not author or grant it.
+# It is matched to exactly THIS operation, names its own writable scope + finding scope, and is human-authored.
+# (The validator supplies this file AFTER proving apply fails closed while it is absent.)
+schema_type: polish_write_authorization
+operation_id: ext_synth_write_01
+write_authorized: true
+decision_source: explicit_grant_file   # the ADVANCED / audit path: a human hand-authored this grant (vs. the
+                                       # primary `approve` interface path, which materializes it automatically).
+# authorized_preview_id is now MANDATORY for every general external write grant (the legacy digest-optional
+# bypass is removed): the exact canonical preview digest. It is preview-specific, so the interface (`approve`) or
+# the validator injects it from the previewed change batch; a grant WITHOUT it fails closed. The value below is a
+# placeholder that the test harness overwrites with the real digest.
+authorized_preview_id: "0000000000000000000000000000000000000000000000000000000000000000"
+authorized_by: "Matt Hester"
+authorization_ref: "synthetic write-path validation authorization, 2026-07-17"
+date: "2026-07-17 (synthetic)"
+owner_lane: authoring
+target_surface: public
+authorization_ceiling: draft
+writable_scope:
+  - page.qmd
+change_scope:
+  finding_refs:
+    - EXT-WF1
+  target: page.qmd

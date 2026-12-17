@@ -1,0 +1,108 @@
+# SYNTHETIC BAD fixture (corrective 002): title-only source declarations — no stable id, no
+# author/organization, no access status, no URL, no licence evidence. Structured source evidence
+# is required; the checker refuses this shape.
+schema_type: course_draft_plan
+plan_id: cdp-synthetic-source-unstructured
+kernel_version: 0.2.0
+course:
+  title: Foundations of Statistical Reasoning
+  course_id: STAT-20100
+  credits: 3
+  contact_pattern: three 50-minute lectures per week
+  delivery_mode: in_person
+syllabus:
+  path: syllabus.standard_three_credit.md
+  sha256: 51dce0949d21ddf7c68e311feeb9c041de767144ed7a897f56e6be1840106c29
+  status: syllabus_like
+syllabus_facts:
+  credit_hours: 3
+  delivery_pattern: standard_three_credit
+  meeting_pattern: Monday/Wednesday/Friday, 50 minutes
+  term: Fall 2099
+  calendar:
+    start_date: '2099-08-24'
+    end_date: '2099-12-11'
+    unit_count: 2
+course_intent: 'Students learn to reason from data: describing variability, framing questions about populations
+  from samples, and interpreting uncertainty honestly.
+
+  '
+audience: undergraduate students meeting a first statistics requirement; no prerequisite beyond algebra
+outcomes:
+- id: OUT_01
+  outcome: Describe variability in a dataset and choose an appropriate summary.
+- id: OUT_02
+  outcome: Explain how sampling variability shapes what a sample can say about a population.
+- id: OUT_03
+  outcome: Interpret an interval estimate in context without overclaiming.
+constraints: 'Zero student cost; the public course site is the primary source of truth; graded work stays in the
+  LMS, which remains authoritative for section logistics and graded details.
+
+  '
+units:
+- unit_id: unit-01
+  title: Sampling variability
+  topics:
+  - describing distributions
+  - sampling distributions of a mean
+  families:
+  - weekly_notes
+  exception: null
+- unit_id: unit-02
+  title: Interval estimates
+  topics:
+  - standard errors
+  - confidence intervals
+  - honest interpretation
+  families:
+  - weekly_notes
+  exception: null
+artifact_families:
+- family_id: weekly_notes
+  basis: 'The synthetic syllabus describes lecture-based units taught through course-site notes; it names no labs
+    and no projects, so weekly notes are the one family this course actually has.
+
+    '
+site_presentation:
+  profile: template_profile:site_layout_course_site_standard
+  version: 0.2.0
+  resolution: standing_default
+instructional_baseline:
+  profile: control_profile:course_draft_baseline
+  version: 0.2.0
+  resolution: standing_default
+  modifiers: []
+production_scope:
+  default:
+    prose_words:
+    - 2400
+    - 4800
+    meaning_bearing_visuals:
+    - 2
+    - 5
+    worked_examples_floor: 1
+    worked_examples_target: 2
+    transfer_example_expected: true
+  per_unit_exceptions: {}
+source_posture:
+  student_cost: zero_cost_required
+  primary_source_of_truth: course_site
+  open_sources:
+  - title: OpenIntro-style open statistics text
+    role: supplemental_reading
+  - title: Open encyclopedia entry on the standard error
+    role: historical_context
+  supplements_note: 'Open primary sources and supplements support the original synthesis; students never have to
+    assemble the course from scattered or paywalled materials.
+
+    '
+target_root: out/synthetic-stat-20100-f2099-draft
+local_preview:
+  intent: true
+  mode: disabled_execution_quarto
+ceiling:
+  draft_only: true
+  no_publish: true
+  no_lms: true
+  no_release: true
+unresolved_blockers: []

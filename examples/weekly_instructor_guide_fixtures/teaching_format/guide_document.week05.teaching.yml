@@ -1,0 +1,965 @@
+# SYNTHETIC teaching-format guide document - wholly invented teaching support for the fixture course
+# (STAT 20100, Fall 2099, Week 5 "Comparing two groups"), written for mission
+# CURR-WEEKLY-GUIDE-TEACHING-FORMAT-V01-001 and re-authored by its correctives 001 and 002 under the
+# PROPOSED, UNSELECTED teaching-format content profile (template_profile:instructor_guide_weekly_teaching_guide
+# 0.1.0): ONE GUIDE FOR THE WHOLE WEEK, organized by the week's learning objectives. It is the
+# validator's clean positive record and the demonstration week. plan_ref and plan_digest read
+# PATCHED-AT-RUN-TIME; the validator patches them, and the plan-mirroring fields (the offering, the
+# meeting scopes, the dropped meetings), from the resolved plan it binds in its isolated world, where a
+# TEST epoch and selector select the teaching-format pair. Those mirrors are never printed: the same
+# record composes to the same guide for the Monday/Wednesday/Friday section and the Tuesday/Thursday
+# section. The three learning objectives are the week page's own statement ("By the end of the week
+# you should be able to compare two groups with side-by-side displays, choose a summary that matches
+# the shape of the data, and describe a difference in context using honest, non-technical language"),
+# one objective per clause. No graded work is carried, and no open question stands: the format reads
+# none of the first format's teaching controls. Corrective 002 added what students should leave with,
+# the warm-up and quick-check topics the week map reads, places to stop, a result table, questions to
+# ask the class, self-contained board statements, descriptive wording about the data, fresh data for
+# the second objective (so the shared example reaches two objectives), and one real-data extra problem.
+# Corrective 003 corrected it as the format's model week: X3's rainfall (a few wet months skew one dry
+# cluster, so its answer is true), X2's flyer (its truncated scale now flatters the nursery), answers
+# that claim no more than the data show (Tray A's two clusters, X5's means and ranges, X8's descriptive
+# sentence, the flour machines' shared weights), the warm-up's riders counted in riders, the quartile
+# convention on the board, X1's prompt and answers in the same terms, Objective 3's first example worked
+# from its own board statement, and two notes in X8's solution.
+# Every number in a worked example, a quick check, or an extra problem is invented, except X8's, which
+# are R's built-in `sleep` data set exactly as R 4.6.0 prints it; every bakery, club, studio, tray,
+# town, shop, breed, machine, and team is fictional. Nothing here describes a real course or person.
+schema_type: weekly_instructor_guide_document
+guide_id: wig-stat20100-f2099-week05-teaching
+plan_ref: PATCHED-AT-RUN-TIME
+plan_digest: PATCHED-AT-RUN-TIME
+course:
+  label: STAT 20100
+  title: Foundations of Statistical Reasoning
+  term: Fall 2099
+  offering: "02"
+week:
+  number: 5
+  theme: Comparing two groups
+meeting_scopes:
+  - {scope_id: monday, label: Monday, order_index: 1}
+  - {scope_id: wednesday, label: Wednesday, order_index: 2}
+  - {scope_id: friday, label: Friday, order_index: 3}
+dropped_meetings: []
+objective_scopes:
+  - {scope_id: o1, order_index: 1, objective_claim: lg-1, stopping_points: [e1]}
+  - {scope_id: o2, order_index: 2, objective_claim: lg-2, stopping_points: [lecture, e3]}
+  - {scope_id: o3, order_index: 3, objective_claim: lg-3}
+open_questions: []
+roles:
+  # ======================== the week overview ========================
+  - role_id: week_arc
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: arc-goal
+        register: derived
+        presentation: body
+        source_ref: public_course:public_course/week05-comparing-groups.md
+        text: >-
+          This week students learn to compare two groups fairly: put both groups on the same scale,
+          choose a summary that matches the shape of the data, and describe a difference in context
+          without claiming more than the displays show.
+      - claim_id: arc-build
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          It builds on last week's summaries of a single group. Students already know the mean, the
+          median, and the range for one group, and this week they put two groups side by side. It
+          leads into next week, where the question becomes whether a difference in the data says
+          anything about the world beyond them.
+      - claim_id: arc-shape
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          The three objectives build in order. The first sets up a fair comparison and has students
+          say what one dot stands for before they read any difference. The second chooses a summary
+          for the middle and one for the spread, and shows what each one hides, with data of its own.
+          The third judges a difference against the spread inside each group and writes one honest
+          sentence about it. The two bakeries in the shared example open the first objective and
+          return in the third, so the class meets numbers it already knows.
+  - role_id: week_learning_goals
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: lg-1
+        register: derived
+        presentation: body
+        source_ref: public_course:public_course/week05-comparing-groups.md
+        text: Compare two groups with side-by-side displays.
+      - claim_id: lg-2
+        register: derived
+        presentation: body
+        source_ref: public_course:public_course/week05-comparing-groups.md
+        text: Choose a summary that matches the shape of the data.
+      - claim_id: lg-3
+        register: derived
+        presentation: body
+        source_ref: public_course:public_course/week05-comparing-groups.md
+        text: Describe a difference in context using honest, non-technical language.
+  - role_id: shared_example
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: sx-bakeries
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          Two invented bakeries each weigh ten of their standard sourdough loaves, in grams. North
+          Street: 480, 495, 500, 505, 510, 510, 515, 520, 525, 540. River Road: 450, 470, 490, 500,
+          505, 515, 525, 540, 555, 580. Both medians are 510 grams, the means are 510 and 513 grams,
+          and the ranges are 60 and 130 grams: the same middle with very different spreads. The
+          numbers are made up for the board and describe no real bakery.
+  - role_id: week_materials
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: wm-sheet
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Print one sheet with both bakeries' loaf weights, and have squared paper or rulers ready for drawing two dot plots on one scale.
+      - claim_id: wm-numbers
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Have the pottery studios' mug volumes and the two seedling trays written out before the second objective, so they can go straight onto the board.
+  - role_id: accessibility_preparation
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: acc-print
+        register: selected
+        presentation: body
+        decision_ref: term-access-prep
+        text: Bring large-print copies of any handout and read every display aloud when it first appears.
+  - role_id: homework_questions
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: hw-week
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          Take questions on last week's homework. If nobody asks, the idea from last week most worth
+          revisiting is that a summary such as the mean describes a whole group and not any one member
+          of it; this week builds on that.
+  - role_id: provenance_and_limits
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: pl-footer
+        register: derived
+        presentation: body
+        source_ref: profile
+        text: An instructor review copy of private planning material for this course offering. Drafted suggestions and worked numbers are unreviewed and no review event occurs before this document reaches you, so check them before teaching. Pedagogy, pacing, examples, accessibility provisions, and any use with anyone remain the instructor's decisions.
+  # ======================== Objective 1: compare two groups with side-by-side displays ========================
+  - role_id: objective_takeaways
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: tk-1-scale
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: A fair comparison puts both groups on one scale and uses the same summary for both.
+      - claim_id: tk-1-counts
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: When two groups differ in size, compare proportions, not counts.
+      - claim_id: tk-1-dot
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Before reading any difference, say what one dot or one bar stands for.
+  - role_id: objective_warm_up
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: wu-1-q
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        topic: Late bus riders against late bike riders
+        text: "Put this question on the board as the class settles:"
+        board: >-
+          A survey says 9 bus riders were late at least once this term, against only 4 bike riders,
+          so biking is more reliable. What would you want to know before you agree?
+      - claim_id: wu-1-listen
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          Give the class a quiet moment to write, then take two or three answers. Most will ask how
+          many people were in each group, which is exactly this objective's idea. If the survey had 40
+          bus riders and 10 bike riders, then 9 of 40 is 22.5% and 4 of 10 is 40%, so a larger share of
+          the bike riders were late at least once. Do not settle it yet: say that the class is about to
+          learn three rules that make any comparison fair.
+  - role_id: objective_lecture
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: lc-1-fair
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: What makes a comparison fair
+        text: >-
+          Start from the warm-up. The two counts came from groups of very different sizes, so they
+          were not comparing like with like. A fair comparison puts both groups on the same footing
+          before anyone reads a difference. Write the three setup rules on the board and leave them up
+          for the rest of the week:
+        board: |-
+          Before you compare two groups:
+          1. Put both groups on the same scale.
+          2. Use the same summary for both groups.
+          3. Say what one dot or one bar stands for.
+      - claim_id: lc-1-rules
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          Explain each rule with a quick example. If one dot plot runs from 0 to 100 and the other from
+          40 to 60, the second group looks more spread out even when it is not, so the rule is one
+          scale, drawn once, for both groups. If you report the mean for one group and the median for
+          the other, a difference can come from the choice of summary instead of from the groups. And
+          if nobody says what one dot is, a reader can mistake a dot for a person when it is really a
+          household, a day, or a loaf of bread.
+      - claim_id: lc-1-counts
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: Counts and proportions
+        text: >-
+          When two groups differ in size, compare proportions, not counts: divide each count by its
+          own group's size first. The course page calls this the most common setup error, comparing a
+          count in one group with a proportion in the other, so name it out loud when it happens.
+      - claim_id: lc-1-displays
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: Choosing a side-by-side display
+        text: >-
+          Each display shows some things and hides others. Go through the page's table one row at a
+          time, and for each display ask the class what a reader could miss. With ten values in each
+          group, a dot plot on one shared scale shows everything; with hundreds, a boxplot or a
+          histogram is easier to read.
+  - role_id: objective_worked_examples
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: we-1
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Work both examples at the board, writing every number as you say it.
+  - role_id: objective_confusions
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: cf-1-count
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: But 45 is more than 30.
+        text: Ask what each number is out of. A bigger group can have more members finish without doing any better.
+      - claim_id: cf-1-dot
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: The dots are people.
+        text: Ask what was measured. Here one dot is one loaf; in another study it might be a day or a household.
+      - claim_id: cf-1-scale
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: The second plot looks more spread out, so that group varies more.
+        text: Check the two number lines first. If each plot has its own scale, the spreads cannot be compared; redraw both groups on one scale and look again.
+  - role_id: objective_quick_check
+    scope: o1
+    status: satisfied
+    claims: []
+  - role_id: objective_notes_space
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: nt-1
+        register: derived
+        presentation: record_only
+        source_ref: profile
+        text: The rendered writable lines are unnamed blank space belonging to whoever holds the paper; nothing else is asserted.
+  # ======================== Objective 2: choose a summary that matches the shape of the data ========================
+  - role_id: objective_takeaways
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: tk-2-two
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: A comparison needs a summary of the middle and a summary of the spread.
+      - claim_id: tk-2-median
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: When a few values sit far from the rest, the median describes a typical value better than the mean.
+      - claim_id: tk-2-box
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: A boxplot can hide gaps and clusters, so look at a dot plot before trusting the box.
+  - role_id: objective_warm_up
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: wu-2-q
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        topic: Two groups with the same median
+        text: "Put this question on the board as the class settles:"
+        board: Two groups have the same median. Does that make the groups the same? Give one way they could still differ.
+      - claim_id: wu-2-listen
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          Take two or three answers. Listen for spread: two groups can share a middle value while one
+          of them varies far more than the other. If someone says the shapes could differ, agree, and
+          say that choosing a summary is about what it shows and what it hides.
+  - role_id: objective_lecture
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: lc-2-two
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: A summary for the middle and a summary for the spread
+        text: >-
+          A summary squeezes a whole group into one number, so a comparison needs two of them: one for
+          the middle and one for the spread. The median is the middle value once the data are in
+          order; with an even number of values it is the average of the two middle ones. The mean is
+          the total divided by the number of values. The range is the largest value minus the
+          smallest. Write the three definitions on the board:
+        board: |-
+          Median: the middle value of the ordered data.
+          Mean: the total of the values divided by how many there are.
+          Range: the largest value minus the smallest value.
+      - claim_id: lc-2-shape
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: Matching the summary to the shape
+        text: >-
+          Which summary to report depends on the shape of the data. When a group is roughly
+          symmetric, the mean and the median sit close together and either one describes the middle.
+          When a few values sit far from the rest, they pull the mean toward them, and the median
+          describes a typical value better. A boxplot is a picture of the five-number summary: it
+          compares middles and spreads quickly, but it hides gaps and clusters inside a group, so look
+          at a dot plot before trusting a box.
+  - role_id: objective_worked_examples
+    scope: o2
+    status: satisfied
+    claims: []
+  - role_id: objective_confusions
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: cf-2-median
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: Both studios' mugs have a median of 300 milliliters, so the studios make the same mugs.
+        text: The medians describe the middles only. Look at the ranges, 8 milliliters against 60; the studios differ in how alike their mugs are.
+      - claim_id: cf-2-box
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: A boxplot shows everything a dot plot does.
+        text: Point to Tray A in Example 2. Its boxplot is one wide box, and only the dot plot shows the empty stretch in the middle.
+      - claim_id: cf-2-mean
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: The mean is always the best summary of the middle.
+        text: Not when a few values sit far from the rest. Those values pull the mean toward them, while the median stays with the bulk of the data.
+  - role_id: objective_quick_check
+    scope: o2
+    status: satisfied
+    claims: []
+  - role_id: objective_notes_space
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: nt-2
+        register: derived
+        presentation: record_only
+        source_ref: profile
+        text: The rendered writable lines are unnamed blank space belonging to whoever holds the paper; nothing else is asserted.
+  # ======================== Objective 3: describe a difference in context using honest language ========================
+  - role_id: objective_takeaways
+    scope: o3
+    status: satisfied
+    claims:
+      - claim_id: tk-3-spread
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: The size of a difference means something only next to the spread inside each group.
+      - claim_id: tk-3-sentence
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: An honest sentence says how big the difference is, how much the groups overlap, and no more.
+  - role_id: objective_warm_up
+    scope: o3
+    status: satisfied
+    claims:
+      - claim_id: wu-3-q
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        topic: Is a 3-gram difference big?
+        text: "Put this question on the board as the class settles:"
+        board: One bakery's loaves average 513 grams and another's average 510 grams. Is a 3-gram difference big? What else would you want to see before you decide?
+      - claim_id: wu-3-listen
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          Take two answers and listen for the word spread. If no one says it, ask how much one loaf
+          can differ from another loaf of the same bakery. That question is this objective's lecture.
+  - role_id: objective_lecture
+    scope: o3
+    status: satisfied
+    claims:
+      - claim_id: lc-3-page
+        register: derived
+        presentation: body
+        source_ref: public_course:public_course/week05-comparing-groups.md
+        text: A difference between two groups is a statement about the displays, not yet about the world.
+      - claim_id: lc-3-spread
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: A difference against the spread
+        text: >-
+          Ask how large the difference is next to the spread inside each group. A small gap between
+          wide, overlapping groups says little about how the groups differ; the same gap between narrow
+          groups that share only a few values says much more. The two examples in this section have
+          the same 3-gram gap in the means, and only the second gap is large next to its spread. The
+          ladder at the end of this lecture climbs from what the display shows to what a sentence may
+          say; take the class up it one rung at a time.
+      - claim_id: lc-3-frame
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: Writing the honest sentence
+        text: "Leave this sentence frame on the board while the class works:"
+        board: In these data, the typical ___ was about ___ than the typical ___, and the groups overlap ___, so ___.
+  - role_id: objective_worked_examples
+    scope: o3
+    status: satisfied
+    claims: []
+  - role_id: objective_confusions
+    scope: o3
+    status: satisfied
+    claims:
+      - claim_id: cf-3-different
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: The averages are different, so the groups are different.
+        text: Ask how big the difference is next to the spread. Three grams means little when single loaves vary by 130 grams.
+      - claim_id: cf-3-every
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: River Road's average loaf is heavier, so every River Road loaf is heavier than every North Street loaf.
+        text: A difference in averages is a statement about the middles, not about each loaf. Plenty of North Street loaves are heavier than plenty of River Road loaves, so say how much the groups overlap.
+      - claim_id: cf-3-overlap
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: They overlap, so there is no difference.
+        text: Overlap does not make the middles equal. The middles can still differ by a lot next to the spread, as the two machines in Example 2 show.
+  - role_id: objective_quick_check
+    scope: o3
+    status: satisfied
+    claims: []
+  - role_id: objective_notes_space
+    scope: o3
+    status: satisfied
+    claims:
+      - claim_id: nt-3
+        register: derived
+        presentation: record_only
+        source_ref: profile
+        text: The rendered writable lines are unnamed blank space belonging to whoever holds the paper; nothing else is asserted.
+visuals:
+  - visual_id: v-displays
+    primitive: semantic_table
+    placement: {scope: o1, role_id: objective_lecture}
+    description: The page's display table - three displays, what each is good for, and what each can hide.
+    adaptation:
+      source_concept: the week page's table comparing three displays for two groups
+      preserved_information: each display's strength and its blind spot, row for row
+      source_ref: public_course:public_course/week05-comparing-groups.md
+    payload:
+      header: [Display, Good for, Watch out for]
+      rows:
+        - [Side-by-side boxplots, middles and spread, hides gaps and clusters]
+        - [Overlaid histograms, shape and overlap, bin choices change the look]
+        - [Dot plots, small groups, crowding in large groups]
+  - visual_id: v-ladder
+    primitive: reasoning_ladder
+    placement: {scope: o3, role_id: objective_lecture}
+    description: A four-rung ladder from what a display shows to what a sentence about it may claim.
+    payload:
+      rungs:
+        - {step_label: Rung 1, text: "What the display shows - two groups on one scale."}
+        - {step_label: Rung 2, text: "How big the difference in middles is."}
+        - {step_label: Rung 3, text: "How big that difference is next to the spread inside each group."}
+        - {step_label: Rung 4, text: "What one honest sentence may claim, and no more."}
+worked_examples:
+  - example_id: e1
+    order_index: 1
+    objective_scope: o1
+    title: Two bakeries on one scale
+    setting: Two bakeries' sourdough loaves
+    statement: >-
+      North Street Bakery and River Road Bakery each weighed ten of their standard sourdough loaves,
+      in grams. North Street: 480, 495, 500, 505, 510, 510, 515, 520, 525, 540. River Road: 450, 470,
+      490, 500, 505, 515, 525, 540, 555, 580. Draw both groups as dot plots on one scale and say which
+      bakery's loaves are more alike.
+    steps:
+      - title: Say what one dot is
+        text: One dot is one loaf, and its position is that loaf's weight in grams. Write "one dot = one loaf" beside the plot before drawing anything.
+      - title: Choose one scale for both
+        text: The lightest loaf is 450 grams and the heaviest is 580 grams, both from River Road, so one number line from 440 to 590 grams holds both groups. Draw it once and stack the two dot plots above it, North Street on top.
+      - title: Read the spread
+        text: North Street's loaves run from 480 to 540 grams, a range of 540 - 480 = 60 grams. River Road's run from 450 to 580 grams, a range of 580 - 450 = 130 grams.
+      - title: Read the middle
+        text: Each bakery's two middle loaves are the fifth and sixth of ten. At North Street they are 510 and 510, so the median is (510 + 510) / 2 = 510 grams. At River Road they are 505 and 515, so the median is (505 + 515) / 2 = 510 grams.
+    ask_the_class:
+      - question: Before anyone draws, what does one dot stand for in these plots?
+        expected_answer: One loaf of bread, placed at its weight in grams.
+        at_step: 1
+      - question: If you wanted every loaf you buy to weigh about the same, which bakery would you choose?
+        expected_answer: North Street. Its loaves stay within 60 grams of each other, against River Road's 130.
+    answer: North Street's loaves are more alike. Their range is 60 grams against River Road's 130 grams, while both medians are 510 grams.
+    emphasize: The single scale is what made the comparison possible. On two separately scaled plots, River Road's wide spread could look as tight as North Street's.
+    common_error: Drawing each bakery on its own number line, so each plot fills the width and the two groups look equally spread.
+    arithmetic_evidence:
+      - {expression: 540-480, equals: 60}
+      - {expression: 580-450, equals: 130}
+      - {expression: (510+510)/2, equals: 510}
+      - {expression: (505+515)/2, equals: 510}
+  - example_id: e2
+    order_index: 2
+    objective_scope: o1
+    title: Count or proportion?
+    setting: Two after-school clubs
+    statement: >-
+      The chess club says 45 of its members finished a puzzle challenge, and the robotics club says 30
+      of its members did. The chess club has 60 members and the robotics club has 40. Which club did
+      better?
+    steps:
+      - title: Notice the trap
+        text: Comparing 45 with 30 compares counts from groups of different sizes, so it is not yet a fair comparison.
+      - title: Divide each count by its own group's size
+        text: "Chess: 45 / 60 = 0.75, or 75%. Robotics: 30 / 40 = 0.75, or 75%."
+    ask_the_class:
+      - question: Before anyone divides, which club looks better, and why might that be unfair?
+        expected_answer: Most will say the chess club, because 45 is more than 30. The clubs have different numbers of members, so the counts are not yet comparable.
+        at_step: 1
+    answer: Neither club did better. Both finished at the same rate, 75%.
+    emphasize: Divide each count by its own group's size before comparing anything.
+    common_error: Saying the chess club did better because 45 is more than 30.
+    arithmetic_evidence:
+      - {expression: 45/60, equals: 0.75}
+      - {expression: 30/40, equals: 0.75}
+      - {expression: 45/60*100, equals: 75}
+  - example_id: e3
+    order_index: 3
+    objective_scope: o2
+    title: The same middle with different spreads
+    setting: Two pottery studios' mugs
+    statement: >-
+      Two pottery studios each made eight mugs of the same design and measured how much water each mug
+      holds, in milliliters. The table gives all sixteen measurements. Find each studio's median, mean,
+      and range, and say which summaries show how the studios differ.
+    table:
+      kind: data
+      header: [Studio, Volumes in milliliters]
+      rows:
+        - [Studio A, "296, 298, 299, 300, 300, 301, 302, 304"]
+        - [Studio B, "270, 282, 291, 300, 300, 309, 318, 330"]
+    steps:
+      - title: Find the medians
+        text: "Each studio has eight mugs, so the median is the average of the fourth and fifth values in order. Studio A: (300 + 300) / 2 = 300 milliliters. Studio B: (300 + 300) / 2 = 300 milliliters."
+      - title: Find the means
+        text: "Studio A: 296 + 298 + 299 + 300 + 300 + 301 + 302 + 304 = 2400, and 2400 / 8 = 300 milliliters. Studio B: 270 + 282 + 291 + 300 + 300 + 309 + 318 + 330 = 2400, and 2400 / 8 = 300 milliliters."
+      - title: Find the ranges
+        text: "Studio A: 304 - 296 = 8 milliliters. Studio B: 330 - 270 = 60 milliliters."
+    ask_the_class:
+      - question: If you reported only the medians and the means, what would you say about the two studios?
+        expected_answer: That they are the same, since both medians and both means are 300 milliliters. Only the ranges show how different they are.
+    answer: The middles are identical, a median and a mean of 300 milliliters at both studios, while Studio B's range of 60 milliliters is 60 / 8 = 7.5 times Studio A's 8 milliliters. The spread is where the studios differ.
+    emphasize: Report a summary of the middle and a summary of the spread together. A middle alone would call these studios the same.
+    common_error: Comparing only the means and concluding that the two studios make the same mugs.
+    arithmetic_evidence:
+      - {expression: (300+300)/2, equals: 300}
+      - {expression: 296+298+299+300+300+301+302+304, equals: 2400}
+      - {expression: 270+282+291+300+300+309+318+330, equals: 2400}
+      - {expression: 2400/8, equals: 300}
+      - {expression: 304-296, equals: 8}
+      - {expression: 330-270, equals: 60}
+      - {expression: 60/8, equals: 7.5}
+  - example_id: e4
+    order_index: 4
+    objective_scope: o2
+    title: Which display hides the gap?
+    setting: Seedling heights in two trays
+    statement: >-
+      A gardener measured ten seedlings in each of two trays, in centimeters. Tray A: 4, 5, 5, 6, 6, 7,
+      14, 15, 15, 16. Tray B: 8, 9, 9, 10, 10, 11, 11, 12, 12, 13. Find each tray's five-number summary,
+      taking each quartile as the median of one half (the lower five values or the upper five), then
+      say what a boxplot of Tray A would hide that a dot plot shows.
+    steps:
+      - title: Find the medians
+        text: "Each tray has ten values, so the median is the average of the fifth and sixth. Tray A: (6 + 7) / 2 = 6.5 cm. Tray B: (10 + 11) / 2 = 10.5 cm."
+      - title: Find the quartiles
+        text: "The lower quartile is the median of the lower five values and the upper quartile is the median of the upper five. Tray A: 5 and 15. Tray B: 9 and 12. With the smallest and largest values, these make the five-number summaries in the table after the steps."
+      - title: Picture the boxplot of Tray A
+        text: Its box runs from 5 to 15 cm, a width of 15 - 5 = 10 cm, so it looks like one wide, spread-out group.
+      - title: Picture the dot plot of Tray A
+        text: The dots form two clusters, 4 to 7 cm and 14 to 16 cm, with nothing between 7 and 14 cm. The heights show the two clusters; they do not say why the tray split.
+    table:
+      kind: result
+      header: [Tray, Minimum, Lower quartile, Median, Upper quartile, Maximum]
+      rows:
+        - [Tray A, "4", "5", "6.5", "15", "16"]
+        - [Tray B, "8", "9", "10.5", "12", "13"]
+    ask_the_class:
+      - question: What would the box of Tray A show between 7 and 14 centimeters?
+        expected_answer: Part of the box, as if seedlings grew there, though no seedling does.
+        at_step: 3
+    answer: The boxplot of Tray A hides the empty stretch between the two clusters; only the dot plot shows that Tray A's heights fall into two clusters with nothing between them.
+    emphasize: A summary fits the shape of the data or it misleads. With ten values a group, look at the dot plot before trusting the five-number summary.
+    common_error: Reading Tray A's wide box as evenly spread values, when no seedling falls between 7 and 14 cm.
+    arithmetic_evidence:
+      - {expression: (6+7)/2, equals: 6.5}
+      - {expression: (10+11)/2, equals: 10.5}
+      - {expression: 15-5, equals: 10}
+  - example_id: e5
+    order_index: 5
+    objective_scope: o3
+    title: How big is three grams?
+    setting: Two bakeries' sourdough loaves
+    statement: >-
+      River Road Bakery's sourdough loaves have a mean weight of 513 grams and weigh from 450 to 580
+      grams. North Street Bakery's have a mean of 510 grams and weigh from 480 to 540 grams. Is the
+      difference in means large or small next to the spread inside each bakery?
+    steps:
+      - title: Find the difference
+        text: The means differ by 513 - 510 = 3 grams.
+      - title: Find each range
+        text: River Road's loaves span 580 - 450 = 130 grams, and North Street's span 540 - 480 = 60 grams.
+      - title: Set the difference against the spread
+        text: Even North Street, the steadier bakery, has loaves 60 grams apart, and three grams is 3 / 60 = 0.05, or 5%, of that range.
+      - title: Look at the overlap
+        text: "North Street's whole range, 480 to 540 grams, lies inside River Road's, 450 to 580 grams: every North Street loaf weighs between River Road's lightest and heaviest loaves."
+    answer: Small. A 3-gram difference is tiny next to ranges of 60 and 130 grams, and North Street's whole range lies inside River Road's.
+    emphasize: The size of a difference means something only next to the spread inside each group.
+    common_error: Calling River Road's loaves heavier because 513 is more than 510.
+    arithmetic_evidence:
+      - {expression: 513-510, equals: 3}
+      - {expression: 580-450, equals: 130}
+      - {expression: 540-480, equals: 60}
+      - {expression: 3/60, equals: 0.05}
+      - {expression: 3/60*100, equals: 5}
+  - example_id: e6
+    order_index: 6
+    objective_scope: o3
+    title: The same gap between narrow groups
+    setting: Two bag-filling machines
+    statement: >-
+      Two machines fill bags of flour. Six bags from Machine 1 weigh 498, 499, 500, 500, 501, 502
+      grams; six from Machine 2 weigh 501, 502, 502, 503, 505, 505 grams. Find each machine's mean and
+      range, and say whether the difference in means is large or small next to the spread inside each
+      machine.
+    steps:
+      - title: Find each mean
+        text: "Machine 1: (498 + 499 + 500 + 500 + 501 + 502) / 6 = 3000 / 6 = 500 grams. Machine 2: (501 + 502 + 502 + 503 + 505 + 505) / 6 = 3018 / 6 = 503 grams."
+      - title: Find each range
+        text: "Machine 1: 502 - 498 = 4 grams. Machine 2: 505 - 501 = 4 grams."
+      - title: Set the difference against the spread
+        text: The means differ by 503 - 500 = 3 grams, almost as much as either machine's whole range, and the two groups share only the weights 501 and 502 grams.
+    ask_the_class:
+      - question: How many of Machine 1's bags weigh more than Machine 2's lightest bag?
+        expected_answer: One. Machine 2's lightest bag is 501 grams, and only Machine 1's 502-gram bag is heavier.
+    answer: Large. The same 3-gram difference is almost as big as each machine's whole range of 4 grams, and the two machines' bags share only the weights 501 and 502 grams.
+    emphasize: Put this example beside Example 1. The gap in the means is the same; the spread decides whether it is large.
+    common_error: Treating the two 3-gram differences as equally large because the numbers match.
+    arithmetic_evidence:
+      - {expression: 498+499+500+500+501+502, equals: 3000}
+      - {expression: 501+502+502+503+505+505, equals: 3018}
+      - {expression: 3000/6, equals: 500}
+      - {expression: 3018/6, equals: 503}
+      - {expression: 502-498, equals: 4}
+      - {expression: 503-500, equals: 3}
+quick_checks:
+  - objective_scope: o1
+    topic: Tomato plants from two gardens on two number lines
+    question: >-
+      Two dot plots compare the heights of tomato plants from two gardens, but each plot has its own
+      number line. What would you change before comparing the gardens, and why?
+    expected_answer: >-
+      Draw both gardens on one shared number line. On separate scales each plot fills its own width,
+      so the spreads cannot be compared; one scale for both groups, with a note that one dot is one
+      plant, makes the comparison fair.
+  - objective_scope: o2
+    topic: The typical distance from campus
+    question: >-
+      A class records how far each person lives from campus. Most live within a few miles, but a
+      handful live much farther away. Would you report the mean or the median as the typical
+      distance, and why?
+    expected_answer: >-
+      The median. The few long distances pull the mean up, so it sits above most of the distances,
+      while the median stays with the bulk of the data. Report the range or the quartiles beside it
+      so the spread is visible too.
+  - objective_scope: o3
+    topic: One honest sentence about two juice machines
+    question: >-
+      Machine A fills juice bottles with an average of 502 mL and Machine B with an average of 498 mL.
+      Within each machine, bottles vary by about 40 mL. Write one honest sentence about the
+      difference.
+    expected_answer: >-
+      Something like: Machine A's bottles hold about 502 - 498 = 4 mL more on average, but bottles
+      from either machine vary by about 40 mL, so the two machines overlap a great deal and the
+      difference is small next to the spread.
+    arithmetic_evidence:
+      - {expression: 502-498, equals: 4}
+extra_problems:
+  - problem_id: x1
+    order_index: 1
+    title: Fair or unfair headlines
+    setting: Newspaper headlines that compare two groups
+    task_type: classify
+    level: quick
+    objectives: [o1]
+    prompt: |-
+      For each headline, say whether the comparison is set up fairly. If it is not, say what makes it unfair: a count compared across groups of different sizes, or a broken setup rule (put both groups on the same scale; use the same summary for both groups; say what one dot or one bar stands for).
+      (a) "More crashes on Main Street than on Elm Street." Main Street carries four times as much traffic.
+      (b) "Lake Town's median house price is twice River Town's median house price."
+      (c) "The Comets' tallest player is taller than the Rockets' average player."
+    walkthrough: |-
+      (a) Unfair: a count compared across groups of different sizes. Main Street carries four times as much traffic, so it can have more crashes without being the riskier road; compare crashes per car instead.
+      (b) Fair. The same summary, the median, is used for both towns, and the prices are on the same scale.
+      (c) Unfair: it breaks the rule to use the same summary for both groups, comparing one extreme value in one group with the average of the other. Compare the two teams' averages, or their tallest players.
+    wrong_turn: Calling (b) unfair because the prices are very different. A large difference is not a setup problem when both groups get the same summary.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+  - problem_id: x2
+    order_index: 2
+    title: Two charts, two scales
+    setting: A garden nursery's advertising flyer
+    task_type: critique
+    level: standard
+    objectives: [o1]
+    prompt: >-
+      A garden nursery's flyer shows two bar charts of how many seedlings survived their first month.
+      "Our seedlings" is drawn on a scale from 0% to 100%, with a bar reaching 93%. "Supermarket
+      seedlings" is drawn on a scale from 85% to 100%, with a bar reaching 88%. The flyer says its
+      seedlings survive far better. Critique the display, and restate the comparison fairly in words.
+    walkthrough: >-
+      The two charts use different scales, so the bars' lengths cannot be compared. On the 0% to 100%
+      scale, the nursery's bar at 93% fills 93% of its chart's height, while on the 85% to 100% scale
+      the supermarket's bar at 88% fills only (88 - 85) / (100 - 85) = 0.2, or 20%, of its chart. The
+      truncated scale makes the nursery's bar look 93 / 20 = 4.65 times as tall as the supermarket's,
+      though the two survival rates differ by only 93 - 88 = 5 percentage points. On one shared scale
+      from 0% to 100%, the bars reach 93% and 88%. A fair statement is that the nursery's seedlings
+      survived at 93% against the supermarket's 88%, with each rate given out of the number of
+      seedlings it counts.
+    wrong_turn: Judging the difference by bar length. The nursery's bar looks more than four times as tall, but bar length means something only when both bars share one scale that starts at zero.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: (88-85)/(100-85), equals: 0.2}
+      - {expression: (88-85)/(100-85)*100, equals: 20}
+      - {expression: 93/20, equals: 4.65}
+      - {expression: 93-88, equals: 5}
+  - problem_id: x3
+    order_index: 3
+    title: Rainfall in two towns
+    setting: Monthly rainfall in two towns
+    task_type: compute
+    level: standard
+    objectives: [o2]
+    prompt: |-
+      Monthly rainfall over one year, in millimeters:
+      Town P: 42, 38, 51, 47, 63, 70, 74, 69, 55, 49, 44, 40.
+      Town Q: 22, 19, 27, 31, 25, 118, 141, 96, 29, 33, 21, 17.
+      (a) Find each town's median and range. (b) Which town has the more consistent rainfall? (c) Would the mean or the median better describe a typical month in Town Q?
+    walkthrough: |-
+      (a) Town P in order: 38, 40, 42, 44, 47, 49, 51, 55, 63, 69, 70, 74. The two middle values are 49 and 51, so the median is (49 + 51) / 2 = 50 mm, and the range is 74 - 38 = 36 mm. Town Q in order: 17, 19, 21, 22, 25, 27, 29, 31, 33, 96, 118, 141. The two middle values are 27 and 29, so the median is (27 + 29) / 2 = 28 mm, and the range is 141 - 17 = 124 mm.
+      (b) Town P. Its range is 36 mm against Town Q's 124 mm.
+      (c) The median. Nine of Town Q's twelve months had between 17 and 33 mm, and the median of 28 mm sits among them. Town Q's total is 579 mm, so its mean is 579 / 12 = 48.25 mm, pulled up by three very wet months: it lands in the empty stretch between 33 and 96 mm, where no month falls, and above every one of the nine drier months.
+    wrong_turn: Finding the median before putting the values in order.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: (49+51)/2, equals: 50}
+      - {expression: 74-38, equals: 36}
+      - {expression: (27+29)/2, equals: 28}
+      - {expression: 141-17, equals: 124}
+      - {expression: 22+19+27+31+25+118+141+96+29+33+21+17, equals: 579}
+      - {expression: 579/12, equals: 48.25}
+  - problem_id: x4
+    order_index: 4
+    title: Boxplots for two bike shops
+    setting: Used bike prices at two shops
+    task_type: construct
+    level: harder
+    objectives: [o2]
+    prompt: >-
+      Two shops each list nine used bikes, with the prices in the table. Construct the five-number
+      summary for each shop, using the median of each half (leaving out the middle value) for the
+      quartiles, and sketch both boxplots on one scale. Then say what the boxplots show and one thing
+      they hide.
+    table:
+      header: [Shop, Prices in dollars]
+      rows:
+        - [Shop R, "120, 135, 150, 150, 165, 180, 190, 210, 260"]
+        - [Shop S, "90, 110, 145, 160, 170, 175, 185, 230, 300"]
+    walkthrough: >-
+      Shop R: minimum 120, lower quartile (135 + 150) / 2 = 142.5, median 165, upper quartile
+      (190 + 210) / 2 = 200, maximum 260. Shop S: minimum 90, lower quartile (110 + 145) / 2 = 127.5,
+      median 170, upper quartile (185 + 230) / 2 = 207.5, maximum 300. On one scale from 80 to 310
+      dollars, Shop S's box runs from 127.5 to 207.5, a width of 207.5 - 127.5 = 80, against Shop R's
+      box from 142.5 to 200, a width of 200 - 142.5 = 57.5, and Shop S's whiskers reach further. So
+      Shop S's prices are more spread out while the medians, 165 and 170, are close. The boxplots hide
+      how many bikes sit at each price and any gaps; Shop S's 300-dollar bike shows only as the end of
+      a whisker.
+    wrong_turn: Drawing the two boxplots on separate scales, or reading Shop S's wider box as more bikes instead of more spread.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: (135+150)/2, equals: 142.5}
+      - {expression: (190+210)/2, equals: 200}
+      - {expression: (110+145)/2, equals: 127.5}
+      - {expression: (185+230)/2, equals: 207.5}
+      - {expression: 207.5-127.5, equals: 80}
+      - {expression: 200-142.5, equals: 57.5}
+  - problem_id: x5
+    order_index: 5
+    title: Two dog breeds
+    setting: Adult weights of two dog breeds
+    task_type: interpret
+    level: standard
+    objectives: [o3]
+    prompt: >-
+      A breed guide reports adult weights in kilograms. Breed K: mean 24.1, smallest 18.0, largest
+      31.5. Breed L: mean 26.3, smallest 19.5, largest 33.0. A reader says Breed L dogs are heavier.
+      Interpret the difference in context, and write one honest sentence about it.
+    walkthrough: >-
+      The means differ by 26.3 - 24.1 = 2.2 kg. Each breed's weights spread over much more than that:
+      Breed K's range is 31.5 - 18.0 = 13.5 kg and Breed L's is 33.0 - 19.5 = 13.5 kg, so the 2.2 kg
+      difference in means is small next to the spread within each breed. The two ranges overlap from
+      19.5 to 31.5 kg, so some Breed K dogs are heavier than some Breed L dogs; the means and ranges
+      alone do not say how many. An honest sentence: in this guide, Breed L dogs weigh about 2 kg more
+      than Breed K dogs on average, a difference that is small next to each breed's 13.5 kg range, and
+      the two ranges overlap from 19.5 to 31.5 kg.
+    wrong_turn: Concluding that every Breed L dog is heavier than every Breed K dog.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: 26.3-24.1, equals: 2.2}
+      - {expression: 31.5-18.0, equals: 13.5}
+      - {expression: 33.0-19.5, equals: 13.5}
+  - problem_id: x6
+    order_index: 6
+    title: Testing two running shoes
+    setting: Comparing two running-shoe brands
+    task_type: design
+    level: stretch
+    objectives: [o1, o3]
+    prompt: >-
+      A running club wants to know whether Brand T or Brand V shoes wear out more slowly. Design a fair
+      comparison: what you would measure, how you would decide which runners wear which brand, which
+      display and summaries you would use, and what result would convince you that the brands really
+      differ.
+    walkthrough: >-
+      Measure how far each pair is run, in kilometers, before its tread wears down to a set depth.
+      Decide which runners wear which brand by a random draw, so that heavier or more frequent runners
+      do not all end up with one brand. Show the distances as dot plots or boxplots on one scale, with
+      the median and the range for each brand. A convincing result is a difference in medians that is
+      large next to the spread inside each brand, with little overlap; a small difference between
+      widely spread groups would not settle the question.
+    wrong_turn: Letting runners choose their own brand, so that the brands differ in who wears them as well as in the shoes.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+  - problem_id: x7
+    order_index: 7
+    title: A reporter's claim about heights
+    setting: Heights of two basketball teams
+    task_type: explain
+    level: quick
+    objectives: any
+    prompt: >-
+      A reporter writes: "The Hawks' players are taller than the Owls' players, since the Hawks' median
+      height is 196 centimeters and the Owls' is 191 centimeters." Explain what the medians do and do
+      not tell you about individual players.
+    walkthrough: >-
+      The medians compare the middles of the two teams: the typical Hawk is about 196 - 191 = 5
+      centimeters taller than the typical Owl. They say nothing about any one pair of players; an Owl
+      can still be taller than most Hawks. To say more, look at each team's spread and at how much the
+      two groups overlap.
+    wrong_turn: Reading a difference in middles as a difference between every pair of individuals.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: 196-191, equals: 5}
+  - problem_id: x8
+    order_index: 8
+    title: Two sleep drugs, ten patients
+    setting: Extra sleep under two drugs in a 1905 study
+    task_type: compute
+    level: harder
+    objectives: [o1, o2]
+    prompt: |-
+      In a study published in 1905, ten patients each took two different sleep drugs, and the researchers recorded each patient's increase in hours of sleep compared with a control (a negative number means less sleep). Both lists give the ten patients in the same order.
+      Drug 1: 0.7, -1.6, -0.2, -1.2, -0.1, 3.4, 3.7, 0.8, 0.0, 2.0.
+      Drug 2: 1.9, 0.8, 1.1, 0.1, -0.1, 4.4, 5.5, 1.6, 4.6, 3.4.
+      (a) Find each drug's median and range. (b) What does one value stand for, and why does it matter that the same ten patients appear in both lists? (c) Find each patient's Drug 2 value minus Drug 1 value, and describe what the ten differences show.
+    walkthrough: |-
+      (a) Drug 1 in order: -1.6, -1.2, -0.2, -0.1, 0.0, 0.7, 0.8, 2.0, 3.4, 3.7. The median is (0.0 + 0.7) / 2 = 0.35 hours, and the range is 3.7 - (-1.6) = 5.3 hours. Drug 2 in order: -0.1, 0.1, 0.8, 1.1, 1.6, 1.9, 3.4, 4.4, 4.6, 5.5. The median is (1.6 + 1.9) / 2 = 1.75 hours, and the range is 5.5 - (-0.1) = 5.6 hours.
+      (b) One value is one patient's increase in sleep on one drug. The same ten patients took both drugs, so the two lists are not two separate groups: each patient appears once in each list, and two side-by-side dot plots would hide which values belong to the same person.
+      (c) The differences, Drug 2 minus Drug 1, are 1.9 - 0.7 = 1.2, 0.8 - (-1.6) = 2.4, 1.3, 1.3, 0.0, 1.0, 1.8, 0.8, 4.6, and 1.4. None is negative: every patient's increase was at least as large on Drug 2 as on Drug 1. In order they are 0.0, 0.8, 1.0, 1.2, 1.3, 1.3, 1.4, 1.8, 2.4, 4.6, so the median difference is (1.3 + 1.3) / 2 = 1.3 hours. That is not the difference of the two medians, 1.75 - 0.35 = 1.4 hours: pairing each patient's two values is a different summary from comparing the two lists. Patient 9's difference stands apart. Taking each quartile as the median of one half gives 1.0 and 1.8, a box 1.8 - 1.0 = 0.8 hours wide. The common rule marks a value lying more than 1.5 times the box's width beyond it, and 1.5 times 0.8 is 1.2 hours, so patient 9's 4.6 lies past 1.8 + 1.2 = 3.0 hours. An honest sentence: in these ten patients, every patient's increase in sleep was at least as large on Drug 2 as on Drug 1, with a median difference of 1.3 hours.
+    wrong_turn: Comparing the two lists as if they came from twenty different people, and missing that each patient appears in both.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    data_source:
+      citation: 'Cushny and Peebles (1905), "The Action of Optical Isomers: II. Hyoscines," The Journal of Physiology 32, 501-510; and Student (1908), "The Probable Error of a Mean," Biometrika 6, 1.'
+      note: 'The figures are R''s built-in sleep data set, which names these two sources: each patient''s increase in hours of sleep under each drug, with the same ten patient IDs in both groups.'
+    arithmetic_evidence:
+      - {expression: (0.0+0.7)/2, equals: 0.35}
+      - {expression: 3.7-(-1.6), equals: 5.3}
+      - {expression: (1.6+1.9)/2, equals: 1.75}
+      - {expression: 5.5-(-0.1), equals: 5.6}
+      - {expression: 1.9-0.7, equals: 1.2}
+      - {expression: 0.8-(-1.6), equals: 2.4}
+      - {expression: 1.1-(-0.2), equals: 1.3}
+      - {expression: 0.1-(-1.2), equals: 1.3}
+      - {expression: -0.1-(-0.1), equals: 0}
+      - {expression: 4.4-3.4, equals: 1.0}
+      - {expression: 5.5-3.7, equals: 1.8}
+      - {expression: 1.6-0.8, equals: 0.8}
+      - {expression: 4.6-0.0, equals: 4.6}
+      - {expression: 3.4-2.0, equals: 1.4}
+      - {expression: (1.3+1.3)/2, equals: 1.3}
+      - {expression: 1.75-0.35, equals: 1.4}
+      - {expression: 1.8-1.0, equals: 0.8}
+      - {expression: 1.5*0.8, equals: 1.2}
+      - {expression: 1.8+1.2, equals: 3.0}
+provenance_and_limits: An instructor review copy of private planning material for this course offering. Drafted suggestions and worked numbers are unreviewed and no review event occurs before this document reaches you, so check them before teaching. Pedagogy, pacing, examples, accessibility provisions, and any use with anyone remain the instructor's decisions.

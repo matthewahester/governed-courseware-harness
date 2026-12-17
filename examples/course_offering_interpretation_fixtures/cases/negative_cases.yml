@@ -1,0 +1,576 @@
+# SYNTHETIC negative cases for check:course_offering_interpretation (mission CURR-OFFERING-INTERPRETATION-RECORD-V01-001).
+# Each case names a committed positive record as its base, applies in-memory mutations (and, where stated,
+# in-memory source patches, after which the patched source is rebound to its patched digest in memory), and
+# declares the EXACT set of finding codes the checker must return. Nothing here is written anywhere.
+# Mutation ops: set / delete a (dotted) key of an entry named by id, or of the record itself (target: record);
+# append an entry to a section; remove an entry by id.
+# --- the closed grammar -------------------------------------------------------------------------------------
+- schema_type: course_offering_interpretation_case
+  case_id: ON01
+  title: an unknown top-level key refuses by name
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: record, key: audience, value: undergraduates}]
+  expect_codes: [UNKNOWN_KEY]
+- schema_type: course_offering_interpretation_case
+  case_id: ON02
+  title: a record of another schema is not read
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: record, key: schema_type, value: course_interpretation}]
+  expect_codes: [SCHEMA]
+- schema_type: course_offering_interpretation_case
+  case_id: ON03
+  title: an unknown grammar version refuses
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: record, key: grammar_version, value: "0.2.0"}]
+  expect_codes: [GRAMMAR_VERSION]
+- schema_type: course_offering_interpretation_case
+  case_id: ON04
+  title: a record id outside the coi- slug refuses
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: record, key: record_id, value: hist-3190}]
+  expect_codes: [RECORD_ID]
+- schema_type: course_offering_interpretation_case
+  case_id: ON05
+  title: a real-offering scope is not admitted in this synthetic tranche
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: record, key: scope, value: real_offering}]
+  expect_codes: [SCOPE_NOT_ADMITTED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON06
+  title: a record claiming any authority refuses
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: record, key: grants_no_authority.approval, value: true}]
+  expect_codes: [AUTHORITY_CLAIM]
+- schema_type: course_offering_interpretation_case
+  case_id: ON07
+  title: an id used twice refuses
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: facts, entry: {fact_id: F-label, field: course.label, value: HIST 3190, evidence: ["HIST 3190: Public Memory and the Built Environment"], classification: public_eligible}}
+  expect_codes: [DUPLICATE_ID]
+- schema_type: course_offering_interpretation_case
+  case_id: ON08
+  title: a field outside the named-field vocabulary refuses
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: F-description, key: field, value: course.audience}]
+  expect_codes: [UNKNOWN_FIELD]
+- schema_type: course_offering_interpretation_case
+  case_id: ON09
+  title: a delivery mode is a reading, so a fact asserting one refuses
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: facts, entry: {fact_id: F-mode, field: offering.delivery_mode, value: in_person, evidence: ["in person"], classification: public_eligible}}
+  expect_codes: [FACT_NOT_ADMITTED_FOR_FIELD]
+- schema_type: course_offering_interpretation_case
+  case_id: ON10
+  title: an instructor is never inferred, so an interpretation asserting one refuses
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: interpretations, entry: {interpretation_id: I-instructor, field: offering.instructor, value: Dr. R. Sample, basis: [F-label], mode: reading, classification: public_eligible}}
+  expect_codes: [FIELD_NEVER_INFERRED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON11
+  title: credit hours are never defaulted
+  base: records/stat-20100-igp.r1.yml
+  mutations:
+    - {op: append, section: defaults, entry: {default_id: D-credits, field: offering.credit_hours, value: 3, source: {path: template_profiles/instructor_guide.weekly_guide.yml, sha256: 4e0d5b41614c8be2bb15aaa497fb7f6004a42bef164604590066e43811e971c1, key: extra_problem_reserve.min_per_meeting}, classification: public_eligible}}
+  expect_codes: [FIELD_NEVER_DEFAULTED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON12
+  title: an interpretation carries the mode its field admits
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: I-contact, key: mode, value: proposal}]
+  expect_codes: [MODE]
+- schema_type: course_offering_interpretation_case
+  case_id: ON13
+  title: an interpretation with no basis refuses
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: I-contact, key: basis, value: []}]
+  expect_codes: [BASIS_REQUIRED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON14
+  title: a fact with neither quotes nor a schedule field refuses
+  base: records/hist-3190.r1.yml
+  mutations: [{op: delete, target: F-credits, key: evidence}]
+  expect_codes: [FACT_EVIDENCE_FORM]
+- schema_type: course_offering_interpretation_case
+  case_id: ON15
+  title: credit hours written as a word are the wrong value type
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: F-credits, key: value, value: three}]
+  expect_codes: [VALUE_TYPE]
+- schema_type: course_offering_interpretation_case
+  case_id: ON16
+  title: a weight names the component it is about
+  base: records/hist-3190.r1.yml
+  mutations: [{op: delete, target: W-participation, key: about}]
+  expect_codes: [ABOUT_REQUIRED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON17
+  title: a decision attributed to the harness refuses
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-machine, field: offering.instructor, value: Dr. R. Sample, statement: Print the named instructor., words: Print Dr. R. Sample as the instructor., decided_by: the curriculum harness, decided_on: "2099-01-04", status: passed_by_human, classification: public_eligible}}
+  expect_codes: [NON_HUMAN_DECIDER]
+- schema_type: course_offering_interpretation_case
+  case_id: ON18
+  title: an undecided decision is a question, so its status refuses
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-pending, field: offering.instructor, value: Dr. R. Sample, statement: Print the named instructor., words: Print Dr. R. Sample as the instructor., decided_by: Casey Human Owner, decided_on: "2099-01-04", status: ready_for_human_review, classification: public_eligible}}
+  expect_codes: [DECISION_STATUS]
+- schema_type: course_offering_interpretation_case
+  case_id: ON19
+  title: a decision that sets, answers, and disposes of nothing refuses
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-empty, statement: Noted., words: Noted., decided_by: Casey Human Owner, decided_on: "2099-01-04", status: passed_by_human, classification: public_eligible}}
+  expect_codes: [DECISION_EMPTY]
+# --- sources: byte identity ----------------------------------------------------------------------------------
+- schema_type: course_offering_interpretation_case
+  case_id: ON20
+  title: a syllabus whose bytes no longer match the bound digest refuses
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: record, key: sources.syllabus.sha256, value: "0000000000000000000000000000000000000000000000000000000000000000"}]
+  expect_codes: [SOURCE_DIGEST]
+- schema_type: course_offering_interpretation_case
+  case_id: ON21
+  title: a traversing source path refuses
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: record, key: sources.syllabus.path, value: ../hist-3190-seminar-syllabus.md}]
+  expect_codes: [SOURCE_PATH]
+- schema_type: course_offering_interpretation_case
+  case_id: ON22
+  title: a syllabus role outside official and working refuses
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: record, key: sources.syllabus.role, value: draft}]
+  expect_codes: [SYLLABUS_ROLE]
+- schema_type: course_offering_interpretation_case
+  case_id: ON23
+  title: a schedule record the canonical schedule checker refuses binds nothing, so its field facts fail too
+  base: records/stat-20100-igp.r1.yml
+  source_patches:
+    schedule: [{find: '{label: Monday, weekday: monday, date: "2099-08-31"', replace: '{label: Monday, weekday: monday, date: "2099-09-01"'}]
+  expect_codes: [SCHEDULE_INVALID, RECORD_FIELD_MISMATCH]
+- schema_type: course_offering_interpretation_case
+  case_id: ON24
+  title: a missing syllabus file refuses
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: record, key: sources.syllabus.path, value: examples/course_offering_interpretation_fixtures/inputs/absent.md}]
+  expect_codes: [SOURCE_MISSING]
+# --- quote occurrence and typed corroboration -----------------------------------------------------------------
+- schema_type: course_offering_interpretation_case
+  case_id: ON25
+  title: a quote absent from the syllabus refuses
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: F-credits, key: evidence, value: ["Credit hours: 4"]}]
+  expect_codes: [QUOTE_NOT_FOUND]
+- schema_type: course_offering_interpretation_case
+  case_id: ON26
+  title: a quote differing only in case refuses (case is kept, as in both kernels)
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: F-credits, key: evidence, value: ["credit hours: 3"]}]
+  expect_codes: [QUOTE_NOT_FOUND]
+- schema_type: course_offering_interpretation_case
+  case_id: ON27
+  title: WRONG VALUE - 3 is not corroborated because 13 occurs in the quoted credit statement
+  base: records/hist-3190.r1.yml
+  source_patches:
+    syllabus: [{find: "- Credit hours: 3", replace: "- Credit hours: 13"}]
+  mutations: [{op: set, target: F-credits, key: evidence, value: ["Credit hours: 13"]}]
+  expect_codes: [TYPED_VALUE_NOT_CORROBORATED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON28
+  title: WRONG ASSOCIATION - three counts lecture hours, not credits
+  base: records/stat-20100-cd.r1.yml
+  mutations: [{op: set, target: F-credits, key: evidence, value: ["three lecture hours per week"]}]
+  expect_codes: [TYPED_VALUE_NOT_CORROBORATED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON29
+  title: WRONG VALUE - a nearby date (January 30) is not corroborated by January 11 and April 30
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: F-term-start, key: value, value: "2027-01-30"}]
+  expect_codes: [TYPED_VALUE_NOT_CORROBORATED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON30
+  title: WRONG ASSOCIATION - the named end date does not corroborate a term start
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: F-term-start, key: value, value: "2027-04-30"}]
+  expect_codes: [TYPED_VALUE_NOT_CORROBORATED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON31
+  title: a passage naming the date with the wrong weekday refuses
+  base: records/hist-3190.r1.yml
+  source_patches:
+    syllabus: [{find: "Classes begin Monday, January 11, 2027", replace: "Classes begin Tuesday, January 11, 2027"}]
+  mutations:
+    - {op: set, target: F-term-start, key: evidence, value: ["Classes begin Tuesday, January 11, 2027, and end Friday, April 30, 2027."]}
+    - {op: set, target: F-term-end, key: evidence, value: ["Classes begin Tuesday, January 11, 2027, and end Friday, April 30, 2027."]}
+  expect_codes: [WEEKDAY_DISAGREES]
+- schema_type: course_offering_interpretation_case
+  case_id: ON32
+  title: a day range corroborates no single date inside it
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: facts, entry: {fact_id: F-break-day, field: calendar.no_class_date, value: "2027-03-11", evidence: ["Spring break is March 8–14, 2027."], classification: public_eligible}}
+  expect_codes: [TYPED_VALUE_NOT_CORROBORATED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON33
+  title: WRONG ASSOCIATION - a date with no no-class cue is not a no-class date
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: facts, entry: {fact_id: F-no-class-bad, field: calendar.no_class_date, value: "2027-01-11", evidence: ["Classes begin Monday, January 11, 2027, and end Friday, April 30, 2027."], classification: public_eligible}}
+  expect_codes: [TYPED_VALUE_NOT_CORROBORATED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON34
+  title: WRONG VALUE - a partial identifier corroborates nothing
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: F-label, key: value, value: HIST 319}]
+  expect_codes: [TYPED_VALUE_NOT_CORROBORATED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON35
+  title: no suffix is stripped - HIST 3190 is not corroborated by HIST 3190-01
+  base: records/hist-3190.r1.yml
+  source_patches:
+    syllabus: [{find: "# HIST 3190: Public Memory", replace: "# HIST 3190-01: Public Memory"}]
+  mutations:
+    - {op: set, target: F-label, key: evidence, value: ["HIST 3190-01: Public Memory and the Built Environment"]}
+    - {op: set, target: F-title, key: evidence, value: ["HIST 3190-01: Public Memory and the Built Environment"]}
+  expect_codes: [TYPED_VALUE_NOT_CORROBORATED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON36
+  title: a week range (weeks 8-15) states no week count
+  base: records/stat-20100-cd.r1.yml
+  mutations:
+    - {op: append, section: facts, entry: {fact_id: F-weeks-range, field: calendar.week_count, value: 15, evidence: ["Unit 2 (weeks 8-15): Interval estimates — standard errors, confidence intervals, honest interpretation."], classification: public_eligible}}
+  expect_codes: [TYPED_VALUE_NOT_CORROBORATED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON37
+  title: WRONG ASSOCIATION - a room number is not a section
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: set, target: F-section, key: value, value: "214"}
+    - {op: set, target: F-section, key: evidence, value: ["Meetings: Thursdays, 2:00–4:40 PM, Harlan Hall 214, in person, except the two asynchronous online weeks and the conference week marked in the schedule."]}
+  expect_codes: [TYPED_VALUE_NOT_CORROBORATED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON38
+  title: WRONG ASSOCIATION - a weight quoted from another component's row
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: set, target: W-participation, key: value, value: 10}
+    - {op: set, target: W-participation, key: evidence, value: ["| Discussion leading (once per term, with a one-page handout for the seminar) | 10% |"]}
+  expect_codes: [TYPED_VALUE_NOT_CORROBORATED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON39
+  title: a schedule-field fact disagreeing with the bound schedule refuses
+  base: records/stat-20100-igp.r1.yml
+  mutations: [{op: set, target: F-section, key: value, value: "03"}]
+  expect_codes: [RECORD_FIELD_MISMATCH]
+- schema_type: course_offering_interpretation_case
+  case_id: ON40
+  title: the separator conversion is admitted for the course label only
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: F-title, key: conversion, value: subject_number_separator}]
+  expect_codes: [CONVERSION_NOT_ADMITTED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON41
+  title: a decision whose own words do not state its value refuses
+  base: records/hist-3190.r2.yml
+  mutations: [{op: set, target: M-version, key: words, value: The version is whatever the schedule record says.}]
+  expect_codes: [DECISION_WORDS_DO_NOT_STATE_VALUE]
+- schema_type: course_offering_interpretation_case
+  case_id: ON42
+  title: a placeholder catalog number is a question, never a value
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: F-label, key: value, value: HIST 3xxx}]
+  expect_codes: [PLACEHOLDER_IDENTIFIER]
+- schema_type: course_offering_interpretation_case
+  case_id: ON43
+  title: a default whose source record digest does not match refuses
+  base: records/stat-20100-igp.r1.yml
+  mutations: [{op: set, target: D-reserve, key: source.sha256, value: "0000000000000000000000000000000000000000000000000000000000000000"}]
+  expect_codes: [DEFAULT_SOURCE]
+- schema_type: course_offering_interpretation_case
+  case_id: ON44
+  title: a default whose value is not its source's value refuses
+  base: records/stat-20100-igp.r1.yml
+  mutations: [{op: set, target: D-reserve, key: value, value: 3}]
+  expect_codes: [DEFAULT_SOURCE]
+# --- references, dependencies, cycles ------------------------------------------------------------------------
+- schema_type: course_offering_interpretation_case
+  case_id: ON45
+  title: a dangling basis refuses by name
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: I-contact, key: basis, value: [F-nope]}]
+  expect_codes: [DANGLING_REFERENCE]
+- schema_type: course_offering_interpretation_case
+  case_id: ON46
+  title: a question is not a basis
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: I-contact, key: basis, value: [Q-B3]}]
+  expect_codes: [REFERENCE_CLASS_NOT_ADMITTED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON47
+  title: a dependency cycle refuses
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: interpretations, entry: {interpretation_id: I-loop, field: guide.fact_statement, about: F-weeks, value: The seminar runs fifteen weeks., basis: [I-contact], mode: restatement, classification: public_eligible}}
+    - {op: set, target: I-contact, key: basis, value: [I-loop]}
+  expect_codes: [DEPENDENCY_CYCLE]
+- schema_type: course_offering_interpretation_case
+  case_id: ON48
+  title: a weight about something that is not a component refuses, and its passage names no such component
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: W-participation, key: about, value: F-title}]
+  expect_codes: [REFERENCE_CLASS_NOT_ADMITTED, TYPED_VALUE_NOT_CORROBORATED]
+# --- mechanical precedence and conflicts over named fields -----------------------------------------------------
+- schema_type: course_offering_interpretation_case
+  case_id: ON49
+  title: two sourced facts asserting different labels conflict
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: facts, entry: {fact_id: F-label-2, field: course.label, value: Public Memory, evidence: ["HIST 3190: Public Memory and the Built Environment"], classification: public_eligible}}
+  expect_codes: [FACT_CONFLICT]
+- schema_type: course_offering_interpretation_case
+  case_id: ON50
+  title: an interpretation may not contradict a sourced fact
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: interpretations, entry: {interpretation_id: I-weeks-16, field: calendar.week_count, value: 16, basis: [F-break], mode: reading, classification: public_eligible}}
+  expect_codes: [INTERPRETATION_CONTRADICTS_FACT]
+- schema_type: course_offering_interpretation_case
+  case_id: ON51
+  title: a decision contradicting a fact without naming it in departs_from conflicts
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-title, field: course.title, value: Public Memory, statement: Shorten the title., words: Call the course Public Memory., decided_by: Casey Human Owner, decided_on: "2099-01-04", status: passed_by_human, classification: public_eligible}}
+  expect_codes: [DECISION_CONFLICTS_WITH_FACT]
+- schema_type: course_offering_interpretation_case
+  case_id: ON52
+  title: departs_from must name a fact the decision really departs from
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-title-same, field: course.title, value: Public Memory and the Built Environment, departs_from: [F-title], statement: Keep the title., words: Call the course Public Memory and the Built Environment., decided_by: Casey Human Owner, decided_on: "2099-01-04", status: passed_by_human, classification: public_eligible}}
+  expect_codes: [DEPARTS_FROM_INVALID]
+- schema_type: course_offering_interpretation_case
+  case_id: ON53
+  title: two decisions naming different instructors conflict
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-instructor-a, field: offering.instructor, value: Dr. R. Sample, statement: Print the instructor., words: Print Dr. R. Sample as the instructor., decided_by: Casey Human Owner, decided_on: "2099-01-04", status: passed_by_human, classification: public_eligible}}
+    - {op: append, section: decisions, entry: {decision_id: M-instructor-b, field: offering.instructor, value: Dr. Q. Example, statement: Print the instructor., words: Print Dr. Q. Example as the instructor., decided_by: Casey Human Owner, decided_on: "2099-01-05", status: passed_by_human, classification: public_eligible}}
+  expect_codes: [DECISION_CONFLICT]
+- schema_type: course_offering_interpretation_case
+  case_id: ON54
+  title: two defaults for one field that disagree conflict (and the second misstates its source)
+  base: records/stat-20100-igp.r1.yml
+  mutations:
+    - {op: append, section: defaults, entry: {default_id: D-reserve-3, field: guide.extra_problem_reserve_min, value: 3, source: {path: template_profiles/instructor_guide.weekly_guide.yml, sha256: 4e0d5b41614c8be2bb15aaa497fb7f6004a42bef164604590066e43811e971c1, key: extra_problem_reserve.min_per_meeting}, classification: public_eligible}}
+  expect_codes: [DEFAULT_CONFLICT, DEFAULT_SOURCE]
+- schema_type: course_offering_interpretation_case
+  case_id: ON55
+  title: two readings of one field that disagree conflict
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: interpretations, entry: {interpretation_id: I-contact-2, field: offering.contact_pattern, value: one 160-minute meeting and one online discussion per week, basis: [F-meetings], mode: reading, classification: public_eligible}}
+  expect_codes: [INTERPRETATION_CONFLICT]
+- schema_type: course_offering_interpretation_case
+  case_id: ON56
+  title: a multi-valued field may not repeat a value
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: facts, entry: {fact_id: F-out-6, field: course.outcome, value: Situate a local site within scholarly debates about public memory., evidence: ["Situate a local site within scholarly debates about public memory."], classification: public_eligible}}
+  expect_codes: [DUPLICATE_VALUE]
+# --- classification: private by kind, propagated, attached to text spans ------------------------------------------
+- schema_type: course_offering_interpretation_case
+  case_id: ON57
+  title: a grading policy is private by kind, whatever the author wrote
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: P-late, key: classification, value: public_eligible}]
+  expect_codes: [CLASSIFICATION_INCONSISTENT]
+- schema_type: course_offering_interpretation_case
+  case_id: ON58
+  title: INDIRECT - a public paraphrase of private weights is a downgrade
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: interpretations, entry: {interpretation_id: I-grade-shape, field: guide.fact_statement, about: F-no-lectures, value: "Papers and presentations carry the grade; there are no lectures and no exams.", basis: [F-no-lectures, W-paper, W-presentation], mode: restatement, classification: public_eligible}}
+  expect_codes: [CLASSIFICATION_DOWNGRADE]
+- schema_type: course_offering_interpretation_case
+  case_id: ON59
+  title: TRANSFORMED - an approved decision restating a private due entry cannot declare itself public
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-contact-private, field: offering.contact_pattern, value: one seminar meeting per week until the final paper is due, basis: [X-final-paper-due], statement: Describe the contact pattern by the paper deadline., words: Say the seminar meets weekly until the final paper is due., decided_by: Casey Human Owner, decided_on: "2099-01-04", status: passed_by_human, classification: public_eligible}}
+  expect_codes: [CLASSIFICATION_DOWNGRADE]
+- schema_type: course_offering_interpretation_case
+  case_id: ON60
+  title: public and private entries may not quote overlapping syllabus text
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: facts, entry: {fact_id: F-participation-public, field: syllabus.statement, value: Seminar participation, evidence: ["| Seminar participation | 15% |"], classification: public_eligible}}
+  expect_codes: [CLASSIFICATION_SPAN_CONFLICT]
+# --- questions and capability gaps (amendment A) ------------------------------------------------------------------
+- schema_type: course_offering_interpretation_case
+  case_id: ON61
+  title: the predecessor's error - credit hours declared to block all three workflows
+  base: records/data-2990.r1.yml
+  mutations: [{op: set, target: Q-C1, key: blocks, value: [course_draft, assessment_program, instructor_guide_program]}]
+  expect_codes: [QUESTION_SCOPE_MISMATCH]
+- schema_type: course_offering_interpretation_case
+  case_id: ON62
+  title: a blocker question about an optional instructor blocks nothing, so it refuses
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: Q-B9, key: triage, value: blocker}]
+  expect_codes: [QUESTION_BLOCKS_NOTHING]
+- schema_type: course_offering_interpretation_case
+  case_id: ON63
+  title: an open non-blocker about a required, unresolved field understates its triage
+  base: records/data-2990.r1.yml
+  mutations: [{op: set, target: Q-C1, key: triage, value: non_blocker}]
+  expect_codes: [QUESTION_TRIAGE_UNDERSTATED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON64
+  title: a question marked answered with no answering decision refuses
+  base: records/data-2990.r1.yml
+  mutations: [{op: set, target: Q-C1, key: status, value: passed_by_human}]
+  expect_codes: [ANSWERED_QUESTION_WITHOUT_DECISION]
+- schema_type: course_offering_interpretation_case
+  case_id: ON65
+  title: an answered question still marked open refuses
+  base: records/data-2990.r2.yml
+  mutations: [{op: set, target: Q-C1, key: status, value: ready_for_human_review}]
+  expect_codes: [QUESTION_STATUS_DISAGREES]
+- schema_type: course_offering_interpretation_case
+  case_id: ON66
+  title: an answered question may not leave a field it concerns unresolved
+  base: records/data-2990.r2.yml
+  mutations: [{op: remove, target: M-term-end}]
+  expect_codes: [ANSWERED_QUESTION_LEAVES_FIELD_UNRESOLVED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON67
+  title: a disposed gap names the decision that disposes of it, and that decision names the gap
+  base: records/data-2990.r2.yml
+  mutations: [{op: delete, target: GAP-C1, key: decision}]
+  expect_codes: [GAP_DISPOSITION]
+- schema_type: course_offering_interpretation_case
+  case_id: ON68
+  title: a capability gap names the syllabus requirement it cannot serve
+  base: records/data-2990.r1.yml
+  mutations: [{op: set, target: GAP-C1, key: requirement, value: []}]
+  expect_codes: [GAP_REQUIREMENT]
+- schema_type: course_offering_interpretation_case
+  case_id: ON69
+  title: a question about an unknown field refuses
+  base: records/data-2990.r1.yml
+  mutations: [{op: set, target: Q-C4, key: concerns, value: {fields: [course.audience]}}]
+  expect_codes: [QUESTION_TARGET]
+- schema_type: course_offering_interpretation_case
+  case_id: ON70
+  title: a deferred question states its reason
+  base: records/hist-3190.r1.yml
+  mutations: [{op: delete, target: Q-B9, key: reason}]
+  expect_codes: [QUESTION_REASON_REQUIRED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON71
+  title: a capability gap names one of the three workflows
+  base: records/data-2990.r1.yml
+  mutations: [{op: set, target: GAP-C2, key: workflow, value: polish}]
+  expect_codes: [GAP_WORKFLOW]
+# --- identity (amendment D) -----------------------------------------------------------------------------------------
+- schema_type: course_offering_interpretation_case
+  case_id: ON72
+  title: THE WEEK 6 SHAPE - a label carrying the offering's section refuses before any derivation
+  base: records/hist-3190.r2.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-label-week6, field: course.label, value: HIST 3190-01, departs_from: [F-label], statement: Label the course with its section., words: Label the course HIST 3190-01 as the program does., decided_by: Casey Human Owner, decided_on: "2099-01-04", status: passed_by_human, classification: public_eligible}}
+  expect_codes: [LABEL_CARRIES_OFFERING]
+- schema_type: course_offering_interpretation_case
+  case_id: ON73
+  title: a hyphenated label needs the DECLARED separator conversion to rest on the syllabus's words
+  base: records/hist-3190.r2.yml
+  source_patches:
+    schedule: [{find: "course_label: HIST 3190", replace: "course_label: HIST-3190"}]
+  mutations: [{op: set, target: F-label, key: value, value: HIST-3190}]
+  expect_codes: [TYPED_VALUE_NOT_CORROBORATED]
+# --- revisions ----------------------------------------------------------------------------------------------------------
+- schema_type: course_offering_interpretation_case
+  case_id: ON74
+  title: a wrong predecessor digest refuses
+  base: records/hist-3190.r2.yml
+  mutations: [{op: set, target: record, key: supersedes.record_digest, value: "0000000000000000000000000000000000000000000000000000000000000000"}]
+  expect_codes: [PREDECESSOR_DIGEST]
+- schema_type: course_offering_interpretation_case
+  case_id: ON75
+  title: a revision supersedes the revision directly before it
+  base: records/hist-3190.r2.yml
+  mutations: [{op: set, target: record, key: supersedes.revision, value: 3}]
+  expect_codes: [PREDECESSOR_IDENTITY]
+- schema_type: course_offering_interpretation_case
+  case_id: ON76
+  title: a later revision must name what it supersedes
+  base: records/hist-3190.r2.yml
+  mutations: [{op: set, target: record, key: supersedes, value: null}]
+  expect_codes: [SUPERSEDES_REQUIRED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON77
+  title: revision 1 supersedes nothing
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: record, key: supersedes, value: {record_id: coi-hist-3190-s2027-01, revision: 0, path: records/none.yml, record_digest: none}}]
+  expect_codes: [SUPERSEDES_NOT_ADMITTED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON78
+  title: a predecessor path with no record refuses
+  base: records/hist-3190.r2.yml
+  mutations: [{op: set, target: record, key: supersedes.path, value: examples/course_offering_interpretation_fixtures/records/absent.r1.yml}]
+  expect_codes: [PREDECESSOR_MISSING]
+# --- remaining shape rules ---------------------------------------------------------------------------------------------
+- schema_type: course_offering_interpretation_case
+  case_id: ON79
+  title: a decision date is an ISO date
+  base: records/hist-3190.r2.yml
+  mutations: [{op: set, target: M-version, key: decided_on, value: yesterday}]
+  expect_codes: [DECISION_DATE, ANSWERED_QUESTION_WITHOUT_DECISION]
+- schema_type: course_offering_interpretation_case
+  case_id: ON80
+  title: a decision naming a field states its value
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-pair, field: offering.instructor, statement: Print the instructor., words: Print the named instructor., decided_by: Casey Human Owner, decided_on: "2099-01-04", status: passed_by_human, classification: public_eligible}}
+  expect_codes: [DECISION_VALUE_PAIR]
+- schema_type: course_offering_interpretation_case
+  case_id: ON81
+  title: only fields that are about another entry carry about
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: F-title, key: about, value: F-label}]
+  expect_codes: [ABOUT_NOT_ADMITTED]
+- schema_type: course_offering_interpretation_case
+  case_id: ON82
+  title: an unknown entry key refuses by name
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: F-title, key: confidence, value: high}]
+  expect_codes: [UNKNOWN_KEY]
+- schema_type: course_offering_interpretation_case
+  case_id: ON83
+  title: a fact without a classification refuses
+  base: records/hist-3190.r1.yml
+  mutations: [{op: delete, target: F-title, key: classification}]
+  expect_codes: [MISSING_KEY, VALUE_TYPE]
+- schema_type: course_offering_interpretation_case
+  case_id: ON84
+  title: an entry id outside the id grammar refuses
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: F-title, key: fact_id, value: 1-title}]
+  expect_codes: [ENTRY_ID]
+- schema_type: course_offering_interpretation_case
+  case_id: ON85
+  title: a course description is quoted or decided, never read into the record
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: interpretations, entry: {interpretation_id: I-description, field: course.description, value: A seminar about memorials., basis: [F-description], mode: reading, classification: public_eligible}}
+  expect_codes: [CLASS_NOT_ADMITTED_FOR_FIELD]
+- schema_type: course_offering_interpretation_case
+  case_id: ON86
+  title: a revision is a positive integer
+  base: records/hist-3190.r1.yml
+  mutations: [{op: set, target: record, key: revision, value: two}]
+  expect_codes: [REVISION]

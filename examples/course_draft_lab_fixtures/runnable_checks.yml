@@ -1,0 +1,72 @@
+# SYNTHETIC validation-only record: the runnable examples among the candidate lab family's synthetic downloads,
+# and the results each is known to produce. It is NOT a student surface and belongs to no bundle; the Course
+# Draft kernel never executes a download, and its validator never runs these. A separate, named validation
+# action runs each check in a fresh working directory with an already-installed executable named on the
+# command line, and records the command, the tool's version, the input digests, and the comparison.
+schema_type: course_draft_lab_runnable_checks
+meaning: >
+  Usability evidence for the synthetic examples only: that the lab-led course's R/Quarto task and its
+  mathematical-writing files run as a student would run them, and that the mixed course's grid script produces
+  the result its lab page tells students to look for. Harmless and local: no network access, no package or
+  software installation, and nothing outside the fresh working directory is written by the examples.
+checks:
+  - id: RX1
+    title: the lab 1 starter script prints one summary line per condition
+    inputs:
+      - lab_led/downloads/unit-01/summarize.R
+      - lab_led/downloads/unit-01/reaction-times.csv
+    run:
+      - [rscript, --vanilla, summarize.R]
+    must_print:
+      - "noisy: n = 6, mean = 330.0 ms, sd = 6.66 ms"
+      - "quiet: n = 6, mean = 300.0 ms, sd = 7.75 ms"
+    known_result_basis: >
+      The quiet times sum to 1800 over six participants (mean 300.0) with squared deviations summing to 300, so
+      the standard deviation is the square root of 60, 7.75; the noisy times sum to 1980 (mean 330.0) with
+      squared deviations summing to 222, so the standard deviation is the square root of 44.4, 6.66.
+  - id: RX2
+    title: the lab 1 report template renders as a student would render it, with its numbers computed by code
+    inputs:
+      - lab_led/downloads/unit-01/lab01-report.qmd
+      - lab_led/downloads/unit-01/reaction-times.csv
+    run:
+      - [quarto, render, lab01-report.qmd, --to, html]
+    must_create: [lab01-report.html]
+    must_contain:
+      lab01-report.html:
+        - "noisy: n = 6, mean = 330.0 ms, sd = 6.66 ms"
+        - "quiet: n = 6, mean = 300.0 ms, sd = 7.75 ms"
+    known_result_basis: >
+      The template's second code block repeats the starter script's computation, so the rendered report carries
+      the same two lines as RX1.
+  - id: RX3
+    title: the mixed course's grid script recovers the exact posterior mean and shows the tail error shrinking
+    inputs:
+      - mixed/downloads/unit-02/grid-posterior.R
+    run:
+      - [rscript, --vanilla, grid-posterior.R]
+    must_print:
+      - "exact: posterior mean 0.3636, P(theta > 0.5) 0.0946"
+      - "grid of   11 values: posterior mean 0.3636, P(theta > 0.5) 0.0327, tail error -0.0619"
+      - "grid of  101 values: posterior mean 0.3636, P(theta > 0.5) 0.0870, tail error -0.0076"
+      - "grid of 1001 values: posterior mean 0.3636, P(theta > 0.5) 0.0938, tail error -0.0008"
+    known_result_basis: >
+      The exact posterior is Beta(8, 14), whose mean is 8/22 = 0.3636 and whose upper tail beyond one half equals
+      the probability that a Binomial(21, 0.5) count is at most 7, 0.0946. The grid values were computed
+      independently of R, from the same prior-times-likelihood rescaling, before this record was written.
+  - id: RX4
+    title: the lab 2 LaTeX template compiles with its bibliography into a one-page PDF with no undefined references
+    inputs:
+      - lab_led/downloads/unit-02/induction-proof.tex
+      - lab_led/downloads/unit-02/sources.bib
+    run:
+      - [pdflatex, --disable-installer, -interaction=nonstopmode, -halt-on-error, -no-shell-escape, induction-proof.tex]
+      - [bibtex, induction-proof]
+      - [pdflatex, --disable-installer, -interaction=nonstopmode, -halt-on-error, -no-shell-escape, induction-proof.tex]
+      - [pdflatex, --disable-installer, -interaction=nonstopmode, -halt-on-error, -no-shell-escape, induction-proof.tex]
+    must_create: [induction-proof.pdf]
+    log_must_not_contain:
+      induction-proof.log: ["undefined references", "Citation", "Rerun to get"]
+    known_result_basis: >
+      The template is complete LaTeX with placeholder proof text, two citations resolved from sources.bib, and a
+      theorem referenced by label, so the final pass leaves no undefined reference or citation.

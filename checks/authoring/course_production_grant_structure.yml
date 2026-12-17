@@ -1,0 +1,40 @@
+id: check:course_production_grant_structure
+kind: check
+version: 0.1.0
+title: Course Production grant structure (AW-2; human-issued, single-use, composition-pinned)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/course_production_grant_structure.yml
+executable: scripts/check_course_production_grant_structure.py
+contract: contract:course_production_grant
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    AW-2 was decided by Matt Hester in-session on 2026-08-04 (decision_source:
+    explicit_decision_in_session). The no-default-family rule carries the 2026-07-30
+    house_default_for_a_new_weekly_page = C_no_default ratification at the family level.
+summary: >
+  Read-only structural check of one contract:course_production_grant record: every required field present;
+  authorized_by (and decision_maker, and charter_confirmation.confirmed_by) passes the repository's single
+  human-authorship gate union, reused from AW-1 (authoring_draft_grant.non_human_author) rather than
+  re-implemented; recorded_by never equals authorized_by; charter_digest is a well-formed 64-hex canonical
+  digest; every artifact family pins all three composition slots (anatomy_profile, control_profile,
+  site_layout) at exact id AND exact version — no default family; units are enumerated and name declared
+  families only; target_root is ONE root with no traversal segment; prose_authority states
+  model_drafted_under_grant with human review reserved; visual_production declares the session_rendered /
+  verify_and_stage split; run attributes are exactly author / authoring / public / draft with single_use
+  true; the grants_no_authority block is complete with every value false; and the record carries no
+  self-reported spend claim — use lives only in the hash-chained exercise ledger. BLOCKING for the run a
+  grant would authorize, never for release. Its --self-test runs over examples/course_production_fixtures/
+  (clean -> 0; non-human authorizer, unpinned or defaulted composition, self-reported spend, and an
+  asserted authority -> rejected).
+limitations: >
+  Structure only, and never quality: it resolves no profile, verifies no charter digest against a charter
+  file, measures no staging lineage or overlap, reads no exercise ledger, and certifies no pedagogy,
+  mathematical or statistical correctness, accessibility conformance, or readiness — those live in
+  scripts/course_production_grant.py and with the humans this path reserves them for. The authorship gate
+  is policy attribution, not identity authentication.

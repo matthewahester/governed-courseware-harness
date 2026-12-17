@@ -1,0 +1,35 @@
+# v3 record — check declaration for the active Instructor Guide Program, originated under
+# mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-001. Evidence remains synthetic-only.
+id: check:instructor_guide_program_runtime_records
+kind: check
+version: 0.3.0
+title: Instructor Guide Program runtime records
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/instructor_guide_program_runtime_records.yml
+executable: scripts/check_instructor_guide_program_runtime_records.py
+contract: contract:instructor_guide_program_runtime_records
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Operating-session proposal, mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-001
+    (2026-08-28); contract:instructor_guide_program_runtime_records.
+summary: >
+  Validates the program attempt history (schema, ledger version, approval binding, seq
+  contiguity, the hash chain through the one chain primitive under this family's own seed,
+  the closed four-event vocabulary, at most one terminal per run, only the latest run
+  unsettled, terminal digest bindings), the incompleteness marker (closed keys, the exact
+  meaning literal), and the program receipt (closed keys, the program kernel version it
+  declares once for the whole family, the manifest byte binding). Its --self-test builds a
+  clean chained history in memory and refuses a focused mutation matrix (edited event,
+  reordered chain, unknown event, two terminals in one run, foreign approval id, receipt
+  with unknown key, marker with drifted meaning).
+limitations: >
+  Local single-operator evidence, not tamper-proof storage. A verified chain proves
+  append-only history; it certifies nothing about what any event describes.
+repaired_at_v01_002: >
+  Mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-002 (2026-08-29): the required started-event marker binding (marker_sha256), the recognized terminal's receipt binding, and the 0.2.0 ledger/seed movement.

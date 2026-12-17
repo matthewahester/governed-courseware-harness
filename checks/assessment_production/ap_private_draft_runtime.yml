@@ -1,0 +1,28 @@
+id: check:ap_private_draft_runtime
+kind: check
+version: 0.1.0
+title: Private key-free Assessment Production runtime package
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/assessment_production/ap_private_draft_runtime.yml
+executable: scripts/check_ap_private_draft_runtime.py
+provenance:
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only on-disk validator for the bounded AP draft executor. It checks private-root confinement,
+  package/card/draft/manifest relationships, reason-coded inventory, Markdown front matter and numbered
+  prompts, opaque reason-coded holds, and raw key/solution/rubric/scoring/point/date/secure/LMS leakage in
+  both Markdown body and front matter. It composes existing AP
+  structural/boundary checks and adds filesystem/Markdown coverage they do not provide.
+severity_model:
+  block:
+    - public/_site/render/export/LMS path or package root escape
+    - missing exact produce_private/runtime accounting metadata
+    - key, answer, solution, rubric, scoring, point, date, secure, delivery, or LMS leakage in a student draft
+    - inventory silent gap, missing card/draft member, or held answer value
+limitations: >
+  Key-free/private-boundary and accounting evidence only. It does not establish assessment correctness,
+  quality, accessibility, source legality, security sufficiency, acceptance, delivery, or release.

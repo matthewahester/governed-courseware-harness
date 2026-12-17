@@ -1,0 +1,46 @@
+# SYNTHETIC QA report — INERT, non-production. Placeholder course EXMP 200. Every required evidence family is
+# present in a SEPARATE stream; all human-reserved gates are ready_for_human_review (NOT passed). Expected 0 errors.
+schema_type: qa_report
+bad_for: []
+course: "EXMP 200 (synthetic; non-production)"
+package_under_review: {ref: "_state/release/evidence_bundle.yml", role: whole_package, status: reviewed}
+quality_gate_catalogue_status:
+  - {gate: shell_structure, status: passed_automated, owner: "check:course_shell_structure", evidence: "exit 0"}
+  - {gate: public_page_structure, status: passed_automated, owner: "check:public_page_structure", evidence: "exit 0"}
+  - {gate: week_visual_links, status: warning, owner: "check:week_visual_links", evidence: "advisory; 0 findings"}
+render_structural_evidence: {status: passed_automated, note: "structural checks clean; render is evidence, not correctness/accessibility"}
+source_provenance_status:
+  verdict: ready_for_human_review
+  license_status: recorded
+  basis: verified_license_pending
+  owner: "source:source_authority_classification"
+  note: "allowed-operations recorded; verified-license + public-use confirmation is human-reserved"
+public_private_lms_boundary_status:
+  boundary_scan: passed_automated
+  owner: "check:public_boundary_scan"
+  hits:
+    - {text: "keys, rubrics, point values, and due dates live in the LMS", classification: LMS-deferral}
+correctness_reviewer_status: {status: ready_for_human_review, basis: reviewer, note: "math/stat sign-off pending; render/lint/reproduction is not correctness"}
+pedagogy_reviewer_status: {status: ready_for_human_review, basis: reviewer, note: "pedagogical acceptance pending; verification evidence is not pedagogical acceptance"}
+accessibility_status:
+  status_ladder_rung: rendered_review_pending
+  human_review_status: ready_for_human_review
+  assistive_tech_review_status: ready_for_human_review
+  owner: "accessibility:rendered_accessibility_review"
+  note: "static lint is EVIDENCE, never conformance"
+assessment_security_status: {status: not_applicable, note: "no private/LMS assessment artifact in this review scope"}
+human_reserved_gate_status:
+  - {gate: release, status: ready_for_human_review, owner: "release:human_release_authority"}
+  - {gate: accessibility_conformance, status: ready_for_human_review, owner: "accessibility:rendered_accessibility_review"}
+  - {gate: correctness, status: ready_for_human_review, owner: correctness}
+  - {gate: source_legality, status: ready_for_human_review, owner: "source:source_authority_classification"}
+  - {gate: pedagogy, status: ready_for_human_review, owner: pedagogy}
+unresolved_issues:
+  blocking_failures: []
+  warnings: ["week_visual_links is advisory (warn-only); 0 findings"]
+  holds: []
+  deferred: ["rendered accessibility + assistive-technology review (human step)"]
+release_recommendation:
+  recommendation: blocked
+  is_release: false
+  note: "RECOMMENDATION ONLY. All human-reserved gates are ready_for_human_review; no passed_by_human decision recorded."

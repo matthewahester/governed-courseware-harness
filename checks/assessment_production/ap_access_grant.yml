@@ -1,0 +1,45 @@
+id: check:ap_access_grant
+kind: check
+version: 0.2.0
+# 0.2.0 (CURR-ASSESSMENT-DRAFT-EXISTING-SOURCE-ORIGIN-V01-002): additive. validate() — the inline
+# AP-core decision — is unchanged. A second, STRICT entry point, validate_grant_record(), judges a
+# standalone 0.2.0 grant FILE record (closed grammar, union human-authorship gate, strict dates,
+# revocation block, every intended read inside named_material, read != write through the same shared
+# core). Record cases: examples/assessment_draft_fixtures/access_grant.*.yml
+# (schema_type ap_access_grant_record_case). The self-test runs both batteries and additionally
+# re-asserts that a clean 0.1.0 inline case is still accepted, so legacy behavior cannot drift.
+# V01-004 (corrective, same 0.2.0 grammar, no field added): the file-record entry point now
+# refuses non-string textual scalars by type, a blank or case-folded-equal recorder, and a
+# revocation key without revoked true or a revoked grant without a complete revocation mapping,
+# and treats a wrongly typed reference date as a finding; direct-unit strictness cases run inside
+# the self-test beside the fixture battery. validate() is unchanged.
+title: AP access grant (explicit produce_private; read != write; content within grant)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/assessment_production/ap_access_grant.yml
+executable: scripts/check_ap_access_grant.py
+provenance:
+  v2_source: curriculum-agent-v2/runbooks/assessment/assessment_production_private.yml (explicit AP authorization) + curriculum-agent-v3 boundary-model read-not-write
+  disposition: port_with_rewrite
+reuses_shared_core: scripts/_boundary_terms.py   # surface_decision decides read != write (one core)
+summary: >
+  Read-only check of the AP private-content ACCESS model, REUSING the shared boundary core (surface_decision):
+  an AP run is explicitly authorized (produce_private); private-content READ is permitted ONLY under a named
+  access grant and is NEVER inferred from a general WRITE authorization (read != write); the grant names
+  material + a substantive purpose; AP content stays within the named material; and neither STATE nor a write
+  authorization can synthesize the grant. It inspects no real private content.
+severity_model:
+  block:                                # ERROR — gates the run
+    - AP attempted without an explicit produce_private authorization
+    - private-content access inferred from write authorization (no read grant) — read != write
+    - a grant naming no material or carrying a missing/weak purpose
+    - AP content outside the named grant material
+    - state attempting to authorize AP or private access
+    - (file-record entry point) an unknown field, a non-human grantor, a recorder equal to the grantor (compared after trimming and case-folding) or blank after trimming, a malformed or future granted_on, a decision_source other than explicit_decision_in_session, any revocation key (null included) without revoked true, revoked true with a missing, null, non-mapping, incomplete, or unknown-field revocation block, a non-human revoker, an intended read outside named_material, or ANY textual scalar (grant_id, root identity, fingerprint, purpose, scope, read_permission, granted_by, boundary_statement, granted_on, decision_source, recorded_by, revocation members) that is not an actual string — a list, mapping, number, boolean, or YAML-typed date is refused by type, never str()-converted; a wrongly typed reference date is likewise a finding, never a comparison traceback
+  never_automated:
+    - granting/revoking access, the AP authorization, assessment security, release
+limitations: >
+  Authorization-substrate evidence, not authority. It scopes a read; it grants nothing and produces nothing. It
+  reuses the shared boundary core (read != write) so the access model cannot drift from the boundary model.

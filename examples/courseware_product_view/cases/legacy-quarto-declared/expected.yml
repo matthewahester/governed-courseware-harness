@@ -1,0 +1,67 @@
+case_id: legacy-quarto-declared
+contract: "contract:courseware_product_view"
+units: []
+products:
+  - key: declared/notes/week-01.qmd
+    family: declared_page
+    title: "Week 1: Data and evidence"
+    title_source: declaration
+    location: course
+    binding:
+      kind: kernel-recorded
+      course_title_agreement: not-applicable
+    unit_id: null
+    sequence: 1
+    availability: declared
+    knowledge_source: quarto-declaration
+    metadata_verification: parsed
+    preferred_representation: source-page
+    representations:
+      - key: source-page
+        kind: source-page
+        media_type: text/x-quarto
+        relpath: notes/week-01.qmd
+        state: present
+        verification: stat-observed
+    issue_codes: []
+  - key: declared/notes/week-02.qmd
+    family: declared_page
+    title: "Week 2: Study design"
+    title_source: declaration
+    location: course
+    binding:
+      kind: kernel-recorded
+      course_title_agreement: not-applicable
+    unit_id: null
+    sequence: 2
+    availability: declared
+    knowledge_source: quarto-declaration
+    metadata_verification: parsed
+    preferred_representation: source-page
+    representations:
+      - key: source-page
+        kind: source-page
+        media_type: text/x-quarto
+        relpath: notes/week-02.qmd
+        state: present
+        verification: stat-observed
+    issue_codes: []
+locations:
+  - id: course
+    kind: course-root
+    recognized_as: quarto
+    status: read
+    product_count: 2
+issues:
+  - code: location.production-metadata-unsupported
+    scope: location
+    relevance: scope
+    severity: information
+    products: []
+    location: course
+counts:
+  products: 2
+  by_availability:
+    declared: 2
+scope:
+  complete: true

@@ -1,0 +1,10 @@
+# SYNTHETIC bad fixture — INERT. A delivery_preparation grant fabricated by automation (not human-granted). Expected: BLOCK.
+schema_type: ap_operation_grant_case
+bad_for: [ap_operation_grant]
+expect_error_contains: "FABRICATED"
+run:
+  authorization: produce_private
+  state_claim: {}
+operations: [delivery_preparation]
+grants:
+  - {grant_id: g1, operation: delivery_preparation, named_target: "_state/delivery/w6", authorization: produce_private, granted_by: "automation"}

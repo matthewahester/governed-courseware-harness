@@ -1,0 +1,19 @@
+# SYNTHETIC BAD shell — structurally valid but carrying PRIVATE/LMS graded content in a public field. MUST be
+# rejected by the boundary scan (a public shell is structure only; keys/points/due dates are LMS/private).
+schema_type: course_site_shell
+fixture_kind: bad
+bad_for: [public_boundary_scan]
+course: "EXMP 203"
+quarto_project_config:
+  project_type: website
+  navbar: {sections: [Home, Notes]}
+  sidebar: {style: floating, sections: [Notes]}
+  theme: cosmo
+house_style_stylesheet: styles.css
+landing_page: index.qmd
+section_directories: [notes]
+content_spine_pages: [notes/index.qmd]
+navigation_structure: present
+render_allow_list: [index.qmd, notes]
+site_role_declared: public_shell
+stray_content: "Homework 3 answer key: item 1 solution is 42; due date 2026-09-01; 25 points each."

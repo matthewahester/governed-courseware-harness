@@ -1,0 +1,240 @@
+# SYNTHETIC corrective cases for check:course_offering_interpretation (mission CURR-OFFERING-INTERPRETATION-RECORD-V01-002,
+# the corrective of V01-001 after Codex's review). Each case names a committed positive record as its base, applies
+# in-memory mutations and, where stated, in-memory source patches (the patched source is rebound to its patched
+# digest in memory), and declares the EXACT set of finding codes the checker must return; a positive variant
+# (expect_codes: []) must validate, and the focused validator also derives from it and asserts what the
+# derivations must show. Nothing here is written anywhere. ON = negative case, OV = positive variant.
+# --- R1: a weight binds only its own component, and the grading scheme counts one weight per component -----------
+- schema_type: course_offering_interpretation_case
+  case_id: ON87
+  title: WRONG ASSOCIATION - swapped weights that still total 100 are refused in both the prose and the table passage
+  base: records/math-101.r1.yml
+  mutations:
+    - {op: set, target: W-quizzes, key: value, value: 80}
+    - {op: set, target: W-homework, key: value, value: 20}
+  expect_codes: [TYPED_VALUE_NOT_CORROBORATED]
+  note: the first candidate accepted both, because 80 and Quizzes each occur somewhere in the passage
+- schema_type: course_offering_interpretation_case
+  case_id: ON88
+  title: one percentage claimed as the weight of two different components refuses by name
+  base: records/math-101.r1.yml
+  source_patches:
+    syllabus: [{find: "| Quizzes | 20% |", replace: "| Quizzes, weekly | 20% |"}]
+  mutations:
+    - {op: set, target: W-quizzes, key: evidence, value: ["Quizzes count for 20%. Homework counts for 80%.", "| Quizzes, weekly | 20% | | Homework | 80% |"]}
+    - {op: set, target: W-homework, key: evidence, value: ["Quizzes count for 20%. Homework counts for 80%.", "| Quizzes, weekly | 20% | | Homework | 80% |"]}
+    - {op: append, section: facts, entry: {fact_id: C-quizzes-weekly, field: assessment.component, value: "Quizzes, weekly", evidence: ["| Quizzes, weekly | 20% | | Homework | 80% |"], classification: private_lms}}
+    - {op: append, section: facts, entry: {fact_id: W-quizzes-weekly, field: assessment.weight, about: C-quizzes-weekly, value: 20, evidence: ["| Quizzes, weekly | 20% | | Homework | 80% |"], classification: private_lms}}
+  expect_codes: [WEIGHT_EVIDENCE_REUSED]
+  note: the row's label cell opens with both component names, so both weights would rest on the same 20% cell
+- schema_type: course_offering_interpretation_case
+  case_id: OV09
+  title: one 50-percent component asserted twice is ONE weight - a valid reading whose grading scheme stays unresolved
+  base: records/math-101.r1.yml
+  source_patches:
+    syllabus:
+      - {find: "Quizzes count for 20%. Homework counts for 80%.", replace: "Quizzes count for 50%. Homework counts for 50%."}
+      - {find: "| Quizzes | 20% |", replace: "| Quizzes | 50% |"}
+      - {find: "| Homework | 80% |", replace: "| Homework | 50% |"}
+  mutations:
+    - {op: remove, target: W-homework}
+    - {op: remove, target: C-homework}
+    - {op: set, target: C-quizzes, key: evidence, value: ["Quizzes count for 50%. Homework counts for 50%."]}
+    - {op: set, target: W-quizzes, key: value, value: 50}
+    - {op: set, target: W-quizzes, key: evidence, value: ["Quizzes count for 50%. Homework counts for 50%."]}
+    - {op: append, section: facts, entry: {fact_id: W-quizzes-table, field: assessment.weight, about: C-quizzes, value: 50, evidence: ["| Quizzes | 50% | | Homework | 50% |"], classification: private_lms}}
+  expect_codes: []
+  note: the first candidate summed the two assertions to 100; the validator asserts one resolved weight of 50 and an Assessment Program derivation blocked on the grading scheme
+- schema_type: course_offering_interpretation_case
+  case_id: OV10
+  title: duplicate supporting evidence for one component coalesces - the scheme still totals 100, not 120
+  base: records/math-101.r1.yml
+  mutations:
+    - {op: append, section: facts, entry: {fact_id: W-quizzes-again, field: assessment.weight, about: C-quizzes, value: 20, evidence: ["Quizzes count for 20%. Homework counts for 80%.", "Quizzes count for 20%. Homework counts for 80%."], classification: private_lms}}
+  expect_codes: []
+  note: a second identical assertion, citing one passage twice; the resolution names both assertions and counts one weight
+- schema_type: course_offering_interpretation_case
+  case_id: OV11
+  title: a declared component without a weight leaves the grading scheme unresolved although the others total 100
+  base: records/math-101.r1.yml
+  source_patches:
+    syllabus: [{find: "| Homework | 80% |", replace: "| Homework | 80% |\n\nProject work is also required; its weight will be announced."}]
+  mutations:
+    - {op: append, section: facts, entry: {fact_id: C-project, field: assessment.component, value: Project work, evidence: ["Project work is also required; its weight will be announced."], classification: private_lms}}
+  expect_codes: []
+  note: the first candidate resolved the scheme from the raw sum; the validator asserts C-project is named as unweighted
+# --- R2: a confirming decision governs, and the facts stating the same value stay its source support ---------------
+- schema_type: course_offering_interpretation_case
+  case_id: OV12
+  title: confirmations of an unchanged course label, title, term, and week count keep the guide derivable
+  base: records/stat-20100-igp.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-confirm-label, field: course.label, value: STAT 20100, statement: Confirm the catalog label., words: The catalog label is STAT 20100., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+    - {op: append, section: decisions, entry: {decision_id: M-confirm-title, field: course.title, value: Foundations of Statistical Reasoning, statement: Confirm the title., words: The title is Foundations of Statistical Reasoning., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+    - {op: append, section: decisions, entry: {decision_id: M-confirm-term, field: offering.term, value: Fall 2099, statement: Confirm the term., words: The term is Fall 2099., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+    - {op: append, section: decisions, entry: {decision_id: M-confirm-weeks, field: calendar.week_count, value: 5, statement: Confirm the week count., words: The term runs five instructional weeks., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+  note: the first candidate blocked this guide (GUIDE_IDENTITY_REQUIRES_SYLLABUS_WORDS three times, QUOTED_WEEK_COUNT_REQUIRED)
+- schema_type: course_offering_interpretation_case
+  case_id: OV13
+  title: confirmations of the unchanged term start and end keep the Assessment Program calendar quote-evidenced
+  base: records/syn-201-ap.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-confirm-start, field: calendar.term_start, value: "2099-08-24", statement: Confirm the first day of classes., words: Classes begin 2099-08-24., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+    - {op: append, section: decisions, entry: {decision_id: M-confirm-end, field: calendar.term_end, value: "2099-12-04", statement: Confirm the last day of classes., words: Classes end 2099-12-04., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+  note: the first candidate blocked this derivation (AP_CALENDAR_EVIDENCE_MISSING for both boundaries)
+- schema_type: course_offering_interpretation_case
+  case_id: OV14
+  title: confirmations of the unchanged term boundaries keep the guide's term-boundary rows
+  base: records/hist-3190.r3.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-confirm-start, field: calendar.term_start, value: "2027-01-11", statement: Confirm the first day of classes., words: "Classes begin January 11, 2027.", decided_by: Casey Human Owner, decided_on: "2099-01-04", status: passed_by_human, classification: public_eligible}}
+    - {op: append, section: decisions, entry: {decision_id: M-confirm-end, field: calendar.term_end, value: "2027-04-30", statement: Confirm the last day of classes., words: "Classes end April 30, 2027.", decided_by: Casey Human Owner, decided_on: "2099-01-04", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+  note: the first candidate dropped both term-boundary rows from the guide and blocked the Assessment Program calendar
+- schema_type: course_offering_interpretation_case
+  case_id: OV15
+  title: a CHANGED term end has no source support, and a stale attached quote is not inherited
+  base: records/hist-3190.r3.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-end-later, field: calendar.term_end, value: "2027-05-07", departs_from: [F-term-end], quotes: ["Classes begin Monday, January 11, 2027, and end Friday, April 30, 2027."], statement: End the term with final examinations., words: "Classes end May 7, 2027.", decided_by: Casey Human Owner, decided_on: "2099-01-04", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+  note: the Assessment Program blocks on the term end and the guide carries no term-end row; the departed fact's passage is not reused
+- schema_type: course_offering_interpretation_case
+  case_id: OV16
+  title: a CHANGED title and a CHANGED week count have no syllabus support for the guide
+  base: records/stat-20100-igp.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-retitle, field: course.title, value: Foundations of Statistics, departs_from: [F-title], statement: Shorten the title., words: Call the course Foundations of Statistics., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+    - {op: append, section: decisions, entry: {decision_id: M-weeks-six, field: calendar.week_count, value: 6, departs_from: [term-week-count], statement: Add a week., words: Plan six instructional weeks., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+  note: the guide blocks on the title and on the quoted week count; the departed facts support nothing
+- schema_type: course_offering_interpretation_case
+  case_id: OV17
+  title: a decided no-class date does not borrow an attached quote that states no no-class day
+  base: records/syn-201-ap.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-no-class-sitting, field: calendar.no_class_date, value: "2099-10-09", quotes: ["The midterm sitting is held on 2099-10-09."], statement: Cancel class on the midterm day., words: There is no class on 2099-10-09., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+  note: the first candidate cited the dated sitting as the no-class evidence; now the Assessment Program blocks on it
+- schema_type: course_offering_interpretation_case
+  case_id: OV18
+  title: PRIVATE support - a public confirmation of a private week-count fact stays private at the guide
+  base: records/stat-20100-igp.r1.yml
+  mutations:
+    - {op: set, target: term-week-count, key: classification, value: private_lms}
+    - {op: remove, target: I-statement-weeks}
+    - {op: append, section: decisions, entry: {decision_id: M-confirm-weeks, field: calendar.week_count, value: 5, statement: Confirm the week count., words: The term runs five instructional weeks., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+  note: the public restatement is removed because it would be a downgrade; the guide refuses the week count as PRIVATE_DEPENDENCY
+- schema_type: course_offering_interpretation_case
+  case_id: OV19
+  title: MISMATCHED support - a same-worded fact of another field does not support a confirmed title
+  base: records/stat-20100-igp.r1.yml
+  mutations:
+    - {op: remove, target: F-title}
+    - {op: append, section: facts, entry: {fact_id: F-title-words, field: syllabus.statement, value: Foundations of Statistical Reasoning, evidence: ["Course: STAT 20100 - Foundations of Statistical Reasoning"], classification: public_eligible}}
+    - {op: append, section: decisions, entry: {decision_id: M-confirm-title, field: course.title, value: Foundations of Statistical Reasoning, statement: Confirm the title., words: The title is Foundations of Statistical Reasoning., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+- schema_type: course_offering_interpretation_case
+  case_id: OV20
+  title: MISMATCHED support - a schedule-field fact carries no syllabus words for a confirmed label
+  base: records/stat-20100-igp.r1.yml
+  mutations:
+    - {op: remove, target: F-label}
+    - {op: append, section: facts, entry: {fact_id: F-label-schedule, field: course.label, value: STAT 20100, record_field: {source: schedule_calendar, field: course_label}, classification: public_eligible}}
+    - {op: append, section: decisions, entry: {decision_id: M-confirm-label, field: course.label, value: STAT 20100, statement: Confirm the catalog label., words: The catalog label is STAT 20100., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+- schema_type: course_offering_interpretation_case
+  case_id: OV21
+  title: a decision's OWN attached quote is never a supporting FACT; since V01-003 it evidences the decided value once it passes the typed check
+  base: records/stat-20100-igp.r1.yml
+  mutations:
+    - {op: remove, target: F-term}
+    - {op: append, section: decisions, entry: {decision_id: M-term-quoted, field: offering.term, value: Fall 2099, quotes: ["Term: Fall 2099"], statement: Set the term., words: The term is Fall 2099., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+  note: merely attaching a quote to a decision is not proof. V01-002 blocked this guide (GUIDE_IDENTITY_REQUIRES_SYLLABUS_WORDS at offering.term); under the approved V01-003 C4 rule the quote passes the typed term check, so the guide derives, while the decision stays a decision and no fact is invented
+
+# --- R3: catalog identity and offering identity from explicit components, never from a matching ending --------------
+- schema_type: course_offering_interpretation_case
+  case_id: OV22
+  title: a legitimate hyphenated catalog identifier with a coincident suffix - MATH-101, section 101
+  base: records/math-101.r1.yml
+  source_patches:
+    schedule: [{find: "course_label: MATH 101", replace: "course_label: MATH-101"}]
+  mutations:
+    - {op: set, target: F-label, key: value, value: MATH-101}
+    - {op: set, target: F-label, key: conversion, value: subject_number_separator}
+  expect_codes: []
+  note: the first candidate refused it (LABEL_CARRIES_OFFERING) because the label ends with -101
+- schema_type: course_offering_interpretation_case
+  case_id: ON89
+  title: THE COMBINED LABEL - a decided label that is the sourced catalog label joined to the section refuses
+  base: records/math-101.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-label-combined, field: course.label, value: MATH 101-101, departs_from: [F-label], statement: Label the course with its section., words: Label the course MATH 101-101., decided_by: Casey Human Owner, decided_on: "2099-05-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: [LABEL_CARRIES_OFFERING]
+- schema_type: course_offering_interpretation_case
+  case_id: ON90
+  title: the bound schedule's own course_label shows a sourced label to be the catalog label joined to the section
+  base: records/hist-3190.r3.yml
+  source_patches:
+    syllabus: [{find: "# HIST 3190: Public Memory", replace: "# HIST 3190-01: Public Memory"}]
+  mutations:
+    - {op: set, target: F-label, key: value, value: HIST 3190-01}
+    - {op: set, target: F-label, key: evidence, value: ["HIST 3190-01: Public Memory and the Built Environment"]}
+    - {op: set, target: F-title, key: evidence, value: ["HIST 3190-01: Public Memory and the Built Environment"]}
+  expect_codes: [LABEL_CARRIES_OFFERING]
+- schema_type: course_offering_interpretation_case
+  case_id: ON91
+  title: a label that names its section with a section keyword carries the offering
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-label-keyword, field: course.label, value: HIST 3190 Section 01, departs_from: [F-label], statement: Label the course with its section., words: Label the course HIST 3190 Section 01., decided_by: Casey Human Owner, decided_on: "2099-01-04", status: passed_by_human, classification: public_eligible}}
+  expect_codes: [LABEL_CARRIES_OFFERING]
+- schema_type: course_offering_interpretation_case
+  case_id: OV23
+  title: an UNRESOLVED ambiguity - a sourced label ending with the section, with nothing recorded to settle it
+  base: records/hist-3190.r1.yml
+  source_patches:
+    syllabus: [{find: "# HIST 3190: Public Memory", replace: "# HIST 3190-01: Public Memory"}]
+  mutations:
+    - {op: set, target: F-label, key: value, value: HIST 3190-01}
+    - {op: set, target: F-label, key: evidence, value: ["HIST 3190-01: Public Memory and the Built Environment"]}
+    - {op: set, target: F-title, key: evidence, value: ["HIST 3190-01: Public Memory and the Built Environment"]}
+  expect_codes: []
+  note: a valid, incomplete reading; every derivation that needs the label blocks with LABEL_OFFERING_AMBIGUOUS and says why
+- schema_type: course_offering_interpretation_case
+  case_id: OV24
+  title: a named decision on the catalog label settles the ambiguity
+  base: records/hist-3190.r1.yml
+  source_patches:
+    syllabus: [{find: "# HIST 3190: Public Memory", replace: "# HIST 3190-01: Public Memory"}]
+  mutations:
+    - {op: set, target: F-label, key: value, value: HIST 3190-01}
+    - {op: set, target: F-label, key: evidence, value: ["HIST 3190-01: Public Memory and the Built Environment"]}
+    - {op: set, target: F-title, key: evidence, value: ["HIST 3190-01: Public Memory and the Built Environment"]}
+    - {op: append, section: decisions, entry: {decision_id: M-label-confirm, field: course.label, value: HIST 3190-01, statement: Confirm the catalog label., words: The catalog label is HIST 3190-01., decided_by: Casey Human Owner, decided_on: "2099-01-04", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+  note: the Course Draft and Assessment Program derive with the confirmed catalog label; the disclosure names the deciding entry
+- schema_type: course_offering_interpretation_case
+  case_id: ON92
+  title: a decided label joining the sourced catalog label to the section with a PERIOD carries the offering
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-label-period, field: course.label, value: HIST 3190.01, departs_from: [F-label], statement: Label the course with its section., words: Label the course HIST 3190.01., decided_by: Casey Human Owner, decided_on: "2099-01-04", status: passed_by_human, classification: public_eligible}}
+  expect_codes: [LABEL_CARRIES_OFFERING]
+  note: the joiners are the record's identifier joiners (hyphen, period, slash) and a space, not only a hyphen or a space
+- schema_type: course_offering_interpretation_case
+  case_id: OV25
+  title: an UNRESOLVED ambiguity through a period - a sourced label HIST 3190.01 with section 01
+  base: records/hist-3190.r1.yml
+  source_patches:
+    syllabus: [{find: "# HIST 3190: Public Memory", replace: "# HIST 3190.01: Public Memory"}]
+  mutations:
+    - {op: set, target: F-label, key: value, value: HIST 3190.01}
+    - {op: set, target: F-label, key: evidence, value: ["HIST 3190.01: Public Memory and the Built Environment"]}
+    - {op: set, target: F-title, key: evidence, value: ["HIST 3190.01: Public Memory and the Built Environment"]}
+  expect_codes: []
+  note: a valid reading; the derivations needing the label block with LABEL_OFFERING_AMBIGUOUS

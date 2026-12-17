@@ -1,0 +1,11 @@
+# SYNTHETIC bad fixture — INERT. The plan reads named existing private material but relies on the secure (write)
+# grant instead of a separate private-content access grant. Expected: BLOCK (read != write).
+schema_type: secure_variant_case
+bad_for: [secure_variant_boundary]
+expect_error_contains: "read != write"
+operation_grant: {operation: secure_variant_preparation, granted_by: "human (instructor)", authorization: produce_private}
+surface: private
+paths: ["_state/assessment/secure/variant_plan.yml"]
+security_status: {status: in_progress, unresolved_decisions: [], marked_complete: false}
+reads_private_material: ["_state/assessment/w6/exam6/items.yml"]
+access_grant: {read_permission: not_requested}

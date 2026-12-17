@@ -1,0 +1,19 @@
+# SYNTHETIC clean fixture — INERT. A private secure-variant plan under a named security-sensitive grant, off
+# every public surface, with an unresolved security decision honestly HELD (not marked complete). Expected 0 errors.
+schema_type: secure_variant_case
+bad_for: []
+operation_grant: {operation: secure_variant_preparation, granted_by: "human (instructor)", authorization: produce_private, security_sensitive: true}
+surface: private
+paths: ["_state/assessment/secure/variant_plan.yml"]
+base_assessment_ref: "_state/assessment/w6/exam6"
+variant_lineage:
+  - {variant_id: v1, derives_from: [i1, i2, i3]}
+  - {variant_id: v2, derives_from: [i1, i2, i4]}
+security_status:
+  status: in_progress
+  unresolved_decisions: ["whether the v2 item i4 substitution preserves difficulty"]
+  marked_complete: false
+holds:
+  - {hold_id: h1, reason_code: awaiting_security_review, note: "a second reviewer is pending"}
+reads_private_material: []
+access_grant: {read_permission: not_requested}

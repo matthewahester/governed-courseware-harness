@@ -1,0 +1,234 @@
+id: check:v3_courseware_gateway
+kind: check
+version: 0.2.0
+title: Courseware Context Gateway — read-only transport, recognition, classification, and refusal proof (active; protocol v0.1)
+check_type: behavioral
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/integration/courseware_gateway.yml
+executable: scripts/validate_v3_courseware_gateway.py
+contract: contract:courseware_gateway
+lifecycle: active
+status: active
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Governed Courseware Studio M1.1 tranche A (mission GCS-M1.1A-V3-READ-GATEWAY-001, 2026-08-30).
+    The gateway candidate needed an executable owner of its own, because none of the existing
+    checkers governs a protocol surface: the Course Draft checkers govern records, the boundary
+    checks govern surfaces, and neither can say whether a transport wrote a byte or leaked a path.
+summary: >
+  The focused synthetic proof of the read-only Courseware Context Gateway, driven end to end through
+  the real one-request-per-process transport against a marked synthetic Course Draft carrier
+  materialized in an isolated temporary world outside this repository.
+
+  POSITIVE: capabilities returns static provider information with no root and declares the narrow
+  scope, the ceilings, and the no-write/no-network/no-subprocess/no-model guarantees; a recognized
+  minimal Course Draft carrier inspects cleanly; the inventory is EXACTLY the receipt's plan-bound
+  pages and never a compiler-owned shell file; artifact identity and course snapshot identity are
+  deterministic and a repeated inspection is byte-identical in normalized output; one explicitly
+  selected plan-bound Markdown artifact delivers bytes whose digest equals the file's; the citation
+  index carries stable heading slugs and correct inclusive line ranges and does not read a `#`
+  comment inside a fenced code block as a heading; a byte-bounded delivery truncates on a line
+  boundary with an explicit omission and an unchanged full-content digest.
+
+  NEGATIVE (each asserted by REFUSAL CODE, not merely by exit status): a foreign protocol, an unknown
+  operation, an unknown top-level or parameter key, an unknown enum value, a missing field, a limit
+  above ceiling, a non-positive or expired deadline, a non-JSON body, a JSON array, an oversized
+  request, and any command-line argument; a caller-supplied `path` / `artifactPath` / `uri`, an
+  unissued artifact id, and a path smuggled into the artifactId field; a relative root, a non-file
+  URI, a percent-encoded separator, a non-existent root, and a root that is itself a symlink or
+  junction; an unrecognized carrier (which never degrades to a directory listing), an unsettled
+  lifecycle, a foreign kernel version or schema, an unparseable record, a YAML alias, a duplicate
+  mapping key, records that disagree on the course, an approval asserting publication authority, a
+  moved draft, a missing or unrecognized source posture; a duplicated staged destination and
+  traversing / absolute / drive-qualified / UNC / private-state destinations; plan-binding drift,
+  snapshot drift, and digest drift; invalid UTF-8, oversized, and empty content; answer-key, rubric,
+  secure-exam, exam, LMS, student-roster, instructor-guide, and non-text carriers; a symlink-backed
+  staged page; embedded directive text that attempts to select an operation and authorize a cloud
+  route; stdout contamination; and absolute-path or course-prose leakage into any message.
+
+  NO-WRITE AND NO-DISCOVERY, PROVED FOUR WAYS: statically over the engine's own source (one binary
+  read call site; no mutation, subprocess, socket, environment, dynamic-execution, or
+  directory-enumeration construct) with the detector itself proved non-vacuous, plus an AST walk of
+  the TRANSITIVE import closure showing it reaches only the shared boundary core, the control model,
+  the standard library, and PyYAML; at the interpreter, by driving a subprocess that installs the
+  gateway's audit guard and showing a write, a directory creation, a socket, and a subprocess each
+  refuse while a read still succeeds; by RECORDED ACCESS — unlisted, private-looking sentinel files
+  are planted in the synthetic carrier and all three operations are driven under a recording audit
+  hook, proving no sentinel was opened, no sentinel byte or filename reached a response, NO
+  directory-enumeration event was raised at all, and every file opened inside the carrier is either a
+  governance record or a receipt-listed artifact; and dynamically, by hashing the fixture tree, the
+  candidate's own gateway paths, and the synthetic carrier before and after every operation and
+  proving byte identity.
+
+  R2 ADDITIONS. COMPLETE PATH AND ROOT IDENTITY: every C0 control including TAB, LF, and CR, DEL,
+  and each Windows-invalid filename character < > : " | ? * refuses a staged destination and is never
+  echoed; NTFS alternate-data-stream syntax refuses before any join or syscall; exact duplicates and
+  case-only aliases both refuse under a portable NFC-casefolded identity key; and UNC (both separator
+  forms), extended-length, device-namespace, drive-relative, separator-rooted-without-a-drive, and
+  reserved-device roots each refuse with ZERO recorded filesystem access.
+
+  WHOLE-RECEIPT VALIDATION: pass one validates EVERY staged row before any display limit and before
+  any file is opened - non-mapping rows, non-slug and compiler-reserved unit ids, mapping and list
+  values where a title belongs, empty, oversized, and multi-line titles, malformed and uppercase
+  digests, and destinations outside the closed notes/<unit_id>.qmd route each refuse. The load-bearing
+  case: a malformed row BEYOND maxInventoryItems still refuses, and refuses identically with no limit
+  set. A recorded access probe proves a receipt naming a non-public page refuses without that file
+  ever being opened.
+
+  SNAPSHOT BASIS: the course snapshot moves when a source access posture changes, when a licence
+  posture changes, when response-visible safe metadata changes, when an expected receipt digest
+  changes, when an observed artifact digest changes, and when a row BEYOND the display limit changes
+  while the shown inventory is identical. A repeated unchanged inspection stays byte-identical, and
+  prepare_context refuses snapshot drift before any delivery.
+
+  RESPONSE PROJECTION: mappings, lists, absolute paths, control characters, oversized prose, and
+  out-of-vocabulary values are planted in every projected field family; each projects as unknown, no
+  record body or absolute path reaches a response, and no projected field ever carries a structured
+  value. The v0.1 slice is proved to carry no authored course prose and no approval, operator, or
+  recorder identity, while bounded bibliographic attribution IS returned as source-use evidence.
+
+  SOURCE-USE AND ROUTES: the restated source-id slug grammar is proved equal to the plan checker's
+  constant; the v0.1 CLEAN posture opens local and department to human-review while cloud stays
+  denied; and open_unverified access, local_only access, a declared licence, an unverified licence, a
+  binding-drift warning, and a posture declaring no sources each close local and department to deny.
+  URLs carrying userinfo, a password, no host, a space, a control character, or a malformed host each
+  refuse.
+
+  POSITIVE FIXTURE: every staged row of the positive carrier is proved against the CURRENT bundle
+  checker's own slug, reserved-id, display-text, digest, uniqueness, and closed-destination rules, and
+  the restated staged-page grammar is proved equal to that checker's constants. The synthetic
+  instructor page exists in the carrier but is named by no receipt row.
+
+  R3 ADDITIONS. THE TYPED SUCCESS BOUNDARY: a mapping, list, absolute path, control character, or
+  oversized value in course_id projects as unknown and is proved to reach neither inspect_course nor
+  a prepare_context context item, using the artifact id and snapshot the inspection itself issued; and
+  the raw record field is proved by static assertion to be read in exactly ONE place. WRONG-SCHEMA
+  NO-ECHO: a schema declaration carrying a nested record body, an absolute path, control characters,
+  oversized prose, or a list refuses typed while none of those values reaches stdout, stderr, or the
+  refusal evidence. CORRESPONDENCE: a twelve-case differential matrix is compared against the owner
+  helpers in scripts/_course_draft.py, covering exact match, default port, trailing slash, fragments,
+  equal and unequal queries, a descendant path, an inner dot segment, /a/b/../outside escaping the
+  approved subtree, userinfo, and differing scheme and host - and a false correspondence is proved to
+  raise external_link_without_declared_source and close every route. CEILINGS, PROVED ON BOTH SIDES OF
+  EACH EXACT BOUNDARY: every auxiliary ceiling is INCLUSIVE, so an AT-limit record SUCCEEDS and only
+  an OVER-limit one refuses - 128 declared sources project completely and 129 refuse; a valid HTTPS
+  source URL of exactly 2,048 characters projects and one of exactly 2,049 refuses; 1,024 citation
+  headings index completely and 1,025 refuse. Nothing is ever silently truncated. A
+  900-duplicate-heading page completes with unique monotonically suffixed slugs, and the absence of
+  a per-duplicate restart is established DETERMINISTICALLY rather than by timing: an instrumented
+  set counts every membership and add operation the slug assigner performs over 200, 400, and 900
+  repeated assignments, and each count is bounded by the documented linear function f(N) = 3N, which
+  the restart-at-1 shape (about N-squared/2 operations) cannot satisfy. A wall-clock check is
+  retained only as a generous liveness ceiling - a hang guard, not scaling evidence. An ordinary
+  page keeps exact content and digest behaviour. ROOT IDENTITY: two PUBLIC-CONTENT-IDENTICAL
+  carriers at separate roots still yield different rootRef, artifactId, and courseSnapshotId, and
+  an id issued against one refuses against the other. The identity of the two carriers is measured
+  rather than asserted, and it is stated as what it is: the two hold the same relative paths; every
+  PUBLIC file is byte-identical; the only files that differ at all are the three private governed
+  records, which necessarily embed their own carrier root; each of those is proved to differ by
+  that embedded root and by nothing else; the complete public inspection evidence agrees, including
+  the whole projected inventory and the full manifest row count; and every selectable artifact is
+  delivered from BOTH roots and proved identical in bytes, digest, media type, and citation index.
+  The two carriers are therefore NOT byte-identical trees, and the earlier record's claim that they
+  were is withdrawn. EMPTY POSTURE: an empty open_sources list
+  raises the closed no_declared_sources warning, keeps all three routes denied, and is bound into the
+  snapshot.
+
+  R4 ADDITIONS. ADVERTISED MEDIA AGREE: one focused static case requires the runtime constant, the
+  artifact extension map, this check's contract, the model document, and the live capabilities
+  response to agree on the EXACT media list - text/markdown alone, reachable only through .qmd. The
+  case fails if text/plain, any other text/* medium, or a bare .md extension returns to an ACTIVE
+  claim in the contract or the model, so a capability no carrier can exercise cannot be
+  re-advertised without this check failing. A line may carry a retired medium only as history, and
+  only when it says so on the same line with the literal marker RETIRED-MEDIUM.
+
+  AUTHORITY PROJECTION: the restated authority constants are proved EQUAL to the owning checkers'
+  own constants, so the projection cannot drift; capabilities is proved to publish the closed
+  projection, to disclaim full Course Draft validation, to name the three authoritative validators it
+  does NOT run, and to state the policy-attribution ceiling. Negative cases cover an omitted denial
+  key, a true authority claim, a claim smuggled into the denial block, wider and narrower covers, a
+  changed approval question, an unrecognized decision source, a revoked approval, malformed digest and
+  summary bindings, a summary scoped to another plan, an unsafe approval id, missing and partial
+  receipt authority bindings, and incomplete ceilings in both plan and receipt.
+
+  SOURCE-USE: the current Course Draft source grammar is enforced — zero-cost commitment, course-site
+  primacy, every required source field, the access-status and licence-status vocabularies, an HTTPS
+  address for an open source, and a verification date for a verified licence — each with its own
+  refusal case; and an unverified licence is proved to stay visible AND to close local, department,
+  and cloud routes together.
+
+  STRICT JSON AND ROOT LOCALITY: duplicate object keys at top level and nested, NaN, Infinity,
+  -Infinity, a second JSON value, trailing content, and bare string/number/null top levels each
+  refuse; UNC (both separator forms), extended-length, device-namespace, drive-relative, and
+  reserved-device roots each refuse with ZERO recorded filesystem access; and a refusal is proved to
+  echo requestId and operation when safely recoverable and to echo neither when not.
+
+  PORTABILITY: the same carrier is materialized once with LF pages and once with CRLF pages, and both
+  deliver their own bytes exactly and index identically — the failure mode V01-019A recorded, asserted
+  here rather than assumed, because `.gitattributes` deliberately pins no line ending for fixtures
+  whose raw digest no committed record carries.
+
+  The synthetic carrier is additionally asserted against ALL THREE authoritative Course Draft
+  structural validators — check:course_draft_plan_structure, check:course_draft_approval_structure,
+  and check:course_draft_runtime_records — so the positive fixture is a genuine plan, approval, and
+  receipt SHAPE rather than an approximation of one.
+# Every repository path the focused validator reads, imports, or drives. These are PROOF INPUTS, not
+# merely fixtures: a change in any one of them can change this check's verdict, and the earlier
+# claim that the fixtures, the engine, and the transport were the only inputs was not accurate.
+inputs:
+  - examples/courseware_gateway/            # marked synthetic fixtures; the only course-shaped input
+  - scripts/_courseware_gateway.py          # the engine: read as source, and imported for constants
+  - scripts/courseware_gateway.py           # the transport: read as source, and driven as a
+                                            #   subprocess, one request per process
+  - contracts/integration/courseware_gateway.yml   # read by the advertised-media agreement case
+  - docs/courseware-gateway-model.md        # read by the advertised-media agreement case
+  - scripts/_scratch.py                     # imported; allocates the one ephemeral working directory
+  - scripts/check_course_draft_runtime_records.py     # imported; validates the fixture receipt
+  - scripts/check_course_draft_plan_structure.py      # imported; validates the fixture plan and owns
+                                            #   the slug and authority constants restated here
+  - scripts/check_course_draft_approval_structure.py  # imported; validates the fixture approval
+  - scripts/check_course_draft_bundle.py    # imported; owns the staged-page grammar the fixture is
+                                            #   proved against
+  - scripts/_course_draft.py                # imported; owns the correspondence helpers the
+                                            #   twelve-case differential matrix is compared against
+writes: >
+  THREE DISTINCT CLAIMS, deliberately kept apart, because collapsing them into one sentence let the
+  weaker claim borrow the strong one's force.
+
+  THE VALIDATOR WRITES, AND IS AUTHORIZED TO. It allocates ONE ephemeral working directory through
+  scripts/_scratch.py - outside the repository, on unsynced local disk - materializes every
+  synthetic carrier and probe inside it, and discards it in a finally block. It writes nothing
+  tracked and nothing anywhere inside this repository.
+
+  THE GATEWAY WRITES NOTHING AT ALL, anywhere: not in the repository, not in the ephemeral world,
+  and not in the carrier it is reading. That is the load-bearing claim, and it is what the
+  before/after byte-identity guard, the recorded-access probe, and the interpreter-level audit guard
+  prove - not the sentence above about the validator.
+
+  THE FOCUSED INVOCATION LEAVES NO BYTECODE CACHE IN THIS REPOSITORY. The mechanism that holds in
+  EVERY direct execution of this validator is the sys.dont_write_bytecode assignment it makes before
+  any repository-local import; the transport sets the same flag before importing the engine, and
+  every probe subprocess sets it too.
+
+  Two clarifications, because the previous wording implied both incorrectly. FIRST, the canonical
+  suite LAUNCHES this validator AS A SUBPROCESS - subprocess.run([sys.executable, <the script>],
+  cwd=ROOT) - and does NOT import it as a module; there is no module-import invocation of this file
+  to contrast against, and this record no longer claims there is. SECOND, the suite does not pass
+  python -B and does not export PYTHONDONTWRITEBYTECODE=1. Those flags, and the R4 before/after
+  inventory of scripts/__pycache__ that showed 132 entries unchanged by path, size, SHA-256, and
+  last-write time, are ADDITIONAL evidence gathered for the focused run. They are not a description
+  of how the canonical suite invokes this file, and nothing here should be read as one.
+limitations: >
+  Transport, recognition, projection, classification, and refusal evidence over SYNTHETIC fixtures
+  only. It proves the SAFETY PROJECTION is enforced; it does NOT prove full Course Draft validity and
+  does not establish authentic human identity for any approval. It
+  opens no real course, private assessment, key, rubric, LMS, or student material, and it establishes
+  nothing about any real course, approval, licence, or source right. A clean run is evidence prepared
+  for a human: it is not acceptance, not integration, not activation (activation is an owner decision
+  record), not permission to connect a model, and not release. The link and junction cases SKIP with a stable
+  case id where the environment permits neither indirection; a skip is honest and is never a pass.

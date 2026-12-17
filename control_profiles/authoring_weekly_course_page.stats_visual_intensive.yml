@@ -1,0 +1,188 @@
+# v3 canonical control profile — the STATISTICS-FAMILY visual-intensive weekly page.
+#
+# WHAT IT ADDS, AND ONLY THAT. This is a small composable child, not a second copy of its parent. It changes
+# exactly four things and inherits everything else:
+#   1. it pins control:statistics_visual_argument_standard, which binds BECAUSE it is pinned here;
+#   2. it sets a visual FREQUENCY floor, which the base default deliberately leaves unset;
+#   3. it raises the worked-example visual expectation to v2's per-example rule;
+#   4. it raises the instructional-extent expectation to the mature stats build's observed floor.
+# Everything else — anatomy, practice, outcomes, interpretation, executable evidence, cross-week consistency
+# — comes from control_profile:authoring_weekly_course_page unchanged.
+#
+# WHY A FAMILY CHILD RATHER THAN A GLOBAL RULE. A floor set for the mature stats build would fail intro-stats
+# (0-1 counted visuals) and math-software (0-1), neither of which is defective. Frequency is a family choice;
+# the base default commits only to the visual-EVIDENCE properties, which hold everywhere.
+#
+# HOW IT BINDS (rebound 2026-07-30, owner-ratified `family_binding_by_discipline_name` = B). v2 bound its
+# visual-intensive standard by course_family STEM so it would not misfire on the derivation and software
+# families. The stem list was the right instinct and the wrong instrument: it fires on a course's TITLE, and
+# the published portfolio shows the title predicts neither the construction nor the visual density. The
+# standard now binds because a run SELECTED this composition — an explicit, recorded choice — and a course's
+# discipline may support that recommendation but can never make it.
+id: control_profile:authoring_weekly_course_page_stats_visual_intensive
+kind: control_profile
+version: 0.1.0
+title: Statistics-family visual-intensive weekly page
+owner: authoring
+profile_kind: child
+lifecycle: active
+provenance:
+  v2_source: >
+    curriculum-agent-v2/templates/authoring/page_standards/stats_visual_intensive_page_standard.yml
+    (the Patch-51 visual-argument production standard) + scripts/check_visual_argument_plan.py
+  disposition: port_with_rewrite
+  artifact_evidence: migration/v2-course-quality-model.2026-07-29.yml
+summary: >
+  The statistics-family adaptation of the weekly page default. It pins the statistics visual-argument
+  standard and supplies the visual-frequency and per-example visual expectations that v2 carried in its
+  page-standard record, seeded from the values the produced stats courses actually meet.
+inherits:
+  - control_profile:authoring_weekly_course_page
+selected_controls:
+  - ref: control:statistics_visual_argument_standard@0.1.0
+    required: true
+    invariant: false
+    profile_role: statistics-family visual-argument standard
+    applies_to: public_weekly_page
+    reason_selected: >
+      A page held to this standard must carry a visual ARGUMENT — several load-bearing displays doing
+      reasoning work — not one token visual-ish artifact that satisfies a counter. Pinning the control HERE
+      is now the whole binding: since the stem list stopped being a selector, this `selected_controls` entry
+      is what makes the standard apply, and a run gets it by choosing this composition rather than by being
+      named after a discipline.
+    trace_required: true
+resolution_rules:
+  cannot_remove_invariants: true
+  cannot_lower_human_reserved: true
+  cannot_weaken_boundary: true
+  profile_settings_do_not_override_controls: true
+  versions_must_be_pinned: true
+
+settings:
+  course_family_binding:
+    binds_by: selected_control_profile
+    family_stems_not_carried: [statistic, probability, inference, data_science, biostat, regression, bayes, stochastic]
+    undeclared_binding_is_an_error: true
+    posture: structural
+    changed_on: "2026-07-30"
+    changed_by_decision: family_binding_by_discipline_name
+    changed_option: B_bind_by_selected_profile
+    evidence: >
+      REBOUND on the owner's ratified decision. These are the stems curriculum-agent-v2
+      check_visual_argument_plan.py used, and the published portfolio shows they do not predict what they
+      claim to predict: modern-sas is squarely inside the stems and carries ZERO visuals across all 15 weeks —
+      legitimately, because SAS output is tabular; nonparametrics is inside the stems and its pages fit the
+      reading-guide family, not this one; and integral-transforms matches NO stem yet carries 4-5 resolving
+      figures per unit, meeting a standard that never applied to it. A binding that fires on a course's TITLE
+      is a second, invisible selector sitting behind the visible one.
+    binding_reasoning: >
+      This composition binds the statistics visual-argument standard because a run SELECTED it, and selection
+      is already an explicit recorded decision. The stems are retained above under a name that says they are
+      NOT the selector, so the rebinding is legible rather than looking like a deleted field.
+      `undeclared_binding_is_an_error` preserves the guard the previous tranche installed, moved to the new
+      discriminator: an absent binding is not a clean skip, because that is exactly how a stats course used
+      to escape the standard by omitting one optional field.
+    fully_applied_2026_07_30: >
+      COMPLETE across every operative layer. The canonical control
+      controls/pedagogy/statistics_visual_argument_standard.yml now declares `selection_binding` and keeps
+      the stems only under `course_family_is_advisory_only.recommendation_stems_not_binding`;
+      check:visual_argument_plan reads `visual_argument_standard_selection` and no longer reads a stem list
+      at all; the Authoring runtime derives the selection from its own resolved composition
+      (`_visual_standard_selected`) and its not_applicable reason cites selection rather than a stem miss;
+      contract:visual_plan's `conditional_visual_argument_plan.applies_when` was rewritten; and all thirteen
+      `examples/authoring_fixtures/visual_argument.*` fixtures declare their selection explicitly.
+    negative_verification: >
+      Deleting the stem match does not prove it cannot come back, so check:visual_argument_plan's self-test
+      carries `_discipline_name_cannot_bind()`: seven stats-named courses that did NOT select must not bind
+      and must not be asked for a plan; a comparative-literature course that DID select must be fully bound
+      and its complete plan must pass; an absent selection must ERROR rather than skip even with a stats name
+      present; and `_standard()` must not return the stem list at all, so a future fallback cannot re-bind on
+      course name without a fixture noticing. The two semantic fixtures now carry STATISTICS course names
+      deliberately — `nonstats_skip` declares `not_selected` under `statistical_inference`, and
+      `undeclared_family` declares a stats family with the selection missing — so discipline-name binding
+      fails loudly if it returns. Mutation-tested: reintroducing a stem fallback for an absent selection
+      makes the self-test fail.
+
+  instructional_extent:
+    minimum_prose_words: 2500
+    target_prose_words: [2500, 5300]
+    posture: advisory
+    evidence: >
+      TIGHTENS the parent's 2400. Observed prose extent in the four mature figure-bearing stats builds is
+      2579-5259; 2500 sits just below the lowest observed page. Still advisory: extent informs a reviewer and
+      never accepts or rejects a page.
+
+  # NOTE the group split. This child sets visual COUNTS, which are advisory, and deliberately does not touch
+  # the parent's `visual_evidence` group, which is structural. They are separate groups precisely so that
+  # setting a family's counts cannot relax the requirement that a declared visual actually be observed in the
+  # artifact. The resolver refuses a child that tries (scripts/_observed_expectations.py).
+  visual_frequency:
+    expectation: required
+    minimum_counted_visuals: 3
+    target_counted_visuals: [4, 8]
+    page_profile_floors:
+      standard_note: 4
+      derivation_heavy: 3
+      lab: 4
+      synthesis_review: 3
+      notation_focused: 2
+    posture: advisory
+    posture_reasoning: >
+      ADVISORY for every count here, deliberately and in agreement with v2, whose own standard said density
+      and visual sufficiency "stay ADVISORY AT RELEASE and NEVER gate promotion".
+    evidence: >
+      v2 declared these exact per-page-profile floors and the 4-8 standard-note target. This is the one place
+      v2's numerics survive contact with the artifacts, so unlike the 900-word floor they ARE carried
+      forward: observed counted visuals are 3-8 (statistical-inference), 4-7 (intro-probability), 3-5
+      (statistical-design), 3-5 (applied-statistical-methods). The floor of 3 is set to the lowest value the
+      mature builds actually reach, which occurs in their synthesis and workshop weeks.
+    honest_counting:
+      strong: [rendered_figure, static_diagram, distribution_plot, shaded_region_plot, flow_diagram]
+      conditional_on_recorded_contrast: [comparison_table]
+      conditional_on_notation_focused_profile: [notation_table]
+      never_counts_alone: [code_scaffold, decorative_image]
+      note: >
+        v2's evidence_category doctrine, preserved: a shown code scaffold counts zero and must pair with a
+        rendered or static expected-output visual; a comparison table counts only with a recorded conceptual
+        contrast; a decorative image never counts. The observer records an unlabelled plain fenced block as an
+        unidentified CANDIDATE and refuses to count it as rendered output, which is the same refusal.
+
+  worked_example_cadence:
+    expected_instances: 2
+    transfer_example_expected: true
+    per_example_visual_required: true
+    per_example_visual_exemption_requires_recorded_rationale: true
+    posture: advisory
+    posture_reasoning: >
+      ADVISORY for the per-example visual expectation. The parent's STRUCTURAL `worked_examples` group —
+      whether a worked example exists at all — is inherited unchanged and is not touched here. The EXEMPTION
+      requirement is already structural in the record layer where it lives (check:visual_argument_plan errors
+      on a worked-example row carrying neither a visual nor a rationale), which is record completeness rather
+      than a pedagogy verdict.
+    evidence: >
+      v2's worked_example_visual_rule: "Each major worked example on a stats-family page carries >=1 counted
+      visual move of its own ... a shared page-level artifact does not cover every example by default.
+      Exemption is per example and must be recorded." Observed in the mature build, where each of the two
+      worked examples on statistical-inference wk08 carries its own figures (null distribution and shaded
+      tail for the first; discrete null bars for the second).
+
+  interpretation:
+    required_near_visual: true
+    minimum_carrier_words: 30
+    posture: advisory
+    evidence: >
+      TIGHTENS the parent's 20-word carrier floor. Observed carrier lengths beside the mature build's
+      figures are 43-99 words. Still advisory, and still structural-adjacency only: v2's cue-phrase list is
+      not ported, for the reason the parent profile records.
+
+trace_obligations:
+  profile_id_must_appear_in_selected_set: true
+  selected_controls_must_appear_in_run_report: true
+  settings_must_appear_in_observed_evidence_records: true
+
+limitations: >
+  A family adaptation of authoring expectations. It grants no authorization and certifies nothing. Its
+  frequency and per-example expectations are AUTHORING TARGETS, exactly as v2 classified them — never
+  correctness claims, never accessibility conformance, never release readiness. Family floors are defaults,
+  not proof of sufficiency: a page can meet every number here and still teach badly, which is why the
+  pedagogical verdict stays with a human.

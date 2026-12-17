@@ -1,0 +1,161 @@
+# curriculum-agent-v3 — RECORDED owner decision: Weekly Instructor Guide default epoch, 2026-12-09.
+# IMMUTABLE ONCE RECORDED.
+#
+# WHAT THIS IS. The successor epoch that makes the teaching format's SECOND EDITION (0.2.0) the standing
+# default for NEW Weekly Instructor Guide plans: the calm print layout (the week map as a table on the
+# first page, a running header, "Page X of Y", an extra problem and an objective's heading kept whole, a
+# worked example breaking only between its steps, and render checks that refuse a production run), word
+# budgets that warn and word caps that refuse, and four record features (a worked example's setting
+# printed, step tables, lettered parts, causal diagrams, their arrows routed clear of every box). It
+# selects and activates the second edition's content and print profiles (both 0.2.0) and carries the
+# Instructor Guide Program's selection and activation forward unchanged, so each week a new Program
+# plan produces inherits the pair.
+#
+# WHY A NEW EPOCH RATHER THAN AN EDIT. A resolved plan binds the epoch it resolved from by path and
+# SHA-256, and the kernel re-measures THAT record at production, revision, rendering, and recovery.
+# The default therefore changes by a new epoch and a repointed selector. The 2026-10-02 epoch and every
+# earlier one stay on disk, unchanged, and each stays the authority for every plan that bound it; the
+# first edition's profiles (0.1.0) stay on disk and active.
+#
+# IMMUTABILITY. Once recorded, this file's bytes do not change. An error in it costs a correction epoch.
+schema_type: weekly_instructor_guide_owner_decision
+decision_id: weekly_instructor_guide_default_epoch_2026_12_09
+epoch_version: "0.3.0"
+decision_maker: Matt Hester
+decision_source: explicit_decision_in_session
+decided_on: "2026-12-09"
+recorded_by: implementing assistant session (CURR-GUIDE-V02-ASSESSMENT-HARDEN-001, activation)
+status: recorded
+
+decision: >
+  The teaching format's second edition becomes the standing default for NEW Weekly Instructor Guide
+  plans. This record selects and activates its content profile and its print profile, both 0.2.0, and
+  the weekly runbook stays active. It carries the Instructor Guide Program's selection and activation
+  forward unchanged, so each week of a Program now inherits the second edition.
+
+  A guide is still one private guide per instructional week, organized by the week's learning
+  objectives, for every section of the offering, with no graded work; what changes is the paper (the
+  calm layout and its render checks), the wording limits (a cap refuses at production, a budget only
+  warns in the run report), and four record features the author may use.
+
+  The first edition's profiles stay on disk and active, and every earlier epoch, the 2026-10-02 epoch
+  included, stays the authority for every plan that bound it. This record approves no plan and
+  authorizes no run.
+
+standing_defaults:
+  content_profile:
+    profile: template_profile:instructor_guide_weekly_teaching_guide_v2
+    version: "0.2.0"
+    record: template_profiles/instructor_guide.weekly_teaching_guide_v2.yml
+    sha256: 200889fab47c1c588518231cfe6994ac16389324eea75fe15b4ed45344649fc3
+  print_profile:
+    profile: template_profile:instructor_guide_weekly_teaching_guide_print_v2
+    version: "0.2.0"
+    record: template_profiles/instructor_guide.weekly_teaching_guide_print_v2.yml
+    sha256: e03d653c35e72eac6c5f611cbd0e00e59d5d8cdeeda10e3e95cea83306a3dc97
+
+# Carried UNCHANGED from the 2026-10-02 epoch: the same Program, kernel, validation scope, and the same
+# runbook and policy bytes.
+program_authority:
+  program_id: instructor_guide_program
+  kernel_version: "0.3.0"
+  validation_scope: synthetic_fixture_only
+  runbook:
+    id: runbook:authoring:instructor_guide_program
+    version: "0.3.0"
+    record: runbooks/authoring/instructor_guide_program.yml
+    sha256: 0f41e4cf7269d7d1e93eeb04535b2e6227b438a52d2d3ccd9009e58bd7fc9d7e
+  policy:
+    id: policy:instructor_guide_program
+    version: "0.3.0"
+    record: controls/policy/instructor_guide_program.yml
+    sha256: 04d849d1d321ec80582af69d4671dea4650d5ba0400ca6869dbe8be99bb367f4
+
+product_direction:
+  product: >
+    One private instructor-facing Weekly Instructor Guide per instructional week, organized by the
+    week's learning objectives and serving every section of the offering whatever its meeting pattern,
+    with the Instructor Guide Program providing term accounting and orchestration without composing,
+    rendering, or rewriting any child guide.
+  layers: one_week_overview_then_one_section_per_learning_objective
+  appendix: >
+    The instructor-only extra problems, each tagged with the learning objective it practices: at least
+    one per objective and at least six per week.
+  audience_posture: >
+    Instructors teach from the guide as written, in any section of the offering.
+  extent_posture: teachable_as_written_over_condensation
+
+decision_effects:
+  content_profile_selection: true
+  print_profile_selection: true
+  profile_lifecycle_activation: true
+  runbook_activation: true
+  normal_private_authoring_default_selection: true
+  instructor_guide_program_selection: true
+  instructor_guide_program_lifecycle_activation: true
+  instructor_guide_program_runbook_activation: true
+  instructor_guide_program_cli_exposure: true
+
+evidence_posture:
+  synthetic_kernel_evidence: >
+    The second edition's evidence is synthetic: the teaching guide's dedicated validator (WT195-WT221:
+    the first edition byte-identical; the fixture week held to the caps and composed with every record
+    feature; the grammars and the pairing rule refusing their negatives; the calm render checks on
+    real Edge prints with negative controls; causal-diagram arrows routed clear of every box, with the
+    composer refusing one that is not; the calm cleanups; worked examples breaking between steps), the
+    profile checkers' self-tests, and the first edition's cases, unchanged. Selection does not relabel
+    any of it as real-course validation.
+  human_product_evidence: >
+    Matt Hester inspected two Week 6 proofs rendered outside the repository under the second edition
+    (A: the delivered words in the calm layout; B: a condensed record using causal diagrams, step
+    tables, and lettered parts). On proof B he asked for one polish pass before activation: a causal
+    arrow drawn through a box (its page 15), three layout cleanups, and worked examples breaking
+    between their steps. He decided on condition that the pass was done and proof B re-rendered; the
+    implementing session did both, and checked the re-rendered proof, before this record was made.
+    This is human product evidence; it is not validation evidence for the format, the weekly kernel,
+    or the Program.
+  no_real_course_run: >
+    No real-course run of the second edition has occurred, through the weekly kernel or the
+    Instructor Guide Program.
+
+deferred_hardening_questions:
+  - whether graded work ever returns to the guide
+  - whether the format should read any week-level instructor choice
+  - whether accessibility conformance work is taken on for the printed artifact
+  - approval attribution remains policy-attributed rather than cryptographic identity authentication
+  - whether a real week's drafted wording fits the caps without loss of teaching content
+  - whether the calm render checks need a Poppler pdftotext on every machine that produces guides
+
+human_reserved:
+  - approving each standalone Weekly Instructor Guide plan and each Instructor Guide Program plan
+  - authorizing every real-course run
+  - reviewing each guide's correctness, pedagogy, claims, and accessibility against the authoring standard's checklist
+  - handing a guide to anyone, publishing, or performing any LMS action
+  - opening another immutable epoch and repointing the selector
+
+grants_no_authority:
+  weekly_instructor_guide_plan_approval: false
+  instructor_guide_program_plan_approval: false
+  real_course_execution: false
+  write_from_default_resolution: false
+  publication: false
+  lms_action: false
+  release: false
+  correctness_certification: false
+  accessibility_certification: false
+
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Matt Hester's words, recorded in session on 2026-12-09: "Activate Weekly Teaching Guide 0.2.0
+    (calm_v2) and Problem Set v0.7 as the standing defaults after Phase 2 verification and Week 6
+    Proof B inspection." Recorded under mission CURR-GUIDE-V02-ASSESSMENT-HARDEN-001 after the
+    second edition was built and its Week 6 proofs inspected.
+
+limitations: >
+  A selection and activation decision, not a plan approval or a real-course run. Synthetic evidence
+  stays synthetic; correctness, pedagogy, accessibility, review, publication, LMS action, and release
+  remain outside this record. Nothing about any plan bound to an earlier epoch changes: a resolved plan
+  re-measures the epoch it actually bound, never whichever epoch is current today.

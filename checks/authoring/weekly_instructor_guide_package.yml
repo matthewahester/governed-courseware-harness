@@ -1,0 +1,95 @@
+# v3 record — check declaration. CANDIDATE record of the Weekly Instructor Guide kernel v0.1
+# (operating-session proposal, mission CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-001).
+id: check:weekly_instructor_guide_package
+kind: check
+version: 0.7.0   # 0.6.0 -> 0.7.0 (CURR-ASSESSMENT-GUIDE-PROGRAM-TIMING-V01-002, CANDIDATE): one_earlier_report_composition_timing_v01_002
+title: Weekly Instructor Guide package (produced-tree closure)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/weekly_instructor_guide_package.yml
+executable: scripts/check_weekly_instructor_guide_package.py
+contract: contract:weekly_instructor_guide_package
+delegates_rather_than_owns: >
+  CORRECTED V01-006. Nothing of contract:weekly_instructor_guide_runtime_records is OWNED here. The
+  runtime record shapes — the receipt, the render evidence, the staging marker, the render
+  transaction, the delivery transaction — and the attempt-history verifier all belong to
+  check:weekly_instructor_guide_runtime_records, which carries its own registered distinct
+  executable. This check DELEGATES to that module for every such judgment it makes about a produced
+  tree and keeps no private copy of any of them.
+  .
+  The previous wording claimed ownership of those shapes and located the attempt-history verifier in
+  the kernel module. Both were true before mission V01-002 gave runtime records its own checker;
+  neither has been true since, and that stale narrative is what made the reciprocal-identity break
+  in contract:weekly_instructor_guide_runtime_records (whose `checked_by` named THIS check) look
+  intentional rather than accidental.
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Operating-session proposal, mission CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-001 (2026-08-21);
+    contract:weekly_instructor_guide_package and contract:weekly_instructor_guide_runtime_records.
+summary: >
+  Validates one produced (or staged) Weekly Instructor Guide tree as a whole: the exact package
+  layout with nothing unaccounted AND nothing declared absent (the absent direction added V01-008 —
+  before it, a package missing its run report was called closed by every pass in the kernel); the
+  frozen plan, approval, guide record, and projection copy
+  validating under their own checks and binding one another by digest; the markdown at the root equal
+  to the deterministic recomposition of the guide record; the PDF hashing to the binding the receipt
+  or latest render evidence records; the recomputed governed digest equal to the receipt's; the
+  receipt and render-evidence shapes closed and internally consistent (including the honestly
+  measured reproducibility observation); link-freedom over the whole tree; and the
+  logistics, privacy, and boundary screens over every instructor-facing byte, the frozen plan
+  measured under the control authority its own pinned content profile declares, and lineage archives
+  numbered below the package's own revision without repeats (completeness is NOT claimed — see the
+  contract's lineage_numbering_and_its_limit). Its --self-test builds a
+  synthetic package in an isolated temporary directory, validates it clean, and refuses focused
+  mutations (drifted markdown, edited receipt, foreign projection, unaccounted file, MISSING required
+  member, filled section logistic, an edited run report) and each failure mode of the settlement
+  admission set. BLOCKING before promotion and at every later governed act, never for release.
+one_earlier_report_composition_timing_v01_002: >
+  ADDED at CURR-ASSESSMENT-GUIDE-PROGRAM-TIMING-V01-002 (2026-09-23), a corrective CANDIDATE. The
+  run-report comparison admits exactly two compositions of the package's frozen records, each
+  compared whole and exactly: the current one, and the one earlier composition that timing packages
+  carried before CURR-ASSESSMENT-GUIDE-PROGRAM-TIMING-V01-001 (the kernel's
+  compose_legacy_run_report: the same composer with only the NOT-checked line in its earlier
+  wording). A report mixing the two wordings is neither. The refusal wording is unchanged. It is
+  format compatibility, not provenance; see the contract's one_earlier_report_composition. The
+  --self-test pins the earlier sentence, holds the two compositions equal on a record without a
+  timing block and different at exactly the NOT-checked lines of a timed one, finds every report
+  mixing the two wordings equal to neither, and refuses a changed warning, gate, or reserved
+  decision, a missing or an extra line, and a trailing space in the run report.
+raw_admission_and_cleanup_authority_v01_011: >
+  The admission-key gate is RAW since V01-011: keys must already be strings in the exact canonical
+  forward-slash spelling, any backslash refuses (including an otherwise-canonical Windows
+  spelling), non-string keys refuse, nothing is stringified or separator-replaced, and audited
+  cases prove malformed keys and values cause zero filesystem calls. cleanup_transaction.yml is a
+  canonical temporary regular file: refused by every ordinary verifying pass, admitted only under
+  the revision terminal's authority digest. Lineage is unchanged in ownership (the one authority
+  in check:weekly_instructor_guide_runtime_records) and its ordering evidence now includes a
+  genuinely later recorded receipt planted in an earlier package, refused through BOTH consumers.
+admission_grammar_closed_v01_010: >
+  The V01-009 code documented exact digest admission and then carried `if want is None: continue`
+  — admission by name — plus an incoherent branch tolerating the render-scratch DIRECTORY through
+  file admission. Since V01-010: every key belongs to the canonical ADMISSION set (files only;
+  render scratch excluded), every value is an exact 64-lowercase-hex digest, malformed values
+  refuse BEFORE any member is read or hashed, and each admitted member must stand as a direct
+  regular non-link file whose bytes match. Standing render scratch always refuses package closure.
+  Lineage is judged entirely by the ONE authority in check:weekly_instructor_guide_runtime_records,
+  supplied with the standing receipt's digest wherever it resolves, so predecessor ORDER is
+  established, not only recording.
+the_settlement_admission_set: >
+  ADDED V01-008, replacing the `settling=True` boolean. This checker remains the SINGLE authority for
+  exact package membership and canonical-record validation; the kernel keeps no second membership
+  table. Its settlement and post-terminal cleanup passes pass an explicit, closed mapping from
+  package-relative path to the exact digest the record explaining that member binds. Nothing outside
+  the mapping is admitted; an admitted member carrying other bytes is a refusal; and an admitted
+  member that does not stand at all is a refusal, because naming it is a claim about the world rather
+  than a licence to skip a check. The previous boolean admitted the delivery bracket unconditionally
+  and validated nothing about it — a blanket widening applied at precisely the moment the kernel was
+  about to destroy cleanup evidence.
+limitations: >
+  Tree closure only. It proves the package is exactly what its records say — never that the guide
+  inside it is good, reviewed, complete, or fit to hand to anyone.

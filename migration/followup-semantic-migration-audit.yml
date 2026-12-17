@@ -1,0 +1,170 @@
+# Follow-up v2 -> v3 semantic-migration audit (post-corrective) — machine-readable record.
+# READ-ONLY audit artifact. Not an authorization. Changes no authority/semantic/canonical/executable/fixture/
+# registry/coverage/retained-inventory/gate/prior-audit record. Companion to followup-semantic-migration-audit.md.
+# The obligation universe was reconstructed INDEPENDENTLY and BLIND to the v3 coverage file + retained inventory.
+# Authored 2026-07-16.
+audit_type: followup_semantic_migration_audit
+record_scope: historical_semantic_audit
+current_execution_status: migration/operational-migration-status.yml
+
+meta:
+  authored: 2026-07-16
+  v2_commit: 8036db0            # tag v2-frozen-baseline (resolves to 8036db0); tree 5bc19c34
+  v3_commit: 478c66d
+  prior_failed_audit_commit: de42474   # unchanged; verdict false preserved (no diff of its two records since de42474)
+  corrective_tranche_commit: 478c66d
+  standard: semantic completeness, not file-count parity; blind universe re-derivation before relying on the inventory/coverage.
+
+# ---------- overall verdict ----------
+semantic_migration_complete: true
+verdict_basis: >
+  The prior blocker F1 (the silently-omitted AP assessment-doctrine family) is fully + faithfully homed,
+  consolidated, checked, accounted in coverage, and machine-reconciled; every other axis was already passing.
+  Independent blind re-derivation finds no retained obligation still missing, mislabeled, or dropped through
+  consolidation. All verdict-rule conditions (current-state) are satisfied. Residuals concern the anti-omission
+  GUARD's robustness against future tampering (R1-R3) + minor doc/field drift (R4-R6), not current completeness.
+
+# ---------- independently derived (blind) universe ----------
+independently_derived:
+  granular_obligations: 186          # 71 (AP doctrine) + 115 (rest)
+  families: 29                       # 12 (AP doctrine) + 17 (rest)
+  method: blind re-derivation from frozen v2 (FROZEN.md + disposition manifest + canonical controls/contracts/checks/docs), NOT copied from the inventory's 38 or the prior audit's 32.
+
+# ---------- family-count reconciliation ----------
+family_count_reconciliation:
+  prior_audit: {granular: 390, families: 32, at_commit: f225aa5, note: "pre-closure; F1 = 1 blocking family"}
+  new_inventory: {families: 38, at_commit: 478c66d, note: "== 38 coverage entries, strict 1:1"}
+  blind_derivation: {granular: 186, families: 29}
+  finding: >
+    All three are roll-ups of ONE universe at different decomposition depth + explicitness, not a discrepancy.
+    32 -> 38 (+6): the inventory promotes implicit retirements/deferrals to explicit named families (3
+    justified_retirement + 3 safe_runtime_deferral) + disposition-driven splits + the new assessment-doctrine
+    family; no family content lost. 390 vs 186 granular = decomposition depth. The load-bearing invariant
+    (every v2 object maps EXACTLY ONCE, no duplicate/overlapping family ownership) is machine-enforced by
+    check_retained_inventory() and passes; the blind derivation finds no obligation absent from a v3 home.
+  every_granular_obligation_mapped_once: true
+  no_duplicate_or_overlapping_family_ownership: true
+  no_obligation_lost_through_consolidation: true
+  no_artificial_split_weakening_evidence: true
+  every_inventory_family_from_real_v2_sources: true
+
+# ---------- F1 corrective findings ----------
+f1_result: closed_faithfully
+f1_controls:                          # 4 controls, faithfully migrated (pass_with_minor_notes)
+  - {control: control:assessment_ecology, applicability: preserved, level: strict_completeness, authority: reviewer, limitations: preserved, trace: preserved, model_conformant: true, resolver_accepted: true, result: faithful}
+  - {control: control:assessment_deep_practice_intensity, applicability: preserved, level: strict_completeness, authority: reviewer, limitations: preserved, trace: preserved, model_conformant: true, resolver_accepted: true, result: faithful}
+  - {control: control:assessment_slice_freshness, applicability: preserved, level: advisory (enforce-mode blocking preserved, not lowered), authority: reviewer, limitations: preserved, trace: preserved, model_conformant: true, resolver_accepted: true, result: faithful}
+  - {control: control:assessment_validity, applicability: preserved (required-as-default fail-closed), level: strict_completeness, authority: reviewer, limitations: preserved, trace: preserved, model_conformant: true, resolver_accepted: true, result: faithful}
+f1_consolidations:                    # 7 obligations, semantically adequate
+  - {obligation: ecology_plan, v3_home: ap_production_plan.doctrine_sections.assessment_ecology, disposition: merge, result: adequate, note: "artifact_mix folded into per_artifact recompute; estimated_student_minutes homed in delivery (R4)"}
+  - {obligation: deep_practice_intensity_plan, v3_home: ap_production_plan.deep_practice_intensity + card record, disposition: merge, result: adequate}
+  - {obligation: slice_policy, v3_home: ap_production_plan.assessment_slice_policy + card slice_inventory/slice_reuse, disposition: merge, result: adequate}
+  - {obligation: stimulus_semantics, v3_home: assessment_production_card.stimulus_semantics (per-figure), disposition: merge, result: adequate}
+  - {obligation: artifact_specification, v3_home: assessment_production_card.artifact_spec (per-artifact), disposition: merge, result: adequate}
+  - {obligation: coverage_ledger, v3_home: ap_package_manifest.coverage_ledger + member_binding, disposition: merge, result: adequate (member-complete)}
+  - {obligation: rendered_semantic_review, v3_home: contract:rendered_semantic_review (standalone), disposition: port_with_rewrite, result: adequate (honest standalone)}
+# PROMOTED to a top-level sibling key. It was written at indent 2, i.e. as a sibling of the `- ` items of
+# the `f1_consolidations` BLOCK SEQUENCE above — a mapping key cannot sit alongside sequence items under
+# the same parent, and that is why this record did not parse. Promoting it keeps every key, value and
+# comment byte-identical and keeps the association explicit in the name; nothing is added or dropped.
+f1_consolidations_particular_attention:
+  delivery_vs_delivery_preparation_distinct: true    # ap_production_plan.assessment_delivery (declaration) != contracts/delivery/* + prepare_delivery (staging)
+  rendered_review_distinct_from_pagination_correctness_lms_release: true   # checked_by ap_assessment_validity, not pdf_pagination
+  artifact_spec_and_coverage_member_complete: true   # per-produced-member, not summary
+f1_severity:                          # 6 checks, boundary reproduced
+  ecology_intensity_required_validity_block_where_applicable: true
+  unit_optional_modes_warn: true
+  slice_advisory_default_blocks_only_under_enforce: true
+  integrity_contradictions_fail_closed_any_mode: true
+  intentionally_absent_or_legacy_cannot_suppress_contradiction: true
+  crib_overlap_and_answer_leakage_never_a_release_gate: true
+  validity_mode_governance_fails_closed: true
+  all_six_self_test: exit_0
+  minor_note: "v2 mode_signal_incoherent integrity branch has no exact v3 equivalent (within-checker mechanical reduction; obligation homed) — R5"
+
+# ---------- retained-inventory integrity (independently tested) ----------
+retained_inventory_integrity:
+  v2_pin_commit: 8036db0
+  hashes_verified: 87_of_87_match     # all v2_objects source_hash == real frozen-v2 blob hash at 8036db0 (auditor-recomputed)
+  inventory_families_equal_coverage_entries: "38 == 38 (1:1)"
+  map_exactly_once: enforced_and_passes
+  universal_backing_not_allowlist: true
+  reads_no_v2_at_runtime: true
+  adversarial_negative_tests:         # isolated scratch copy, discarded
+    total: 9
+    rejected: 6
+    rejected_scenarios: [delete_ap_family, delete_unrelated_family, duplicate_object_mapping, nonexistent_backing, label_only_backing, break_backing_outside_old_allowlist]
+    not_rejected:
+      - {id: R2, scenario: duplicate_coverage_ref_across_families, severity: minor}
+      - {id: R1, scenario: incorrect_frozen_hash, severity: minor, note: "by design — runtime checker does not read v2; hashes are provenance, auditor-verified out-of-band"}
+      - {id: R3, scenario: consistent_mislabel_retained_as_runtime_only, severity: nonblocking_but_primary, note: "F1's own failure class; current inventory has no such mislabel; guard robustness gap"}
+  result: current_inventory_correct_and_complete_guard_has_robustness_residuals
+
+# ---------- cold-root + dependency ----------
+cold_root:
+  isolated_no_sibling_v2: true
+  bootstrap: exit_0
+  proof_1: exit_0
+  resolver_self_test: exit_0
+  semantic_coverage: exit_0
+  all_check_self_tests: 45_standalone_exit_0_plus_5_proof_driven
+  v2_runtime_references_in_scripts: none
+  active_or_migrated_capability_depends_on_v2: false
+  result: pass
+
+# ---------- deferral + gate isolation ----------
+deferral_and_gate:
+  all_production_runbooks_runnable_false_and_resolver_rejected: true
+  ap_produce_private_package_still_non_runnable_after_doctrine_wiring: true
+  proof2_proof3_runtime_not_migration_requirements: true
+  authorized_proofs: [public_course_repair]   # frozen constant + migration_gates; not widened
+  operational_proof_gate: locked
+  gate_widenable_by_state_coverage_profiles_reports_inventory_audit_validation: false
+  result: pass
+
+# ---------- historical integrity ----------
+historical_integrity:
+  de42474_unchanged_and_false: true
+  corrective_evaluated_as_later_baseline: true
+  stale_metadata_corrected_by_478c66d_accurate: true
+  no_record_rewritten_to_imply_first_audit_passed: true
+
+# ---------- validation results ----------
+validation_results:
+  v2_validate_integrity: exit_0
+  v3_validate_bootstrap: exit_0        # 545 files, 139 records, 1:1:1 at 50 checks
+  v3_validate_proofs: exit_0
+  v3_resolver_self_test: exit_0
+  v3_check_semantic_coverage: exit_0   # CLOSED, 0 required, retained-inventory reconciliation green
+  v3_check_self_tests: 50_of_50_green
+  cold_root_isolated_suite: exit_0
+
+# ---------- blockers + residuals ----------
+blockers: []
+nonblocking_residuals:
+  - {id: R1, kind: guard_robustness, detail: "check_retained_inventory does not runtime-verify blob hashes (cold-root tradeoff); 87/87 auditor-verified out-of-band"}
+  - {id: R2, kind: guard_robustness, detail: "guard does not reject two inventory families sharing one coverage_ref (minor)"}
+  - {id: R3, kind: guard_robustness_primary, detail: "reverse-guard catches omission but not a CONSISTENT mislabel of a retained family to safe_runtime_deferral (F1's class); current inventory has none"}
+  - {id: R4, kind: consolidation_simplification, detail: "artifact_mix folded into per_artifact recompute; estimated_student_minutes homed in delivery — meaning preserved"}
+  - {id: R5, kind: checker_mechanical, detail: "v2 mode_signal_incoherent integrity branch has no exact v3 equivalent; obligation homed"}
+  - {id: R6, kind: documentation_drift, detail: "residual 'foundation skeleton' wording echo in README/bootstrap verdict string (M1 residual)"}
+
+# ---------- recommended next bounded action ----------
+recommended_next_action:
+  name: checker-robustness hardening tranche (NOT required for this verdict)
+  steps:
+    - add a disposition_class <-> coverage obligation_class/migration_closure cross-check (closes R3 — the mislabel variant of F1)
+    - reject a duplicate coverage_ref across inventory families (closes R2)
+    - provide an out-of-runtime verify_inventory_hashes provenance tool (closes R1)
+  still_correctly_deferred: [AP/Intake/Authoring/verification/rendering/delivery/Release-Review executors, Proof 2, Proof 3, the new-operational-proof-gate unlock ceremony]
+
+# ---------- boundaries ----------
+boundaries_honored:
+  v2_read_only: true
+  no_private_content_inspection: true
+  no_production_render_deploy_lms_remote_push: true
+  no_existing_record_modified: true         # only additions: these 2 audit files + their 2 provenance rows
+  failed_audit_de42474_untouched: true
+  operational_proof_gate_left_locked: true
+  scratch_mutations_outside_repo_and_discarded: true
+  verdict_fixed_before_records_written_and_not_altered_to_pass_validation: true

@@ -1,0 +1,352 @@
+# v3 record — runbook. NON-EXECUTABLE specification (procedure). ACTIVE AND RUNNABLE.
+#
+# ACTIVATED 2026-08-28 under mission CURR-WEEKLY-INSTRUCTOR-GUIDE-NORMAL-PATH-ACTIVATION-V01-019, on
+# Matt Hester's recorded owner decision
+# decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-08-28.yml. This is the SELECTED
+# normal private authoring path for one offering-bound weekly instructor guide, and five explicit
+# operator subcommands reach it. HISTORY, kept as history: from 2026-08-21 (mission
+# CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-001) until that date this runbook was deliberately NOT
+# runnable — no operator CLI named it, no resolver selection reached it, and the dedicated synthetic
+# validator was the only thing that exercised the lifecycle it describes.
+#
+# THE STANDING FORMAT SINCE 2026-10-02. Matt Hester's owner epoch of that day
+# (decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-10-02.yml), which the
+# current-default selector now names, made the TEACHING FORMAT the pair a new plan inherits and keeps
+# this runbook active and runnable. The same five commands run both formats: the pair a plan pins
+# decides which applies, and every plan bound to an earlier epoch keeps the first format.
+#
+# WHAT `runnable: true` MEANS HERE, exactly: an operator may deliberately select one of the five
+# explicit commands. It is NOT an autonomous-executor claim (execution_classification below says so),
+# it does not route intent — v3 has no intent routing anywhere — it decides no approval, and it
+# authorizes no real-course run. All lifecycle evidence behind it is still synthetic-fixture evidence.
+id: runbook:authoring:weekly_instructor_guide
+kind: runbook
+version: 0.13.0
+title: Authoring - Weekly Instructor Guide (one private offering-bound weekly guide + clean teacher PDF)
+owner: authoring
+runnable: true                  # ACTIVE: an operator may deliberately select the explicit commands below
+lifecycle: active
+execution_classification: operator_guided   # a human selects each command; nothing here runs on its own
+operator_commands:
+  - scripts/authoring_cli.py weekly-guide-plan
+  - scripts/authoring_cli.py weekly-guide-approve
+  - scripts/authoring_cli.py weekly-guide-produce
+  - scripts/authoring_cli.py weekly-guide-revise
+  - scripts/authoring_cli.py weekly-guide-render
+  - scripts/authoring_cli.py weekly-guide-document-check   # since 2026-12-12: a dry run of the document checks; writes nothing
+selected_by:
+  decision_record: decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-08-28.yml
+  current_default_selector: decisions/instructor_guide/weekly_instructor_guide_current_default.yml
+run_attributes:
+  purpose: author
+  lane: authoring               # Authoring owns course material; a weekly teaching guide is course material
+                                # that happens not to be student-facing (docs/run-model.md section 3)
+  authorization: produce_private   # exactly "may produce a private artifact": one rung above diagnose and
+                                # one rung below promote_public; no apply, publication, deployment, or LMS act
+  target_surface: private       # the guide, its review PDF, and its governed records — private only
+required_template_profiles:
+  - template_kind: weekly_instructor_guide_profile   # the CONTENT shape; the kernel's OWN closed
+    surface: private                                 # kind, which no legacy profile can satisfy
+  - template_kind: weekly_instructor_guide_print_profile   # the PRINT presentation; a SEPARATE
+    surface: private                                       # closed kind, separately pinned
+  # A SECOND FORMAT of these same two kinds — the teaching format: content profile
+  # template_profile:instructor_guide_weekly_teaching_guide and print profile
+  # template_profile:instructor_guide_weekly_teaching_guide_print, both 0.1.0 (mission
+  # CURR-WEEKLY-GUIDE-TEACHING-FORMAT-V01-001, 2026-09-30), SELECTED since 2026-10-02 by Matt Hester's
+  # owner epoch decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-10-02.yml: the
+  # standing pair a new plan inherits. A guide in that format is written to the advisory,
+  # reviewer-judged authoring standard control:weekly_teaching_guide_authoring_standard
+  # (controls/pedagogy/weekly_teaching_guide_authoring_standard.yml): the author's brief and the
+  # reviewer's checklist. This runbook does not itself select a format, does not list the standard under
+  # governed_by, and runs both formats through the same commands; only a recorded owner epoch selects a
+  # pair.
+activation_effects_note: >
+  V01-019A. The owner epoch that makes this runbook runnable records its effects explicitly
+  (content-profile selection, print-profile selection, profile lifecycle activation, runbook
+  activation, normal-private-authoring default selection) AND records that it authorizes no
+  individual plan approval, no real-course execution, and NO WRITE MERELY FROM RESOLVING A DEFAULT.
+  Selecting a command here resolves a plan; producing anything still requires that plan's own
+  named-human approval.
+produces_contracts_note: >
+  ADDED V01-019. A request may omit BOTH profile pins and inherit the SELECTED pair from the current
+  default epoch, or name that exact pair and resolve identically. Naming one and not the other is a
+  HALF PAIR and refuses; so does an unselected or conflicting profile, and so does a stale version,
+  path, digest, epoch identity, or selector identity. Every resolved plan durably binds the selector
+  by identity and the immutable epoch by path AND digest, so repointing the default changes what NEW
+  plans resolve and can never silently change one already approved.
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  The candidate normal path for ONE private, offering-bound Weekly Instructor Guide: a resolved plan
+  binds the course and week, five field-level source authorities, the proposed weekly profile, the
+  schedule-derived meeting instances, the disclosed conflicts and omissions, and the private target; a
+  named human answers exactly one plain-language question; the model drafts the guide content under the
+  approved plan; the kernel validates the record, composes the guide markdown deterministically, renders
+  a private review PDF, stages the complete package, validates it in staging, and promotes it
+  atomically. Same-plan content revision, rerender, exact recovery of a lost guide, and deterministic
+  interruption settlement all reuse the unchanged approval; material drift refuses and takes a revised
+  plan and a fresh approval. The path caps at ready_for_human_review and can publish, deploy, release,
+  and accept nothing.
+governed_by:
+  - policy:weekly_instructor_guide
+  - policy:instructor_guide
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+produces:
+  - contract:weekly_instructor_guide_plan
+  - contract:weekly_instructor_guide_approval
+  - contract:weekly_instructor_guide_document
+  - contract:weekly_instructor_guide_assessment_projection   # grammar 0.1.0 (synthetic-only) or
+                                                             # 0.3.0 (the AP planning export; admitted
+                                                             # on this ordinary runbook only once the
+                                                             # producer seam is owner-activated)
+  - contract:weekly_instructor_guide_package
+  - contract:weekly_instructor_guide_runtime_records
+  - contract:weekly_instructor_guide_profile
+  - contract:weekly_instructor_guide_schedule
+  - contract:weekly_instructor_guide_instructor_input
+  - contract:weekly_instructor_guide_print_profile
+  - contract:weekly_instructor_guide_extra_problems
+  - contract:weekly_instructor_guide_default_authority
+checks:
+  - check:weekly_instructor_guide_plan_structure
+  - check:weekly_instructor_guide_approval_structure
+  - check:weekly_instructor_guide_profile
+  - check:weekly_instructor_guide_print_profile
+  - check:weekly_instructor_guide_extra_problems
+  - check:weekly_instructor_guide_schedule
+  - check:weekly_instructor_guide_instructor_input
+  - check:weekly_instructor_guide_document
+  - check:weekly_instructor_guide_assessment_projection
+  - check:weekly_instructor_guide_runtime_records
+  - check:weekly_instructor_guide_package
+  - check:weekly_instructor_guide_default_authority
+entry_conditions:
+  - a session input packet exists holding the byte-bound official syllabus, schedule/calendar, public
+    course source manifest members, instructor-input record, and (where applicable) the assessment
+    metadata projection artifact, all under one input root
+  - the request plan names one course version, one term, one instructional week, and one private
+    target root, and either names BOTH selected profiles exactly or names neither and inherits the
+    standing pair from the current default epoch
+  - this runbook has been made runnable by a recorded owner decision (TRUE since 2026-08-28 —
+    decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-08-28.yml; since 2026-10-02
+    decisions/instructor_guide/weekly_instructor_guide_current_default.yml names
+    decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-10-02.yml, which keeps it
+    runnable and active and selects the teaching format)
+  - an operator has deliberately selected one of the five explicit weekly-guide commands; nothing
+    routes intent to this runbook and nothing selects it automatically
+delivery_is_part_of_every_lifecycle_step: >
+  ADDED V01-006, because the step prose below ended production at the terminal and omitted the
+  clean-PDF delivery entirely — verbatim the pre-V01-004 ordering the independent-review repair
+  removed, and the exact sequence under which a stop between promotion and delivery could be
+  settled as a success with no delivered PDF. The operative ordering for EVERY producing step
+  (produce, revise, rerender, delivery recovery) is: stage in owned same-volume staging; validate
+  there; promote atomically; SURVEY the approved clean-PDF destination before touching it; write
+  the owned delivery bracket; deliver the clean PDF; verify the delivered bytes against the
+  package's own PDF; re-read the bracket at its `delivered` phase so no terminal is appended over
+  an unverified delivery; THEN append the hash-chained terminal binding the destination and the
+  delivered digest; and remove the bracket LAST. RECOVERY additionally: settlement reads the whole
+  world first and FINISHES any owned post-terminal cleanup — appending nothing, because the
+  terminal already stands — before it derives anything, so entering settlement over a half-
+  finished settlement finishes it; and a recorded terminal whose approved external PDF is missing
+  is recovered as its own governed delivery_recovery act, never reported as idempotent success.
+  A rerender replaces the DELIVERED PDF as well as the render evidence; the approved guide record
+  and its composition never change.
+steps:
+  - id: wig.plan
+    description: >
+      resolve the request plan against the bound sources: verify every source digest; verify every
+      relied-on syllabus fact against the syllabus bytes through its evidence passage; derive the
+      selected week's ordered meeting instances and no-class drops from the schedule alone; validate
+      the assessment projection artifact against its closed contract or record its honest
+      not_applicable/absent status; index the carried instructor decisions with their named human
+      source and scope; REFUSE the enumerated contradictions it can measure mechanically, carry forward
+      as disclosed-unresolved exactly the conflicts the request declared (declared_known_conflicts),
+      record the omissions, and record conflict_detection:
+      enumerated_mechanical_refusals_plus_declared_known — claiming NO general contradiction
+      discovery (corrected V01-006; the runbook was the one place the retired general-discovery
+      claim survived); pin the proposed profile by id,
+      version, path, and digest; and emit the digest-scoped resolved plan, the plain-language approval
+      summary, and the unfilled approval template into the session input root
+  - id: wig.approve
+    description: >
+      RECORD an affirmative decision a named human already made in answer to the one question the
+      summary ends with. The interface never decides, infers, defaults, or auto-confirms; a negative,
+      unclear, missing, or template response writes nothing; the recorder is never the approver; and
+      the approval binds the resolved plan by filename and canonical digest, the summary by name and
+      byte digest, the one private target, the approved scope, and the explicit negative-authority
+      block
+  - id: wig.produce
+    description: >
+      under the per-approval lock, re-measure the approved world from fresh reads; validate the
+      model-drafted guide document record against the approved plan (register attribution total and
+      exclusive, sources bound, OFFERING BOUNDARY, boundary safety); compose the guide markdown
+      deterministically from the checked record; render the private review PDF through the shared
+      no-install compile seam, measuring reproducibility honestly; stage the complete package in owned
+      same-volume staging; validate it there with the package check; promote atomically; then
+      SURVEY the approved clean-PDF destination before touching it; write the owned delivery
+      BRACKET recording both exact prior facts (what the history recorded before this run
+      and what actually stood at the destination); DELIVER the clean PDF; VERIFY the
+      delivered bytes against the package's own PDF and promote the bracket to `delivered`;
+      re-read it at its delivered phase so no terminal stands over an unverified delivery;
+      append the hash-chained TERMINAL binding the destination, the delivered digest, and
+      the exact delivered-bracket bytes; then run the ONE unified cleanup planner, which
+      re-reads the ledger, surveys the whole world, validates the complete package and
+      every object it would touch (an IMPLEMENTED GATE since V01-008, not a description:
+      exact membership in both directions, every canonical record under its own check,
+      and the standing terminal's own preview binding rather than the receipt's), and
+      appends nothing
+  - id: wig.revise
+    description: >
+      under the unchanged approval, stage a fully validated revision of the model-drafted content and
+      presentation (the plan digest unchanged), bind the predecessor receipt as lineage, swap trees
+      with the displaced good tree preserved until the swap succeeds; then SURVEY the approved clean-PDF destination before touching it; write the owned delivery
+      BRACKET recording both exact prior facts (what the history recorded before this run
+      and what actually stood at the destination); DELIVER the clean PDF; VERIFY the
+      delivered bytes against the package's own PDF and promote the bracket to `delivered`;
+      re-read it at its delivered phase so no terminal stands over an unverified delivery;
+      append the hash-chained TERMINAL binding the destination, the delivered digest, and
+      the exact delivered-bracket bytes; then run the ONE unified cleanup planner, which
+      re-reads the ledger, surveys the whole world, validates the complete package and
+      every object it would touch (an IMPLEMENTED GATE since V01-008, not a description:
+      exact membership in both directions, every canonical record under its own check,
+      and the standing terminal's own preview binding rather than the receipt's), and
+      appends nothing.
+      The displaced predecessor is removed only by that planner, and only after it validates as a
+      COMPLETE package against its era-exact preview binding; a staging sibling standing beneath a
+      completed terminal refuses in EVERY non-absent state (owned, foreign, malformed, unaccounted,
+      link-backed), and a foreign or malformed target marker refuses even when nothing else stands
+      beside it — both were classified but unreachable before V01-008. Since V01-009 the closure is
+      also closed over DIRECTORIES (an unexpected one, including an empty one, refuses), every
+      present lineage archive must be a direct regular file an earlier produced event recorded, the
+      run report must equal its deterministic recomposition, recursive removal is fail-closed and
+      reports PARTIAL CLEANUP rather than a completed one where anything survives, and private
+      render scratch is attempt-owned and durably recorded before the first byte is printed. Any
+      material plan change refuses as
+      MATERIAL DRIFT. Since V01-010 the rerender failure lifecycle is fail-closed end to end: the
+      rendering-phase bracket is never deleted while its recorded scratch stands, no event claims
+      a removal that absence did not verify, partial removals report PARTIAL CLEANUP with the
+      ownership evidence still standing, admissions are exact digests only, and lineage archives
+      must agree with and strictly precede the standing receipt under the one lineage authority.
+      Since V01-011 a revision writes a durable digest-bound cleanup transaction for its displaced
+      predecessor BEFORE appending the terminal that binds it. The predecessor validates as a
+      COMPLETE package at AUTHORITY-CREATION time (and again at any pre-terminal adoption) — not
+      at post-terminal recovery, where a terminal-authorized PARTIAL remainder is instead
+      reconciled as an exact byte-identical subset of the recorded manifest, re-proven afresh at
+      the destructive boundary immediately before the first predecessor mutation, and finished as
+      the same attributed cleanup, refusing anything the manifest does not explain. Since V01-012
+      every such record carries intended-bytes identity precomputed before its atomic write, and
+      the transaction is resolved through one deterministic composer whose byte-exact adoption
+      makes every declared field material. Since V01-013 that complete-world composer serves
+      creation and pre-terminal adoption ONLY: post-terminal verification re-establishes the
+      standing authority from durable current context through the one canonical post-terminal
+      verifier — exact terminal-bound bytes, grammar and canonical meaning, identities, roots,
+      receipt-and-terminal agreement, earlier-recorded-history rederivations, the era-exact
+      preview binding, and exact standing-subset reconciliation — never by recomposition, because
+      a partially cleaned predecessor cannot honestly be recomposed as a complete original tree.
+      The destructive boundary additionally closes over exact direct-entry kinds through one
+      canonical classifier (the root must be an ordinary directory; special and wrong-kind
+      states refuse before mutation; every entry is reclassified immediately before its own
+      chmod/unlink/rmdir, and a mid-execution change stops deletion immediately with honest
+      partial-cleanup reporting); post-evidence cleanup is genuinely non-enumerating and never
+      names a child it did not enumerate; and every direct staging-marker deletion — successful
+      production and revision included — structurally binds the marker's exact identity. Since
+      V01-014 every one of those authorities is ANCESTRY-CLOSED, not merely
+      final-entry-classified, through one canonical ancestry-aware chain classification: marker
+      shedding classifies the promoted root, every intervening component, and the marker itself
+      before any read and again immediately before the unlink; the post-terminal verifier
+      re-establishes target-root ancestry, the transaction and receipt component chains, and
+      predecessor-root ancestry after every mutation hook and before reading or reconciling
+      anything; the reconciliation walk prunes link-, special-, unrecorded-, and wrong-kind
+      directories before descent so nothing below them is enumerated, opened, or hashed; and
+      every destructive operation reclassifies the complete root-to-member chain immediately
+      before its own hash/chmod/unlink/rmdir, stopping at once on an ancestry change with prior
+      removals reported honestly and the durable authority standing
+  - id: wig.render
+    description: >
+      re-render the standing guide under the live unchanged approval: verify the tree against its
+      receipt and recorded history, re-render the PDF, and replace the preview through a
+      transaction-marked swap that recovery can settle from disk alone; then SURVEY the approved clean-PDF destination before touching it; write the owned delivery
+      BRACKET recording both exact prior facts (what the history recorded before this run
+      and what actually stood at the destination); DELIVER the clean PDF; VERIFY the
+      delivered bytes against the package's own PDF and promote the bracket to `delivered`;
+      re-read it at its delivered phase so no terminal stands over an unverified delivery;
+      append the hash-chained TERMINAL binding the destination, the delivered digest, and
+      the exact delivered-bracket bytes; then run the ONE unified cleanup planner, which
+      re-reads the ledger, surveys the whole world, validates the complete package and
+      every object it would touch (an IMPLEMENTED GATE since V01-008, not a description:
+      exact membership in both directions, every canonical record under its own check,
+      and the standing terminal's own preview binding rather than the receipt's), and
+      appends nothing.
+      Render evidence AND the delivered PDF change; the approved guide record and its composition do
+      not. Every render transient is removed only from a validated digest plan, never by filename
+  - id: wig.recover
+    description: >
+      reconstruct a lost guide from the approved plan, approval, and bound bytes ONLY when the rebuild
+      reproduces the recorded governed inputs byte-for-byte (and the recorded PDF hash where the
+      recorded production was measured byte-reproducible); a materially different rebuild refuses and
+      takes a revised plan and a fresh approval; settle any interrupted attempt deterministically from
+      the disk state, and STOP AND FLAG whatever is not uniquely explainable. A recorded terminal
+      whose approved external PDF is missing is recovered as its own governed delivery_recovery act,
+      with SURVEY the approved clean-PDF destination before touching it; write the owned delivery
+      BRACKET recording both exact prior facts (what the history recorded before this run
+      and what actually stood at the destination); DELIVER the clean PDF; VERIFY the
+      delivered bytes against the package's own PDF and promote the bracket to `delivered`;
+      re-read it at its delivered phase so no terminal stands over an unverified delivery;
+      append the hash-chained TERMINAL binding the destination, the delivered digest, and
+      the exact delivered-bracket bytes; then run the ONE unified cleanup planner, which
+      re-reads the ledger, surveys the whole world, validates the complete package and
+      every object it would touch (an IMPLEMENTED GATE since V01-008, not a description:
+      exact membership in both directions, every canonical record under its own check,
+      and the standing terminal's own preview binding rather than the receipt's), and
+      appends nothing. Settlement runs the SAME unified cleanup planner the uninterrupted
+      paths run — there is no second implementation that could apply weaker ownership rules merely
+      because execution was uninterrupted
+stop_conditions:
+  - any source digest, syllabus evidence passage, profile pin, meeting inventory, projection binding,
+    or target no longer verifies — MATERIAL DRIFT refuses at every seam
+  - the assessment projection carries an unknown field, a private path, answer-bearing or scoring
+    content, security instructions, workflow prose, or LMS/student data
+  - a plan that declares the assessment metadata essential finds the projection absent
+  - the schedule excludes every candidate meeting of the selected week
+  - a claim carries zero or two registers, a derived or common claim names no bound source, a
+    selected claim names no human decision, a meeting-scoped control is grounded by a decision
+    bound to another meeting or to no meeting at all, or a guide_suggestion claim is presented
+    as anything else
+  - the instructor-facing output would carry governance vocabulary, a section logistic, a person, a
+    private field name, a private path, or student data — a stop-and-flag error, never advisory
+  - the internal target OR the clean-PDF destination is unowned, foreign, link-backed, or inside
+    a repository, publication surface, LMS path, or private assessment path; an internal file
+    standing beside the destination, or a delivered PDF this approval never recorded, is STOP
+    AND FLAG detected BEFORE anything is written
+  - the attempt history is corrupt, foreign-versioned, or chain-broken — reported and left
+    byte-identical, never repaired
+human_reserved:
+  - whether this runbook ever becomes runnable, and how an operator interface offers it
+  - the selection of the proposed weekly profile and every teaching or presentation control on it
+  - pedagogical acceptance of any produced guide; approval of a plan is never that
+  - whether to hand any guide to anyone (control:release_human_authority)
+  - the correctness of any statistical content a guide links or drafts
+  - reconciling any disclosed source conflict
+forbidden_actions:
+  - running as a normal operation while lifecycle is proposed and runnable is false
+  - opening Assessment Program packages, child drafts, private manifests, items, keys, rubrics,
+    scoring or security material, companion material, or LMS/student data
+  - writing outside the approved target root, the session input root's digest-scoped artifacts, and
+    the kernel's own private attempt history
+  - targeting a private assessment path, a course repository, a public surface, or an LMS
+  - deciding, minting, or auto-confirming an approval, or treating an unfilled template as one
+  - presenting a guide_suggestion draft as derived, selected, or common, or printing register marks,
+    labels, legends, or any governance narration on the instructor-facing page
+  - naming a room, office hours, an LMS shell, a due-date phrase, a student datum, or ANY person
+    the plan does not explicitly carry; the offering's own dates, weekdays, slots, and times DO
+    print, but only as the canonical schedule declares them
+  - carrying a point value out of the assessment projection, or any assessment fact out of a source
+    that does not own it
+  - publication, deployment, staging to a public surface, release, promotion, or any LMS action
+limitations: >
+  A candidate procedure for a synthetic-only kernel. Nothing here is established, normal, accepted, or
+  production-ready; all evidence is synthetic; and every activation, selection, acceptance, and release
+  decision remains human-reserved.

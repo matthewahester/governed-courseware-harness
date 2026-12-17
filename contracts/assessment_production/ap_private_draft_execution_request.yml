@@ -1,0 +1,59 @@
+# v3-native input for the smallest safe Assessment Production executor vertical.
+id: contract:ap_private_draft_execution_request
+kind: artifact_contract
+version: 0.1.0
+title: Private Key-Free Assessment Draft Execution Request
+owner: assessment_production
+target_surface: private
+provenance:
+  v3_native: true
+  disposition: v3_native
+summary: >
+  A bounded request consumed by scripts/assessment_production_cli.py produce-private-drafts. It creates a
+  private, key-free student-draft package from an Authoring-owned public outline and newly authored key-free
+  cards, or from named existing private material only after a matching human access grant. It has no v2
+  runtime dependency and does not create keys, solutions, rubrics, secure variants, student-final artifacts,
+  PDFs, delivery packages, LMS writes, or releases.
+required_fields:
+  - schema_type                    # ap_private_draft_request
+  - request_id
+  - resolution
+  - human_authorization             # exact produce_private, named human, scope, source
+  - inputs.public_outline_ref       # relative to CLI --public-root
+  - private_reads                   # explicit list; [] must be stated when no existing private material is read
+  - package.package_id
+conditional_fields:
+  package.cards: required and non-empty when inputs.private_card_bundle_ref is absent
+  private_content_access_grant: >
+    Required only when private_reads is non-empty; it must name exactly the declared material paths, with
+    path/role/status, private_root_identity, a canonical private_root_fingerprint matching CLI --private-root,
+    read_permission: granted, purpose, scope, boundary statement, and named human grantor. It must be absent
+    when private_reads is [].
+  inputs.private_card_bundle_ref: must be named in private_reads and covered by the matching grant
+  card.bank_reference: required only when a card reuses named existing private bank material
+runtime_rules:
+  output_root_is_cli_supplied: true
+  declared_roots_must_be_disjoint: input_root, public_root, private_root (when supplied), and target_root
+  private_root_is_canonically_fingerprint_bound_to_grant_when_reading: true
+  ingress_private_read_validation: >
+    Before any named existing private material is read, the executor validates the request's inline named
+    private-content access grant against the declared private root and its canonical fingerprint. This ingress
+    check does not make a later package self-authenticating.
+  final_package_path: assessment_production/<safe-package-id>
+  transactional_write: true
+  produces_key_free_student_drafts_only: true
+  rejects:
+    - missing or non-human produce_private authorization
+    - inferred/synthesized private read access or an unnamed private read
+    - public/render/export/LMS output roots (including _site, docs, _book, dist, site, and gh-pages), traversal, symlink escapes, or overwrite
+    - keys, answers, solutions, rubrics, scoring, points, dates, secure variants, delivery/LMS content
+    - raw HTML or presentation/link/layout TeX in student-visible draft text
+    - semantic card/prompt identifiers in student-visible metadata; this core accepts only card-<digits> and prompt-<digits>
+    - silent inventory gaps or held answers carrying values
+checked_by: check:ap_private_draft_runtime
+limitations: >
+  This is the initial AP vertical only. Verification/keying, security, correctness, accessibility, source
+  rights, secure variants, student-final, companion, PDF/render, delivery, LMS, and release stay separately
+  gated or human-reserved. The runtime refuses recognizable public-project markers and unsafe path segments,
+  but a neutral directory name cannot certify private classification; the operator remains responsible for
+  selecting an actually private target root.

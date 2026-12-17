@@ -1,0 +1,93 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape). v3-native.
+id: contract:course_shell_summary
+kind: artifact_contract
+version: 0.1.0
+title: Course shell and profile health summary
+owner: polish
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  A lightweight, incrementally reusable observation of ONE course's PUBLIC SHELL — the landing page and
+  navigation, the syllabus and schedule, instructor/contact presentation, top-level local links, and
+  currentness signals — together with the health of that course's profile binding. It is what a Curriculum
+  Sweep reads instead of re-inspecting every lesson page of every course to answer a portfolio question.
+why_it_exists: >
+  Re-reading an entire portfolio to answer "does each course have a resolvable shell?" is disproportionate,
+  and a sweep that did it would collapse into a deep all-course scan. But a cache that could quietly answer
+  FOR the artifact would reintroduce, at portfolio scale, the trust-standing-in-for-evidence this family
+  exists to remove. This record is the compromise the control names: evidence WITH A BASIS, reusable only
+  while that basis holds.
+the_three_summary_rules: >
+  (1) EVIDENCE WITH A BASIS — it records the exact public inputs it summarizes, the analyzer and control
+  versions that produced it, and the profile/decision bindings in force, so it can be shown stale.
+  (2) NEVER A SUBSTITUTE FOR THE ARTIFACT — it carries shell-level facts only. A claim needing
+  artifact-level evidence (is this page well-formed? does this role conform?) is NOT satisfied here; it is
+  ROUTED to a Course Review. (3) A STALE SUMMARY IS RECOMPUTED, never silently used — and, because
+  recomputation is cheap and correct, staleness is not itself a finding.
+required_fields:
+  - schema_type                 # course_shell_summary
+  - summary_version
+  - course_id                   # the STABLE registry identity; never a filesystem path
+  - slug
+  - resolution                  # how the local checkout was resolved, and whether it verified
+  - public_shell_evidence       # landing/nav/syllabus/schedule/contact/link observations
+  - currentness_signals         # every term/year signal found, and where
+  - profile_binding_health      # absent | resolved | invalid | stale, with the reason
+  - cache_basis                 # §cache_basis below; what makes reuse legitimate
+  - private_content_exclusion   # §private_content_exclusion below; VERIFIED, not asserted
+  - summary_digest              # recomputed on load
+optional_fields:
+  - title
+  - observed_paths              # the public files actually opened, for audit
+  - notes
+  - date
+  - limitations
+cache_basis: >
+  The basis is what makes a cached summary reusable, and every field in it is a way the summary could be
+  wrong if it changed underneath: `public_input_digest`, `analyzer_id` and `analyzer_version` (a changed
+  analyzer asks different questions), `control_ref` and `control_version` (a changed control changes what
+  the answers MEAN — read from the control RECORD, never a constant, so it cannot drift from the doctrine
+  it names), `profile_ref`/`profile_version`/`profile_artifact_digest` and `decision_refs_digest` (a
+  changed or newly-grounded binding changes profile health), and `computed_date`.
+public_input_digest_covers: >
+  THREE things, because the shell evidence depends on all three. (1) The exact file SET read — a
+  different set is a different shell even if every shared file matches. (2) The BYTES of those files,
+  hashed at the moment they were read, so the basis that is COMPARED is the basis that was OBSERVED; a
+  digest computed by re-reading would describe a second, possibly different read. (3) The RESOLUTION
+  VERDICT of every link and navigation target. The third is the one that is easy to miss and the most
+  consequential: a link's verdict depends on whether a file that is NEVER OPENED exists, so deleting a
+  linked page leaves every opened byte identical — and without it the basis would not move, the cache
+  would hit, and a real `top_level_link_failure` would be silently suppressed. The symmetric failure is
+  as bad: a repaired link would go on being reported broken forever.
+profile_artifact_binding: >
+  The basis binds the profile ARTIFACT, not only its pin. Binding the pin alone cannot notice that the
+  canonical record moved underneath: when the pin matched at cache time, `profile_ref` and
+  `profile_version` are identical before and after, so an edited profile would leave the basis unchanged
+  and a governed `profile_binding_invalid` finding would be suppressed behind a cache hit.
+cache_validity_rule: >
+  A cached summary is REUSED only when ALL of these match the current run: the public input digest, the
+  analyzer id and version, the control ref and version, and the applicable profile and decision bindings.
+  Any mismatch means RECOMPUTE. Partial reuse is not permitted — a summary is reusable as a whole or not at
+  all, because its fields were computed together against one basis and mixing them would produce an
+  observation that was never true at any single moment.
+private_content_exclusion: >
+  Not an assertion that private material was avoided — a RECORD OF WHAT WAS DONE about it. It carries the
+  exclusion patterns in force, the behavioural probe results proving those patterns actually exclude known
+  private shapes (a decoy pattern cannot satisfy a probe textually), the count of public paths opened, the
+  count of private paths opened (which must be ZERO), and the method by which that was established. A
+  summary whose private-path count is not zero is refused, not annotated.
+what_it_may_not_carry: >
+  Any private assessment content, item text, answer key, rubric, point value, due date, submission
+  contract, secure item, or LMS/student material — by construction, since none of it is ever opened. It
+  also may not carry a course-native finding, a repair handoff, a preview id, a write grant, or a closure:
+  a summary observes, and observation is not judgement, authorization, or repair.
+checked_by: check:curriculum_sweep_summary
+governed_by: policy:polish_format_consistency
+limitations: >
+  Public shell structure and profile-binding health only, for one course, at one moment, under one stated
+  basis. EVIDENCE, NOT CERTIFICATION. A course whose shell resolves cleanly may still be wrong in every
+  way that matters; nothing here speaks to correctness, pedagogy, accessibility conformance, source
+  legality, or release readiness.

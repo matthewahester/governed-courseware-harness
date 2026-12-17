@@ -1,0 +1,10 @@
+# SYNTHETIC bad fixture — INERT. A keying operation is performed with no matching grant. Expected: BLOCK.
+schema_type: ap_operation_grant_case
+bad_for: [ap_operation_grant]
+expect_error_contains: "WITHOUT its named operation grant"
+run:
+  authorization: produce_private
+  state_claim: {}
+operations: [verification_execution, keying]
+grants:
+  - {grant_id: g1, operation: verification_execution, named_target: "_state/verification/w6", authorization: produce_private, granted_by: "human (instructor)"}

@@ -1,0 +1,27 @@
+id: check:accessibility_source_register
+kind: check
+version: 0.1.0
+title: Accessibility source register governance (evidence, not authority)
+check_type: structural
+automated_or_reviewer: automated
+blocking: false
+descriptive_only: false
+canonical_path: checks/accessibility/accessibility_source_register.yml
+executable: scripts/check_accessibility_source_register.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only STRUCTURAL check of an OFFLINE accessibility source register
+  (kind: accessibility_source_register), per docs/accessibility-readiness-model.md §8. It validates that the
+  register declares authority: evidence_only, that every entry carries the governed shape (source_type,
+  authority_posture, dates, retrieval_date, source_basis, maintenance_state, changelog), that supersession
+  references resolve within the register, and that NOTHING in it decides applicability, conformance, or a
+  legal question (no gate_status, no conformance verdict, no write/release authority) — and that
+  human_confirmed_applicability is a NOTE, never a boolean decision. It performs and requires NO network
+  access. Evidence, not certification. Exit 0 = clean; writes nothing. `--self-test` validates the canonical
+  register(s) under registries/ plus the bad fixtures under examples/accessibility_source_register_fixtures/.
+limitations: >
+  Governs the register RECORD's shape and its evidence-not-authority discipline only. It establishes no
+  legal applicability and no conformance; those remain human/legal and human-reserved determinations.

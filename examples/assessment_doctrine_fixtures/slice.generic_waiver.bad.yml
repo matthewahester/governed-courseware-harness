@@ -1,0 +1,22 @@
+assessment_slice_policy:
+  mode: enforce
+  slice_reuse_waivers:
+  - disposition: cumulative_review_reapplication
+    rationale: n/a
+    target: final
+bad_for:
+- ap_slice_policy
+expect_error_contains: generic
+members:
+- assessment_role: homework_problem_set
+  card_ref: hw1
+  is_cumulative_final: false
+  is_graded: true
+  slice_inventory:
+  - family: G
+    slice_id: S1
+    source_role: prompt_data
+    variant_id: S1_v
+  slice_reuse:
+    variant: fresh_required
+schema_type: ap_slice

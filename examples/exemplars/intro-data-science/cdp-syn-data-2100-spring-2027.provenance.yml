@@ -1,0 +1,360 @@
+schema_type: course_offering_interpretation_plan_request_provenance
+grammar_version: 0.2.0
+record:
+  record_id: coi-syn-data-2100-spring-2027
+  revision: 1
+  record_digest: 8d5f27f8a4b83dd151e4299b05409392b75b954394dcb3a7331939aed6fdad4c
+  scope: ordinary
+record_file:
+  path: offering-reading.r1.yml
+  sha256: 3a9a6fb5e95b5e06ac33c5db0b95cb3d0bf3d6f3f99aa6afdfb400dfb662bc78
+status: derived
+blockers: []
+provenance:
+  artifact_families:
+    governing:
+    - I-units
+    class: derived
+    support: []
+    origins:
+    - F-labs
+    - F-unit-1
+    - F-unit-2
+    - F-unit-3
+    - I-units
+    classification: public_eligible
+    derived_from: the chosen configuration's family shape and the unit plan's labs
+  audience:
+    governing:
+    - I-audience
+    class: interpretation
+    support: []
+    origins:
+    - F-audience
+    - I-audience
+    classification: public_eligible
+  constraints:
+    governing:
+    - I-constraints
+    class: interpretation
+    support: []
+    origins:
+    - F-access
+    - F-graded-lms
+    - F-synthetic
+    - I-constraints
+    classification: public_eligible
+  course.contact_pattern:
+    governing:
+    - I-contact
+    class: interpretation
+    support: []
+    origins:
+    - F-delivery
+    - F-meetings
+    - I-contact
+    classification: public_eligible
+  course.course_id:
+    governing:
+    - F-label
+    class: fact
+    support:
+    - F-label
+    origins:
+    - F-label
+    classification: public_eligible
+  course.credits:
+    governing:
+    - F-credits
+    class: fact
+    support:
+    - F-credits
+    origins:
+    - F-credits
+    classification: public_eligible
+  course.delivery_mode:
+    governing:
+    - I-delivery-mode
+    class: interpretation
+    support: []
+    origins:
+    - F-delivery
+    - I-delivery-mode
+    classification: public_eligible
+  course.title:
+    governing:
+    - F-title
+    class: fact
+    support:
+    - F-title
+    origins:
+    - F-title
+    classification: public_eligible
+  course_intent:
+    governing:
+    - F-purpose
+    class: fact
+    support:
+    - F-purpose
+    origins:
+    - F-purpose
+    classification: public_eligible
+  instructional_baseline:
+    governing:
+    - D-config
+    class: configuration
+    support: []
+    origins:
+    - D-config
+    classification: public_eligible
+    derived_from: the chosen starting configuration starting_configurations/course_draft_p4_lab_led.0.3.0.yml
+  instructional_labs:
+    governing:
+    - I-units
+    class: derived
+    support: []
+    origins:
+    - F-labs
+    - F-unit-1
+    - F-unit-2
+    - F-unit-3
+    - I-units
+    classification: public_eligible
+    derived_from: units and lab bases from the record, role from the configuration's
+      shape, and each lab's title, purpose, workload, setup, demonstration and files
+      from the run
+  outcomes[0]:
+    governing:
+    - F-out-1
+    class: fact
+    support:
+    - F-out-1
+    origins:
+    - F-out-1
+    classification: public_eligible
+  outcomes[1]:
+    governing:
+    - F-out-2
+    class: fact
+    support:
+    - F-out-2
+    origins:
+    - F-out-2
+    classification: public_eligible
+  outcomes[2]:
+    governing:
+    - F-out-3
+    class: fact
+    support:
+    - F-out-3
+    origins:
+    - F-out-3
+    classification: public_eligible
+  site_presentation:
+    governing:
+    - D-config
+    class: configuration
+    support: []
+    origins:
+    - D-config
+    classification: public_eligible
+    derived_from: the chosen starting configuration starting_configurations/course_draft_p4_lab_led.0.3.0.yml
+  source_posture:
+    governing:
+    - I-sources
+    class: interpretation
+    support: []
+    origins:
+    - F-materials
+    - I-sources
+    classification: public_eligible
+  syllabus.path:
+    governing: []
+    class: source
+    support: []
+    origins: []
+    classification: public_eligible
+    derived_from: sources.syllabus.path (the record's own binding, relative to the
+      same input root)
+  syllabus.sha256:
+    governing: []
+    class: source
+    support: []
+    origins: []
+    classification: public_eligible
+    derived_from: sources.syllabus.sha256 (re-measured byte identity)
+  syllabus.status:
+    governing: []
+    class: source
+    support: []
+    origins: []
+    classification: public_eligible
+    derived_from: sources.syllabus.role 'official'
+  syllabus_facts.calendar.end_date:
+    governing:
+    - F-end
+    class: fact
+    support:
+    - F-end
+    origins:
+    - F-end
+    classification: public_eligible
+  syllabus_facts.calendar.start_date:
+    governing:
+    - F-start
+    class: fact
+    support:
+    - F-start
+    origins:
+    - F-start
+    classification: public_eligible
+  syllabus_facts.credit_hours:
+    governing:
+    - F-credits
+    class: fact
+    support:
+    - F-credits
+    origins:
+    - F-credits
+    classification: public_eligible
+  syllabus_facts.delivery_pattern:
+    governing:
+    - I-pattern
+    class: interpretation
+    support: []
+    origins:
+    - F-credits
+    - F-delivery
+    - I-pattern
+    classification: public_eligible
+  syllabus_facts.meeting_pattern:
+    governing:
+    - F-meetings
+    class: fact
+    support:
+    - F-meetings
+    origins:
+    - F-meetings
+    classification: public_eligible
+  syllabus_facts.term:
+    governing:
+    - F-term
+    class: fact
+    support:
+    - F-term
+    origins:
+    - F-term
+    classification: public_eligible
+  units:
+    governing:
+    - I-units
+    class: interpretation
+    support: []
+    origins:
+    - F-labs
+    - F-unit-1
+    - F-unit-2
+    - F-unit-3
+    - I-units
+    classification: public_eligible
+summary_rows:
+- topic: Course
+  text: 'Introductory Data Science (SYN-DATA-2100): the name from the syllabus ("Course:
+    SYN-DATA-2100, Introductory Data Science"); the number from the syllabus ("Course:
+    SYN-DATA-2100, Introductory Data Science")'
+- topic: Term and dates
+  text: 'Spring 2027, 2027-01-19 to 2027-04-30: the term from the syllabus ("Term:
+    Spring 2027"); the start from the syllabus ("Classes begin Jan. 19, 2027."); the
+    end from the syllabus ("Classes end Apr. 30, 2027.")'
+- topic: Credits and meetings
+  text: '3 credit hours, meeting Tuesday and Thursday, 75 minutes: the credits from
+    the syllabus ("Credits: 3 credit hours"); the meetings from the syllabus ("Meetings:
+    Tuesday and Thursday, 75 minutes, in a computer lab")'
+- topic: Delivery
+  text: 'in person, read as standard three credit, meeting as two 75-minute lab sessions
+    per week: from my reading of the syllabus ("Delivery: in person; every meeting
+    is a hands-on lab session, so the course is lab-led"); the delivery form from
+    my reading of the syllabus ("Delivery: in person; every meeting is a hands-on
+    lab session, so the course is lab-led"); the contact pattern from my reading of
+    the syllabus ("Delivery: in person; every meeting is a hands-on lab session, so
+    the course is lab-led")'
+- topic: Purpose, audience and constraints
+  text: 'the purpose from the syllabus ("Students learn to work with real-looking
+    data from start to finish: to clean and summarize ..."); the audience from my
+    reading of the syllabus ("Audience: first- and second-year undergraduates in any
+    major; college algebra is the only ..."); the constraints from my reading of the
+    syllabus ("All course materials are on the public course site at no cost; graded
+    work stays in the ...")'
+- topic: Outcomes
+  text: '3 outcomes: 3 from the syllabus'
+- topic: Unit plan
+  text: '3 units, unit-01, unit-02, unit-03: from my proposal from the syllabus ("Unit
+    1 (weeks 1-5): Exploring and summarizing data - distributions, center and spread,
+    ..."); the starting configuration asks for one unit per week'
+- topic: Starting configuration
+  text: '"Lab-led course", chosen for this course only and never a default: your decision
+    of 2026-12-12 ("SYN-DATA-2100 uses P4, lab-led, version 0.3.0, with no modifiers.")'
+- topic: Site appearance and teaching depth
+  text: set by that starting configuration
+- topic: Course shape
+  text: 'a lab for every unit, with no lecture-note pages: from the starting configuration'
+- topic: Labs
+  text: 'Exploring and summarizing data, Relationships and fitted lines, Sampling
+    variability and confidence intervals each carry a lab, placed in the unit plan
+    I proposed from the syllabus: Exploring and summarizing data rests on the syllabus
+    ("The syllabus teaches Unit 1 through Lab 1, Summarizing bike-share trip ...");
+    Relationships and fitted lines rests on the syllabus ("The syllabus teaches Unit
+    2 through Lab 2, Fitting a line to apartment ..."); Sampling variability and confidence
+    intervals rests on the syllabus ("The syllabus teaches Unit 3 through Lab 3, Resampling
+    a cafe spending ..."). Each lab''s title, purpose, workload, setup and files,
+    any demonstration, and any lab-target adjustment with its reason were supplied
+    for this run'
+- topic: Sources
+  text: '0 source(s): from my reading of the syllabus ("The labs on the public course
+    site are the course text; no textbook is required.")'
+- topic: Not produced by this draft
+  text: the syllabus asks for "The due dates and instructions for all graded work
+    are posted in the LMS.", which this draft does not produce, as you decided on
+    2026-12-12
+authority:
+  kind: ordinary_activation
+  record: decisions/authoring/course_draft_offering_route_activation.yml
+  sha256: 1ae8b46a8afdf1986f7a79170830d857e6b88484561e88b1d6e6b1037bd43122
+capability:
+  record: decisions/authoring/course_draft_offering_route_v01_proposal.yml
+  sha256: 27a55bdbbb0e7b9b6ae33956acc4aece6e33178ebb81d7277bfb70a6b4fe7448
+configuration:
+  path: starting_configurations/course_draft_p4_lab_led.0.3.0.yml
+  sha256: a89730d271acabec23da414c4dcf52d291dd702ce1fc1dae5381c4d3ae9477c4
+  configuration_id: course_draft_p4_lab_led
+  version: 0.3.0
+  title: Lab-led course
+catalog_identity:
+  status: not_applicable
+  settled_by: nothing_to_compare
+  entries: []
+  detail: the record resolves no catalog label and section to compare
+open_questions_not_blocking: []
+accepted_capability_gaps:
+- gap: G-graded
+  decision: D-graded
+  requirement:
+  - F-graded-lms
+grants_no_authority:
+  approval: false
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  private_content_access: false
+  declassification: false
+limitations:
+- 'The request is complete in the Course Draft plan grammar and resolves under the
+  kernel, but it is not a plan anyone approved: draft-plan resolves it, the one plain-language
+  approval decides it, and nothing here approves, produces, or publishes anything.'
+- Record-backed values come from one saved reading of one syllabus; quote occurrence
+  and typed corroboration are bounded mechanical evidence, not certification that
+  the reading is right.
+- 'Pages, lab text, and downloads are never derived: they are authored per run under
+  the approved plan.'
+request: cdp-syn-data-2100-spring-2027.yml

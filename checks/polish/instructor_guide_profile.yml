@@ -1,0 +1,50 @@
+id: check:instructor_guide_profile
+kind: check
+version: 0.4.0
+title: Instructor guide profile governance (structural + authority-safety + register attribution)
+check_type: structural
+automated_or_reviewer: automated
+blocking: false
+descriptive_only: false
+canonical_path: checks/polish/instructor_guide_profile.yml
+executable: scripts/check_instructor_guide_profile.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only STRUCTURAL + AUTHORITY-SAFETY check of an instructor guide profile
+  (template_kind: instructor_guide_profile), per docs/instructor-guide-model.md. It REUSES
+  polish_profile_eval.profile_authority_escalations (the runtime authority-safety guard) so the static and
+  runtime halves cannot drift, polish_page_anatomy.is_private_path for private-path safety, and
+  _boundary_terms.PRIVATE_FIELDS for the private-content lexicon rather than a second copy of it. It
+  also validates an optional role `render_as` as executable list/prose presentation grammar, so a selected
+  profile cannot silently fall back to an unsupported hard-coded layout.
+  enforces the family's central invariant, REGISTER ATTRIBUTION — every role carries exactly one register
+  (TOTAL and EXCLUSIVE), and a role drawing on more than one declares `mixed` and NAMES its contributors —
+  plus the CLOSED register vocabulary, the CLOSED teaching and presentation control sets, the CLOSED
+  assessment metadata projection (by path, role, and status only; a manifest's free-text notes are content),
+  the mandatory-EMPTY section-variable slots that belong to the receiving instructor, the grounding rule for
+  a `required` role, and the non-claims a guide must carry (that a meeting will fit its time, and that
+  another instructor should adopt any of it). Since v0.2.0 it additionally enforces the FIVE-register vocabulary
+  including `guide_suggestion`; each register's governed instructor-facing DISPLAY LABEL (`common` must read as a
+  course commitment, `guide_suggestion` as draft/unreviewed); that a `mixed` role declares BOTH its contributing
+  registers AND a required child_claim_attribution, since `mixed` is a container that may never obscure
+  attribution; that a role whose OWN register is `guide_suggestion` is never `applicability: required`, AND — closing the
+  route a one-word edit would otherwise open — that a required `mixed` role which a `guide_suggestion` child
+  may fill declares `required_kind: presence`, so the weaker claim (the slot must appear; nobody has checked
+  what fills it) is DECLARED rather than promised in prose; and the PREFERRED RENDERED `output_extent` target with its counting
+  basis and its advisory-never-a-gate source-length posture, REFUSING the retired v0.1.0 source-line ceiling
+  wherever it reappears and raising NO finding for a line count. It also enforces that a `proposed` LIFECYCLE
+  profile carries no selection and an `active` one names an external, human-recorded selection, so a proposed
+  profile can never be silently treated as active. Evidence, not certification. Exit 0 = clean;
+  writes nothing. `--self-test` validates every canonical instructor-guide profile plus the bad fixtures
+  under examples/instructor_guide_profile_fixtures/.
+limitations: >
+  Governs the profile RECORD's shape, authority-safety, and register attribution only. It never sees a
+  PRODUCED guide, so it verifies DECLARATIONS and not outcomes: that a `mixed` role obliges child-claim marks,
+  not that any rendered guide carries them; that a rendered-extent target is declared, not that any guide
+  meets it. Those halves are implementation-tranche obligations and are not claimed here. It certifies no
+  pedagogy, no teaching quality, no statistical or mathematical correctness, no pacing, no completeness, no
+  accessibility conformance, and no release readiness, and it grants nothing. Whether to teach this way,
+  whether a colleague adopts any of it, and whether to hand a guide over all remain human.

@@ -1,0 +1,542 @@
+# map-data.yml: what governed-courseware-harness (GCH 1.0) is made of, in one machine-readable file.
+# Written by hand from the files it names. build_map.py checks it against the repository (every path exists, every
+# count and version recounts to the value given here) and generates system-map.tex from it.
+# EXPLANATORY, NEVER AUTHORITY (OPERATING_RULES.md sections 4 and 9). Where this file and the repository disagree,
+# the repository is right and this file is out of date.
+record: architecture_map
+system: governed-courseware-harness
+short_name: GCH
+command: gch
+release: "1.0.0"
+basis:
+  commit: 9ced269
+  date: "2026-12-16"
+  note: >
+    The commit the map was written from. It is in the author's private development repository
+    (docs/development-history.md), so its id does not resolve in the public one.
+
+# --- facts ---------------------------------------------------------------------------------------------------------
+# Every count and version the map states, once each, with the rule that recounts it. The PDFs, and the checks in
+# build_map.py, read the values here. Rules:
+#   files: GLOB                          how many files match
+#   files_with: {glob, regex}            how many of them have a line that matches
+#   list_length: {file, key}             the length of one top-level list of a YAML file
+#   importers_of: MODULE                 how many files under scripts/ import that module (read from the code)
+#   match: {file, regex}                 the text the regex's one group finds, which must equal the value
+facts:
+  skills: {value: 5, files: ".agents/skills/*/SKILL.md"}
+  commands: {value: 4, files: "scripts/*_cli.py", except: [check_gch_cli.py, validate_v3_cli.py]}
+  domain_modules: {value: 27, files: "scripts/_gch/*/*.py", except: [__init__.py]}
+  shared_helpers: {value: 2, files: "scripts/_gch/*.py", except: [__init__.py]}
+  contracts: {value: 126, files: "contracts/*/*.yml"}
+  controls: {value: 24, files: "controls/*/*.yml"}
+  control_profiles: {value: 9, files: "control_profiles/*.yml"}
+  template_profiles: {value: 58, files: "template_profiles/*.yml"}
+  starting_configurations: {value: 21, files: "starting_configurations/*.yml"}
+  decisions: {value: 44, files: "decisions/*/*.yml"}
+  registries: {value: 4, files: "registries/*.yml"}
+  runbooks: {value: 26, files: "runbooks/*/*.yml"}
+  runbooks_runnable: {value: 21, files_with: {glob: "runbooks/*/*.yml", regex: '^runnable: true\b'}}
+  check_records: {value: 110, files: "checks/*/*.yml"}
+  check_scripts: {value: 107, files: "scripts/check_*.py"}
+  validators: {value: 39, files: "scripts/validate_*.py"}
+  handbook_entries: {value: 17, list_length: {file: handbook/reference/handbook.entries.yml, key: entries}}
+  exemplars: {value: 5, files: "examples/exemplars/*/README.md"}
+  bridge_course_draft_operations: {value: 16, list_length: {file: contracts/integration/studio_authoring_bridge.yml, key: operations}}
+  gateway_operations: {value: 3, list_length: {file: contracts/integration/courseware_gateway.yml, key: operations}}
+  boundary_importers: {value: 40, importers_of: _boundary_terms}
+  control_model_importers: {value: 5, importers_of: _control_model}
+  resolver_importers: {value: 15, importers_of: polish_resolver}
+  workbench_importers: {value: 37, importers_of: polish_workbench}
+  key_free_importers: {value: 15, importers_of: _key_free_draft_safety}
+  name_screen_importers: {value: 16, importers_of: _name_screen}
+  package_version: {value: "1.0.0", match: {file: CITATION.cff, regex: '^version: (\S+)'}}
+  runner_version: {value: "0.9.0", match: {file: scripts/run_validators.py, regex: '^RUNNER_VERSION = "([^"]+)"'}}
+  course_draft_kernel: {value: "0.2.0", match: {file: scripts/_course_draft.py, regex: '^KERNEL_VERSION = "([^"]+)"'}}
+  assessment_draft_kernel: {value: "0.1.0", match: {file: scripts/_gch/assessment_draft/records.py, regex: '^KERNEL_VERSION = "([^"]+)"'}}
+  assessment_program_kernel: {value: "0.1.0", match: {file: scripts/_assessment_program.py, regex: '^KERNEL_VERSION = "([^"]+)"'}}
+  weekly_guide_kernel: {value: "0.14.0", match: {file: scripts/check_weekly_instructor_guide_runtime_records.py, regex: '^KERNEL_VERSION = "([^"]+)"'}}
+  guide_program_kernel: {value: "0.3.0", match: {file: scripts/check_instructor_guide_program_runtime_records.py, regex: '^PROGRAM_KERNEL_VERSION = "([^"]+)"'}}
+  site_presentation: {value: "0.8.0", match: {file: template_profiles/site_layout.course_family_sections_quiet_math_standing_v2.yml, regex: '^version: "?([0-9.]+)'}}
+  problem_set_structure: {value: "0.7.0", match: {file: template_profiles/assessment_document_anatomy.problem_set_v7.yml, regex: '^version: "?([0-9.]+)'}}
+  pdf_appearance: {value: "0.3.0", match: {file: template_profiles/assessment_pdf_style.course_handout_standard_tagged_v3.yml, regex: '^version: "?([0-9.]+)'}}
+  teaching_format: {value: "0.2.0", match: {file: template_profiles/instructor_guide.weekly_teaching_guide_v2.yml, regex: '^version: "?([0-9.]+)'}}
+  guide_layout: {value: calm_v2, match: {file: template_profiles/instructor_guide.weekly_teaching_guide_print_v2.yml, regex: '^ +presentation: (\S+)'}}
+  course_draft_epoch: {value: "2026-12-12", match: {file: decisions/authoring/course_draft_current_default.yml, regex: '^  record: decisions/authoring/course_draft_default_epoch\.([0-9-]+)\.yml'}}
+  assessment_epoch: {value: "2026-12-09", match: {file: decisions/assessment_production/assessment_draft_current_default.yml, regex: '^  record: decisions/assessment_production/assessment_draft_default_epoch\.([0-9-]+)\.yml'}}
+  guide_epoch: {value: "2026-12-09", match: {file: decisions/instructor_guide/weekly_instructor_guide_current_default.yml, regex: '^  record: decisions/instructor_guide/weekly_instructor_guide_default_epoch\.([0-9-]+)\.yml'}}
+  technical_review: {value: "0.3.0", match: {file: contracts/shared/technical_review_brief.yml, regex: '^version: (\S+)'}}
+  technical_review_lifecycle: {value: proposed, match: {file: contracts/shared/technical_review_brief.yml, regex: '^lifecycle: (\S+)'}}
+  gateway_contract: {value: "0.2.0", match: {file: contracts/integration/courseware_gateway.yml, regex: '^version: (\S+)'}}
+  gateway_lifecycle: {value: active, match: {file: contracts/integration/courseware_gateway.yml, regex: '^lifecycle: (\S+)'}}
+  bridge_contract: {value: "0.16.0", match: {file: contracts/integration/studio_authoring_bridge.yml, regex: '^version: (\S+)'}}
+  bridge_lifecycle: {value: active, match: {file: contracts/integration/studio_authoring_bridge.yml, regex: '^lifecycle: (\S+)'}}
+  product_view_contract: {value: "0.1.1", match: {file: contracts/integration/courseware_product_view.yml, regex: '^version: (\S+)'}}
+  product_view_lifecycle: {value: proposed, match: {file: contracts/integration/courseware_product_view.yml, regex: '^lifecycle: (\S+)'}}
+  planning_export_lifecycle: {value: active, match: {file: contracts/assessment_production/assessment_program_guide_planning_export.yml, regex: '^lifecycle: (\S+)'}}
+
+# --- roles: what kind of thing a component is ----------------------------------------------------------------------
+roles:
+  authority: {label: "Authority", meaning: "Governs what the harness may do. Only OPERATING_RULES.md is the binding rule file."}
+  entry: {label: "Entry", meaning: "Where a person, an assistant or a client starts."}
+  code: {label: "Code", meaning: "Runs a workflow, or is shared by the code that does."}
+  record: {label: "Governed record", meaning: "A versioned YAML file that code reads, resolves and often binds by SHA-256."}
+  verification: {label: "Verification", meaning: "Checks the records, the code or a product. Evidence, never certification."}
+  human: {label: "Human-reserved", meaning: "Decided by a named person; no code path decides it."}
+  inactive: {label: "Candidate, not active", meaning: "In the tree and tested, but nothing selects it."}
+  explanatory: {label: "Explanatory", meaning: "Describes the harness. Governs nothing."}
+
+# --- layers and components -----------------------------------------------------------------------------------------
+# `paths` are checked to exist. `text` is what the atlas prints; {name} stands for a fact's value. `short` is the name
+# used when another component refers to this one.
+layers:
+  - id: entry
+    name: "Entry and onboarding"
+    summary: "Where a person or an AI assistant starts, and the one binding rule file."
+  - id: workflows
+    name: "Workflows"
+    summary: "Three drafting workflows, two of them with a whole-semester program. One approval for each plan."
+  - id: shared_code
+    name: "Shared code"
+    summary: "Parts moved out of four large kernel files, which import every name back."
+  - id: governance
+    name: "Governance records"
+    summary: "What a plan resolves against, and who decided it."
+  - id: guards
+    name: "Guards in code"
+    summary: "One module for each rule, shared by the code that needs it."
+  - id: verification
+    name: "Verification"
+    summary: "What checks the records, the code and the products."
+  - id: seams
+    name: "Integration seams"
+    summary: "How an outside client reaches the harness. The harness depends on no client."
+  - id: ceiling
+    name: "Human ceiling"
+    summary: "Everything stops at ready_for_human_review."
+  - id: evidence
+    name: "Examples and explanation"
+    summary: "What it produces, and how it is described."
+
+components:
+  # entry ------------------------------------------------------------------------------------------------------------
+  - id: operating_rules
+    layer: entry
+    role: authority
+    name: "OPERATING_RULES.md"
+    text: "The binding rules, in 11 sections. Outranks sources, state, checks and every document."
+    paths: [OPERATING_RULES.md]
+  - id: assistant_map
+    layer: entry
+    role: entry
+    name: "AGENTS.md"
+    text: "The short map for any AI assistant. CLAUDE.md and GEMINI.md only point to it."
+    paths: [AGENTS.md, CLAUDE.md, GEMINI.md]
+  - id: skills
+    layer: entry
+    role: entry
+    name: "{skills} workflow skills"
+    text: "In .agents/skills/: course draft, assessment draft, weekly guide, and the two programs."
+    paths: [.agents/skills/gch-course-draft/SKILL.md, .agents/skills/gch-assessment-draft/SKILL.md,
+            .agents/skills/gch-weekly-guide/SKILL.md, .agents/skills/gch-assessment-program/SKILL.md,
+            .agents/skills/gch-guide-program/SKILL.md]
+  - id: onboarding_docs
+    layer: entry
+    role: entry
+    name: "Guides for people"
+    text: "The instructor walkthrough, the assistant guide and the requirements, in docs/."
+    paths: [docs/instructor-walkthrough.md, docs/using-with-ai-assistants.md, docs/requirements.md]
+  - id: gch_command
+    layer: entry
+    role: entry
+    name: "gch"
+    text: "Optional command that forwards to the scripts. gch doctor reports the machine's setup."
+    paths: [gch/cli.py, pyproject.toml]
+  - id: commands
+    layer: entry
+    role: entry
+    name: "{commands} direct commands"
+    short: "the direct commands"
+    text: "authoring_cli, assessment_production_cli, polish_cli, technical_review_cli, in scripts/."
+    paths: [scripts/authoring_cli.py, scripts/assessment_production_cli.py, scripts/polish_cli.py,
+            scripts/technical_review_cli.py]
+
+  # workflows --------------------------------------------------------------------------------------------------------
+  - id: course_draft
+    layer: workflows
+    role: code
+    name: "Course Draft"
+    text: "Kernel {course_draft_kernel}. A syllabus reading and a starting configuration become a local draft course website."
+    paths: [scripts/_course_draft.py, scripts/_course_draft_labs.py, scripts/_course_offering_interpretation.py,
+            docs/course-draft-model.md, runbooks/authoring/course_draft.yml]
+  - id: assessment_draft
+    layer: workflows
+    role: code
+    name: "Assessment Draft"
+    text: "Kernel {assessment_draft_kernel}. One private, key-free assessment PDF."
+    paths: [scripts/_assessment_draft.py, scripts/_assessment_draft_content.py, scripts/_assessment_visual.py,
+            docs/assessment-draft-model.md, runbooks/assessment_production/assessment_draft.yml]
+  - id: assessment_program
+    layer: workflows
+    role: code
+    name: "Assessment Program"
+    text: "Kernel {assessment_program_kernel}. Every assessment of a term under one approval, each made by Assessment Draft."
+    paths: [scripts/_assessment_program.py, scripts/_assessment_program_cadence.py,
+            scripts/_assessment_program_doctrine.py, scripts/_assessment_program_guide_export.py,
+            docs/assessment-program-model.md, runbooks/assessment_production/assessment_program.yml]
+  - id: weekly_guide
+    layer: workflows
+    role: code
+    name: "Weekly Instructor Guide"
+    text: "Kernel {weekly_guide_kernel}, teaching format {teaching_format}. One private guide and its clean teacher PDF."
+    paths: [scripts/_weekly_instructor_guide.py, scripts/_weekly_instructor_guide_screens.py,
+            scripts/_weekly_teaching_guide_format.py, docs/weekly-instructor-guide-model.md,
+            runbooks/authoring/weekly_instructor_guide.yml]
+  - id: guide_program
+    layer: workflows
+    role: code
+    name: "Instructor Guide Program"
+    text: "Kernel {guide_program_kernel}. Every week of a term under one approval, each made by the weekly guide kernel."
+    paths: [scripts/_instructor_guide_program.py, docs/instructor-guide-program-model.md,
+            runbooks/authoring/instructor_guide_program.yml]
+  - id: polish
+    layer: workflows
+    role: code
+    name: "Polish Toolkit"
+    text: "Repairs artifacts that already exist, always as Authoring or Assessment Production, never as an owner."
+    paths: [scripts/polish_workbench.py, scripts/polish_engine.py, scripts/polish_external.py, docs/polish-model.md]
+  - id: technical_review
+    layer: workflows
+    role: inactive
+    name: "Technical Review"
+    text: "Version {technical_review}, a proposed candidate. Nothing selects it."
+    paths: [scripts/_technical_review.py, docs/technical-review-model.md, contracts/shared/technical_review_brief.yml]
+
+  # shared code ------------------------------------------------------------------------------------------------------
+  - id: gch_course_draft
+    layer: shared_code
+    role: code
+    name: "_gch/course_draft"
+    facade: scripts/_course_draft.py
+    modules: [approval_summary, common, plan_inputs, site, student_wording]
+    text: "Plan inputs, student wording, the approval summary and site helpers."
+    paths: [scripts/_gch/course_draft/__init__.py]
+  - id: gch_assessment_draft
+    layer: shared_code
+    role: code
+    name: "_gch/assessment_draft"
+    facade: scripts/_assessment_draft.py
+    modules: [existing_source, records, tree_move]
+    text: "Record constants, existing sources and the governed folder moves."
+    paths: [scripts/_gch/assessment_draft/__init__.py]
+  - id: gch_assessment_content
+    layer: shared_code
+    role: code
+    name: "_gch/assessment_content"
+    facade: scripts/_assessment_draft_content.py
+    modules: [common, errors, figures, grammars, math_notation, semantic_renderer, tex_document, text_terms,
+              toolchain, wording_measures]
+    text: "Mathematics, figures, block grammars, wording measures and the TeX tools."
+    paths: [scripts/_gch/assessment_content/__init__.py]
+  - id: gch_guide
+    layer: shared_code
+    role: code
+    name: "_gch/guide"
+    facade: scripts/_weekly_instructor_guide.py
+    modules: [approval_summary, calm_layout, common, document_html, document_record, errors, receipts,
+              teaching_format, visuals]
+    text: "The teaching format, the calm layout, the document and its receipts."
+    paths: [scripts/_gch/guide/__init__.py]
+  - id: gch_helpers
+    layer: shared_code
+    role: code
+    name: "_gch/locks and _gch/stamps"
+    text: "One approval lock file and one set of record stamps for the kernels that had exact copies."
+    paths: [scripts/_gch/locks.py, scripts/_gch/stamps.py]
+
+  # governance records -----------------------------------------------------------------------------------------------
+  - id: contracts
+    layer: governance
+    role: record
+    name: "{contracts} contracts"
+    text: "The shape and obligations of each plan, approval, package, receipt and seam."
+    paths: [contracts/authoring/course_draft_plan.yml, contracts/shared/run_report.yml]
+  - id: controls
+    layer: governance
+    role: record
+    name: "{controls} controls, {control_profiles} profiles"
+    text: "The rules a run is bound by, with the floor (base_invariant) that no profile may lower."
+    paths: [controls/release/human_release_authority.yml, control_profiles/base_invariant.yml]
+  - id: template_profiles
+    layer: governance
+    role: record
+    name: "{template_profiles} template profiles"
+    short: "template profiles"
+    text: "Site, document and print presentation, chosen by exact id and version."
+    paths: [template_profiles/site_layout.course_family_sections_quiet_math_standing_v2.yml]
+  - id: starting_configurations
+    layer: governance
+    role: record
+    name: "Starting configurations"
+    short: "starting configurations"
+    text: "{starting_configurations} records for course shapes P1 to P5. Chosen per course, never a default."
+    paths: [starting_configurations/course_draft_p1_lecture_without_labs.0.3.0.yml]
+  - id: decisions
+    layer: governance
+    role: record
+    name: "{decisions} owner decisions"
+    short: "owner decisions"
+    text: "Immutable default epochs and activations, with one pointer per workflow to its current epoch."
+    paths: [decisions/authoring/course_draft_current_default.yml,
+            decisions/assessment_production/assessment_draft_current_default.yml,
+            decisions/instructor_guide/weekly_instructor_guide_current_default.yml]
+  - id: registries
+    layer: governance
+    role: record
+    name: "{registries} registries, {runbooks} runbooks"
+    short: "the registered-records index"
+    text: "Indexes, such as the registered records and the expected skips, and the steps of each operation."
+    paths: [registries/available_foundation.v3.yml, registries/expected_skips.v3.yml]
+
+  # guards in code ---------------------------------------------------------------------------------------------------
+  - id: boundary_terms
+    layer: guards
+    role: code
+    name: "_boundary_terms.py"
+    text: "The public, private and LMS boundary. {boundary_importers} scripts import it."
+    paths: [scripts/_boundary_terms.py, docs/boundary-model.md]
+  - id: key_free
+    layer: guards
+    role: code
+    name: "_key_free_draft_safety.py"
+    text: "Keeps answer keys out of drafts. {key_free_importers} scripts import it."
+    paths: [scripts/_key_free_draft_safety.py]
+  - id: name_screen
+    layer: guards
+    role: code
+    name: "_name_screen.py"
+    text: "Refuses a software name where a person's is required, such as the approver. {name_screen_importers} scripts import it."
+    paths: [scripts/_name_screen.py]
+  - id: control_model
+    layer: guards
+    role: code
+    name: "_control_model.py"
+    text: "What a valid control is, for both the static check and the resolver."
+    paths: [scripts/_control_model.py, docs/control-model.md]
+  - id: resolver
+    layer: guards
+    role: code
+    name: "polish_resolver.py"
+    text: "Turns one selection into a pinned plan, or refuses. {resolver_importers} scripts import it."
+    paths: [scripts/polish_resolver.py, docs/resolver-contract.md]
+  - id: release_gates
+    layer: guards
+    role: code
+    name: "_release_gates.py"
+    text: "Reads every alias of a human-reserved gate as that gate."
+    paths: [scripts/_release_gates.py]
+
+  # verification -----------------------------------------------------------------------------------------------------
+  - id: bootstrap
+    layer: verification
+    role: verification
+    name: "Foundation check"
+    short: "the foundation check"
+    text: "gch check. Records parse, agree with the registry, and every file has a provenance row."
+    paths: [scripts/validate_v3_bootstrap.py]
+  - id: checks
+    layer: verification
+    role: verification
+    name: "{check_records} registered checks"
+    short: "the checks"
+    text: "Each with its record in checks/. {check_scripts} check scripts in scripts/."
+    paths: [checks/bootstrap/foundation_integrity.yml]
+  - id: validators
+    layer: verification
+    role: verification
+    name: "{validators} validators"
+    short: "the validators"
+    text: "Each runs one workflow or record family on the synthetic fixtures in examples/."
+    paths: [scripts/validate_v3_course_draft.py, scripts/validate_v3_suite.py]
+  - id: runner
+    layer: verification
+    role: verification
+    name: "run_validators.py {runner_version}"
+    text: "Runs the suite, timed, with a record of every case. --tier fast and --changed run part of it."
+    paths: [scripts/run_validators.py]
+  - id: provenance
+    layer: verification
+    role: verification
+    name: "Provenance"
+    short: "the provenance rows"
+    text: "One row for every source file, in migration/provenance.v3.yml."
+    paths: [migration/provenance.v3.yml, migration/PROVENANCE.md]
+  - id: handbook
+    layer: verification
+    role: explanatory
+    name: "Operator handbook"
+    text: "{handbook_entries} entries on the Polish and resolver spine. A check flags an entry whose sources changed."
+    paths: [handbook/README.md, handbook/tools/check_handbook_freshness.py]
+
+  # integration seams ------------------------------------------------------------------------------------------------
+  - id: cli_seam
+    layer: seams
+    role: entry
+    name: "Command-line verbs"
+    text: "The same commands an instructor runs. --json gives structured output."
+    paths: [scripts/authoring_cli.py, scripts/assessment_production_cli.py]
+  - id: gateway
+    layer: seams
+    role: entry
+    name: "Courseware gateway"
+    text: "Contract {gateway_contract}, active. Read-only: {gateway_operations} operations, one request per process."
+    paths: [scripts/courseware_gateway.py, scripts/_courseware_gateway.py,
+            contracts/integration/courseware_gateway.yml, docs/courseware-gateway-model.md]
+  - id: bridge
+    layer: seams
+    role: entry
+    name: "Studio Authoring Bridge"
+    text: "Contract {bridge_contract}, active for one kind of client. Runs the five workflow paths."
+    paths: [scripts/studio_authoring_bridge.py, scripts/_studio_authoring_bridge.py,
+            contracts/integration/studio_authoring_bridge.yml, docs/studio-authoring-bridge-model.md,
+            decisions/integration/studio_authoring_bridge_activation.2026-12-07.yml]
+  - id: product_view
+    layer: seams
+    role: inactive
+    name: "Courseware product view"
+    text: "Contract {product_view_contract}, a proposed candidate. Not active."
+    paths: [contracts/integration/courseware_product_view.yml, docs/courseware-product-view-model.md]
+
+  # human ceiling ----------------------------------------------------------------------------------------------------
+  - id: review_ceiling
+    layer: ceiling
+    role: human
+    name: "ready_for_human_review"
+    text: "The highest status any run can give its own output."
+    paths: [docs/vocabulary.md]
+  - id: approval
+    layer: ceiling
+    role: human
+    name: "Plan approval"
+    text: "A named person approves each plan. The harness records the answer and never gives it."
+    paths: [docs/authority-model.md]
+  - id: sign_off
+    layer: ceiling
+    role: human
+    name: "Sign-off"
+    text: "Correctness, accessibility, source rights and access to private content."
+    paths: [docs/authority-model.md]
+  - id: release
+    layer: ceiling
+    role: human
+    name: "Release"
+    text: "Publishing, deploying and LMS entry. No code in the harness does any of them."
+    paths: [controls/release/human_release_authority.yml]
+
+  # examples and explanation -----------------------------------------------------------------------------------------
+  - id: exemplar_courses
+    layer: evidence
+    role: explanatory
+    name: "{exemplars} exemplars"
+    text: "Synthetic courses with their plans, approvals, sources and rendered drafts."
+    paths: [examples/exemplars]
+  - id: fixtures
+    layer: evidence
+    role: verification
+    name: "Fixtures"
+    short: "the fixtures"
+    text: "The small synthetic inputs the validators read, in the other folders of examples/."
+    paths: [examples/README.md]
+  - id: model_docs
+    layer: evidence
+    role: explanatory
+    name: "Model documents"
+    text: "Dated design records in docs/. production-profiles.md is the current list of defaults."
+    paths: [docs/README.md, docs/production-profiles.md, docs/architecture.md]
+  - id: this_map
+    layer: evidence
+    role: explanatory
+    name: "system-map/"
+    text: "This map. Checked by its own build script, used by no workflow."
+    paths: [system-map/README.md, system-map/build_map.py]
+
+# --- relations: how the parts depend on one another ---------------------------------------------------------------
+# kinds: governs, forwards_to, runs, imports, resolves_against, produces_through, checks, explains, reads, stops_at
+relations:
+  - {from: operating_rules, to: assistant_map, kind: governs}
+  - {from: assistant_map, to: skills, kind: explains}
+  - {from: gch_command, to: commands, kind: forwards_to}
+  - {from: gch_command, to: bootstrap, kind: forwards_to}
+  - {from: commands, to: course_draft, kind: runs}
+  - {from: commands, to: assessment_draft, kind: runs}
+  - {from: commands, to: assessment_program, kind: runs}
+  - {from: commands, to: weekly_guide, kind: runs}
+  - {from: commands, to: guide_program, kind: runs}
+  - {from: commands, to: polish, kind: runs}
+  - {from: commands, to: technical_review, kind: runs}
+  - {from: assessment_program, to: assessment_draft, kind: produces_through}
+  - {from: guide_program, to: weekly_guide, kind: produces_through}
+  - {from: guide_program, to: assessment_program, kind: reads, note: "its planning export only, which guides in the current format do not use"}
+  - {from: course_draft, to: gch_course_draft, kind: imports}
+  - {from: assessment_draft, to: gch_assessment_draft, kind: imports}
+  - {from: assessment_draft, to: gch_assessment_content, kind: imports}
+  - {from: weekly_guide, to: gch_guide, kind: imports}
+  - {from: course_draft, to: decisions, kind: resolves_against}
+  - {from: course_draft, to: starting_configurations, kind: resolves_against}
+  - {from: course_draft, to: template_profiles, kind: resolves_against}
+  - {from: assessment_draft, to: decisions, kind: resolves_against}
+  - {from: assessment_draft, to: template_profiles, kind: resolves_against}
+  - {from: weekly_guide, to: decisions, kind: resolves_against}
+  - {from: weekly_guide, to: template_profiles, kind: resolves_against}
+  - {from: polish, to: resolver, kind: imports}
+  - {from: resolver, to: control_model, kind: imports}
+  - {from: resolver, to: boundary_terms, kind: imports}
+  - {from: runner, to: validators, kind: runs}
+  - {from: runner, to: checks, kind: runs}
+  - {from: validators, to: fixtures, kind: reads}
+  - {from: bootstrap, to: registries, kind: checks}
+  - {from: bootstrap, to: provenance, kind: checks}
+  - {from: bridge, to: course_draft, kind: runs}
+  - {from: bridge, to: assessment_draft, kind: runs}
+  - {from: bridge, to: assessment_program, kind: runs}
+  - {from: bridge, to: weekly_guide, kind: runs}
+  - {from: bridge, to: guide_program, kind: runs}
+  - {from: gateway, to: course_draft, kind: reads}
+  - {from: course_draft, to: review_ceiling, kind: stops_at}
+  - {from: assessment_draft, to: review_ceiling, kind: stops_at}
+  - {from: assessment_program, to: review_ceiling, kind: stops_at}
+  - {from: weekly_guide, to: review_ceiling, kind: stops_at}
+  - {from: guide_program, to: review_ceiling, kind: stops_at}
+
+# --- the five synthetic exemplars ----------------------------------------------------------------------------------
+exemplars:
+  - folder: examples/exemplars/intro-mechanics
+    course: "Introductory Physics I: Mechanics"
+    code: SYN-PHYS-1410
+    course_draft: "P5: four units, two companion labs"
+    assessment: "Tagged midterm, structure 0.7.0"
+    guide: "Week 6"
+  - folder: examples/exemplars/intro-biology
+    course: "Introductory Quantitative Biology"
+    code: SYN-BIOL-1400
+    course_draft: "P1: three units, under the 2026-09-10 epoch"
+    assessment: "Problem set, structures 0.6.0 and 0.7.0"
+    guide: "Week 4"
+  - folder: examples/exemplars/intro-data-science
+    course: "Introductory Data Science"
+    code: SYN-DATA-2100
+    course_draft: "P4: three computer labs"
+    assessment: "Tagged problem set, structure 0.7.0"
+    guide: "None"
+  - folder: examples/exemplars/environmental-modeling
+    course: "Quantitative Environmental Modeling"
+    code: SYN-ENVS-2200
+    course_draft: "P1 reference site: three units"
+    assessment: "None"
+    guide: "Week 10"
+  - folder: examples/exemplars/general-chemistry
+    course: "General Chemistry I"
+    code: SYN-CHEM-1402
+    course_draft: "P1: five units"
+    assessment: "Tagged cumulative midterm, structure 0.7.0"
+    guide: "Week 12"

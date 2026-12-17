@@ -1,0 +1,175 @@
+# v3 record — runbook. NON-EXECUTABLE specification (procedure). ACTIVE AND RUNNABLE.
+#
+# ACTIVATED 2026-08-29 by Matt Hester's explicit in-session decision, recorded in the immutable
+# successor epoch decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-08-29.yml.
+# The 2026-08-28 epoch remains immutable history. Exactly three explicit operator commands reach
+# this runbook; planning, approval recording, and production remain separate acts, and activation
+# grants no plan approval or real-course execution. All lifecycle evidence remains synthetic.
+id: runbook:authoring:instructor_guide_program
+kind: runbook
+version: 0.3.0
+title: Authoring - Instructor Guide Program (one course offering's complete set of private weekly guides)
+owner: authoring
+runnable: true
+lifecycle: active
+execution_classification: operator_guided   # a human selects each explicit
+                                            # command; nothing here runs on its own, and there
+                                            # is deliberately NO automatic runner
+operator_commands:
+  - scripts/authoring_cli.py weekly-guide-program-plan
+  - scripts/authoring_cli.py weekly-guide-program-approve
+  - scripts/authoring_cli.py weekly-guide-program-produce
+selected_by:
+  decision_record: decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-08-29.yml
+  current_default_selector: decisions/instructor_guide/weekly_instructor_guide_current_default.yml
+run_attributes:
+  purpose: author
+  lane: authoring
+  authorization: produce_private
+  target_surface: private
+required_template_profiles:
+  - template_kind: weekly_instructor_guide_profile          # the CHILD's content shape — every
+    surface: private                                        # child inherits the standing pair
+  - template_kind: weekly_instructor_guide_print_profile    # through the WEEKLY kernel's own
+    surface: private                                        # default resolution; the parent
+                                                            # pins nothing of its own
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Operating-session proposal, mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-001
+    (2026-08-28); architecture reconciled under
+    CURR-WEEKLY-INSTRUCTOR-GUIDE-PROGRAM-PRODUCT-RECONCILIATION-V01-022. The parent/child
+    topology follows the Assessment Program's public architecture; the child is the integrated
+    Weekly Instructor Guide kernel, reused unchanged.
+summary: >
+  The selected whole-course parent over the Weekly Instructor Guide kernel: a resolved program
+  plan binds one exact course offering and term, the quote-evidenced complete week inventory
+  with every week in exactly one disposition (produce, no_instruction, hold, defer), one
+  digest-bound child weekly plan per produce week, one separate instructor-input record and one
+  projection status per produce week, the bound weekly profile epoch, one program target root,
+  and one delivery root with distinct per-week delivery directories; a named human answers
+  exactly one plain-language question; per-week child approvals are then recorded as STRICT
+  PROJECTIONS of that one decision; children are produced serially in week order through the
+  weekly kernel's own seams; and the parent promotes its five records atomically under an
+  incompleteness marker written before the first child act and removed last. Re-entry resumes
+  or settles the same approved program rather than regenerating complete children; a failed
+  child ends the attempt honestly with completed children standing and NO manifest; per-week
+  revision, rerender, and exact recovery remain the weekly kernel's own acts under the
+  projected child approvals; and the path caps at ready_for_human_review.
+the_operator_surface: >
+  The active surface is three explicit
+  subcommands — weekly-guide-program-plan, weekly-guide-program-approve,
+  weekly-guide-program-produce — with idempotent production re-entry and NO automatic runner,
+  plus the kernel's read-only report seam. No command infers an approval, produces as a side effect
+  of planning, publishes, releases, or writes to an LMS.
+governed_by:
+  - policy:instructor_guide_program
+  - policy:weekly_instructor_guide
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+produces:
+  - contract:instructor_guide_program_plan
+  - contract:instructor_guide_program_approval
+  - contract:instructor_guide_program_documents
+  - contract:instructor_guide_program_runtime_records
+  - contract:instructor_guide_program_package
+checks:
+  - check:instructor_guide_program_plan_structure
+  - check:instructor_guide_program_approval_structure
+  - check:instructor_guide_program_documents
+  - check:instructor_guide_program_runtime_records
+  - check:instructor_guide_program_package
+entry_conditions:
+  - a session input packet exists holding the byte-bound official syllabus, the complete
+    schedule/calendar, the public course source members, ONE instructor-input record per
+    covered week, and per-week assessment-projection artifacts or honest non-available
+    statuses, all under one input root
+  - the request plan names one course offering and term, quote-evidences the complete week
+    inventory, and declares one program target root and one delivery root with per-week
+    directory and filename templates
+  - this runbook has been made runnable by the recorded 2026-08-29 successor owner epoch
+steps:
+  - id: igp.plan
+    description: >
+      resolve the request against the bound world: verify every source digest and every
+      quote-evidenced fact; require the schedule's week set to equal the syllabus-evidenced
+      contiguous 1..N inventory exactly; classify every week into exactly one disposition —
+      produce, no_instruction (the schedule's own explicit empty meeting list beside its
+      no-class reasons; an absent meetings key refuses), hold (an unresolved required input,
+      with its reason), defer (the named human's directive, with its reason) — refusing any
+      week the plan does not say how to cover; derive one child weekly plan per produce week
+      through the weekly kernel's own prepare seam and bind its canonical digest; require
+      every child to have measured the same standing weekly default epoch; and emit the
+      digest-scoped resolved plan, the plain-language summary enumerating EVERY week, and the
+      unfilled approval template. PLANNING WRITES NO COURSE OUTPUT.
+  - id: igp.approve
+    description: >
+      RECORD an affirmative decision a named human already made in answer to the one program
+      question the summary ends with. The interface never decides, infers, defaults, or
+      auto-confirms; a negative, unclear, missing, or template response writes nothing; the
+      recorder is never the approver; and the approval binds the resolved plan by filename and
+      canonical digest, the summary by name and byte digest, both roots, and the explicit
+      twelve-key negative-authority block.
+  - id: igp.produce
+    description: >
+      under the program approval lock, re-measure the approved world from fresh reads; settle
+      any interrupted attempt from the disk state alone; write the owned incompleteness marker
+      BEFORE the first child act (a marker that cannot be created produces no child; a
+      matching marker resumes; foreign, malformed, or drifted evidence refuses; uncorroborated
+      target content is NEVER adopted); then, serially in week order and with the program
+      approval and its bound summary re-read fresh from disk before EVERY child act: record
+      the projected child approval through the weekly kernel's own recording seam (or verify a
+      standing one binds exactly this program decision), create the week's own delivery
+      directory, and hand the bound model-drafted document to the weekly kernel's produce seam
+      — recognition, staging, promotion, delivery, revision lineage, recovery, and settlement
+      all remain the CHILD's own; bind each completed child through its canonical receipt read
+      from disk; on a child refusal, append the honest program failure, leave completed
+      children standing, and write NO manifest. Only after every produce week completes and
+      the inventory reconciles exactly: assemble the five parent records in the owned staging
+      subtree, promote them by one atomic rename, validate the whole package, remove the
+      marker LAST, and append the hash-chained terminal. A rerun after full success is
+      idempotent recognition; a terminal missing after the marker shed is settled exactly
+      once.
+stop_conditions:
+  - any source digest, quote evidence, week inventory, child digest, epoch identity, target,
+    delivery root, or summary binding no longer verifies — MATERIAL DRIFT refuses at every
+    seam and takes a revised plan, a fresh approval, and a NEW target
+  - a schedule week set that does not equal the evidenced 1..N inventory; a week row whose
+    meetings key is absent; an empty week with no no-class reasons; a meetings-bearing week
+    the plan does not cover
+  - a foreign, malformed, or drifted incompleteness marker, or target content carrying neither
+    a corroborated marker nor a corroborated completed program
+  - a child production refusal — the attempt ends honestly, completed children stand, no
+    manifest is written, and re-entry resumes from the exact standing evidence
+  - a revoked program approval — further projection and production halt; already-recorded
+    child approvals keep their own standing and are revoked individually
+human_reserved:
+  - approving each program plan; every material change to one
+  - producing any held or deferred week later (a new plan and a fresh approval)
+  - reviewing every produced guide; handing any guide to anyone
+  - authorizing any real-course run of any part of this family
+forbidden_actions:
+  - reproducing, forking, or reaching into the weekly kernel's composition, rendering,
+    staging, promotion, marker, transaction, cleanup, recognition, revision, rerender,
+    recovery, or settlement machinery
+  - writing inside any child package tree, or writing anything at planning time beyond the
+    session input root's digest-scoped artifacts
+  - recording a child approval whose decision source claims a direct human decision the human
+    never made per week — a program child is a projection or it is nothing
+  - hoisting instructor-decision text, projected assessment content, practice content, or any
+    per-week private fact into a parent record, or joining per-week projections into a
+    course-wide assessment view
+  - producing a combined whole-course binder (ceiling.no_binder is exactly true in v0.1)
+  - moving any weekly runtime version, ledger version, chain seed, event grammar, mode set, or
+    receipt grammar
+  - publication, deployment, staging to a public surface, release, promotion, LMS action, or
+    any real-course use
+limitations: >
+  An active operator-guided procedure with synthetic-only lifecycle evidence. Selection and
+  activation do not approve any plan or authorize a real-course run; every Program plan, every
+  real-course execution, review, handover, publication, LMS act, and release remains separately
+  human-reserved.
+repaired_at_v01_002: >
+  Mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-002 (2026-08-29). The produce step's operative ordering is now EXACT-STATE FIRST: an absent or exactly empty ancestry-clean ordinary target; the marker written from intended bytes, verified, and durably bound into the attempt's start event BEFORE weeks/ exists or any child act; the marker's complete chain, kind, and exact bytes rechecked before every child act, before the deterministically-composed parent records stage (no deletion, exact-subset resumption only), and immediately before the shed's unlink; and every completed-program recognition, settlement, and report passing the ONE contextual verifier, which refuses a different decision's internally-valid tree with no event appended and no byte changed. Every child receipt is honored only through the weekly family's own canonical receipt validator. At that repair point runnable was false and lifecycle proposed; the successor owner epoch of 2026-08-29 later changed only that activation posture.

@@ -1,0 +1,129 @@
+# WHOLLY SYNTHETIC Course Draft production receipt TEMPLATE. Not a real production record.
+#
+# The validator substitutes {{COURSE_ROOT}}, {{SOURCE_DIGEST}}, and each {{SHA256:<dest>}} after it
+# materializes the carrier in an isolated temporary world, then asserts the filled record against
+# scripts/check_course_draft_runtime_records.validate_receipt — so this fixture is a genuine receipt
+# SHAPE, not an approximation of one. Every digest below that is not substituted is an invented
+# constant of the right form; it binds nothing real and certifies nothing.
+schema_type: course_draft_production_receipt
+kernel_version: 0.2.0
+runbook_ref: runbook:authoring:course_draft
+produced_on: 2099-01-15T09:00:00
+course: Synthetic Gateway Fixture Statistics
+course_root: '{{COURSE_ROOT}}'
+plan:
+  plan_id: cdp-synthetic-gateway-fixture
+  plan_digest: 1f3a5c7e9b0d2f4a6c8e0a2c4e6a8c0e2a4c6e8a0c2e4a6c8e0a2c4e6a8c0e2a
+  syllabus_sha256: 4b8d2f6a0c4e8a2c6e0a4c8e2a6c0e4a8c2e6a0c4e8a2c6e0a4c8e2a6c0e4a8c
+approval:
+  approval_id: cda-synthetic-gateway-fixture
+  approved_by: Synthetic Fixture Approver (NOT A REAL PERSON)
+  recorded_by: validate_v3_courseware_gateway synthetic fixture materializer
+  approved_on: 2099-01-14
+  scope: local_draft_and_preview
+revision:
+  revision_seq: 1
+  revision_of: null
+authority_source:
+  input_root: synthetic-gateway-fixture-input-root
+  approval_ref: approval.1f3a5c7e9b0d.yml
+  plan_ref: plan.resolved.1f3a5c7e9b0d.yml
+  summary_ref: approval_summary.1f3a5c7e9b0d.md
+site_presentation:
+  profile: template_profile:site_layout_course_family_sections
+  version: 0.4.0
+  record_sha256: 7c1e3a5b9d0f2a4c6e8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c2e4b6d8f0a2c
+  css_sha256: 9a0c2e4b6d8f0a2c4e6b8d0f2a4c6e8b0d2f4a6c8e0b2d4f6a8c0e2b4d6f8a0c
+presentation_identity: null
+instructional_baseline:
+  profile: control_profile:course_draft_baseline
+  version: 0.2.0
+  record_sha256: 2c4e6a8c0e2a4c6e8a0c2e4a6c8e0a2c4e6a8c0e2a4c6e8a0c2e4a6c8e0a2c4e
+  modifiers: []
+units:
+  - schema_type: course_draft_unit_record
+    unit_id: unit-01
+    measurements:
+      prose_words: 620
+      meaning_bearing_visuals: 0
+      worked_examples: 2
+    approved_scope:
+      prose_words: [400, 4800]
+      meaning_bearing_visuals: [0, 5]
+      worked_examples: [1, 4]
+    within_approved_scope: true
+    advisory_notes: []
+    prose_provenance: model_drafted_under_approved_plan
+    human_review: reserved; nothing here is release-ready
+  - schema_type: course_draft_unit_record
+    unit_id: unit-02
+    measurements:
+      prose_words: 540
+      meaning_bearing_visuals: 0
+      worked_examples: 1
+    approved_scope:
+      prose_words: [400, 4800]
+      meaning_bearing_visuals: [0, 5]
+      worked_examples: [1, 4]
+    within_approved_scope: true
+    advisory_notes: []
+    prose_provenance: model_drafted_under_approved_plan
+    human_review: reserved; nothing here is release-ready
+# The closed public route vocabulary the current bundle checker enforces is notes/<unit_id>.qmd, and
+# unit ids are slugs outside the compiler-reserved set. These two rows are therefore a shape the
+# Course Draft kernel could actually have emitted. The synthetic instructor page is deliberately NOT
+# listed here: it exists in the materialized carrier as an UNLISTED file, so the validator can prove
+# an unlisted private-looking file is never opened, and can insert it by mutation to prove that a
+# non-public staged row refuses the whole carrier.
+staged_pages:
+  - dest: notes/unit-01.qmd
+    sha256: '{{SHA256:notes/unit-01.qmd}}'
+    unit_id: unit-01
+    title: Unit 1 — Sampling distributions
+  - dest: notes/unit-02.qmd
+    sha256: '{{SHA256:notes/unit-02.qmd}}'
+    unit_id: unit-02
+    title: Unit 2 — Confidence intervals
+staged_assets: []
+page_observations:
+  - page: notes/unit-01.qmd
+    observed: []
+  - page: notes/unit-02.qmd
+    observed: []
+advisory_notes: []
+checks:
+  - check: check:course_draft_plan_structure
+    status: passed_automated
+  - check: check:course_draft_approval_structure
+    status: passed_automated
+  - check: check:course_draft_bundle
+    status: passed_automated
+  - check: check:course_draft_public_separation
+    status: passed_automated
+  - check: check:course_draft_runtime_records
+    status: passed_automated
+prose_provenance:
+  label: model_drafted_under_approved_plan
+  statement: >
+    Synthetic fixture provenance. No real pedagogical prose was authored; these pages are invented
+    validation inputs and this provenance line exists only to reproduce the record shape.
+render:
+  performed: true
+  quarto_version: 0.0.0-synthetic-fixture
+  output_digest: 5e7a9c0e2b4d6f8a0c2e4b6d8f0a2c4e6b8d0f2a4c6e8b0d2f4a6c8e0b2d4f6a
+  evidence: _state/course_draft/local_render_evidence.yml
+source_digest: '{{SOURCE_DIGEST}}'
+source_files:
+  - _quarto.yml
+  - index.qmd
+  - notes/unit-01.qmd
+  - notes/unit-02.qmd
+ceiling:
+  draft_only: true
+  no_publish: true
+  no_lms: true
+  no_release: true
+limitations:
+  - SYNTHETIC FIXTURE. This receipt describes no real course and evidences no real production run.
+  - A receipt is evidence that one approved production lifecycle ran and was measured; it is never
+    acceptance, and nothing it describes is release-ready until a human, outside this path, says so.

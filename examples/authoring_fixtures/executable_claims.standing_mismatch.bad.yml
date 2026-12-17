@@ -1,0 +1,30 @@
+# SYNTHETIC bad fixture — INERT. A claim left standing at status: mismatch (the FIRST BLOCK condition). A
+# recorded mismatch must be resolved on the page or the claim withdrawn, never shipped. Expected: BLOCK.
+schema_type: executable_claims_evidence
+bad_for: [executable_claims_evidence]
+warn_for: []
+expect_error_contains: "status: mismatch"
+executable_claims_mode: optional
+page_ref: labs/w06_permutation.qmd
+public_claim_lines:
+  - "rand_p                       # -> 0.058 with this seed"
+records:
+  - surface: private
+    runtime: "R 4.4.1"
+    seed_policy: "set.seed(200) per chunk"
+    run_date: "2026-07-06"
+    runner: "human (Matt)"
+    extraction: console_copy
+    computed_evidence_status: computed_and_reproduced
+    correctness_signoff_status: pending_human_review
+    boundary_statement: "PRIVATE execution-evidence record; not a solution or key artifact."
+    source_digest: "synthetic-digest-0006"
+    captured_output: "rand_p 0.081"
+    claims:
+      - claim_id: c1
+        anchor: "-> 0.058 with this seed"
+        claimed_value: 0.058
+        captured_value: 0.081
+        tolerance: 0.002
+        status: mismatch
+    non_claims: []

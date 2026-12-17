@@ -1,0 +1,24 @@
+id: check:public_page_structure
+kind: check
+version: 0.1.0
+title: Public course-page structure (anatomy + source + visual evidence)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/public_page_structure.yml
+executable: scripts/check_public_page_structure.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/authoring/page_standard_structure.yml + public_course_page contract
+  disposition: port_with_rewrite
+summary: >
+  Read-only structural check of a public course page: it carries the required anatomy (READ FROM the reused
+  governed page-anatomy profile — no duplicate), a source basis + provenance (no non-public source on a public
+  surface), live-text mathematics and code (never an image/screenshot), a lead worked example, and a nonvisual
+  equivalent for every meaning-bearing visual. BLOCKING for the artifact; the rendered accessibility verdict
+  and source-license confirmation stay human-reserved, and boundary leaks are check:public_boundary_scan's
+  job. Self-tests over examples/authoring_fixtures/ (clean -> 0; missing anatomy, missing source basis,
+  image-only math, and a meaning-bearing visual with no nonvisual alternative -> rejected).
+limitations: >
+  Structural + source evidence only. A clean lint / successful render / alt-text presence is evidence, never
+  accessibility certification; density/visual quality are reviewer judgments; not a release gate.

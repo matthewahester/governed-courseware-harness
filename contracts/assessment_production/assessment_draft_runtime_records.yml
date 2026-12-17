@@ -1,0 +1,169 @@
+# v3 record — Assessment Production artifact contract. NON-EXECUTABLE specification (Assessment Draft
+# kernel v0.1: the produced tree, its evidence, and the attempt history).
+id: contract:assessment_draft_runtime_records
+kind: artifact_contract
+version: 0.3.0
+title: Assessment Draft runtime records (draft tree, layout evidence, receipt, attempt history)
+# v0.2.0 (CURR-ASSESSMENT-TAGGED-PDF-FOUNDATION-V01-002): the receipt gained ONE optional
+# binding and the draft tree gained ONE optional member. Both appear only for a draft produced
+# under a PDF appearance carrying a semantic_renderer block; a historical draft carries
+# neither, keeps its original shape exactly, and is validated with its original inventory.
+successor_v0_2_0: >
+  A draft produced under a semantic-renderer appearance additionally stages
+  `_state/assessment_draft/semantic_pdf_evidence.yml`
+  (contract:assessment_draft_semantic_pdf_evidence), and its receipt carries a
+  `semantic_pdf_evidence` binding of {ref, schema_type, immutable_sha256, pdf_sha256, renderer,
+  toolchain_identity, production_immutable, production_run_local, claim_ceiling}.
+
+  The binding pins the IMMUTABLE PORTION of the evidence record by digest — not the whole file.
+  The excluded `run_local` block is exactly what a legitimate relocation of a byte-identical
+  toolchain changes, so a draft produced at one absolute root stays valid when rerendered through
+  the same toolchain at another, while any change to what the render actually IS still breaks the
+  binding. The toolchain IDENTITY is compared and may not move.
+
+  Because the receipt is never rewritten, `production_immutable` and `production_run_local` keep
+  the PRODUCTION truth recoverable after a governed rerender has legitimately replaced the
+  standing evidence record.
+
+  The receipt's `toolchain` block records the OBSERVED portable root, the engine and resolver
+  paths, the inventory path, the engine banner, every verified member digest with its role, the
+  effective-resolution answers proving each bound package is what the engine actually loads, the
+  text extractor identity, and the HOST FONT the render depended on. The absolute root is
+  observation and is never plan identity. The receipt asserts mechanical structure only and its
+  recorded claim_ceiling says so: no PDF/UA conformance, no accessibility certification, no Ally
+  result, and no assistive-technology or human accessibility judgement.
+# v0.3.0 (CURR-ASSESSMENT-DRAFT-EXISTING-SOURCE-ORIGIN-V01-002): the receipt gained a second honest
+# provenance label and three closed blocks, and the draft tree gained ONE optional member. All four
+# appear only for a draft produced under the PROPOSED, DORMANT existing-governed-source successor
+# (a frozen plan carrying content_origin); a historical draft carries none of them, keeps its
+# original shape exactly, and is validated with its original inventory.
+successor_v0_3_0: >
+  A draft produced under a plan that carries `content_origin` records
+  `provenance_label: existing_governed_source_rerendered_under_approved_plan` — admissible exactly
+  when the frozen plan carries a valid block, and required exactly then; every other draft keeps
+  `model_drafted_under_approved_plan` exactly — and its second limitation states that the content
+  was CARRIED OVER under a separate human-supplied grant rather than authored under this plan.
+
+  The receipt additionally carries: `content_origin`, a closed echo equal to the frozen plan's
+  block; `access_grant`, the immutable binding {ref, sha256, grant_id, granted_by, granted_on,
+  frozen_ref, frozen_sha256, note} of the human grant this production honored; and
+  `prior_root_observation`, the RUN-LOCAL observation {note, observed_root,
+  private_root_fingerprint, records_verified, permitted_changes_observed} — the absolute prior root
+  and the canonical fingerprint it reconciled to, every prior record read with its digest, and the
+  permitted change kinds the source comparison actually observed. The absolute root is observation
+  and never plan identity.
+
+  For the PRIOR receipt consumed by existing-source verification, `produced_on` supplies the
+  date stated in the approval summary. `_receipt_record` stamps it at initial production,
+  revision, and recovery; it describes the latest governed production, not original creation.
+  Rerender leaves the production receipt unchanged.
+
+  `_origin_facts` requires that prior stamp to be a string of the form `YYYY-MM-DDTHH:MM:SS`
+  with a valid calendar date. It refuses missing or non-string values (including YAML-typed
+  timestamps), date-only or differently shaped strings, and invalid calendar dates. The time
+  portion is checked for digit shape only; ranges for hours, minutes, and seconds are not
+  checked, and the admitted shape has no timezone. No comparison with the grant date or planning
+  date is enforced. This check runs through `_verify_content_origin` at planning, production,
+  revision, and recovery; approval recording and rerender do not read that prior package's receipt.
+  This documents the existing-source consumer only, introduces no chronology policy or parser
+  rule, and leaves historical ordinary receipt and package acceptance unchanged.
+
+  The tree gains ONE member, `_state/assessment_draft/access_grant_record.yml`: a BYTE-PRESERVED
+  frozen copy of the supplied grant file, hashing to the digest the frozen plan bound and to
+  `access_grant.frozen_sha256`. It joins the governed digest, so exact recovery of a lost tree
+  reproduces it byte-for-byte. It is EVIDENCE of what was honored, never authority: the package
+  check validates the copy's digest and structure and re-corroborates the frozen plan's proposal
+  and activation pins, but the governed caller — production, revision, recovery, and rerender —
+  re-reads and re-validates the LIVE external grant (and, where prior records are read, the
+  run-supplied prior root) before every operation that depends on them; an in-package copy creates
+  and authenticates nothing.
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-DRAFT-KERNEL-V01-001 (authorized by Matt Hester, 2026-08-10): build in
+    owned same-volume staging, validate before atomic promotion, never overwrite an unowned or
+    differently approved target, fail closed on interruption preserving the last good PDF, and keep
+    private evidence separate from student-visible files.
+summary: >
+  The produced Assessment Draft tree holds ONE student-visible file — assessment.pdf, the private
+  PDF preview — and, under its private state, the frozen approved plan, the frozen approval, the
+  frozen source, the composed TeX, the staged figures, the layout evidence (recomputable position
+  marks from the rendered bytes, page count, compile warnings, PDF digest, and the honestly
+  MEASURED byte-reproducibility flag), the production receipt (mode, revision lineage, governed
+  digest, toolchain identity with the no-install posture, check discharges, authority-source
+  binding, and recorded limitations), preserved superseded receipts, and the run report. The
+  per-approval attempt history is a hash-chained, lock-serialized, append-only ledger in the
+  HARNESS repository's own private state: every production, revision, recovery, and rerender is a
+  governed attempt with exactly one terminal, produced events bind their receipt and PDF digests,
+  at most one initial production exists per approval, and corrupt or foreign-version history is
+  reported and left byte-identical — never repaired, normalized, or obeyed.
+what_it_does_not_do: >
+  The tree carries no lifecycle ceremony on its student-visible surface (one clean PDF), no member
+  whose name resembles answer material, and no path to publication: nothing in these records can
+  apply, promote, deliver, publish, or release anything.
+limitations: >
+  The attempt history is local single-operator evidence, not tamper-proof storage. PDF byte
+  reproducibility is measured by compiling TWICE IN TWO INDEPENDENTLY ALLOCATED working directories
+  on this machine and comparing the results after one guarded trailer-identifier normalization,
+  LOCATION-BOUND to the single cross-reference stream object the file's final startxref
+  declaration designates (its /Type /XRef dictionary): inside exactly that dictionary, and only
+  when exactly one identifier array decodes cleanly to the engine's 16-byte shape, the
+  hexadecimal spelling is rewritten in place length-preserved and the engine's literal-string
+  spelling canonicalizes to the same fixed identifier (a rewrite proven parser-safe by negative
+  controls and a real-render round trip); an /ID-shaped span anywhere else is never touched, and
+  absent, ambiguous, or malformed locating structure passes the bytes through unchanged. It is a
+  claim about those two compiles here and now, never about other machines, engine builds, or
+  times, and when they differ it is recorded false rather than rewritten into agreement. The
+  recorded observation is a real typed boolean recorded EXACTLY at both record boundaries
+  through one validating seam — a malformed internal value refuses before any record is written
+  or promoted, never coerced. The receipt's observation describes the PRODUCTION and the layout
+  evidence's the LATEST render: equal when the tree was produced, and legitimately divergent
+  after a draft-render under a non-reproducible production. The package check validates the
+  records STATE-SENSITIVELY: every recorded PDF digest must be lowercase 64-hex and every
+  observation a real boolean; IN STAGING — before an initial production or revision is promoted
+  — the receipt, layout evidence, and candidate preview must describe ONE render result, with
+  equal digests and agreeing observations whether the observation is true or false (a false
+  observation only means the second independent compile differed; the receipt still records the
+  first compile's PDF, which is the staged preview, so no fabricated digest can promote); ON A
+  STANDING tree it always binds the layout evidence's digest to the current preview, and binds
+  the receipt's digest to the current preview exactly when the receipt claims a
+  byte-reproducible production — the one claim the rerender lifecycle pins by refusing a
+  differing rebuild — while accepting an honest false observation unchanged. Governed rerender,
+  recovery, revision, and recognition operations corroborate the standing receipt's bytes
+  against the produced event in the approval ledger before trusting it; the standalone package
+  check does not authenticate that external ledger.
+  Each compile owns its working directory's cleanup from allocation onward, so a
+  successful draft is only produced when every such directory is already gone: `scratch_residue` on
+  a produced receipt is therefore always an empty list, and the package check enforces that. A
+  directory that cannot be safely removed — outside the scratch root, unmarked, or link-backed at
+  its root or anywhere inside it — is RETAINED, named exactly in a STOP-AND-FLAG refusal, and
+  de-registered from the scratch seam's process-exit sweep — through that seam's public retention
+  operation, which forgets a path and deletes nothing — so nothing follows or deletes a link
+  target; that attempt is a recorded failure, never a promoted draft. Allocation through the shared
+  seam is atomic from this kernel's perspective: it yields a marked, registered, EXISTING directory,
+  or it refuses having left no residue, or it refuses naming the exact path it retained — so a
+  refusal never claims nothing was allocated while a directory remains on disk. Every exception after
+  the directory exists is inside that guarantee, including a registration failure before or after the
+  registry entry is inserted; no failed allocation leaves a registry entry behind. Where the seam's
+  error does not establish whether residue remains, this kernel refuses without claiming either way
+  rather than guessing. Writability probes are unique per invocation, and ONE reentrant lifecycle lock
+  serializes every ownership transition, so this kernel holds no scratch lock of its own and
+  concurrent renders in one process are correct without one; that lock is held across BOTH the
+  filesystem work and the registry settlement of every transition, so no two operations recursively
+  delete one path. There is NO destructive purge: sweeping a shared root deleted directories belonging
+  to any process while judging safety from one process's state, and an operator invocation starts with
+  an empty registry by construction, so the operation now refuses always and removes nothing. Cleanup
+  is only a process's own registered work — explicit discard, the scratch context manager, and the
+  process-exit sweep — and a failed removal is never hidden behind a count: discard returns false and
+  leaves the path registered for the exit sweep, while the exit sweep names any survivor rather than
+  counting it as swept. Intentional retention resolves against that sweep by lock order. Atomicity is
+  against exceptions, not process death. Three windows are stated plainly: a kill between directory
+  creation and marker creation leaves an UNMARKED directory nothing can identify; a kill between
+  marker creation and registration leaves a marked, IDENTIFIABLE directory; a later kill leaves a
+  marked, registered directory, likewise identifiable. None of them is removed automatically — crash
+  leftovers are maintenance state for a human, and discoverability is evidence, not a guarantee. A clean tree is evidence for a human review, not a student-ready or release-ready
+  artifact.

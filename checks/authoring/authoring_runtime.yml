@@ -1,0 +1,31 @@
+id: check:authoring_runtime
+kind: check
+version: 0.1.0
+title: Bounded Authoring runtime output and local-render evidence
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/authoring_runtime.yml
+executable: scripts/check_authoring_runtime.py
+provenance:
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only validation of the bounded Authoring runtime's actual generated candidate: draft-only receipt,
+  source/_site separation, receipt-checked source digest, exact per-operation profile-application evidence,
+  hook/filter-free Quarto output configuration, no private/AP/LMS source paths, and optional local-render
+  evidence with explicit code-execution posture. When the optional wholly synthetic rich-course fixture is
+  present, it additionally validates manifest/hash/source linkage, static asset grammar, compiler-owned
+  lab routes, and local Markdown-link integrity. It does not certify content correctness,
+  rendered accessibility, source rights, or release.
+severity_model:
+  block:
+    - missing or non-draft runtime receipt
+    - a selected template profile missing from, or falsely claimed by, profile-application evidence
+    - source/_site conflation or a private/AP/LMS source path
+    - unsafe Quarto render target/configuration, source-digest mismatch, or unapproved operation
+    - release/publish/deploy/LMS authority claim
+limitations: >
+  Structural runtime evidence only. A clean result is not mathematical correctness, accessibility
+  conformance, source legality, publication approval, or release authority.

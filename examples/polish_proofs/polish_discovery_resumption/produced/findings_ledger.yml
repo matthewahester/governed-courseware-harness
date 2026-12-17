@@ -1,0 +1,72 @@
+findings:
+- artifact_ref: working/artifact.qmd
+  baseline_ref: 5f650f2c1a089a2198c9e726f285597597df0f0582274026470a967fce58130d
+  change_batch_refs:
+  - B3
+  decision_authority: automated
+  disposition: resolved
+  evidence: heading 'Worked Example' at level 3; page anatomy expects level 2
+  finding_class: mechanical
+  finding_id: F1
+  human_answers: []
+  priority: medium
+  recheck_history:
+  - &id001
+    batch_ref: B3
+    check_id: check:template_conformance
+    date: 2026-07-16 (synthetic)
+    gate_status: passed_automated
+  tool_family: T1_structure_and_navigation
+- active_question_ref: Q1
+  artifact_ref: working/artifact.qmd
+  baseline_ref: 5f650f2c1a089a2198c9e726f285597597df0f0582274026470a967fce58130d
+  change_batch_refs:
+  - B3
+  decision_authority: human_reserved
+  disposition: resolved
+  evidence: 'standard-error notation is inconsistent: S.E., SEM, se(x-bar) used for one quantity'
+  finding_class: interpretive
+  finding_id: F2
+  human_answers:
+  - answer: Use SE(\bar X) in explanatory prose, and show \sigma/\sqrt{n} when the quantity is first defined.
+    answer_id: HA1
+    answered_by: Matt (Proof-3 authorization 2026-07-16)
+    date: 2026-07-16
+    finding_ref: F2
+    human_supplied: true
+    notation:
+      first_definition: \sigma/\sqrt{n}
+      prose: SE(\bar X)
+    question_ref: Q1
+    scope: finding F2 (standard-error notation on the synthetic public page) ONLY
+  priority: high
+  recheck_history:
+  - *id001
+  tool_family: T2_terminology_and_notation
+- artifact_ref: working/artifact.qmd
+  baseline_ref: 5f650f2c1a089a2198c9e726f285597597df0f0582274026470a967fce58130d
+  change_batch_refs: []
+  decision_authority: reviewer
+  disposition: deferred
+  disposition_reason: a legitimate pedagogical enhancement, not a mechanical repair; deferred without loss for the owner to decide later — resumable
+  evidence: the Practice section offers a single exercise; a second would support spaced practice
+  finding_class: interpretive
+  finding_id: F3
+  human_answers: []
+  priority: low
+  recheck_history: []
+  tool_family: T5_pedagogy_enhancement
+inspected_artifact_set:
+- artifact_ref: working/artifact.qmd
+  baseline_ref: 5f650f2c1a089a2198c9e726f285597597df0f0582274026470a967fce58130d
+ledger_id: L3
+linked_change_groups: []
+no_change_ledger:
+- artifact_ref: working/artifact.qmd
+  what_was_not_changed: the synthetic course prose/content
+  why: discovery is read-only; only headings + notation are repair candidates
+original_finding_ids:
+- F1
+- F2
+- F3
+workspace_ref: W3

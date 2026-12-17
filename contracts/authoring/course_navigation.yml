@@ -1,0 +1,33 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (public navigation; structure only).
+id: contract:course_navigation
+kind: artifact_contract
+version: 0.1.0
+title: Course Navigation
+owner: authoring
+target_surface: public
+provenance:
+  v2_source: curriculum-agent-v2/contracts/authoring/course_navigation.yml
+  disposition: port_with_rewrite
+summary: >
+  The PUBLIC course navigation — the navbar, floating section sidebar, and per-page TOC of the shell.
+  Public-safe organization ONLY: no private-only labels, no links to private/LMS-only targets, no
+  graded/secure section names. It is evidence for course-family consistency, never proof of pedagogical
+  completeness.
+required_fields:
+  - navbar                         # pinned top bar (public-safe, house-style)
+  - sidebar                        # floating section sidebar; section groups = the content spine
+  - per_page_toc                   # right-hand table of contents
+  - section_organization           # the section directories the sidebar exposes, aligned to the production strategy
+  - public_safe_labels             # every label/link public-safe — no private-only labels or targets
+structural_rule: >
+  Every nav target resolves to a public-safe page; no private/LMS-only target (assessment_production/, _state/,
+  run_reports/, /lms/, *_key.*, bank/). Navigation lives in the shell's _quarto.yml.
+checked_by: check:course_shell_structure
+also_checked_by:
+  - check:public_boundary_scan
+private_public_boundary: >
+  PUBLIC navigation. No private-only labels, no links to private/LMS-only targets, no graded/secure section names.
+human_reserved: the section-menu decision; the public/private judgement on any ambiguous label.
+limitations: >
+  Course-family consistency evidence, never proof of pedagogical completeness or quality — a complete
+  navigation over empty sections is still an empty course.

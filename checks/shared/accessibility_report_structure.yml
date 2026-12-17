@@ -1,0 +1,27 @@
+id: check:accessibility_report_structure
+kind: check
+version: 0.1.0
+title: Accessibility report structure (evidence vs conformance; conformance needs human + assistive-technology review)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/shared/accessibility_report_structure.yml
+executable: scripts/check_accessibility_report_structure.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/shared/accessibility_report_structure.py + contracts/shared/accessibility_report.yml
+  disposition: port_with_rewrite
+summary: >
+  Read-only structural check that the accessibility report distinguishes static-lint evidence, rendered-review
+  findings, and the human/assistive-technology verdict — and never treats evidence as conformance. Evidence only.
+severity_model:
+  block:
+    - a required field omitted
+    - static lint / render success / PDF layout / alt-text presence treated as conformance
+    - an accessibility conformance / top-rung status without BOTH a human review AND an assistive-technology review passed_by_human
+    - a human/assistive-tech status marked passed_automated
+    - a missing evidence-is-not-conformance statement
+  never_automated:
+    - the accessibility conformance verdict (human + assistive-technology review)
+limitations: >
+  Evidence is NOT certification. Static lint is not conformance; a compiled PDF is not an accessible PDF; alt-text presence is not adequate alt text.

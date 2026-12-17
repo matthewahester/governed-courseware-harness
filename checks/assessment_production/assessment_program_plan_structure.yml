@@ -1,0 +1,41 @@
+id: check:assessment_program_plan_structure
+kind: check
+version: 0.2.0
+title: Assessment Program plan structure (closed grammar, source-role separation, complete inventory)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/assessment_production/assessment_program_plan_structure.yml
+executable: scripts/check_assessment_program_plan_structure.py
+contract: contract:assessment_program_plan
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-PROGRAM-PRODUCTION-V01-001 (authorized by Matt Hester, 2026-08-16):
+    the course-program Assessment Production workflow — one syllabus, one approval, every
+    approved private draft.
+summary: >
+  Read-only structural check of one Assessment Program plan: the closed plan grammar; the
+  byte-bound syllabus block and its digest-bound deterministic extraction record; the declared
+  families with mandatory verbatim evidence, weights summing to exactly one hundred, and closed
+  per-family vocabulary; the quote-evidenced, arithmetically consistent calendar; byte-bound
+  alignment sources with alignment roles refused on unverified references; the complete artifact
+  inventory with closed per-disposition grammars, reasons on every hold and deferral, unique
+  screened artifact ids, and every declared family either expanded or carrying an explicit
+  no-artifacts note; and — on a resolved plan — one child plan binding per produce artifact,
+  digest-scoped and artifact-matched. Its --self-test runs a clean fixture and a mutation
+  battery with no toolchain required.
+retained_doctrine: >
+  It also validates the closed human-declared doctrine block that is now part of plan identity:
+  ecology mode and floors, one depth role per declared family with its deep-practice flag
+  agreeing with its depth level, exam-support relationships naming only declared families,
+  substantive waiver rationales, outcome-to-family coverage intentions with explicit orphans, and
+  the validity disposition, which may only be intentionally_absent with a substantive rationale.
+  Mechanically knowable values may not be asserted.
+limitations: >
+  Structure, not quality: a clean plan is a well-formed request. The kernel, not this check,
+  verifies the syllabus bytes, the extraction digest, and the evidence quotes against the actual
+  file; this check validates the recorded shapes.

@@ -1,0 +1,33 @@
+assessment_slice_policy:
+  mode: enforce
+expect_warn_contains: relabeled
+members:
+- assessment_role: homework_problem_set
+  card_ref: hw1
+  is_cumulative_final: false
+  is_graded: true
+  slice_inventory:
+  - family: G
+    slice_id: S1
+    source_role: prompt_data
+    variant_id: S1_v
+  slice_reuse:
+    variant: fresh_required
+- assessment_role: exam
+  card_ref: final
+  is_cumulative_final: true
+  is_graded: true
+  slice_inventory:
+  - family: G
+    slice_id: S1
+    source_role: prompt_data
+    variant_id: S1_v
+  slice_reuse:
+    rationale: This is a deliberately scoped decision recorded for reviewer adjudication
+      with concrete course-specific justification spanning several distinct words.
+    reuses_from:
+    - hw1
+    variant: reapplication_declared
+schema_type: ap_slice
+warn_for:
+- ap_slice_policy

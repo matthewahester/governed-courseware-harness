@@ -1,0 +1,247 @@
+# v3 canonical template-profile record: a SUCCESSOR to the Course Draft site presentation for courses that carry
+# instructional labs, with student wording for a course taught in a real term.
+#
+# WHAT THIS IS. template_profile:site_layout_course_family_instructional_labs @ 0.1.0, adopted unchanged in its shell
+# (the standing stylesheet by the same digest, masthead, Notes conditional on weekly_notes, Labs conditional on
+# instructional_labs, requires_family, landing, footer shape, page options), with the same student wording as
+# template_profile:site_layout_course_family_offering @ 0.7.0: the delivery mode in words, dates as people write
+# them, a natural "How the course runs", a schedule term line in words (the lab-aware schedule page takes it too), and
+# source-status lines that state access and licence separately. Built under mission
+# CURR-COURSE-DRAFT-PRESENTATION-V01-001 (2026-09-29). Its corrective 001 (the same day) took every section's meeting
+# days, times, and number or length of meetings off the student pages, since one course site can serve several
+# sections, in favour of the fixed sentence saying where a student's own section's are, and declared the
+# contents-rail setting for each lesson and lab page (page_options.toc_expand; the comment beside it says what that
+# was measured to change).
+#
+# WHAT IT IS NOT. Not a standing default: no epoch names it and it names no epoch back. A lab plan reaches it only by
+# an explicit site_presentation override (plan_override), normally through a starting configuration (the 0.2.0
+# successors of P4 and P5), and only when the lab family is admitted by the lab gate. 0.1.0 stays ACTIVE and
+# byte-unchanged, and every plan that pinned it composes exactly what it always did. A lesson or lab page's browser
+# tab title still comes from its file name (see the offering record's header).
+#
+# ITS SIBLING. template_profile:site_layout_course_family_instructional_labs_reference @ 0.2.0 is the same successor
+# for a lab course published as a maintained reference.
+id: template_profile:site_layout_course_family_instructional_labs_offering
+kind: template_profile
+template_kind: site_layout
+version: 0.2.0
+title: Matt Hester live course-site family with instructional labs, offering wording
+surface: public
+lifecycle: active
+validation_scope: synthetic_fixture_only
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-COURSE-DRAFT-PRESENTATION-V01-001 revision 1 (2026-09-29), under Matt Hester's instruction "1 seems
+    fair - go ahead a draft a prompt for an Opus implementer, once that is done we can move to the next drafts". The
+    shell is the 0.1.0 lab record's, adopted unchanged; the student wording is the offering successor's. Corrective 001
+    of that mission (2026-09-29), under Matt Hester's disposition "approved" (recorded in the corrective's
+    DISPOSITION.md), changed this record in place before it reached canonical or any plan: no section's meeting days,
+    times, or meetings on a student page, and the contents-rail setting (toc_expand 2) declared.
+succeeds:
+  profile: template_profile:site_layout_course_family_instructional_labs
+  version: "0.1.0"
+  note: >
+    A successor, not a supersession. 0.1.0 stays ACTIVE and byte-unchanged. This record differs from it in its
+    identity, version, header, succession note, the landing's "How the course runs" source, one page option
+    (toc_expand), and the student_wording block; the stylesheet, the sidebar composition, requires_family, and every
+    other presentation value are the same.
+# authority-safe: a template SHAPES artifacts; it may not override any control/boundary/release/correctness/source/security
+overrides_controls: false
+does_not_override:
+  - boundary
+  - release
+  - correctness
+  - source
+  - security
+defers_layout_to: control:course_site_family_profile
+
+# --- AW-0 compatibility projection (the closed site_chrome shape the shared runtime validates) -----------
+site_chrome:
+  navbar:
+    background: dark
+    pinned: true
+    sections: [Home, Syllabus, Schedule]
+  sidebar:
+    style: floating
+    sections: [Notes, Labs, Resources]
+  theme: cosmo
+  footer_note: "draft course site; the LMS is authoritative for graded work, due dates, and grades"
+  math_rendering: mathml_live_text
+
+# --- the kernel presentation (authoritative for Course Draft output) -------------------------------------
+site_presentation:
+  presentation_version: "0.2.0"
+  # The Course Draft kernel refuses this presentation for any plan that does not declare this family.
+  requires_family: instructional_labs
+
+  intake:
+    describe_navigation: true
+
+  style_reference:
+    label: Matt Hester live course-site family, with labs
+    palette_summary: warm stone paper, near-black headings, one iron-orange accent, muted crystal-blue quote rule
+    typography_summary: Inter and system sans for text, JetBrains Mono for code, relaxed 1.65 line height
+    description: >
+      The same shell as the published course sites in this family: a dark pinned top bar carrying the course
+      mark, a floating left sidebar with a Labs section listing every lab (and a Notes section when the course
+      also has notes), a wide banner on the front page with the course name and a one-line description under
+      it, a contents rail on lesson and lab pages, and a three-part footer.
+
+  css_asset:
+    # The EXISTING repository-owned stylesheet the standing 0.6.0 record pins, by the same digest.
+    path: template_profiles/style_assets/course_family_sections_quiet_math.css
+    staged_as: styles/course_family_sections.css
+    sha256: a2e8c6c9fa1b1b43e0fbab1e14995de0edf512ce2a8e203616b1eaee939741fb
+
+  typography:
+    body_family: inter_system_sans
+    heading_family: inter_system_sans
+    mono_family: jetbrains_mono_system
+    line_height: "1.65"
+  fonts:
+    main: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    mono: "JetBrains Mono, Consolas, Menlo, monospace"
+    size: 1.05em
+
+  theme_base: cosmo
+  math_rendering: mathml_live_text
+  document_language: en
+
+  page_options:
+    toc: true
+    toc_location: right
+    # asks Quarto's page script to hold a lesson or lab page's contents rail open two levels deep (the page heading and
+    # its sections) at load; the heading structure is unchanged. Measured on synthetic pages (corrective 001), it
+    # changes nothing a reader sees: served, the script already opens the sections under the active page heading at
+    # load, and a page opened from disk runs no page script, so its rail shows the page heading alone either way.
+    toc_expand: 2
+    anchor_sections: true
+    smooth_scroll: true
+    link_external_newwindow: true
+
+  navbar:
+    background: dark
+    pinned: true
+    show_identity_logo: true
+    sections:
+      - {section: home, label: Home}
+      - {section: syllabus, label: Syllabus}
+      - {section: schedule, label: Schedule}
+
+  sidebar:
+    style: floating
+    collapse_level: 2
+    sections:
+      - {section: notes, label: Notes, grouped: true, overview_label: Overview,
+         expand_units: true, number_units: true, conditional_on_family: weekly_notes}
+      - {section: labs, label: Labs, grouped: true, overview_label: Overview,
+         expand_pages: true, conditional_on_family: instructional_labs}
+      - {section: resources, label: Resources, grouped: true, overview_label: Overview,
+         expand_pages: true}
+
+  landing:
+    metadata:
+      enabled: true
+      pagetitle_from_course_title: true
+      description_source: public_site_then_intent
+      toc: false
+      page_layout: full
+    hero:
+      style: image_hero
+      fallback_style: text_hero
+      image_class: course-hero-img
+      title_class: course-landing-title
+      subtitle_class: course-landing-subtitle
+      subtitle_source: course_intent
+      container_class: course-hero
+      show_title: true
+      tagline_source: course_intent
+      fact_row: [credits, delivery_mode, term]
+    sections:
+      - {section: what_you_will_learn, heading: "What you will learn", source: outcomes}
+      # offering_summary: the student_wording course_runs sentence, then the plan's constraints
+      - {section: how_the_course_runs, heading: "How the course runs", source: offering_summary}
+      - {section: start_here, heading: "Start here", source: first_unit_link}
+      - {section: how_to_use_this_site, heading: "How to use this site", source: site_usage_note}
+
+  schedule_page:
+    enabled: true
+    heading: "Schedule"
+    source: units_and_calendar
+    logistics_note: "The LMS remains authoritative for section logistics and graded details."
+  resources_page:
+    enabled: true
+    heading: "Resources"
+    source: source_posture
+    route: resources/index.qmd
+
+  footer:
+    style: three_part
+    left_template: "© {year} {holder} · {course}"
+    left_template_no_identity: "© {year} {course}"
+    center_source: identity_family_home
+    right_template: "Draft course site · Built with [{builder_label}]({builder_url})"
+    builder_link:
+      label: Quarto
+      url: https://quarto.org
+
+  # THE STUDENT WORDING, word for word the offering successor's (template_profile:site_layout_course_family_offering
+  # @ 0.7.0). A closed grammar the kernel validates before composing anything; nothing here reads the clock.
+  student_wording:
+    presentation: offering
+    dates: month_day_year
+    delivery_modes:
+      in_person: {label: In person, sentence: "Classes meet in person."}
+      hybrid: {label: Hybrid, sentence: "Classes meet partly in person and partly online."}
+      online_synchronous: {label: "Online, live sessions", sentence: "Classes meet online in live sessions."}
+      online_asynchronous: {label: "Online, self-paced", sentence: "The course runs online at your own pace."}
+    section_meetings: "Your section's meeting days and times are in its syllabus and on Blackboard."
+    course_runs: "{course} runs in {term}, from {dates}. {delivery} {section_meetings} It is organized in {units}."
+    schedule_lead: "{term} runs from {dates}. {section_meetings}"
+    source_status:
+      access:
+        open_verified: Openly available (access checked)
+        open_unverified: Availability not yet checked
+        local_only: Provided locally with the course
+      licence:
+        verified: "licence {label}, confirmed"
+        declared: "licence stated as {label}, not yet confirmed"
+        unverified: licence not yet confirmed
+
+  open_graph:
+    emit_when_public_url_recorded: true
+    generated_preview_artifacts: [robots.txt, sitemap.xml]
+
+  responsive:
+    mobile_navbar_collapse: true
+    breakpoints: [991px, 767px]
+    tables_scroll_on_small_screens: true
+    hero_full_width: true
+    display_math_scrolls_in_place: true
+    inline_math_cannot_widen_document: true
+    figures_scale_to_reading_column: true
+    navbar_brand_shrinks_and_ellipsizes: true
+    never_hides_document_overflow: true
+    tables_scroll: true
+
+  conditional_sections_rule: >
+    A section marked conditional_on_family appears ONLY when the resolved plan's artifact_families carry that
+    family: Notes for weekly_notes, Labs for instructional_labs. A lab-led course therefore gets no Notes
+    navigation and no notes scaffold, and a course without labs cannot select this record at all
+    (requires_family). Activities, Assignments and Projects remain undeclared: the kernel produces no such
+    families.
+
+checked_by: check:template_profile_structure
+note: >
+  Presentation shape only, materially applied by the Course Draft kernel exactly as the 0.1.0 lab record is, plus
+  the student wording above, which shapes the landing fact row and "How the course runs", the lab-aware schedule's
+  term line, the syllabus summary's course identity and logistics, and the source-status lines on the syllabus and
+  resources pages, and names no section's meeting days, times, or meetings anywhere; and the contents rail setting.
+  It certifies no accessibility conformance and no release.
+limitations: >
+  Validated on synthetic lab courses only. The narrow-viewport protections are the 0.6.0 stylesheet's, not
+  re-measured for this composition. A lesson or lab page's browser tab title still comes from its file name. English
+  only.

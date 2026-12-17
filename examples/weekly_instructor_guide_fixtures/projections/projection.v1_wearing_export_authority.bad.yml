@@ -1,0 +1,26 @@
+# BAD: a grammar 0.1.0 record (no record_version) declaring the planning-export authority - the
+# 0.1.0 synthetic-only gate is NOT widened by versioning
+expect_error_contains: "FAILS CLOSED"
+schema_type: weekly_instructor_guide_assessment_projection
+projection_id: wigproj-bad-v1-export-authority
+course_label: STAT 20100
+term: Fall 2099
+week: 5
+status: available
+authority: assessment_program_planning_export
+produced_on: '2099-09-15'
+provenance:
+  produced_by: Robin Vale
+  method: declared_public_planning_metadata
+  source_scope: planning metadata declared for the synthetic course
+entries:
+- assessment_ref: wk05-a
+  public_label: Quiz 2
+  family: quiz
+  week: 5
+  public_learning_targets:
+  - compare two groups
+  preparation_needs:
+  - review the page
+  resource_conditions:
+  - calculator allowed

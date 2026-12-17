@@ -1,0 +1,89 @@
+# Lab 1: Summarizing bike-share trip durations
+
+::: {.callout-note}
+This lab belongs to a synthetic demonstration course. An AI model wrote it, and its dataset was generated to look like real trip records; no real rider is described. No text is copied from a published book or website.
+:::
+
+## What this lab is for
+
+A city bike-share system logs every trip: who took it, on what kind of day, and how long the bike was out. This lab hands you forty of those trips and asks a plain question: how long is a typical trip, and how much do trips vary? Answering it well takes more than one number. You will draw the shape of the data first, then choose summaries that suit that shape, and then compare two groups of riders, members who pay for a year and casual riders who pay by the trip.
+
+The dataset is synthetic. It was made to behave like real trip records, including a few very long trips of the kind every real system has. The lab is ungraded practice for your own learning.
+
+By the end of the lab you will be able to:
+
+- make a histogram of a quantitative variable and describe its shape, center and spread in words;
+- compute the mean, median, quartiles, interquartile range and standard deviation, and say which of them a few extreme values move;
+- flag unusually long trips with the 1.5 times IQR rule;
+- compare two groups with side-by-side box plots and the right summaries.
+
+## Before you start: setup and tools
+
+You need a spreadsheet program, such as a free office suite or an online spreadsheet. Every common program has the functions this lab uses: `AVERAGE`, `MEDIAN`, `QUARTILE.INC`, `STDEV.S`, `MIN`, `MAX` and `COUNTIFS`. If your program names them a little differently, its help page lists the equivalent.
+
+One warning before you start. Programs do not all compute quartiles the same way. `QUARTILE.INC` uses the same method as the R language's default, and the numbers in this lab come from it. If you use another function, such as `QUARTILE.EXC`, your quartiles may differ from ours by a minute or so, which is not a mistake. Allow about one class meeting, in class or at home.
+
+## Files you need for this lab
+
+Download one file:
+
+- [bike_trips.csv](../downloads/unit-01/bike_trips.csv) holds forty trips, one per row.
+
+It has four columns. `trip_id` labels the trip, from T01 to T40. `rider_type` is `member` or `casual`. `day_type` is `weekday` or `weekend`. `duration_min` is how long the bike was out, in whole minutes.
+
+Open the file and scroll through it before you compute anything. Most trips are short, between about six and twenty-five minutes, but a handful are much longer. Your histogram in step 2 should look like this one: a tall peak on the left and a long tail stretching to the right.
+
+![Histogram of the forty trip durations](../assets/figures/unit-01/trip-duration-histogram.svg){fig-alt="Histogram of 40 bike-share trip durations in ten-minute bins from 0 to 80 minutes, with counts 7, 19, 8, 3, 1, 1, 0 and 1: a peak in the 10 to 20 minute bin and a long right tail."}
+
+## Watch it once: a worked demonstration
+
+Here is the whole method on nine made-up trips, small enough to check by hand. Sorted from shortest to longest, the durations in minutes are:
+
+| trip | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|
+| minutes | 4 | 6 | 7 | 8 | 9 | 11 | 12 | 15 | 34 |
+
+The mean adds the nine values and divides by nine: $106/9 \approx 11.8$ minutes. The median is the middle value of the sorted list, the fifth, which is 9 minutes. The mean sits well above the median because one long trip, 34 minutes, pulls the total up.
+
+`QUARTILE.INC` places the first quartile a quarter of the way along the sorted list and the third quartile three quarters of the way along. With nine values those positions land exactly on the third and seventh values, so $Q_1 = 7$ and $Q_3 = 12$. The interquartile range is $\text{IQR} = Q_3 - Q_1 = 5$ minutes: the middle half of the trips spans five minutes.
+
+The 1.5 times IQR rule flags any value more than $1.5 \times \text{IQR}$ beyond a quartile. Here that distance is 7.5 minutes, so the upper fence is $12 + 7.5 = 19.5$ minutes. The 34-minute trip lies beyond it and is flagged as unusual. The rule does not say the trip is an error. It says the trip deserves a second look.
+
+Now remove the 34-minute trip and recompute. The mean of the other eight is $72/8 = 9.0$ minutes, down 2.8 minutes. The median of eight values is the average of the fourth and fifth, $(8+9)/2 = 8.5$ minutes, down only half a minute. That contrast is the whole reason to know both summaries: the median resists a few extreme values, and the mean does not.
+
+## Your task, step by step
+
+1. Open the data and sort a copy of the `duration_min` column from shortest to longest, so you can see the smallest and largest trips at a glance.
+2. Make a histogram with ten-minute bins, 0 to 10, 10 to 20, and so on up to 80. Count each bin with `COUNTIFS`, putting a trip of exactly 10 minutes in the 10 to 20 bin, and chart the counts as columns with no gaps.
+3. Compute the mean, median, standard deviation, minimum and maximum of all forty durations.
+4. Compute the first and third quartiles with `QUARTILE.INC`, then the IQR and the upper fence, $Q_3 + 1.5 \times \text{IQR}$. List the trips beyond the fence.
+5. Remove the single longest trip from a copy of the column and recompute the mean and the median. Write down how far each one moved.
+6. Split the trips by `rider_type`. For members and for casual riders separately, compute the count, the median, both quartiles and the mean.
+7. Draw a box plot for each group on one shared scale, or sketch them by hand from your five-number summaries, with any trip beyond its group's fence marked as a separate point.
+8. Write three or four sentences comparing the groups: their centers, their spreads, and which summaries you chose to report and why.
+
+### Checkpoint 1: the overall summaries
+
+Your histogram should have counts 7, 19, 8, 3, 1, 1, 0 and 1 from left to right, forty trips in all. The mean should be 19.85 minutes and the median 15.5 minutes, with a standard deviation of about 14.0 minutes, a shortest trip of 6 minutes and a longest of 74. With `QUARTILE.INC` the quartiles are 11 and 23.25 minutes, so the IQR is 12.25 minutes and the upper fence is 41.625 minutes. Three trips lie beyond it: 46, 58 and 74 minutes. Dropping the 74-minute trip should move the mean to about 18.5 minutes and the median to 15. If your bin counts add to more or fewer than forty, check how your formulas treat a trip that falls exactly on a bin edge.
+
+### Checkpoint 2: the two groups
+
+There are 24 member trips and 16 casual trips. For members the median is 12 minutes, the quartiles are 9.75 and 16.25, and the mean is about 13.6. For casual riders the median is 24 minutes, the quartiles are 17.75 and 34.25, and the mean is about 29.2. Each group has one trip beyond its own fence: a 31-minute member trip and the 74-minute casual trip. Your box plots should look like the figure. If your casual median is not 24, remember that with sixteen values the median is the average of the eighth and ninth.
+
+![Side-by-side box plots of trip duration by rider type](../assets/figures/unit-01/duration-by-rider-boxplot.svg){fig-alt="Box plots on one 0 to 80 minute scale. Members: median 12, quartiles 9.75 and 16.25, one trip at 31 minutes marked separately. Casual riders: median 24, quartiles 17.75 and 34.25, one trip at 74 minutes marked separately."}
+
+## What the summaries tell you
+
+The histogram is skewed to the right: most trips are short, and a few long ones stretch the tail. In a right-skewed distribution the mean sits above the median, and here it sits more than four minutes above. Neither number is wrong, but they answer different questions. The median says that half of all trips last 15.5 minutes or less, which is what a rider planning a typical trip wants to know. The mean says that the total bike time divided by forty trips is about 20 minutes each, which is what the system needs to plan how many bikes are out at once.
+
+The same reasoning chooses the measure of spread. The standard deviation is computed from distances to the mean, so the three long trips inflate it. The IQR describes the middle half of the trips and ignores the tails. For skewed data with outliers, report the median with the IQR, and add the mean and standard deviation when a total matters.
+
+The group comparison is the most useful result of the lab. Casual riders' trips run about twice as long as members' trips at the median, and they vary far more: the casual IQR is more than twice the member IQR. A plausible reading is that members ride to get somewhere, while many casual riders are sightseeing. The data cannot confirm that reading. Day type might matter as well; try splitting by `day_type` and see whether weekend trips look different. With only seven weekend trips, be cautious about any pattern you find.
+
+## What you will have at the end
+
+You will have a spreadsheet holding the forty trips, your histogram, a table of overall summaries, the recomputed mean and median without the longest trip, a five-number summary for each rider group, two box plots on one scale, and a short written comparison. Keep it: Lab 2 asks you to describe a relationship between two variables, and the habit of looking at a plot before choosing a summary carries straight over.
+
+## Where to go next
+
+[Lab 2: Fitting a line to apartment rents](unit-02.qmd) moves from one variable to two. The [syllabus](../syllabus.qmd) shows how the three labs fit together.

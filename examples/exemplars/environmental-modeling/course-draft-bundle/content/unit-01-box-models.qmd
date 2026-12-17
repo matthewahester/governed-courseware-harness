@@ -1,0 +1,155 @@
+# Unit 1: Stocks, flows and box models
+
+::: {.callout-note}
+These notes belong to a synthetic demonstration course. An AI model wrote them. Every lake, stream and number in them is invented for teaching, and no text is copied from a published book or website.
+:::
+
+## The question this unit answers
+
+A dairy farm opens upstream of a lake, and the stream that feeds the lake starts carrying more phosphorus than it used to. Phosphorus is the nutrient that most often limits algae in fresh water, so the people who live around the lake want to know three things. How much phosphorus will the lake end up holding? How long will it take to get there? And if the farm later cuts its losses, how quickly will the lake recover?
+
+You can answer all three questions, at least roughly, with one of the simplest models in environmental science: treat the lake as a single box, keep track of what flows in and what flows out, and insist that nothing appears or disappears along the way. This unit builds that model step by step and then asks what it gets right, what it leaves out, and when its answers stop being trustworthy.
+
+### Why a box is worth drawing
+
+Real lakes are not boxes. They have deep basins and shallow bays, warm surface water sitting on cold bottom water, and streams that enter in one corner and leave from another. So why start with something so crude? Because the box captures the one law that no lake can break: matter is conserved. Every kilogram of phosphorus that enters the lake either leaves through the outflow, settles into the mud, or stays in the water. If you can measure or estimate those flows, the box tells you what must happen to the amount in the water, and it does so with arithmetic simple enough to check by hand. More detailed models of lakes, rivers, soils and the atmosphere are, at bottom, many boxes joined together. Learning to think in one box is the first step to reading any of them.
+
+## What you will be able to do
+
+By the end of this unit you should be able to:
+
+- describe a lake, a pond or a reservoir as a stock with inflows and outflows, and draw the box diagram;
+- write a mass balance in words and as an equation, with units that agree;
+- compute a water residence time from a volume and an outflow, and say what it means;
+- find the steady-state amount and concentration of a substance in a well-mixed box;
+- estimate how long a box takes to approach its steady state, and explain why that time can differ from the water residence time;
+- name the assumptions the box model makes and judge when they matter.
+
+## Words we will use carefully
+
+- **Stock.** An amount of something held in a place at one moment, such as the kilograms of phosphorus dissolved in a lake. A stock is measured in units of amount: kilograms, cubic metres, tonnes.
+- **Flow.** A rate at which something moves into or out of a stock, such as kilograms of phosphorus per year. A flow is always an amount per unit of time.
+- **Mass balance.** The bookkeeping rule that the change in a stock over some time equals what flowed in minus what flowed out over that time.
+- **Well mixed.** The assumption that the concentration is the same everywhere in the box, so the water leaving has the same concentration as the water inside.
+- **Residence time.** The average time a parcel of water, or of a substance, spends in the box before leaving: the stock divided by the outflow.
+- **Steady state.** A condition in which the inflows and outflows balance, so the stock no longer changes, even though material keeps moving through.
+- **First-order loss.** A loss whose rate is proportional to the stock: twice as much in the box means twice as much leaving each year.
+
+## The mass balance
+
+### Stocks and flows
+
+Picture Mill Lake, a small lake fed by one stream and drained by one outlet. Its water volume is 4 million cubic metres. The outlet carries away 2 million cubic metres of water a year, and because the lake's level holds steady from year to year, the inflow carries the same amount in. Once the dairy farm opens, the stream brings in 600 kilograms of phosphorus a year.
+
+Phosphorus leaves the lake by two routes. Some leaves dissolved in the outflow. Some sinks: algae take up phosphorus, die and drift to the bottom, and particles carrying phosphorus settle into the sediment, where much of it stays buried. The figure draws the lake as one box with one flow in and these two flows out.
+
+![The lake drawn as one box with an inflow and two outflows](../assets/figures/unit-01/lake-box-model.svg){fig-alt="A lake drawn as one box of phosphorus, volume 4 million cubic metres. An arrow in brings 600 kilograms a year with the stream; arrows out carry phosphorus away with the outflow, 2 million cubic metres a year, and down to the sediment."}
+
+Notice what the box leaves out. It does not care where in the lake the phosphorus is, or how fast it moves from one bay to another. It has one number for the stock, the total kilograms in the water, and one number for each flow. That is the entire model.
+
+### Writing the balance
+
+The mass balance says that over any stretch of time,
+
+$$\text{change in stock} = \text{inflow} - \text{outflow} - \text{settling}.$$
+
+Write $M$ for the kilograms of phosphorus in the lake water, $L$ for the load arriving each year, $Q$ for the water outflow in cubic metres per year and $V$ for the lake volume. If the lake is well mixed, its concentration is $C = M/V$, and the outflow carries phosphorus away at the rate $Q \times C = (Q/V) \times M$. Settling is usually modeled as a first-order loss too, at a rate $k_s M$, where $k_s$ is a settling rate constant with units of one per year. Putting the pieces together gives the rate of change of the stock:
+
+$$\frac{dM}{dt} = L - \frac{Q}{V} M - k_s M.$$
+
+Check the units, because they catch more mistakes than anything else. The load $L$ is in kilograms per year. $Q/V$ is cubic metres per year divided by cubic metres, so it has units of one per year, and multiplying by $M$ in kilograms gives kilograms per year. The settling term has the same units. Every term is a flow, and that is how a correct mass balance always looks.
+
+### Residence time
+
+The ratio $V/Q$ has units of years, and it has a plain meaning. It is the water residence time, $\tau = V/Q$, the average time a parcel of water spends in the lake before it leaves. For Mill Lake, $\tau = 4 / 2 = 2$ years. If you could dye every drop of water in the lake at once and watch the outflow, the dye would fade, and on average a dyed drop would leave after about two years.
+
+Residence times vary enormously from one water body to another, and that variation is the first thing to know about any lake you study. The figure compares four invented lakes.
+
+![Residence times of four invented lakes](../assets/figures/unit-01/residence-times.svg){fig-alt="Horizontal bar chart of water residence time in years: Farm pond 0.1, Mill Lake 2, Long Lake 6.5, Deep Lake 12."}
+
+A farm pond with a residence time of a tenth of a year, about five weeks, is flushed many times a year; whatever enters it soon leaves. Deep Lake, with a residence time of 12 years, holds its water, and whatever is dissolved in it, for more than a decade. The same load of phosphorus does very different things to the two.
+
+### Steady state
+
+At steady state the stock stops changing, so $dM/dt = 0$. Setting the right side of the balance to zero and solving for $M$ gives the steady-state stock,
+
+$$M^* = \frac{L}{Q/V + k_s},$$
+
+and dividing by the volume gives the steady-state concentration,
+
+$$C^* = \frac{L}{Q + k_s V}.$$
+
+Read the second formula slowly, because it says a great deal. The concentration rises in proportion to the load: double the phosphorus coming in, and the lake eventually holds double the concentration. It falls as the outflow grows, because more water carries more phosphorus out. And it falls as settling grows, because a lake that buries phosphorus quickly holds less of it in the water. Nothing in the formula depends on the starting concentration: wherever the lake begins, it heads toward the same steady state.
+
+## Worked example: phosphorus in Mill Lake at steady state
+
+Mill Lake has $V = 4$ million cubic metres, $Q = 2$ million cubic metres per year and a load of $L = 600$ kilograms of phosphorus per year. Measurements in similar lakes suggest a settling rate constant of $k_s = 0.5$ per year. How much phosphorus will the lake hold at steady state, and at what concentration?
+
+**Step 1: the flushing rate.** The outflow removes phosphorus at the rate $Q/V = 2/4 = 0.5$ per year. That is, half of the lake's phosphorus would leave through the outlet each year if nothing else happened.
+
+**Step 2: the total loss rate.** Settling removes another 0.5 per year, so phosphorus leaves the water at a total rate of $0.5 + 0.5 = 1.0$ per year.
+
+**Step 3: the steady-state stock.** Dividing the load by the total loss rate,
+
+$$M^* = \frac{600 \text{ kg/yr}}{1.0 \text{ per yr}} = 600 \text{ kg}.$$
+
+**Step 4: the concentration.** Dividing by the volume gives $C^* = 600 \text{ kg} / 4{,}000{,}000\ \text{m}^3 = 0.00015\ \text{kg/m}^3$. Lake scientists report phosphorus in micrograms per litre. One kilogram per cubic metre is one gram per litre, which is a million micrograms per litre, so
+
+$$C^* = 0.00015 \times 1{,}000{,}000 = 150\ \mu\text{g/L}.$$
+
+**Step 5: where the phosphorus goes.** At steady state the 600 kilograms arriving each year must leave each year. The outflow carries $0.5 \times 600 = 300$ kilograms, and settling buries the other 300. Half of the phosphorus the farm sends into the lake ends up in the sediment, where it can stay for decades, or come back into the water when the bottom loses its oxygen, a process Unit 3 takes up.
+
+**Checking the result.** A concentration of 150 micrograms per litre is very high for a lake; values above about 30 to 50 usually go with frequent algal blooms. That fits the story: a small lake with a large new source of phosphorus. If your own calculation gave 0.15 or 150,000, the unit conversion in step 4 is the place to look.
+
+## Worked example: how fast Mill Lake gets there
+
+Steady state is where the lake ends up. How long does the trip take? Suppose the lake held almost no phosphorus before the farm opened. Solving the mass balance for a lake that starts at zero gives
+
+$$C(t) = C^* \left(1 - e^{-t/T}\right), \qquad T = \frac{1}{Q/V + k_s},$$
+
+where $T$ is the response time of the lake for phosphorus. For Mill Lake the total loss rate is 1.0 per year, so $T = 1$ year.
+
+**After one year.** $C(1) = 150 \times (1 - e^{-1}) = 150 \times 0.632 \approx 95$ micrograms per litre. The lake has covered about 63 percent of the distance to steady state.
+
+**After three years.** $C(3) = 150 \times (1 - e^{-3}) = 150 \times 0.950 \approx 142$ micrograms per litre, about 95 percent of the way. A common rule of thumb says a box has effectively reached steady state after about three response times.
+
+![Phosphorus concentration rising toward steady state](../assets/figures/unit-01/approach-to-steady-state.svg){fig-alt="Curve of Mill Lake phosphorus over 6 years, rising from 0 quickly at first and then more slowly toward a dashed line at 150 micrograms per litre; it passes about 95 at year 1 and reaches about 95 percent of 150 by year 3."}
+
+**Why one year and not two?** The water residence time of Mill Lake is two years, yet the phosphorus responds in one. The reason is the second exit. Phosphorus can leave by the outflow or by settling, and two exits empty a box faster than one. The response time for a substance is always the stock divided by its total loss, and only for a substance that leaves with the water alone does it equal the water residence time.
+
+The same curve, run backward, answers the residents' third question. If the farm cut its load to zero, the concentration would fall by the same factor each year, losing about 63 percent of what remained in the first year and reaching 5 percent of its old level in about three years, provided the phosphorus already buried in the sediment stayed there.
+
+### The same reasoning in a new setting: road salt in a reservoir
+
+A town's reservoir holds 9 million cubic metres of water and releases 3 million cubic metres a year. Each winter, salt spread on nearby roads washes in, adding 360 tonnes of chloride a year on average. Chloride is a conservative substance: it does not settle, decay or get taken up in any quantity, so it leaves only with the water.
+
+The water residence time is $\tau = 9/3 = 3$ years. With no settling term, the steady-state concentration is the load divided by the outflow:
+
+$$C^* = \frac{360{,}000 \text{ kg/yr}}{3{,}000{,}000\ \text{m}^3/\text{yr}} = 0.12\ \text{kg/m}^3 = 120 \text{ milligrams per litre}.$$
+
+Because chloride has only one exit, its response time equals the water residence time, three years. After three years of salting, starting from fresh water, the reservoir would sit near 63 percent of 120, about 76 milligrams per litre, and it would take about nine years to come within 5 percent of steady state. Compare Mill Lake: a smaller residence time and a second exit made it respond three times faster. The same box, the same balance, and the same three steps of reasoning give both results; only the exits differ.
+
+## A misreading to avoid
+
+A common misreading is that steady state means nothing is happening. At steady state in Mill Lake, 600 kilograms of phosphorus still enter every year, 300 still leave through the outlet, and 300 still settle. What stops is the change in the stock, not the flows. The stock is like the water level in a bathtub with the tap running and the drain open: it holds steady because the two flows match, not because either has stopped.
+
+This matters in practice. A lake at steady state with a high phosphorus concentration is not "finished" or "stable" in any sense that should reassure anyone; it is carrying a large flow of phosphorus through itself every year and burying half of it. Cutting the load changes the steady state, and the lake starts moving toward the new one immediately, at the pace its response time sets.
+
+A second, related misreading treats the water residence time as the time any substance takes to respond. As the worked example showed, a substance with more than one exit responds faster than the water does. Phosphorus that is buried and later released from the sediment can make a lake respond more slowly than the simple box predicts, which is one of the ways real lakes break the model's assumptions.
+
+## Try it yourself
+
+These are for practice; nothing here is handed in. Work them on paper, then check your reasoning with a classmate.
+
+1. Long Lake holds 13 million cubic metres of water and has a residence time of 6.5 years. What is its outflow? If it received the same 600 kilograms of phosphorus a year as Mill Lake, with no settling at all, what would its steady-state concentration be? You should find that its outflow is the same as Mill Lake's, and think about why the concentration then comes out higher than Mill Lake's 150.
+2. The dairy farm installs a manure storage system that cuts its phosphorus load to Mill Lake from 600 to 240 kilograms a year. Assuming the settling rate stays at 0.5 per year, find the new steady-state concentration and estimate how long the lake takes to get most of the way there.
+3. The farm pond in the residence-time figure has a residence time of 0.1 years. Explain in two sentences why a pulse of fertilizer washed into it in spring will mostly be gone by early summer, while the same pulse in Deep Lake would still be there years later.
+4. List the assumptions in the Mill Lake model. For each one, describe a real feature of a lake that would break it, and say whether breaking it would make the steady-state concentration higher or lower than the model predicts.
+
+## Where to read more
+
+These notes are the course text, and every example in them is invented to keep the arithmetic clear. The [syllabus](../syllabus.qmd) shows where this unit sits in the course, and the [resources page](../resources/index.qmd) lists the free tools the course uses. When you meet a lake model in a report or a news story, look for the three ingredients of this unit: what the stock is, what the flows are, and whether the model assumes the box is well mixed and at steady state.
+
+## Where this goes next
+
+The box model in this unit treats every loss as first order, proportional to the stock, and assumes the load stays constant. [Unit 2](unit-02.qmd) looks closely at first-order rates, half-lives and exponential change, and then at what happens when a stock, such as a population of algae, feeds back on its own growth. [Unit 3](unit-03.qmd) follows the phosphorus and nitrogen back upstream, to the fields and streets that send them to the lake.

@@ -1,0 +1,36 @@
+# v3 record — shared artifact contract. Records each human-reserved decision as its own trace.
+id: contract:human_decision_trace
+kind: artifact_contract
+version: 0.1.0
+title: Human-decision trace
+owner: shared
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/docs/trace-reporting.md section 9
+  disposition: port_with_rewrite
+summary: >
+  Records each human-reserved decision as its OWN trace, so that a human decision is never inferred from
+  automation. Automation may PREPARE evidence; only a human FINALIZES. A missing human decision stays
+  ready_for_human_review or blocked, never passed_automated.
+required_fields_per_entry:
+  - decision_id
+  - decision_type          # sealing | release | accessibility_conformance | correctness | source_license
+                           #   | assessment_security | boundary | promotion_public
+                           # ...plus the Polish operation decision types, which are recorded here rather
+                           # than in any parallel ledger: format_consistency_decision_answer,
+                           # course_family_profile_decision (contract:polish_course_family_profile_decision),
+                           # external_operation_answer, external_write_authorization,
+                           # polish_terminology_answer
+  - prepared_evidence
+  - status                 # one of allowed_status
+allowed_status:
+  - ready_for_human_review
+  - passed_by_human
+  - blocked
+  - deferred_with_reason
+rule: >
+  status passed_by_human REQUIRES a decision_maker; automation may never set passed_automated on a
+  human-reserved decision.
+checked_by: check:trace_evidence_structure
+limitations: >
+  Evidence-vs-verdict separation only; it certifies nothing itself.

@@ -1,0 +1,24 @@
+id: check:visual_plan_structure
+kind: check
+version: 0.1.0
+title: Visual-plan structure (four pillars + accessibility strategy)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/visual_plan_structure.yml
+executable: scripts/check_visual_plan_structure.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/authoring/visual_plan_schema.yml (core; visual_argument block excluded)
+  disposition: port_with_rewrite
+summary: >
+  Read-only structural check of the detailed visual plan: each planned visual carries a teaching PURPOSE, a
+  provenance POSTURE (original|synthetic — no mined third-party figures), an artifact RELATIONSHIP, and an
+  accessibility STRATEGY; and a MEANING-BEARING visual carries an essential_message plus at least one nonvisual
+  equivalent (short_alt alone is not enough). BLOCKING for the artifact; visual richness/quality/density is a
+  reviewer judgment (warn-only, never a release gate). Advanced statistics visual-argument density/role rules
+  are out of scope (Tranche 4B2b). Self-tests over examples/authoring_fixtures/ (clean -> 0; a meaning-bearing
+  visual missing its accessibility strategy -> rejected).
+limitations: >
+  Structural + accessibility-strategy completeness only. Figure presence is supporting evidence, never proof
+  of learning; a clean schema is not accessibility conformance (the rendered review is human-reserved).

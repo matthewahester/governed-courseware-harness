@@ -1,0 +1,1694 @@
+# The committed cases of check:technical_review_records (proposed candidate, 0.1.0). Synthetic only.
+#
+# Each case builds its own world in a new temporary folder from the fixtures beside this folder (`in/` holds
+# sets/, lists/, both briefs and earlier-return/), applies its ops, runs one stage, and must produce EXACTLY the
+# rule codes in `expect`. Its positive twin is the same case with `twin`'s fields in place of the case's (ops
+# empty unless given), and must produce no code: the twin differs from the case only in the fault.
+#
+# Stages: brief (check one brief), build (build a kit), proof (run the build's own proofs on a damaged copy of
+# what it computed), kit (check a built kit), return (check the committed good return against a built kit; with
+# `use_withheld: false` without the withheld folder), compare (compare the committed good coding with a second
+# coding), command (run check-brief through the command line in-process; `inject` names a function of the rules
+# that raises for the length of the run). Ops whose path starts with `c/` apply to the copy of the built output
+# (kit and return) that a kit, return or compare stage checks, and ops whose path starts with `wh/` to the
+# build's withheld folder, both after the build; all others apply before it. Ops: replace (old must stand exactly
+# once), write, mkdir, omit (the file is not copied), set, delete_key, append_copy (a copy of a row, with fields
+# replaced), surrogate (a lone surrogate added to a string), rewrite_texts, set_digest, rehash (a bundle record or
+# digest list), remanifest (a return's manifest.json), repin (a kit's PINS.sha256), reverse_lines, link (a
+# symbolic link or junction to a folder), link_file (a symbolic link to a file), copy_file, nest (brackets opened
+# and closed `depth` times, as the whole file or in place of `old`), copy_line (a copy of one line, changed),
+# long_line (a digest-list line naming a path of `length` characters), write_bytes (bytes given in hexadecimal).
+# Every link's target is inside the case's own world. TRC077 on came with corrective CURR-TECHNICAL-REVIEW-V01-002,
+# and TRC107 on with mission CURR-TECHNICAL-REVIEW-V02-001.
+cases:
+# --- the two sets ------------------------------------------------------------------------------------------
+- id: TRC001
+  code: SET_RECORD_INVALID
+  title: a bundle record that is not a course_draft_bundle record
+  stage: build
+  ops:
+  - {op: set, path: in/sets/bundle.later.yml, key: [schema_type], value: course_draft_plan}
+  twin:
+    ops:
+    - {op: set, path: in/sets/bundle.later.yml, key: [plan_ref], value: cdp-syn-1010.resolved.other.yml}
+  expect: [SET_RECORD_INVALID]
+- id: TRC002
+  code: SET_RECORD_INVALID
+  title: a digest-list line that is not `<sha256> *<path>`
+  stage: build
+  form: list
+  brief: brief.edits-only.yml
+  ops:
+  - {op: replace, path: in/lists/later.sha256, old: " *notes/unit-02.qmd", new: "  notes/unit-02.qmd"}
+  expect: [SET_RECORD_INVALID]
+- id: TRC003
+  code: SET_ROOT_INVALID
+  title: a digest list whose root is not a folder
+  stage: build
+  form: list
+  brief: brief.edits-only.yml
+  later_root: in/sets/nowhere
+  twin: {later_root: null}
+  expect: [SET_ROOT_INVALID]
+- id: TRC004
+  code: SET_PATH_ESCAPES
+  title: a bundle record whose destination leaves the kit
+  stage: build
+  ops:
+  - {op: set, path: in/sets/bundle.later.yml, key: [pages, 1, dest], value: ../notes/unit-02.qmd}
+  expect: [SET_PATH_ESCAPES]
+- id: TRC005
+  code: SET_PATH_ESCAPES
+  title: a digest-list path that leaves the root
+  stage: build
+  form: list
+  brief: brief.edits-only.yml
+  ops:
+  - {op: replace, path: in/lists/later.sha256, old: " *notes/unit-02.qmd", new: " *../later/notes/unit-02.qmd"}
+  expect: [SET_PATH_ESCAPES]
+- id: TRC006
+  code: SET_DUPLICATE_PATH
+  title: two entries placed at the same path in the kit
+  stage: build
+  ops:
+  - {op: set, path: in/sets/bundle.later.yml, key: [assets, 2, dest], value: assets/figures/unit-01/flow-diagram.svg}
+  twin:
+    ops:
+    - {op: set, path: in/sets/bundle.later.yml, key: [assets, 2, dest], value: assets/figures/unit-02/bar-chart-b.svg}
+  expect: [SET_DUPLICATE_PATH]
+- id: TRC007
+  code: SET_FILE_MISSING
+  title: a listed file that is not in the set's folder
+  stage: build
+  ops:
+  - {op: omit, path: in/sets/later/notes/unit-02.qmd}
+  expect: [SET_FILE_MISSING]
+- id: TRC008
+  code: SET_DIGEST_MISMATCH
+  title: a changed byte in a listed page (the twin rehashes the record)
+  stage: build
+  ops:
+  - {op: replace, path: in/sets/later/notes/unit-02.qmd, old: "Divide by the whole before comparing.", new: "Divide by the whole first."}
+  twin:
+    ops:
+    - {op: replace, path: in/sets/later/notes/unit-02.qmd, old: "Divide by the whole before comparing.", new: "Divide by the whole first."}
+    - {op: rehash, path: in/sets/bundle.later.yml}
+  expect: [SET_DIGEST_MISMATCH]
+- id: TRC009
+  code: SET_FILE_UNLISTED
+  title: an unlisted file in the set's folder (the twin puts it beside the set)
+  stage: build
+  ops:
+  - {op: write, path: in/sets/later/notes/notes-draft.qmd, text: "# A draft\n"}
+  twin:
+    ops:
+    - {op: write, path: in/sets/notes-draft.qmd, text: "# A draft\n"}
+  expect: [SET_FILE_UNLISTED]
+- id: TRC010
+  code: SET_FILE_UNLISTED
+  title: an unlisted file under a digest list's root
+  stage: build
+  form: list
+  brief: brief.edits-only.yml
+  ops:
+  - {op: write, path: in/sets/later/notes/notes-draft.qmd, text: "# A draft\n"}
+  twin:
+    ops:
+    - {op: write, path: in/sets/notes-draft.qmd, text: "# A draft\n"}
+  expect: [SET_FILE_UNLISTED]
+- id: TRC011
+  code: SET_LINK
+  title: a link inside a bundle record's set (the twin is a real empty folder)
+  stage: build
+  ops:
+  - {op: link, path: in/sets/later/notes/linked, target: in/sets/earlier/notes}
+  twin:
+    ops:
+    - {op: mkdir, path: in/sets/later/notes/linked}
+  expect: [SET_LINK]
+- id: TRC012
+  code: SET_LINK
+  title: a link under a digest list's root
+  stage: build
+  form: list
+  brief: brief.edits-only.yml
+  ops:
+  - {op: link, path: in/sets/later/notes/linked, target: in/sets/earlier/notes}
+  twin:
+    ops:
+    - {op: mkdir, path: in/sets/later/notes/linked}
+  expect: [SET_LINK]
+# --- the edit list: the build's own proofs, run on a damaged copy of what it computed -----------------------
+- id: TRC013
+  code: EDIT_ROUND_TRIP
+  title: a page's last edit left out, so its edits no longer give its later bytes
+  stage: proof
+  tamper: {name: edit_drop_last, path: notes/unit-01.qmd}
+  expect: [EDIT_ROUND_TRIP]
+- id: TRC014
+  code: EDIT_OVERLAP
+  title: an edit listed twice, so two edits overlap
+  stage: proof
+  tamper: {name: edit_duplicate, path: notes/unit-01.qmd}
+  expect: [EDIT_OVERLAP]
+- id: TRC015
+  code: EDIT_COVERAGE
+  title: a changed figure left without its edit
+  stage: proof
+  tamper: {name: edit_drop_file, path: assets/figures/unit-01/flow-diagram.svg}
+  expect: [EDIT_COVERAGE]
+- id: TRC016
+  code: EDIT_PLACE
+  title: an edit whose stated earlier line is one line off
+  stage: proof
+  tamper: {name: edit_shift, path: notes/unit-01.qmd}
+  expect: [EDIT_PLACE]
+# --- items, sections and the coding list ---------------------------------------------------------------------
+- id: TRC017
+  code: ITEM_NEEDS_BUNDLE
+  title: a brief that names units, with sets given as digest lists
+  stage: build
+  form: list
+  twin: {brief: brief.edits-only.yml, seed: null}
+  expect: [ITEM_NEEDS_BUNDLE]
+- id: TRC018
+  code: ITEM_UNIT_UNKNOWN
+  title: a brief that names a unit neither set has
+  stage: build
+  ops:
+  - {op: set, path: in/brief.yml, key: [items, units], value: [unit-01, unit-09]}
+  expect: [ITEM_UNIT_UNKNOWN]
+- id: TRC019
+  code: ITEM_ROLE_HEADING
+  title: a worked-example role heading that is no heading of its page
+  stage: build
+  ops:
+  - {op: set, path: in/sets/bundle.later.yml, key: [pages, 0, role_evidence, worked_examples, 1], value: "## Worked example 2: a library loan log"}
+  expect: [ITEM_ROLE_HEADING]
+- id: TRC020
+  code: ITEM_ROLE_HEADING
+  title: a worked-example role heading that stands twice in its page (the twin's second heading differs)
+  stage: build
+  ops:
+  - {op: replace, path: in/sets/later/notes/unit-01.qmd, old: "## Transfer: the same reading for a bus timetable", new: "## Worked example 2: a library log\n\nA second copy of the heading, for the case.\n\n## Transfer: the same reading for a bus timetable"}
+  - {op: rehash, path: in/sets/bundle.later.yml}
+  twin:
+    ops:
+    - {op: replace, path: in/sets/later/notes/unit-01.qmd, old: "## Transfer: the same reading for a bus timetable", new: "## Worked example 2: a library log, continued\n\nA second copy of the heading, for the case.\n\n## Transfer: the same reading for a bus timetable"}
+    - {op: rehash, path: in/sets/bundle.later.yml}
+  expect: [ITEM_ROLE_HEADING]
+- id: TRC021
+  code: ITEM_PLACE
+  title: a practice question whose stated line is one line off
+  stage: proof
+  tamper: {name: item_shift, item_id: L-unit-01-p2}
+  expect: [ITEM_PLACE]
+# --- the brief -----------------------------------------------------------------------------------------------
+- id: TRC022
+  code: BRIEF_UNREADABLE
+  title: a brief that is not a mapping
+  stage: brief
+  ops:
+  - {op: write, path: in/brief.yml, text: "- a list, not a mapping\n"}
+  expect: [BRIEF_UNREADABLE]
+- id: TRC023
+  code: BRIEF_UNKNOWN_FIELD
+  title: a field the brief's closed grammar does not name (the twin uses the optional reading)
+  stage: brief
+  ops:
+  - {op: set, path: in/brief.yml, key: [requests, 0, said_where], value: in class}
+  twin:
+    ops:
+    - {op: set, path: in/brief.yml, key: [requests, 0, reading], value: A reading kept apart from the words.}
+  expect: [BRIEF_UNKNOWN_FIELD]
+- id: TRC024
+  code: BRIEF_FIELD_MISSING
+  title: a request without its words
+  stage: brief
+  ops:
+  - {op: delete_key, path: in/brief.yml, key: [requests, 0, words]}
+  expect: [BRIEF_FIELD_MISSING]
+- id: TRC025
+  code: BRIEF_VALUE_INVALID
+  title: a request whose standing is outside its list
+  stage: brief
+  ops:
+  - {op: set, path: in/brief.yml, key: [requests, 0, standing], value: overheard}
+  twin:
+    ops:
+    - {op: set, path: in/brief.yml, key: [requests, 0, standing], value: accepted_recommendation}
+  expect: [BRIEF_VALUE_INVALID]
+- id: TRC026
+  code: BRIEF_SURFACE_NOT_PUBLIC
+  title: a brief whose surface is private
+  stage: brief
+  ops:
+  - {op: set, path: in/brief.yml, key: [surface], value: private}
+  expect: [BRIEF_SURFACE_NOT_PUBLIC]
+- id: TRC027
+  code: BRIEF_PARTS_INCONSISTENT
+  title: a coding scale without the coding part (the twin drops both)
+  stage: brief
+  ops:
+  - {op: delete_key, path: in/brief.yml, key: [parts, 3]}
+  twin:
+    ops:
+    - {op: delete_key, path: in/brief.yml, key: [parts, 3]}
+    - {op: delete_key, path: in/brief.yml, key: [items, coding_scale]}
+  expect: [BRIEF_PARTS_INCONSISTENT]
+- id: TRC028
+  code: BRIEF_FINDINGS_FILE
+  title: an earlier findings file that does not match the brief's digest
+  stage: brief
+  ops:
+  - {op: set, path: in/brief.yml, key: [earlier_findings, sha256], value: "0000000000000000000000000000000000000000000000000000000000000000"}
+  expect: [BRIEF_FINDINGS_FILE]
+- id: TRC029
+  code: BRIEF_FINDINGS_FILE
+  title: a carried id the findings file does not hold (the twin carries one it holds)
+  stage: brief
+  ops:
+  - {op: set, path: in/brief.yml, key: [earlier_findings, carry], value: [F-001, F-009]}
+  twin:
+    ops:
+    - {op: set, path: in/brief.yml, key: [earlier_findings, carry], value: [F-001, F-003]}
+  expect: [BRIEF_FINDINGS_FILE]
+- id: TRC030
+  code: BRIEF_FINDING_QUOTE
+  title: a carried finding whose quote is not on its line (the twin's shorter quote is)
+  stage: build
+  ops:
+  - {op: replace, path: in/earlier-return/findings.json, old: "\"quote\": \"Each column is one variable.\"", new: "\"quote\": \"Each column is one value.\""}
+  - {op: set_digest, path: in/brief.yml, key: [earlier_findings, sha256], of: in/earlier-return/findings.json}
+  twin:
+    ops:
+    - {op: replace, path: in/earlier-return/findings.json, old: "\"quote\": \"Each column is one variable.\"", new: "\"quote\": \"Each column is one\""}
+    - {op: set_digest, path: in/brief.yml, key: [earlier_findings, sha256], of: in/earlier-return/findings.json}
+  expect: [BRIEF_FINDING_QUOTE]
+- id: TRC031
+  code: BRIEF_PROTECTED_CHANGED
+  title: a change to the protected page (the twin makes the same kind of change to an unprotected page)
+  stage: build
+  ops:
+  - {op: replace, path: in/sets/later/notes/unit-03.qmd, old: "The median moves only when the middle moves.", new: "The median moves only when the middle value moves."}
+  - {op: rehash, path: in/sets/bundle.later.yml}
+  twin:
+    ops:
+    - {op: replace, path: in/sets/later/notes/unit-02.qmd, old: "Divide by the whole before comparing.", new: "Divide by the whole first."}
+    - {op: rehash, path: in/sets/bundle.later.yml}
+  expect: [BRIEF_PROTECTED_CHANGED]
+- id: TRC032
+  code: BRIEF_RENDER
+  title: a requests file that has lost a character of a request's words
+  stage: proof
+  tamper: {name: render_drop, entry: C1}
+  expect: [BRIEF_RENDER]
+# --- the kit -------------------------------------------------------------------------------------------------
+- id: TRC033
+  code: KIT_OUTPUT_EXISTS
+  title: an output folder that exists
+  stage: build
+  ops:
+  - {op: mkdir, path: b}
+  expect: [KIT_OUTPUT_EXISTS]
+- id: TRC034
+  code: KIT_OUTPUT_IN_REPOSITORY
+  title: an output folder inside this repository (check-only, so nothing could be written there)
+  stage: build
+  out: repository
+  check_only: true
+  twin: {out: b}
+  expect: [KIT_OUTPUT_IN_REPOSITORY]
+- id: TRC035
+  code: KIT_OUTPUT_IN_SET
+  title: an output folder inside the later set's root (the twin's sits beside the set)
+  stage: build
+  out: in/sets/later/kit-out
+  twin: {out: in/sets/kit-out}
+  expect: [KIT_OUTPUT_IN_SET]
+- id: TRC036
+  code: KIT_OUTPUT_IN_STATE
+  title: an output folder with a _state folder in its path
+  stage: build
+  out: x/_state/out
+  twin: {out: x/state/out}
+  expect: [KIT_OUTPUT_IN_STATE]
+- id: TRC037
+  code: KIT_OUTPUTS_NESTED
+  title: a withheld folder inside the output folder
+  stage: build
+  withheld: b/withheld
+  twin: {withheld: wh}
+  expect: [KIT_OUTPUTS_NESTED]
+- id: TRC038
+  code: KIT_SEED
+  title: a coding asked for with no seed
+  stage: build
+  seed: null
+  twin: {seed: fixture}
+  expect: [KIT_SEED]
+- id: TRC039
+  code: KIT_SEED
+  title: a seed given when no coding is asked for
+  stage: build
+  brief: brief.edits-only.yml
+  seed: fixture
+  twin: {seed: null}
+  expect: [KIT_SEED]
+- id: TRC040
+  code: KIT_RECORD_INVALID
+  title: a KIT.yml count that is not a number, re-pinned (the twin writes the true count back)
+  stage: kit
+  use_withheld: false
+  ops:
+  - {op: set, path: c/kit/KIT.yml, key: [counts, edits], value: seven}
+  - {op: repin, path: c/kit}
+  twin:
+    ops:
+    - {op: set, path: c/kit/KIT.yml, key: [counts, edits], value: 7}
+    - {op: repin, path: c/kit}
+  expect: [KIT_RECORD_INVALID]
+- id: TRC041
+  code: KIT_RECORD_INVALID
+  title: a forms.json quote window below zero, re-pinned (the twin's is five)
+  stage: kit
+  use_withheld: false
+  ops:
+  - {op: set, path: c/kit/forms.json, key: [quote_window], value: -1}
+  - {op: repin, path: c/kit}
+  twin:
+    ops:
+    - {op: set, path: c/kit/forms.json, key: [quote_window], value: 5}
+    - {op: repin, path: c/kit}
+  expect: [KIT_RECORD_INVALID]
+# --- the check of a return -----------------------------------------------------------------------------------
+- id: TRC042
+  code: RET_PINS_CHANGED
+  title: a pins file that is not the one the build report recorded
+  stage: return
+  ops:
+  - {op: reverse_lines, path: c/kit/PINS.sha256}
+  expect: [RET_PINS_CHANGED]
+- id: TRC043
+  code: RET_KIT_FILE_CHANGED
+  title: a changed kit file
+  stage: return
+  ops:
+  - {op: replace, path: c/kit/after/notes/unit-02.qmd, old: "Divide by the whole before comparing.", new: "Divide by the whole first."}
+  expect: [RET_KIT_FILE_CHANGED]
+- id: TRC044
+  code: RET_KIT_FILE_MISSING
+  title: a pinned kit file that is missing
+  stage: return
+  ops:
+  - {op: omit, path: c/kit/ITEMS.md}
+  expect: [RET_KIT_FILE_MISSING]
+- id: TRC045
+  code: RET_KIT_FILE_EXTRA
+  title: an extra kit file (the twin puts it under return/work)
+  stage: return
+  ops:
+  - {op: write, path: c/kit/notes.txt, text: "a note\n"}
+  twin:
+    ops:
+    - {op: write, path: c/return/work/notes.txt, text: "a note\n"}
+  expect: [RET_KIT_FILE_EXTRA]
+- id: TRC046
+  code: RET_FILE_MISSING
+  title: a missing return file
+  stage: return
+  ops:
+  - {op: omit, path: c/return/observations.json}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: remanifest, path: c/return}
+  expect: [RET_FILE_MISSING]
+- id: TRC047
+  code: RET_FILE_EXTRA
+  title: an extra top-level return file (the twin puts it under work)
+  stage: return
+  ops:
+  - {op: write, path: c/return/extra.json, text: "[]\n"}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: write, path: c/return/work/extra.json, text: "[]\n"}
+    - {op: remanifest, path: c/return}
+  expect: [RET_FILE_EXTRA]
+- id: TRC048
+  code: RET_MALFORMED
+  title: malformed JSON (the twin's is an empty array)
+  stage: return
+  ops:
+  - {op: write, path: c/return/observations.json, text: "[{\n"}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: write, path: c/return/observations.json, text: "[]\n"}
+    - {op: remanifest, path: c/return}
+  expect: [RET_MALFORMED]
+- id: TRC049
+  code: RET_MANIFEST
+  title: a manifest that does not match the files
+  stage: return
+  ops:
+  - {op: set, path: c/return/manifest.json, key: [0, bytes], value: 1}
+  expect: [RET_MANIFEST]
+- id: TRC050
+  code: RET_ID_MISSING
+  title: an edit id with no row
+  stage: return
+  ops:
+  - {op: delete_key, path: c/return/edit_checks.json, key: [1]}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: remanifest, path: c/return}
+  expect: [RET_ID_MISSING]
+- id: TRC051
+  code: RET_ID_EXTRA
+  title: a row for an edit id the kit does not give
+  stage: return
+  ops:
+  - {op: append_copy, path: c/return/edit_checks.json, index: 1, with: {edit_id: e099}}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: remanifest, path: c/return}
+  expect: [RET_ID_EXTRA]
+- id: TRC052
+  code: RET_ID_REPEATED
+  title: an edit id covered twice
+  stage: return
+  ops:
+  - {op: append_copy, path: c/return/edit_checks.json, index: 1}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: remanifest, path: c/return}
+  expect: [RET_ID_REPEATED]
+- id: TRC053
+  code: RET_ID_MISSING
+  title: a coding id with no level
+  stage: return
+  ops:
+  - {op: delete_key, path: c/return/levels.json, key: [0]}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: remanifest, path: c/return}
+  expect: [RET_ID_MISSING]
+- id: TRC054
+  code: RET_ID_EXTRA
+  title: a level for a coding id the kit does not give
+  stage: return
+  ops:
+  - {op: append_copy, path: c/return/levels.json, index: 0, with: {coding_id: c0000000000}}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: remanifest, path: c/return}
+  expect: [RET_ID_EXTRA]
+- id: TRC055
+  code: RET_ID_REPEATED
+  title: a coding id coded twice
+  stage: return
+  ops:
+  - {op: append_copy, path: c/return/levels.json, index: 0}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: remanifest, path: c/return}
+  expect: [RET_ID_REPEATED]
+- id: TRC056
+  code: RET_ID_MISSING
+  title: a carried finding with no correction row
+  stage: return
+  ops:
+  - {op: delete_key, path: c/return/corrections.json, key: [0]}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: remanifest, path: c/return}
+  expect: [RET_ID_MISSING]
+- id: TRC057
+  code: RET_ID_EXTRA
+  title: a correction row for a finding the kit does not carry
+  stage: return
+  ops:
+  - {op: append_copy, path: c/return/corrections.json, index: 0, with: {finding_id: F-003}}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: remanifest, path: c/return}
+  expect: [RET_ID_EXTRA]
+- id: TRC058
+  code: RET_ID_REPEATED
+  title: a carried finding corrected twice
+  stage: return
+  ops:
+  - {op: append_copy, path: c/return/corrections.json, index: 0}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: remanifest, path: c/return}
+  expect: [RET_ID_REPEATED]
+- id: TRC059
+  code: RET_ID_REPEATED
+  title: a finding id used twice
+  stage: return
+  ops:
+  - {op: append_copy, path: c/return/findings.json, index: 0}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: remanifest, path: c/return}
+  expect: [RET_ID_REPEATED]
+- id: TRC060
+  code: RET_ID_REPEATED
+  title: an observation id used twice
+  stage: return
+  ops:
+  - {op: append_copy, path: c/return/observations.json, index: 0}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: remanifest, path: c/return}
+  expect: [RET_ID_REPEATED]
+- id: TRC061
+  code: RET_FIELDS
+  title: a finding without its evidence field
+  stage: return
+  ops:
+  - {op: delete_key, path: c/return/findings.json, key: [0, evidence]}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: remanifest, path: c/return}
+  expect: [RET_FIELDS]
+- id: TRC062
+  code: RET_VALUE
+  title: a priority outside its list
+  stage: return
+  ops:
+  - {op: set, path: c/return/findings.json, key: [0, priority], value: urgent}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: set, path: c/return/findings.json, key: [0, priority], value: high}
+    - {op: remanifest, path: c/return}
+  expect: [RET_VALUE]
+- id: TRC063
+  code: RET_TOO_SHORT
+  title: an edit check that says too little about what was checked
+  stage: return
+  ops:
+  - {op: set, path: c/return/edit_checks.json, key: [1, what_was_checked], value: Checked it.}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: set, path: c/return/edit_checks.json, key: [1, what_was_checked], value: Checked the removed and the added text against the lines around them.}
+    - {op: remanifest, path: c/return}
+  expect: [RET_TOO_SHORT]
+- id: TRC064
+  code: RET_SURROGATE
+  title: a string holding a lone surrogate (the twin adds an accented letter instead)
+  stage: return
+  ops:
+  - {op: surrogate, path: c/return/findings.json, key: [0, what_is_wrong]}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: set, path: c/return/findings.json, key: [0, what_is_wrong], value: "A mechanical finding written to exercise the check; it judges nothing. Noted: café."}
+    - {op: remanifest, path: c/return}
+  expect: [RET_SURROGATE]
+- id: TRC065
+  code: RET_LINK_RESULT
+  title: an edit check whose result is finding and names no finding
+  stage: return
+  ops:
+  - {op: set, path: c/return/edit_checks.json, key: [1, result], value: finding}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: set, path: c/return/edit_checks.json, key: [1, result], value: finding}
+    - {op: set, path: c/return/edit_checks.json, key: [1, finding_ids], value: [G-001]}
+    - {op: remanifest, path: c/return}
+  expect: [RET_LINK_RESULT]
+- id: TRC066
+  code: RET_LINK_CORRECTION
+  title: a correction partly resolved, with another place, that names no finding
+  stage: return
+  ops:
+  - {op: set, path: c/return/corrections.json, key: [1, finding_ids], value: []}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: set, path: c/return/corrections.json, key: [1, finding_ids], value: []}
+    - {op: set, path: c/return/corrections.json, key: [1, judgment], value: resolved}
+    - {op: set, path: c/return/corrections.json, key: [1, other_places], value: []}
+    - {op: remanifest, path: c/return}
+  expect: [RET_LINK_CORRECTION]
+- id: TRC067
+  code: RET_LINK_UNKNOWN_ID
+  title: a finding that names an edit the kit does not give
+  stage: return
+  ops:
+  - {op: set, path: c/return/findings.json, key: [0, edit_id], value: e099}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: set, path: c/return/findings.json, key: [0, edit_id], value: null}
+    - {op: remanifest, path: c/return}
+  expect: [RET_LINK_UNKNOWN_ID]
+- id: TRC068
+  code: RET_QUOTE_FILE
+  title: a finding whose file is outside the kit
+  stage: return
+  ops:
+  - {op: set, path: c/return/findings.json, key: [0, file], value: after/notes/unit-09.qmd}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: remanifest, path: c/return}
+  expect: [RET_QUOTE_FILE]
+- id: TRC069
+  code: RET_QUOTE_PLACE
+  title: a quote ten lines from its stated line (the twin's is two lines off, inside the window)
+  stage: return
+  ops:
+  - {op: set, path: c/return/findings.json, key: [0, line], value: 33}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: set, path: c/return/findings.json, key: [0, line], value: 25}
+    - {op: remanifest, path: c/return}
+  expect: [RET_QUOTE_PLACE]
+- id: TRC070
+  code: RET_HEADING
+  title: a report without the Stop point heading (the twin numbers it)
+  stage: return
+  ops:
+  - {op: replace, path: c/return/TECHNICAL_REVIEW.md, old: "## Stop point", new: "## Where I stopped"}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: replace, path: c/return/TECHNICAL_REVIEW.md, old: "## Stop point", new: "## 9. Stop point"}
+    - {op: remanifest, path: c/return}
+  expect: [RET_HEADING]
+- id: TRC071
+  code: RET_QUOTE_FILE
+  title: an observation whose file is not a pinned kit file
+  stage: return
+  ops:
+  - {op: set, path: c/return/observations.json, key: [0, file], value: kit/after/notes/unit-01.qmd}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: remanifest, path: c/return}
+  expect: [RET_QUOTE_FILE]
+- id: TRC072
+  code: RET_VALUE
+  title: a correction's other place outside the kit
+  stage: return
+  ops:
+  - {op: set, path: c/return/corrections.json, key: [1, other_places], value: ["after/notes/unit-09.qmd:3"]}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: set, path: c/return/corrections.json, key: [1, other_places], value: ["after/notes/unit-01.qmd:5"]}
+    - {op: remanifest, path: c/return}
+  expect: [RET_VALUE]
+# --- the comparison of two codings ---------------------------------------------------------------------------
+- id: TRC073
+  code: CMP_INPUT_INVALID
+  title: a second coding that leaves out one coding id
+  stage: compare
+  ops:
+  - {op: delete_key, path: c/return/levels.json, key: [0]}
+  expect: [CMP_INPUT_INVALID]
+- id: TRC074
+  code: CMP_LEVEL_UNKNOWN
+  title: a level that is not on the scale
+  stage: compare
+  ops:
+  - {op: set, path: c/return/levels.json, key: [0, level], value: memorize}
+  twin:
+    ops:
+    - {op: set, path: c/return/levels.json, key: [0, level], value: create}
+  expect: [CMP_LEVEL_UNKNOWN]
+- id: TRC075
+  code: CMP_LEVEL_UNKNOWN
+  title: a level to split at that is not on the scale
+  stage: compare
+  split_at: memorize
+  twin: {split_at: analyze}
+  expect: [CMP_LEVEL_UNKNOWN]
+- id: TRC076
+  code: CMP_NO_SHARED_TEXT
+  title: two codings that share no text
+  stage: compare
+  ops:
+  - {op: rewrite_texts, path: c/kit/coding_items.json, key: [entries], field: text, suffix: " (reworded)"}
+  expect: [CMP_NO_SHARED_TEXT]
+# --- corrective V01-002, F1: a field written twice is refused in every record ---------------------------------
+- id: TRC077
+  code: BRIEF_UNREADABLE
+  title: the block protected_content written twice at the top of a brief, so one would be lost (the twin puts the same entry in the one block)
+  stage: brief
+  ops:
+  - {op: replace, path: in/brief.yml, old: "course_facts:\n", new: "protected_content:\n- protection_id: P9\n  words: a second block pasted below the first\n  said_by: C. Other\n  said_on: 2026-01-04\n  unchanged_files: []\n  protected_ideas:\n  - an idea written for the case\n  not_protected: []\n  applies_to: nothing in particular\ncourse_facts:\n"}
+  twin:
+    ops:
+    - {op: replace, path: in/brief.yml, old: "course_facts:\n", new: "- protection_id: P9\n  words: a second block pasted below the first\n  said_by: C. Other\n  said_on: 2026-01-04\n  unchanged_files: []\n  protected_ideas:\n  - an idea written for the case\n  not_protected: []\n  applies_to: nothing in particular\ncourse_facts:\n"}
+  expect: [BRIEF_UNREADABLE]
+- id: TRC078
+  code: BRIEF_UNREADABLE
+  title: the same brief given to the build, which refuses it as check-brief does
+  stage: build
+  ops:
+  - {op: replace, path: in/brief.yml, old: "course_facts:\n", new: "protected_content:\n- protection_id: P9\n  words: a second block pasted below the first\n  said_by: C. Other\n  said_on: 2026-01-04\n  unchanged_files: []\n  protected_ideas:\n  - an idea written for the case\n  not_protected: []\n  applies_to: nothing in particular\ncourse_facts:\n"}
+  twin:
+    ops:
+    - {op: replace, path: in/brief.yml, old: "course_facts:\n", new: "- protection_id: P9\n  words: a second block pasted below the first\n  said_by: C. Other\n  said_on: 2026-01-04\n  unchanged_files: []\n  protected_ideas:\n  - an idea written for the case\n  not_protected: []\n  applies_to: nothing in particular\ncourse_facts:\n"}
+  expect: [BRIEF_UNREADABLE]
+- id: TRC079
+  code: BRIEF_UNREADABLE
+  title: a nested field written twice, a request's said_by (the twin writes it once, with the second value)
+  stage: brief
+  ops:
+  - {op: replace, path: in/brief.yml, old: "  said_by: A. Instructor\n  said_on: 2026-01-05\n", new: "  said_by: A. Instructor\n  said_by: B. Someone else\n  said_on: 2026-01-05\n"}
+  twin:
+    ops:
+    - {op: replace, path: in/brief.yml, old: "  said_by: A. Instructor\n  said_on: 2026-01-05\n", new: "  said_by: B. Someone else\n  said_on: 2026-01-05\n"}
+  expect: [BRIEF_UNREADABLE]
+- id: TRC080
+  code: SET_RECORD_INVALID
+  title: a bundle record that holds bundle_root twice
+  stage: build
+  ops:
+  - {op: replace, path: in/sets/bundle.later.yml, old: "bundle_root: later\n", new: "bundle_root: later\nbundle_root: earlier\n"}
+  expect: [SET_RECORD_INVALID]
+- id: TRC081
+  code: BRIEF_FINDINGS_FILE
+  title: an earlier findings file whose carried finding holds kind twice (the twin holds it once)
+  stage: brief
+  ops:
+  - {op: replace, path: in/earlier-return/findings.json, old: "\"kind\": \"level too low\",", new: "\"kind\": \"level too low\",\n  \"kind\": \"level too high\","}
+  - {op: set_digest, path: in/brief.yml, key: [earlier_findings, sha256], of: in/earlier-return/findings.json}
+  twin:
+    ops:
+    - {op: replace, path: in/earlier-return/findings.json, old: "\"kind\": \"level too low\",", new: "\"kind\": \"level too high\","}
+    - {op: set_digest, path: in/brief.yml, key: [earlier_findings, sha256], of: in/earlier-return/findings.json}
+  expect: [BRIEF_FINDINGS_FILE]
+- id: TRC082
+  code: RET_MALFORMED
+  title: a return file whose row holds note twice
+  stage: return
+  ops:
+  - {op: replace, path: c/return/observations.json, old: "\"note\": \"An observation", new: "\"note\": \"A first note.\",\n  \"note\": \"An observation"}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: remanifest, path: c/return}
+  expect: [RET_MALFORMED]
+- id: TRC083
+  code: CMP_INPUT_INVALID
+  title: a coding list that holds schema_type twice
+  stage: compare
+  ops:
+  - {op: replace, path: c/kit/coding_items.json, old: "\"schema_type\": \"technical_review_coding_list\",", new: "\"schema_type\": \"technical_review_coding_list\",\n \"schema_type\": \"technical_review_coding_list\","}
+  expect: [CMP_INPUT_INVALID]
+# --- F2: the check of a kit sees a _state folder and a link ----------------------------------------------------
+- id: TRC084
+  code: RET_KIT_FILE_EXTRA
+  title: a _state folder that holds a file, under the kit's after/ (the twin puts it under return/work)
+  stage: kit
+  ops:
+  - {op: write, path: c/kit/after/_state/notes.txt, text: "a note\n"}
+  twin:
+    ops:
+    - {op: write, path: c/return/work/_state/notes.txt, text: "a note\n"}
+  expect: [RET_KIT_FILE_EXTRA]
+- id: TRC085
+  code: RET_KIT_LINK
+  title: a linked folder in the kit, to a folder of the world that holds files (the twin is a real empty folder)
+  stage: kit
+  ops:
+  - {op: link, path: c/kit/after/linked, target: in/sets/earlier/notes}
+  twin:
+    ops:
+    - {op: mkdir, path: c/kit/after/linked}
+  expect: [RET_KIT_LINK]
+- id: TRC086
+  code: RET_KIT_LINK
+  title: a pinned file replaced by a link to a file with the same bytes (the twin is a copy of those bytes)
+  stage: kit
+  ops:
+  - {op: omit, path: c/kit/after/notes/unit-02.qmd}
+  - {op: link_file, path: c/kit/after/notes/unit-02.qmd, target: in/sets/later/notes/unit-02.qmd}
+  twin:
+    ops:
+    - {op: omit, path: c/kit/after/notes/unit-02.qmd}
+    - {op: copy_file, path: c/kit/after/notes/unit-02.qmd, source: in/sets/later/notes/unit-02.qmd}
+  expect: [RET_KIT_LINK]
+# --- F3: no input ends in a traceback (the review's table of F3, one case each) -------------------------------
+- id: TRC087
+  code: RET_MALFORMED
+  title: a return file nested 100,000 deep (the twin's is an empty array)
+  stage: return
+  ops:
+  - {op: nest, path: c/return/observations.json, depth: 100000}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: nest, path: c/return/observations.json, depth: 1}
+    - {op: remanifest, path: c/return}
+  expect: [RET_MALFORMED]
+- id: TRC088
+  code: CMP_INPUT_INVALID
+  title: a coding nested 100,000 deep
+  stage: compare
+  ops:
+  - {op: nest, path: c/return/levels.json, depth: 100000}
+  expect: [CMP_INPUT_INVALID]
+- id: TRC089
+  code: BRIEF_UNREADABLE
+  title: a brief nested 5,000 deep
+  stage: brief
+  ops:
+  - {op: nest, path: in/brief.yml, old: "- the earlier review's levels\n", prefix: "- ", suffix: "\n", depth: 5000}
+  expect: [BRIEF_UNREADABLE]
+- id: TRC090
+  code: BRIEF_UNREADABLE
+  title: a brief nested 5,000 deep, given to the build
+  stage: build
+  ops:
+  - {op: nest, path: in/brief.yml, old: "- the earlier review's levels\n", prefix: "- ", suffix: "\n", depth: 5000}
+  expect: [BRIEF_UNREADABLE]
+- id: TRC091
+  code: BRIEF_VALUE_INVALID
+  title: a lone surrogate in a request's words, written as an escape (the twin adds an accented letter instead)
+  stage: brief
+  ops:
+  - {op: surrogate, path: in/brief.yml, key: [requests, 1, words]}
+  twin:
+    ops:
+    - {op: set, path: in/brief.yml, key: [requests, 1, words], value: "Correct the two earlier findings in unit 1.é"}
+  expect: [BRIEF_VALUE_INVALID]
+- id: TRC092
+  code: BRIEF_VALUE_INVALID
+  title: the same brief given to the build, which refuses it before rendering, as check-brief does
+  stage: build
+  ops:
+  - {op: surrogate, path: in/brief.yml, key: [requests, 1, words]}
+  twin:
+    ops:
+    - {op: set, path: in/brief.yml, key: [requests, 1, words], value: "Correct the two earlier findings in unit 1.é"}
+  expect: [BRIEF_VALUE_INVALID]
+- id: TRC093
+  code: BRIEF_FINDINGS_FILE
+  title: a lone surrogate in a carried finding, given to the build (the twin adds an accented letter instead)
+  stage: build
+  ops:
+  - {op: surrogate, path: in/earlier-return/findings.json, key: [0, what_is_wrong]}
+  - {op: set_digest, path: in/brief.yml, key: [earlier_findings, sha256], of: in/earlier-return/findings.json}
+  twin:
+    ops:
+    - {op: set, path: in/earlier-return/findings.json, key: [0, what_is_wrong], value: "A made-up finding for the fixture: the sentence leaves out that a variable is recorded for every case.é"}
+    - {op: set_digest, path: in/brief.yml, key: [earlier_findings, sha256], of: in/earlier-return/findings.json}
+  expect: [BRIEF_FINDINGS_FILE]
+- id: TRC094
+  code: BRIEF_FINDINGS_FILE
+  title: the same carried finding at check-brief, which agrees with the build
+  stage: brief
+  ops:
+  - {op: surrogate, path: in/earlier-return/findings.json, key: [0, what_is_wrong]}
+  - {op: set_digest, path: in/brief.yml, key: [earlier_findings, sha256], of: in/earlier-return/findings.json}
+  twin:
+    ops:
+    - {op: set, path: in/earlier-return/findings.json, key: [0, what_is_wrong], value: "A made-up finding for the fixture: the sentence leaves out that a variable is recorded for every case.é"}
+    - {op: set_digest, path: in/brief.yml, key: [earlier_findings, sha256], of: in/earlier-return/findings.json}
+  expect: [BRIEF_FINDINGS_FILE]
+- id: TRC095
+  code: SET_DUPLICATE_PATH
+  title: a digest list that names one file under two spellings that differ only in case
+  stage: build
+  form: list
+  brief: brief.edits-only.yml
+  ops:
+  - {op: copy_line, path: in/lists/later.sha256, match: " *notes/unit-01.qmd", from: notes/unit-01.qmd, to: Notes/Unit-01.qmd}
+  expect: [SET_DUPLICATE_PATH]
+- id: TRC096
+  code: SET_DUPLICATE_PATH
+  title: a bundle record whose figure would be placed below a page, so the page would be a folder (the twin places it in a folder of its own)
+  stage: build
+  ops:
+  - {op: set, path: in/sets/bundle.later.yml, key: [assets, 2, dest], value: notes/unit-02.qmd/bar-chart.svg}
+  twin:
+    ops:
+    - {op: set, path: in/sets/bundle.later.yml, key: [assets, 2, dest], value: notes/unit-02-figures/bar-chart.svg}
+  expect: [SET_DUPLICATE_PATH]
+- id: TRC097
+  code: RET_VALUE
+  title: a manifest row that names a file by a number
+  stage: return
+  ops:
+  - {op: set, path: c/return/manifest.json, key: [0, name], value: 7}
+  expect: [RET_VALUE]
+- id: TRC098
+  code: KIT_RECORD_INVALID
+  title: forms.json changed and pinned again, a field without a name, checked without the withheld folder (the twin only pins again)
+  stage: return
+  use_withheld: false
+  ops:
+  - {op: delete_key, path: c/kit/forms.json, key: [files, 0, fields, 0, name]}
+  - {op: repin, path: c/kit}
+  twin:
+    ops:
+    - {op: repin, path: c/kit}
+  expect: [KIT_RECORD_INVALID]
+- id: TRC099
+  code: CMP_INPUT_INVALID
+  title: a coding list whose scale holds a list
+  stage: compare
+  ops:
+  - {op: set, path: c/kit/coding_items.json, key: [scale, 0], value: [remember]}
+  expect: [CMP_INPUT_INVALID]
+- id: TRC100
+  code: CMP_INPUT_INVALID
+  title: a coding list entry whose id is a list
+  stage: compare
+  ops:
+  - {op: set, path: c/kit/coding_items.json, key: [entries, 0, coding_id], value: [c0]}
+  expect: [CMP_INPUT_INVALID]
+- id: TRC101
+  code: KIT_WRITE_FAILED
+  title: a withheld folder the operating system refuses, its parent being a file (the twin's withheld folder stands beside that file)
+  stage: build
+  withheld: x/afile/wh
+  ops:
+  - {op: write, path: x/afile, text: "a file, not a folder\n"}
+  twin:
+    withheld: wh
+    ops:
+    - {op: write, path: x/afile, text: "a file, not a folder\n"}
+  expect: [KIT_WRITE_FAILED]
+- id: TRC102
+  code: RET_CODING_KEY
+  title: a withheld coding key that is not JSON, with a coding in the kit
+  stage: return
+  ops:
+  - {op: write, path: wh/coding_key.json, text: "not json\n"}
+  expect: [RET_CODING_KEY]
+- id: TRC103
+  code: RET_CODING_KEY
+  title: a withheld coding key whose ids are not the kit's coding ids (one row left out)
+  stage: return
+  ops:
+  - {op: delete_key, path: wh/coding_key.json, key: [0]}
+  expect: [RET_CODING_KEY]
+- id: TRC104
+  code: TOOL_EXCEPTION
+  title: an exception nobody foresaw, injected into check-brief, printed by the command's last line (the twin injects nothing)
+  stage: command
+  inject: check_brief_file
+  twin: {inject: null}
+  expect: [TOOL_EXCEPTION]
+- id: TRC105
+  code: RET_LINK_EDIT
+  title: a finding that names an edit whose check does not list it (the twin's finding names no edit)
+  stage: return
+  ops:
+  - {op: set, path: c/return/findings.json, key: [0, edit_id], value: e001}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: set, path: c/return/findings.json, key: [0, edit_id], value: null}
+    - {op: remanifest, path: c/return}
+  expect: [RET_LINK_EDIT]
+- id: TRC106
+  code: SET_PATH_ESCAPES
+  title: a digest-list path whose name Windows keeps for a device
+  stage: build
+  form: list
+  brief: brief.edits-only.yml
+  ops:
+  - {op: copy_line, path: in/lists/later.sha256, match: " *notes/unit-02.qmd", from: unit-02.qmd, to: con.qmd}
+  expect: [SET_PATH_ESCAPES]
+# --- mission CURR-TECHNICAL-REVIEW-V02-001: the corrective review's points R3 and R7 ------------------------------
+- id: TRC107
+  code: RET_KIT_FILE_EXTRA
+  title: an EMPTY _state folder under the kit's after/ is named and not entered, so it is reported although nothing stands in it (the twin is an empty folder of another name, which the check does not report)
+  stage: kit
+  ops:
+  - {op: mkdir, path: c/kit/after/_state}
+  twin:
+    ops:
+    - {op: mkdir, path: c/kit/after/state}
+  expect: [RET_KIT_FILE_EXTRA]
+- id: TRC108
+  code: CMP_INPUT_INVALID
+  title: a lone surrogate in a coding (a level row's reason, which the comparison does not otherwise use) is refused by the comparison's reader (the twin's reason is plain text)
+  stage: compare
+  ops:
+  - {op: surrogate, path: c/return/levels.json, key: [0, reason]}
+  twin:
+    ops:
+    - {op: set, path: c/return/levels.json, key: [0, reason], value: "a reason rewritten for the twin, plain text"}
+  expect: [CMP_INPUT_INVALID]
+- id: TRC109
+  code: CMP_INPUT_INVALID
+  title: a lone surrogate in a coding list (an entry's kind, which the comparison does not otherwise use) is refused (the twin's kind is plain text)
+  stage: compare
+  ops:
+  - {op: surrogate, path: c/kit/coding_items.json, key: [entries, 0, kind]}
+  twin:
+    ops:
+    - {op: set, path: c/kit/coding_items.json, key: [entries, 0, kind], value: practice question (rewritten for the twin)}
+  expect: [CMP_INPUT_INVALID]
+- id: TRC110
+  code: SET_FILE_MISSING
+  title: a digest-list path of 40,000 characters, longer than Windows allows, ends in the code of its record's kind and not in TOOL_EXCEPTION (the twin has no such line)
+  stage: build
+  form: list
+  brief: brief.edits-only.yml
+  ops:
+  - {op: long_line, path: in/lists/later.sha256, length: 40000}
+  expect: [SET_FILE_MISSING]
+# --- RS2, RS8: the reviewer's mission file from one template, and the reference records --------------------------
+# (in/mission.template.md is the case world's copy of scripts/technical_review_mission_template.md, which every
+# build of a case uses)
+- id: TRC111
+  code: MISSION_TEMPLATE_INVALID
+  title: a template that holds a placeholder the build does not fill
+  stage: build
+  ops:
+  - {op: replace, path: in/mission.template.md, old: "{{subject}}", new: "{{subject_line}}"}
+  expect: [MISSION_TEMPLATE_INVALID]
+- id: TRC112
+  code: MISSION_TEMPLATE_INVALID
+  title: a template whose last part block does not close
+  stage: build
+  ops:
+  - {op: replace, path: in/mission.template.md, old: "{{/part}}\n## {{rules_section}}. Rules", new: "## {{rules_section}}. Rules"}
+  expect: [MISSION_TEMPLATE_INVALID]
+- id: TRC113
+  code: MISSION_FIELD_MISSING
+  title: a template that fills a placeholder from the brief's items outside the coding part, with a brief that names no items (the twin's template is the function's own)
+  stage: build
+  form: list
+  brief: brief.edits-only.yml
+  ops:
+  - {op: replace, path: in/mission.template.md, old: "Withheld on purpose, so that your work is independent:", new: "The units: {{units}}. Withheld on purpose, so that your work is independent:"}
+  expect: [MISSION_FIELD_MISSING]
+- id: TRC114
+  code: MISSION_FIELD_UNPLACED
+  title: a template that does not place the brief's withheld list (the twin's template is the function's own)
+  stage: build
+  ops:
+  - {op: replace, path: in/mission.template.md, old: "{{withheld_list}}", new: "- (this template leaves the list out)"}
+  expect: [MISSION_FIELD_UNPLACED]
+- id: TRC115
+  code: MISSION_FIELD_UNPLACED
+  title: a brief part that the template has no block for (the template's reference_fit block renamed to coding would be a second block, so the case removes the block's opening and closing marks instead)
+  stage: build
+  brief: brief.references.yml
+  seed: null
+  ops:
+  - {op: replace, path: in/mission.template.md, old: "{{#part reference_fit}}\n", new: "{{! the reference_fit block's opening mark is taken out by the case}}\n{{#if reference_records}}\n"}
+  - {op: replace, path: in/mission.template.md, old: "where that is what is wrong.\n\n{{/part}}", new: "where that is what is wrong.\n\n{{/if}}"}
+  twin:
+    seed: null
+  expect: [MISSION_FIELD_UNPLACED]
+- id: TRC116
+  code: BRIEF_REFERENCE_FILE
+  title: a reference record's file that does not match the brief's digest (the twin sets the digest again)
+  stage: brief
+  brief: brief.references.yml
+  ops:
+  - {op: replace, path: in/references/students.md, old: "none in statistics", new: "one in statistics"}
+  twin:
+    ops:
+    - {op: replace, path: in/references/students.md, old: "none in statistics", new: "one in statistics"}
+    - {op: set_digest, path: in/brief.references.yml, key: [reference_records, 0, sha256], of: in/references/students.md}
+  expect: [BRIEF_REFERENCE_FILE]
+- id: TRC117
+  code: BRIEF_REFERENCE_FILE
+  title: a reference record whose file is missing, at build (the twin's file stands)
+  stage: build
+  brief: brief.references.yml
+  seed: null
+  ops:
+  - {op: omit, path: in/references/catalog-entry.txt}
+  twin:
+    seed: null
+  expect: [BRIEF_REFERENCE_FILE]
+- id: TRC118
+  code: BRIEF_PARTS_INCONSISTENT
+  title: the part reference_fit with no reference records (the twin drops the part too)
+  stage: brief
+  brief: brief.references.yml
+  ops:
+  - {op: delete_key, path: in/brief.references.yml, key: [reference_records]}
+  twin:
+    ops:
+    - {op: delete_key, path: in/brief.references.yml, key: [reference_records]}
+    - {op: set, path: in/brief.references.yml, key: [parts], value: [edits, requests, level_and_order]}
+  expect: [BRIEF_PARTS_INCONSISTENT]
+- id: TRC119
+  code: BRIEF_UNKNOWN_FIELD
+  title: reference records in a brief of grammar 0.1.0, which does not have them (the twin's brief is of 0.2.0)
+  stage: brief
+  brief: brief.references.yml
+  ops:
+  - {op: set, path: in/brief.references.yml, key: [grammar_version], value: "0.1.0"}
+  - {op: set, path: in/brief.references.yml, key: [parts], value: [edits, requests, level_and_order]}
+  twin:
+    ops:
+    - {op: set, path: in/brief.references.yml, key: [parts], value: [edits, requests, reference_fit, level_and_order]}
+  expect: [BRIEF_UNKNOWN_FIELD]
+# --- RS8: a finding's place ------------------------------------------------------------------------------------
+- id: TRC120
+  code: RET_PLACE
+  title: a finding whose place says a whole page while it gives a line and a quote (the twin's place is line)
+  stage: return
+  ops:
+  - {op: set, path: c/return/findings.json, key: [0, place], value: page}
+  - {op: remanifest, path: c/return}
+  twin:
+    ops:
+    - {op: set, path: c/return/findings.json, key: [0, place], value: line}
+    - {op: remanifest, path: c/return}
+  expect: [RET_PLACE]
+# --- RS3, RS4, RS5: the findings ledger ---------------------------------------------------------------------------
+# Stage ledger: the case world builds the two made-up reviews' kits with their returns (k1: ledger/brief.first.yml,
+# the earlier set against itself, return ledger/return-first/; k2: brief.yml and the good return), then runs the
+# ledger script of scripts/check_technical_review_records.py (ledger_steps: start, the first return, three of the
+# made-up instructor's decisions, a change, the second return and its recheck, a recommendation, the decision list
+# and the carry), with `step_changes` (a step's fields replaced) and `extra_steps` (a step put after another). The
+# codes are those of the first step that ends in a problem or, when none does, of the check of the ledger after the
+# case's ops on L/ have run. Ops on k1/, k2/, k1b/ and L-out/ run after the kits are built and before the script.
+# A twin runs without the case's step_changes, extra_steps and ledger_exists, as without its ops, unless it gives its
+# own; `copy_kit` (a copy of a built kit under another name) stays, and changes nothing by itself.
+- id: TRC121
+  code: LEDGER_FOLDER_INVALID
+  title: a file in the ledger folder that is not a revision (the twin puts it beside the folder)
+  stage: ledger
+  ops:
+  - {op: write, path: L/notes.txt, text: "a note\n"}
+  twin:
+    ops:
+    - {op: write, path: L-out/notes.txt, text: "a note\n"}
+  expect: [LEDGER_FOLDER_INVALID]
+- id: TRC122
+  code: LEDGER_FOLDER_INVALID
+  title: a ledger started in a folder that already exists
+  stage: ledger
+  ledger_exists: true
+  expect: [LEDGER_FOLDER_INVALID]
+- id: TRC123
+  code: LEDGER_REVISION_INVALID
+  title: the last revision's header written in a form other than the ledger's one canonical form (two spaces)
+  stage: ledger
+  ops:
+  - {op: replace, path: L/trl-syn-1010-fixture.r9.jsonl, old: "\"schema_type\": \"technical_review_findings_ledger\"", new: "\"schema_type\":  \"technical_review_findings_ledger\""}
+  expect: [LEDGER_REVISION_INVALID]
+- id: TRC124
+  code: LEDGER_REVISION_SEQUENCE
+  title: a revision r11 after r9, with no r10
+  stage: ledger
+  ops:
+  - {op: copy_file, path: L/trl-syn-1010-fixture.r11.jsonl, source: L/trl-syn-1010-fixture.r9.jsonl}
+  expect: [LEDGER_REVISION_SEQUENCE]
+- id: TRC125
+  code: LEDGER_NOT_EXTENDED
+  title: the last revision rewrites an entry it carries from the one before it (its header and its derivation still hold)
+  stage: ledger
+  ops:
+  - {op: replace, path: L/trl-syn-1010-fixture.r9.jsonl, old: "its first revision (the ledger", new: "its first revision, rewritten (the ledger"}
+  expect: [LEDGER_NOT_EXTENDED]
+- id: TRC126
+  code: LEDGER_STATE_MISMATCH
+  title: the last revision's header records F-003 as closed without a recheck, which no entry gives
+  stage: ledger
+  ops:
+  - {op: replace, path: L/trl-syn-1010-fixture.r9.jsonl, old: "\"F-003\": \"rejected\"", new: "\"F-003\": \"closed_without_recheck\""}
+  expect: [LEDGER_STATE_MISMATCH]
+- id: TRC127
+  code: LEDGER_RETURN_NOT_CLEAN
+  title: the second return, changed after it was written, is not added, because check-return does not pass it
+  stage: ledger
+  ops:
+  - {op: set, path: k2/return/findings.json, key: [0, priority], value: urgent}
+  expect: [LEDGER_RETURN_NOT_CLEAN]
+- id: TRC128
+  code: LEDGER_RETURN_TWICE
+  title: the first return added a second time
+  stage: ledger
+  extra_steps:
+  - {after: 1, step: {cmd: add_return, kit: k1, date: "2026-01-04"}}
+  expect: [LEDGER_RETURN_TWICE]
+- id: TRC129
+  code: LEDGER_DUPLICATE_FINDING
+  title: a second return whose finding ids the ledger already holds (a copy of the first with its report changed)
+  stage: ledger
+  copy_kit: {from: k1, to: k1b}
+  ops:
+  - {op: replace, path: k1b/return/TECHNICAL_REVIEW.md, old: "Five made-up findings", new: "Five made-up findings, again"}
+  - {op: remanifest, path: k1b/return}
+  extra_steps:
+  - {after: 1, step: {cmd: add_return, kit: k1b, date: "2026-01-04"}}
+  expect: [LEDGER_DUPLICATE_FINDING]
+- id: TRC130
+  code: LEDGER_UNKNOWN_FINDING
+  title: a decision that names a finding the ledger does not hold
+  stage: ledger
+  step_changes: {"2": {findings: [F-001, F-099]}}
+  expect: [LEDGER_UNKNOWN_FINDING]
+- id: TRC131
+  code: LEDGER_WORDS_NOT_IN_RECORD
+  title: a decision whose words do not stand verbatim in the record it names
+  stage: ledger
+  step_changes: {"2": {words: make all the corrections in unit 1}}
+  expect: [LEDGER_WORDS_NOT_IN_RECORD]
+- id: TRC132
+  code: LEDGER_RECORD_FILE
+  title: a decision whose record cannot be read
+  stage: ledger
+  step_changes: {"2": {record: in/ledger/no-such-record.md}}
+  expect: [LEDGER_RECORD_FILE]
+- id: TRC133
+  code: LEDGER_DECIDER
+  title: a decision in the words of someone other than the ledger's decider
+  stage: ledger
+  step_changes: {"2": {said_by: B. Researcher}}
+  expect: [LEDGER_DECIDER]
+- id: TRC134
+  code: LEDGER_VALUE_INVALID
+  title: a human answer that would set a finding resolved, which only a later review's recheck may do (RS4)
+  stage: ledger
+  step_changes: {"2": {disposition: resolved}}
+  expect: [LEDGER_VALUE_INVALID]
+- id: TRC135
+  code: LEDGER_NO_CORRECTIONS
+  title: a recheck taken from the first return, which carried no finding and holds no corrections
+  stage: ledger
+  step_changes: {"7": {kit: k1}}
+  expect: [LEDGER_NO_CORRECTIONS]
+- id: TRC136
+  code: LEDGER_OUTPUT_EXISTS
+  title: the earlier findings for a next brief written over a file that exists (the twin's other file stands beside it)
+  stage: ledger
+  ops:
+  - {op: write, path: L-out/carry.json, text: "a file that is there first\n"}
+  twin:
+    ops:
+    - {op: write, path: L-out/OTHER.md, text: "a file that is there first\n"}
+  expect: [LEDGER_OUTPUT_EXISTS]
+# --- mission CURR-TECHNICAL-REVIEW-V03-001: the recheck tied to what the kit carried (R1), the carry by name, and the
+# ledgers of 0.2.0 ----------------------------------------------------------------------------------------------------
+# The ledger stage's second kit, k2, is built from ledger/brief.second.yml, which carries ledger/carry-second.json,
+# what the ledger's carry writes for F-001 and F-002 once their change is linked. `extra_kit` builds one more kit like
+# k2 from another brief of in/, with the good return; like copy_kit it stays in the twin and changes nothing by itself.
+# A step `{cmd: op, op: ...}` runs one op between two steps of the script.
+- id: TRC137
+  code: LEDGER_RECHECK_NOT_CARRIED
+  title: a recheck from a kit that carried F-001 and F-002 in other forms than the ledger holds them (brief.yml's earlier-return/), refused, and nothing written (the twin's recheck is k2's, which carried the ledger's carry)
+  stage: ledger
+  extra_kit: {name: k2h, brief: brief.yml}
+  step_changes: {"7": {kit: k2h}}
+  expect: [LEDGER_RECHECK_NOT_CARRIED]
+- id: TRC138
+  code: LEDGER_RECHECK_NOT_CARRIED
+  title: a recheck from a kit that carried the ledger's very objects under a brief of 0.2.0, which checked them against its earlier set and not the set they were found in, refused (the twin's recheck is k2's)
+  stage: ledger
+  extra_kit: {name: k2s, brief: ledger/brief.second-0.2.yml}
+  ops:
+  - {op: copy_file, path: in/ledger/brief.second-0.2.yml, source: in/ledger/brief.second.yml}
+  - {op: set, path: in/ledger/brief.second-0.2.yml, key: [grammar_version], value: "0.2.0"}
+  - {op: delete_key, path: in/ledger/brief.second-0.2.yml, key: [finding_sets]}
+  step_changes: {"7": {kit: k2s}}
+  twin:
+    ops:
+    - {op: copy_file, path: in/ledger/brief.second-0.2.yml, source: in/ledger/brief.second.yml}
+    - {op: set, path: in/ledger/brief.second-0.2.yml, key: [grammar_version], value: "0.2.0"}
+    - {op: delete_key, path: in/ledger/brief.second-0.2.yml, key: [finding_sets]}
+  expect: [LEDGER_RECHECK_NOT_CARRIED]
+- id: TRC139
+  code: LEDGER_CARRY_NOT_WAITING
+  title: the carry told to carry F-003, which the made-up instructor decided to leave as it is (the twin carries every finding that waits)
+  stage: ledger
+  step_changes: {"10": {findings: [F-003]}}
+  expect: [LEDGER_CARRY_NOT_WAITING]
+- id: TRC140
+  code: LEDGER_GRAMMAR_OLD
+  title: a return added to a ledger begun at grammar 0.2.0 (its first revision written as 0.2.0 writes one), refused (the twin's ledger is of 0.3.0)
+  stage: ledger
+  extra_steps:
+  - {after: 0, step: {cmd: op, op: {op: replace, path: L/trl-syn-1010-fixture.r1.jsonl, old: "\"grammar_version\": \"0.3.0\"", new: "\"grammar_version\": \"0.2.0\""}}}
+  expect: [LEDGER_GRAMMAR_OLD]
+# --- R5: the carry across sets ---------------------------------------------------------------------------------------
+- id: TRC141
+  code: BRIEF_FINDING_SET
+  title: a carried finding that names a set it was found in which the brief does not name (F-002's found_in given the later list's digest; the twin gives it back the earlier list's)
+  stage: brief
+  brief: ledger/brief.second.yml
+  ops:
+  - {op: set, path: in/ledger/carry-second.json, key: [1, found_in, sha256], value: 81ffcdf31233dd66441c28b18918d0eaaf8ec24aa44fefeeeae97375d188ce2c}
+  - {op: set_digest, path: in/ledger/brief.second.yml, key: [earlier_findings, sha256], of: in/ledger/carry-second.json}
+  twin:
+    ops:
+    - {op: set, path: in/ledger/carry-second.json, key: [1, found_in, sha256], value: e0c8d130797a1ec4ac23aa9225d3e47e89a731e2103d65b1ebd58a788279fc1d}
+    - {op: set_digest, path: in/ledger/brief.second.yml, key: [earlier_findings, sha256], of: in/ledger/carry-second.json}
+  expect: [BRIEF_FINDING_SET]
+- id: TRC142
+  code: BRIEF_FINDING_SET
+  title: a finding set the brief names that no carried finding was found in
+  stage: brief
+  brief: ledger/brief.second.yml
+  ops:
+  - {op: append, path: in/ledger/brief.second.yml, key: [finding_sets], value: {set_id: S2, form: digest_list, record: ../lists/later.sha256, root: ../sets/later, sha256: 81ffcdf31233dd66441c28b18918d0eaaf8ec24aa44fefeeeae97375d188ce2c}}
+  expect: [BRIEF_FINDING_SET]
+- id: TRC143
+  code: BRIEF_FINDING_SET
+  title: a finding set whose record no longer matches the brief's digest (its lines put in another order)
+  stage: brief
+  brief: ledger/brief.second.yml
+  ops:
+  - {op: reverse_lines, path: in/lists/earlier.sha256}
+  expect: [BRIEF_FINDING_SET]
+- id: TRC144
+  code: BRIEF_FINDINGS_FILE
+  title: a carried finding whose found_in is not of its form (a file prefix that is not after/, before/ or nothing)
+  stage: brief
+  brief: ledger/brief.second.yml
+  ops:
+  - {op: set, path: in/ledger/carry-second.json, key: [0, found_in, file_prefix], value: kit/}
+  - {op: set_digest, path: in/ledger/brief.second.yml, key: [earlier_findings, sha256], of: in/ledger/carry-second.json}
+  twin:
+    ops:
+    - {op: set, path: in/ledger/carry-second.json, key: [0, found_in, file_prefix], value: after/}
+    - {op: set_digest, path: in/ledger/brief.second.yml, key: [earlier_findings, sha256], of: in/ledger/carry-second.json}
+  expect: [BRIEF_FINDINGS_FILE]
+- id: TRC145
+  code: BRIEF_FINDINGS_FILE
+  title: a carried finding whose file does not begin with the prefix its found_in gives (before/, for a file under after/)
+  stage: brief
+  brief: ledger/brief.second.yml
+  ops:
+  - {op: set, path: in/ledger/carry-second.json, key: [0, found_in, file_prefix], value: before/}
+  - {op: set_digest, path: in/ledger/brief.second.yml, key: [earlier_findings, sha256], of: in/ledger/carry-second.json}
+  twin:
+    ops:
+    - {op: set, path: in/ledger/carry-second.json, key: [0, found_in, file_prefix], value: after/}
+    - {op: set_digest, path: in/ledger/brief.second.yml, key: [earlier_findings, sha256], of: in/ledger/carry-second.json}
+  expect: [BRIEF_FINDINGS_FILE]
+- id: TRC146
+  code: BRIEF_FINDINGS_FILE
+  title: a carried finding whose file is not a text file of the set it was found in, at build
+  stage: build
+  brief: ledger/brief.second.yml
+  seed: fixture
+  ops:
+  - {op: set, path: in/ledger/carry-second.json, key: [0, file], value: after/notes/unit-09.qmd}
+  - {op: set_digest, path: in/ledger/brief.second.yml, key: [earlier_findings, sha256], of: in/ledger/carry-second.json}
+  twin:
+    seed: fixture
+    ops:
+    - {op: set, path: in/ledger/carry-second.json, key: [0, file], value: after/notes/unit-01.qmd}
+    - {op: set_digest, path: in/ledger/brief.second.yml, key: [earlier_findings, sha256], of: in/ledger/carry-second.json}
+  expect: [BRIEF_FINDINGS_FILE]
+- id: TRC147
+  code: BRIEF_FINDING_QUOTE
+  title: a carried finding whose quote is not on its line in the set it was found in, at build
+  stage: build
+  brief: ledger/brief.second.yml
+  seed: fixture
+  ops:
+  - {op: set, path: in/ledger/carry-second.json, key: [0, line], value: 24}
+  - {op: set_digest, path: in/ledger/brief.second.yml, key: [earlier_findings, sha256], of: in/ledger/carry-second.json}
+  twin:
+    seed: fixture
+    ops:
+    - {op: set, path: in/ledger/carry-second.json, key: [0, line], value: 23}
+    - {op: set_digest, path: in/ledger/brief.second.yml, key: [earlier_findings, sha256], of: in/ledger/carry-second.json}
+  expect: [BRIEF_FINDING_QUOTE]
+- id: TRC148
+  code: BRIEF_VALUE_INVALID
+  title: two finding sets with one id
+  stage: brief
+  brief: ledger/brief.second.yml
+  ops:
+  - {op: append, path: in/ledger/brief.second.yml, key: [finding_sets], value: {set_id: S1, form: digest_list, record: ../lists/later.sha256, root: ../sets/later, sha256: 81ffcdf31233dd66441c28b18918d0eaaf8ec24aa44fefeeeae97375d188ce2c}}
+  expect: [BRIEF_VALUE_INVALID]
+- id: TRC149
+  code: BRIEF_VALUE_INVALID
+  title: two finding sets that name one record (the same form and digest)
+  stage: brief
+  brief: ledger/brief.second.yml
+  ops:
+  - {op: append, path: in/ledger/brief.second.yml, key: [finding_sets], value: {set_id: S2, form: digest_list, record: ../lists/earlier.sha256, root: ../sets/earlier, sha256: e0c8d130797a1ec4ac23aa9225d3e47e89a731e2103d65b1ebd58a788279fc1d}}
+  expect: [BRIEF_VALUE_INVALID]
+- id: TRC150
+  code: BRIEF_VALUE_INVALID
+  title: a finding set that is a digest list and names no root
+  stage: brief
+  brief: ledger/brief.second.yml
+  ops:
+  - {op: delete_key, path: in/ledger/brief.second.yml, key: [finding_sets, 0, root]}
+  expect: [BRIEF_VALUE_INVALID]
+- id: TRC151
+  code: BRIEF_UNKNOWN_FIELD
+  title: finding sets in a brief of grammar 0.2.0, which does not have them (the twin's brief is of 0.3.0)
+  stage: brief
+  brief: ledger/brief.second.yml
+  ops:
+  - {op: set, path: in/ledger/brief.second.yml, key: [grammar_version], value: "0.2.0"}
+  expect: [BRIEF_UNKNOWN_FIELD]
+- id: TRC152
+  code: KIT_RECORD_INVALID
+  title: a KIT.yml whose finding_sets is not of its form, re-pinned (the twin writes the empty list back)
+  stage: kit
+  use_withheld: false
+  ops:
+  - {op: set, path: c/kit/KIT.yml, key: [finding_sets], value: [{set_id: S1}]}
+  - {op: repin, path: c/kit}
+  twin:
+    ops:
+    - {op: set, path: c/kit/KIT.yml, key: [finding_sets], value: []}
+    - {op: repin, path: c/kit}
+  expect: [KIT_RECORD_INVALID]
+# --- R6: a find of the writer's own -------------------------------------------------------------------------------
+# A step `{cmd: own_find}` enters the made-up find of the change's writer (ledger/own-find.json, recorded in
+# ledger/own-finds.md, found in the later bundle record), every field it does not give taken from OWN_FIND_STEP in
+# scripts/check_technical_review_records.py. Each case puts it after the recommendation, and its twin does the same
+# with the step as it is.
+- id: TRC153
+  code: LEDGER_FIND_PLACE
+  title: a find of the writer's own whose set is not the one the digest given names
+  stage: ledger
+  extra_steps:
+  - {after: 8, step: {cmd: own_find, set_sha256: "0000000000000000000000000000000000000000000000000000000000000000"}}
+  twin:
+    extra_steps:
+    - {after: 8, step: {cmd: own_find}}
+  expect: [LEDGER_FIND_PLACE]
+- id: TRC154
+  code: LEDGER_FIND_PLACE
+  title: a find of the writer's own whose file is not a text file of the set it names
+  stage: ledger
+  ops:
+  - {op: set, path: in/ledger/own-find.json, key: [file], value: notes/unit-09.qmd}
+  extra_steps:
+  - {after: 8, step: {cmd: own_find}}
+  twin:
+    extra_steps:
+    - {after: 8, step: {cmd: own_find}}
+  expect: [LEDGER_FIND_PLACE]
+- id: TRC155
+  code: LEDGER_FIND_PLACE
+  title: a find of the writer's own whose quote is not on its line in the set it names
+  stage: ledger
+  ops:
+  - {op: set, path: in/ledger/own-find.json, key: [line], value: 35}
+  extra_steps:
+  - {after: 8, step: {cmd: own_find}}
+  twin:
+    extra_steps:
+    - {after: 8, step: {cmd: own_find}}
+  expect: [LEDGER_FIND_PLACE]
+- id: TRC156
+  code: LEDGER_FIND_PLACE
+  title: a find of the writer's own whose set cannot be read as a set (a bundle record that is not there)
+  stage: ledger
+  extra_steps:
+  - {after: 8, step: {cmd: own_find, set_bundle: in/sets/bundle.missing.yml}}
+  twin:
+    extra_steps:
+    - {after: 8, step: {cmd: own_find}}
+  expect: [LEDGER_FIND_PLACE]
+- id: TRC157
+  code: LEDGER_FIND_PLACE
+  title: a find of the writer's own whose place says a whole page while it gives a line and a quote
+  stage: ledger
+  ops:
+  - {op: set, path: in/ledger/own-find.json, key: [place], value: page}
+  extra_steps:
+  - {after: 8, step: {cmd: own_find}}
+  twin:
+    extra_steps:
+    - {after: 8, step: {cmd: own_find}}
+  expect: [LEDGER_FIND_PLACE]
+- id: TRC158
+  code: LEDGER_WORDS_NOT_IN_RECORD
+  title: a find of the writer's own whose what_is_wrong does not stand verbatim in the record named
+  stage: ledger
+  ops:
+  - {op: set, path: in/ledger/own-find.json, key: [what_is_wrong], value: "A made-up sentence that the record does not hold."}
+  extra_steps:
+  - {after: 8, step: {cmd: own_find}}
+  twin:
+    extra_steps:
+    - {after: 8, step: {cmd: own_find}}
+  expect: [LEDGER_WORDS_NOT_IN_RECORD]
+- id: TRC159
+  code: LEDGER_RECORD_FILE
+  title: a find of the writer's own whose record cannot be read
+  stage: ledger
+  extra_steps:
+  - {after: 8, step: {cmd: own_find, record: in/ledger/no-such-record.md}}
+  twin:
+    extra_steps:
+    - {after: 8, step: {cmd: own_find}}
+  expect: [LEDGER_RECORD_FILE]
+- id: TRC160
+  code: LEDGER_VALUE_INVALID
+  title: a find of the writer's own entered with the role of a reviewer, whose findings come only from a checked return
+  stage: ledger
+  extra_steps:
+  - {after: 8, step: {cmd: own_find, role: reviewer}}
+  twin:
+    extra_steps:
+    - {after: 8, step: {cmd: own_find}}
+  expect: [LEDGER_VALUE_INVALID]
+- id: TRC161
+  code: LEDGER_VALUE_INVALID
+  title: a find file that lacks a field (its evidence)
+  stage: ledger
+  ops:
+  - {op: delete_key, path: in/ledger/own-find.json, key: [evidence]}
+  extra_steps:
+  - {after: 8, step: {cmd: own_find}}
+  twin:
+    extra_steps:
+    - {after: 8, step: {cmd: own_find}}
+  expect: [LEDGER_VALUE_INVALID]
+- id: TRC162
+  code: LEDGER_REVISION_INVALID
+  title: a find of the writer's own numbered OWN-002 when it is the first, its header written to agree
+  stage: ledger
+  ops:
+  - {op: replace, path: L/trl-syn-1010-fixture.r10.jsonl, old: "\"finding_id\": \"OWN-001\", \"found\": {", new: "\"finding_id\": \"OWN-002\", \"found\": {"}
+  - {op: replace, path: L/trl-syn-1010-fixture.r10.jsonl, old: "\"finding_id\": \"OWN-001\", \"kind\"", new: "\"finding_id\": \"OWN-002\", \"kind\""}
+  - {op: replace, path: L/trl-syn-1010-fixture.r10.jsonl, old: "\"OWN-001\": \"open\"", new: "\"OWN-002\": \"open\""}
+  extra_steps:
+  - {after: 8, step: {cmd: own_find}}
+  twin:
+    extra_steps:
+    - {after: 8, step: {cmd: own_find}}
+  expect: [LEDGER_REVISION_INVALID]
+- id: TRC163
+  code: LEDGER_REVISION_INVALID
+  title: a find of the writer's own whose entry is not of its form (an empty label)
+  stage: ledger
+  ops:
+  - {op: replace, path: L/trl-syn-1010-fixture.r10.jsonl, old: "\"label\": \"W1\"", new: "\"label\": \"\""}
+  extra_steps:
+  - {after: 8, step: {cmd: own_find}}
+  twin:
+    extra_steps:
+    - {after: 8, step: {cmd: own_find}}
+  expect: [LEDGER_REVISION_INVALID]
+# --- mission CURR-TECHNICAL-REVIEW-V03-001 (R4): a case for each widened rule of mission 2 that had none ----------
+- id: TRC164
+  code: KIT_RECORD_INVALID
+  title: a kit whose pointers.json is missing, re-pinned (the twin only pins again)
+  stage: kit
+  use_withheld: false
+  ops:
+  - {op: omit, path: c/kit/pointers.json}
+  - {op: repin, path: c/kit}
+  twin:
+    ops:
+    - {op: repin, path: c/kit}
+  expect: [KIT_RECORD_INVALID]
+- id: TRC165
+  code: KIT_RECORD_INVALID
+  title: a kit whose pointers.json is malformed (a row with one field), re-pinned (the twin only pins again)
+  stage: kit
+  use_withheld: false
+  ops:
+  - {op: write, path: c/kit/pointers.json, text: "[{\"pointer_id\": \"p001\"}]\n"}
+  - {op: repin, path: c/kit}
+  twin:
+    ops:
+    - {op: repin, path: c/kit}
+  expect: [KIT_RECORD_INVALID]
+- id: TRC166
+  code: KIT_RECORD_INVALID
+  title: a kit whose MISSION.md is missing, re-pinned (the twin only pins again)
+  stage: kit
+  use_withheld: false
+  ops:
+  - {op: omit, path: c/kit/MISSION.md}
+  - {op: repin, path: c/kit}
+  twin:
+    ops:
+    - {op: repin, path: c/kit}
+  expect: [KIT_RECORD_INVALID]
+- id: TRC167
+  code: KIT_RECORD_INVALID
+  title: a kit whose MISSION.md is not UTF-8 (bytes that UTF-8 cannot hold), re-pinned (the twin writes UTF-8 text)
+  stage: kit
+  use_withheld: false
+  ops:
+  - {op: write_bytes, path: c/kit/MISSION.md, hex: "ff fe 4d 00 69 00"}
+  - {op: repin, path: c/kit}
+  twin:
+    ops:
+    - {op: write_bytes, path: c/kit/MISSION.md, hex: "4d 69 73 73 69 6f 6e 0a"}
+    - {op: repin, path: c/kit}
+  expect: [KIT_RECORD_INVALID]
+- id: TRC168
+  code: BRIEF_VALUE_INVALID
+  title: two reference records whose files have one name, so that both would stand at references/students.md in the kit
+  stage: brief
+  brief: brief.references.yml
+  ops:
+  - {op: set, path: in/brief.references.yml, key: [reference_records, 1, file], value: other/students.md}
+  expect: [BRIEF_VALUE_INVALID]
+- id: TRC169
+  code: BRIEF_FINDINGS_FILE
+  title: a carried finding whose place and file disagree (absent, with a file), the brief's digest set again (the twin's place is line)
+  stage: brief
+  ops:
+  - {op: set, path: in/earlier-return/findings.json, key: [0, place], value: absent}
+  - {op: set_digest, path: in/brief.yml, key: [earlier_findings, sha256], of: in/earlier-return/findings.json}
+  twin:
+    ops:
+    - {op: set, path: in/earlier-return/findings.json, key: [0, place], value: line}
+    - {op: set_digest, path: in/brief.yml, key: [earlier_findings, sha256], of: in/earlier-return/findings.json}
+  expect: [BRIEF_FINDINGS_FILE]
+- id: TRC170
+  code: BRIEF_FINDING_SET
+  title: a finding set whose record no longer matches the brief's digest, at build (its lines put in another order)
+  stage: build
+  brief: ledger/brief.second.yml
+  seed: fixture
+  ops:
+  - {op: reverse_lines, path: in/lists/earlier.sha256}
+  twin:
+    seed: fixture
+  expect: [BRIEF_FINDING_SET]

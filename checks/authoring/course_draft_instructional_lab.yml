@@ -1,0 +1,46 @@
+id: check:course_draft_instructional_lab
+kind: check
+version: 0.2.0
+title: Course Draft instructional labs — plan block, lab pages, downloads, and authority records
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/course_draft_instructional_lab.yml
+executable: scripts/check_course_draft_lab.py
+contract: contract:course_draft_instructional_lab
+status: active
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-COURSE-DRAFT-LAB-PRODUCTION-V01-001 (2026-09-25) authorized a bounded candidate for public,
+    ungraded instructional labs inside the Course Draft kernel with synthetic evidence; this check owns the
+    family's record shapes. The design is proposed in decisions/authoring/course_draft_instructional_lab_v01_proposal.yml;
+    Matt Hester accepted it on 2026-09-26 and activated the family the same day by his owner record
+    decisions/authoring/course_draft_instructional_lab_activation.yml (mission
+    CURR-OFFERING-LAB-INTEGRATION-ACTIVATION-V01-001), when this check moved from 0.1.0 proposed to 0.2.0 active.
+summary: >
+  Read-only structural verification of the instructional-lab family: the plan's closed
+  `instructional_labs` block (one lab per lab-bearing unit, role consistent with the unit's families, purpose,
+  basis, workload, closed setup vocabulary, demonstration or its reason, the download inventory, visible
+  adjustments with reasons, explicit lab-baseline selection); the bundle's closed `labs` and `downloads`
+  entries (closed routes labs/<unit>.qmd and downloads/<unit>/<name>, safe sources, digest AND size,
+  case-insensitive destination collisions, declared role and purpose, the v0.2 page grammar with the lab
+  link forms, obligation-evidence anchors located in prose in substantive sections and pairwise distinct,
+  lab-page figures bound to the lab's unit, every download linked from its lab and one from the
+  required-inputs section, every download link resolving to a manifest download, and every internal notes or
+  lab page link on a lab or notes page naming a page the manifest supplies, of the family whose route it
+  uses); the download allowlist (.R/.csv/.qmd/.tex/.bib, text only, no executable/archive/binary signature,
+  bounded size, well-formed CSV parsed strictly under the standard dialect,
+  no graded-material names, https-only addresses, the shared private/graded lexicon and the closed
+  governance vocabulary); and the proposal and both authority grammars. Its --self-test runs over
+  examples/course_draft_lab_fixtures/, asserts that the owner activation stands in the committed repository and
+  validates against the committed proposal while the synthetic evaluation authority does not stand there, and
+  refuses degraded copies of the actual activation.
+limitations: >
+  Structure and admissibility only: it binds no plan digest, decides no admission, measures no lab scope, and
+  stages nothing — the authority gate, inventory reconciliation against the approved plan, the lab
+  obligations' plan-bound measures, staging and render verification live in scripts/_course_draft_labs.py.
+  It certifies no pedagogy, correctness, accessibility conformance, source rights, or readiness.

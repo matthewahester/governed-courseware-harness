@@ -1,0 +1,48 @@
+# SYNTHETIC fixture - INERT. A 0.2.0 private-content access grant RECORD case for
+# check_ap_access_grant.validate_grant_record. Every value is invented; no real
+# course, package, person, root, or pilot is named.
+schema_type: ap_access_grant_record_case
+note: SYNTHETIC 0.2.0 access-grant record case, wholly invented.
+bad_for:
+- ap_access_grant
+expect_error_contains: revoked is not true
+content_refs:
+- _state/assessment_draft/assessment_source.yml
+- _state/assessment_draft/approved_plan.yml
+- _state/assessment_draft/approval_record.yml
+- _state/assessment_draft/production_receipt.yml
+- assessment.pdf
+grant:
+  schema_type: private_content_access_grant
+  grant_id: private_content_access_grant:synthetic-existing-source-001
+  private_root_identity: synthetic-prior-draft-root-v1
+  private_root_fingerprint: abababababababababababababababababababababababababababababababab
+  named_material:
+  - path: _state/assessment_draft/assessment_source.yml
+    role: prior_frozen_source
+    status: referenced
+  - path: _state/assessment_draft/approved_plan.yml
+    role: prior_frozen_plan
+    status: referenced
+  - path: _state/assessment_draft/approval_record.yml
+    role: prior_frozen_approval
+    status: referenced
+  - path: _state/assessment_draft/production_receipt.yml
+    role: prior_receipt
+    status: referenced
+  - path: assessment.pdf
+    role: prior_preview
+    status: referenced
+  purpose: Read one synthetic prior draft package so its key-free content can be carried over unchanged
+    under a new synthetic plan and appearance.
+  read_permission: granted
+  scope: One synthetic prior draft package, read for one synthetic successor plan only.
+  granted_by: Morgan Reviewer
+  boundary_statement: Synthetic private access record only; no release authority.
+  granted_on: '2099-01-05'
+  decision_source: explicit_decision_in_session
+  recorded_by: synthetic recording interface
+  revocation:
+    revoked_by: Morgan Reviewer
+    revoked_on: '2099-02-01'
+    reason: A revocation block that nobody declared as revoked.

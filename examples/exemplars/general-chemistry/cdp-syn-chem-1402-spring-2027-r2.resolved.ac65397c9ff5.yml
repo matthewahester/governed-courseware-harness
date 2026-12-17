@@ -1,0 +1,298 @@
+schema_type: course_draft_plan
+plan_id: cdp-syn-chem-1402-spring-2027-r2
+kernel_version: 0.2.0
+course:
+  title: General Chemistry I
+  course_id: SYN-CHEM-1402
+  credits: 3
+  contact_pattern: two 75-minute lecture meetings per week (Tuesday and Thursday,
+    9:30-10:45 AM)
+  delivery_mode: in_person
+syllabus:
+  path: syllabus.md
+  sha256: 87412a31a0ad85ca986fe3762c9e238165d0489e08fa62fecf6991f0a5a37ae4
+  status: syllabus
+syllabus_facts:
+  credit_hours: 3
+  delivery_pattern: standard_three_credit
+  meeting_pattern: Tuesday & Thursday, 9:30 AM
+  term: Spring 2027
+  calendar:
+    start_date: '2027-01-19'
+    end_date: '2027-04-30'
+    unit_count: 5
+course_intent: Emphasis is on stoichiometric reasoning, particle-level mental models,
+  gas-law relationships, thermochemical energy accounting, and predicting how chemical
+  equilibria respond to disturbances.
+audience: first-semester chemistry students in biology, environmental science, pre-health
+  and engineering, with College Algebra or placement as the prerequisite
+outcomes:
+- id: OUT_01
+  outcome: Convert cleanly between mass, moles, particles, and solution concentration,
+    and identify limiting reactants and percent yield in balanced chemical equations.
+- id: OUT_02
+  outcome: Predict pressure, volume, temperature, and molar relationships using the
+    ideal gas law and Dalton's law of partial pressures.
+- id: OUT_03
+  outcome: Calculate heat transfer and reaction enthalpy changes using calorimetry
+    (q = m c delta-T) and Hess's law, distinguishing endothermic from exothermic processes.
+- id: OUT_04
+  outcome: Write equilibrium expressions and trace how changes in concentration, temperature,
+    or pressure shift an equilibrium system (Le Chatelier's principle) while separating
+    real shifts from kinetic rate effects.
+constraints: 'Zero student cost: the required text, OpenStax Chemistry 2e, is open-licensed,
+  and the course notes and study materials are public. Graded work and all its details
+  stay in the institutional LMS and never appear on the site. This is a synthetic
+  demonstration course: no real institution, offering, instructor or student stands
+  behind it.'
+units:
+- unit_id: unit-01
+  title: Matter, Moles and Stoichiometry
+  topics:
+  - significant figures
+  - dimensional analysis
+  - molar mass
+  - balancing equations
+  - limiting reactant
+  - percent yield
+  - molarity
+  families:
+  - weekly_notes
+  exception: null
+- unit_id: unit-02
+  title: Gases and Kinetic Theory
+  topics:
+  - pressure units
+  - Boyle's, Charles's and Avogadro's laws
+  - the ideal gas law (PV = nRT)
+  - gas mixtures and partial pressures
+  - gas stoichiometry
+  families:
+  - weekly_notes
+  exception: null
+- unit_id: unit-03
+  title: Thermochemistry and Enthalpy
+  topics:
+  - system and surroundings
+  - specific heat
+  - coffee-cup calorimetry
+  - enthalpy of reaction
+  - Hess's law
+  - bond-energy estimates
+  families:
+  - weekly_notes
+  exception: null
+- unit_id: unit-04
+  title: Chemical Equilibrium
+  topics:
+  - dynamic equilibrium
+  - the equilibrium constant K
+  - the reaction quotient Q
+  - Le Chatelier perturbations
+  - separating equilibrium shift from reaction speed
+  families:
+  - weekly_notes
+  exception: null
+- unit_id: unit-05
+  title: Review and Synthesis
+  topics:
+  - cross-unit quantitative problem solving
+  families:
+  - weekly_notes
+  exception:
+    kind: review
+    reason: The closing teaching week goes to cross-unit review and synthesis rather
+      than new content.
+artifact_families:
+- family_id: weekly_notes
+  basis: The saved reading of the syllabus plans 5 of its 5 units as lecture notes,
+    under the chosen starting configuration (lecture notes for every unit, no labs).
+site_presentation:
+  profile: template_profile:site_layout_course_family_offering_v2
+  version: 0.8.0
+  resolution: plan_override
+  display_title: Governed Courseware live course-site family, sectioned navigation,
+    quiet inline mathematics, offering wording
+  record_path: template_profiles/site_layout.course_family_offering_v2.yml
+  record_sha256: 2ebdd89cb7f6c8985b97c416714babd0bc2864d036356bfccae2e9bdab3f512e
+  style_label: Governed Courseware live course-site family
+  palette_summary: warm stone paper, near-black headings, one iron-orange accent,
+    muted crystal-blue quote rule
+  typography_summary: Inter and system sans for text, JetBrains Mono for code, relaxed
+    1.65 line height
+  appearance_description: 'The same shell as the published course sites in this family:
+    a dark pinned top bar carrying the course mark, a floating left sidebar of units,
+    a wide illustrated banner on the front page with the course name and a one-line
+    description under it, a contents rail on lesson pages, and a three-part footer.'
+  sections_included:
+  - Home
+  - Syllabus
+  - Schedule
+  - Notes
+  - Resources
+  sections_omitted:
+  - label: Labs
+    reason: this course has no labs component
+  navbar_sections:
+  - Home
+  - Syllabus
+  - Schedule
+  sidebar_sections:
+  - Notes
+  - Resources
+  sidebar_overview_label: Overview
+  student_wording:
+    presentation: offering
+    section_meetings: Your section's meeting days and times are in its syllabus and
+      in your course's learning management system.
+instructional_baseline:
+  profile: control_profile:course_draft_baseline
+  version: 0.2.0
+  resolution: plan_override
+  modifiers:
+  - modifier_id: stats_visual_intensive
+    reason: 'Quantitative course taught through data displays and graphs: mole-ratio
+      and limiting-reactant tables, pressure-volume and volume-temperature gas-law
+      plots, calorimetry temperature-time curves and enthalpy diagrams, and concentration-time
+      graphs of an equilibrium before and after a disturbance'
+  display_title: Course Draft standing instructional baseline (kernel v0.2)
+  record_path: control_profiles/course_draft_baseline.yml
+  record_sha256: 664b97879bd20fcf7ff766527af64601d4f9f215d120aa851fc31ec0a62c0ab4
+production_scope:
+  default:
+    prose_words: &id001
+    - 2400
+    - 4800
+    meaning_bearing_visuals: &id002
+    - 3
+    - 8
+    worked_examples_floor: 1
+    worked_examples_target: 2
+    transfer_example_expected: true
+  per_unit_exceptions:
+    unit-05:
+      prose_words: *id001
+      meaning_bearing_visuals: *id002
+      worked_examples_floor: 1
+      worked_examples_target: 2
+      transfer_example_expected: true
+source_posture:
+  student_cost: zero_cost_required
+  primary_source_of_truth: course_site
+  open_sources:
+  - source_id: openstax-chemistry-2e
+    title: Chemistry 2e
+    author_or_org: OpenStax
+    role: required_text
+    access_status: open_unverified
+    url: https://openstax.org/books/chemistry-2e/pages/1-introduction
+    license:
+      label: CC BY 4.0
+      status: declared
+  supplements_note: Course notes and study materials are hosted publicly at zero student
+    cost.
+target_root: D:/gcs-exemplars/general-chemistry/course-draft
+local_preview:
+  intent: true
+  mode: disabled_execution_quarto
+ceiling:
+  draft_only: true
+  no_publish: true
+  no_lms: true
+  no_release: true
+unresolved_blockers: []
+offering_binding:
+  record:
+    path: offering-reading.r2.yml
+    sha256: 497677020270820dec4842c333431826b96a0e97e7e9256adbead1637e50fd3f
+  configuration:
+    path: starting_configurations/course_draft_p1_lecture_without_labs.0.3.0.yml
+    sha256: 8bcefa861dedbe44fe781dc18a2e6a66e357b50bf38fd665c560b9cedf89b91f
+  record_identity:
+    record_id: coi-syn-chem-1402-spring-2027
+    revision: 2
+    scope: ordinary
+  authority:
+    kind: ordinary_activation
+    record: decisions/authoring/course_draft_offering_route_activation.yml
+    sha256: 1ae8b46a8afdf1986f7a79170830d857e6b88484561e88b1d6e6b1037bd43122
+  capability:
+    record: decisions/authoring/course_draft_offering_route_v01_proposal.yml
+    sha256: 27a55bdbbb0e7b9b6ae33956acc4aece6e33178ebb81d7277bfb70a6b4fe7448
+  provenance:
+  - topic: Course
+    text: 'General Chemistry I (SYN-CHEM-1402): the name from the syllabus ("SYN-CHEM-1402,
+      General Chemistry I"); the number from the syllabus ("SYN-CHEM-1402, General
+      Chemistry I")'
+  - topic: Term and dates
+    text: 'Spring 2027, 2027-01-19 to 2027-04-30: the term from the syllabus ("Spring
+      2027 (January 19, 2027 – April 30, 2027)"); the start from your decision of
+      2026-12-14 ("Classes begin January 19, 2027, and the last day of class is April
+      30, ..."); the end from your decision of 2026-12-14 ("Classes begin January
+      19, 2027, and the last day of class is April 30, ...")'
+  - topic: Credits and meetings
+    text: '3 credit hours, meeting Tuesday & Thursday, 9:30 AM: the credits from the
+      syllabus ("3 credit hours (lecture)"); the meetings from the syllabus ("Tuesday
+      & Thursday, 9:30 AM (in person; no class March 23 or March 25 for Spring Break)")'
+  - topic: Delivery
+    text: 'in person, read as standard three credit, meeting as two 75-minute lecture
+      meetings per week (Tuesday and Thursday, 9:30-10:45 AM): from my reading of
+      the syllabus ("Tuesday & Thursday, 9:30 AM (in person; no class March 23 or
+      March 25 for Spring Break)"); the delivery form from my reading of the syllabus
+      ("3 credit hours (lecture)"); the contact pattern from your decision of 2026-12-14
+      ("Each Tuesday/Thursday lecture meeting is 75 minutes (9:30–10:45 AM).")'
+  - topic: Purpose, audience and constraints
+    text: the purpose from the syllabus ("Emphasis is on stoichiometric reasoning,
+      particle-level mental models, gas-law ..."); the audience from my reading of
+      the syllabus ("A quantitative first-semester chemistry course for biology, environmental
+      science, ..."); the constraints from my reading of the syllabus ("OpenStax *Chemistry
+      2e* (open-licensed, CC BY 4.0, zero cost to students)")
+  - topic: Outcomes
+    text: '4 outcomes: 4 from the syllabus'
+  - topic: Unit plan
+    text: '5 units, unit-01, unit-02, unit-03, unit-04, unit-05: from my proposal
+      from the syllabus ("1–4 | Unit 1: Matter, Moles & Stoichiometry | Significant
+      figures, dimensional analysis, ..."); the starting configuration asks for one
+      unit per unit the syllabus names'
+  - topic: Starting configuration
+    text: '"Lecture course without labs, full semester", chosen for this course only
+      and never a default: your decision of 2026-12-14 ("Use P1, lecture without labs,
+      version 0.3.0. Keep the visual modifier ...")'
+  - topic: Site appearance and teaching depth
+    text: set by that starting configuration
+  - topic: Adjustment
+    text: 'statistics / visually intensive material: from the starting configuration,
+      with its reason completed for this course'
+  - topic: Unit exception
+    text: 'Review and Synthesis is a review unit (The closing teaching week goes to
+      cross-unit review and synthesis rather than ...): in the unit plan I proposed
+      from the syllabus; a kind the starting configuration proposes'
+  - topic: Course shape
+    text: 'lecture notes for every unit, no labs: from the starting configuration'
+  - topic: Sources
+    text: '1 source(s): from your decision of 2026-12-14 ("Record OpenStax Chemistry
+      2e as an open-licensed (CC BY 4.0), ...")'
+  - topic: Not produced by this draft
+    text: a syllabus requirement (kept private), which this draft does not produce,
+      as you decided on 2026-12-14
+  - topic: Not produced by this draft
+    text: a syllabus requirement (kept private), which this draft does not produce,
+      as you decided on 2026-12-14
+  - topic: Not produced by this draft
+    text: a syllabus requirement (kept private), which this draft does not produce,
+      as you decided on 2026-12-14
+  - topic: Not produced by this draft
+    text: a syllabus requirement (kept private), which this draft does not produce,
+      as you decided on 2026-12-14
+resolution:
+  standing_defaults_source: decisions/authoring/course_draft_default_epoch.2026-12-12.yml
+  decision_record_sha256: d13be220b3072de92aef822fdbe401b0a5d45d52923a536c6c454f0fce7f806b
+  base_case: true
+  modifiers_applied:
+  - stats_visual_intensive
+  source_qualifications:
+  - 'Chemistry 2e: its public availability has not been verified'
+  - 'Chemistry 2e: its licence (CC BY 4.0) is declared, not verified'
+  note: site presentation and instructional baseline resolve from the recorded standing
+    defaults for the ordinary base case; both remain overridable through this plan,
+    and every adjustment above is visible with its reason.

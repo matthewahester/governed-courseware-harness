@@ -1,0 +1,64 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (shape + obligations).
+# CANDIDATE record of the Instructor Guide Program kernel v0.1 (operating-session proposal,
+# mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-001, 2026-08-28). Nothing here is ratified,
+# selected, or activated.
+id: contract:instructor_guide_program_documents
+kind: artifact_contract
+version: 0.1.0
+title: Instructor Guide Program documents manifest (the model-drafted child documents, bound)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Operating-session proposal, mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-001
+    (2026-08-28). The child document records are authored AFTER the human approves the program
+    plan, so they cannot live inside the approved plan; this manifest binds them explicitly by
+    digest, because a filename convention would be an implicit binding this repository refuses.
+summary: >
+  ONE session-authored manifest naming the model-drafted Weekly Instructor Guide document record
+  for every produce week of one approved Instructor Guide Program: the program plan's canonical
+  digest, and one entry per produce week carrying the week number, the document's path relative
+  to the session input root, the document's byte digest, and the bound child plan digest that
+  document must validate against. The parent kernel verifies every entry's bytes before handing
+  the document to the weekly kernel, which remains the SOLE validator of document content.
+what_it_does_not_do: >
+  It validates no document content (the weekly document check owns that, per child); it
+  authorizes nothing; it binds no held, deferred, or no-instruction week (a document for a week
+  the program does not produce refuses); and it carries no document prose, no instructor
+  decision text, and no assessment content — paths, digests, and week numbers only.
+required_fields:
+  - schema_type              # instructor_guide_program_documents
+  - program_plan_digest      # the resolved program plan's canonical digest (64 lowercase hex)
+  - entries                  # non-empty list; one entry per produce week, exactly
+entry_fields:
+  - week                     # positive integer; unique across entries
+  - path                     # the document record's path RELATIVE to the session input root;
+                             #   forward slashes; no traversal, no absolute form, no drive, no
+                             #   leading slash
+  - sha256                   # the document record's byte digest (64 lowercase hex)
+  - child_plan_digest        # the bound child plan's canonical digest; must equal the program
+                             #   plan's own binding for that week
+rules: >
+  The grammar is closed at every level: an unknown key refuses by name. Entries cover the
+  approved program plan's produce weeks exactly — by count and by identity; a missing week, an
+  extra week, or a duplicate week refuses. Every path is screened lexically before any read
+  (relative, forward-slash, no dot-dot, no absolute or drive-qualified form) and the bound bytes
+  must hash to the declared digest at every use, so a swapped or edited document refuses as
+  SOURCE DRIFT rather than being re-hashed into agreement.
+checked_by: check:instructor_guide_program_documents
+executable: scripts/_instructor_guide_program.py
+validator: scripts/validate_v3_instructor_guide_program.py
+reuses: >
+  The weekly kernel's own safe-input-path screen and byte-binding helper for every read; the
+  weekly document check as the sole content authority. No parallel document validator is
+  introduced.
+control_traces:
+  - control:boundary_public_private_lms
+human_reserved: >
+  Reviewing every drafted document; nothing a manifest binds is thereby accepted.
+limitations: >
+  A binding, not a review. It proves which bytes were handed to the weekly kernel for which
+  approved child, and nothing about whether those bytes are pedagogically apt.

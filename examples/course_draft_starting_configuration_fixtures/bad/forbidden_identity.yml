@@ -1,0 +1,50 @@
+# expect: may never set presentation_identity (a syllabus fact, identity, term, section, instructor, calendar date, assessment setting or weight, source posture, target or delivery root, or anything for the Assessment Program or Instructor Guide workflows)
+# SYNTHETIC NEGATIVE FIXTURE - a degraded copy of course_draft_p1_lecture_without_labs that sets a presentation identity. Never a configuration;
+# check:course_draft_starting_configuration --self-test must refuse it for the reason above.
+schema_type: course_draft_starting_configuration
+configuration_id: bad_forbidden_identity
+version: "0.1.0"
+title: Lecture course without labs, full semester
+description: >
+  Sets the standing Course Draft instructional baseline with the statistics and visually intensive
+  modifier, the standing quiet-math site presentation, notes pages only with no labs, orientation,
+  review and exam as the unit exceptions a session may propose, and one unit per syllabus unit. It is
+  chosen for one course at a time and is never a standing default.
+standing: false
+chosen: per_course
+settings:
+  instructional_baseline:
+    profile: control_profile:course_draft_baseline
+    version: "0.2.0"
+  site_presentation:
+    profile: template_profile:site_layout_course_family_sections_quiet_math_standing
+    version: "0.6.0"
+  modifiers:
+    - modifier_id: stats_visual_intensive
+      reason_template: "Quantitative course taught through data displays and graphs: {what this course's units show with them}"
+  family_shape:
+    shape: notes_only
+  proposed_exception_kinds: [orientation, review, exam]
+  unit_rule: one_unit_per_syllabus_unit
+  presentation_identity: course-mark@0.1.0
+supersedes: null
+human_reserved:
+  - choosing a configuration for a course
+  - approving the plan derived through it
+  - any successor configuration
+  - making any configuration a default
+grants_no_authority:
+  standing_default: false
+  selector_repoint: false
+  course_plan_approval: false
+  real_course_run: false
+  publication: false
+  release: false
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-SYLLABUS-TO-PLAN-V01-001 revision 1 (2026-09-26): Matt Hester's step-2 approval and his
+    default (c), "Starting configurations are chosen for each course and never become automatic
+    defaults", recorded in the packet's DISPOSITION.md.

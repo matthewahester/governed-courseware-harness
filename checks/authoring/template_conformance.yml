@@ -1,0 +1,23 @@
+id: check:template_conformance
+kind: check
+version: 0.1.0
+title: Template conformance (page anatomy)
+check_type: reconciliation
+automated_or_reviewer: automated
+blocking: false
+descriptive_only: false
+canonical_path: checks/authoring/template_conformance.yml
+executable: scripts/check_template_conformance.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only reconciliation that a public course page conforms to its selected page-anatomy expectation
+  (each required section present at its expected heading level, in order). Emits evidence via a
+  check-result trace; it certifies no pedagogy, accessibility, or release.
+verifies:
+  - the H1 title is present at the expected level
+  - every required section appears at its expected heading level, in order
+limitations: >
+  Structural conformance only; evidence, not certification.

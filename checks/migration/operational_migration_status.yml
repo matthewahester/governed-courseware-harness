@@ -1,0 +1,27 @@
+id: check:operational_migration_status
+kind: check
+version: 0.1.0
+title: Current operational migration status and execution classification
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/migration/operational_migration_status.yml
+executable: scripts/check_operational_migration_status.py
+provenance:
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only reconciliation of the current operational-migration status record against active non-Polish
+  runbooks. It proves runnable means resolver-selectable rather than executor-implemented, requires every
+  active runbook to declare operator_guided or autonomous_executor, verifies autonomous command paths exist,
+  and requires the capability matrix to distinguish semantic, operator, executor, synthetic-test,
+  Math-Stats-test posture, and deferral. It grants no authority.
+severity_model:
+  block:
+    - a runnable active non-Polish runbook without an execution_classification
+    - an operational status mismatch or a missing autonomous command
+    - a capability row that conflates semantic homing with runtime/test state
+limitations: >
+  Status consistency evidence only. It does not validate content correctness, accessibility, source rights,
+  private-content access, deployment, LMS work, or release.

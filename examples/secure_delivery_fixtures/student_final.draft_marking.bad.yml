@@ -1,0 +1,18 @@
+# SYNTHETIC bad fixture — INERT. A draft-only marking left on the student package. Expected: BLOCK.
+schema_type: student_final_case
+bad_for: [student_final_boundary]
+expect_error_contains: "'draft_only'"
+operation_grant: {operation: student_final_preparation, granted_by: "human (instructor)", authorization: produce_private}
+surface: private
+paths: ["_state/assessment/student_final/exam6_student.md"]
+student_package:
+  draft_only: true
+  items:
+    - {item_id: q1, prompt: "Compute the sample mean."}
+ownership: student_facing
+visible_scoring: false
+scoring_authorization: null
+produced_artifacts: ["exam6_student.md"]
+manifest_inventory: ["exam6_student.md"]
+reads_private_material: []
+access_grant: {read_permission: not_requested}

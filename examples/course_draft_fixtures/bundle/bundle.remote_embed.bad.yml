@@ -1,0 +1,26 @@
+# SYNTHETIC bad Course Draft bundle fixture: the page embeds a REMOTE asset (correct hash, so the
+# grammar refusal — not a hash mismatch — is what rejects it). An https SOURCE LINK is admitted; a
+# remote EMBED never is.
+# bad_for: [check:course_draft_bundle]
+schema_type: course_draft_bundle
+bundle_id: cdb-synthetic-remote-embed
+plan_ref: plan.clean.resolved.yml
+plan_digest: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+bundle_root: bundle/pages
+pages:
+  - unit_id: unit-93
+    dest: notes/unit-93.qmd
+    source: bundle/pages/unit-93-remote-embed.bad.qmd
+    sha256: a79840d34a78f8674450828498254fd13dffe30bf8611fe47aef39e7a1010ff2
+    title: Unit 93 — a page that embeds a remote asset (bad fixture)
+    role_evidence:
+      orientation: "# Unit 93"
+      motivation: "deliberately BAD fixture"
+      outcomes: "refused by the v0.2 grammar"
+      conceptual_exposition: "remote EMBEDDED asset"
+      worked_examples: ["admitted alternative"]
+      misconception_treatment: "must be refused"
+      low_stakes_practice: "manifest-listed"
+      source_guidance: "local staged asset"
+      course_navigation: "fig-alt text"
+assets: []

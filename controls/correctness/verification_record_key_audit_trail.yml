@@ -1,0 +1,50 @@
+# v3 canonical control — the FIRST correctness_control instance. Render/lint/generation is NOT correctness.
+id: control:verification_record_key_audit_trail
+kind: correctness_control
+version: 0.1.0
+title: Verification record and key audit trail
+owner: shared
+default_control_level: blocking_gate     # an unverified/over-claimed key blocks (the correctness_control type default)
+decision_authority: human_reserved       # the math/stat correctness sign-off is HUMAN-RESERVED (never automated)
+invariant: false                         # applies only when a numeric/model answer is verified/keyed (not every run)
+provenance:
+  v2_source: curriculum-agent-v2/controls/correctness/verification_record_key_audit_trail.yml
+  disposition: port_with_rewrite
+summary: >
+  Render, lint, and generation are NOT correctness. A computed numeric/model answer becomes a usable KEY only
+  through a verification RECORD (a referenced target + script/tool provenance + inputs + environment/version +
+  captured output + an asserted-subset-of-captured relation + a faithfulness review), an AUDIT TRAIL linking
+  the key back to a PASSING record, BATCH accounting over many targets, and a durable QUEUE for course-scale
+  pending work. Automation may prepare `computed_and_reproduced` reproduction EVIDENCE only; the
+  mathematical/statistical correctness sign-off is HUMAN-RESERVED. Every unverified answer is HELD or DEFERRED.
+  No key is valid without a passing verification record (and human acceptance where required), and no
+  answer/key content is copied onto a public/shared surface.
+applies_when: >
+  any run that prepares or accounts for verified numeric/model answers or keys (per-target, batch, or
+  course-scale queueing) — as EVIDENCE for a later, separately authorized keying / release step.
+does_not_apply_when: >
+  authoring/structure work with no numeric/model answer to verify; purely descriptive material. It is NOT
+  triggered by render or lint (those are evidence of shape, never correctness).
+preserved_invariants:
+  - render_lint_generation_is_not_correctness
+  - verification_records_are_reproducibility_and_audit_evidence_only
+  - math_stat_correctness_signoff_is_human_reserved
+  - automation_may_prepare_evidence_but_may_not_set_a_human_correctness_decision
+required_trace: >
+  a verification_record (target by path/role/status + script/tool provenance + inputs + environment/version +
+  captured output + asserted subset-of-captured, as REFERENCES/synthetic values, never copied real answers)
+  with a computed-evidence status and a human-reserved correctness sign-off status; a verification_key_audit_trail
+  linking each key to a PASSING record; batch/queue accounting that holds or defers every unverified answer; and
+  a run-report correctness line. NO passed_automated on the correctness sign-off (the most automation yields is
+  computed_and_reproduced EVIDENCE + ready_for_human_review).
+checked_by: check:control_model            # the record conforms to the control model (correctness_control never automated)
+also_referenced_by:
+  - check:verification_record_integrity
+human_reserved: >
+  the mathematical/statistical correctness sign-off (passed_by_human); whether an asserted value may back a key;
+  key/rubric acceptance; release.
+limitations: >
+  Governs the verification/correctness EVIDENCE STRUCTURE only. It certifies NO mathematical or statistical
+  correctness — that sign-off is human-reserved. A clean verification-substrate check is evidence the record/
+  key/batch/queue are WELL-FORMED and audit-linked, NEVER that an answer is correct, a key is valid, or a
+  course is releasable. It performs no computation, asserts no real answers, and produces no keys.

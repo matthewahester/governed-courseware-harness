@@ -1,0 +1,18 @@
+# SYNTHETIC bad fixture — INERT. The AP package reassigns the public assessment outline's ownership to AP.
+# Expected: BLOCK (the public outline is Authoring-owned; AP consumes it, never owns it).
+schema_type: ap_package
+bad_for: [ap_package_structure]
+expect_error_contains: "ownership reassigned to AP"
+public_outline_owner: assessment_production
+production_plan:
+  planned: [card_a]
+cards:
+  - {card_id: card_a, status: produced, bank_reference: {path: item_bank/synthetic/q1, role: seed, status: referenced}}
+manifest:
+  planned: [card_a]
+  produced: [card_a]
+  held: []
+  deferred: []
+review_checklist:
+  covers_produced: [card_a]
+  review_prompts: ["Is each draft a real, answerable assignment?"]

@@ -1,0 +1,140 @@
+# curriculum-agent-v3 — IMPLEMENTATION PROPOSAL: the public instructional-lab family for Course Draft (v0.1).
+#
+# WHAT THIS IS. The proposal record for a narrowly scoped Course Draft family, `instructional_labs`: public,
+# ungraded learning activities, demonstrations, practice and reproducible student work, owned by Authoring.
+# Implemented as a CANDIDATE under mission CURR-COURSE-DRAFT-LAB-PRODUCTION-V01-001 (2026-09-25) and validated
+# over synthetic fixtures only.
+#
+# WHAT THIS IS NOT. Not an owner decision, not a ratification, not an activation, and not a default. It is
+# PROPOSED BY THE OPERATING SESSION; nothing in it records, implies, or stands in for a decision by the owner.
+# It does not answer the open `lab_workshop_page_family_is_unhomed` question recorded in
+# decisions/authoring/weekly_course_profile_ratification.yml (whose bytes are unchanged): that question is
+# about the weekly preflight's page taxonomy, and every other lab/workshop-shaped family id still stops at
+# `needs_owner_decision_unhomed_artifact_family`. No admitting authority exists anywhere in this repository,
+# so no plan can use the family until the owner disposes of the reviewed design and authors the separate
+# activation record described below.
+schema_type: authoring_implementation_proposal
+proposal_id: course_draft_instructional_lab_v01
+family_id: instructional_labs
+owner: authoring
+proposed_by: >-
+  operating assistant session (Claude Code, mission CURR-COURSE-DRAFT-LAB-PRODUCTION-V01-001), for Codex's
+  independent review and Matt Hester's disposition
+proposed_on: "2026-09-25"
+status: proposed
+ratification: >-
+  pending owner review. Ratifying this proposal, and separately authoring the activation record that makes
+  the family operable for ordinary plans, are reserved to Matt Hester; this file records neither.
+
+capability: >
+  A Course Draft plan MAY declare the family `instructional_labs` with an explicit `instructional_labs` block:
+  at most one lab per unit, each naming its role (`primary`, the lab IS the unit's instructional artifact with
+  no lecture-note wrapper; or `companion`, attached to a unit that has notes), title, instructional purpose,
+  syllabus-or-curation basis, workload, setup, whether a worked demonstration is planned (or why not), the
+  inventory of student downloads, and any visible adjustment with its reason, plus an explicit lab-baseline
+  selection. The syllabus and explicit curation decide where labs belong: there are no labs by discipline, no
+  weekly lab requirement, and no new standing default. Three course shapes follow: notes only (no lab
+  artifacts, no lab navigation), lab-led (units are labs), and mixed (only selected units carry a companion
+  lab). The existing plain-language summary shows the note/lab inventory, purposes, workload, setup, files,
+  and deviations; the one approval, the bundle, the receipt, recognition, revision, recovery and rerender are
+  the existing lifecycle, unchanged for every notes-only plan. Lab pages are complete model-authored QMD pages
+  staged byte-preserved and measured against a candidate lab baseline
+  (control_profile:course_draft_instructional_lab_baseline@0.1.0), never against the notes quotas. Student
+  downloads are bound by destination, source, digest, size, role and purpose, drawn from a small text-only
+  allowlist (.R, .csv, .qmd, .tex, .bib), copied to the site as resources, and never executed or rendered by
+  the harness. A candidate site presentation
+  (template_profile:site_layout_course_family_instructional_labs@0.1.0) carries the Labs navigation and serves
+  only plans that declare the family.
+
+exclusions:
+  - graded prompts, rubrics, points, deadlines, submission contracts, answer keys, solutions, and secure
+    material — Assessment Production keeps them; the family refuses graded-material names and the shared
+    private/graded lexicon applies to every lab page, lab string, and download
+  - the general lab/workshop page family and its taxonomy question (lab_workshop_page_family_is_unhomed),
+    which stays open; no other lab/workshop-shaped family id resolves to this one
+  - executing, rendering, or checking student code as a side effect of rendering; runnable examples are
+    verified only as a separate, named validation action
+  - binaries, archives, executables, unmanifested files, and any file outside the download allowlist
+  - automatic labs by discipline, a fixed weekly lab requirement, and any standing default
+  - real-course generation, publication, LMS work, and release
+
+activation_requirements: >
+  Ordinary use requires, in order: Codex's independent review of the candidate; Matt Hester's disposition of
+  the reviewed design; and a separate owner activation record at
+  decisions/authoring/course_draft_instructional_lab_activation.yml in the closed grammar below, binding THIS
+  record by exact path and SHA-256. The kernel's gate reads that record at plan resolution and re-verifies it
+  at every later seam; until it exists, every plan declaring the family refuses before any write. Activating
+  the family opens no standing-default epoch, repoints no selector, and approves no plan: each real course
+  still takes its own plan and its own human approval.
+
+activation_grammar: >
+  schema_type course_draft_instructional_lab_authority, CLOSED to exactly these keys: authority_id
+  (cdl-<lowercase slug>); authority_kind ordinary_activation; status ratified; decision_maker (a named human
+  passing the repository's shared human-authorship screen and the Course Draft owner-decision screen);
+  recorded_by (the interface that wrote the file, never
+  equal to decision_maker); decision_source explicit_decision_in_session; activated_on (a real YYYY-MM-DD not
+  before this record's proposed_on); capability {record: this file's path, sha256: this file's digest};
+  grants_no_authority with standing_default_epoch, selector_repoint, real_course_run, course_plan_approval,
+  publication, release, correctness_certification and accessibility_certification each exactly false; and a
+  plain meaning. Any unknown or missing key, a non-human or self-recorded decider, a different decision
+  source, a changed proposal digest, or a flipped flag refuses. It is DESCRIBED here and deliberately NOT
+  instantiated: authoring it is the owner's act.
+
+synthetic_evaluation_grammar: >
+  The same schema with authority_kind synthetic_evaluation, status synthetic_evaluation_only, human_decision
+  none (it claims no human decision and may carry no decision_maker, decision_source or activated_on),
+  recorded_by, the same capability binding and negative-authority flags, and `admits`: a list of exact
+  {syllabus, syllabus_sha256, course_id} triples, each syllabus a committed file under
+  examples/course_draft_lab_fixtures/ whose first line is the synthetic-syllabus marker and each course id of
+  the form SYN-<digits>. It admits a plan only when the plan's syllabus digest and course id match one triple,
+  so a real course can never run under it. It is read only from
+  decisions/authoring/course_draft_instructional_lab_synthetic_evaluation.yml, which the committed repository
+  does not contain: its source is the committed fixture
+  examples/course_draft_lab_fixtures/authority/synthetic_evaluation.yml, copied only into disposable
+  validation worlds. A plan resolved under it says so in its approval summary and receipt.
+
+records:
+  contract: contracts/authoring/course_draft_instructional_lab.yml
+  check: checks/authoring/course_draft_instructional_lab.yml
+  lab_baseline: control_profiles/course_draft_instructional_lab_baseline.yml
+  site_presentation: template_profiles/site_layout.course_family_instructional_labs.yml
+  model: docs/course-draft-instructional-labs.md
+  kernel_module: scripts/_course_draft_labs.py
+  checker: scripts/check_course_draft_lab.py
+  validator: scripts/validate_v3_course_draft_labs.py
+  fixtures: examples/course_draft_lab_fixtures/
+
+human_reserved:
+  - reviewing and disposing of this proposal, including the lab obligations and the lab-baseline ranges
+  - authoring the activation record described above (nothing else makes the family operable)
+  - approving any real course plan that declares labs, and the real syllabus interpretation behind it
+  - whether a lab teaches well, whether its code and mathematics are correct, and whether its files are fit
+    for students
+  - the open lab/workshop taxonomy question, publication, LMS work, release, accessibility sign-off, and
+    rights determinations
+
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+  profile_activation: false
+
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-COURSE-DRAFT-LAB-PRODUCTION-V01-001 (packet by Codex, 2026-09-25), authorized by Matt
+    Hester's instruction recorded verbatim in its DISPOSITION.md ("looks good - let us begin with a claude
+    prompt - i suppose the lab-production path is first then we can start with the course development"). The
+    packet authorizes a proposed implementation for the narrow public instructional-lab family with synthetic
+    evidence, and records that it does not ratify the final design or activate lab/workshop production.
+
+limitations: >
+  A proposal, not an authorization. The lab obligations are structural anchors plus a few non-heading
+  measures (ordered task steps, linked downloads, located checkpoints); they measure mechanical completeness,
+  never teaching quality. The download allowlist is lexical and bounded; a dataset whose contents trip the
+  shared private lexicon or the governance vocabulary (a long hexadecimal identifier, a points column) is
+  refused rather than judged. One lab per unit. All execution evidence is synthetic.

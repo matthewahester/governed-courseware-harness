@@ -1,0 +1,113 @@
+# curriculum-agent-v3 — the Weekly Instructor Guide CURRENT-DEFAULT SELECTOR.
+#
+# WHAT THIS IS. A small pointer naming which IMMUTABLE default epoch a NEW Weekly Instructor Guide
+# plan resolves from. It carries no defaults of its own: every standing selection lives in the epoch
+# record it points at, and that record's bytes are what a resolved plan binds by SHA-256.
+#
+# WHY THE INDIRECTION. Standing defaults are versioned, not mutated. Changing the default is
+# repointing THIS file at a new epoch record — an operation that affects plans resolved from now on
+# and CANNOT invalidate an existing approval, because a resolved plan records the epoch it actually
+# used and the kernel re-measures THAT record, never whichever epoch happens to be current today.
+#
+# THIS FILE IS MUTABLE AND ITS BYTES ARE NEVER BOUND INTO A PLAN. A resolved plan durably records the
+# selector's IDENTITY (governed path, schema, and selector_version) so an approved plan can never be
+# re-pointed at a different authority structure behind its back — but not its DIGEST, because
+# repointing the selector would then invalidate every prior approval, which is the defect this
+# structure exists to prevent.
+#
+# Repointing this selector is human-reserved. It grants no authority of any kind.
+schema_type: weekly_instructor_guide_default_selector
+selector_version: "0.1.0"
+recorded_by: >-
+  implementing assistant session (CURR-WEEKLY-GUIDE-TEACHING-FORMAT-V01-001, integration and activation;
+  repointed at the 2026-12-09 epoch by CURR-GUIDE-V02-ASSESSMENT-HARDEN-001)
+recorded_on: "2026-12-09"
+
+# The epoch NEW plans resolve from. Pinned by exact id, epoch version, governed path, and digest, so a
+# drifted, substituted, or misidentified epoch record refuses rather than resolving silently.
+current_epoch:
+  decision_id: weekly_instructor_guide_default_epoch_2026_12_09
+  epoch_version: "0.3.0"
+  record: decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-12-09.yml
+  sha256: eae8b77ae6ebeda7e7db9846ac3a297094fde25b96f3382d33e47558d15f1348
+
+# Every epoch this repository has recorded, newest first. A superseded epoch stays listed, stays on
+# disk, and stays the resolution authority for every plan that recorded it — that is the whole point.
+known_epochs:
+  - decision_id: weekly_instructor_guide_default_epoch_2026_12_09
+    epoch_version: "0.3.0"
+    record: decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-12-09.yml
+    sha256: eae8b77ae6ebeda7e7db9846ac3a297094fde25b96f3382d33e47558d15f1348
+    status: current
+    note: >
+      the epoch in which Matt Hester made the teaching format's SECOND EDITION the standing default
+      for new weekly guide plans: it selects and activates the second edition's content and print
+      profiles at 0.2.0 (the calm layout and its render checks, word budgets and caps, step tables,
+      lettered parts, causal diagrams) and carries the Instructor Guide Program's selection and
+      activation forward unchanged, with the same Program kernel, runbook and policy pins as the
+      2026-10-02 epoch. It approves no plan and authorizes no run
+  - decision_id: weekly_instructor_guide_default_epoch_2026_10_02
+    epoch_version: "0.3.0"
+    record: decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-10-02.yml
+    sha256: e974476dfd135c26a2f556be25ab2f811e44ade67c95e564bc8e045f106c818d
+    status: superseded
+    note: >
+      the epoch in which Matt Hester made the TEACHING FORMAT the standing default for new weekly
+      guide plans: it selects and activates the teaching content and print profiles at 0.1.0 (one
+      private guide per instructional week, organized by learning objective, for every section of the
+      offering) and carries the Instructor Guide Program's selection and activation forward unchanged,
+      with the same Program kernel, runbook and policy pins as the 2026-08-29-r1 epoch, so each week of
+      a new Program plan inherits the teaching pair. It approves no plan and authorizes no run
+  - decision_id: weekly_instructor_guide_default_epoch_2026_08_29_r1
+    epoch_version: "0.3.0"
+    record: decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-08-29-r1.yml
+    sha256: 45dff9789bb19940c27e0d3a6eeae8e793f8bd5dfed425732c816570353a4c65
+    status: superseded
+    note: >
+      a CORRECTION-ONLY successor to the 2026-08-29 epoch below, which carried that selection and
+      activation forward and repaired only its two program_authority digests. It is superseded for
+      NEW plans because the default changed to the teaching format on 2026-10-02 (the epoch above),
+      not because of any defect: its record is sound, it stays on disk, and it stays the authority for
+      every plan that bound it, which re-measures it exactly as before
+  - decision_id: weekly_instructor_guide_default_epoch_2026_08_29
+    epoch_version: "0.3.0"
+    record: decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-08-29.yml
+    sha256: 8a48e450660b1b185af2538fe66d3bb06a5aafc3c0d2df5104b96aa1ecf2d168
+    status: superseded
+    note: >
+      the epoch in which Matt Hester selected and activated the Instructor Guide Program. Its
+      substantive decision stands and is carried forward by the r1 correction above; the record is
+      superseded for NEW plans because of a PIN DEFECT, not a change of mind. Its program_authority
+      block pinned intermediate draft bytes of runbooks/authoring/instructor_guide_program.yml and
+      controls/policy/instructor_guide_program.yml, digests that match no committed bytes of either
+      record in any line-ending form, so the Program activation gate refused every plan while this
+      epoch was current. It stays listed and stays on disk because a resolved plan re-measures the
+      epoch it actually bound; no plan was ever approved under it
+  - decision_id: weekly_instructor_guide_default_epoch_2026_08_28
+    epoch_version: "0.2.0"
+    record: decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-08-28.yml
+    sha256: 861c948916f54ca5ae962a7d120ecc2c77848273ec15c442cb2a770ac698d4d2
+    status: superseded
+    note: >
+      the first Weekly Instructor Guide epoch: the selected content and print profiles, the compact
+      one-overview-plus-one-page-per-meeting direction, the variable instructor-only practice
+      appendix, instructors as expert reviewers, and condensation over exhaustiveness. Recorded at
+      epoch grammar 0.2.0, which pins each selected profile by governed path and raw SHA-256 as well
+      as id and version, and which carries the closed decision-effects mapping stating what the
+      activation did alongside the negative-authority mapping stating what it did not
+
+human_reserved:
+  - opening a new default epoch and repointing this selector at it
+  - retiring or removing any epoch record a previously approved plan may still bind
+
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+  profile_activation: false
+
+limitations: >
+  A pointer, not a decision and not an authorization. It selects which recorded epoch a new plan
+  reads; it changes nothing about any plan already resolved, and it certifies nothing.

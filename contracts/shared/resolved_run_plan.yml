@@ -1,0 +1,26 @@
+id: contract:resolved_run_plan
+kind: artifact_contract
+version: 0.1.0
+title: Bounded resolved run plan
+owner: shared
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/docs/resolver-contract.md section 3 (resolved_runbook_plan)
+  disposition: port_with_rewrite
+summary: >
+  The resolver-produced plan for ONE bounded operation: the pinned runbook, the required contracts and
+  checks, the selected template profiles (kind + surface + version), the lane/authorization/target-surface,
+  and the trace obligations. Every resolved object points to a real v3 canonical record at a pinned version.
+  Bounded and explicit; it performs no charter inference, routing, or inheritance.
+required_fields:
+  - runbook
+  - selected_control_set_ref
+  - contracts
+  - checks
+  - template_profiles
+  - lane
+  - authorization
+  - target_surface
+  - trace_obligations
+checked_by: check:run_resolution
+limitations: a plan; it executes nothing and certifies no human-reserved decision

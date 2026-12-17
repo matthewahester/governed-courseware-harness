@@ -1,0 +1,42 @@
+# SYNTHETIC Assessment Draft fixture — wholly invented, key-free, no real course content.
+# CURR-ASSESSMENT-FORMULAS-WORDING-V01-001 (decision F6): under every structure without callout_math, a
+# callout body that carries runs is refused at validation, by name, instead of passing and then
+# failing when the page is set. The anatomy below is the problem-set v0.4 record's.
+schema_type: assessment_draft_source_case
+anatomy_params:
+  document_family: problem_set
+  name_date_line: true
+  directions_placement: after_title
+  section_headings: false
+  part_labels: alpha_paren
+  item_spacing: compact
+  item_break_policy: keep_parts_together
+  response_space_policy: declared_only
+  default_response_height_cm: 4.0
+  default_response_style: blank_space
+  callouts_permitted: [note, data]
+  figures_permitted: true
+  code_permitted: true
+  response_location: separate_paper
+  separate_paper_instruction_text: Complete this review neatly on separate paper.
+  directions_paragraph_limit: 1
+  directions_visible_char_limit: 240
+document:
+  directions:
+  - Show your work.
+  sections:
+  - items:
+    - id: item-1
+      intro:
+      - kind: text
+        text: Read the note before you start.
+      - kind: callout
+        callout_kind: note
+        title: From the notes
+        body:
+        - kind: text
+          runs:
+          - text: 'The sample mean is '
+          - math: xbar
+          - text: .
+expect_error_contains: is a callout whose body block 1 carries runs; formulas are not admitted in a callout body

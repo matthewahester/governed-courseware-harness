@@ -1,0 +1,206 @@
+# v3 record — Assessment Draft document anatomy (formula-row clearance successor,
+# CURR-GUIDE-V02-ASSESSMENT-HARDEN-001, 2026-12-08, version 0.7.0).
+#
+# SUCCESSOR, NOT AN EDIT. The template_profile:assessment_document_anatomy_problem_set_v6@0.6.0 record
+# is UNTOUCHED and stays the resolution authority for every plan that bound it. This record copies
+# it in every field but these: its id, version, title, note and provenance, and one added anatomy
+# parameter, formula_row_padding_pt. Nothing in this record selects it: a plan reaches it as a
+# visible plan_override, or through a decision epoch that names it.
+id: template_profile:assessment_document_anatomy_problem_set_v7
+kind: template_profile
+template_kind: assessment_document_anatomy
+version: 0.7.0
+title: Assessment document anatomy — problem set (separate-paper practice, concise directions, breaks only between units, formulas with clear rows and tuned wording measures, v0.7)
+surface: private
+lifecycle: active
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-GUIDE-V02-ASSESSMENT-HARDEN-001, from the Spring 2027 MATH 21003 v02 assessment
+    program run (record s27-math-21003-assessment-program-v02-001). In its formula tables a
+    fraction's denominator or a tall parenthesis came within 0.5 to 0.7pt of the radical bar in
+    the row below, which reads as touching, and the layout gate did not detect it. This record
+    keeps the v0.6 arrangement and adds one parameter: each formula in a formula table is padded
+    above and below, and the render measures the clearance between the formulas of adjacent rows
+    and refuses one under 1.5pt. The v0.6 doctrine follows unchanged.
+    Mission CURR-ASSESSMENT-WORDING-TUNE-DEFAULT-V01-001, from the Fall 2026 MATH 21003 assessment
+    style review (record curr-intro-stats-assessment-style-review-v01-001, research 01 and the
+    v0.5 measures of the real homework, exit tickets and quizzes). Measured on the real sets, the
+    v0.5 setup budget flagged clear revision 4 setups, the part budget flagged parts made long only
+    by the quoted claim they ask about, the task count missed questions, and the watch list warned
+    on the course notes' own glosses. This record keeps the v0.5 arrangement and tunes those
+    measures: a setup budget of 80 words, quotations budgeted on their own, tasks counted with
+    questions and capped, glosses that warn only without their standard terms, and arithmetic
+    instructions left quiet where the formula is printed. Inside text(...), a range of numbers is
+    written with "to". The v0.5 doctrine follows unchanged.
+    The first real tagged homework program (MATH 21003 Fall 2026, produced 2026-09-06) flowed
+    freely, and four of its seven sets left a question's opening sentences at the foot of one
+    page with the table or figure they introduce at the top of the next. This record lets the
+    page break only between units. Inside a question's stem, a unit is a paragraph together with
+    every table, figure, list, callout, code block, or displayed formula that follows it AND the
+    paragraph that follows those, so a display never parts from the prose before or after it;
+    a stem that opens with a display keeps the display beside the question number. Every
+    lettered part is one unit. A stem of bare prose is glued to its first part; a stem that
+    carries a display is not, so its parts may start a new page. Everything else — separate
+    paper, the one-sentence compiler-owned instruction, the concise directions — is the v0.3
+    arrangement unchanged. The cost of the policy is a gap at the foot of a page wherever a unit
+    moved to the next one; the record promises no page count. Structure and spacing only.
+overrides_controls: false
+does_not_override: [boundary, release, correctness, source, security]
+anatomy_params:
+  document_family: problem_set
+  name_date_line: true
+  directions_placement: after_title
+  section_headings: false
+  part_labels: alpha_paren
+  item_spacing: compact
+  item_break_policy: keep_parts_together
+  response_space_policy: declared_only
+  default_response_height_cm: 4.0
+  default_response_style: blank_space
+  callouts_permitted: [note, data]
+  figures_permitted: true
+  code_permitted: true
+  response_location: separate_paper
+  separate_paper_instruction_text: >-
+    Complete your work neatly on separate paper.
+  directions_paragraph_limit: 1
+  directions_visible_char_limit: 240
+  # --- v0.5 (CURR-ASSESSMENT-FORMULAS-WORDING-V01-001), with the v0.6 tuning ---
+  # Formulas in the course notes' own notation: the nine upright abbreviations and text(...). Under
+  # this edition a hyphen between two digits inside text(...) refuses, so a range of numbers is
+  # written with "to" (text(ages 18 to 24)); a hyphen beside a letter stays (p-value, COVID-19).
+  math_vocabulary: course_notation_ranges_with_to
+  # The formula table: named formulas at display size, with a tagged header row.
+  formulas_permitted: true
+  # --- v0.7 (CURR-GUIDE-V02-ASSESSMENT-HARDEN-001) ---
+  # Points of space set above and below each formula in a formula table. The render measures the
+  # clearance between the formulas of adjacent rows and refuses one under 1.5pt.
+  formula_row_padding_pt: 1.0
+  # Every later text paragraph of a stem keeps the first paragraph's left edge.
+  question_paragraph_indent: all
+  # Formula runs in a callout body render and carry their spoken alternatives.
+  callout_math: true
+  # Wording measures. Budgets warn and caps refuse; the watch lists warn. The definitions are in
+  # the note below.
+  wording:
+    budgets:
+      # v0.6: 80 (v0.5: 60); the setup cap stays 120
+      setup_paragraph_words: 80
+      # counted outside quotations; each quotation has its own budget
+      part_words: 35
+      quote_words: 25
+      sentence_words: 30
+      # tasks: a task verb opening a clause, or a question (v0.5 counted task verbs only)
+      part_tasks: 2
+    caps:
+      setup_words: 120
+      # counts every word, quotations included
+      part_words: 70
+      # calibrated on the real Fall 2026 sets: it refuses no part of revision 4 Homework 6-8
+      part_tasks: 4
+    task_verbs: [compute, calculate, find, explain, say, state, name, describe, write, give,
+                 check, build, use, compare, interpret, estimate, rank, report, list, read,
+                 decide, recover, propose, look, identify, sketch, draw, construct, determine,
+                 show, predict, suggest, respond, rewrite, summarize, classify, choose, verify,
+                 convert, bracket, notice, record, add, multiply, divide, square, sort, count,
+                 match, judge, justify, evaluate, assess, label, complete, test, conclude,
+                 select, recompute, repeat, fill, mark]
+    # Terms the current course notes (intro-stats 33816fc, notes/week*.qmd) do not use as the
+    # homework does: they always warn. "combined estimate" (week14 line 21) and "plain average"
+    # (week03 line 204) each appear once there as a plain description, never as the term.
+    watch_phrases:
+      - display below
+      - null claim
+      - mismatch statistic
+      - pair of means
+      - combined estimate
+      - precision-weighted
+      - plain average
+      - interval of plausible values
+      - middle line
+      - separately drawn point
+      - distance from the mean
+    # Glosses the notes themselves use beside a standard term: each warns only when none of its
+    # standard terms appears in the same setup or part.
+    watch_glosses:
+      # week12 lines 50 and 241 (Type I error); week10 line 179 (specificity, false-positive rate)
+      - gloss: false alarm
+        standard_terms: [Type I error, false positive, false-positive, specificity]
+      # week12 line 102 (the two tail areas give the two-sided p-value); week13 line 200
+      - gloss: tail area
+        standard_terms: [p-value, p-values]
+      # week11 line 67 (sample proportions pile up), under Sampling variability (line 55); the
+      # null and bootstrap distributions are week11 lines 47 and 50
+      - gloss: pile up
+        standard_terms: [sampling variability, sampling distribution, null distribution,
+                         bootstrap distribution]
+      - gloss: piles up
+        standard_terms: [sampling variability, sampling distribution, null distribution,
+                         bootstrap distribution]
+      # week13 lines 200 and 290 (a large mismatch; observed and expected counts)
+      - gloss: mismatch
+        standard_terms: [chi-square, expected count, expected counts]
+      # week03 lines 47 and 99 (the median is the middle value)
+      - gloss: middle value
+        standard_terms: [median]
+    arithmetic_patterns:
+      - multiply ... and add
+      - square each
+      - the sum over
+      - divide one total by the other
+      - add those squares
+    # quiet in a setup or part that prints a formula, and in a question with a formula table
+    arithmetic_patterns_warn: unless_formula_printed
+intake:
+  structure_summary: >
+    a homework-style problem set: a Name and Date line, one short instructions paragraph, and
+    numbered questions with lettered parts, set close together for work on separate paper; a stem
+    stays with its table or figure, and each part stays whole. Its wording is measured: a setup
+    over 120 words, a part over 70 words, or a part with more than 4 tasks is refused, and the
+    other limits only warn
+  spacing_summary: >
+    compact spacing between questions, so the whole set reads as few pages rather than a stack
+    of blank working areas, at the cost of a gap at the foot of a page wherever a question's
+    stem and display moved to the next one
+selection_decision_ref: decisions/assessment_production/assessment_draft_default_epoch.2026-08-14.yml
+note: >
+  The v0.6 problem-set structure with clear formula-table rows. Nothing in this record selects
+  it: a plan reaches it as a plan_override, or through a decision epoch that names it.
+  formula_row_padding_pt sets 1.0pt above and below each formula in a formula table. A row is
+  as tall as its tallest cell, so a display fraction or radical taller than the row's strut
+  keeps 1.0pt of its own above and below, and two such formulas in adjacent rows stand at least
+  2.0pt apart. The render writes the clearance between the formulas of each pair of adjacent
+  rows to the compile log, measured between the formulas' boxes (a box encloses the glyphs, and
+  a radical's box includes the space above its bar), and refuses a clearance under 1.5pt. Every
+  other field is the v0.6 record's, whose note follows. (1) math_vocabulary
+  course_notation_ranges_with_to is the course notation
+  of v0.5 (the upright abbreviations RR, OR, NNT, NNH, RD, PPV, NPV, CI and df, and text(...),
+  1 to 40 characters of letters, digits and single spaces with a hyphen and a thousands comma as
+  v0.5 admits them) with one rule more: a hyphen between two digits inside text(...) refuses,
+  so a range of numbers is written with "to". (2) formulas_permitted admits the formula table.
+  (3) question_paragraph_indent all keeps every later stem paragraph at the first paragraph's
+  left edge. (4) callout_math lets a callout body carry formulas. (5) wording measures each
+  question's prose. Measured prose is a question's own text blocks, each formula counting as one
+  word: each setup text block is one setup paragraph, and a part's prose is all its text blocks.
+  Tables, formula tables, captions, code, figures, lists, callouts, displayed formulas,
+  alternative text and the directions are not measured. A word is a run of non-space
+  characters. A sentence ends at a period, question mark or exclamation mark (closing quotes or
+  a parenthesis may follow) when whitespace and a capital letter, an opening parenthesis or an
+  opening quotation mark come next, and at the end of every text block. A quotation is the text
+  between `` and ''; its words are left out of the part budget (35 words) but counted by the part
+  cap (70 words), and each quotation has a budget of 25 words. A task is a task verb that opens a
+  clause (the first word of a sentence, or a word after a semicolon, colon or comma, or after
+  "and" or "then") or a question (a sentence ending with a question mark); nothing inside a
+  quotation is a task. More than 2 tasks in a part warns; more than 4 refuses. A setup paragraph
+  over 80 words warns; a setup over 120 words refuses. A watch phrase matches its words in
+  order, in any case, and always warns. A gloss warns only when none of its standard terms
+  appears in the same setup or part. An arithmetic pattern matches within one sentence, each
+  "..." standing for one to eight words, and is quiet in a setup or part that prints a formula
+  (a displayed formula, a formula table, or a formula with a relation such as =) and in a
+  question with a formula table. Budgets and watch lists warn in the run report and never
+  refuse or change the page; only the caps refuse. The separate-paper line names no document
+  type, because the structure serves homework and review sets alike. Structure, spacing and
+  wording measures only: it certifies no pedagogy, correctness, accessibility or readiness.

@@ -1,0 +1,43 @@
+# v3 record — verification artifact contract. NON-EXECUTABLE (PRIVATE answer-KEY candidate).
+id: contract:answer_key_candidate
+kind: artifact_contract
+version: 0.1.0
+title: Answer-Key Candidate (private)
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/contracts/verification/verification_key_audit_trail.yml (key candidate) + docs/35
+  disposition: port_with_rewrite
+summary: >
+  A PRIVATE answer-KEY candidate under a named keying operation grant. It carries ANSWER ASSERTIONS and their
+  VERIFICATION LINKS ONLY — it does NOT carry rubric criteria, point values, or scoring thresholds (those are a
+  rubric candidate). Each asserted answer must be backed by a PASSING verification record and be a subset of
+  that record's captured results. Acceptance for use is human-reserved. It contains synthetic values only.
+required_fields:
+  - candidate_id                       # synthetic id
+  - key_target_ref                     # {target_id, path, role, status} — a private path only
+  - operation_grant_ref                # the named KEYING operation grant this candidate is authored under
+  - assertions                         # list of {answer_id, asserted_value (synthetic), verification_record_ref}
+  - acceptance_status                  # ready_for_human_review | passed_by_human | blocked (HUMAN-RESERVED; never passed_automated)
+  - boundary_statement                 # private; off every public render/export surface
+separation_rule: >
+  a key candidate carries answer assertions + verification links ONLY; it must NOT carry rubric criteria, point
+  values, or scoring thresholds (a rubric candidate owns those, under its own grant). Every assertion needs a
+  keying operation grant and a passing verification record whose captured values include the asserted value.
+checked_by: check:rubric_key_separation
+also_checked_by:
+  - check:verification_record_integrity
+  - check:ap_operation_grant
+control_traces:
+  - control:verification_record_key_audit_trail
+  - control:boundary_public_private_lms
+private_public_boundary: >
+  PRIVATE — off every public render/export surface, never under _site/. Real key content stays AP-private +
+  explicitly authorized; assertions are synthetic references backed by verification records.
+gate_effect: >
+  A key candidate is evidence-backed only when each assertion is backed by a passing record; acceptance is
+  human-reserved. It certifies no correctness and releases nothing.
+human_reserved: acceptance of the key (passed_by_human); the correctness sign-off (on the records); release.
+limitations: >
+  EVIDENCE + a candidate, not authority. It produces no released key and certifies no correctness. Keying
+  requires a named grant; rubric/scoring is a separate artifact under a separate grant.

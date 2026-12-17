@@ -1,0 +1,14 @@
+# SYNTHETIC bad fixture — INERT. AUDIT LOCK (post-review): a staged-artifact entry carries NO recognized path
+# key, so a naive extractor would silently drop it (escaping the public-surface + staging-root gates). The shared
+# extractor must fail closed on an unrecognized entry. Expected: BLOCK.
+schema_type: delivery_case
+bad_for: [delivery_preparation]
+expect_error_contains: "no recognized path key"
+operation_grant: {operation: delivery_preparation, granted_by: "human (instructor)", authorization: produce_private}
+surface: private
+staging_root: "_state/delivery/w6"
+staged_artifacts:
+  - {label: student_final, validation_status: valid}
+produced_artifacts: []
+manifest_inventory: []
+claims: {lms_published: false, released: false, lms_ready: false, human_accepted: false}

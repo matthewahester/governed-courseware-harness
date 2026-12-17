@@ -1,0 +1,13 @@
+# SYNTHETIC BAD public page — image-only math, a meaning-bearing figure with no alt, a skipped heading level.
+# MUST produce accessibility findings (hygiene evidence; the rendered human review is separate/human-reserved).
+schema_type: public_page
+fixture_kind: bad
+bad_for: [accessibility_static_lint]
+course: "EXMP 208"
+headings: [{level: 1, text: "Week 2"}, {level: 3, text: "Details"}]   # skipped level 2
+math_rendering: image_only                                            # BAD: math as an image, not live text
+code_rendering: live_text
+figures:
+  - {id: fig1, alt: "", meaning_bearing: true}                        # BAD: meaning-bearing figure with no alt
+tables:
+  - {id: t1, has_header: true, layout_only: false}

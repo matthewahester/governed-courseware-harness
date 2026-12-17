@@ -1,0 +1,54 @@
+# Course Draft starting configuration (contract:course_draft_starting_configuration). Chosen per course by
+# path and SHA-256, never a standing default. Immutable: a successor is a new file beside this one.
+schema_type: course_draft_starting_configuration
+configuration_id: course_draft_p4_lab_led_reference
+version: "0.1.0"
+title: Lab-led course, as a course reference
+description: >
+  Sets a lab-led course: every unit is a lab measured against the instructional-lab baseline, under
+  the site presentation for courses with labs as a course reference (no term, dates, or meeting
+  times on the site), with no modifiers, no proposed unit exceptions, and one
+  unit per week. Delivery is a syllabus fact on the record, never a setting here, and the notes
+  targets of the standing baseline govern no page in a lab-led course. A hybrid or studio lab-led
+  course records the required hybrid adjustment as the owner's decision. It is chosen for one course
+  at a time and is never a standing default.
+standing: false
+chosen: per_course
+settings:
+  instructional_baseline:
+    profile: control_profile:course_draft_baseline
+    version: "0.2.0"
+  site_presentation:
+    profile: template_profile:site_layout_course_family_instructional_labs_reference
+    version: "0.2.0"
+  modifiers: []
+  family_shape:
+    shape: lab_led
+    lab_baseline:
+      profile: control_profile:course_draft_instructional_lab_baseline
+      version: "0.1.0"
+  proposed_exception_kinds: []
+  unit_rule: one_unit_per_week
+supersedes: null
+human_reserved:
+  - choosing a configuration for a course
+  - approving the plan derived through it
+  - any successor configuration
+  - making any configuration a default
+grants_no_authority:
+  standing_default: false
+  selector_repoint: false
+  course_plan_approval: false
+  real_course_run: false
+  publication: false
+  release: false
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-COURSE-DRAFT-PRESENTATION-V01-001 revision 1 (2026-09-29), under Matt Hester's instruction
+    "1 seems fair - go ahead a draft a prompt for an Opus implementer, once that is done we can move to
+    the next drafts", recorded in the packet's DISPOSITION.md: a course-reference variant beside starting_configurations/course_draft_p4_lab_led.0.1.0.yml, which stays unchanged. Chosen per
+    course and never a default (his default (c) of 2026-09-26, recorded in CURR-SYLLABUS-TO-PLAN-V01-001's
+    DISPOSITION.md).

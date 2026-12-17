@@ -1,0 +1,105 @@
+# Unit 1 — Sampling distributions
+
+*Synthetic fixture page. This unit belongs to an invented course and teaches nothing that should be
+relied on; it exists so a read-only gateway can be validated against a realistic page shape.*
+
+## Where this unit is going
+
+A single sample is one draw from a much larger space of samples we could have taken. This unit is
+about that space: what the collection of possible sample means looks like, why its shape settles down
+as samples grow, and what that lets us say about the one sample we actually have.
+
+### The question behind the unit
+
+If two researchers each take a sample of forty households from the same city and report different
+mean commute times, which of them is wrong? Neither, usually — and the reason is the subject of this
+unit.
+
+## What you should be able to do
+
+- Describe the sampling distribution of a mean as a distribution over *samples*, not over individuals.
+- Predict how the spread of that distribution responds to a change in sample size.
+- Say plainly what the standard error measures and what it does not.
+
+## Vocabulary this unit fixes
+
+**Population distribution.** The distribution of the measurement across every unit in the population.
+
+**Sampling distribution.** The distribution of a *statistic* across every sample of a fixed size that
+could have been drawn.
+
+Those two are routinely confused, and almost every later misreading traces back to that confusion.
+
+## Building the idea
+
+Start with a population whose shape is deliberately unhelpful — strongly right-skewed, a few very
+large values, nothing bell-shaped about it. Draw a sample of five and record the mean. Draw another.
+Do it a few thousand times and look at the collection of means you have written down.
+
+### What changes, and what does not
+
+The centre does not move. The spread shrinks. The shape becomes more symmetric than the population
+ever was. Only the second and third of those are surprising the first time.
+
+The standard error of the mean is
+
+$$
+\mathrm{SE}(\bar{x}) = \frac{\sigma}{\sqrt{n}}
+$$
+
+and the square root is the part worth pausing on: quadrupling the sample halves the standard error,
+which is why a study that doubles its budget rarely doubles its precision.
+
+### Reading the simulation
+
+A short simulation makes the shrinking visible. The comment lines below start with `#`, inside a
+fenced block, and are code rather than headings:
+
+```r
+# draw many samples of a fixed size and keep only their means
+# the loop is deliberately explicit rather than vectorised
+means <- replicate(5000, mean(rexp(5, rate = 0.2)))
+hist(means)
+```
+
+## A worked example
+
+A campus survey reports a mean study time of 14.2 hours per week from 64 responses, with a sample
+standard deviation of 6.4 hours.
+
+**Step 1 — name the statistic.** The quantity of interest is a sample mean, so the relevant sampling
+distribution is the distribution of sample means for samples of size 64.
+
+**Step 2 — estimate the spread.** The estimated standard error is 6.4 divided by the square root of
+64, which is 0.8 hours.
+
+**Step 3 — say what that means.** Sample means from this population, at this sample size, typically
+land within about 0.8 hours of the population mean. It says nothing about how spread out individual
+students are; that is still roughly 6.4 hours.
+
+### A transfer example
+
+The same three steps apply to a proportion. Change the statistic, change the standard-error formula,
+and every sentence above survives intact.
+
+## A misconception worth naming
+
+Students frequently read a small standard error as evidence that individuals are similar to one
+another. It is not. A standard error is a statement about the precision of an *estimate*; the spread
+of individuals is a different quantity, and it does not shrink when the sample grows.
+
+## Low-stakes practice
+
+1. A sample of 25 gives a standard error of 2.0. What sample size would halve it?
+2. Explain, in one sentence and without a formula, why the sampling distribution is narrower than the
+   population distribution.
+
+## Reading further
+
+The OpenIntro Statistics text develops this argument with more simulation detail at
+<https://www.openintro.org/book/os/>.
+
+## Where this goes next
+
+Unit 2 turns the standard error into an interval, and the honest reading of that interval is harder
+than the arithmetic.

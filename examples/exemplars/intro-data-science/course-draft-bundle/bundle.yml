@@ -1,0 +1,155 @@
+# SYNTHETIC Course Draft bundle for the synthetic exemplar SYN-DATA-2100 (Introductory Data Science), written
+# by Claude Code (Opus 5.5) on 2026-12-12 under the plan named below: three model-authored lab pages, their
+# three synthetic CSV datasets and six inert SVG figures, every file bound by its SHA-256 and size. A lab-led
+# course has no notes pages, so the pages list is empty. No real course, person or student; no graded work,
+# answer material or private content. The instructor reviews the teaching for correctness. Licence: CC BY 4.0.
+schema_type: course_draft_bundle
+bundle_id: cdb-syn-data-2100-spring-2027
+plan_ref: cdp-syn-data-2100-spring-2027.resolved.e242e4d855a7.yml
+plan_digest: e242e4d855a7b4f2546987460656fff7965e0371b71396187bf1fd8653988aa4
+bundle_root: course-draft-bundle/content
+pages: []
+assets:
+- unit_id: unit-01
+  dest: assets/figures/unit-01/trip-duration-histogram.svg
+  source: course-draft-bundle/content/figures/unit-01/trip-duration-histogram.svg
+  sha256: 14ad4ec40685fa3314c449e8e17a0d910adfa93a069b3252772f65d8e1598569
+  bytes: 5313
+  alt_text: 'Histogram of 40 bike-share trip durations in ten-minute bins from 0 to 80 minutes, with counts 7, 19, 8, 3,
+    1, 1, 0 and 1: a peak in the 10 to 20 minute bin and a long right tail.'
+  caption: Histogram of the forty trip durations
+  purpose: Shows the right-skewed shape of the trip durations, the shape that decides which summaries of center and spread
+    to report.
+- unit_id: unit-01
+  dest: assets/figures/unit-01/duration-by-rider-boxplot.svg
+  source: course-draft-bundle/content/figures/unit-01/duration-by-rider-boxplot.svg
+  sha256: 732476eed51a688ef54202ad9b0d83d5a56023d9eb66790c9b4ece7b901003a3
+  bytes: 4019
+  alt_text: 'Box plots on one 0 to 80 minute scale. Members: median 12, quartiles 9.75 and 16.25, one trip at 31 minutes
+    marked separately. Casual riders: median 24, quartiles 17.75 and 34.25, one trip at 74 minutes marked separately.'
+  caption: Side-by-side box plots of trip duration by rider type
+  purpose: Compares the two rider groups on one scale, so their medians, spreads and unusual trips can be read side by side.
+- unit_id: unit-02
+  dest: assets/figures/unit-02/rent-size-scatter.svg
+  source: course-draft-bundle/content/figures/unit-02/rent-size-scatter.svg
+  sha256: 5e9dfa5b5863990316c6f3deeae58e3667dc4ab1d21f596154768b3ff6d88a50
+  bytes: 6399
+  alt_text: Scatter plot of 30 apartment listings, monthly rent in US dollars against size in square feet from 470 to 1290;
+    the dots follow a rising straight band closely, with the dashed least-squares line through them.
+  caption: Scatter plot of monthly rent against size with the least-squares line
+  purpose: Shows a strong, straight, positive relationship between size and rent, with the least-squares line that summarizes
+    it.
+- unit_id: unit-02
+  dest: assets/figures/unit-02/rent-residuals.svg
+  source: course-draft-bundle/content/figures/unit-02/rent-residuals.svg
+  sha256: 3d7fb44155d33ea401dfe32c77f406dac6263ec61a8625660593a09d4c2fac58
+  bytes: 6367
+  alt_text: 'Residual plot: 30 residuals from the least-squares rent line plotted against size; they scatter evenly around
+    a dashed zero line between about minus 140 and plus 100 dollars, with no curve or fan shape.'
+  caption: Residual plot for the rent line
+  purpose: Shows residuals with no curve or fan shape, the evidence that a straight line suits the rent data.
+- unit_id: unit-03
+  dest: assets/figures/unit-03/spending-dotplot.svg
+  source: course-draft-bundle/content/figures/unit-03/spending-dotplot.svg
+  sha256: 077e96086403e75a91849500640329e88e81edbd80c09eb5922d32cd2bd2076d
+  bytes: 6508
+  alt_text: Dot plot of 40 cafe purchases in one-dollar bins from 0 to 40 dollars. Most are between 3 and 15 dollars, a
+    long right tail reaches 36.20 dollars, and a dashed line marks the mean of 12.21 dollars, right of the median.
+  caption: Dot plot of the forty purchase amounts
+  purpose: Shows the right-skewed sample of purchases and why its mean sits above its median.
+- unit_id: unit-03
+  dest: assets/figures/unit-03/bootstrap-means.svg
+  source: course-draft-bundle/content/figures/unit-03/bootstrap-means.svg
+  sha256: e8577257a85c43173997ec534a93e6fb3b47801ad81cf0662c7d2577818a94e1
+  bytes: 7256
+  alt_text: 'Histogram of 2,000 resample means of the 40 purchases, in half-dollar bins from 8 to 18 dollars: mound-shaped,
+    centered near 12.21, with dashed lines near 9.86 and 14.77 dollars cutting off the lowest and highest 2.5 percent.'
+  caption: Histogram of 2000 bootstrap means with the percentile interval marked
+  purpose: Shows the bootstrap distribution of the sample mean, its spread as a standard error, and the percentile interval
+    cut from it.
+labs:
+- unit_id: unit-01
+  dest: labs/unit-01.qmd
+  source: course-draft-bundle/content/labs/unit-01.qmd
+  sha256: 16b6b95ca655696f9764d6e6dcbb9a35901fefd683537b8208bd7ef9cac538c7
+  bytes: 9558
+  title: 'Lab 1: Summarizing bike-share trip durations'
+  role: primary
+  purpose: Summarize forty synthetic bike-share trip durations with a histogram, a box plot and numerical summaries, and
+    compare members with casual riders.
+  obligation_evidence:
+    purpose_outcomes: '## What this lab is for'
+    prerequisites_setup: '## Before you start: setup and tools'
+    required_inputs: '## Files you need for this lab'
+    worked_demonstration: '## Watch it once: a worked demonstration'
+    task_sequence: '## Your task, step by step'
+    checkpoints:
+    - '### Checkpoint 1: the overall summaries'
+    - '### Checkpoint 2: the two groups'
+    interpretation_reflection: '## What the summaries tell you'
+    learning_artifact: '## What you will have at the end'
+- unit_id: unit-02
+  dest: labs/unit-02.qmd
+  source: course-draft-bundle/content/labs/unit-02.qmd
+  sha256: 93ca6366bea7a5a18517d60d42173a61fb9f3a28e03362eaabff30dbd8bf1bc8
+  bytes: 9078
+  title: 'Lab 2: Fitting a line to apartment rents'
+  role: primary
+  purpose: Describe how monthly rent rises with apartment size in thirty synthetic listings, fit a least-squares line, and
+    check it with a residual plot.
+  obligation_evidence:
+    purpose_outcomes: '## What this lab is for'
+    prerequisites_setup: '## Before you start: setup and tools'
+    required_inputs: '## Files you need for this lab'
+    worked_demonstration: '## Watch it once: a worked demonstration'
+    task_sequence: '## Your task, step by step'
+    checkpoints:
+    - '### Checkpoint 1: the line itself'
+    - '### Checkpoint 2: the residuals'
+    interpretation_reflection: '## What the line tells you'
+    learning_artifact: '## What you will have at the end'
+- unit_id: unit-03
+  dest: labs/unit-03.qmd
+  source: course-draft-bundle/content/labs/unit-03.qmd
+  sha256: 4de11090442e69fac9d4bee9bb4082332c70618f28fb640d879f73a2613de0d6
+  bytes: 9460
+  title: 'Lab 3: Resampling a cafe spending sample'
+  role: primary
+  purpose: Resample forty synthetic cafe purchases to see how much a sample mean varies, and build a bootstrap interval
+    and a critical-value interval for the mean amount spent.
+  obligation_evidence:
+    purpose_outcomes: '## What this lab is for'
+    prerequisites_setup: '## Before you start: setup and tools'
+    required_inputs: '## Files you need for this lab'
+    worked_demonstration: '## Watch it once: a worked demonstration'
+    task_sequence: '## Your task, step by step'
+    checkpoints:
+    - '### Checkpoint 1: the sample and the resamples'
+    - '### Checkpoint 2: the two intervals'
+    interpretation_reflection: '## What the intervals tell you'
+    learning_artifact: '## What you will have at the end'
+downloads:
+- unit_id: unit-01
+  dest: downloads/unit-01/bike_trips.csv
+  source: course-draft-bundle/content/downloads/unit-01/bike_trips.csv
+  sha256: 086a3401e8fb9b846b8af0efc2ad390faa781a06a771e7f927a4b79cece473d6
+  bytes: 914
+  role: dataset
+  purpose: Forty synthetic bike-share trips with the rider type, the kind of day and the trip duration, the data every task
+    uses.
+- unit_id: unit-02
+  dest: downloads/unit-02/apartment_rents.csv
+  source: course-draft-bundle/content/downloads/unit-02/apartment_rents.csv
+  sha256: 078ad209f23b1453acb1c7de071ecf916eeccf1283a5d4905772a930dc9c49cf
+  bytes: 429
+  role: dataset
+  purpose: Thirty synthetic apartment listings with the size in square feet and the monthly rent in US dollars, the data
+    every task uses.
+- unit_id: unit-03
+  dest: downloads/unit-03/cafe_spending.csv
+  source: course-draft-bundle/content/downloads/unit-03/cafe_spending.csv
+  sha256: 593dbba333ca2f06ac1d5f182e02c757eb1646bd8bbc799946954fc29851176f
+  bytes: 769
+  role: dataset
+  purpose: Forty synthetic cafe purchases with the amount spent in US dollars and the part of the day, the data every task
+    uses.

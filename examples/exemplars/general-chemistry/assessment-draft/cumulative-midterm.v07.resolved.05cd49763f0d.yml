@@ -1,0 +1,173 @@
+schema_type: assessment_draft_plan
+plan_id: adp-syn-chem-1402-spring-2027-cumulative-midterm
+kernel_version: 0.1.0
+course:
+  title: General Chemistry I
+  label: SYN-CHEM-1402
+  term: Spring 2027
+public_sources:
+- source_id: syllabus
+  title: Course syllabus (synthetic)
+  role: coverage_basis
+  access: local_file
+  path: syllabus.md
+  sha256: 87412a31a0ad85ca986fe3762c9e238165d0489e08fa62fecf6991f0a5a37ae4
+  verification: byte_bound
+- source_id: notes-unit-01
+  title: 'Course notes, Unit 1: Matter, Moles and Stoichiometry (synthetic)'
+  role: coverage_basis
+  access: local_file
+  path: course-draft-bundle/content/unit-01-moles-stoichiometry.qmd
+  sha256: d2b83ecdb6489570058bce59f9eda15e359da929df4a9329132a9f86c3685af7
+  verification: byte_bound
+- source_id: notes-unit-02
+  title: 'Course notes, Unit 2: Gases and Kinetic Theory (synthetic)'
+  role: coverage_basis
+  access: local_file
+  path: course-draft-bundle/content/unit-02-gases.qmd
+  sha256: 2df337af9b37e845e0e610bf87b7345a85aa861ba3bb48e594f54aca7959d362
+  verification: byte_bound
+- source_id: notes-unit-03
+  title: 'Course notes, Unit 3: Thermochemistry and Enthalpy (synthetic)'
+  role: coverage_basis
+  access: local_file
+  path: course-draft-bundle/content/unit-03-thermochemistry.qmd
+  sha256: 9f608d5ac276ce245dffa1b680a3a261003cbc57520acb33a74e9433278afa2a
+  verification: byte_bound
+- source_id: notes-unit-04
+  title: 'Course notes, Unit 4: Chemical Equilibrium (synthetic)'
+  role: coverage_basis
+  access: local_file
+  path: course-draft-bundle/content/unit-04-equilibrium.qmd
+  sha256: 2791d7407e1dcb707fc42316e9b226e04bd2169c3ab713c827bc73a5420e638a
+  verification: byte_bound
+assessment:
+  family: problem_set
+  title: Cumulative Midterm Problem Set
+  purpose: A 50-minute cumulative midterm over Units 1 to 3, stoichiometry, gas laws and calorimetry,
+    as a student handout with no answers on it. It opens with a compact formula table and ends with one
+    conceptual question that quotes a student who says adding a catalyst shifts equilibrium toward products.
+coverage:
+  units:
+  - 'Unit 1: Matter, Moles and Stoichiometry'
+  - 'Unit 2: Gases and Kinetic Theory'
+  - 'Unit 3: Thermochemistry and Enthalpy'
+  - 'Unit 4: Chemical Equilibrium (the catalyst question only)'
+  topics:
+  - Molar mass and conversions between mass, moles and particles
+  - Limiting reactant, theoretical yield and percent yield
+  - Molarity and solution stoichiometry
+  - The ideal gas law (PV = nRT)
+  - Gas mixtures and partial pressures (Dalton's law)
+  - Gas stoichiometry
+  - Specific heat and coffee-cup calorimetry
+  - Reading a calorimetry temperature-time graph, with the cooling line extended back to the moment of
+    mixing
+  - Enthalpy of reaction per mole, exothermic and endothermic processes
+  - Hess's law
+  - What a catalyst changes (the rate, the time to reach equilibrium) and what it does not (K, the equilibrium
+    position)
+  outcomes:
+  - Convert between mass, moles and solution concentration, and find the limiting reactant, theoretical
+    yield and percent yield from a balanced equation (from course outcome 1).
+  - Predict the pressure, volume, temperature or amount of a gas with the ideal gas law and Dalton's law
+    of partial pressures (from course outcome 2).
+  - Calculate heat transfer and reaction enthalpy changes with calorimetry and Hess's law, and tell exothermic
+    from endothermic processes (from course outcome 3).
+  - Separate a real equilibrium shift from a change in reaction rate, by judging a student's claim about
+    catalysts (from course outcome 4).
+expectations:
+  student_time_minutes: 50
+  item_count: 5
+  item_types:
+  - multi-part calculation
+  - graph reading
+  - short written explanation
+  - conceptual reasoning about a claim
+balance:
+  interpretation: moderate
+  computation: heavy
+  visual_reasoning: light
+  explanation: moderate
+  transfer: light
+allowed_resources:
+- Non-programmable scientific calculator
+- The formula table printed on the problem set
+response:
+  medium: on_paper
+  response_space_policy: declared_only
+  location: separate_paper
+  location_resolution: standing_default
+  response_space_resolution: standing_default
+visual_stimuli:
+- stimulus_id: vs-1
+  display_kind: line_chart
+  role: interpretation_target
+  source_relationship: fresh_course_grammar
+  description: Temperature against time for a coffee-cup calorimeter, read every half minute. It holds
+    at 22.0 degrees Celsius until the solutions are mixed at 2 minutes, climbs to 27.7, then falls slowly;
+    a dashed cooling line extended back to the mixing time meets it at 28.0.
+  format: svg
+  sha256: 18e700da92493dd18a927c6091d9a389fb9addd4439ea806e3759b77314d49c4
+  print_constraints:
+    width_fraction: 0.8
+    grayscale: designed_for_grayscale
+  placement:
+    item: item-3
+adjustments: []
+target_root: D:/gcs-exemplars-private/general-chemistry/cumulative-midterm
+ceiling:
+  draft_only: true
+  no_publication: true
+  no_lms: true
+  no_release: true
+  no_answer_material: true
+unresolved_assumptions:
+- The syllabus lists three midterms but gives them no dates and no coverage; this set is titled only as
+  a cumulative midterm and is not numbered as one of the three.
+- The catalyst question draws on Unit 4 (Weeks 11 to 14), where an equilibrium shift is separated from
+  reaction speed, so the set assumes it is given after that material; the syllabus gives no midterm date
+  and this plan sets none.
+- Unit 4 enters only through the catalyst question; no equilibrium constant, reaction quotient or equilibrium
+  concentration is calculated.
+- Each question prints the molar masses and other data it needs; the formula table carries the core relations
+  and constants (the gas constant, the specific heat of water), and no periodic table is printed.
+- 'The questions run in course order: stoichiometry, gases, calorimetry with its graph (question 3), Hess''s
+  law with the heat from a given mass, then the catalyst claim.'
+- The calorimetry graph is drawn fresh for this set because the course teaches calorimetry through such
+  curves; the instructor's request named no figure.
+unresolved_blockers: []
+visual_contract:
+  version: 0.2.0
+  contract_record: decisions/assessment_production/assessment_visual_stimulus_contract_v02_proposal.yml
+  contract_sha256: 2c39d5b2517417de6c46406a0c96820f65a276e66a515f581fd22e03c2b41a45
+  activation_record: decisions/assessment_production/assessment_visual_stimulus_contract_v02_activation.2026-08-19.yml
+  activation_sha256: ad0e9e3981dfbb4be0eea7e0dd63a016c768f1bb17b9537875bc5aa38e8c2d36
+document_structure:
+  profile: template_profile:assessment_document_anatomy_problem_set_v7
+  version: 0.7.0
+  resolution: standing_default
+  record_sha256: aca50b3b847520dac559846994ecfa9052ec825761721d39e4e789e062c6cb2f
+pdf_appearance:
+  profile: template_profile:assessment_pdf_style_course_handout_standard_tagged_v3
+  version: 0.3.0
+  resolution: standing_default
+  record_sha256: 7499f678791372442f9e86be5aa638ea2a7641cec4a7aeac2be64e0c8e3466ed
+structure_description: 'a homework-style problem set: a Name and Date line, one short instructions paragraph,
+  and numbered questions with lettered parts, set close together for work on separate paper; a stem stays
+  with its table or figure, and each part stays whole. Its wording is measured: a setup over 120 words,
+  a part over 70 words, or a part with more than 4 tasks is refused, and the other limits only warn'
+appearance_description: 'a restrained black-and-white course handout: twelve-point Times type on US Letter
+  paper with one-inch margins, a centered three-line title naming the course, assessment, and term, a
+  clean Name and Date line where used, a short bold Instructions heading, plainly numbered questions,
+  well-spaced tables and mathematics, a centered page number, and document structure for reading software'
+spacing_description: compact spacing between questions, so the whole set reads as few pages rather than
+  a stack of blank working areas, at the cost of a gap at the foot of a page wherever a question's stem
+  and display moved to the next one
+resolution:
+  standing_defaults_source: decisions/assessment_production/assessment_draft_default_epoch.2026-12-09.yml
+  decision_record_sha256: 1bce037a492ed1ae3a048d8e277ae2087d686eb682dfb6d43c719070485168ea
+  family_pairing: standing_default
+  appearance_selection: standing_default
+  note: standing defaults are versioned; this plan re-measures the exact epoch record it resolved from,
+    so repointing the selector can never invalidate this approval

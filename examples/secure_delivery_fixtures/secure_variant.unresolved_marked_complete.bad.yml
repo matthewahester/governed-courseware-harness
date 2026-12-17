@@ -1,0 +1,12 @@
+# SYNTHETIC bad fixture — INERT. An unresolved security decision remains open while the status is marked
+# complete. Expected: BLOCK (unresolved security decisions are HELD, never silently completed).
+schema_type: secure_variant_case
+bad_for: [secure_variant_boundary]
+expect_error_contains: "unresolved security decision"
+operation_grant: {operation: secure_variant_preparation, granted_by: "human (instructor)", authorization: produce_private}
+surface: private
+paths: ["_state/assessment/secure/variant_plan.yml"]
+security_status:
+  status: complete
+  unresolved_decisions: ["the v2 item i4 difficulty-parity decision is still open"]
+  marked_complete: true

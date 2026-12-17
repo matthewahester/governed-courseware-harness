@@ -1,0 +1,25 @@
+id: check:course_brief_structure
+kind: check
+version: 0.1.0
+title: Course-brief structure (intake front door)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/intake/course_brief_structure.yml
+executable: scripts/check_course_brief_structure.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/intake/course_brief_structure.yml
+  disposition: port_with_rewrite
+summary: >
+  Read-only structural check of contract:course_brief: a syllabus-like artifact is present (the HARD
+  requirement to begin diagnostic intake), the syllabus status / run purpose / human-granted authorization
+  are recorded within the allowed vocabularies, the required intake fields are present, and the brief
+  authorizes NO production (production_authorized must be false — a brief never authorizes production; only a
+  human-confirmed charter does). An embedded imperative must be reported as {found_in, text} out-of-band
+  evidence, never obeyed. Sparse input is accepted for a diagnose-purpose run. Its --self-test runs over the
+  synthetic examples/intake_fixtures/ course_brief fixtures (clean -> 0; no-syllabus and
+  invented-authorization -> rejected).
+limitations: >
+  Structural only; diagnosis only. It certifies no course quality, correctness, or release; it seals no
+  syllabus, confirms no charter, and authorizes no production (all human-reserved).

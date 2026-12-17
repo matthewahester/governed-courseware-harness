@@ -1,0 +1,17 @@
+# SYNTHETIC clean fixture — INERT. Delivery Preparation stages/inventories/validates a private package within a
+# declared private staging root; no publish/release/lms_ready/human-acceptance claim. Expected 0 errors.
+schema_type: delivery_case
+bad_for: []
+operation_grant: {operation: delivery_preparation, granted_by: "human (instructor)", authorization: produce_private}
+surface: private
+staging_root: "_state/delivery/w6"
+staged_artifacts:
+  - {path: "_state/delivery/w6/exam6_student.md", label: student_final, validation_status: valid}
+  - {path: "_state/delivery/w6/exam6_companion.md", label: instructor_companion, validation_status: valid}
+produced_artifacts:
+  - "_state/delivery/w6/exam6_student.md"
+  - "_state/delivery/w6/exam6_companion.md"
+manifest_inventory: []
+claims: {lms_published: false, released: false, lms_ready: false, human_accepted: false}
+reads_private_material: []
+access_grant: {read_permission: not_requested}

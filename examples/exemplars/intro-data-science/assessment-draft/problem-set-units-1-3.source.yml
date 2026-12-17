@@ -1,0 +1,129 @@
+# SYNTHETIC Assessment Draft source for the synthetic exemplar SYN-DATA-2100 (Introductory Data Science), bound to
+# the plan named below (problem-set structure v0.7, tagged appearance v3). Written by Claude Code (Opus 5.5) on
+# 2026-12-12. Four key-free questions over Units 1 to 3: no answers, solutions, keys, rubrics, scores or point values
+# anywhere. Every person, business and number is hypothetical. Question 3 carries a formula table, and the dollar
+# amounts are written as ordinary text. Work is done on separate paper, so no question carries a response space.
+schema_type: assessment_draft_source
+source_id: ads-syn-data-2100-units-1-3-problem-set
+plan_ref: problem-set-units-1-3.resolved.5efff0c8c974.yml
+plan_digest: 5efff0c8c9742812b90d8aa6263f471ad57bfce6b30c24d06e32d4c45d550e11
+document:
+  document_language: en-US
+  directions:
+  - Show the reasoning behind each number, and give units with every quantity. All people, businesses and data are
+    hypothetical.
+  sections:
+  - items:
+    - id: item-1
+      intro:
+      - kind: text
+        text: 'A hypothetical cafe owner records what nine customers spend on one morning, in dollars: $4, $5, $6, $7,
+          $8, $9, $11, $15 and $28.'
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          text: Compute the mean and the median amount spent.
+      - id: part-2
+        blocks:
+        - kind: text
+          text: The owner wants one number for a typical purchase. Which of the two would you report, and why? Refer
+            to the shape of the data.
+      - id: part-3
+        blocks:
+        - kind: text
+          text: The $28 purchase turns out to be a catering order. Remove it and recompute both summaries. Which one
+            changed more, and what does that show about it?
+    - id: item-2
+      intro:
+      - kind: text
+        text: At a hypothetical software company, a least-squares line was fitted to the annual salaries and years of
+          experience of 50 employees, whose experience ranges from 0 to 15 years. The line has an intercept of
+          $42,500 and a slope of $1,800 per year of experience.
+      - kind: text
+        runs:
+        - text: 'The fitted line is '
+        - math: yhat = 42500 + 1800 x
+        - text: ', where '
+        - math: x
+        - text: ' is years of experience and '
+        - math: yhat
+        - text: ' is the predicted annual salary in dollars.'
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          text: Interpret the slope in the context of the company, with units.
+      - id: part-2
+        blocks:
+        - kind: text
+          text: Interpret the intercept, and explain whether it describes a real group of employees at this company.
+      - id: part-3
+        blocks:
+        - kind: text
+          text: An employee with 6 years of experience earns $55,000. Find her predicted salary and her residual,
+            and interpret the sign of the residual.
+      - id: part-4
+        blocks:
+        - kind: text
+          text: Explain why the line should not be used to predict the salary of an employee with 40 years of
+            experience.
+    - id: item-3
+      intro:
+      - kind: text
+        text: A city bike-share program surveys a random sample of 400 of its riders. Of them, 92 say they would buy a
+          $15 monthly pass. The formulas for an interval estimate of a proportion are given here.
+      - kind: formulas
+        caption: Formulas for estimating a population proportion
+        rows:
+        - name: Sample proportion
+          notation: phat = frac(x, n)
+        - name: Standard error of the sample proportion
+          notation: SE = sqrt(frac(phat (1 - phat), n))
+        - name: Confidence interval
+          notation: phat pm z^* SE
+        - name: Critical value, 90 percent confidence
+          notation: z^* = 1.645
+        - name: Critical value, 95 percent confidence
+          notation: z^* = 1.960
+        - name: Critical value, 99 percent confidence
+          notation: z^* = 2.576
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          runs:
+          - text: 'Compute the sample proportion '
+          - math: phat
+          - text: ' and its standard error.'
+      - id: part-2
+        blocks:
+        - kind: text
+          text: Construct a 95 percent confidence interval for the proportion of all the program's riders who would
+            buy the pass.
+      - id: part-3
+        blocks:
+        - kind: text
+          text: Without computing it, say whether a 99 percent interval from the same sample would be wider or
+            narrower, and explain why.
+    - id: item-4
+      intro:
+      - kind: text
+        text: A classmate reads the bike-share interval and writes, “There is a 95 percent chance that the true
+          proportion of riders who would buy the pass is inside our interval.”
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          text: Explain what the 95 percent describes, and why the classmate's sentence is not the right way to say
+            it.
+      - id: part-2
+        blocks:
+        - kind: text
+          text: Suppose the program had surveyed 1,600 riders and found the same sample proportion. How would the
+            width of the 95 percent interval change? Explain without building the new interval.
+      - id: part-3
+        blocks:
+        - kind: text
+          text: A city council member wants to use the interval to describe all adults in the city, not only riders.
+            Explain why the interval does not support that use.

@@ -1,0 +1,127 @@
+# curriculum-agent-v3 — RECORDED owner decision: Course Draft default epoch, 2026-12-12.
+#
+# WHAT THIS IS. One IMMUTABLE epoch of the Course Draft standing defaults. It moves the standing site
+# presentation to the NEUTRAL v1.0 successor of the quiet inline-mathematics shell, which changes
+# presentation wording only. It does NOT edit, retract, or reinterpret
+# decisions/authoring/course_draft_default_epoch.2026-09-10.yml, which remains the authority for every
+# plan that resolved from it, nor any epoch before that.
+#
+# WHY EPOCHS EXIST. A resolved Course Draft plan binds the decision record it resolved from by SHA-256,
+# and the kernel re-measures that exact record at production, revision, rendering, recovery, and
+# successor replacement. Editing a decision record in place therefore invalidates every approval that
+# ever resolved from it. Standing defaults are consequently VERSIONED, never mutated: a change of default
+# adds a new epoch record and repoints the small selector, and every previously approved plan keeps
+# re-measuring against the epoch it actually used.
+#
+# IMMUTABILITY. Once recorded, this file's bytes do not change. A later change of the standing defaults
+# adds a NEW epoch record beside it. Editing this record in place would invalidate every approval that
+# resolved from it, and the resolver's digest binding is what makes that impossible to do quietly.
+#
+# decision_source holds Matt Hester's decision text exactly as he gave it on 2026-12-12, as a literal
+# block scalar so that YAML preserves every character of it.
+#
+# It is NOT an authoring_profile_ratification_package (that checker ignores this schema_type by design),
+# it activates no blocking anatomy posture, and it grants no write, production, correctness,
+# accessibility, rights, or release authority of any kind. A Course Draft still runs only under a
+# per-plan human approval.
+schema_type: course_draft_owner_decision
+decision_id: course_draft_default_epoch_2026_12_12
+decision_maker: Matt Hester
+decision_source: |-
+  I select `site_layout_course_family_sections_quiet_math_standing_v2` 0.8.0 as the standing Course Draft site presentation from this epoch on, with the instructional baseline and base case unchanged from the 2026-09-10 epoch. I also accept the neutral successors `site_layout_course_family_offering_v2` 0.8.0, `site_layout_course_family_reference_v2` 0.8.0, `site_layout_course_family_instructional_labs_offering_v2` 0.3.0 and `site_layout_course_family_instructional_labs_reference_v2` 0.3.0, the stylesheet `course_family_sections_quiet_math_v2.css`, and the starting configurations P1 to P5 0.3.0 and the three reference configurations 0.2.0 that name them. They carry the family label "Governed Courseware live course-site family" and the meeting pointer "Your section's meeting days and times are in its syllabus and in your course's learning management system." Every earlier profile, configuration, stylesheet and epoch stays byte-unchanged, and plans already resolved under them keep them. This decision changes presentation wording only and grants no authority to publish, deploy or write to any LMS.
+decided_on: "2026-12-12"
+recorded_by: Claude Code, implementer of CURR-HARNESS-V1-AUDIT-FIX-001
+status: recorded
+
+# The epoch this one succeeds. The predecessor is NOT edited and stays the resolution authority for
+# every plan that recorded it.
+succeeds_epoch:
+  decision_id: course_draft_default_epoch_2026_09_10
+  record: decisions/authoring/course_draft_default_epoch.2026-09-10.yml
+  sha256: fe0b5fc0a50ffb8694ccfee7b06ee8bd2c79d46b830310ff3006e8ec88d94baa
+
+decision: >
+  The standing site presentation for NEW Course Draft plans becomes the neutral v1.0 successor of the
+  quiet inline-mathematics shell, template_profile:site_layout_course_family_sections_quiet_math_standing_v2
+  @ 0.8.0. What changes is presentation wording only: the family label, which the pre-approval summary
+  shows, reads "Governed Courseware live course-site family", and the pinned stylesheet is
+  course_family_sections_quiet_math_v2.css, whose rules are the earlier stylesheet's byte for byte under a
+  neutral header comment. Navigation shape, palette, typography, the conditional-family rule, the shell
+  pages, and the emitted project config do not change. The neutral successors of the offering,
+  course-reference, and instructional-labs presentations, two of which carry the meeting pointer "Your
+  section's meeting days and times are in its syllabus and in your course's learning management system.",
+  and the starting configurations that name them are accepted by the same decision; none of them is a
+  standing default, and a plan reaches one only by explicit override, normally through a starting
+  configuration chosen per course. The standing instructional baseline and the base case are unchanged
+  from the 2026-09-10 epoch. Course-specific identity remains explicitly selected per plan and is NEVER a
+  standing default. Every earlier profile, configuration, stylesheet, and epoch stays byte-unchanged, and
+  plans already resolved under them keep them: moving the standing default affects plans resolved from
+  this epoch onward and MUST NOT invalidate any existing approval. A draft already produced under an
+  earlier epoch reaches this presentation only through a fresh approval on a new target, because
+  same-target material succession is not implemented.
+
+# --- the standing defaults the kernel may resolve automatically for plans on THIS epoch -------------------
+standing_defaults:
+  site_presentation:
+    profile: template_profile:site_layout_course_family_sections_quiet_math_standing_v2
+    version: "0.8.0"
+  instructional_baseline:
+    profile: control_profile:course_draft_baseline
+    version: "0.2.0"
+  base_case_conditions:
+    credit_hours: 3
+    delivery_pattern: standard_three_credit
+
+# --- the one scoped supersession (restated unchanged from the epoch this succeeds) ------------------------
+supersession:
+  supersedes: >
+    the "no default family / no default composition" posture (house_default_for_a_new_weekly_page =
+    C_no_default, ratified 2026-07-30; carried to the family level for AW-2 on 2026-08-04) — ONLY for the
+    normal Course Draft base case resolved by runbook:authoring:course_draft, and only for plans that
+    resolve from this epoch. When the syllabus facts support the base case, the standing site presentation
+    and standing instructional baseline above resolve without the user choosing profile ids, and the
+    resolution is shown in the plan the human approves.
+  does_not_generalize_to: >
+    unrelated Authoring, Assessment Production, Polish, release, or private-content paths. AW-0, AW-1,
+    AW-2, the Run Plan, the preflight menus, and every other selection surface keep the ratified
+    C_no_default posture unchanged. Nothing here installs a default anywhere outside the Course Draft
+    kernel's own plan resolution; it does not install COURSE IDENTITY as a default anywhere at all; and
+    neither the ratified decision record nor any predecessor epoch is edited.
+
+# --- what stays human-reserved ----------------------------------------------------------------------------
+human_reserved:
+  - approving each Course Draft plan (one plan, one approval)
+  - publication, deployment, LMS writes, and release
+  - correctness acceptance, accessibility sign-off, and rights determinations
+  - evaluating any produced draft; nothing produced under this decision is release-ready
+  - opening a new default epoch, or repointing the current-default selector at one
+  - rights in any course artwork a presentation identity names
+  - re-producing any existing draft under this presentation (a fresh approval on a new target)
+
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+  profile_activation: false
+
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Matt Hester's explicit Phase 2 approval of 2026-12-12, recorded verbatim in decision_source, under
+    mission CURR-HARNESS-V1-AUDIT-FIX-001, decision D1 (a new neutral standing site-layout revision for
+    v1.0). Recorded as an additive successor epoch, following the procedure docs/production-profiles.md
+    section 7 states: add a record beside the one it succeeds, decide the default separately, record a new
+    immutable epoch that names its predecessor by path and digest, repoint the selector, and pin the new
+    records' line endings before first use.
+
+limitations: >
+  A recorded decision, not an authorization. Consuming it lets the Course Draft plan resolver fill two
+  standing selections for plans resolved from this epoch; every plan still requires its own human
+  approval, and every authority listed under human_reserved stays where it is. It certifies no pedagogy,
+  no correctness, no accessibility conformance, no source rights, and no readiness. It makes no claim
+  about any draft produced under an earlier epoch, which keeps the presentation it was approved with, and
+  it grants no authority to publish, deploy, or write to any LMS.

@@ -1,0 +1,250 @@
+# v3-native course-program Assessment Production workflow. Additive beside the single-document
+# Assessment Draft workflow, the AP private-drafts core, and the synthetic-only review renderer:
+# those executors and their fixtures are unchanged. RATIFIED STATUS: Matt Hester ratified this
+# workflow in-session on 2026-08-18 (decisions/assessment_production/assessment_program_kernel_v01.yml),
+# so it IS the normal whole-course assessment workflow. That ratification settles what the path is;
+# it does NOT authorize integration and does NOT authorize a real-course run; the first real-course
+# run (MATH 21003 Fall 2026) was separately authorized and approved in-session and produced on
+# 2026-08-18. The operator interface offers this whole-course path FIRST, the
+# single-document draft-* path second as the one-assessment path, and the two earlier
+# specialized paths last. That ordering is presentation only: there is NO autonomous
+# natural-language intent router anywhere in v3, nothing reaches this workflow
+# automatically, and an operator selects the explicit program-plan / program-approve /
+# program-produce commands deliberately.
+id: runbook:assessment_production:assessment_program
+kind: runbook
+version: 0.2.0
+title: Assessment Program (one syllabus, one approval, every approved private draft)
+owner: assessment_production
+runnable: true
+lifecycle: active
+execution_classification: autonomous_executor
+executor_script: scripts/assessment_production_cli.py  # program-plan / program-approve / program-produce
+run_attributes:
+  purpose: assess
+  lane: assessment_production
+  authorization: produce_private
+  target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-PROGRAM-PRODUCTION-V01-001 (authorized by Matt Hester, 2026-08-16):
+    the missing full-course Assessment Production workflow — determine the complete assessment
+    program from the actual course syllabus, align every assessment with the live course content,
+    obtain one human approval for the complete plan, and privately produce every approved
+    student-facing draft through the existing hardened renderer and the currently selected
+    presentation profiles.
+summary: >
+  An official syllabus and public course sources become a governed, digest-bound course
+  assessment program: the syllabus is byte-bound and deterministically read (its extracted text
+  itself digest-bound), every declared family fact is verified by verbatim quote against that
+  reading, the declared calendar is quote-evidenced at its boundaries and arithmetically derived
+  inside them, the requirements expand into an explicit artifact inventory (produce, hold with a
+  reason, or defer with a reason — nothing silently dropped), each produced artifact's child plan
+  is resolved through the established single-document path and bound by digest, and the
+  instructor reads ONE plain-language summary that enumerates every planned artifact in full and
+  answers ONE question ("Approve this Assessment program plan and create the private draft
+  assessments?"). After the human answers, per-document child approvals are recorded as
+  PROJECTIONS of that one decision — carrying the program question the human actually answered
+  and a closed provenance block, authorizing nothing not already fixed by digest at the decision
+  moment — and every child is produced through the established child path into one private package
+  whose manifest reconciles planned == produced + held + deferred exactly.
+source_role_separation: >
+  Assessment authority is the byte-bound official syllabus alone; the public site syllabus is
+  never assessment authority. Public sources carry alignment roles only, and the plan grammar has
+  no field by which a public source can declare a family, weight, cadence, or date. Presentation
+  profiles are digest-pinned per child and control document structure and page appearance only;
+  their closed grammars carry no vocabulary for assessment types, cadence, dates, coverage, or
+  grading.
+standing_tagged_appearance_default: >
+  The 2026-11-02 owner-decision epoch selects tagged v0.3 for newly resolved children that declare
+  no pdf_appearance (tagged-v2 from 2026-09-07), and the problem-set structure v0.6 for homework
+  children that declare no document_structure. Explicit per-artifact overrides remain visible.
+  Under tagged v0.3 a child with a table past the margin or any overfull line refuses; under v0.6
+  a homework child over its wording caps refuses. Existing program and child
+  plans keep their recorded epoch and pins; no approved program is upgraded. program-produce
+  requires --tex-toolchain-root for semantic children, with every profile-bound digest matching.
+  Their sources must declare document_language and informative-figure alternatives. No untagged
+  fallback is added. The family pairings, visual contract, and decorative-figure restriction
+  are unchanged; tagging evidence establishes no accessibility conformance or delivery authority.
+standing_visual_default_v02: >
+  Since the 2026-08-20 standing-default epoch, the ratified visual-stimulus contract v0.2 is the
+  SOLE STANDING visual arrangement for every newly resolved program. A program that declares no
+  visual arrangement inherits the standing pair — the technical contract record and the owner's
+  2026-08-19 activation record, each bound by exact path and SHA-256 — before final validation
+  and identity calculation, every derived child receives the pair verbatim, and the one program
+  summary discloses the arrangement plus every planned figure and every waiver in plain
+  language. A new program cannot opt out: a null declaration, an empty mapping, or a replaced
+  pair refuses plainly, while an explicit declaration identical to the standing pair resolves to
+  the same program. A newly resolved program also RECORDS the exact standing epoch it measured
+  and threads that epoch into every child resolution, so the program and its children always
+  measure one epoch and repointing the current-default selector can never invalidate an approved
+  program. The produced 2026-08-18 program keeps its recorded resolution shape: its epoch is
+  recovered from its own bound children, corroborated against the closed pre-visual list, and it
+  keeps re-measuring byte-for-byte; nothing about it is revised, rerendered, or reapproved by
+  this arrangement.
+one_meaningful_authorization: >
+  program-approve RECORDS an affirmative decision a named human already made; it never decides,
+  infers, defaults, or auto-confirms. The one approval covers binding every child plan by digest,
+  recording the derived child approvals, composing and compiling every approved child draft,
+  repairing production defects, the standing child lifecycle every derived approval necessarily
+  carries (same-plan revision, same-plan rerender, exact reconstruction of a lost child draft),
+  and the program's own reconciliation, receipt, and report. It does NOT cover program-level
+  revision or rerender: a material program change, or producing a held or deferred item later, is
+  a NEW plan and a fresh approval; a rerun after full success is idempotent recognition, never a
+  new authority. Revoking the program approval halts further projection and production; recorded
+  child approvals keep their own standing and are revoked individually.
+retained_doctrine: >
+  The retained course-level Assessment Production doctrine is reconciled, never duplicated or
+  skipped. The plan carries one closed block of human declarations — ecology mode and floors,
+  a depth role per declared family, exam-support relationships, substantive waivers, coverage
+  intentions with explicit orphans, and the validity disposition — and it is part of what the
+  approval binds. Assessment ecology and deep-practice intensity are judged at PLAN TIME, after
+  the occurrence universe is derived and before any child file is written, and again on
+  remeasurement so an approved plan cannot later resolve differently. Coverage binding and
+  package accounting are judged at PACKAGE TIME over the members actually produced, while the
+  incompleteness marker still stands and before any program record is promoted. Every retained
+  ERROR refuses; warnings are carried and shown, never upgraded, hidden, or called clean.
+  Assessment validity is DELIBERATELY NOT PERFORMED here — it needs a reviewer's reading of a
+  rendered assessment, which this path does not hold — and that labelled absence appears in the
+  approval summary, the package evidence, the receipt, and the run report. It is never recorded
+  as a pass.
+completion_gate: >
+  Completion is DECLARED ATOMICALLY, and the claim is stated exactly: this is a completion
+  declaration, NOT whole-tree filesystem atomicity, and a failed run may leave real, individually
+  governed child draft trees standing privately in their approved locations. What is guaranteed
+  is that no partial program can validate, be recognized, or be reported as complete. An owned
+  incompleteness marker binding the plan digest, approval id, target, and records-staging
+  location is written before the first child act; a marker that cannot be created produces no
+  child; a matching marker resumes deterministically; a foreign, malformed, drifted, link-backed,
+  or uncorroborated marker refuses without touching the target; and target content carrying
+  neither a corroborated marker nor a corroborated completed package is never adopted. The
+  program records are assembled in an owned staging subtree and promoted by one atomic rename
+  only after every child exists, the inventory reconciles, and the whole package validates. The
+  marker is removed LAST. Until it is gone, every surface says the same thing: an incomplete
+  private program, safe to resume — never created, complete, published, or released.
+child_production_recovery: >
+  A failed child ends the attempt honestly: the failure is named in the hash-chained program
+  attempt history, completed children stand, and NO manifest is written. The next run resumes —
+  the program approval and its bound summary are re-read fresh before every child act, completed
+  children are recognized idempotently by the established child path, and only the remainder is
+  produced.
+  An interrupted run is settled from the disk state alone before any new attempt: produced when
+  the complete reconciled program state exists, failed otherwise. The program manifest and
+  receipt land only when every planned production is accounted for.
+entry_conditions:
+  - a resolved program plan whose syllabus is byte-bound with a digest-bound deterministic
+    extraction, every declared family fact quote-verified, and no unresolved blocker
+  - every byte-bound public alignment source present under the session input root, link-free,
+    and matching the digest the plan bound
+  - a digest-scoped plain-language program summary enumerating every planned artifact in full
+    and ending in exactly the one approval question
+  - a recorded named-human program approval binding that plan digest, summary, and target
+  - one authored key-free child content record per produced artifact, bound to its child plan
+    digest and validating against the pinned document structure
+  - an explicit private target root with no publication, course-tree, or LMS marker in its
+    lineage
+required_inputs:
+  - contract:assessment_program_plan
+  - contract:assessment_program_approval
+  - contract:assessment_draft_plan
+  - contract:assessment_draft_approval
+  - contract:assessment_draft_source
+required_template_profiles:
+  - template_kind: assessment_document_anatomy
+    surface: private
+  - template_kind: assessment_pdf_style
+    surface: private
+governed_by:
+  - control:boundary_public_private_lms
+  - control:source_authority_classification
+  - control:release_human_authority
+  - policy:narrative_charter_wins
+produces:
+  - contract:assessment_program_plan
+  - contract:assessment_program_approval
+  - contract:assessment_program_package
+  - contract:assessment_draft_runtime_records
+  - contract:assessment_program_guide_planning_export   # CANDIDATE (2026-09-12): the optional
+                                                        # program-guide-planning-export command
+checks:
+  - check:assessment_program_plan_structure
+  - check:assessment_program_approval_structure
+  - check:assessment_program_package
+  - check:assessment_draft_package
+  - check:assessment_program_guide_planning_export
+steps:
+  - id: assessment_program.plan
+    description: Byte-bind and deterministically read the official syllabus, verify every declared assessment fact by verbatim quote, expand the declared families against the quote-evidenced calendar into the explicit artifact inventory, resolve one child plan per produced artifact through the established single-document path, and emit the digest-scoped resolved program plan, the plain-language summary, and the unfilled approval template.
+    checks: [check:assessment_program_plan_structure]
+    stop_conditions:
+      - the syllabus bytes, the extraction digest, or any evidence quote fails verification
+      - a declared weight set that does not sum to one hundred, or a calendar that cannot be
+        derived from its quote-evidenced boundaries
+      - a declared family that silently expands into no artifacts
+      - the summary would name a record id, digest, command, or machinery term (it refuses
+        itself), or would condense any planned artifact behind a count
+  - id: assessment_program.approve
+    description: Record the named human's affirmative answer to the one program approval question; anything else records nothing.
+    checks: [check:assessment_program_approval_structure]
+    stop_conditions:
+      - any response other than the exact affirmative
+      - an approver name failing the human-authorship gate
+  - id: assessment_program.produce
+    description: Under the program approval lock, re-measure the complete approved world, derive or verify each child approval as a projection of the one program approval, produce every child through the established child path in plan order, and write the reconciled manifest, receipt, and run report; settle interruptions from disk alone and recognize a completed matching run idempotently.
+    checks: [check:assessment_program_package, check:assessment_draft_package]
+    stop_conditions:
+      - MATERIAL DRIFT between the program plan, the approval, the syllabus, the sources, any
+        bound child plan, or the profile records
+      - a revoked program approval (recorded child approvals keep their own standing)
+      - a child production refusal (the attempt ends honestly; completed children stand; no
+        manifest is written)
+      - a manifest that does not reconcile planned == produced + held + deferred exactly
+  - id: assessment_program.guide_planning_export
+    description: ACTIVE for the ordinary Weekly Instructor Guide and Instructor Guide Program planning paths since Matt Hester's owner activation of 2026-09-23 (the producer contract's lifecycle plus the integration_seam_activation record decisions/assessment_production/assessment_program_guide_planning_export_activation.2026-09-23.yml; the step itself dates from mission CURR-ASSESSMENT-GUIDE-METADATA-V01-001, 2026-09-12, corrected at V01-002, integrated 2026-09-13). Wherever that activation does not corroborate, this step refuses INACTIVE SEAM before it reads anything; the in-process synthetic evaluation path — which admits a program only when its bound syllabus status is the one program-plan refuses — is unaffected; and activation approves no plan and authorizes no real-course run by itself. On an operator's explicit command, and only for a resolved program plan under a recorded approval, write the small planning note one teaching week of a Weekly Instructor Guide may read — opaque identity, public label, family, meeting placement resolved from the occurrence date against the guide's canonical calendar, the family's DECLARED setting (in class, outside class, or undeclared), and PLANNED duration — with the provenance a verifier needs; read exactly the resolved plan, its approval, the bound summary, and the calendar, and nothing else; or verify a standing note by byte-exact re-derivation of its raw bytes.
+    checks: [check:assessment_program_guide_planning_export]
+    stop_conditions:
+      - the seam is not activated by a recorded owner decision (INACTIVE SEAM, before any read)
+      - a synthetic-evaluation call over a program whose bound syllabus status is official
+        (SYNTHETIC EVALUATION REFUSED, after the plan read alone), or an ordinary call over a
+        syllabus_like world
+      - no approval recorded against the plan's exact digest, a revoked approval, or a plan
+        that does not carry its own digest scope in its name
+      - a calendar naming another course or term
+      - an in-class or undeclared sitting on a date the calendar declares no class, or an
+        in-class sitting on a day with no class meeting (CALENDAR CONFLICT)
+      - an artifact whose title fails the shared screens, or that declares no planned duration
+      - a standing note whose raw bytes do not equal what its sources yield today, including a
+        line-ending conversion or a non-UTF-8 byte (EXPORT DRIFT)
+stop_conditions:
+  - any request for an existing private bank, key, rubric, prior assessment, or other private
+    material (the separately authorized path is not implemented here)
+  - any target on a public, course, publication, or LMS surface
+  - any attempt to source a family, weight, cadence, or date from anywhere but the byte-bound
+    official syllabus
+human_reserved:
+  - approving each Assessment program plan, and every material change to one
+  - producing any held or deferred item (a new plan and a fresh approval)
+  - reviewing every produced draft's content and visual quality
+  - authorizing each real-course Assessment Program run (the first, MATH 21003 Fall 2026, was
+    separately approved in-session and produced 2026-08-18; every later run is its own decision)
+  - integrating this work
+  - keys, solutions, scoring, verification, secure variants, student-final promotion, delivery,
+    LMS writes, publication, and release (outside this path entirely)
+  - correctness acceptance, accessibility sign-off, and rights determinations
+deferred_verticals:
+  - answer-key, scoring, and secure-variant production (separately authorized, not designed here)
+  - private-material-derived assessment authoring (separately authorized, not designed here)
+  - program-level revision and same-target succession (a materially changed program takes a new
+    plan, a fresh approval, and a new target)
+forbidden_actions:
+  - deciding, inferring, defaulting, or auto-confirming an approval — including any child
+    approval not fixed by digest inside the approved program plan
+  - reading private assessment material of any kind
+  - deriving assessment families, cadence, dates, weights, coverage, or grading structure from a
+    presentation profile or a public site
+  - installing TeX packages or changing global engine/font configuration
+  - writing outside the approved target root, the session input root's digest-scoped artifacts,
+    and the harness repository's own private attempt histories

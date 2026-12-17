@@ -1,0 +1,25 @@
+id: check:derived_model_charter_consistency
+kind: check
+version: 0.1.0
+title: Derived-model / charter consistency (narrative wins)
+check_type: reconciliation
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/intake/derived_model_charter_consistency.yml
+executable: scripts/check_derived_model_charter_consistency.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/intake/derived_model_charter_consistency.yml
+  disposition: port_with_rewrite
+summary: >
+  Read-only reconciliation of contract:derived_course_model + contract:production_strategy against
+  contract:course_charter. NARRATIVE WINS: a charter <-> derived contradiction is the DERIVED artifact's
+  error, resolved by recompile_derived_model, never by editing the charter. It also checks coherence (the
+  derived model declares itself subordinate; grading weights sum to 100 when complete; every outcome maps to
+  >=1 assessment family; the public/private/lms boundary is explicit), keeps production blocked while a
+  blocking open decision remains, and requires low/unknown-confidence strategy to raise open_questions rather
+  than a guessed label. It enforces DIRECTION, not truth. Its --self-test runs over the synthetic
+  examples/intake_fixtures/ (clean -> 0; the edit_charter contradiction -> rejected).
+limitations: >
+  Reconciliation only; it proves the derived artifacts agree with the narrative, not that either is correct,
+  pedagogically sound, or releasable. Charter confirmation is human-reserved.

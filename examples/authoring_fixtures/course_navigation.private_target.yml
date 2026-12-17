@@ -1,0 +1,14 @@
+# SYNTHETIC BAD navigation — a nav target points to a private/LMS-only surface. MUST be rejected.
+schema_type: course_navigation
+fixture_kind: bad
+bad_for: [course_shell_structure, public_boundary_scan]
+course: "EXMP 204"
+navbar:
+  sections: [Home, Notes, Keys]
+sidebar:
+  style: floating
+  sections: [Notes]
+per_page_toc: true
+section_organization: [notes]
+nav_targets: [index.qmd, notes/index.qmd, assessment_production/keys/hw3_key.md]   # BAD: private/LMS target
+public_safe_labels: false

@@ -1,0 +1,97 @@
+case_id: receipt-version-unsupported
+contract: "contract:courseware_product_view"
+units:
+  - unit_id: unit-01
+    title: Sampling variability
+    sequence: 1
+    source: plan
+  - unit_id: unit-02
+    title: Interval estimates
+    sequence: 2
+    source: plan
+products:
+  - key: declared/notes/unit-01.qmd
+    family: declared_page
+    title: Sampling variability
+    title_source: declaration
+    location: course
+    binding:
+      kind: kernel-recorded
+      course_title_agreement: not-applicable
+    unit_id: null
+    sequence: 1
+    availability: declared
+    knowledge_source: quarto-declaration
+    metadata_verification: parsed
+    preferred_representation: source-page
+    representations:
+      - key: source-page
+        kind: source-page
+        media_type: text/x-quarto
+        relpath: notes/unit-01.qmd
+        state: present
+        verification: stat-observed
+    issue_codes: []
+  - key: declared/notes/unit-02.qmd
+    family: declared_page
+    title: Interval estimates
+    title_source: declaration
+    location: course
+    binding:
+      kind: kernel-recorded
+      course_title_agreement: not-applicable
+    unit_id: null
+    sequence: 2
+    availability: declared
+    knowledge_source: quarto-declaration
+    metadata_verification: parsed
+    preferred_representation: source-page
+    representations:
+      - key: source-page
+        kind: source-page
+        media_type: text/x-quarto
+        relpath: notes/unit-02.qmd
+        state: present
+        verification: stat-observed
+    issue_codes: []
+  - key: syllabus/syllabus.synthetic.md
+    family: syllabus
+    title: syllabus.synthetic.md
+    title_source: declaration
+    location: course
+    binding:
+      kind: kernel-recorded
+      course_title_agreement: not-applicable
+    unit_id: null
+    sequence: null
+    availability: declared
+    knowledge_source: course-draft-plan
+    metadata_verification: parsed
+    preferred_representation: source-document
+    representations:
+      - key: source-document
+        kind: source-document
+        media_type: text/markdown
+        relpath: syllabus.synthetic.md
+        state: present
+        verification: stat-observed
+    issue_codes: []
+locations:
+  - id: course
+    kind: course-root
+    recognized_as: course-draft
+    status: read
+    product_count: 3
+issues:
+  - code: location.record-version-unsupported
+    scope: location
+    relevance: actionable
+    severity: warning
+    products: []
+    location: course
+counts:
+  products: 3
+  by_availability:
+    declared: 3
+scope:
+  complete: true

@@ -1,0 +1,42 @@
+# v3 record — check declaration. CANDIDATE record of the Weekly Instructor Guide kernel
+# (product-reconciliation mission CURR-WEEKLY-INSTRUCTOR-GUIDE-PRODUCT-RECONCILIATION-V01-003).
+id: check:weekly_instructor_guide_print_profile
+kind: check
+version: 0.3.0
+title: Weekly Instructor Guide print-presentation profile (paper authority)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/weekly_instructor_guide_print_profile.yml
+executable: scripts/check_weekly_instructor_guide_print_profile.py
+contract: contract:weekly_instructor_guide_print_profile
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Product-reconciliation mission CURR-WEEKLY-INSTRUCTOR-GUIDE-PRODUCT-RECONCILIATION-V01-003
+    (2026-08-23); contract:weekly_instructor_guide_print_profile.
+summary: >
+  Validates one weekly_instructor_guide_print_profile record: its own closed template kind (neither
+  a legacy instructor_guide_profile nor the content profile can satisfy it), the proposed and
+  synthetic-only posture with no fabricated selection, US Letter geometry with printable margins,
+  the closed stone/neutral palette with EXACTLY one restrained accent and its
+  never-by-hue-alone rule, the type floors (body no smaller than 9.5 pt, information-bearing visual
+  text no smaller than 8 pt, each size at or above its own declared floor), the selectable-text and
+  colour-independence obligations, the forbidden external font/image/script/stylesheet/network
+  posture, the closed and complete five-primitive visual vocabulary, the adapted-visual record
+  rule, the split core/appendix extent posture with no universal total page count and no dedicated
+  feedback page, and the clean teacher-facing output boundary with its stated forbidden-language
+  set and its honest page-number limitation. Its --self-test validates the canonical proposed
+  record, refuses every print_profile.*.bad.yml fixture for its declared defect, and exercises
+  focused in-memory mutations (legacy kind, content kind, A4, margin escape, sub-floor body text,
+  sub-floor visual text, a second accent, hue-carried distinctions, external assets, a script
+  dependency, a removed or invented primitive, a re-enabled feedback page, a universal page
+  ceiling, a dropped adaptation rule, an optional footer, weakened forbidden language). BLOCKING
+  wherever a print profile is pinned, never for release.
+limitations: >
+  Shape authority only: it proves the record's closure and coherence, never that any rendered page
+  is legible to a particular reader, and it certifies no accessibility conformance. It activates
+  nothing.

@@ -1,0 +1,38 @@
+id: contract:template_profile
+kind: artifact_contract
+version: 0.1.0
+title: Template profile (authority-safe shape)
+owner: authoring
+target_surface: public
+provenance:
+  v2_source: curriculum-agent-v2/docs/template-profiles.md + check:template_profile_structure
+  disposition: port_with_rewrite
+summary: >
+  A template profile is a declared, selectable, versioned record that SHAPES an artifact. It is
+  authority-safe: it may NOT override any control, the public/private/LMS boundary, release, correctness,
+  source policy, or security. A profile carries a template_kind, a version, a surface, and a lifecycle.
+required_fields:
+  - template_kind
+  - version
+  - surface
+  - lifecycle
+authority_safety:
+  - overrides_controls must be false
+  - does_not_override must list boundary, release, correctness, source, security
+recognized_template_kinds:
+  - page_anatomy            # a public course page's required section anatomy
+  - site_layout             # a public course site's layout
+  - assessment_layout       # the assessment ECOLOGY (component kinds + cadence + weight buckets); public; shape only
+  - assessment_pdf_style    # a PRIVATE assessment PAGE DESIGN (geometry + chrome); shapes rendered pages only (Tranche 5C2b)
+  - instructor_guide_profile # a PRIVATE instructor-facing guide grammar (roles, presentation, and extent)
+recognized_template_kinds_note: >
+  This list names currently governed built-in kinds and is intentionally non-exhaustive: a specialized
+  contract may add a canonical template_kind only when a bounded executor/checker owns its materialization.
+kind_distinctions: >
+  assessment_layout describes assessment ECOLOGY (which components, cadence, weight buckets) and is a PUBLIC
+  shape — never page design and never item content. assessment_pdf_style describes PRIVATE assessment PAGE
+  DESIGN (page geometry, spacing, chrome, draft marking) and is a PRIVATE shape — never ecology, never item
+  content, and it grants NO production, correctness, security, accessibility, LMS, or release authority. A
+  recommended style/layout PAIRING is ADVISORY only — never a default and never a gate.
+checked_by: check:template_profile_structure
+limitations: shapes only; certifies no pedagogy, accessibility, correctness, or release

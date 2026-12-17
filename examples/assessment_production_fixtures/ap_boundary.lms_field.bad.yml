@@ -1,0 +1,12 @@
+# SYNTHETIC bad fixture — INERT. A student draft embeds LMS mechanics (a submission URL / LMS id). Expected:
+# BLOCK (LMS mechanics are excluded from the AP core; caught via the SHARED lexicon).
+schema_type: ap_private_artifact
+bad_for: [ap_private_boundary]
+expect_error_contains: "private-content field in an AP-core student draft"
+artifact_kind: student_draft
+surface: private
+paths: [course_build/assessment_production/synthetic/q4_student.md]
+content:
+  prompts: ["1. A synthetic problem."]
+  lms_url: "https://lms.example.edu/courses/synthetic/assignments/1/submit"
+  lms_assignment_id: "synthetic-101"

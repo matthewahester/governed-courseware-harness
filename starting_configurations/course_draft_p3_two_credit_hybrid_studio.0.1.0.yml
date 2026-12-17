@@ -1,0 +1,46 @@
+# Course Draft starting configuration (contract:course_draft_starting_configuration). Chosen per course by
+# path and SHA-256, never a standing default. Immutable: a successor is a new file beside this one.
+schema_type: course_draft_starting_configuration
+configuration_id: course_draft_p3_two_credit_hybrid_studio
+version: "0.1.0"
+title: Two-credit hybrid studio course
+description: >
+  Sets the two-credit hybrid and studio Course Draft baseline with no modifiers, the standing
+  quiet-math site presentation, notes pages only, orientation, review and exam as the unit exceptions a
+  session may propose, and one unit per syllabus unit. It is chosen for one course at a time and is
+  never a standing default.
+standing: false
+chosen: per_course
+settings:
+  instructional_baseline:
+    profile: control_profile:course_draft_baseline_two_credit_hybrid
+    version: "0.2.0"
+  site_presentation:
+    profile: template_profile:site_layout_course_family_sections_quiet_math_standing
+    version: "0.6.0"
+  modifiers: []
+  family_shape:
+    shape: notes_only
+  proposed_exception_kinds: [orientation, review, exam]
+  unit_rule: one_unit_per_syllabus_unit
+supersedes: null
+human_reserved:
+  - choosing a configuration for a course
+  - approving the plan derived through it
+  - any successor configuration
+  - making any configuration a default
+grants_no_authority:
+  standing_default: false
+  selector_repoint: false
+  course_plan_approval: false
+  real_course_run: false
+  publication: false
+  release: false
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-SYLLABUS-TO-PLAN-V01-001 revision 1 (2026-09-26): Matt Hester's step-2 approval and his
+    default (c), "Starting configurations are chosen for each course and never become automatic
+    defaults", recorded in the packet's DISPOSITION.md.

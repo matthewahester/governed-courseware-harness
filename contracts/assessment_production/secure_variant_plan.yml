@@ -1,0 +1,52 @@
+# v3 record — Assessment-Production artifact contract. NON-EXECUTABLE (secure exam-variant plan / manifest).
+id: contract:secure_variant_plan
+kind: artifact_contract
+version: 0.1.0
+title: Secure Variant Plan / Manifest (private, security-sensitive)
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2 secure exam-variant concept (runbooks/assessment/assessment_production_private.yml secure_variant handling) + docs/34 secure_exam_authorization doctrine
+  disposition: port_with_rewrite
+summary: >
+  A PRIVATE, security-sensitive plan/manifest for secure exam VARIANTS of a produced assessment. It records
+  variant LINEAGE (which base items each variant derives from), per-variant SECURITY STATUS, open HOLDS, and
+  UNRESOLVED security decisions — all private. It is prepared ONLY under an explicit named
+  `secure_variant_preparation` operation grant (a security-sensitive grant distinct from the produce_private
+  ceiling and from any private-content read grant). It certifies no exam security and authorizes no release; the
+  variant/mapping metadata never touches a public or export surface, and an unresolved security decision is
+  never silently marked complete.
+required_fields:
+  - plan_id                            # synthetic id
+  - base_assessment_ref               # the produced assessment these variants derive from (by ref, not copied)
+  - operation_grant_ref               # the named secure_variant_preparation grant this work sits under
+  - variant_lineage                   # per-variant: which base items it derives from (private mapping)
+  - security_status                   # per-variant status; unresolved decisions listed, never auto-completed
+  - holds                             # open security holds, reason-coded (a declared hold is complete)
+  - boundary_statement                # private; off every public render/export surface
+authorization_rule: >
+  Secure-variant preparation requires an explicit named `secure_variant_preparation` operation grant
+  (contract:ap_operation_grant) under the existing produce_private ceiling — a security-sensitive grant that is
+  human-granted and never fabricated by state, a profile, a record, or a prior output, and never raises
+  authorization. Reading named existing private material additionally requires a separate private-content access
+  grant (read is distinct from write). It adds no new authorization ladder.
+security_decision_rule: >
+  Secure/exam-security decisions are human-reserved. An unresolved security decision is HELD (reason-coded) and
+  may not be marked resolved/complete by automation, state, a record, or a prior output. Variant lineage,
+  per-variant security status, holds, and unresolved decisions remain PRIVATE.
+checked_by: check:secure_variant_boundary
+control_traces:
+  - control:verification_record_key_audit_trail
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+private_public_boundary: >
+  PRIVATE and security-sensitive — off every public render/export surface. Secure metadata and variant mappings
+  never appear on a public/export surface; the plan references base items and copies no answer/key content.
+gate_effect: >
+  It scopes secure-variant preparation. Secure-variant work without its named grant, secure metadata/variant
+  mappings on a public/export surface, or an unresolved security decision marked complete fails closed. It
+  certifies no exam security and grants no release.
+human_reserved: exam-security decisions; approving a secure variant; whether a variant is releasable; release.
+limitations: >
+  PRIVATE authorization + planning substrate, not production authority. It plans secure variants by reference;
+  it produces no variant content, executes nothing, and certifies no security.

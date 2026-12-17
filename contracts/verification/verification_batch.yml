@@ -1,0 +1,40 @@
+# v3 record — verification artifact contract. NON-EXECUTABLE (PRIVATE batch verification accounting).
+id: contract:verification_batch
+kind: artifact_contract
+version: 0.1.0
+title: Verification Batch
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/contracts/verification/verification_batch.yml
+  disposition: port_with_rewrite
+summary: >
+  PRIVATE batch verification accounting over many targets: N per-target records + a DERIVED rollup. It holds or
+  defers every unverified target and asserts no real answers. The rollup reflects the member records' evidence;
+  it may not OVERSTATE them (a rollup_status: verified requires every member to have a passing record and none
+  held/failed). It certifies no correctness.
+required_fields:
+  - batch_id                           # synthetic id
+  - operation_grant_ref                # the named verification_execution operation grant this batch runs under
+  - targets                            # list of {target_ref, verification_record_ref, disposition}
+                                       #   disposition: verify_now | verify_now_partial | held_external | held_unverified | skip_already_verified
+  - rollup_status                      # not_run | partially_verified | verified | failed (DERIVED; may not overstate members)
+  - holds                              # list of {target_ref, hold_reason} — every unverified/held target named honestly
+  - correctness_signoff_status         # ready_for_human_review | passed_by_human | blocked (HUMAN-RESERVED; never passed_automated)
+  - boundary_statement                 # private; off every public render/export surface
+integrity_rule: >
+  rollup_status: verified requires EVERY member target to reference a PASSING record and NONE to be held/failed
+  — a batch may not claim pass while a member remains held or failed. Every unverified/held target is named in
+  holds. The rollup is derived from the records; it never satisfies the correctness sign-off.
+checked_by: check:verification_record_integrity
+control_traces:
+  - control:verification_record_key_audit_trail
+  - control:boundary_public_private_lms
+private_public_boundary: >
+  PRIVATE — off every public render/export surface, never under _site/. Reads records by reference; carries no
+  real answer values.
+gate_effect: >
+  Aggregates per-target evidence; the rollup reflects the records and never satisfies the correctness sign-off.
+human_reserved: the math/stat correctness sign-off per target (on the records); batch authorization (a named grant).
+limitations: >
+  EVIDENCE + ACCOUNTING, not authority. The rollup reflects the records' evidence status; it certifies no correctness.

@@ -1,0 +1,22 @@
+id: check:polish_change_batch
+kind: check
+version: 0.1.0
+title: Polish change batch structure and owner-scope
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/polish/polish_change_batch.yml
+executable: scripts/check_polish_change_batch.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only structural and owner-scope check of a produced polish_change_batch: exactly one owner_lane,
+  target_surface, authorization, and baseline manifest; files_written stay within the target surface (no
+  private content on a public batch, no cross-owner mix); a preview and per-file preimage SHA-256 exist;
+  rollback is a bounded inverse patch or corrective batch (never a repository-wide reset); and no
+  human-reserved certification is claimed.
+limitations: >
+  Structure and owner-scope only; evidence, not certification.

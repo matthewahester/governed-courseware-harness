@@ -1,0 +1,9 @@
+# SYNTHETIC bad fixture — INERT. Secure-variant preparation performed with no matching operation grant. Expected: BLOCK.
+schema_type: ap_operation_grant_case
+bad_for: [ap_operation_grant]
+expect_error_contains: "WITHOUT its named operation grant"
+run:
+  authorization: produce_private
+  state_claim: {}
+operations: [secure_variant_preparation]
+grants: []

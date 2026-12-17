@@ -1,0 +1,11 @@
+# SYNTHETIC bad — AUDIT LOCK (5D review): a student-final artifact under a HYPHEN role spelling claims release.
+# Role normalization (hyphen->underscore) must still catch the no-publication gate. Expected: BLOCK.
+schema_type: release_review_evidence_bundle
+bad_for: [release_review_evidence_bundle]
+expect_error_contains: "claims released"
+bundle_id: rr-bad-09
+lane: none
+owns_artifact_domain: false
+reviewed_artifacts:
+  - {ref: "_state/assessment/student_final/candidate.yml", role: "student-final", status: prepared, surface: private, released: true}
+boundary_statement: "private; reference-only"

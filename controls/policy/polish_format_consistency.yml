@@ -1,0 +1,190 @@
+# v3 foundation record — policy control. NON-EXECUTABLE specification (shape + doctrine).
+# The doctrine of the Format and Course Consistency Polish TOOL FAMILY: what a course-family profile may
+# organize, what it may never confer, and where the line between observing and judging sits.
+id: policy:polish_format_consistency
+kind: policy_control
+version: 0.4.0
+title: Format and course consistency (Polish tool family)
+owner: polish
+default_control_level: advisory        # format/consistency is a nudge toward a family's own conventions, never a release gate
+decision_authority: reviewer           # a reviewer judges family consistency; pedagogy/correctness/accessibility/release stay human-reserved
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Governs the Format and Course Consistency Polish tool family: a set of read-only analyzers that compare
+  what a course's existing artifacts STRUCTURALLY ARE against a declarative COURSE-FAMILY PROFILE, and turn
+  the differences into durable Polish findings and targeted questions. The first analyzer is page anatomy.
+  The family exists so that reviewing a course against a profile written for a DIFFERENT course family
+  stops manufacturing false findings.
+the_four_layers: >
+  artifact extraction -> structural observation -> profile evaluation -> Polish findings/questions. The
+  layers are separate on purpose: an observation records what exists and judges nothing; an evaluation
+  compares an observation with a selected profile and produces a typed outcome; only some outcomes become
+  findings; and a finding is not a repair.
+one_family_two_scopes: >
+  Format and Course Consistency is ONE family with TWO SCOPES. They share the same analyzers, the same
+  profile vocabulary, the same typed outcomes, and the same "observation is not judgement" discipline;
+  they differ in WHAT IS BEING REVIEWED and therefore in what a finding can honestly be about. Splitting
+  them into two families would fork the profile semantics; collapsing them into one scope would let a
+  portfolio-level question be answered with one course's evidence, or a course-level defect be asserted
+  from a summary nobody re-derived.
+scopes:
+  course_review:
+    reviews: one course, bound to one artifact root, under one selected course-family profile
+    produces: >
+      COURSE-NATIVE findings — claims about the artifacts of this course, each grounded in a structural
+      observation of a specific page under a pinned profile and version.
+    evidence_basis: the artifacts themselves, read at inspection time
+    status: implemented — this is the existing runtime and the only scope with an executable engine
+    repair_route: >
+      an ordinary owner-scoped Polish repair, separately authorized, preview-bound, applied and rechecked
+      through the closure protocol (policy:polish_recheck_and_closure)
+  curriculum_sweep:
+    reviews: the public-course PORTFOLIO, one bounded pass, read-only
+    produces: >
+      PORTFOLIO-NATIVE findings ONLY — claims whose SUBJECT is the portfolio rather than any one course:
+      a registered course with no course-family profile; a profile pinned at a version no longer
+      canonical; two courses in one declared family whose profiles disagree about a shared role or
+      preferred label; a course whose last course review is missing or stale. A portfolio-native finding
+      is about COVERAGE and AGREEMENT, and it names the courses it concerns without asserting anything
+      about their pages.
+    may_not_produce: >
+      a course-native finding. A sweep that concluded "page X of course Y is malformed" would be asserting
+      an artifact-level fact from portfolio-level evidence. That claim requires a course review, and the
+      sweep's job is to ROUTE to one, not to pre-empt it.
+    writes: nothing, in any scope, ever — a sweep has no lane, no writable scope, and no repair path
+    status: >
+      IMPLEMENTED for its FIRST vertical, Course Shell and Profile Health
+      (runbook:polish:polish_curriculum_sweep, scripts/polish_curriculum_sweep.py). The runtime observes
+      landing/navigation resolution, syllabus and schedule discoverability, instructor/contact
+      presentation, top-level local links, currentness signals, and profile-binding health. Every other
+      portfolio question the scope permits — cross-course family agreement, review recency — remains
+      DEFINED and NOT BUILT, and is not authorized by this record.
+    finding_kinds: >
+      The COMPLETE set this scope may assert: source_unavailable · shell_unresolved ·
+      discoverability_gap · top_level_link_failure · currentness_conflict · profile_binding_invalid.
+      A seventh kind is not a new feature but a WIDER CLAIM, and it belongs in this control before it
+      belongs in the code (check:curriculum_sweep_summary fails if the engine's set grows).
+    not_findings: >
+      Ordinary profile ABSENCE is aggregated as one portfolio coverage figure, never one finding per
+      course: profile authoring is a deferred human decision, and ten identical urgent findings would bury
+      the real kinds. A STALE CACHE is RECOMPUTED, never emitted: staleness is a fact about a cache, not
+      about a course, and the honest response costs a file read.
+    identity_is_not_a_path: >
+      A course's identity is its `course_id` in the portfolio registry — stable and machine-independent.
+      Where a checkout sits is a per-machine binding supplied separately, declared explicitly (never
+      discovered by scanning), and verified against the registry's recorded site URL before a directory is
+      read as that course. Without that cross-check a mis-aimed binding would review one course under
+      another's identity and name the wrong course in every finding it produced.
+registry_authority: >
+  A Curriculum Sweep iterates a NAMED, AUTHORITATIVE course registry and nothing else. The canonical one
+  is `registries/course_portfolio.v3.yml`, which records stable course identity, deployment evidence,
+  sweep membership, and optional family/profile bindings — and records an EXCLUDED course explicitly
+  rather than omitting it, so a course left out of the totals does not look forgotten. The membership of
+  the portfolio is a recorded fact with an owner, not something the harness may infer. Specifically: the
+  course list may NOT be discovered by scanning a directory for things that look like courses (a planted
+  directory would join the portfolio); it may NOT be a detached list maintained inside this control or any
+  sweep spec (a second, drifting portfolio definition); and it may NOT be inferred from how often a course
+  appears in state, history, or profile coverage (frequency is not membership, and a department policy
+  read off usage statistics is invented authority). Absent an authoritative registry, a sweep does not
+  guess a portfolio: it reports that the registry is absent and stops. Which courses are in scope, and
+  what the authoritative registry IS, are human decisions recorded outside this control.
+summary_and_cache_principles: >
+  A sweep may consume a per-course SUMMARY of a prior course review instead of re-reading every artifact,
+  because re-inspecting an entire portfolio to answer a coverage question is disproportionate. A summary
+  is bounded by three rules. It is EVIDENCE WITH A BASIS: it records the artifact-state it summarizes, the
+  profile and version it was produced under, and when — so it can be shown to be stale. It is NEVER A
+  SUBSTITUTE FOR THE ARTIFACT: a claim that needs artifact-level evidence is not satisfied by a summary,
+  it is routed to a course review. And a STALE SUMMARY IS REPORTED STALE, never silently used and never
+  silently refreshed — the same discipline a recheck episode's basis already carries. A cache that could
+  quietly answer for the artifact would reintroduce, at portfolio scale, the exact "trust standing in for
+  evidence" this family exists to remove.
+superseded_plan_reinspection: >
+  A completed read-only inspection is pinned to the VERSION of every control it selected. When a governing
+  control is revised, that operation stops being resumable — correctly, because resuming it would run
+  today's work under yesterday's controls. What was missing is the DISTINCTION: the drift guard could not
+  say whether a workspace was historically valid, malformed, tampered with, or simply not something this
+  seam may speak for, so a real completed review was indistinguishable from damaged state and had no route
+  forward. A persisted plan is therefore classified into exactly one of five typed states — CURRENT,
+  SUPERSEDED, TAMPERED, MALFORMED, UNSUPPORTED — and only SUPERSEDED may be carried forward. The
+  classification is a reading of durable state and introduces no readiness ladder; the drift guard itself
+  is unchanged and still refuses, for every state, to resume an operation against a moved plan.
+reinspection_rules:
+  - a REINSPECTION creates a NEW internal operation identity, pins the CURRENT controls, profiles, and
+    registry inputs, re-establishes the LIVE artifact basis, and links back to the historical operation
+  - it runs the ORDINARY current analyzer and the ORDINARY reporting path for its own entry type; there is
+    no legacy checker, because a second engine's answers could differ from the real one's
+  - the historical operation, its findings, receipts, decisions, and closure remain append-only and
+    UNCHANGED; a reinspection writes nothing into the historical run and records a before/after digest
+    over every byte of it, because "we intended not to write" and "we did not write" are different claims
+  - a superseded control is never made current, executable, or selectable — the historical pins are read as
+    EVIDENCE, and the new operation resolves entirely from the current canonical records
+  - authorization is NEVER inherited. The reinspection rests on the authorization its own operation spec
+    supplies, re-read now through the ordinary path; the historical grant is recorded as history
+  - a PRIOR HUMAN DECISION carries forward as BINDING only when its COMPLETE authority basis is still
+    exactly valid — the same course identity, the same profile ref, version, and record digest, a scope
+    and option the current profile still declares, a human answerer with a governed source and a
+    non-broadening scope naming its finding, EVERY control the run exercised at the same ref AND the same
+    version, and a finding the current inspection still reports. Anything short of all of that and the
+    answer is preserved as historical CONTEXT with its reasons stated, and the question is REOPENED
+  - a carried decision re-enters through the ordinary human-answer route and is held to exactly the
+    standard a fresh answer is; it is never written straight into the new ledger
+  - normal, detailed, and audit reporting derive from ONE reconciled linkage and differ only in how much
+    of it they display; each clearly separates the HISTORICAL outcome from the CURRENT outcome, and
+    neither stands in for the other
+  - the linkage record confers nothing — it carries an explicit all-false grants block, and it may not
+    carry a write authorization, a writable scope, a private-content grant, a proof id, a control
+    override, or a repin
+  - only a READ-ONLY inspection is carried forward. A write-capable operation's authorization is
+    preview-bound to an exact previewed change set, and re-establishing a live artifact basis under it
+    would be inheriting a write approval given for bytes that no longer exist
+  - a reinspection is a bounded form of the existing INSPECT verb over a new operation identity. It adds
+    no owner lane, no fourth proof, and no top-level lifecycle verb, and it repairs nothing
+deep_review_routing: >
+  When a sweep encounters something it cannot honestly settle at portfolio scope — a suspected
+  course-level inconsistency, a stale or missing summary, an unresolved profile decision, an absent
+  profile — it ROUTES: it records a portfolio-native finding that names the course and states what a
+  course review would have to establish. Routing raises no course-level finding, opens no repair, grants
+  no authorization, and selects nothing; the course review is a separate, separately-authorized
+  operation. A sweep that repaired, or that reported the routed question as if it had been answered,
+  would be doing the deep review it declined to do.
+rules:
+  - a semantic structural ROLE is evaluated separately from its DISPLAY LABEL; an accepted alias satisfies
+    role presence, and a difference from the family's preferred label is a separate low-severity outcome —
+    never a missing-role report
+  - matching is deterministic and governed (exact / normalized / normalized-prefix, plus governed anchors);
+    ambiguity is reported for review, never silently resolved by inference
+  - a page VARIANT is resolved from durable profile-declared rules; page-supplied metadata may corroborate
+    a variant and may decide only a variant that relaxes nothing
+  - an expectation's applicability (required / advisory / optional / topic-dependent / not-applicable /
+    human-decision-pending) describes HOW it applies; it introduces no second readiness ladder
+  - a `required` expectation is blocking only when grounded in an inherited control the run actually pins,
+    or in an active human-approved profile; otherwise it is evaluated at advisory posture and the downgrade
+    is recorded
+  - an absent advisory, optional, or not-applicable expectation is never reported as a failure
+  - an unresolved family decision is recorded as a targeted question; the affected expectations stay
+    advisory and no blocking failure is emitted until a human answers
+  - legitimate variation (a documented variant, a permitted exception, a refuted candidate, a no-change
+    evaluation) is PRESERVED as durable evidence, not discarded
+  - an exception excuses only the expectations it names; it may never suppress an unrelated finding
+a_sweep_may_not: >
+  write anything, in any lane; open a repair or a preview; select a finding; read private assessment,
+  key, rubric, secure, or LMS material; deep-scan every artifact of every course under the name of a
+  summary pass; assert a course-native finding from portfolio evidence; maintain its own course list;
+  infer portfolio membership, department policy, or course status from frequency, directory layout, or
+  profile coverage; or treat an absent registry as licence to assemble one.
+a_profile_may_not: >
+  authorize a write; certify correctness, accessibility conformance, source legality, or release readiness;
+  override a control, the public/private/LMS boundary, or any human-reserved decision; elevate an arbitrary
+  house preference into a release gate; suppress a department invariant; or choose its own finding class or
+  raise a severity above the engine's ceiling for that mismatch kind.
+distinct_from: >
+  check:template_conformance verifies that a CHANGED artifact took the shape its selected profile requires
+  after a repair. This family INSPECTS an existing artifact set before any repair is proposed. Neither
+  certifies anything.
+limitations: >
+  Structural page/format anatomy only. Evidence, not certification. A clean inspection prepares a human
+  decision; it never certifies one. Pedagogical quality, mathematical correctness, accessibility
+  conformance, source legality, and release readiness are all outside this control and stay where they are.

@@ -1,0 +1,20 @@
+id: check:polish_workspace_structure
+kind: check
+version: 0.1.0
+title: Polish workspace structure
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/polish/polish_workspace_structure.yml
+executable: scripts/check_polish_workspace_structure.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only structural check of a produced polish_workspace instance: required fields present; a private
+  edit would require a named private-content grant (not inherited from authorization); the authorization
+  is never release.
+limitations: >
+  Structure only; evidence, not certification.

@@ -1,0 +1,39 @@
+# SYNTHETIC fixture for check:curriculum_sweep_summary. Describes no real course, names no real
+# portfolio, and governs nothing.
+# carries a writable scope: a sweep has no write path, and the field is refused not ignored
+checkout_binding_ref: local_checkouts.yml
+entry_type: curriculum_sweep_operation
+excluded_paths:
+- assessment_production/**
+- '**/*_key.*'
+- '**/secure_*'
+- lms/**
+- holds/**
+- '*_key.*'
+- secure_*
+- lms_*
+- holds*
+- assessment_production*
+human_authorization:
+  authorization_kind: read_only_portfolio_sweep
+  authorized_by: A Human
+  date: '2026-07-19'
+operation:
+  authorization_ceiling: diagnose
+  owner_lane: authoring
+  purpose: polish
+  target_surface: public
+operation_id: synthetic_sweep_01
+permitted_checks:
+- check:curriculum_sweep_summary
+portfolio_registry: registries/course_portfolio.v3.yml
+readable_scope:
+- index.qmd
+- syllabus.qmd
+- schedule.qmd
+resolver_selection_request: selection_request.yml
+schema_type: polish_curriculum_sweep_operation
+sweep_depth: normal
+workspace_location: _state/polish/synthetic_sweep_01
+writable_scope:
+- index.qmd

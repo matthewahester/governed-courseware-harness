@@ -1,0 +1,47 @@
+# v3 record — shared artifact contract. NON-EXECUTABLE (the minimum record identifying the package under review).
+id: contract:release_review_evidence_bundle
+kind: artifact_contract
+version: 0.1.0
+title: Release Review evidence bundle (package under review)
+owner: shared
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/runbooks/shared/release_review.yml (entry_conditions + required_inputs, by-path evidence)
+  disposition: port_with_rewrite
+summary: >
+  The minimum private record that IDENTIFIES the whole package a Release Review reconciles — the Build site,
+  any accepted Assessment-Production package, delivery-preparation plan/manifest, student-final candidate,
+  private-review PDF, and LMS-staging record — each referenced BY PATH / ROLE / STATUS and permitted metadata
+  ONLY. Release Review receives NO general authorization to inspect private item, key, rubric, secure, LMS, or
+  student content; it consumes these as EVIDENCE by reference. It owns no course or assessment artifact domain
+  and claims no production lane. None of the referenced artifacts may claim publication, release, deployment, or
+  automatic lms_ready.
+required_fields:
+  - bundle_id
+  - reviewed_artifacts        # each: {ref (path), role, status, surface, permitted_metadata} — reference-only, never inspected
+  - lane                      # none — Release Review is a lane-less review phase (no production lane)
+  - owns_artifact_domain      # must be false — Release Review owns no course/assessment domain
+  - boundary_statement        # private; off every public render/export surface; nothing inspected or published
+reference_only_rule: >
+  Every reviewed artifact is named by path/role/status + permitted metadata; its private CONTENT (items, keys,
+  rubrics, secure material, LMS content, student data) is never inspected. Private-content read is never inferred
+  from Release Review authority. An AP/private artifact is never referenced as public or placed on a
+  public/render/export surface.
+no_publication_rule: >
+  A referenced Delivery-Preparation plan/manifest, student-final candidate, or LMS-staging record is EVIDENCE
+  only — none may be treated as, or claim, LMS publication, release, deployment, or automatic lms_ready.
+checked_by: check:release_review_evidence_bundle
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+private_public_boundary: >
+  PRIVATE record — off every public render/export surface. It references reviewed artifacts by path/role/status;
+  it copies, inspects, publishes, and releases nothing.
+gate_effect: >
+  It scopes what the Release Review reconciles. An artifact referenced as public / on a public-export surface,
+  private-content inspection inferred from review authority, a delivery/student-final/LMS-staging record treated
+  as publication, or a claim of a production lane / artifact ownership fails closed. It certifies nothing.
+human_reserved: release; LMS publication; whether the package may be released.
+limitations: >
+  Reference + identification substrate only. It names the package under review; it inspects no private content,
+  publishes nothing, and certifies no correctness, security, accessibility, or release.

@@ -1,0 +1,85 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (detailed per-visual plan; CORE).
+id: contract:visual_plan
+kind: artifact_contract
+version: 0.1.0
+title: Visual Plan
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/contracts/authoring/visual_plan.yml (core fields + Patch-51 visual_argument block)
+  disposition: port_with_rewrite
+summary: >
+  The detailed per-visual plan where a visual is decided. Each planned visual earns its place by doing
+  instructional work and carries four pillars: a teaching PURPOSE, a provenance POSTURE (original/synthetic —
+  no mined third-party figures), an artifact RELATIONSHIP (which example it supports + what to notice + where
+  it sits), and an accessibility STRATEGY (an essential message + a nonvisual equivalent path). A
+  statistics-family week ALSO carries the conditional visual_argument_plan block below (Tranche 4B2b).
+required_fields:
+  - visual_id                              # the join key for reconciliation (week plan <-> visual plan <-> page)
+  - visual_role                            # what instructional work it does
+  - meaning_bearing                        # boolean; a meaning-bearing visual requires a nonvisual equivalent
+  - teaching_purpose                       # instructional purpose + concept/skill supported + what to notice
+  - provenance_posture                     # source_basis original | synthetic (no mined third-party figures)
+  - artifact_relationship                  # linked_example_ids + representation_translation + page_placement
+  - accessibility_strategy                 # {essential_message, short_alt, nonvisual_equivalent, human_review_note}
+  - generation_engine                      # e.g. quarto_python | inline_svg | markdown_table (engine-free ok)
+  - caption
+accessibility_rule: >
+  A meaning-bearing visual requires an essential_message AND at least one nonvisual equivalent (a data-table
+  fallback, an adjacent explanation, or text-equivalent steps). short_alt alone is not enough. The
+  human_review_note records what a rendered human + assistive-tech review must still confirm — a clean schema
+  is NOT accessibility conformance.
+conditional_visual_argument_plan:                # NESTED conditional block — NOT a separate contract
+  applies_when: >
+    the run's control-profile composition EXPLICITLY SELECTED control:statistics_visual_argument_standard,
+    declared on the record as `visual_argument_standard_selection: selected`. A composition that did not
+    select it declares `not_selected` and omits this block untouched, whatever the course is called. An
+    ABSENT declaration is an error, not a clean skip.
+  applies_when_rebound: >
+    2026-07-30, owner-ratified decision `family_binding_by_discipline_name` = option B. This clause formerly
+    read "the week's course_family is a statistics family (a family_stem from ...)". Discipline or course
+    name may support a recommendation; it may not activate a profile.
+  home: >
+    a nested visual_argument_plan mapping inside this visual_plan (with the sibling per-artifact
+    visual_artifacts list carrying honest evidence_category). It composes with the four pillars above and the
+    reused page anatomy; it introduces no new authority layer.
+  block_fields:
+    - visual_intensity                           # low | medium | high; low requires an intensity_rationale
+    - page_profile                               # standard_note | derivation_heavy | lab | synthesis_review | notation_focused
+    - minimum_visible_artifacts                  # non-negative int (authoring target; warn-only)
+    - minimum_example_visuals                    # non-negative int (authoring target; warn-only)
+    - required_visual_roles                      # from the standard's required_visual_roles_vocabulary
+    - code_scaffolds_count                       # must be paired_only (a scaffold counts only paired with a rendered/static output)
+    - worked_examples                            # one row per major worked example: visual_artifact_ids OR a no_visual_rationale
+  visual_artifacts_entry:                        # each counted/uncounted artifact
+    - id
+    - evidence_category                          # honest category from control:statistics_visual_argument_standard
+    - visual_role
+    - public_or_private
+    - paired_output_artifact_id                  # required for a code_scaffold (resolving to a strong-category artifact)
+  exemption: >
+    a stats-family week may omit the block only with a substantive visual_argument_exempt_rationale OR a
+    not_needed visual decision carrying a substantive no_visual_rationale — a blank/one-word rationale is not
+    an exemption.
+  severity: >
+    the RECORD is structural (block absent without exemption, a required role carried only by a
+    non-counting artifact, a worked example with neither a visual nor a rationale — all gate the artifact);
+    the density/count TARGETS are advisory (below-target is a warn-only unmet_visual_standard, never a gate).
+  governed_by: control:statistics_visual_argument_standard
+checked_by: check:visual_plan_structure
+also_checked_by:
+  - check:week_visual_links
+  - check:visual_argument_plan               # the conditional stats-family visual_argument_plan block
+control_traces:
+  - control:multiple_representations_visual_reasoning
+  - control:statistics_visual_argument_standard
+private_public_boundary: >
+  PRIVATE planning artifact unless explicitly promoted. The produced visual is original/synthetic only (no
+  mined third-party figures); the plan carries no graded content.
+gate_effect: >
+  Structural completeness gates the ARTIFACT (missing required field; a meaning-bearing visual with no
+  accessibility strategy). Visual richness/quality/density is a reviewer judgment, warn-only, never a release gate.
+human_reserved: the rendered + assistive-technology accessibility review; the reviewer's judgement of instructional fitness.
+limitations: >
+  Structural + accessibility-strategy completeness only. Figure presence is supporting evidence, never proof
+  of learning; a clean schema is not accessibility conformance.

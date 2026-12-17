@@ -1,0 +1,853 @@
+# v3 canonical template profile — an INSTRUCTOR GUIDE profile (template_kind: instructor_guide_profile).
+#
+# THE SECOND INSTANCE, AND THE GOVERNING ONE FOR ORDINARY PRODUCTION: a compact, PRIVATE, ONE-WEEK,
+# SECTION-NEUTRAL instructor packet written for ANY instructor teaching this version of the course.
+#
+# WHY A SECOND INSTANCE RATHER THAN A BUMP OF THE FIRST. template_profile:instructor_guide_compact_meeting_notes
+# v0.3.0 is bound TWO-WAY to a signed human selection; bumping it would invalidate that signature, deactivate
+# it, and un-ground its roles, and re-signing is a human act this harness may not perform. More importantly the
+# meeting profile is not WRONG — it shapes a different artifact for a different moment, and the first real run
+# built to it is retained as historical evidence. This profile SUPERSEDES it as the ordinary output profile;
+# it deprecates nothing and rewrites nothing.
+#
+# WHAT PROMPTED IT. The first real one-meeting run resolved, projected, attributed, and rendered correctly and
+# produced a document that was not usable as an instructor-facing product: it spent its pages narrating the
+# harness's own state — per-statement register labels, a register legend, unselected-control explanations,
+# date-derivation arithmetic, absent-field commentary, syllabus-conflict analysis, section fill-in fields, and
+# multi-paragraph machine-draft disclaimers — in the space a colleague needed teaching help. Matt Hester made
+# the governing product decision on 2026-07-28. This profile transcribes it as document shape.
+#
+# It SHAPES a guide. It certifies nothing and authorizes nothing.
+id: template_profile:instructor_guide_weekly_packet
+kind: template_profile
+template_kind: instructor_guide_profile
+version: 0.1.0
+title: Weekly instructor packet, section-neutral (course-version audience)
+surface: private
+lifecycle: active
+selection_decision_ref: decisions/instructor_guide/instructor_guide_weekly_packet_selection.yml
+lifecycle_note: >
+  ACTIVE at v0.1.0. `lifecycle` grounds nothing on its own: this profile is treated as active ONLY because a
+  resolvable selection_decision_ref binds a named human's recorded product, teaching, and presentation
+  selection (contract:instructor_guide_control_selection) to this profile id AND this version. The binding is
+  TWO-WAY and is checked from both ends. Activation grounds this profile's `required` roles; it authorizes NO
+  write, certifies NO pedagogy, and endorses no drafted content. In particular it is NOT a claim that any guide
+  built to this profile has been read by anybody.
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+supersedes_as_the_ordinary_output_profile: template_profile:instructor_guide_compact_meeting_notes
+supersession_note: >
+  SUPERSEDES AS THE ORDINARY OUTPUT PROFILE, and nothing more. The compact one-meeting profile stays ACTIVE at
+  v0.3.0 under its own signed selection, its first real run is retained unmodified as historical evidence, and
+  a run may still resolve it. Superseding is a statement about which profile ordinary production selects, not a
+  deprecation, a deletion, or a judgment that the earlier document shape was invalid.
+intended_artifact_family: >
+  A compact PRIVATE instructor packet for ONE instructional week of a course version that already exists,
+  written for ANY instructor teaching that version, naming no section and no person.
+selection_evidence: >
+  Two observations, both from the first real run of the one-meeting profile. FIRST, GRANULARITY. A meeting
+  guide answers a question asked ten minutes before one meeting; the question actually being asked in this
+  course is "how does this week go", and answering it three times over in three separate documents repeats the
+  week's shared context three times and still never states the week's shape. A week is also the unit the
+  course's own artifacts are organised in: one public page per week, one calendar row per week, one theme, one
+  driving question. SECOND, AUDIENCE. A guide keyed to one named colleague teaching one named section carries
+  section fill-in fields, a recipient's name, and a producing section's identity — all of which are noise to
+  the actual reader, who is whoever teaches this version of this course. Removing the section removes the
+  entire class of "specific, plausible, and wrong for the recipient" failures rather than managing it with
+  empty slots.
+artifact_type: instructor_week_guide
+granularity: one_week
+audience: course_version_instructor
+
+# --- authority safety: a template SHAPES artifacts; it may not override any control/boundary/release/... ---
+overrides_controls: false
+does_not_override:
+  - boundary
+  - release
+  - correctness
+  - source
+  - security
+# --- what this profile explicitly does NOT confer (checked structurally) ---
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+# --- controls this profile defers to; a `required` role may cite only these ---
+inherited_controls:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+  - policy:instructor_guide
+
+# --- the closed register vocabulary --------------------------------------------------------------------
+# UNCHANGED, AND STILL TOTAL AND EXCLUSIVE IN THE RECORD. What changes at this profile is that the marks are
+# not PRINTED in the instructor-facing document (register_legend: hidden, body_marks: none). Attribution is
+# not weakened by being unprinted; it is weakened by being unrecorded, and it is recorded in full.
+registers:
+  - register_id: derived
+    display_label: "from the course"
+    compact_label: "course"
+    gloss: an observed fact about the course version; names the artifact it was read from and judges nothing
+  - register_id: selected
+    display_label: "a recorded instructor choice"
+    compact_label: "chosen"
+    gloss: >
+      a teaching or presentation choice, carried only where a recorded human selection covers it. The label
+      names the KIND of statement and not a person: a section-neutral document does not attribute by name.
+  - register_id: guide_suggestion
+    display_label: "draft, unreviewed"
+    compact_label: "draft"
+    gloss: >
+      teaching support the HARNESS ITSELF drafted; unreviewed, endorsed by nobody, satisfying nothing, and
+      correctness-sensitive by default. Offered, never recommended.
+  - register_id: common
+    display_label: "course commitment"
+    compact_label: "commitment"
+    gloss: >
+      a section-invariant COURSE COMMITMENT carried BY REFERENCE from the sealed syllabus, never re-decided.
+      The label says "course commitment" and not "common" on purpose: "common" reads as a shared teaching
+      default, and this is the one register an instructor cannot decline.
+  - register_id: section_variable
+    display_label: "yours to fill"
+    compact_label: "yours"
+    gloss: >
+      a fact belonging to one SECTION. Declared here because the vocabulary is closed and complete, and USED BY
+      NO ROLE in this profile: a section-neutral packet has no receiving section, so there is no slot to name.
+  - register_id: mixed
+    display_label: "(container)"
+    compact_label: "mixed"
+    gloss: >
+      NOT a register: a container declaration for a role whose material spans registers. It must name its
+      contributing registers AND require child-claim attribution, so every atomic claim inside still carries
+      exactly one mark IN THE RECORD.
+
+# --- the closed teaching-control set --------------------------------------------------------------------
+# The set is closed and complete; a control absent from a binding selection is UNSELECTED. At this profile an
+# unselected MEETING-scope control is not printed as an empty slot and never asks the instructor to complete
+# the control system: the guide DRAFTS ordinary teaching support in its place under `guide_suggestion`, the
+# targeted question is still raised as a finding, still open, and still reported in the run report.
+teaching_controls:
+  - control_id: interaction_model
+    gloss: what to do with the class time when the room does not respond
+    selection_scope: term
+    option_set: [quiet_class_fallback, discussion_led, paired_work, instructor_worked]
+    why_not_derivable: >
+      A room's behaviour appears in no artifact. Material can be written to assume a quiet room, but that
+      assumption is a judgment about students, not an observation of a course.
+  - control_id: class_time_stance
+    gloss: whether class time repeats the assigned reading or works past it
+    selection_scope: term
+    option_set: [do_not_re_narrate_the_page, narrate_the_page, mixed_by_section]
+    why_not_derivable: a pedagogical position about what a meeting is for
+  - control_id: meeting_emphasis
+    gloss: the single move a given meeting must land
+    selection_scope: meeting
+    optionality: optional
+    inheritance: forbidden
+    inheritance_note: >
+      Meeting-specific and NON-INHERITING. It may never be carried forward from a sibling meeting, a sibling
+      week, or a previous term. At this profile its absence produces DRAFTED teaching support and an open
+      question in the record and the report — never a printed empty slot.
+    value_shape: one sentence
+    why_not_derivable: >
+      a completed week offers many defensible candidates; choosing among them is the teaching decision
+  - control_id: named_confusion
+    gloss: the error students are likely to make here, and its one-line correction
+    selection_scope: meeting
+    optionality: optional
+    inheritance: forbidden
+    inheritance_note: >
+      Meeting-specific and NON-INHERITING. A confusion observed in one meeting is not evidence about the next.
+    value_shape: a list of {confusion, one_line_fix}
+    why_not_derivable: which error is LIKELY is experience, not structure
+  - control_id: scope_boundary
+    gloss: what is in scope for a meeting, and which adjacent topic to explicitly not wander into
+    selection_scope: meeting
+    optionality: optional
+    inheritance: forbidden
+    inheritance_note: >
+      Meeting-specific and NON-INHERITING. Which neighbouring topic tempts a detour changes with the week's
+      neighbours.
+    value_shape: "{in_scope: [], explicitly_out: []}"
+    why_not_derivable: >
+      sequence tells you what has not been taught yet; it does not tell you which nearby topic an instructor
+      will be tempted to detour into
+  - control_id: fallback_depth
+    gloss: whether spare work is held for a room that finishes early or stalls, and how much
+    selection_scope: term
+    option_set: [none, parallel_problem, extra_practice_by_reference, embedded_example_plus_reference]
+    option_notes:
+      embedded_example_plus_reference: >
+        At least ONE alternate/fallback example is EMBEDDED per meeting page, and deeper practice is permitted
+        ADDITIONALLY BY REFERENCE. The embedded example is a PRESENCE requirement on the slot, not an
+        endorsement of whatever fills it.
+    why_not_derivable: a judgment about pacing risk
+  - control_id: site_role
+    gloss: what the public course site IS for a term, for every section taught from it
+    selection_scope: term
+    option_set: [shared_instructional_spine, instructor_reference_only, not_used]
+    why_not_derivable: >
+      The site's EXISTENCE is derivable; its ROLE is a directive, and it may CONFLICT with what a sealed
+      syllabus recorded earlier. Resolving such a conflict is human.
+    conflict_note: >
+      Where the selected value contradicts the sealed syllabus, the selection record carries a conflicts_with
+      block and the conflict is DISCLOSED. At this profile the disclosure is carried in the guide RECORD and
+      in the RUN REPORT rather than narrated in the instructor-facing packet — which is legitimate only
+      because no body claim in this profile carries the direction. A guide that DID state the direction would
+      owe both positions on the page, and the assembler must refuse to render a body claim whose control_ref
+      is site_role while the conflict stands.
+
+# --- the closed presentation-control set ----------------------------------------------------------------
+presentation_controls:
+  - control_id: granularity
+    option_set: [one_meeting, one_week]
+    fixed_by_this_profile: one_week
+  - control_id: audience
+    option_set: [self, co_instructor, course_version_instructor]
+    fixed_by_this_profile: course_version_instructor
+    effect: >
+      course_version_instructor FORBIDS the section_variable_slots block and the section_variables role, and
+      forbids naming a section number, an instructor of record, a second instructor, a room, a meeting time,
+      office hours, an LMS shell, an LMS-posted date, or any section-specific logistic.
+  - control_id: output_extent
+    value_shape: a preferred RENDERED target plus a counting basis
+  - control_id: role_set
+    gloss: which of the profile's non-required roles appear
+    value_shape: a list of role_ids drawn from this profile's own roles
+  - control_id: register_legend
+    option_set: [shown, hidden]
+    fixed_by_this_profile: hidden
+    body_marks: none
+    effect: >
+      SELECTED: hidden. The rendered packet prints NO register mark and NO register display label, and carries
+      no legend. Attribution stays TOTAL and EXCLUSIVE in the machine-readable record and is enforced there by
+      check:instructor_guide_output, whose rendered half asserts the complementary property: that no mark or
+      label is printed, that every body claim appears, and that no record-only claim leaks onto the page. The
+      three compensating obligations that make `guide_suggestion` tolerable are discharged in the form
+      policy:instructor_guide v0.4.0 records — a POINT-OF-USE cue in ordinary instructor language on every
+      drafted claim asserting anything mathematical, plus ONE restrained footer carrying the machine-drafted
+      disclosure and the no-review-event statement.
+    drafted_point_of_use_cue: "Draft — check the numbers before class."
+
+# --- the PREFERRED RENDERED extent --------------------------------------------------------------------
+output_extent:
+  preferred_rendered_target: >
+    a four-page weekly packet — one week-overview page plus one teaching page per scheduled meeting
+  target_is_a_preference_not_a_validity_ceiling: true
+  core_vs_appendix: >
+    The target governs the packet as a whole. Substantial blank instructor-notes space is part of the product
+    and is counted, not treated as overflow: space to write in is why a packet is printed rather than read on a
+    phone. Nothing is rejected, and NO FINDING is raised, for exceeding or undershooting the target.
+  counting_basis: >
+    The target counts the RENDERED artifact an instructor holds, not source lines and not linked material.
+    Stating the basis matters because an unstated one is a target that can be met by reformatting.
+  source_length_posture: advisory_guidance_never_a_gate
+  source_length_note: >
+    Source length is guidance for whoever writes or generates a guide. It is NEVER a gate: no guide is
+    rejected and NO FINDING is raised for a line count.
+  enforcement_reality: >
+    A PRIVATE REVIEW renderer exists, so rendered page extent IS measured and IS reported as evidence in the
+    run report. It remains a PREFERENCE and never becomes a gate: no guide is rejected for missing it, no
+    finding is raised for extent, and check:instructor_guide_profile still verifies only that a target and a
+    counting basis are DECLARED — a profile record cannot know what any guide measured. Measuring a preference
+    does not convert it into a ceiling, and reporting a page count is not a claim that the count is right.
+
+# --- the CLOSED assessment metadata projection ----------------------------------------------------------
+# UNWIDENED. The same nine fields as the first profile; a tenth is a wider claim about what may be carried out
+# of a private artifact and belongs in policy:instructor_guide before it belongs here.
+assessment_projection:
+  projected_fields:
+    - field: assessment_ref
+      gloss: the assessment's declared identifier
+    - field: manifest_path
+      gloss: where the recipe lives in the private workspace
+    - field: assessment_type
+      gloss: the declared role of the artifact
+    - field: slot
+      gloss: which meeting of the week it belongs to
+    - field: week
+      gloss: placement in the term
+    - field: declared_minutes
+      gloss: the minutes the manifest itself declares, as a STRUCTURED field
+      availability: requires_structured_source
+    - field: declared_band
+      gloss: the band the manifest itself declares, as a STRUCTURED field
+      availability: requires_structured_source
+    - field: companion_exists
+      gloss: a BOOLEAN — that instructor-only companion material exists, never any part of it
+    - field: workflow_status
+      gloss: the existing gate_status vocabulary; no new ladder
+  excluded_and_why:
+    - excluded: manifest free-text notes
+      reason: >
+        notes describe what an item does and how long it is meant to take part by part. That is CONTENT, not
+        metadata, and carrying it would absorb rather than bind.
+    - excluded: any field in PRIVATE_FIELDS
+      reason: >
+        item text, item stems, response choices, marks, dated deadlines, key material, worked solutions,
+        rubric internals, secure variants, LMS mechanics, and student records.
+  availability_note: >
+    TWO PROJECTED FIELDS ARE DECLARED BUT NOT CURRENTLY OBTAINABLE, and that is recorded rather than quietly
+    worked around: the assessment manifests carry pacing minutes and bands only inside free-text notes this
+    same projection excludes as content, and the band thresholds are defined nowhere authoritative. A guide may
+    therefore NOT report a timing. WHAT CHANGES AT THIS PROFILE IS WHERE THE ABSENCE IS READ, NOT WHETHER IT IS
+    REPORTED: the ORDINARY packet OMITS an unavailable field rather than printing a paragraph explaining its
+    absence, and the absence is carried in the guide record and stated in the run report. Omitting is not
+    estimating, and a packet that silently invented a number would violate this clause exactly as before.
+  omission_is_not_estimation: >
+    An omitted field is a field the guide does not mention. It is never a field the guide fills from prose,
+    from a sibling artifact, from a previous term, or from a drafted suggestion wearing a projection field's
+    name. A `guide_suggestion` allocation remains permitted, remains marked, and never becomes declared_minutes.
+  guide_suggestion_allocation_note: >
+    A guide may draft a SUGGESTED allocation for a meeting under the `guide_suggestion` register. It is not
+    read from the manifest, it never becomes the declared band, and it never fills the declared-length field.
+  claim_ceiling: >
+    A projection records THAT an artifact exists, WHERE, in WHAT role, at WHAT declared length where a
+    structured declaration exists, and at WHAT workflow status.
+  non_claim: >
+    It does not prove the artifact is correct, appropriate, accepted, or that a meeting will fit the declared
+    band. A declared band is what a manifest declares; reporting it is not predicting it.
+
+# --- the meeting axis a WEEK packet repeats its per-meeting roles along ---------------------------------
+# CANDIDATES, NOT A GUARANTEE. A scope is instantiated ONLY where the week's own calendar row confirms the
+# meeting exists. A term contains weeks with no Monday meeting and weeks whose Friday is an exam rather than a
+# quiz, and a packet that emitted three teaching pages because most weeks have three would have INVENTED A
+# CLASS MEETING (policy:instructor_guide, absence_is_data).
+meeting_scopes:
+  - scope_id: monday
+    preferred_label: Monday
+    order_index: 1
+    day_letter: M           # the tokens the presence probes read in a calendar row; declared, never guessed
+    day_word: mon
+  - scope_id: wednesday
+    preferred_label: Wednesday
+    order_index: 2
+    day_letter: W
+    day_word: wed
+  - scope_id: friday
+    preferred_label: Friday
+    order_index: 3
+    day_letter: F
+    day_word: fri
+meeting_scope_presence_rule: >
+  A scope is present for a given week if and only if the week's own calendar row does not exclude it. Presence
+  is OBSERVED from that row through bounded, declared probes, and a scope whose meeting the row excludes is
+  DROPPED from the packet with the reason recorded. No scope is ever added that the row does not carry, and no
+  scope is filled in from a sibling week.
+
+# --- the packet's structural roles -----------------------------------------------------------------------
+# role_id is the SEMANTIC identity; preferred_label is this family's display vocabulary. `scope: guide` roles
+# appear once (the week-overview page); `scope: meeting` roles are instantiated once per present meeting scope
+# (the teaching pages). Role identity in an assembled packet is the pair (scope, role_id).
+roles:
+  # ---------------- page 1: the week overview ----------------
+  - role_id: week_identity
+    render_as: list
+    preferred_label: "Week and central question"
+    scope: guide
+    register: derived
+    applicability: required
+    order_index: 10
+    source_basis: the term calendar row for this week and the week's own public page front matter
+    authority_basis:
+      kind: human_profile_decision
+      evidence: "A packet that does not say which week it is for cannot be filed, found, or trusted."
+    claim_ceiling: identity, placement, and the week's stated theme and driving question
+    non_claim: it asserts nothing about what should happen in any meeting
+
+  - role_id: learning_goals
+    render_as: list
+    preferred_label: "What students should be able to do by the end of the week"
+    scope: guide
+    register: derived
+    applicability: required
+    order_index: 20
+    source_basis: the week's own public course page, its stated end-of-week capability list
+    authority_basis:
+      kind: human_profile_decision
+      evidence: >
+        The course already states its own goals for the week in public. Restating them at the top of the
+        packet is what lets an instructor check a meeting plan against something other than their memory of it.
+    claim_ceiling: these are the goals the course version publishes for the week
+    non_claim: >
+      it does not assert the goals are met, are the right goals, or are complete, and it makes no claim about
+      any student
+
+  - role_id: required_materials
+    preferred_label: "Course materials for the week"
+    scope: guide
+    register: derived
+    applicability: required
+    order_index: 30
+    source_basis: the week's public course page, its section spine, its figures, and the readings it names
+    authority_basis:
+      kind: human_profile_decision
+      evidence: >
+        Naming the page and its sections, rather than restating them, is what keeps the packet compact and what
+        keeps the two documents from drifting apart.
+    claim_ceiling: this is the material the course version publishes for the week
+    non_claim: >
+      it does not assert that students have read it, that it is correct, or anything about what role the public
+      site plays for a given term
+
+  - role_id: assessment_overview
+    render_as: list
+    preferred_label: "Graded work this week"
+    scope: guide
+    register: derived
+    applicability: conditional
+    order_index: 40
+    condition: >
+      present if and only if the closed assessment metadata projection declares at least one graded artifact
+      for this week; absent, with its reason recorded, when it declares none
+    source_basis: the closed assessment metadata projection
+    authority_basis:
+      kind: inherited_control
+      ref: control:boundary_public_private_lms
+      evidence: >
+        Whether a private graded artifact may be named, and how much of it, is the boundary control's remit,
+        not this profile's preference.
+    claim_ceiling: which graded artifacts belong to this week, by name, role, meeting, and companion existence
+    non_claim: >
+      it carries no part of any artifact's content, no key or worked-solution material, no marks, and no dated
+      deadline
+
+  - role_id: instructional_arc
+    render_as: list
+    preferred_label: "How the week runs"
+    scope: guide
+    register: mixed
+    contributing_registers: [derived, selected]
+    child_claim_attribution: required
+    applicability: required
+    order_index: 50
+    source_basis: the term calendar's declared weekly rhythm and this week's own row
+    control_ref: class_time_stance
+    authority_basis:
+      kind: human_profile_decision
+      evidence: >
+        The shape of the week is observable; what to do inside it is chosen. Declaring one role mixed and
+        naming both contributors reads better than splitting them into two.
+    claim_ceiling: a shape for the week, part observed and part chosen
+    non_claim: it is not a minute-by-minute script and asserts no timing
+
+  - role_id: carried_forward
+    preferred_label: "Notation and ideas carried in"
+    scope: guide
+    register: mixed
+    contributing_registers: [derived, guide_suggestion]
+    child_claim_attribution: required
+    applicability: required
+    required_kind: presence
+    order_index: 60
+    source_basis: the preceding week's calendar row and this week's own public page
+    authority_basis:
+      kind: human_profile_decision
+      evidence: >
+        The most common way a week goes wrong is an instructor assuming a term the class met under a different
+        name last week. What the prior week covered is observed; which of it actually carries is drafted.
+    presence_not_endorsement: >
+      REQUIRED means the SLOT MUST BE PRESENT. A drafted child satisfies presence only and is endorsed by
+      nobody.
+    claim_ceiling: what the prior week covered, and a draft of what carries into this one
+    non_claim: it makes no pedagogical claim about prerequisites and asserts nothing about any class
+
+  - role_id: week_misconceptions
+    render_as: list
+    preferred_label: "Where the week usually goes wrong"
+    scope: guide
+    register: mixed
+    contributing_registers: [derived, guide_suggestion]
+    child_claim_attribution: required
+    applicability: required
+    required_kind: presence
+    order_index: 70
+    source_basis: the week's own public page, its stated common mistakes
+    authority_basis:
+      kind: human_profile_decision
+      evidence: >
+        The course page already names the mistakes it expects; collecting them once at the top of the packet is
+        the single most reused page of a teaching packet.
+    presence_not_endorsement: >
+      REQUIRED means the SLOT MUST BE PRESENT. A drafted child satisfies presence only.
+    claim_ceiling: the mistakes the course version itself names, plus drafted additions marked as drafts
+    non_claim: it does not assert these are the mistakes a given class will make
+
+  - role_id: preparation_checklist
+    render_as: list
+    preferred_label: "Before you teach this week"
+    scope: guide
+    register: guide_suggestion
+    applicability: advisory
+    order_index: 80
+    drafting_scope:
+      - what to have open, printed, or on the board
+      - which figures the course page already carries
+      - which graded artifact belongs to which meeting
+    drafting_prohibitions:
+      - it may not name an LMS action, a posted date, a room, or anything section-specific
+      - it may not assert timing as fact
+    authority_basis:
+      kind: human_profile_decision
+      evidence: >
+        A checklist is the part of a packet that is used standing up. It is advisory because a packet with no
+        checklist is complete.
+    claim_ceiling: a first draft the harness wrote, reviewed by nobody
+    non_claim: it is not endorsed, not complete, and not a requirement
+
+  - role_id: calendar_irregularity
+    render_as: list
+    preferred_label: "Note on the calendar"
+    scope: guide
+    register: derived
+    applicability: conditional
+    order_index: 90
+    source_basis: the term calendar row for this week
+    condition: >
+      present if and only if this week is affected by a holiday, a compressed week, an exam day, a
+      one-meeting week, or a break. An irregularity that exists and is unstated is a finding; an irregularity
+      role present when none exists is also a finding.
+    authority_basis:
+      kind: human_profile_decision
+      evidence: >
+        Meeting coverage is observed per week, never a template filled from the modal week.
+    claim_ceiling: the calendar says this about this week
+    non_claim: it does not adjust the plan; adjusting is a teaching choice
+
+  # ---------------- pages 2+: one teaching page per scheduled meeting ----------------
+  - role_id: meeting_warm_up
+    preferred_label: "Warm-up"
+    scope: meeting
+    register: guide_suggestion
+    applicability: advisory
+    order_index: 110
+    drafting_scope:
+      - a short opening prompt and the purpose it serves
+    drafting_prohibitions:
+      - it may not reproduce or paraphrase a private assessment item
+    authority_basis:
+      kind: human_profile_decision
+      evidence: "An opening prompt is the cheapest thing to hand an instructor and the first thing dropped."
+    claim_ceiling: a drafted opening prompt and its stated purpose
+    non_claim: it is unreviewed and endorsed by nobody
+
+  - role_id: meeting_teaching_goal
+    preferred_label: "What this meeting has to land"
+    scope: meeting
+    register: mixed
+    contributing_registers: [selected, guide_suggestion]
+    child_claim_attribution: required
+    applicability: required
+    required_kind: presence
+    order_index: 120
+    control_ref: meeting_emphasis
+    authority_basis:
+      kind: human_profile_decision
+      evidence: >
+        The packet only works if one move per meeting is named. Where a human has selected the emphasis it is
+        carried as `selected`; where none is selected the harness DRAFTS one, marks it, and the targeted
+        question stays open in the record and the run report.
+    presence_not_endorsement: >
+      REQUIRED means the SLOT MUST BE PRESENT. A drafted child satisfies presence only, closes no question,
+      and never becomes a selection by being used.
+    does_not_suppress_the_question: >
+      Filling this slot with a draft does not close, answer, or suppress the meeting-scope targeted question.
+      The question is raised as a finding and stays open; it is reported in the run report and is deliberately
+      NOT printed as an unsatisfied slot in the instructor-facing packet.
+    claim_ceiling: one named move for this meeting, either recorded or drafted and marked as drafted
+    non_claim: it does not assert the move is correct, optimal, or obligatory
+
+  - role_id: meeting_lesson_arc
+    render_as: list
+    preferred_label: "How the meeting goes"
+    scope: meeting
+    register: mixed
+    contributing_registers: [derived, guide_suggestion]
+    child_claim_attribution: required
+    applicability: required
+    required_kind: presence
+    order_index: 130
+    source_basis: the week's public page section spine and the calendar's declared rhythm for this slot
+    authority_basis:
+      kind: human_profile_decision
+      evidence: >
+        The page's own section order is the closest thing the course has to a lesson arc; naming it and then
+        drafting the moves between the sections is what turns a reading into a plan.
+    presence_not_endorsement: >
+      REQUIRED means the SLOT MUST BE PRESENT; a drafted child satisfies presence only.
+    claim_ceiling: an arc for the meeting, part observed from the page and part drafted
+    non_claim: it is not a minute-by-minute script and asserts no timing
+
+  - role_id: meeting_anchor_example
+    preferred_label: "Anchor worked example"
+    scope: meeting
+    register: mixed
+    contributing_registers: [derived, guide_suggestion]
+    child_claim_attribution: required
+    applicability: required
+    required_kind: presence
+    order_index: 140
+    source_basis: the worked material the week's own public page already carries
+    authority_basis:
+      kind: human_profile_decision
+      evidence: >
+        An example the course itself publishes is the one the class will meet again in the reading, and using it
+        as the anchor keeps the board and the page saying the same thing. Where the page's own example is used
+        the claim is DERIVED and names the page; anything the harness adds is drafted and marked.
+    presence_not_endorsement: >
+      REQUIRED means the SLOT MUST BE PRESENT; a drafted child satisfies presence only, and no example in this
+      packet has been checked by anybody.
+    claim_ceiling: one worked example is present, each claim attributed to the register that produced it
+    non_claim: >
+      it does not assert the example is correct, appropriate, reviewed, or chosen; a drafted child is
+      CORRECTNESS-SENSITIVE and carries a point-of-use cue
+
+  - role_id: meeting_scope_line
+    preferred_label: "In scope today, and what to leave alone"
+    scope: meeting
+    register: mixed
+    contributing_registers: [selected, derived, guide_suggestion]
+    child_claim_attribution: required
+    applicability: required
+    required_kind: presence
+    order_index: 145
+    control_ref: scope_boundary
+    source_basis: >
+      the week's public page where it states its own boundary, and the term calendar's placement of the
+      adjacent topic
+    authority_basis:
+      kind: human_profile_decision
+      evidence: >
+        The detour warning is the part of a teaching packet instructors report using most. Where a human has
+        chosen the boundary it is `selected`; where the page states its own boundary that claim is `derived`
+        and names the page; the rest is DRAFTED and marked.
+    presence_not_endorsement: >
+      REQUIRED means the SLOT MUST BE PRESENT; a drafted child satisfies presence only and closes no question.
+    claim_ceiling: what is in play this meeting and which adjacent topic to leave for its own week
+    non_claim: it does not assert the excluded material is unimportant, only that it is not this meeting's
+
+  - role_id: meeting_questions_to_ask
+    render_as: list
+    preferred_label: "Questions to ask"
+    scope: meeting
+    register: guide_suggestion
+    applicability: advisory
+    order_index: 150
+    drafting_scope:
+      - questions to put to the room, and what each one is checking
+    drafting_prohibitions:
+      - it may not reproduce or paraphrase a private assessment item
+    authority_basis:
+      kind: human_profile_decision
+      evidence: "Questions are the part of a plan that survives contact with a quiet room."
+    claim_ceiling: drafted questions and their stated purpose
+    non_claim: unreviewed and endorsed by nobody
+
+  - role_id: meeting_misconception
+    preferred_label: "Likely misconception, and the correction"
+    scope: meeting
+    register: mixed
+    contributing_registers: [selected, derived, guide_suggestion]
+    child_claim_attribution: required
+    applicability: required
+    required_kind: presence
+    order_index: 160
+    control_ref: named_confusion
+    source_basis: the week's public page, its stated common mistakes
+    authority_basis:
+      kind: human_profile_decision
+      evidence: >
+        Experience transfers here or it does not transfer at all. Where a human has named the confusion it is
+        `selected`; where the page names it, it is `derived`; where neither does, it is DRAFTED and marked.
+    presence_not_endorsement: >
+      REQUIRED means the SLOT MUST BE PRESENT; a drafted child satisfies presence only and closes no question.
+    claim_ceiling: one likely error and a one-line correction, attributed to whoever produced it
+    non_claim: it does not assert the confusion is common or that the correction is sufficient
+
+  - role_id: meeting_assessment_reference
+    preferred_label: "Graded work in this meeting"
+    scope: meeting
+    register: derived
+    applicability: conditional
+    order_index: 170
+    source_basis: the closed assessment metadata projection
+    condition: >
+      present if and only if the closed projection declares a graded artifact for THIS meeting's slot; absent,
+      with its reason recorded, when it declares none
+    authority_basis:
+      kind: inherited_control
+      ref: control:boundary_public_private_lms
+      evidence: >
+        Whether a private graded artifact may be named, and how much of it, is the boundary control's remit.
+    claim_ceiling: which graded artifact belongs to this meeting, by name, role, and companion existence
+    non_claim: >
+      it carries no item content, no key or marking material, no marks, and no dated deadline
+
+  - role_id: meeting_fallback_example
+    preferred_label: "If the room stalls or finishes early"
+    scope: meeting
+    register: mixed
+    contributing_registers: [selected, guide_suggestion]
+    child_claim_attribution: required
+    applicability: required
+    required_kind: presence
+    order_index: 180
+    control_ref: fallback_depth
+    authority_basis:
+      kind: human_profile_decision
+      evidence: >
+        Selected term control fallback_depth = embedded_example_plus_reference. An instructor whose room stalls
+        needs something on the page, not a pointer to a bank they may not be able to open in the moment.
+    presence_not_endorsement: >
+      REQUIRED means the SLOT MUST BE PRESENT, not that anything filling it has been endorsed.
+    deeper_practice_rule: >
+      Deeper practice is permitted ADDITIONALLY BY REFERENCE only: the packet names where fuller practice lives
+      and never carries its contents, so the closed projection stays unwidened.
+    claim_ceiling: one embedded fallback example with a solution sketch, plus a reference to deeper practice
+    non_claim: >
+      it does not assert the example is correct or reviewed; a drafted child is CORRECTNESS-SENSITIVE and
+      carries a point-of-use cue
+
+  - role_id: meeting_compression_and_extension
+    render_as: list
+    preferred_label: "If you are short on time, or long"
+    scope: meeting
+    register: guide_suggestion
+    applicability: advisory
+    order_index: 190
+    drafting_scope:
+      - what to cut first, and what to add if the room is ahead
+    drafting_prohibitions:
+      - it may not assert timing as fact or present an allocation as a declared band
+    authority_basis:
+      kind: human_profile_decision
+      evidence: "The two questions actually asked mid-meeting, and the two a static plan never answers."
+    claim_ceiling: drafted compression and extension options
+    non_claim: unreviewed, and asserting no timing
+
+  - role_id: meeting_software_or_data_route
+    preferred_label: "Optional software or data route"
+    scope: meeting
+    register: mixed
+    contributing_registers: [derived, guide_suggestion]
+    child_claim_attribution: required
+    applicability: advisory
+    order_index: 200
+    source_basis: the term calendar's declared tooling for the course version
+    authority_basis:
+      kind: human_profile_decision
+      evidence: >
+        A course that has declared what tooling it uses can have that stated once per meeting instead of
+        guessed at; advisory because many meetings need none.
+    claim_ceiling: what the course version declares about tooling, plus a drafted optional route
+    non_claim: it recommends nothing and requires nothing
+
+  - role_id: instructor_notes_space
+    preferred_label: "Notes"
+    scope: meeting
+    register: derived
+    applicability: required
+    order_index: 210
+    source_basis: this profile's own presentation declaration
+    authority_basis:
+      kind: human_profile_decision
+      evidence: >
+        Space to write in is why a packet is printed rather than read on a phone, and it is the first thing a
+        generator drops. It is NOT a section-variable slot: it is unnamed, belongs to whoever holds the paper,
+        and asserts nothing.
+    claim_ceiling: blank writable space exists on the page
+    non_claim: it carries no claim of any kind, and asks for no section-specific value
+
+  # ---------------- the closing footer ----------------
+  - role_id: provenance_and_limits
+    preferred_label: "About this packet"
+    scope: guide
+    register: derived
+    applicability: required
+    order_index: 300
+    source_basis: the operation's own record and this profile
+    authority_basis:
+      kind: inherited_control
+      ref: control:release_human_authority
+      evidence: >
+        A document that carries machine-drafted teaching material must say so on its face, in one place, once.
+    rendered_form: >
+      ONE restrained footer. It carries the machine-drafted disclosure and the statement that no review event
+      occurs inside the harness, and it does not grow into a page of handling instructions.
+    claim_ceiling: what this document is and what it does not certify
+    non_claim: >
+      it certifies no pedagogy, no statistical correctness, no pacing, no completeness, no accessibility, and
+      no release
+
+# --- what a guide built to this profile does NOT assert -------------------------------------------------
+non_claims:
+  - that any meeting will fit the time available; no declared band is read and none is predicted
+  - that a teaching approach is effective, appropriate, or better than an alternative
+  - that the statistics, worked examples, or interpretations on any linked page are correct
+  - that any drafted example, question, or misconception in this packet is correct or has been reviewed
+  - that the packet is complete for the week
+  - accessibility conformance of anything it links to
+  - that another instructor should adopt any of it
+  - that the absence of a register mark on the page means a claim is unattributed; attribution is total and
+    exclusive in the machine-readable record and is checked there
+  - that anything omitted from the packet has been dropped from the record; a suppressed detail is relocated
+    to the record and the run report, never deleted
+
+# --- open human decisions (recorded, NOT answered) ------------------------------------------------------
+unresolved_decisions:
+  - decision_id: meeting_scope_controls_stay_unselected
+    status: unresolved
+    question: >
+      For each meeting of a given week, does a human want to select meeting_emphasis, named_confusion, and
+      scope_boundary — or is drafted teaching support, marked and unendorsed, the intended steady state?
+    why_human_input_is_needed: >
+      These are meeting-scope controls and the harness may never infer them. This profile changes only how
+      their ABSENCE is PRESENTED: the packet drafts support instead of printing an empty slot, and the
+      targeted question is still raised, still open, and still reported. That is a presentation decision Matt
+      made; whether to start selecting the controls per meeting is a separate one nobody has made.
+    conservative_behavior: >
+      A drafted claim names the open question it stands beside, the question is raised as a finding and stays
+      open, and the run report lists every one. Using a draft is not selecting it.
+    current_behavior_until_answered: drafted support is offered; every meeting-scope question remains open
+
+  - decision_id: site_role_conflict_remains_open
+    status: unresolved_with_a_declared_conflict
+    question: >
+      For the term a packet is prepared for, what is the course site's role — and when a current direction
+      conflicts with what the sealed syllabus recorded, which one governs?
+    why_human_input_is_needed: >
+      Two operative statements disagree. Reconciling them has exactly two honest outcomes, both human: amend
+      and re-seal the syllabus so the direction becomes a course commitment, or change the direction so the
+      syllabus stands. "Most recent statement wins" is a resolution rule and is refused.
+    conservative_behavior: >
+      No body claim in this profile carries the site_role direction — the page is named as material the course
+      version publishes, and nothing is asserted about what role the site plays for a term — so the packet is
+      not affected by the direction and owes no on-page disclosure. Both positions are carried in the guide
+      RECORD and stated in the RUN REPORT. An assembler that DID emit a body claim whose control_ref is
+      site_role while the conflict stands must fail closed rather than print one position.
+    current_behavior_until_answered: >
+      the conflict is recorded, reported, and resolved in neither direction; nothing in either course
+      repository is touched
+
+  - decision_id: whether_to_hand_a_packet_to_anyone
+    status: unresolved
+    question: Is this packet given to another instructor, and in what form?
+    why_human_input_is_needed: >
+      Outward-facing, under control:release_human_authority, and raised in stakes rather than covered by the
+      presence of machine-drafted content.
+    conservative_behavior: the harness prepares; it does not hand anything to anyone
+    current_behavior_until_answered: prepared into private state and stopped
+
+applicability_note: >
+  This profile shapes a packet for one instructional week of a course version that already exists. It says
+  nothing about courses in general, about any particular course, or about any instructor. A course's facts are
+  derived at operation time and a course's teaching choices arrive through
+  contract:instructor_guide_control_selection; neither is encoded here.
+limitations: >
+  Document shape only. This profile certifies no pedagogy, no teaching quality, no statistical or mathematical
+  correctness, no pacing, no completeness, no accessibility conformance, no source legality, and no release
+  readiness, and it confers no authorization of any kind. Its `required` roles are grounded only where
+  authority_basis names a control the run actually pins, or an active human-selected profile.

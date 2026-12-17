@@ -1,0 +1,75 @@
+# Committed cases of contract 0.4.0 (mission CURR-STUDIO-THREE-STEPS-V01-001, Matt Hester's T1): the third edition's
+# conversion block admits one optional entry, pdf_stand_ins {u0088_read_as_u2022, u200b_removed}, each a nonnegative
+# integer, for a PDF original only. Each case is an in-memory mutation of a committed record; nothing is written. Case
+# ids use the prefix OS so the earlier proofs' positive-variant counts are unchanged. Wholly synthetic.
+- schema_type: course_offering_interpretation_case
+  case_id: OS01
+  title: the stand-ins entry is optional; a PDF conversion without it reads exactly as before
+  base: pdf_stand_ins/records/syn-4303.r1.yml
+  mutations:
+    - {op: delete, target: record, key: sources.syllabus.conversion.pdf_stand_ins}
+  expect_codes: []
+- schema_type: course_offering_interpretation_case
+  case_id: OS02
+  title: a PDF conversion records both counts as zero when its text held neither character
+  base: pdf_stand_ins/records/syn-4303.r1.yml
+  mutations:
+    - {op: set, target: record, key: sources.syllabus.conversion.pdf_stand_ins, value: {u0088_read_as_u2022: 0, u200b_removed: 0}}
+  expect_codes: []
+- schema_type: course_offering_interpretation_case
+  case_id: OS03
+  title: a stand-ins count is a nonnegative integer
+  base: pdf_stand_ins/records/syn-4303.r1.yml
+  mutations:
+    - {op: set, target: record, key: sources.syllabus.conversion.pdf_stand_ins.u0088_read_as_u2022, value: -1}
+  expect_codes: [CONVERSION_FORM]
+- schema_type: course_offering_interpretation_case
+  case_id: OS04
+  title: a stand-ins count is an integer, not true or false
+  base: pdf_stand_ins/records/syn-4303.r1.yml
+  mutations:
+    - {op: set, target: record, key: sources.syllabus.conversion.pdf_stand_ins.u200b_removed, value: true}
+  expect_codes: [CONVERSION_FORM]
+- schema_type: course_offering_interpretation_case
+  case_id: OS05
+  title: the stand-ins entry is closed; it carries exactly its two counts
+  base: pdf_stand_ins/records/syn-4303.r1.yml
+  mutations:
+    - {op: set, target: record, key: sources.syllabus.conversion.pdf_stand_ins.u0085_removed, value: 0}
+  expect_codes: [CONVERSION_FORM]
+- schema_type: course_offering_interpretation_case
+  case_id: OS06
+  title: the stand-ins entry carries both counts, never one alone
+  base: pdf_stand_ins/records/syn-4303.r1.yml
+  mutations:
+    - {op: delete, target: record, key: sources.syllabus.conversion.pdf_stand_ins.u200b_removed}
+  expect_codes: [CONVERSION_FORM]
+- schema_type: course_offering_interpretation_case
+  case_id: OS07
+  title: the stand-ins entry is recorded for a PDF original only, never beside a Word original
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - {op: set, target: record, key: sources.syllabus.conversion.pdf_stand_ins, value: {u0088_read_as_u2022: 0, u200b_removed: 0}}
+  expect_codes: [CONVERSION_FORM]
+- schema_type: course_offering_interpretation_case
+  case_id: OS08
+  title: beside the one optional entry the conversion block stays closed, as OT02 holds
+  base: pdf_stand_ins/records/syn-4303.r1.yml
+  mutations:
+    - {op: set, target: record, key: sources.syllabus.conversion.extra, value: "not admitted"}
+  expect_codes: [CONVERSION_FORM]
+- schema_type: course_offering_interpretation_case
+  case_id: OS09
+  title: an earlier edition is unchanged; a second-edition record admits no conversion block, stand-ins or not
+  base: route/records/syn-4101.r1.yml
+  mutations:
+    - op: set
+      target: record
+      key: sources.syllabus.conversion
+      value:
+        original: {path: examples/course_offering_interpretation_fixtures/pdf_stand_ins/inputs/syllabus.syn-4303.pdf, sha256: 4fc720d09d580630c016eba0754576cf4639b2ba49e4f754ae70205c7cb304bd, size: 2576, format: pdf}
+        converter: {name: pdftotext (Xpdf), version: '4.00'}
+        output: {sha256: 94d85916d4ecd74c22d730417b253707c10f07af06c828d96d7b35ff3ad1e94f, size: 1278}
+        byte_order_mark_removed: false
+        pdf_stand_ins: {u0088_read_as_u2022: 5, u200b_removed: 2}
+  expect_codes: [UNKNOWN_KEY]

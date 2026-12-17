@@ -1,0 +1,384 @@
+# SYNTHETIC course offering interpretation record (fixture), mission CURR-OFFERING-INTERPRETATION-RECORD-V01-002 (the
+# corrective of V01-001). Revision 3 of the HIST 3190 reading. It supersedes revision 2 by path and canonical digest and
+# changes one thing. Revision 2's decision M-ap-calendar-end ended the Assessment Program calendar on May 7, 2027, and
+# its only quote, "Final examinations run May 3-7, 2027.", gives the examinations as a day range, which states no
+# complete date. The corrected rule no longer accepts a decision's attached quote as calendar evidence (merely
+# attaching a quote is not proof that it states the decided value), so revision 2's Assessment Program derivation now
+# blocks. Here the synthetic decider withdraws that decision and Q-B7 is open again as a non-blocker, so the program
+# calendar ends with the term end the syllabus states. "Casey Human Owner" is the harness's synthetic decider; no real
+# person decided anything. The four capability gaps stay open and are carried. All three derivations complete here.
+schema_type: course_offering_interpretation
+grammar_version: "0.1.0"
+record_id: coi-hist-3190-s2027-01
+revision: 3
+supersedes:
+  record_id: coi-hist-3190-s2027-01
+  revision: 2
+  path: examples/course_offering_interpretation_fixtures/records/hist-3190.r2.yml
+  record_digest: f49a8c4482a865fba6817354696d859f9f92549da317f29a166094cc01256249
+scope: synthetic_fixture
+sources:
+  syllabus:
+    role: official
+    path: examples/course_offering_interpretation_fixtures/inputs/hist-3190-seminar-syllabus.md
+    sha256: b265926850b24d0adb392132c2d12bd23554a190d9db43f43231ec699187a9d1
+    encoding: utf-8
+  schedule_calendar:
+    path: examples/course_offering_interpretation_fixtures/inputs/hist-3190-schedule.yml
+    sha256: f6d5deaebc3fae56a3566ee347862dfbcd49fecf8f784e544615a2f32344f33b
+facts:
+  # --- catalog course and offering identity ---
+  - fact_id: F-label
+    field: course.label
+    value: HIST 3190
+    evidence: ["HIST 3190: Public Memory and the Built Environment"]
+    classification: public_eligible
+  - fact_id: F-title
+    field: course.title
+    value: Public Memory and the Built Environment
+    evidence: ["HIST 3190: Public Memory and the Built Environment"]
+    classification: public_eligible
+  - fact_id: F-term
+    field: offering.term
+    value: Spring 2027
+    evidence: ["Spring 2027, Section 01."]
+    classification: public_eligible
+  - fact_id: F-section
+    field: offering.section
+    value: "01"
+    evidence: ["Spring 2027, Section 01."]
+    classification: public_eligible
+  - fact_id: F-version
+    field: offering.course_version
+    value: hist-3190-s2027-v1
+    record_field: {source: schedule_calendar, field: course_version}
+    classification: public_eligible
+  - fact_id: F-section-schedule
+    field: offering.section
+    value: "01"
+    record_field: {source: schedule_calendar, field: offering}
+    classification: public_eligible
+  - fact_id: F-credits
+    field: offering.credit_hours
+    value: 3
+    evidence: ["Credit hours: 3"]
+    classification: public_eligible
+  - fact_id: F-meetings
+    field: offering.meeting_pattern
+    value: Thursdays, 2:00–4:40 PM, Harlan Hall 214
+    evidence: ["Meetings: Thursdays, 2:00–4:40 PM, Harlan Hall 214, in person, except the two asynchronous online weeks and the conference week marked in the schedule."]
+    classification: public_eligible
+  - fact_id: F-description
+    field: course.description
+    value: This seminar examines monuments, museums, renamed streets, and preserved buildings as historical sources in their own right.
+    evidence: ["This seminar examines monuments, museums, renamed streets, and preserved buildings as historical sources in their own right."]
+    classification: public_eligible
+  # --- format, delivery, and materials: the bases of the capability gaps ---
+  - fact_id: F-format
+    field: syllabus.statement
+    value: This is a discussion seminar.
+    evidence: ["This is a discussion seminar."]
+    classification: public_eligible
+  - fact_id: F-no-lectures
+    field: syllabus.commitment
+    value: There are no lectures and no exams.
+    evidence: ["There are no lectures and no exams."]
+    classification: public_eligible
+  - fact_id: F-async
+    field: syllabus.statement
+    value: Weeks 6 and 11 are asynchronous online weeks with no class meeting
+    evidence: ["Weeks 6 and 11 are asynchronous online weeks with no class meeting"]
+    classification: public_eligible
+  - fact_id: F-conference
+    field: syllabus.statement
+    value: In week 13 the seminar does not meet; each student instead attends a 20-minute individual paper conference.
+    evidence: ["In week 13 the seminar does not meet; each student instead attends a 20-minute individual paper conference."]
+    classification: public_eligible
+  - fact_id: F-books
+    field: syllabus.statement
+    value: "Students must purchase two books, available at the campus bookstore:"
+    evidence: ["Students must purchase two books, available at the campus bookstore:"]
+    classification: public_eligible
+  - fact_id: F-ai
+    field: syllabus.commitment
+    value: Use of generative AI tools for drafting is not permitted in this seminar
+    evidence: ["Use of generative AI tools for drafting is not permitted in this seminar"]
+    classification: public_eligible
+  # --- outcomes ---
+  - fact_id: F-out-1
+    field: course.outcome
+    value: Analyze a memorial site as a historical source, attending to who built it, when, and for which audience.
+    evidence: ["Analyze a memorial site as a historical source, attending to who built it, when, and for which audience."]
+    classification: public_eligible
+  - fact_id: F-out-2
+    field: course.outcome
+    value: Situate a local site within scholarly debates about public memory.
+    evidence: ["Situate a local site within scholarly debates about public memory."]
+    classification: public_eligible
+  - fact_id: F-out-3
+    field: course.outcome
+    value: Locate, evaluate, and cite archival and published primary sources.
+    evidence: ["Locate, evaluate, and cite archival and published primary sources."]
+    classification: public_eligible
+  - fact_id: F-out-4
+    field: course.outcome
+    value: Lead a focused seminar discussion of a scholarly reading.
+    evidence: ["Lead a focused seminar discussion of a scholarly reading."]
+    classification: public_eligible
+  - fact_id: F-out-5
+    field: course.outcome
+    value: Develop an original historical argument in a research paper of 4,000 to 5,000 words through proposal, draft, peer review, and revision.
+    evidence: ["Develop an original historical argument in a research paper of 4,000 to 5,000 words through proposal, draft, peer review, and revision."]
+    classification: public_eligible
+  # --- calendar ---
+  - fact_id: F-term-start
+    field: calendar.term_start
+    value: "2027-01-11"
+    evidence: ["Classes begin Monday, January 11, 2027, and end Friday, April 30, 2027."]
+    classification: public_eligible
+  - fact_id: F-term-end
+    field: calendar.term_end
+    value: "2027-04-30"
+    evidence: ["Classes begin Monday, January 11, 2027, and end Friday, April 30, 2027."]
+    classification: public_eligible
+  - fact_id: F-weeks
+    field: calendar.week_count
+    value: 15
+    evidence: ["The seminar meets fifteen weeks."]
+    classification: public_eligible
+  - fact_id: F-break
+    field: syllabus.statement
+    value: Spring break is March 8–14, 2027.
+    evidence: ["Spring break is March 8–14, 2027."]
+    classification: public_eligible
+  - fact_id: F-finals
+    field: syllabus.statement
+    value: Final examinations run May 3–7, 2027.
+    evidence: ["Final examinations run May 3–7, 2027."]
+    classification: public_eligible
+  # --- the grading scheme: PRIVATE by kind (components, weights, due entries, grading policies) ---
+  - fact_id: C-responses
+    field: assessment.component
+    value: Weekly reading responses
+    evidence: ["| Weekly reading responses (300–400 words, submitted before class; the lowest two are dropped) | 20% |"]
+    classification: private_lms
+  - fact_id: W-responses
+    field: assessment.weight
+    about: C-responses
+    value: 20
+    evidence: ["| Weekly reading responses (300–400 words, submitted before class; the lowest two are dropped) | 20% |"]
+    classification: private_lms
+  - fact_id: C-participation
+    field: assessment.component
+    value: Seminar participation
+    evidence: ["| Seminar participation | 15% |"]
+    classification: private_lms
+  - fact_id: W-participation
+    field: assessment.weight
+    about: C-participation
+    value: 15
+    evidence: ["| Seminar participation | 15% |"]
+    classification: private_lms
+  - fact_id: C-discussion
+    field: assessment.component
+    value: Discussion leading
+    evidence: ["| Discussion leading (once per term, with a one-page handout for the seminar) | 10% |"]
+    classification: private_lms
+  - fact_id: W-discussion
+    field: assessment.weight
+    about: C-discussion
+    value: 10
+    evidence: ["| Discussion leading (once per term, with a one-page handout for the seminar) | 10% |"]
+    classification: private_lms
+  - fact_id: C-reflection
+    field: assessment.component
+    value: Site-visit reflection
+    evidence: ["| Site-visit reflection (week 6) | 5% |"]
+    classification: private_lms
+  - fact_id: W-reflection
+    field: assessment.weight
+    about: C-reflection
+    value: 5
+    evidence: ["| Site-visit reflection (week 6) | 5% |"]
+    classification: private_lms
+  - fact_id: C-proposal
+    field: assessment.component
+    value: Research proposal and annotated bibliography
+    evidence: ["| Research proposal and annotated bibliography (due week 5) | 10% |"]
+    classification: private_lms
+  - fact_id: W-proposal
+    field: assessment.weight
+    about: C-proposal
+    value: 10
+    evidence: ["| Research proposal and annotated bibliography (due week 5) | 10% |"]
+    classification: private_lms
+  - fact_id: C-draft
+    field: assessment.component
+    value: Full paper draft
+    evidence: ["| Full paper draft (due week 10) and peer review (week 11) | 10% |"]
+    classification: private_lms
+  - fact_id: W-draft
+    field: assessment.weight
+    about: C-draft
+    value: 10
+    evidence: ["| Full paper draft (due week 10) and peer review (week 11) | 10% |"]
+    classification: private_lms
+  - fact_id: C-paper
+    field: assessment.component
+    value: Final research paper
+    evidence: ["| Final research paper, 4,000–5,000 words (due during finals week) | 25% |"]
+    classification: private_lms
+  - fact_id: W-paper
+    field: assessment.weight
+    about: C-paper
+    value: 25
+    evidence: ["| Final research paper, 4,000–5,000 words (due during finals week) | 25% |"]
+    classification: private_lms
+  - fact_id: C-presentation
+    field: assessment.component
+    value: Final presentation
+    evidence: ["| Final presentation, 10 minutes (week 15) | 5% |"]
+    classification: private_lms
+  - fact_id: W-presentation
+    field: assessment.weight
+    about: C-presentation
+    value: 5
+    evidence: ["| Final presentation, 10 minutes (week 15) | 5% |"]
+    classification: private_lms
+  - fact_id: P-late
+    field: assessment.grading_policy
+    value: Late reading responses are not accepted. Papers lose one third of a letter grade for each day late.
+    evidence: ["Late reading responses are not accepted. Papers lose one third of a letter grade for each day late."]
+    classification: private_lms
+  - fact_id: P-attendance
+    field: assessment.grading_policy
+    value: more than two unexcused absences lowers the participation grade
+    evidence: ["more than two unexcused absences lowers the participation grade"]
+    classification: private_lms
+  - fact_id: X-final-paper-due
+    field: assessment.due
+    value: Final research paper, by 5:00 PM
+    evidence: ["| Finals | May 6 | | Final research paper, by 5:00 PM |"]
+    classification: private_lms
+interpretations:
+  - interpretation_id: I-delivery-mode
+    field: offering.delivery_mode
+    value: in_person
+    basis: [F-meetings]
+    mode: reading
+    classification: public_eligible
+    note: in person, except the two asynchronous weeks and the conference week the meetings line names
+  - interpretation_id: I-contact
+    field: offering.contact_pattern
+    value: one 160-minute seminar meeting per week
+    basis: [F-meetings]
+    mode: reading
+    classification: public_eligible
+  - interpretation_id: I-cd-pattern
+    field: course_draft.delivery_pattern
+    value: other
+    basis: [F-format, F-no-lectures]
+    mode: reading
+    classification: public_eligible
+    note: standard_three_credit is defensible on credits and seat time and would hand lecture defaults to a seminar
+defaults: []
+decisions:
+  - decision_id: M-schedule
+    answers: [Q-B6]
+    statement: Bind the confirmed canonical schedule record for Spring 2027, section 01.
+    words: Use the schedule record drafted from the syllabus's schedule table; I have checked it against the table.
+    decided_by: Casey Human Owner
+    decided_on: "2099-01-04"
+    status: passed_by_human
+    classification: public_eligible
+  - decision_id: M-version
+    field: offering.course_version
+    value: hist-3190-s2027-v1
+    answers: [Q-B10]
+    statement: The guides carry the course version the schedule record names.
+    words: The course version is hist-3190-s2027-v1, as the schedule record states.
+    decided_by: Casey Human Owner
+    decided_on: "2099-01-04"
+    status: passed_by_human
+    classification: public_eligible
+questions:
+  - question_id: Q-B1
+    question: The syllabus requires two purchased books, and the Course Draft posture is zero cost. How should the Course Draft represent them?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {gap: GAP-B2}
+  - question_id: Q-B2
+    question: What do worked examples, figure ranges, and nested sections mean for a discussion seminar, and how are the workshop and asynchronous weeks treated?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {gap: GAP-B1}
+  - question_id: Q-B3
+    question: Keep the Course Draft delivery pattern as other (recommended), or record standard_three_credit?
+    triage: non_blocker
+    status: ready_for_human_review
+    concerns: {fields: [course_draft.delivery_pattern]}
+  - question_id: Q-B4
+    question: Five graded components have no document family and none of the work is on paper. Defer the program, or plan the three paper briefs as single Assessment Drafts?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {gap: GAP-B3}
+  - question_id: Q-B5
+    question: Weeks 6, 11, and 13 can only be no_instruction in the Program. Accept that, or leave them out?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {gap: GAP-B4}
+  - question_id: Q-B6
+    question: No canonical schedule record exists. Draft one from the schedule table and confirm it?
+    triage: blocker
+    status: passed_by_human
+    concerns: {fields: [sources.schedule_calendar]}
+  - question_id: Q-B7
+    question: End the Assessment Program calendar on April 30 (the last class) or May 7 (the end of final examinations)?
+    triage: non_blocker
+    status: ready_for_human_review
+    concerns: {fields: [assessment_program.calendar_end]}
+  - question_id: Q-B8
+    question: Spring break is stated as a range, which names no single class date. Record Thursday March 11 as a no-class date by decision?
+    triage: non_blocker
+    status: ready_for_human_review
+    concerns: {fields: [calendar.no_class_date]}
+  - question_id: Q-B9
+    question: Print the syllabus's named instructor on the guides?
+    triage: deferrable
+    status: deferred_with_reason
+    reason: whether a guide prints the instructor is a presentation choice that can wait; the guide does not need it
+    concerns: {fields: [offering.instructor]}
+  - question_id: Q-B10
+    question: What course version string should the guides carry?
+    triage: blocker
+    status: passed_by_human
+    concerns: {fields: [offering.course_version]}
+capability_gaps:
+  - gap_id: GAP-B1
+    workflow: course_draft
+    requirement: [F-format, F-no-lectures]
+    harness_rule: every Course Draft page anchors the nine fixed REQUIRED_ROLES including worked_examples (check_course_draft_bundle.py lines 91-92) and nested sections (_course_draft.py)
+    disposition: open
+  - gap_id: GAP-B2
+    workflow: course_draft
+    requirement: [F-books]
+    harness_rule: source_posture.student_cost must be zero_cost_required (check_course_draft_plan_structure.py lines 309-311), and the syllabus page states that all materials are free (_course_draft.py line 2981)
+    disposition: open
+  - gap_id: GAP-B3
+    workflow: assessment_program
+    requirement: [C-responses, C-participation, C-discussion, C-reflection, C-presentation]
+    harness_rule: program families map to the five paper DOCUMENT_FAMILIES (_assessment_draft_content.py lines 82-83) with on_paper responses
+    disposition: open
+  - gap_id: GAP-B4
+    workflow: instructor_guide_program
+    requirement: [F-async, F-conference]
+    harness_rule: a week with no meeting can only be no_instruction (_instructor_guide_program.py lines 474-491)
+    disposition: open
+grants_no_authority:
+  approval: false
+  write_authorization: false
+  private_content_access: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  declassification: false

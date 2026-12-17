@@ -1,0 +1,151 @@
+# SYNTHETIC Course Draft bundle for the synthetic exemplar SYN-ENVS-2200 (Quantitative Environmental Modeling),
+# written by Claude Code (Opus 5.5) on 2026-12-12 under the plan named below: three model-authored QMD lesson
+# pages and nine inert SVG figures, every file bound by its SHA-256. No real course, person, lake or student; no
+# graded work, answer material or private content. The instructor reviews the teaching for correctness.
+# Licence: CC BY 4.0.
+schema_type: course_draft_bundle
+bundle_id: cdb-syn-envs-2200-spring-2027
+plan_ref: cdp-syn-envs-2200-spring-2027.resolved.7a010b406401.yml
+plan_digest: 7a010b406401a53e61d29505410475e8dcb7382d813c82f78e7cba4f36a7fe32
+bundle_root: course-draft-bundle/content
+pages:
+- unit_id: unit-01
+  dest: notes/unit-01.qmd
+  source: course-draft-bundle/content/unit-01-box-models.qmd
+  sha256: 7c0769ddba36ab17fc047c3775e0c02999dfae05c5f82b0f65bd6a1703a4b523
+  title: 'Unit 1: Stocks, flows and box models'
+  role_evidence:
+    orientation: '## The question this unit answers'
+    motivation: '### Why a box is worth drawing'
+    outcomes: '## What you will be able to do'
+    vocabulary: '## Words we will use carefully'
+    conceptual_exposition: '## The mass balance'
+    worked_examples:
+    - '## Worked example: phosphorus in Mill Lake at steady state'
+    - '## Worked example: how fast Mill Lake gets there'
+    transfer_example: '### The same reasoning in a new setting: road salt in a reservoir'
+    misconception_treatment: '## A misreading to avoid'
+    low_stakes_practice: '## Try it yourself'
+    source_guidance: '## Where to read more'
+    course_navigation: '## Where this goes next'
+- unit_id: unit-02
+  dest: notes/unit-02.qmd
+  source: course-draft-bundle/content/unit-02-rates-feedback.qmd
+  sha256: fdf9b4c4b674284be0b7811b431776c6d145c5023c55cde0063784562563d0fd
+  title: 'Unit 2: Rates, decay and feedback'
+  role_evidence:
+    orientation: '## The question this unit answers'
+    motivation: '### Why rates deserve their own unit'
+    outcomes: '## What you will be able to do'
+    vocabulary: '## Words we will use carefully'
+    conceptual_exposition: '## Rates that depend on the amount'
+    worked_examples:
+    - '## Worked example: when is the pond safe again?'
+    - '## Worked example: when does the bloom stop accelerating?'
+    transfer_example: '### The same reasoning in a new setting: trout in a new pond'
+    misconception_treatment: '## A misreading to avoid'
+    low_stakes_practice: '## Try it yourself'
+    source_guidance: '## Where to read more'
+    course_navigation: '## Where this goes next'
+- unit_id: unit-03
+  dest: notes/unit-03.qmd
+  source: course-draft-bundle/content/unit-03-causal-pathways.qmd
+  sha256: 532dc7c9473f4a6e4d6e7e96ce78e98769ac2b91876cf78108396b6e1a18fd73
+  title: 'Unit 3: Causal pathways in watersheds'
+  role_evidence:
+    orientation: '## The question this unit answers'
+    motivation: '### Why a chain of causes needs a diagram'
+    outcomes: '## What you will be able to do'
+    vocabulary: '## Words we will use carefully'
+    conceptual_exposition: '## From land to lake: a causal pathway'
+    worked_examples:
+    - '## Worked example: the yearly nitrogen load of the Willow Creek watershed'
+    - '## Worked example: how much of the oxygen drop do the algae explain?'
+    transfer_example: '### The same reasoning in a new setting: roads and mayflies'
+    misconception_treatment: '## A misreading to avoid'
+    low_stakes_practice: '## Try it yourself'
+    source_guidance: '## Where to read more'
+    course_navigation: '## Where this goes next'
+assets:
+- unit_id: unit-01
+  dest: assets/figures/unit-01/lake-box-model.svg
+  source: course-draft-bundle/content/figures/unit-01/lake-box-model.svg
+  sha256: f42717533298f40b4340440bfa8214b2be9c48673e0b4d8f1990985f588a66c3
+  alt_text: A lake drawn as one box of phosphorus, volume 4 million cubic metres. An arrow in brings 600 kilograms a year
+    with the stream; arrows out carry phosphorus away with the outflow, 2 million cubic metres a year, and down to the sediment.
+  caption: The lake drawn as one box with an inflow and two outflows
+  purpose: Shows the lake as one well-mixed box with one inflow and two outflows, the picture the mass balance is written
+    from.
+- unit_id: unit-01
+  dest: assets/figures/unit-01/residence-times.svg
+  source: course-draft-bundle/content/figures/unit-01/residence-times.svg
+  sha256: 7606d656538ecb9bf6f3a21eb86d947d37138be203755f49349f8a1857c0b4fe
+  alt_text: 'Horizontal bar chart of water residence time in years: Farm pond 0.1, Mill Lake 2, Long Lake 6.5, Deep Lake
+    12.'
+  caption: Residence times of four invented lakes
+  purpose: Shows how widely water residence time varies between lakes, which sets how fast each one responds to a change
+    in its load.
+- unit_id: unit-01
+  dest: assets/figures/unit-01/approach-to-steady-state.svg
+  source: course-draft-bundle/content/figures/unit-01/approach-to-steady-state.svg
+  sha256: 73797595e36ac83856e4a9bb421befafee68e75b916381ab91fbbace9d315264
+  alt_text: Curve of Mill Lake phosphorus over 6 years, rising from 0 quickly at first and then more slowly toward a dashed
+    line at 150 micrograms per litre; it passes about 95 at year 1 and reaches about 95 percent of 150 by year 3.
+  caption: Phosphorus concentration rising toward steady state
+  purpose: Shows a lake's concentration approaching steady state over about three response times after a new load begins.
+- unit_id: unit-02
+  dest: assets/figures/unit-02/first-order-decay.svg
+  source: course-draft-bundle/content/figures/unit-02/first-order-decay.svg
+  sha256: 0944b26fb098d7ab17cfa17a7c6b36abfe1d157b89e105ee31d197518b297da3
+  alt_text: 'Curve of a pollutant concentration falling from 100 percent at day 0, with dotted guides marking a three-day
+    half-life: 50 at day 3, 25 at day 6 and 12.5 at day 9.'
+  caption: First-order decay with a three-day half-life
+  purpose: Shows first-order decay removing the same fraction in each half-life, not the same amount.
+- unit_id: unit-02
+  dest: assets/figures/unit-02/logistic-vs-exponential.svg
+  source: course-draft-bundle/content/figures/unit-02/logistic-vs-exponential.svg
+  sha256: 699bdfeaf18891817b509bc91673f1591b82239fbc299ae89d0456ed2a6a89f2
+  alt_text: Two curves of algal chlorophyll over 14 days, both starting at 5 micrograms per litre. The dashed exponential
+    curve leaves the chart before day 7; the logistic curve bends near day 6 at 100 and levels off toward a carrying capacity
+    of 200.
+  caption: Exponential and logistic growth of algae
+  purpose: Shows exponential and logistic growth agreeing early and parting as the logistic curve bends at half its carrying
+    capacity.
+- unit_id: unit-02
+  dest: assets/figures/unit-02/feedback-loops.svg
+  source: course-draft-bundle/content/figures/unit-02/feedback-loops.svg
+  sha256: 73a4811f269c272356094ccb1e4353052e68e50210f3f9808c92f83ec01e495c
+  alt_text: 'Causal loop diagram: algal biomass raises the growth of new algae, which raises algal biomass, a reinforcing
+    loop marked R. Algal biomass also uses up dissolved nutrients, and fewer nutrients slow growth, a balancing loop marked
+    B.'
+  caption: A reinforcing loop and a balancing loop in a lake
+  purpose: Shows the reinforcing and balancing loops behind logistic growth of algae, with the sign of each causal link.
+- unit_id: unit-03
+  dest: assets/figures/unit-03/causal-pathway.svg
+  source: course-draft-bundle/content/figures/unit-03/causal-pathway.svg
+  sha256: a0b90885e58a1d051d47914156def298186b6b677536e0dae86a583550335d8c
+  alt_text: 'Causal diagram: heavy rain and paved or farmed land raise storm runoff, which carries nitrogen to the lake;
+    nitrogen feeds algae; decaying algae use up bottom-water oxygen. Warm, calm water has dashed arrows to both algae and
+    low oxygen.'
+  caption: A causal pathway from rain and land cover to low oxygen
+  purpose: Shows the causal pathway from rain and land cover to low bottom-water oxygen, and warm, calm water as a common
+    cause of algae and low oxygen.
+- unit_id: unit-03
+  dest: assets/figures/unit-03/export-coefficients.svg
+  source: course-draft-bundle/content/figures/unit-03/export-coefficients.svg
+  sha256: 469c6ce5bd3cec45df1c1667eb7ea627d52a5c75f80f95eff7f93d4ce2c25e0f
+  alt_text: 'Bar chart of nitrogen export in kilograms per hectare per year: forest 2.5, pasture 9, urban 11, row crops
+    22.'
+  caption: Yearly nitrogen export by land cover
+  purpose: Shows how strongly nitrogen export differs between land-cover types, the numbers a watershed load estimate multiplies
+    by area.
+- unit_id: unit-03
+  dest: assets/figures/unit-03/bloom-oxygen-by-summer.svg
+  source: course-draft-bundle/content/figures/unit-03/bloom-oxygen-by-summer.svg
+  sha256: 81a00880553d256661ed09b0cff7c927d20d7671edc0f9032dcc1f1f849e1aa3
+  alt_text: Scatter plot of bottom-water oxygen against chlorophyll for 20 lake-summers. Ten cool summers cluster at low
+    chlorophyll and high oxygen, ten warm summers at high chlorophyll and low oxygen; within each group oxygen falls more
+    gently.
+  caption: Algal biomass and bottom-water oxygen in twenty lake-summers
+  purpose: Shows a pooled relationship between algae and oxygen that weakens within cool and warm summers, the signature
+    of a confounder.

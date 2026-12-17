@@ -1,0 +1,415 @@
+# v3 record — INTEGRATION artifact contract. NON-EXECUTABLE specification (the read-only Courseware
+# Context Gateway, protocol v0.1). ACTIVE since 2026-09-11 by Matt Hester's owner decision, recorded in
+# decisions/integration/courseware_gateway_activation.2026-09-11.yml, which binds this record by path
+# and SHA-256. HISTORY: it entered canonical as a candidate through gateway commit 2dc3c522 and the
+# R11 fast-forward (canonical main then at ced52c2a); repository integration was never acceptance or
+# activation. Activation is not real-course inspection authority, not model permission, and not a
+# widening of the route posture: the first real-course inspection remains a separate owner decision.
+id: contract:courseware_gateway
+kind: artifact_contract
+version: 0.2.0
+title: Courseware Context Gateway (read-only, provider-neutral, v3-owned)
+owner: authoring
+target_surface: private
+lifecycle: active
+status: active
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Governed Courseware Studio M1.1 tranche A (mission GCS-M1.1A-V3-READ-GATEWAY-001, 2026-08-30).
+    Matthew Hester separately authorized a narrow v3-only foundation candidate while Studio M1 R3
+    remains unaccepted, on the explicit ground that it modifies no Studio product, connects no model,
+    transmits no course content, and begins no M2. This record is the governed home of the protocol
+    that candidate speaks. It authorizes nothing.
+
+summary: >
+  ONE versioned, provider-neutral, one-request-per-process READ-ONLY protocol by which a future
+  Governed Courseware Studio client may ask this repository three questions about ONE recognized
+  Curriculum Agent v3 Course Draft carrier: what the provider supports (capabilities), what safe
+  metadata and plan-bound Markdown/QMD artifacts the carrier holds (inspect_course), and the exact
+  bounded bytes, classification, provenance, and citation locators of ONE explicitly selected
+  artifact (prepare_context). The gateway interprets current Course Draft records, discovers
+  capability, inspects metadata, selects safely, snapshots content, classifies data, records
+  source-use evidence, and reports bounded diagnostics — and owns nothing else.
+
+what_it_does_not_do: >
+  It is not an agent, not an answer route, not a production facade, and not a general filesystem
+  browser. It selects no provider or model, builds no prompt, produces no answer, renders nothing,
+  runs no validator, approves nothing, publishes nothing, writes nothing anywhere, opens no network
+  connection, spawns no process, and reads no private assessment, key, rubric, bank, secure, LMS,
+  student, or instructor material. It owns no Studio UI, no consent flow, no source-rights decision,
+  no private-read grant, and no human approval or acceptance. It may not become the public contract
+  of any existing production CLI, and no existing Authoring, Assessment Production, Polish, render,
+  approval, or release behaviour changes because it exists.
+
+# --- protocol identity -----------------------------------------------------------------------------
+protocol:
+  identity: curriculum-agent-courseware-gateway/v0.1
+  implementation_version: 0.1.0
+  transport: >
+    ONE strict JSON request object on stdin; exactly ONE strict JSON response object on stdout;
+    diagnostics on stderr only when necessary; one request per process. No daemon, socket, HTTP
+    listener, shell, or interactive prompt exists or may be added under this identity.
+  arguments: >
+    NONE. No course root, path, artifact id, content, question, or credential is ever conveyed in a
+    command argument or an environment variable. The transport refuses any command line before it
+    reads stdin.
+  required_response_fields:
+    - protocol                          # the protocol identity this response speaks
+    - gatewayVersion                    # the implementation version that answered
+    - requestId                         # echoed; null when the envelope could not be parsed
+    - operation                         # echoed; null when the operation could not be determined
+    - outcome                           # success | refused | failed
+    - writesPerformed                   # ALWAYS false
+    - networkUsed                       # ALWAYS false
+  fail_closed: >
+    An unknown key, an unknown protocol identity, an unknown operation, an unknown enum value, an
+    unparseable body, an oversized body, or a missing required field is a TYPED refusal. There is no
+    permissive branch and no default that admits an unknown.
+
+operations:
+  - id: capabilities
+    input: none beyond the envelope
+    returns: >
+      supported protocol versions and operations; the supported project kind (v3-course-draft); the
+      supported context media - text/markdown alone, because the closed notes/<unit_id>.qmd route
+      makes .qmd the only extension a recognized carrier can present, so no other medium is
+      reachable in v0.1; the supported scope (one artifact); the
+      explicitly unsupported scopes (group, course, source-record content, private assessment,
+      instructor materials, arbitrary fallback, PDF/HTML/OCR); every ceiling - byte, item, deadline,
+      source-entry, source-URL, and citation-heading; the
+      no-write / no-network / no-subprocess / no-model guarantees; the closed refusal-code and
+      warning-code vocabularies; the conservative route-use posture; and the implementation version.
+  - id: inspect_course
+    input: request id; the selected root, conveyed only on stdin, as an absolute local path or a
+      file URI; declared limits; a declared deadline
+    returns: >
+      an opaque root reference, a deterministic course snapshot identity, SAFE course metadata whose
+      every field carries known | missing | unknown | conflict, source-use evidence, and a
+      provider-scoped inventory of the receipt's PLAN-BOUND Markdown/QMD pages with redacted RELATIVE
+      labels — never an absolute path — plus the full validated manifest row count. A page that cannot
+      be selected carries the TYPED refusal code a later prepare_context on it would return, beside its
+      reason, so a client never has to read prose to learn what happened. No per-course whole-tree
+      integrity block is returned: nothing about the course was measured, so the limitation is declared
+      once in capabilities as wholeTreeIntegrityMeasured: false instead of appearing beside real
+      findings where a reader could mistake an absence for one.
+  - id: prepare_context
+    input: request id; the selected root on stdin; ONE artifact id previously issued by
+      inspect_course; the exact expected course snapshot identity and artifact content digest;
+      byte/item limits; a declared deadline
+    returns: >
+      exactly ONE context item carrying provider-scoped course and artifact ids, a safe display
+      title and relative label, the media type, the exact content SHA-256, complete or explicitly
+      truncated UTF-8 text, a heading-and-line-range citation index, artifact visibility, data class,
+      contentTrust untrusted-evidence, authority references, source-use evidence, and explicit
+      omissions and warnings.
+
+# --- the supported carrier, pinned exactly ---------------------------------------------------------
+supported_carrier:
+  project_kind: v3-course-draft
+  kernel_version: 0.2.0
+  runbook_ref: runbook:authoring:course_draft
+  governed_records_read:
+    - _state/course_draft/production_receipt.yml       # contract:course_draft_runtime_records
+    - _state/course_draft/approved_plan.yml            # contract:course_draft_plan
+    - _state/course_draft/approval_record.yml          # contract:course_draft_approval
+  destination_grammar: >
+    A staged destination is refused on SHAPE, before any join, lstat, stat, realpath, or open, for:
+    every C0 control U+0000-U+001F and U+007F including TAB, LF, and CR; the Windows-invalid filename
+    characters < > : " | ? * - the colon carrying NTFS alternate-data-stream syntax; any backslash;
+    a leading separator; a drive qualifier; a UNC, extended-length (\\?\) or device (\\.\) prefix in
+    either separator form; a home-relative prefix; traversal or empty segments; a trailing space or
+    dot; a reserved device stem (NUL, CON, COM1...) in any segment; and any segment normalization
+    mismatch. Duplicate identity is decided on an NFC-normalized, case-folded key, so an exact
+    duplicate and a case-only alias both refuse.
+  root_grammar: >
+    On Windows only a fully qualified LOCAL DRIVE root is accepted - a drive letter, a colon, then a
+    separator. Drive-relative, separator-rooted-without-a-drive, UNC, network-share, device-namespace,
+    extended-length, reserved-device, and control-bearing roots are all refused BEFORE any filesystem
+    syscall, which is what keeps networkUsed: false true (stat-ing a UNC path would open an SMB
+    connection). The selected root's existing ancestors are then swept for symlink, junction, and
+    reparse indirection, and the resolved real path must equal the requested absolute path - the same
+    rule the Course Draft kernel applies to a target root.
+  private_state_read_rule: >
+    Those THREE fixed relative names are the ONLY paths beneath `_state/` this gateway may ever open.
+    They are Authoring-lane GOVERNANCE records, not assessment content; the gateway can neither name
+    nor reach an assessment, key, rubric, bank, secure, LMS, student, or instructor carrier, and it
+    projects those three records through a fixed field allowlist rather than absorbing them.
+  recognition_conditions: >
+    All of: the three records exist under their exact fixed names and declare their exact schemas;
+    the receipt pins the supported kernel version and runbook; no lifecycle marker
+    (render_transaction.yml, staging_marker.yml) is present; the receipt's recorded course_root and
+    the approval's target_root are the selected root; the three records agree on plan id, plan
+    digest, approval id, approval scope, and course; the approval's response is affirmative, its
+    scope is local_draft_and_preview, and its negative-authority block is present and all-false; and
+    the receipt's and plan's draft-only ceilings are present and all-true. Anything else refuses.
+  artifact_surface: >
+    EXACTLY the receipt's staged_pages — the pages the approved plan bound. Compiler-owned shell
+    pages, generated navigation, staged assets, rendered `_site` output, and every private record are
+    outside the surface by construction, because the only enumeration is the receipt's own record.
+    THERE IS NO CODE PATH THAT ENUMERATES A DIRECTORY: the gateway contains no os.walk, listdir,
+    scandir, glob, rglob, or iterdir, so an unlisted file is unreachable however it is named, and it
+    never degrades to filesystem discovery. It opens exactly two kinds of file — the three fixed
+    governance records, and a receipt-listed artifact that has already passed shape, containment,
+    classification, media, and size screening.
+  receipt_validation_rule: >
+    TWO PASSES, in this order. PASS ONE validates EVERY staged_pages row - before any display limit
+    and before any file is opened - requiring a mapping row, a governed slug unit id outside the
+    compiler-reserved set, a bounded single-line scalar title, a lowercase 64-hex digest, a safe
+    destination, the exact closed route notes/<unit_id>.qmd, deliverable public classification, and no
+    duplicate under a portable NFC-casefolded identity key. Any defect makes the governed receipt
+    MALFORMED and refuses the whole operation, echoing nothing but the row index and a typed code.
+    PASS ONE then computes a deterministic normalized receipt-manifest fingerprint over every
+    validated row; that fingerprint is gateway-owned identity and is NOT the canonical plan digest.
+    PASS TWO applies maxInventoryItems and opens or hashes only displayed, receipt-listed public
+    pages. maxInventoryItems is a DISPLAY bound a caller chooses; it never bounds what is validated,
+    so a malformed row beyond the limit still refuses.
+  hostile_destination_rule: >
+    A receipt destination that is absolute, drive-qualified, UNC, device-qualified, extended-length,
+    traversing, control-bearing, home-relative, reserved-device, or otherwise incapable of denoting a
+    contained relative file makes the governed record MALFORMED, and inspect_course refuses the whole
+    operation with a closed typed code. The hostile destination is never returned in a label, a
+    warning, a refusal detail, on stdout, or on stderr; only the staged-page row INDEX and the code
+    leave the gateway.
+
+# --- classification (default-deny) -----------------------------------------------------------------
+data_classes:
+  deliverable:
+    - public-course-material
+  recognized_non_deliverable:
+    - private-governance-record
+    - private-assessment
+    - instructor-material
+    - student-data
+    - lms-material
+    - unknown
+classification_rule: >
+  A recorded destination reaches `public-course-material` only by being a plan-bound page with a
+  supported text extension whose path trips NO signal in the SHARED boundary core
+  (scripts/_boundary_terms.py) and none of the instructor / student / LMS / assessment path
+  vocabularies. Everything else is a non-deliverable class with a stated reason, is listed but never
+  selectable, refuses at prepare_context, and is NEVER OPENED — a screened page is classified from
+  receipt metadata alone, so its bytes are not read, not hashed, and not stat-ed for content. A
+  conservative miss costs one artifact; a permissive miss costs the boundary.
+classification_lexicon_provenance: >
+  Stated exactly, because the two halves differ. The private-assessment, key, rubric, bank, secure,
+  and solutions vocabulary is TAKEN FROM the shared boundary core and is not restated, so that lexicon
+  keeps one home. The instructor / student / LMS / assessment path-token sets ARE provider-specific
+  SUPPLEMENTAL terms defined in this gateway: the shared core answers a different question (what may
+  sit on a public surface) and does not name those carriers by path token, which is what a context
+  provider must screen. This contract therefore does NOT claim "no parallel terms" — it claims that
+  the core's lexicon is reused unmodified and that the supplements widen refusal only, never narrow
+  it.
+
+# --- source-use evidence, and the route-use posture it can never widen -----------------------------
+source_use_evidence: >
+  Projected from the approved plan's recorded source posture: student cost, primary source of truth,
+  and per source the id, role, access status, licence label, licence status, and verification date. A
+  missing, malformed, or unrecognized posture REFUSES — delivering course text with no recorded source
+  posture is the unknown-permission case docs/security-model.md §4 blocks. An unverified licence is
+  reported honestly and is NEVER restated as verified, open, or release-ready. External destinations
+  in the delivered body are matched against the declared posture under the CURRENT v3 canonicalization
+  rule, restated verbatim from scripts/_course_draft.py (_URL_PARTS_RX, _remove_dot_segments,
+  _canonical_url, _matches_approved_source) and never imported, because that module is write-capable.
+  The rule: lowercase scheme and host, default port stripped, RFC 3986 dot segments removed, one
+  trailing slash removed, QUERY PRESERVED, fragment dropped, and userinfo making a URL correspond to
+  nothing. A declared source covers its own sub-pages at a "/" segment boundary and nothing else. An
+  unmatched destination is warned, never silently accepted, and closes every route. The focused
+  validator drives a differential matrix against the owner module's own helpers, so a divergence is a
+  test failure rather than a silent second opinion.
+route_use:
+  local_inference: human-review          # ONLY under the v0.1 clean posture below; otherwise deny
+  department_inference: human-review     # same
+  cloud_inference: deny                  # unconditional under this contract
+  v0_1_clean_posture: >
+    Stated as a rule rather than left implicit. CLEAN means every declared source carries
+    access_status open_verified AND licence status verified AND a usable verified_on date, and no
+    source-use or drift warning was raised at all. open_unverified, local_only, a declared or
+    unverified licence, malformed evidence, a binding-drift warning, or a posture declaring NO sources
+    is NOT clean and closes local and department inference to deny. A source URL must parse strictly:
+    HTTPS scheme, a well-formed host, no userinfo, no controls - a URL such as
+    https://trusted.example@evil.example/x displays one host and reaches another, and is refused
+    rather than normalized.
+  rule: >
+    The gateway does not invent model-use permission and cannot be argued into one. Public
+    availability, a citation, an open licence label, and a declared site URL are explicitly NOT cloud
+    permission. Only a later, separately human-approved contract may widen this, and until it exists
+    the posture above is the ceiling.
+
+# --- refusal boundaries (each is a typed code in a CLOSED vocabulary) -------------------------------
+refuses:
+  - unsupported root, unrecognized carrier, or ambiguous Course Draft layout
+  - malformed, unsupported, or conflicting record versions; a YAML alias or duplicate key in a
+    governed record
+  - an unsettled production lifecycle (the Course Draft kernel owns its settlement)
+  - a moved, copied, or relocated draft whose recorded course root is not the selected root
+  - absolute, escaping, symlinked, junctioned, reparse-backed, or out-of-root artifact targets
+  - any caller-supplied path, by name; an artifact is addressed ONLY by an id this gateway issued
+  - unknown or non-deliverable content classification
+  - assessment, key, rubric, bank, secure, LMS, student, or instructor-material carriers
+  - non-text, invalid UTF-8, empty, or oversized content, and unsupported media
+  - missing or unknown source-use evidence
+  - snapshot drift, digest drift, or a broken plan binding
+  - deadline expiry, and any declared limit above the gateway ceiling
+  - protocol or version mismatch, unknown operation, unknown key, unknown enum value
+  - any operation that would require a write, a model, a network call, a render, a validator run, an
+    approval, or a production action — no such operation exists, so each is `unknown_operation`
+
+# --- security invariants, and where each is enforced -----------------------------------------------
+security_invariants:
+  no_file_write: >
+    Enforced three ways. (1) scripts/_courseware_gateway.py opens files at exactly ONE call site, in
+    binary read mode, and carries no mutation, subprocess, socket, environment, dynamic-execution, or
+    DIRECTORY-ENUMERATION construct — asserted statically by the focused validator over the engine's
+    own source, with the detector itself proved non-vacuous. (2) scripts/courseware_gateway.py installs a
+    process audit guard (`install_read_only_guard`) AFTER imports and warm-up and BEFORE it reads a
+    byte of the request; the guard refuses a write-mode open, a filesystem mutation, a link
+    operation, a subprocess, a native call, and every network syscall at the interpreter level, and
+    cannot be uninstalled. (3) the focused validator hashes the fixture tree, the candidate's own
+    gateway paths, and the synthetic carrier before and after EVERY operation and proves byte
+    identity.
+  no_network: >
+    The gateway code initiates no network API call and no network-path access: it imports nothing
+    network-capable, its audit guard refuses socket, name-resolution, and URL-request events, and a
+    UNC, network-share, device-namespace, extended-length, drive-relative, or reserved-device root is
+    refused ON SHAPE before any lstat, realpath, stat, or open — which matters because merely stat-ing
+    a UNC path on Windows would initiate an SMB connection. `networkUsed: false` is therefore a claim
+    about THIS CODE. It cannot certify the behaviour of the underlying operating system, or of a
+    synchronised or network-backed filesystem the selected root happens to sit on.
+  no_subprocess: no subprocess or shell execution from the gateway; the guard refuses spawn events.
+  safety_projection: >
+    This gateway does NOT perform canonical Course Draft validation and must never be read as doing
+    so. It enforces a CLOSED safety projection — the exact facts that decide whether reading one
+    public page out of this carrier is safe — published verbatim by `capabilities` as
+    `safetyProjection`, together with the authoritative validators it does NOT run
+    (check:course_draft_plan_structure, check:course_draft_approval_structure,
+    check:course_draft_runtime_records). Those validators are deliberately not imported: importing
+    them would pull write-capable Authoring modules into a read-only surface. A carrier this gateway
+    accepts may still be invalid in ways the projection does not examine. The projection covers exact
+    schema/kernel/runbook recognition; course-root and target-root binding; plan id/digest, approval
+    id/scope, and course agreement; the exact approval question, affirmative response, permitted
+    decision source, exact covers, all ten required negative-authority keys, the forbidden authority
+    claims, and refusal when revoked is true; complete all-true draft-only ceilings in both plan and
+    receipt; the receipt's four authority bindings and its staged-page row and digest shape; and the
+    source-use posture. The few authoritative constants it restates are proved EQUAL to the owning
+    checkers' constants by the focused validator, so they cannot drift.
+  snapshot_basis: >
+    courseSnapshotId is a gateway-owned deterministic digest - NOT the canonical plan digest - over
+    everything a caller can see plus everything validated: the protocol and project kind, the gateway
+    version, the opaque rootRef (response-visible carrier identity that MOVES when the carrier does,
+    so two byte-identical courses at different governed roots are different carriers), the projected
+    safe metadata, the full receipt-manifest fingerprint and row count, the
+    declared inventory limit, the displayed inventory with expected and observed digests and each
+    row's binding and selectability state, the normalized source-use evidence, and every
+    route-affecting warning code. A snapshot narrower than the response would let a response-visible
+    fact change while the identity stayed put, which is the drift the identity exists to catch.
+    prepare_context refuses snapshot drift before any delivery.
+  auxiliary_ceilings: >
+    v0.1 bounds three surfaces a governed record could otherwise make arbitrarily large. Every
+    ceiling is INCLUSIVE: a record AT the ceiling is projected or indexed COMPLETELY, and only a
+    record ABOVE it refuses. What is refused is never silently truncated, because shortening
+    provenance or a citation index hands a caller something incomplete that looks complete. The
+    three ceilings are at most 128 declared sources, at most 2,048 characters in a declared source
+    URL, and at most 1,024 citation headings in one artifact, and the focused validator proves both
+    sides of each exact boundary: 128 declared sources project completely and 129 refuse; a valid
+    HTTPS source URL of exactly 2,048 characters projects and one of exactly 2,049 refuses; 1,024
+    citation headings index completely and 1,025 refuse. All three are published in capabilities.
+    The deadline is checked while projecting sources and while scanning citation lines, and
+    duplicate-heading slug assignment is amortized O(1) - the previous implementation restarted its
+    suffix search for every duplicate, which is a quadratic on caller-influenced content whether or
+    not anyone means it that way. That property is established by a DETERMINISTIC operation count
+    over the per-base counter, bounded by a documented linear function, and not by any wall-clock
+    scaling measurement.
+  response_projection: >
+    Every projected record value passes a TYPED projector fixing its type, its vocabulary where one
+    exists, its length ceiling, and its control/path-shape policy. A mapping or a list where a scalar
+    belongs projects as `unknown` and is never recursively copied into a response. `_json_safe` is a
+    SERIALIZATION safety net only and is explicitly NOT the privacy or schema control. The v0.1 slice
+    carries no authored course prose - audience, course intent, and contact pattern were removed
+    because none of them identifies a carrier. No approval, operator, or recorder identity is ever
+    returned; bounded bibliographic author/organisation attribution IS returned, as source-use
+    evidence, and that is the precise claim. There is exactly ONE safe projected course id: the typed
+    projection is read once, in project_metadata, and artifact identity and the delivered context
+    item's courseId both derive from it - never from the raw record field. The focused validator
+    asserts that single read site statically.
+  attribution_ceiling: >
+    Approval identity is POLICY-ATTRIBUTED, not cryptographically authenticated: anyone able to write
+    the record can write any name into it. This gateway establishes neither full Course Draft validity
+    nor authentic human identity, and claims neither.
+  no_write_capable_imports: >
+    The engine's TRANSITIVE import closure is the standard library, PyYAML, and exactly two local
+    modules — scripts/_boundary_terms.py (the shared boundary CORE) and the scripts/_control_model.py
+    it reads its authorization ladder from. Neither carries a write, subprocess, or network path. No
+    Authoring, Assessment Production, Polish, rendering, approval, or release entry point is reachable
+    at any depth, and the focused validator walks the closure by AST rather than trusting the
+    top-of-file lines — a write-capable module reached through one intermediate hop would satisfy a
+    shallow check and still sit one attribute lookup from a surface that claims it cannot write.
+  no_credentials: no environment-variable or command-line credential path exists; the transport reads
+    neither.
+  safe_errors: >
+    Every diagnostic passes one sanitizer: no control characters, no drive-qualified/UNC/rooted path
+    shape, bounded length. No absolute path and no course text appears in any refusal message, and the
+    validator asserts it over adversarial probes.
+  untrusted_evidence: >
+    Delivered content carries contentTrust `untrusted-evidence`. The operation, the limits, and the
+    deadline are fixed by parsing the envelope to completion BEFORE any file is opened, so no byte of
+    any read file can select an operation, widen a limit, authorize a route, or change a
+    classification. Instruction-shaped text inside course content is reported, never obeyed
+    (OPERATING_RULES.md §4; docs/security-model.md §2).
+  strict_json: >
+    The request body is decoded by a strict decoder owned by the engine, not by json.loads: a
+    duplicate object key at ANY nesting depth, NaN, Infinity, -Infinity, trailing content, a second
+    JSON value, and a non-object top-level value are each refused. Each of those would otherwise let
+    two readers of the same bytes disagree about what was requested.
+  refusal_correlation: >
+    A refusal echoes requestId and operation whenever both are syntactically recoverable AND safe: the
+    id only when it already matches the safe id vocabulary, the operation only when it is one this
+    gateway actually has. Anything else is echoed as null — correlation is worth less than an echo
+    channel for attacker-chosen text.
+  yaml_inertness: >
+    Governed records load through an inert loader that refuses YAML aliases (the shape an expansion
+    bomb takes) and duplicate mapping keys (which make a record say two things and a reader believe
+    one). No executable tag, no merge key, no code path executes anything a record contains.
+
+checked_by: check:v3_courseware_gateway
+executable: scripts/_courseware_gateway.py
+transport: scripts/courseware_gateway.py
+validator: scripts/validate_v3_courseware_gateway.py
+reuses: >
+  scripts/_boundary_terms.py — the SHARED boundary core's private-path lexicon and public-render
+  surface test, reused unmodified rather than restated. Provider-specific instructor / student / LMS /
+  assessment path tokens are SUPPLEMENTAL and are declared as such in
+  classification_lexicon_provenance above. The gateway deliberately does NOT reimplement the Course
+  Draft canonical plan digest: a second digest implementation is refused by this repository, so
+  cross-record agreement plus exact byte digests carry the binding instead, and that limitation is
+  stated below rather than papered over.
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+  - control:source_authority_classification
+
+human_reserved: >
+  RECORDED FACTS, not pending decisions: repository integration (R11, 2dc3c522 and ced52c2a) and
+  activation (2026-09-11, the owner decision record named in the header). Everything below remains
+  reserved to Matthew: the first real-course inspection through this gateway; connecting any model
+  or inference route, or widening the route posture; every source-rights and licence
+  determination; every private-content read grant; publication, deployment, LMS action, release,
+  correctness acceptance, and accessibility sign-off; and whether any delivered artifact is fit for
+  any purpose whatsoever.
+
+owner_model_note: >
+  This is an INTEGRATION SEAM owned by the AUTHORING lane, exactly as `owner: authoring` above
+  records. It introduces no third owner lane and revises nothing in docs/run-model.md: the two owner
+  lanes remain authoring and assessment_production. `contracts/integration/` and `checks/integration/`
+  are directories, not domains.
+limitations: >
+  TRANSPORT AND INSPECTION EVIDENCE ONLY. A successful response proves that one governed Course Draft
+  carrier was recognized and that the delivered bytes hash exactly as recorded. It is not correctness,
+  not pedagogical adequacy, not accessibility conformance, not source-rights clearance, not
+  acceptance, not release, and not permission to send anything to any model. Recognition is
+  filesystem-and-record evidence: it cannot prove an authentic lifecycle, and v3 approval attribution
+  is policy-attributed rather than cryptographically authenticated — a ceiling this contract neither
+  improves on nor pretends to. ALL evidence remains SYNTHETIC-FIXTURE evidence; no real course has
+  been inspected, and the first inspection is its own owner decision.

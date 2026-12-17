@@ -1,0 +1,210 @@
+# BAD fixture — ONE mutation away from guide_week.clean: a drafted MATHEMATICAL claim on a page that
+# prints no register marks carries no point_of_use_cue, so nothing on the page tells a reader the
+# example was machine-drafted. This is the compensating obligation the `none` mode turns on.
+expect_error_contains: carries no point_of_use_cue
+schema_type: instructor_meeting_guide
+guide_id: instructor_meeting_guide:fixture_guide_week_missing_cue
+granularity: one_week
+profile_ref: template_profile:instructor_guide_weekly_packet
+profile_version: "0.1.0"
+control_selection_ref: decisions/instructor_guide/instructor_guide_weekly_packet_selection.yml
+operation_ref: fixture_week_clean
+assessment_manifest_refs: []
+presentation:
+  register_legend: hidden
+  body_marks: none
+  audience: course_version_instructor
+  drafted_point_of_use_cue: "Draft — check the numbers before class."
+meeting:
+  # NO section, NO weekday, NO slot, NO derived date. A week packet's identity is the week.
+  course_ref: course:synthetic
+  course_title: SYNTH 10001, Synthetic Methods
+  term: Synthetic Term
+  week: 4
+  week_dates: Sep 14 - 18
+  week_theme: Synthetic comparisons
+  driving_question: How do outcomes differ across groups?
+meeting_scopes:
+  - scope_id: monday
+    preferred_label: Monday
+    order_index: 1
+  - scope_id: wednesday
+    preferred_label: Wednesday
+    order_index: 2
+dropped_meeting_scopes: []
+# ALWAYS PRESENT IN THE RECORD, and printed by nothing. Attribution is not weakened by being unprinted; it
+# is weakened by being unrecorded.
+register_legend:
+  - register_id: derived
+    display_label: from the course
+    compact_label: course
+    gloss: an observed fact about the course version
+  - register_id: selected
+    display_label: a recorded instructor choice
+    compact_label: chosen
+    gloss: a teaching or presentation choice a named human recorded
+  - register_id: guide_suggestion
+    display_label: draft, unreviewed
+    compact_label: draft
+    gloss: teaching support the harness itself drafted; endorsed by nobody
+  - register_id: common
+    display_label: course commitment
+    compact_label: commitment
+    gloss: a section-invariant commitment carried by reference from the sealed syllabus
+  - register_id: section_variable
+    display_label: yours to fill
+    compact_label: yours
+    gloss: declared because the vocabulary is closed; used by no role in a section-neutral packet
+roles:
+  - role_id: week_identity
+    scope_kind: guide
+    scope: guide
+    preferred_label: Week and central question
+    register: derived
+    render_as: list
+    order_index: 10
+    applicability: required
+    status: satisfied
+    claims:
+      - claim_id: identity.1
+        register: derived
+        text: SYNTH 10001, Synthetic Methods — Synthetic Term course version. Week 4 of the term (Sep 14 - 18).
+        source_ref: syllabus/synthetic_content_calendar.md
+  - role_id: assessment_overview
+    scope_kind: guide
+    scope: guide
+    preferred_label: Graded work this week
+    register: derived
+    render_as: list
+    order_index: 40
+    applicability: conditional
+    status: satisfied
+    claims:
+      - claim_id: assessment.1
+        register: derived
+        text: '`synth_week04_monday_exit_ticket` — exit ticket for the Monday meeting.'
+        source_ref: bank/manifests/week04_monday_exit_ticket.yml
+      # RELOCATED, NOT DELETED. Kept and checked here, surfaced in the run report, never printed.
+      - claim_id: assessment.absent.declared_minutes
+        register: derived
+        text: '`declared_minutes` is ABSENT from the projection: the manifest declares no structured field.'
+        source_ref: closed assessment metadata projection
+        presentation: record_only
+  - role_id: instructional_arc
+    scope_kind: guide
+    scope: guide
+    preferred_label: How the week runs
+    register: mixed
+    contributing_registers: [derived, selected]
+    child_claim_attribution: required
+    render_as: list
+    order_index: 50
+    applicability: required
+    status: satisfied
+    claims:
+      - claim_id: arc.1
+        register: derived
+        text: Monday is a concept day with a brief exit ticket near the end of class.
+        source_ref: syllabus/synthetic_content_calendar.md
+      - claim_id: arc.2
+        register: selected
+        text: Class time is for doing, not for re-narrating the page.
+        control_ref: class_time_stance
+  - role_id: provenance_and_limits
+    scope_kind: guide
+    scope: guide
+    preferred_label: About this packet
+    register: derived
+    order_index: 300
+    applicability: required
+    status: satisfied
+    claims: []
+  - role_id: meeting_teaching_goal
+    scope_kind: meeting
+    scope: monday
+    preferred_label: What this meeting has to land
+    register: mixed
+    contributing_registers: [selected, guide_suggestion]
+    child_claim_attribution: required
+    order_index: 120
+    applicability: required
+    required_kind: presence
+    control_ref: meeting_emphasis
+    status: satisfied
+    claims:
+      - claim_id: goal.monday
+        register: guide_suggestion
+        text: 'If one thing lands, make it this: students can read a difference between two groups off a display.'
+        stands_beside_question: q.meeting_emphasis.monday
+  - role_id: meeting_fallback_example
+    scope_kind: meeting
+    scope: monday
+    preferred_label: If the room stalls or finishes early
+    register: mixed
+    contributing_registers: [selected, guide_suggestion]
+    child_claim_attribution: required
+    order_index: 180
+    applicability: required
+    required_kind: presence
+    control_ref: fallback_depth
+    status: satisfied
+    claims:
+      - claim_id: fallback.monday.example
+        register: guide_suggestion
+        text: 'Spare example: group A has median 24 and group B has median 31. What is the headline difference?'
+        unverified: true
+  - role_id: instructor_notes_space
+    scope_kind: meeting
+    scope: monday
+    preferred_label: Notes
+    register: derived
+    order_index: 210
+    applicability: required
+    status: satisfied
+    claims: []
+    notes_space: 4
+  - role_id: meeting_teaching_goal
+    scope_kind: meeting
+    scope: wednesday
+    preferred_label: What this meeting has to land
+    register: mixed
+    contributing_registers: [selected, guide_suggestion]
+    child_claim_attribution: required
+    order_index: 120
+    applicability: required
+    required_kind: presence
+    control_ref: meeting_emphasis
+    status: satisfied
+    claims:
+      - claim_id: goal.wednesday
+        register: guide_suggestion
+        text: 'If one thing lands, make it this: students compute a conditional proportion with the right denominator.'
+        stands_beside_question: q.meeting_emphasis.wednesday
+  - role_id: instructor_notes_space
+    scope_kind: meeting
+    scope: wednesday
+    preferred_label: Notes
+    register: derived
+    order_index: 210
+    applicability: required
+    status: satisfied
+    claims: []
+    notes_space: 4
+open_questions:
+  - question_id: q.meeting_emphasis.monday
+    control_ref: meeting_emphasis
+    meeting_scope: monday
+    question: What is the ONE move the Monday meeting must land?
+    status: open
+  - question_id: q.meeting_emphasis.wednesday
+    control_ref: meeting_emphasis
+    meeting_scope: wednesday
+    question: What is the ONE move the Wednesday meeting must land?
+    status: open
+disclosures: []
+provenance_and_limits:
+  - Instructor-use draft, generated from this course version's own materials. It carries unreviewed,
+    machine-drafted teaching support checked by nobody.
+  - No review event happens inside the generator. Work the worked examples yourself before teaching from them.
+non_claims:
+  - that any meeting will fit the time available

@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>unit-03 – Introductory Quantitative Biology</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-ea57450cf74576ca82fdc8fc810d29ae.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../styles/course_family_sections.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Introductory Quantitative Biology</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../syllabus.html"> 
+<span class="menu-text">Syllabus</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../schedule.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../notes/unit-03.html">3 — Population growth and ecological modeling</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../notes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 — Cellular energetics and enzyme kinetics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 — Quantitative genetics and inheritance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-03.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">3 — Population growth and ecological modeling</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Resources</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="2">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#unit-3-population-growth-and-ecological-modeling" id="toc-unit-3-population-growth-and-ecological-modeling" class="nav-link active" data-scroll-target="#unit-3-population-growth-and-ecological-modeling">Unit 3 — Population growth and ecological modeling</a>
+  <ul class="collapse">
+  <li><a href="#where-this-unit-starts" id="toc-where-this-unit-starts" class="nav-link" data-scroll-target="#where-this-unit-starts">Where this unit starts</a>
+  <ul class="collapse">
+  <li><a href="#why-growth-models-matter" id="toc-why-growth-models-matter" class="nav-link" data-scroll-target="#why-growth-models-matter">Why growth models matter</a></li>
+  </ul></li>
+  <li><a href="#what-you-will-be-able-to-do" id="toc-what-you-will-be-able-to-do" class="nav-link" data-scroll-target="#what-you-will-be-able-to-do">What you will be able to do</a></li>
+  <li><a href="#words-worth-owning" id="toc-words-worth-owning" class="nav-link" data-scroll-target="#words-worth-owning">Words worth owning</a></li>
+  <li><a href="#exponential-growth" id="toc-exponential-growth" class="nav-link" data-scroll-target="#exponential-growth">Exponential growth</a>
+  <ul class="collapse">
+  <li><a href="#discrete-generations-multiply-each-step" id="toc-discrete-generations-multiply-each-step" class="nav-link" data-scroll-target="#discrete-generations-multiply-each-step">Discrete generations: multiply each step</a></li>
+  <li><a href="#continuous-growth-a-constant-per-capita-rate" id="toc-continuous-growth-a-constant-per-capita-rate" class="nav-link" data-scroll-target="#continuous-growth-a-constant-per-capita-rate">Continuous growth: a constant per-capita rate</a></li>
+  <li><a href="#doubling-time" id="toc-doubling-time" class="nav-link" data-scroll-target="#doubling-time">Doubling time</a></li>
+  </ul></li>
+  <li><a href="#carrying-capacity-and-logistic-growth" id="toc-carrying-capacity-and-logistic-growth" class="nav-link" data-scroll-target="#carrying-capacity-and-logistic-growth">Carrying capacity and logistic growth</a>
+  <ul class="collapse">
+  <li><a href="#why-growth-slows" id="toc-why-growth-slows" class="nav-link" data-scroll-target="#why-growth-slows">Why growth slows</a></li>
+  <li><a href="#the-logistic-equation" id="toc-the-logistic-equation" class="nav-link" data-scroll-target="#the-logistic-equation">The logistic equation</a></li>
+  <li><a href="#the-s-shaped-curve-and-its-inflection-point-at-k2" id="toc-the-s-shaped-curve-and-its-inflection-point-at-k2" class="nav-link" data-scroll-target="#the-s-shaped-curve-and-its-inflection-point-at-k2">The S-shaped curve and its inflection point at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">K/2</annotation></semantics></math></a></li>
+  </ul></li>
+  <li><a href="#what-limits-real-populations" id="toc-what-limits-real-populations" class="nav-link" data-scroll-target="#what-limits-real-populations">What limits real populations</a>
+  <ul class="collapse">
+  <li><a href="#density-dependent-factors" id="toc-density-dependent-factors" class="nav-link" data-scroll-target="#density-dependent-factors">Density-dependent factors</a></li>
+  <li><a href="#density-independent-factors" id="toc-density-independent-factors" class="nav-link" data-scroll-target="#density-independent-factors">Density-independent factors</a></li>
+  <li><a href="#what-the-logistic-model-leaves-out" id="toc-what-the-logistic-model-leaves-out" class="nav-link" data-scroll-target="#what-the-logistic-model-leaves-out">What the logistic model leaves out</a></li>
+  </ul></li>
+  <li><a href="#reading-carrying-capacity-from-a-time-series" id="toc-reading-carrying-capacity-from-a-time-series" class="nav-link" data-scroll-target="#reading-carrying-capacity-from-a-time-series">Reading carrying capacity from a time series</a></li>
+  <li><a href="#worked-example-1-a-logistic-population-in-a-tank" id="toc-worked-example-1-a-logistic-population-in-a-tank" class="nav-link" data-scroll-target="#worked-example-1-a-logistic-population-in-a-tank">Worked example 1: a logistic population in a tank</a></li>
+  <li><a href="#worked-example-2-harvesting-a-fish-stock" id="toc-worked-example-2-harvesting-a-fish-stock" class="nav-link" data-scroll-target="#worked-example-2-harvesting-a-fish-stock">Worked example 2: harvesting a fish stock</a></li>
+  <li><a href="#the-misreading-to-avoid" id="toc-the-misreading-to-avoid" class="nav-link" data-scroll-target="#the-misreading-to-avoid">The misreading to avoid</a></li>
+  <li><a href="#try-it-yourself" id="toc-try-it-yourself" class="nav-link" data-scroll-target="#try-it-yourself">Try it yourself</a></li>
+  <li><a href="#where-to-read-more" id="toc-where-to-read-more" class="nav-link" data-scroll-target="#where-to-read-more">Where to read more</a></li>
+  <li><a href="#where-this-goes-next" id="toc-where-this-goes-next" class="nav-link" data-scroll-target="#where-this-goes-next">Where this goes next</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../notes/unit-03.html">3 — Population growth and ecological modeling</a></li></ol></nav></header>
+
+
+
+
+<section id="unit-3-population-growth-and-ecological-modeling" class="level1">
+<h1>Unit 3 — Population growth and ecological modeling</h1>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>About these notes.</strong> This is a synthetic example course, built to show how a course site is put together. An AI model (Claude) wrote these notes, and the instructor reviews them for correctness. The populations, counts and fisheries in the examples are invented for teaching; the survey counts in one figure were generated by a computer model, not collected in the field.</p>
+</div>
+</div>
+<section id="where-this-unit-starts" class="level2">
+<h2 class="anchored" data-anchor-id="where-this-unit-starts">Where this unit starts</h2>
+<p>Put a few bacteria in a flask of fresh broth and count them every hour. At first the count doubles, then doubles again, faster and faster in absolute terms. A few hours later the broth is cloudy and the count has stopped rising. The same story, on a slower clock, describes deer introduced to an island, algae in a pond in spring, and yeast in a vat of fermenting grape juice.</p>
+<p>This unit builds the two simplest models of that story. The first, <strong>exponential growth</strong>, describes a population with unlimited resources, whose numbers multiply by a constant factor over each stretch of time. The second, <strong>logistic growth</strong>, adds a limit, the <strong>carrying capacity</strong>, and produces the S-shaped curve that rises, bends at a predictable point, and levels off. We will read both from graphs, compute with both, and then ask what the logistic model leaves out, because knowing where a model fails is as useful as knowing how to use it.</p>
+<section id="why-growth-models-matter" class="level3">
+<h3 class="anchored" data-anchor-id="why-growth-models-matter">Why growth models matter</h3>
+<p>Population models are working tools. Fisheries managers use them to set catch limits that a stock can sustain. Epidemiologists use the exponential model in the early days of an outbreak to estimate how fast cases double. Conservation biologists use them to judge whether a small population is recovering or sliding toward extinction, and microbiologists use them every time they grow a culture. In health careers you will meet the same mathematics in bacterial growth, in how a tumor’s growth slows, and in how quickly a drug is cleared from the body.</p>
+</section>
+</section>
+<section id="what-you-will-be-able-to-do" class="level2">
+<h2 class="anchored" data-anchor-id="what-you-will-be-able-to-do">What you will be able to do</h2>
+<p>By the end of this unit you should be able to:</p>
+<ul>
+<li>compute population size under discrete and continuous exponential growth, connect the two growth rates, and find a doubling time;</li>
+<li>explain carrying capacity and compute the per-capita and total growth rates of a logistic population at any population size;</li>
+<li>locate the inflection point of the logistic curve at half the carrying capacity, and explain why growth is fastest there;</li>
+<li>read a carrying capacity from a time series of counts, and name density-dependent and density-independent factors that limit growth.</li>
+</ul>
+</section>
+<section id="words-worth-owning" class="level2">
+<h2 class="anchored" data-anchor-id="words-worth-owning">Words worth owning</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 82%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>What it means in this unit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Population size, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math></td>
+<td>The number of individuals (or their density, such as cells per milliliter)</td>
+</tr>
+<tr class="even">
+<td>Per-capita growth rate</td>
+<td>The growth rate per individual: births minus deaths, per individual, per unit time</td>
+</tr>
+<tr class="odd">
+<td>Finite rate of increase, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></td>
+<td>The factor a population is multiplied by over one time step</td>
+</tr>
+<tr class="even">
+<td>Intrinsic rate of increase, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></td>
+<td>The per-capita growth rate when resources are unlimited, per unit time</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>N</mi><mi>/</mi><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">dN/dt</annotation></semantics></math></td>
+<td>The population growth rate: how fast <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> is changing, in individuals per unit time</td>
+</tr>
+<tr class="even">
+<td>Doubling time</td>
+<td>The time an exponentially growing population takes to double</td>
+</tr>
+<tr class="odd">
+<td>Carrying capacity, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></td>
+<td>The population size an environment can sustain over the long run</td>
+</tr>
+<tr class="even">
+<td>Logistic growth</td>
+<td>Growth whose per-capita rate falls in a straight line as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> approaches <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>Inflection point</td>
+<td>The point where a curve switches from steepening to flattening</td>
+</tr>
+<tr class="even">
+<td>Density-dependent factor</td>
+<td>A limit whose effect per individual grows stronger as the population gets denser</td>
+</tr>
+<tr class="odd">
+<td>Density-independent factor</td>
+<td>A limit, such as a frost, that kills a similar fraction whatever the density</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="exponential-growth" class="level2">
+<h2 class="anchored" data-anchor-id="exponential-growth">Exponential growth</h2>
+<section id="discrete-generations-multiply-each-step" class="level3">
+<h3 class="anchored" data-anchor-id="discrete-generations-multiply-each-step">Discrete generations: multiply each step</h3>
+<p>Some populations breed in pulses: annual plants, many insects, birds that nest once a year. For them it is natural to count once per breeding cycle and ask how the count changes from one census to the next. If each individual, on average, leaves the same number of individuals at the next census, the population is multiplied by the same factor every step:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>λ</mi><msub><mi>N</mi><mi>t</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mtext mathvariant="normal">so</mtext><mspace width="2.0em"></mspace><msub><mi>N</mi><mi>t</mi></msub><mo>=</mo><msub><mi>N</mi><mn>0</mn></msub><msup><mi>λ</mi><mi>t</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+N_{t+1} = \lambda N_t, \qquad \text{so} \qquad N_t = N_0 \lambda^t.
+</annotation></semantics></math></p>
+<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mn>0</mn></msub><annotation encoding="application/x-tex">N_0</annotation></semantics></math> is the starting size, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> counts time steps, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> (lambda) is the <strong>finite rate of increase</strong>. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda &gt; 1</annotation></semantics></math> the population grows, when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda = 1</annotation></semantics></math> it holds steady, and when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> is below 1 it shrinks. A population of 50 with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">\lambda = 1.5</annotation></semantics></math> becomes 75, then 112.5, then about 169, 253, 380, 570, 854 and 1,281 over eight generations. (Real counts are whole numbers; the decimals are what the model predicts on average.)</p>
+</section>
+<section id="continuous-growth-a-constant-per-capita-rate" class="level3">
+<h3 class="anchored" data-anchor-id="continuous-growth-a-constant-per-capita-rate">Continuous growth: a constant per-capita rate</h3>
+<p>Bacteria, humans and many other organisms reproduce continuously, with generations overlapping. For them it is natural to describe the rate of change at each moment. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> for the per-capita birth and death rates; then each individual adds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>b</mi><mo>−</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">r = b - d</annotation></semantics></math> to the population per unit time, and the population as a whole grows at</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>N</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>r</mi><mi>N</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{dN}{dt} = rN.
+</annotation></semantics></math></p>
+<p>You do not need calculus to read this: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>N</mi><mi>/</mi><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">dN/dt</annotation></semantics></math> is just the population growth rate, the number of individuals added per unit time at this moment. The equation says that rate is proportional to the number of individuals already present: twice as many individuals add twice as many new ones. The population size that obeys this rule over time is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>N</mi><mn>0</mn></msub><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mi>r</mi><mi>t</mi></mrow></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">
+N(t) = N_0\, e^{rt},
+</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>≈</mo><mn>2.718</mn></mrow><annotation encoding="application/x-tex">e \approx 2.718</annotation></semantics></math> is the base of natural logarithms.</p>
+<p>The two descriptions agree when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><msup><mi>e</mi><mi>r</mi></msup></mrow><annotation encoding="application/x-tex">\lambda = e^r</annotation></semantics></math>, or equivalently <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mo>ln</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">r = \ln \lambda</annotation></semantics></math>, for a time step of one unit. The population above, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">\lambda = 1.5</annotation></semantics></math> per generation, matches continuous growth with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mo>ln</mo><mn>1.5</mn><mo>≈</mo><mn>0.405</mn></mrow><annotation encoding="application/x-tex">r = \ln 1.5 \approx 0.405</annotation></semantics></math> per generation.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-03/exponential-discrete-continuous.svg" class="img-fluid figure-img" alt="Points for a census each generation, 50 times 1.5 to the t, from 50 to about 1,281 by generation 8, lie on a smooth curve of continuous growth with r about 0.405 per generation."></p>
+<figcaption>Discrete and continuous exponential growth from the same starting population</figcaption>
+</figure>
+</div>
+<p>In the figure the census points sit exactly on the continuous curve, because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><msup><mi>e</mi><mi>r</mi></msup></mrow><annotation encoding="application/x-tex">\lambda = e^r</annotation></semantics></math>. Notice the shape: the curve gets steeper and steeper. In each generation the population adds half of what it already has, so the absolute increase keeps growing even though the per-capita rate never changes.</p>
+</section>
+<section id="doubling-time" class="level3">
+<h3 class="anchored" data-anchor-id="doubling-time">Doubling time</h3>
+<p>An exponentially growing population takes the same amount of time to double, whatever its size. Setting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><msub><mi>N</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">N(t) = 2N_0</annotation></semantics></math> in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mi>r</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">N_0 e^{rt}</annotation></semantics></math> gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mtext mathvariant="normal">double</mtext></msub><mo>=</mo><mfrac><mrow><mo>ln</mo><mn>2</mn></mrow><mi>r</mi></mfrac><mo>≈</mo><mfrac><mn>0.693</mn><mi>r</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+t_{\text{double}} = \frac{\ln 2}{r} \approx \frac{0.693}{r}.
+</annotation></semantics></math></p>
+<p>A population growing at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.035</mn></mrow><annotation encoding="application/x-tex">r = 0.035</annotation></semantics></math> per year doubles in about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.693</mn><mi>/</mi><mn>0.035</mn><mo>≈</mo><mn>19.8</mn></mrow><annotation encoding="application/x-tex">0.693/0.035 \approx 19.8</annotation></semantics></math> years. A common shortcut, the rule of 70, divides 70 by the growth rate written as a percent: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>70</mn><mi>/</mi><mn>3.5</mn><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">70/3.5 = 20</annotation></semantics></math> years. For the population in the figure, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.693</mn><mi>/</mi><mn>0.405</mn><mo>≈</mo><mn>1.7</mn></mrow><annotation encoding="application/x-tex">0.693/0.405 \approx 1.7</annotation></semantics></math> generations.</p>
+</section>
+</section>
+<section id="carrying-capacity-and-logistic-growth" class="level2">
+<h2 class="anchored" data-anchor-id="carrying-capacity-and-logistic-growth">Carrying capacity and logistic growth</h2>
+<section id="why-growth-slows" class="level3">
+<h3 class="anchored" data-anchor-id="why-growth-slows">Why growth slows</h3>
+<p>No real population grows exponentially for long. As numbers rise, each individual gets a smaller share of food, water, nesting sites or light; wastes build up; predators and diseases find their targets more easily. Births per individual fall, deaths per individual rise, or both. The per-capita growth rate drops.</p>
+<p>The level at which births and deaths balance, so that the population stops growing, is the <strong>carrying capacity</strong>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>. It belongs to a population in a particular environment, not to a species: the same fish has a different <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> in a small pond and in a large lake, and a drought year can lower <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> for a time.</p>
+</section>
+<section id="the-logistic-equation" class="level3">
+<h3 class="anchored" data-anchor-id="the-logistic-equation">The logistic equation</h3>
+<p>The simplest way to make the per-capita growth rate fall with crowding is to let it fall in a straight line, from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> when the population is tiny to zero when it reaches <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">per-capita growth rate</mtext><mo>=</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><mi>N</mi><mi>K</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\text{per-capita growth rate} = r\left(1 - \frac{N}{K}\right).
+</annotation></semantics></math></p>
+<p>The factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>N</mi><mi>/</mi><mi>K</mi></mrow><annotation encoding="application/x-tex">1 - N/K</annotation></semantics></math> is the fraction of the carrying capacity still unused. Multiplying the per-capita rate by the number of individuals gives the <strong>logistic equation</strong> for the population growth rate:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>N</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>r</mi><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><mi>N</mi><mi>K</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{dN}{dt} = rN\left(1 - \frac{N}{K}\right).
+</annotation></semantics></math></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-03/per-capita-rate.svg" class="img-fluid figure-img" alt="Per-capita growth rate against N: flat at 0.5 per day for the exponential model; for the logistic model a straight line falling from 0.5 at N = 0 to zero at K = 1,000, passing 0.25 at N = 500."></p>
+<figcaption>Per-capita growth rate against population size under the two models</figcaption>
+</figure>
+</div>
+<p>The figure compares the two models for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">r = 0.5</annotation></semantics></math> per day and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">K = 1{,}000</annotation></semantics></math>. Under exponential growth the per-capita rate is the same at every size. Under logistic growth it falls steadily: at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>500</mn></mrow><annotation encoding="application/x-tex">N = 500</annotation></semantics></math>, half of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>, it is half of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>; at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">N = K</annotation></semantics></math> it is zero; and above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> it turns negative, so a population pushed above its carrying capacity shrinks back toward it.</p>
+<p>The logistic equation has three regimes you can read straight from it:</p>
+<ul>
+<li>when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> is much smaller than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>, the factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>N</mi><mi>/</mi><mi>K</mi></mrow><annotation encoding="application/x-tex">1 - N/K</annotation></semantics></math> is close to 1 and growth is nearly exponential;</li>
+<li>when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">N = K</annotation></semantics></math>, the factor is zero and the population stops changing;</li>
+<li>when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> is larger than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>, the factor is negative and the population declines.</li>
+</ul>
+</section>
+<section id="the-s-shaped-curve-and-its-inflection-point-at-k2" class="level3">
+<h3 class="anchored" data-anchor-id="the-s-shaped-curve-and-its-inflection-point-at-k2">The S-shaped curve and its inflection point at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">K/2</annotation></semantics></math></h3>
+<p>Over time a logistic population traces an S-shaped curve. Its formula is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mi>K</mi><mrow><mn>1</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac displaystyle="true"><mrow><mi>K</mi><mo>−</mo><msub><mi>N</mi><mn>0</mn></msub></mrow><msub><mi>N</mi><mn>0</mn></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>e</mi><mrow><mi>−</mi><mi>r</mi><mi>t</mi></mrow></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+N(t) = \frac{K}{1 + \left(\dfrac{K - N_0}{N_0}\right) e^{-rt}}.
+</annotation></semantics></math></p>
+<p>You can check that it starts in the right place: at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math> the exponential factor is 1, the denominator is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>/</mi><msub><mi>N</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">K/N_0</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>N</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">N(0) = N_0</annotation></semantics></math>. As <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> grows the exponential factor shrinks toward zero and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N(t)</annotation></semantics></math> approaches <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-03/logistic-vs-exponential.svg" class="img-fluid figure-img" alt="From 20 individuals with r = 0.5 per day, the exponential curve leaves the plot near day 8; the S-shaped logistic curve is steepest where it crosses K/2 = 500 near day 7.8 and levels off toward K = 1,000."></p>
+<figcaption>Logistic growth compared with exponential growth from the same start</figcaption>
+</figure>
+</div>
+<p>The two curves start together, because at first the population is far below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>. Then they part: the exponential curve keeps steepening, while the logistic curve is steepest where it crosses half the carrying capacity and flattens afterward. That crossing point is the <strong>inflection point</strong>, where the curve switches from bending upward to bending downward.</p>
+<p>Why is the inflection at exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">K/2</annotation></semantics></math>? Look at the growth rate as a function of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>. Multiplying out,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>N</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>r</mi><mi>N</mi><mo>−</mo><mfrac><mi>r</mi><mi>K</mi></mfrac><msup><mi>N</mi><mn>2</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\frac{dN}{dt} = rN - \frac{r}{K}N^2,
+</annotation></semantics></math></p>
+<p>which is a downward-opening parabola in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>, of the form <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><msup><mi>N</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">aN^2 + bN</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>−</mi><mi>r</mi><mi>/</mi><mi>K</mi></mrow><annotation encoding="application/x-tex">a = -r/K</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">b = r</annotation></semantics></math>. From college algebra, its vertex is at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>−</mi><mi>b</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>K</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">N = -b/(2a) = K/2</annotation></semantics></math>. So the population grows fastest, in individuals per unit time, when it is half of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>, and the fastest rate is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mfrac><mrow><mi>d</mi><mi>N</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mi>N</mi><mo>=</mo><mi>K</mi><mi>/</mi><mn>2</mn></mrow></msub><mo>=</mo><mi>r</mi><mo>⋅</mo><mfrac><mi>K</mi><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>r</mi><mi>K</mi></mrow><mn>4</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\left.\frac{dN}{dt}\right|_{N = K/2} = r \cdot \frac{K}{2}\left(1 - \frac12\right) = \frac{rK}{4}.
+</annotation></semantics></math></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-03/growth-rate-parabola.svg" class="img-fluid figure-img" alt="An upside-down parabola: dN/dt is zero at N = 0, peaks at 125 per day at N = 500, half the carrying capacity, and falls back to zero at N = K = 1,000."></p>
+<figcaption>Population growth rate against population size under the logistic model</figcaption>
+</figure>
+</div>
+<p>Below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">K/2</annotation></semantics></math> the growth rate rises as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> rises, so the curve of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> against time keeps steepening. Above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">K/2</annotation></semantics></math> the growth rate falls as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> rises, so the curve flattens. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">K = 1{,}000</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">r = 0.5</annotation></semantics></math> per day the peak is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mo>×</mo><mn>1</mn><mo>,</mo><mn>000</mn><mi>/</mi><mn>4</mn><mo>=</mo><mn>125</mn></mrow><annotation encoding="application/x-tex">0.5 \times 1{,}000/4 = 125</annotation></semantics></math> individuals per day.</p>
+<p>You can also find when the inflection happens. Setting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>K</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">N(t) = K/2</annotation></semantics></math> in the formula above gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>K</mi><mi>/</mi><mn>2</mn></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mi>r</mi></mfrac><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>K</mi><mo>−</mo><msub><mi>N</mi><mn>0</mn></msub></mrow><msub><mi>N</mi><mn>0</mn></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+t_{K/2} = \frac{1}{r}\ln\left(\frac{K - N_0}{N_0}\right).
+</annotation></semantics></math></p>
+<p>For the population in the figure, starting from 20, that is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>980</mn><mi>/</mi><mn>20</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>0.5</mn><mo>=</mo><mo>ln</mo><mn>49</mn><mi>/</mi><mn>0.5</mn><mo>≈</mo><mn>7.8</mn></mrow><annotation encoding="application/x-tex">\ln(980/20)/0.5 = \ln 49 / 0.5 \approx 7.8</annotation></semantics></math> days.</p>
+</section>
+</section>
+<section id="what-limits-real-populations" class="level2">
+<h2 class="anchored" data-anchor-id="what-limits-real-populations">What limits real populations</h2>
+<section id="density-dependent-factors" class="level3">
+<h3 class="anchored" data-anchor-id="density-dependent-factors">Density-dependent factors</h3>
+<p>A <strong>density-dependent</strong> factor takes a larger share of the population as the population gets denser. These are the factors that produce logistic slowing:</p>
+<ul>
+<li>competition for food, water, light or nesting sites, which gets fiercer as individuals share a fixed supply;</li>
+<li>predation, when predators concentrate where prey are plentiful;</li>
+<li>infectious disease, which spreads faster when hosts meet more often;</li>
+<li>accumulating wastes, such as the alcohol that eventually stops yeast in a fermenting vat;</li>
+<li>territorial behavior, which leaves late arrivals without a place to breed.</li>
+</ul>
+</section>
+<section id="density-independent-factors" class="level3">
+<h3 class="anchored" data-anchor-id="density-independent-factors">Density-independent factors</h3>
+<p>A <strong>density-independent</strong> factor kills a similar fraction of the population whatever its density. Weather is the usual example: a hard frost, a drought, a flood or a fire can cut a population sharply whether it was crowded or sparse. Density-independent events push a population around its carrying capacity, but on their own they do not hold it there.</p>
+</section>
+<section id="what-the-logistic-model-leaves-out" class="level3">
+<h3 class="anchored" data-anchor-id="what-the-logistic-model-leaves-out">What the logistic model leaves out</h3>
+<p>The logistic model is a deliberate simplification. Its assumptions are worth listing, because each one can fail in a real population:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> is constant, although real environments change from year to year;</li>
+<li>every individual is the same, with no differences of age, size or sex;</li>
+<li>crowding acts instantly, with no time lag between a change in density and a change in births and deaths;</li>
+<li>the population’s growth depends only on its own density, not on the numbers of any other species;</li>
+<li>there is no immigration or emigration, and no chance variation.</li>
+</ul>
+<p>When a time lag matters, a population can overshoot <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> and then crash or oscillate. When the population is very small, individuals may struggle to find mates, so growth is slower than the model predicts (an Allee effect). When another species matters, the single-species model can miss the behavior entirely. These failures are not reasons to throw the model away; they tell you what to check before you trust it.</p>
+</section>
+</section>
+<section id="reading-carrying-capacity-from-a-time-series" class="level2">
+<h2 class="anchored" data-anchor-id="reading-carrying-capacity-from-a-time-series">Reading carrying capacity from a time series</h2>
+<p>Field biologists rarely know <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> in advance. They estimate it from counts taken over many years, a <strong>time series</strong>. The procedure is short:</p>
+<ol type="1">
+<li>Plot the counts against time.</li>
+<li>Find the stretch, after the early rise, where growth has clearly stopped and the counts move up and down without a trend.</li>
+<li>Average the counts over that stretch, and note how far they range around the average.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-03/census-time-series.svg" class="img-fluid figure-img" alt="Annual counts rise from about 30 in year 1 to about 370 by year 10, then fluctuate between about 330 and 450; a dashed line at about 400 marks the average of years 16 to 30."></p>
+<figcaption>Thirty years of counts of a hypothetical island songbird population</figcaption>
+</figure>
+</div>
+<p>The figure shows thirty years of counts for a hypothetical songbird on an island. Over the first eight years the counts rise steeply, at first by roughly half again each year, much like exponential growth. From about year 10 the rise slows sharply. The counts for years 16 to 30 have no trend and range from 333 to 448, and their average is close to 400. A reasonable reading is that the island’s carrying capacity for this species is about 400 birds, with year-to-year swings of up to about 70 birds either way.</p>
+<p>Two lessons come with the reading. First, a carrying capacity is a level the population hovers around, not a ceiling it never crosses: in several years the count is above 400. Second, the window you average over matters. Years 10 to 16 sit between about 330 and 370, and averaging only those years would give a lower estimate. A long window after growth has clearly stopped, reported with its spread, is the honest choice.</p>
+</section>
+<section id="worked-example-1-a-logistic-population-in-a-tank" class="level2">
+<h2 class="anchored" data-anchor-id="worked-example-1-a-logistic-population-in-a-tank">Worked example 1: a logistic population in a tank</h2>
+<p><strong>Setting.</strong> A hypothetical population of water fleas (<em>Daphnia</em>) lives in a large laboratory tank. Its growth follows the logistic model with carrying capacity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>500</mn></mrow><annotation encoding="application/x-tex">K = 500</annotation></semantics></math> and intrinsic rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.4</mn></mrow><annotation encoding="application/x-tex">r = 0.4</annotation></semantics></math> per day. Find (a) the per-capita and population growth rates at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">N = 100</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>250</mn><annotation encoding="application/x-tex">250</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>450</mn><annotation encoding="application/x-tex">450</annotation></semantics></math>, (b) the fastest possible growth rate, and (c) how long a population started from 50 takes to reach half the carrying capacity, and its size after 5 days.</p>
+<p><strong>Step 1: per-capita growth rates.</strong> Use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>N</mi><mi>/</mi><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(1 - N/K)</annotation></semantics></math>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 34%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math></th>
+<th>Unused fraction <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>N</mi><mi>/</mi><mi>K</mi></mrow><annotation encoding="application/x-tex">1 - N/K</annotation></semantics></math></th>
+<th>Per-capita rate (per day)</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>N</mi><mi>/</mi><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">dN/dt</annotation></semantics></math> (water fleas per day)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>100</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.8</mn><annotation encoding="application/x-tex">0.8</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.4</mn><mo>×</mo><mn>0.8</mn><mo>=</mo><mn>0.32</mn></mrow><annotation encoding="application/x-tex">0.4 \times 0.8 = 0.32</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.32</mn><mo>×</mo><mn>100</mn><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">0.32 \times 100 = 32</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>250</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5</mn><annotation encoding="application/x-tex">0.5</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.4</mn><mo>×</mo><mn>0.5</mn><mo>=</mo><mn>0.20</mn></mrow><annotation encoding="application/x-tex">0.4 \times 0.5 = 0.20</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.20</mn><mo>×</mo><mn>250</mn><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">0.20 \times 250 = 50</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>450</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1</mn><annotation encoding="application/x-tex">0.1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.4</mn><mo>×</mo><mn>0.1</mn><mo>=</mo><mn>0.04</mn></mrow><annotation encoding="application/x-tex">0.4 \times 0.1 = 0.04</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.04</mn><mo>×</mo><mn>450</mn><mo>=</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">0.04 \times 450 = 18</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2: check with the expanded form.</strong> At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>450</mn></mrow><annotation encoding="application/x-tex">N = 450</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>N</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mi>/</mi><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>N</mi><mn>2</mn></msup><mo>=</mo><mn>0.4</mn><mo>×</mo><mn>450</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.4</mn><mi>/</mi><mn>500</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><msup><mn>450</mn><mn>2</mn></msup><mo>=</mo><mn>180</mn><mo>−</mo><mn>162</mn><mo>=</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">rN - (r/K)N^2 = 0.4 \times 450 - (0.4/500) \times 450^2 = 180 - 162 = 18</annotation></semantics></math>. The two forms agree.</p>
+<p><strong>Step 3: the fastest rate.</strong> Growth is fastest at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>K</mi><mi>/</mi><mn>2</mn><mo>=</mo><mn>250</mn></mrow><annotation encoding="application/x-tex">N = K/2 = 250</annotation></semantics></math>, at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>K</mi><mi>/</mi><mn>4</mn><mo>=</mo><mn>0.4</mn><mo>×</mo><mn>500</mn><mi>/</mi><mn>4</mn><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">rK/4 = 0.4 \times 500 / 4 = 50</annotation></semantics></math> water fleas per day, which matches the middle row of the table. The per-capita rate is highest at small <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> (0.32 at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">N = 100</annotation></semantics></math>), but the population growth rate is highest at 250, because there the per-capita rate is still substantial and there are many individuals to apply it to.</p>
+<p><strong>Step 4: time to half the carrying capacity.</strong> Starting from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mn>0</mn></msub><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">N_0 = 50</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>K</mi><mo>−</mo><msub><mi>N</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msub><mi>N</mi><mn>0</mn></msub><mo>=</mo><mn>450</mn><mi>/</mi><mn>50</mn><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">(K - N_0)/N_0 = 450/50 = 9</annotation></semantics></math>, so</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>K</mi><mi>/</mi><mn>2</mn></mrow></msub><mo>=</mo><mfrac><mrow><mo>ln</mo><mn>9</mn></mrow><mn>0.4</mn></mfrac><mo>≈</mo><mfrac><mn>2.197</mn><mn>0.4</mn></mfrac><mo>≈</mo><mn>5.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> days</mtext></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+t_{K/2} = \frac{\ln 9}{0.4} \approx \frac{2.197}{0.4} \approx 5.5 \text{ days}.
+</annotation></semantics></math></p>
+<p><strong>Step 5: the size after 5 days.</strong> From the formula for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N(t)</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>500</mn><mrow><mn>1</mn><mo>+</mo><mn>9</mn><msup><mi>e</mi><mrow><mi>−</mi><mn>0.4</mn><mo>×</mo><mn>5</mn></mrow></msup></mrow></mfrac><mo>=</mo><mfrac><mn>500</mn><mrow><mn>1</mn><mo>+</mo><mn>9</mn><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup></mrow></mfrac><mo>≈</mo><mfrac><mn>500</mn><mrow><mn>1</mn><mo>+</mo><mn>9</mn><mo>×</mo><mn>0.135</mn></mrow></mfrac><mo>≈</mo><mfrac><mn>500</mn><mn>2.22</mn></mfrac><mo>≈</mo><mn>225</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+N(5) = \frac{500}{1 + 9e^{-0.4 \times 5}} = \frac{500}{1 + 9e^{-2}} \approx \frac{500}{1 + 9 \times 0.135} \approx \frac{500}{2.22} \approx 225.
+</annotation></semantics></math></p>
+<p>That fits Step 4: at day 5 the population is a little below 250, which it reaches at about day 5.5.</p>
+</section>
+<section id="worked-example-2-harvesting-a-fish-stock" class="level2">
+<h2 class="anchored" data-anchor-id="worked-example-2-harvesting-a-fish-stock">Worked example 2: harvesting a fish stock</h2>
+<p>This example transfers the logistic reasoning to a new question: how much can people take from a population each year without running it down?</p>
+<p><strong>Setting.</strong> A hypothetical fish stock grows logistically with carrying capacity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>12</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">K = 12{,}000</annotation></semantics></math> tonnes and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.3</mn></mrow><annotation encoding="application/x-tex">r = 0.3</annotation></semantics></math> per year. A fishery removes a fixed catch every year. (a) What is the largest catch the stock can replace each year? (b) What happens if the stock is at 9,000 tonnes and the fishery takes that largest catch? (c) What if the fishery takes 675 tonnes a year instead?</p>
+<p><strong>Step 1: the stock’s growth at different sizes.</strong> The stock replaces a catch only if its own growth, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>N</mi><mi>/</mi><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">rN(1 - N/K)</annotation></semantics></math>, is at least as large as the catch.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Stock size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> (tonnes)</th>
+<th>Growth <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>N</mi><mi>/</mi><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">rN(1 - N/K)</annotation></semantics></math> (tonnes per year)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3,000</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.3</mn><mo>×</mo><mn>3</mn><mo>,</mo><mn>000</mn><mo>×</mo><mn>0.75</mn><mo>=</mo><mn>675</mn></mrow><annotation encoding="application/x-tex">0.3 \times 3{,}000 \times 0.75 = 675</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>6,000</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.3</mn><mo>×</mo><mn>6</mn><mo>,</mo><mn>000</mn><mo>×</mo><mn>0.5</mn><mo>=</mo><mn>900</mn></mrow><annotation encoding="application/x-tex">0.3 \times 6{,}000 \times 0.5 = 900</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>9,000</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.3</mn><mo>×</mo><mn>9</mn><mo>,</mo><mn>000</mn><mo>×</mo><mn>0.25</mn><mo>=</mo><mn>675</mn></mrow><annotation encoding="application/x-tex">0.3 \times 9{,}000 \times 0.25 = 675</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2: the largest replaceable catch.</strong> Growth is greatest at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>K</mi><mi>/</mi><mn>2</mn><mo>=</mo><mn>6</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">N = K/2 = 6{,}000</annotation></semantics></math> tonnes, where it equals <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>K</mi><mi>/</mi><mn>4</mn><mo>=</mo><mn>0.3</mn><mo>×</mo><mn>12</mn><mo>,</mo><mn>000</mn><mi>/</mi><mn>4</mn><mo>=</mo><mn>900</mn></mrow><annotation encoding="application/x-tex">rK/4 = 0.3 \times 12{,}000/4 = 900</annotation></semantics></math> tonnes per year. Fisheries scientists call this the maximum sustainable yield. No catch larger than 900 tonnes a year can be replaced at any stock size.</p>
+<p><strong>Step 3: taking 900 tonnes from a stock of 9,000.</strong> At 9,000 tonnes the stock grows by only 675 tonnes a year, so taking 900 shrinks it by about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>900</mn><mo>−</mo><mn>675</mn><mo>=</mo><mn>225</mn></mrow><annotation encoding="application/x-tex">900 - 675 = 225</annotation></semantics></math> tonnes in the first year. As the stock falls toward 6,000, its growth rises toward 900, and the decline slows. But the balance at 6,000 is fragile: if a bad year pushes the stock below 6,000, its growth drops below 900 again and the same catch drives it further down. Fishing exactly at the maximum sustainable yield leaves no margin for error.</p>
+<p><strong>Step 4: taking 675 tonnes.</strong> Now the catch equals the stock’s growth at two sizes, 3,000 and 9,000 tonnes. Between them the stock grows by more than 675 a year, so it rises toward 9,000. Above 9,000 it grows by less than 675, so it falls back toward 9,000. A stock near 9,000 therefore settles there. Below 3,000, though, growth is less than 675, and the same catch drives the stock down toward collapse.</p>
+<p><strong>What carried over.</strong> The calculation is the same one as in the first example, growth at each size from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>N</mi><mi>/</mi><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">rN(1 - N/K)</annotation></semantics></math>, and the key fact is the same: growth peaks at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">K/2</annotation></semantics></math>. What is new is comparing that growth with a fixed removal, which turns the shape of the parabola into a management rule.</p>
+</section>
+<section id="the-misreading-to-avoid" class="level2">
+<h2 class="anchored" data-anchor-id="the-misreading-to-avoid">The misreading to avoid</h2>
+<p><strong>“A population grows fastest when it is smallest, because that is when each individual reproduces fastest.”</strong> The first half is the error, the second half is true. The per-capita growth rate is highest when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> is small, but the population growth rate, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>N</mi><mi>/</mi><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">dN/dt</annotation></semantics></math>, is the per-capita rate times the number of individuals. A tiny population has few individuals to multiply, so its total growth is small. Total growth peaks at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">K/2</annotation></semantics></math>, where a moderately high per-capita rate meets a moderately large population.</p>
+<p><strong>“The carrying capacity is the most individuals the population can ever have.”</strong> A carrying capacity is a long-run level, not a hard ceiling. Real populations fluctuate around it, overshoot it when crowding acts with a delay, and track it as it changes with the environment. In the songbird counts above, several years are well above the estimated <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>.</p>
+<p><strong>“If a model fits the early data, it will fit the later data.”</strong> The exponential and logistic curves are nearly identical while a population is small. Early counts alone cannot tell you which model, or which <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>, applies; you need data from after the curve starts to bend.</p>
+</section>
+<section id="try-it-yourself" class="level2">
+<h2 class="anchored" data-anchor-id="try-it-yourself">Try it yourself</h2>
+<p>This practice is ungraded. Use it to check your own reasoning, and compare your work with a classmate’s.</p>
+<ol type="1">
+<li>A beetle population of 200 has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1.2</mn></mrow><annotation encoding="application/x-tex">\lambda = 1.2</annotation></semantics></math> per generation. Find its size after three generations, and the continuous rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> that matches this <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>.</li>
+<li>A bacterial culture grows exponentially with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">r = 0.1</annotation></semantics></math> per minute. Find its doubling time.</li>
+<li>A logistic population has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>2</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">K = 2{,}000</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.3</mn></mrow><annotation encoding="application/x-tex">r = 0.3</annotation></semantics></math> per year. Compute the per-capita growth rate and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>N</mi><mi>/</mi><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">dN/dt</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>400</mn></mrow><annotation encoding="application/x-tex">N = 400</annotation></semantics></math> and at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">N = 1{,}000</annotation></semantics></math>. Which population growth rate is larger, and why?</li>
+<li>Using the songbird time series, estimate the carrying capacity from years 10 to 16 only, then from years 16 to 30. Explain why the two estimates differ and which you would report.</li>
+<li>Classify each as density-dependent or density-independent, and give one sentence of reasoning: a hurricane, a parasite that spreads by contact, competition for nest holes, an unusually late spring frost.</li>
+</ol>
+</section>
+<section id="where-to-read-more" class="level2">
+<h2 class="anchored" data-anchor-id="where-to-read-more">Where to read more</h2>
+<p>These notes are the course text, and the <a href="../syllabus.html">syllabus</a> lists everything the course uses; the <a href="../resources/index.html">resources page</a> collects the tools. For more on population growth, the population ecology chapters of any introductory biology or ecology textbook in your library develop the same two models and go on to models with age structure and with two interacting species. When you read them, look for the per-capita growth rate: almost every population model is a statement about how that rate depends on something.</p>
+</section>
+<section id="where-this-goes-next" class="level2">
+<h2 class="anchored" data-anchor-id="where-this-goes-next">Where this goes next</h2>
+<p>This is the last unit of the course. Look back at the three shapes you have learned to read: the saturation curve of Unit 1, which levels off because enzymes fill up; the probabilities of Unit 2, which multiply because inheritance happens one independent step at a time; and the S-shaped growth curve of this unit, which levels off because resources run short. The logistic curve and the saturation curve share a family resemblance, a rise that slows as a limit is approached, and recognizing such resemblances is much of what quantitative biology is about. Revisit <a href="../notes/unit-01.html">Unit 1</a> or <a href="../notes/unit-02.html">Unit 2</a>, or return to the <a href="../index.html">course home</a>.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2027 Introductory Quantitative Biology</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Draft course site · Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

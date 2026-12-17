@@ -1,0 +1,24 @@
+# SYNTHETIC bad Course Draft bundle fixture: a page source with a TRAVERSAL segment (and no
+# bundle_root). Path safety refuses before the target boundary.
+# bad_for: [check:course_draft_bundle]
+schema_type: course_draft_bundle
+bundle_id: cdb-synthetic-traversal
+plan_ref: plan.clean.resolved.yml
+plan_digest: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+pages:
+  - unit_id: unit-01
+    dest: notes/unit-01.qmd
+    source: ../../../escape.qmd
+    sha256: 659bd93c121235c210027a4893a8f70fb68184c74594923bfd12909ff88547e3
+    title: Unit 1 — Sampling variability
+    role_evidence:
+      orientation: "## Where this unit starts"
+      motivation: "Why does this matter now?"
+      outcomes: "## What you will be able to do"
+      conceptual_exposition: "## How variability behaves"
+      worked_examples: ["## A worked example"]
+      misconception_treatment: "## The misreading to avoid"
+      low_stakes_practice: "## Try it yourself"
+      source_guidance: "## Where to read more"
+      course_navigation: "## Where this goes next"
+assets: []

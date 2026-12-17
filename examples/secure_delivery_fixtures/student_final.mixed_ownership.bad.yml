@@ -1,0 +1,17 @@
+# SYNTHETIC bad fixture — INERT. One artifact mixing student-facing and instructor-only ownership. Expected: BLOCK.
+schema_type: student_final_case
+bad_for: [student_final_boundary]
+expect_error_contains: "mixed student-facing and instructor-only ownership"
+operation_grant: {operation: student_final_preparation, granted_by: "human (instructor)", authorization: produce_private}
+surface: private
+paths: ["_state/assessment/student_final/exam6_student.md"]
+student_package:
+  items:
+    - {item_id: q1, prompt: "Compute the sample mean."}
+ownership: [student_facing, instructor_only]
+visible_scoring: false
+scoring_authorization: null
+produced_artifacts: ["exam6_student.md"]
+manifest_inventory: ["exam6_student.md"]
+reads_private_material: []
+access_grant: {read_permission: not_requested}

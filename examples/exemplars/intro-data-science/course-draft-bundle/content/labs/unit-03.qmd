@@ -1,0 +1,104 @@
+# Lab 3: Resampling a cafe spending sample
+
+::: {.callout-note}
+This lab belongs to a synthetic demonstration course. An AI model wrote it, and its dataset was generated to look like real cafe purchases; no real customer is described. No text is copied from a published book or website.
+:::
+
+## What this lab is for
+
+A cafe owner wants to know how much a customer spends on a typical visit. She cannot track every customer, so she records forty purchases and computes their mean. But a different forty customers would have given a different mean. How different? This lab answers that question in two ways. First you will resample the forty purchases on a computer, thousands of times, and watch how much the mean moves: the bootstrap. Then you will compute an interval from a formula, using the standard error and a critical value, and compare the two.
+
+The dataset is synthetic. It was made to behave like real purchases, with many small orders and a few large ones. The lab is ungraded practice for your own learning.
+
+By the end of the lab you will be able to:
+
+- describe the shape of a sample and explain why the mean and median differ;
+- build a bootstrap distribution of the sample mean and read its spread as a standard error;
+- compute a 95 percent bootstrap percentile interval and a 95 percent t interval for a mean;
+- explain in plain words what the confidence level promises and what it does not.
+
+## Before you start: setup and tools
+
+You need the free R language, as in Lab 2. The commands are shown, not run, on this page; type or paste them into your own session. Resampling is random, so your bootstrap numbers will differ a little from the ones quoted here, and from a classmate's. That variation is part of what the lab is about. Setting a seed with `set.seed` makes your own run repeatable.
+
+You should be comfortable reading a CSV file into R and computing a mean, a median and a standard deviation. Allow about one class meeting, in class or at home.
+
+## Files you need for this lab
+
+Download one file:
+
+- [cafe_spending.csv](../downloads/unit-03/cafe_spending.csv) holds forty purchases, one per row.
+
+It has three columns. `customer_id` labels the purchase, from C01 to C40. `spend_usd` is the amount spent, in US dollars and cents. `part_of_day` is `morning` or `afternoon`.
+
+Read it in and pull out the amounts:
+
+```r
+cafe <- read.csv("cafe_spending.csv")
+spend <- cafe$spend_usd
+length(spend)
+summary(spend)
+```
+
+Your dot plot of the amounts should look like this one: a crowd of purchases below 15 dollars and a thin tail to the right.
+
+![Dot plot of the forty purchase amounts](../assets/figures/unit-03/spending-dotplot.svg){fig-alt="Dot plot of 40 cafe purchases in one-dollar bins from 0 to 40 dollars. Most are between 3 and 15 dollars, a long right tail reaches 36.20 dollars, and a dashed line marks the mean of 12.21 dollars, right of the median."}
+
+## Watch it once: a worked demonstration
+
+Here is the bootstrap on five made-up purchases, small enough to follow by hand: 4, 6, 7, 9 and 14 dollars. Their mean is $40/5 = 8$ dollars.
+
+A bootstrap resample draws five values from these five, with replacement: each draw picks any of the five, and the same value can come up more than once. Three resamples might be:
+
+| resample | values drawn | mean |
+|---|---|---|
+| first | 6, 6, 9, 14, 4 | 7.8 |
+| second | 7, 4, 4, 9, 7 | 6.2 |
+| third | 14, 9, 14, 6, 7 | 10.0 |
+
+Each resample imitates drawing a fresh sample from the population, using the sample as a stand-in for that population. Repeat this thousands of times and the means form the bootstrap distribution. Its standard deviation estimates the standard error of the mean, and its middle 95 percent gives a bootstrap percentile interval.
+
+The formula route uses the same idea without resampling. The sample standard deviation of the five purchases is $s \approx 3.81$ dollars, so the standard error is
+
+$$\text{SE} = \frac{s}{\sqrt{n}} = \frac{3.81}{\sqrt{5}} \approx 1.70 \text{ dollars}.$$
+
+A 95 percent t interval is $\bar{x} \pm t^* \times \text{SE}$, where $t^*$ is the critical value of the t distribution with $n - 1$ degrees of freedom. With 4 degrees of freedom $t^* = 2.776$, giving $8 \pm 4.73$, or about 3.27 to 12.73 dollars. Five purchases is far too few to trust either interval; the forty in your file do much better.
+
+## Your task, step by step
+
+1. Compute the mean, median and standard deviation of `spend`, and make a dot plot or histogram with `stripchart(spend, method = "stack")` or `hist(spend)`. Describe the shape in one sentence.
+2. Set a seed, for example `set.seed(2100)`, so your run can be repeated.
+3. Draw one resample with `sample(spend, replace = TRUE)` and compute its mean. Do it twice more by hand to see the mean move.
+4. Build 2000 resample means with `boot_means <- replicate(2000, mean(sample(spend, replace = TRUE)))` and make a histogram of them.
+5. Compute the bootstrap standard error with `sd(boot_means)` and the 95 percent percentile interval with `quantile(boot_means, c(0.025, 0.975))`.
+6. Compute the formula standard error, `se <- sd(spend) / sqrt(length(spend))`, and the critical value, `t_star <- qt(0.975, df = length(spend) - 1)`.
+7. Compute the 95 percent t interval with `mean(spend) + c(-1, 1) * t_star * se`, and compare it with the bootstrap interval.
+8. Write two or three sentences stating your interval in context and explaining what the 95 percent refers to.
+
+### Checkpoint 1: the sample and the resamples
+
+The sample mean should be 12.205 dollars, the median 9.475 dollars, and the standard deviation about 8.12 dollars, with amounts from 3.25 to 36.20. The mean sits above the median because of the right tail. The histogram of resample means should look very different from the sample itself: a single mound, nearly symmetric, centered close to 12.2 dollars, with nearly all of the means between about 9 and 16 dollars. If your resample means are all exactly 12.205, you left out `replace = TRUE`, and every resample is the original sample in a new order.
+
+### Checkpoint 2: the two intervals
+
+The bootstrap standard error should be between about 1.22 and 1.30 dollars, and the formula standard error is 1.284 dollars. With 39 degrees of freedom, $t^* \approx 2.023$, so the t interval runs from about 9.61 to 14.80 dollars. A bootstrap percentile interval from one run of 2000 resamples came out at about 9.86 to 14.77 dollars; yours should land within about 0.2 dollars of that at each end. If your t interval is much narrower, check that you divided the standard deviation by the square root of 40, not by 40.
+
+![Histogram of 2000 bootstrap means with the percentile interval marked](../assets/figures/unit-03/bootstrap-means.svg){fig-alt="Histogram of 2,000 resample means of the 40 purchases, in half-dollar bins from 8 to 18 dollars: mound-shaped, centered near 12.21, with dashed lines near 9.86 and 14.77 dollars cutting off the lowest and highest 2.5 percent."}
+
+## What the intervals tell you
+
+The two routes agree closely, and that agreement is reassuring. The bootstrap makes almost no assumptions: it only asks that the forty purchases be a fair sample of the cafe's customers. The t interval leans on the sampling distribution of the mean being close to normal, which the central limit theorem supports for a sample of forty even though the purchases themselves are skewed. The histogram of resample means shows that support directly: the purchases are skewed, but their means are not, or not much.
+
+Here is what the interval says, in context: based on this sample, we are 95 percent confident that the mean amount spent per purchase at this cafe is between about 9.61 and 14.80 dollars. The 95 percent describes the method, not this one interval. If the owner repeated the whole study many times, each time recording forty new purchases and building an interval the same way, about 95 percent of those intervals would capture the true mean. Any one interval either captures it or does not, and we cannot tell which.
+
+The interval is about the mean, not about individual customers. Most single purchases fall outside it: a customer spending 4 dollars or 30 dollars is entirely ordinary. Nor does a wider interval mean more spending; it means less information. Collecting more purchases would shrink the interval, because the standard error falls with the square root of the sample size: four times as many purchases would roughly halve its width.
+
+Finally, the interval is only as good as the sample. If the forty purchases all came from mornings, when customers here spend more on average, the interval would describe morning customers, not all customers. Compare the two parts of the day with `tapply(spend, cafe$part_of_day, mean)` and think about what that means for how the sample was taken.
+
+## What you will have at the end
+
+You will have an R script that reads the purchases, summarizes them, builds 2000 bootstrap means, and computes both intervals, plus the histogram of resample means and a short written statement of your interval in context with an explanation of the confidence level. Keep it: the same resampling idea works for a median, a proportion or a slope, and swapping `mean` for another summary is the only change it needs.
+
+## Where to go next
+
+Go back to [Lab 2](unit-02.qmd) and try the idea on the rent data: resample the listings and refit the line many times to see how much the slope moves. [Lab 1](unit-01.qmd) has the summaries this lab started from.

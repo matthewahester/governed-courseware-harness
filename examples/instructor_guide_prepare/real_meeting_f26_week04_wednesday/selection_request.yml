@@ -1,0 +1,47 @@
+# REAL resolver request — Instructor Guide PREPARE over the Fall 2026 Week 4 Wednesday Intro Statistics
+# meeting. Resolves against v3 canonical records only.
+#
+# WHY THIS IS TRACKED RATHER THAN LIVE STATE. A resolver selection request is the GOVERNING SELECTION for a
+# run: which runbook, which control profile, which controls are exercised, and which template profile is
+# pinned. `polish_instructor_guide` therefore refuses a `resolver_selection_request` that points into
+# `_state/` — durable state supplies evidence and history, never operating authority
+# (OPERATING_RULES.md section 4), so a selector living in gitignored state would let state govern a run.
+#
+# This record carries NO machine-specific data: no checkout path, no course content, no private material,
+# no student data. It is exactly the machine-independent governance metadata the guard requires to be
+# reviewable. The machine-specific checkout roots (`public_artifact_root` / `private_artifact_root`) stay
+# in the operation spec beside the run under `_state/`, which is where they belong.
+#
+# It is the real counterpart of the synthetic fixture at
+# examples/instructor_guide_prepare/synthetic_meeting/selection_request.yml and differs from it only in its
+# id and in notes that name this meeting's own basis. It certifies nothing and authorizes nothing on its
+# own: the human authorization lives in the operation spec, and Prepare has no apply path.
+id: selection_request:instructor_guide_prepare_f26_week04_wednesday
+requested_runbook: runbook:polish:polish_instructor_guide
+control_profile: control_profile:base_invariant
+selected_controls:
+  - policy:instructor_guide
+  - policy:polish_route_and_disposition
+exercised_invariants:
+  - control:boundary_public_private_lms      # the guide is PRIVATE and has no public render path
+  - control:release_human_authority          # handing a guide over is PREPARED here, never advanced
+invariant_notes:
+  control:source_authority_classification: >
+    The course's own public page, sealed syllabus, and content calendar are read as EVIDENCE only. Nothing is
+    reproduced, no external source is adapted, and no source-legality or attribution judgment is made.
+  control:accessibility_rendered_review: >
+    Not exercised. This run asserts nothing about the accessibility of the guide it produces or of the public
+    page the guide links.
+  policy:narrative_charter_wins: >
+    A Prepare binds an existing course basis; no intake or charter is present to conflict. Where the recorded
+    site_role direction and the sealed syllabus disagree, BOTH are disclosed and NEITHER is resolved.
+template_profile_selection:
+  - template_profile: template_profile:instructor_guide_compact_meeting_notes
+    expected_kind: instructor_guide_profile
+    expected_surface: private      # a lane-BOUND run additionally requires this to equal target_surface
+operation:
+  lane: authoring            # OWNER-SCOPED: Authoring owns course material, and a teaching guide is course
+                             # material that happens not to be student-facing
+  authorization: produce_private   # exactly "may produce a private artifact"; below promote_public
+  target_surface: private
+  owner: authoring           # must equal `lane` byte-for-byte

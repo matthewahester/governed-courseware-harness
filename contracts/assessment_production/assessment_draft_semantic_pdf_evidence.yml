@@ -1,0 +1,150 @@
+# v3 record — Assessment-Production artifact contract. NON-EXECUTABLE (mechanical PDF-structure evidence).
+id: contract:assessment_draft_semantic_pdf_evidence
+kind: artifact_contract
+version: 0.1.0
+title: Assessment Draft semantic PDF evidence (mechanical structure, rendered)
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  MECHANICAL DOCUMENT STRUCTURE observed in the bytes of one rendered Assessment Draft PDF that was
+  produced under a semantic-renderer PDF appearance: whether the document is marked and carries a
+  structure tree, the declared catalog language, the document title and display-title posture, the
+  observed role inventory, list nesting depth, table header cells and their scope, informative
+  figures and their alternative text, link annotations and their URIs, formula and MathML
+  presence, artifact marking, font embedding and subsetting, real-space and text-extraction
+  evidence, and the leading reading-order roles. It is read from the RENDERED PDF by the
+  repository's own bounded object-level reader (scripts/_pdf_semantics.py) and is bound to that
+  PDF's digest.
+
+  DECORATIVE FIGURES, PRECISELY. Informative source figures reconcile to rendered Figure elements
+  carrying alternative text. A graphic declared decorative should contribute no additional Figure
+  element and no alternative text, and the figure-count reconciliation is what would surface one
+  that did; its authored visible description still reaches the structure tree as Caption content.
+  This record therefore does NOT establish that a decorative source block disappears from the
+  structure, and no rendered decorative case has been exercised end to end.
+observation_shape_is_versioned: >
+  THE RENDERER CONTRACT DECIDES THE SHAPE, and the shape is not negotiable by the package.
+
+  Renderer contract 0.1.0 records exactly the observation described above. Its Formula elements
+  carry MathML and no text alternative, and it is never asked for one. Every 0.1.0 record already
+  written keeps its exact recorded mapping, and therefore its immutable digest, unchanged.
+
+  Renderer contract 0.2.0 additionally emits `math_alt: source_transcription` in the appearance
+  profile and records two further observations — `formulas_with_alt` and `formula_alt_texts` —
+  plus a `source_order.math_alternatives` mapping carrying `note`, `count`, and `transcriptions`.
+  `formula_alt_texts` is POSITIONAL: one entry per Formula structure element in structure-tree
+  order, with a missing or whitespace-only alternative recorded as the empty string, so position n
+  always describes formula n.
+
+  The two directions are BOTH closed. A 0.1.0 record that carries the new fields is wrong, and a
+  0.2.0 record that omits them is wrong; neither falls back to the other. An unrecognized contract
+  version refuses outright rather than inheriting the weaker 0.1.0 floor, because inheriting it
+  would let a mistyped or future contract quietly escape the formula-alternative obligation.
+
+  WHY THIS IS VERSIONED RATHER THAN UNCONDITIONAL. The package check compares EVERY observed field
+  against the recorded one. A reader that emitted the new keys for every package would make every
+  historical record incomplete against its own bytes and invalidate drafts that are entirely
+  sound. A historical package is not retroactively declared to carry alternatives it does not
+  have, and it is not retroactively declared to have failed for lacking them.
+formula_alternatives_under_0_2_0: >
+  Under contract 0.2.0 each transcription is MECHANICALLY GENERATED during composition from the
+  assessment's own validated notation — the same closed vocabulary the printed equation is built
+  from — and is emitted at every math seam the composer has: an inline math run, a display-math
+  block, and a table cell. It is never taken from the generated TeX, from surrounding prose, from
+  a per-assessment lookup, or from any model or network service, and it can describe nothing the
+  author did not write. Generated transcriptions pass the same key-free and machine-vocabulary
+  screens as printed student text, and the approver and recorder name screen applies to them
+  because they are read aloud.
+
+  The check is a CORROBORATION, not a count. The expected transcriptions are recomputed from the
+  frozen source and compared position by position against the alternatives read back out of the
+  rendered Formula elements. A missing, blank, reworded, or SWAPPED description therefore refuses:
+  a swap leaves both the count and the multiset intact and changes only the order.
+why_a_new_contract: >
+  contract:assessment_pdf_layout_evidence carries WHERE INK LANDED — per-mark page and position,
+  reconciled against the composed source. That record answers a paging question and must keep
+  answering exactly that question. Document STRUCTURE is a different observation about the same
+  bytes, and folding it into the layout record would have relabelled a layout check as an
+  accessibility result. It is therefore homed separately, and the layout evidence is unchanged.
+required_fields:
+  - schema_type                    # assessment_draft_semantic_pdf_evidence
+  - pdf_ref                        # the preview this evidence describes
+  - pdf_sha256                     # the exact rendered bytes observed
+  - renderer                       # the recorded renderer identity
+  - engine                         # the semantic engine the profile bound
+  - toolchain_identity             # the toolchain identity the profile bound
+  - declared_document_language     # the language the source declared and the catalog carries
+  - observation                    # the complete mechanical reading
+  - source_order                   # leading structure roles, in authored document order
+  - limitations                    # the honest ceiling, carried verbatim
+  - human_reserved                 # what only a person can decide
+  - run_local                      # where THIS run found the toolchain (observation only)
+immutable_and_run_local: >
+  The record is deliberately in two parts, and the production receipt binds only the first.
+
+  The IMMUTABLE portion — schema_type, pdf_ref, pdf_sha256, renderer, engine, toolchain_identity,
+  declared_document_language, observation, source_order, limitations, human_reserved — is what the
+  render IS. Every field is a property of the governed inputs and of the toolchain IDENTITY, and
+  no absolute path appears in it. The receipt binds a SHA-256 over exactly this portion.
+
+  The RUN-LOCAL portion — run_local: observed_toolchain_root, engine_path, resolver_path,
+  inventory_path, engine_version, extractor_path, and the effective-resolution answers — records
+  where this particular run found the toolchain. It is REQUIRED, it is recorded as observation,
+  and it sits OUTSIDE the bound digest.
+
+  WHY THE SPLIT EXISTS. A byte-identical toolchain moved to a different absolute path is the same
+  toolchain, so a governed rerender through it must stay valid; digesting the whole file would
+  have made an ordinary relocation look like tampering. Where a tree sits on a disk is not a
+  property of an approved assessment. What may NOT move is the toolchain IDENTITY, which the
+  package check compares against the receipt, and the immutable portion itself, which still breaks
+  the binding the moment the render's substance changes.
+
+  The receipt additionally carries `production_immutable` and `production_run_local`, so the
+  PRODUCTION truth stays recoverable from the immutable receipt after a governed rerender has
+  legitimately replaced the standing record.
+checked_by: check:assessment_draft_package
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+  - control:accessibility_rendered_review
+private_public_boundary: >
+  PRIVATE rendered-evidence — off every public render, export, and delivery surface. It records
+  structure and font facts about a key-free private draft; it carries no item content, key,
+  solution, rubric, score, or student data. Figure alternative text and link text ARE reproduced
+  here, and both pass the same key-free and machine-vocabulary screens as printed student text.
+gate_effect: >
+  It grounds structure claims in the ACTUAL rendered bytes rather than in the source's intention.
+  The package check re-reads the standing preview and refuses when the record and the bytes
+  disagree, when a successor draft is not in fact tagged, when a declared language is absent, when
+  a font is unembedded, when the count of figures carrying alternative text does not match the
+  count of informative figures the source declares, or when the PDF asserts a conformance level.
+  Under renderer contract 0.2.0 it additionally refuses when the rendered Formula elements do not
+  carry exactly the transcriptions the frozen source produces, in order, and when the record does
+  not carry the same transcriptions in the shape this contract names.
+claim_ceiling: >
+  MECHANICAL STRUCTURE ONLY. This record does NOT establish PDF/UA conformance, accessibility
+  conformance or certification, any Blackboard Ally score or Ally acceptance, screen-reader or
+  keyboard usability, human reading-order quality, mathematical accessibility in any particular
+  assistive-technology stack, or correctness, pedagogy, fairness, student-final readiness, release
+  readiness, or LMS readiness. A structure tree is evidence that structure exists; whether that
+  structure serves a reader is a human judgement made elsewhere.
+
+  FOR FORMULA ALTERNATIVES SPECIFICALLY, four things are separate and must not be read as one.
+  That a transcription is PRESENT on every Formula and MATCHES the frozen source is mechanically
+  corroborated here. That the transcription reads correctly and helpfully AS MATHEMATICS is a
+  human mathematical review and is not performed. That an assistive technology speaks it usefully
+  is an external observation and is not performed. That a checking service such as Blackboard Ally
+  reports any particular result is an external outcome, is not predicted here, and nothing is
+  uploaded anywhere.
+human_reserved: >
+  reading-order quality; adequacy of alternative text; mathematical interpretation; assistive-
+  technology behaviour; any PDF/UA disposition; acceptance, delivery, and release.
+limitations: >
+  Observed on one machine, from one render, over SYNTHETIC fixtures. The reader is a bounded
+  structure reader and is explicitly NOT a PDF/UA validator; no formal validator was run and none
+  is installed. The requested typeface is a HOST font resolved from the operating system, so the
+  render depends on a font that is not carried inside the portable toolchain.

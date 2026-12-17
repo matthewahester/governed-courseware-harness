@@ -1,0 +1,233 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (shape + obligations).
+# CANDIDATE record of the Weekly Instructor Guide kernel v0.1 (operating-session proposal, mission
+# CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-001).
+# Product-reconciled under CURR-WEEKLY-INSTRUCTOR-GUIDE-PRODUCT-RECONCILIATION-V01-003
+# (2026-08-23): the product is ONE private Weekly Instructor Guide for ONE ACTUAL COURSE
+# OFFERING. Nothing here is ratified or activated.
+id: contract:weekly_instructor_guide_package
+kind: artifact_contract
+version: 0.8.0   # 0.7.0 -> 0.8.0 (CURR-ASSESSMENT-GUIDE-PROGRAM-TIMING-V01-002, CANDIDATE): one_earlier_report_composition
+title: Weekly Instructor Guide package (the produced private tree)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Operating-session proposal, mission CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-001 (2026-08-21). The
+    staged-validated-promoted package discipline mirrors the Course Draft and Assessment Draft
+    kernels' produced trees.
+summary: >
+  The produced private tree of ONE Weekly Instructor Guide: the instructor-facing markdown and review
+  PDF at the package root, and the frozen governed records under the package's own state directory.
+  The complete package is built in owned same-volume staging, validated there by the independent
+  package check, and promoted in one atomic rename; an unowned, foreign, or link-backed target is
+  never overwritten or adopted.
+what_it_does_not_do: >
+  It reaches no public surface, no LMS, no release path, and no reader the owner does not hand it to;
+  it contains no key, solution, rubric, scoring, security, companion, or student material; and its
+  existence certifies nothing about the guide it holds.
+exact_membership_runs_both_ways: >
+  ADDED V01-008. The package check sweeps the tree for anything UNACCOUNTED and, since V01-008, also
+  requires every declared member to be PRESENT. Before that the absent direction was unchecked, so a
+  package missing its run report — a member no governed digest, no receipt field, and no delivery
+  bracket field covers — was called closed by every pass in the kernel. The required set is exactly
+  what staging writes: the markdown, the composed HTML, the preview PDF, the frozen plan, the frozen
+  approval, the guide record, the projection copy or its honest status record, the render evidence,
+  the receipt, and the run report. Lineage archives remain optional by design (see
+  lineage_numbering_and_its_limit in the runtime-records contract).
+settlement_admission_set: >
+  ADDED V01-008, replacing a boolean. The kernel's settlement and post-terminal cleanup passes are
+  the only callers that may see a transient standing inside an otherwise closed package. They now
+  pass an EXPLICIT, CLOSED mapping from package-relative path to the exact digest the record that
+  explains that member binds — never a mode flag that suspends the membership rule. Nothing outside
+  the mapping is admitted; an admitted member carrying other bytes is a refusal; and an admitted
+  member that does not stand at all is a refusal too, because naming it is a claim about the world
+  rather than a licence to skip a check. Where no record independently binds a member's bytes — the
+  owned staging marker, the render transaction — the mapping named it with an explicit null.
+  .
+  CORRECTED AT V01-009: no admission carries a null any longer, and the mapping is the SOLE
+  post-terminal widening (the parallel `staging=True` tolerance is gone from the settlement path;
+  the staging posture is reserved for validating a newly assembled staging tree, which is a
+  different question). Two kinds of digest are distinguished rather than blurred. An AUTHORITY
+  digest comes from a record another act wrote — the terminal's delivery_transaction_sha256 and,
+  since V01-009, its render_transaction_sha256, and the render bracket's displaced_pdf_sha256. An
+  INTEGRITY SNAPSHOT is taken by the pass's own read-only survey, for the staging marker, whose
+  bytes no external record authors; it proves the object deleted at the end of the pass is the
+  object validated at the start of it, and claims nothing more. What is never done again is
+  deriving an expected digest by hashing the same current object at cleanup-plan construction.
+  Every admission key is additionally constrained LEXICALLY to the closed set of canonical
+  package-internal temporary paths, so no absolute, drive-qualified, UNC, alternate-data-stream,
+  empty, dot, dot-dot, or backslash-escaped key can be joined to the package root and opened.
+  .
+  CLOSED AT V01-010, in the code and not only in this prose. Independent review found the V01-009
+  checker still carrying `if want is None: continue` — admission by name, exactly what the
+  paragraph above says never happens — and an incoherent branch letting the render-scratch
+  DIRECTORY be tolerated through a mapping whose re-bind loop can only ever hash a regular file.
+  The grammar is now: every key belongs to the canonical ADMISSION set (the temporary FILES —
+  since V01-011 including cleanup_transaction.yml, admitted only under the revision terminal's
+  authority digest; the render scratch is deliberately not among them), every value is an exact
+  64-lowercase-hex digest, and a null, boolean, non-string, short, long, or uppercase value
+  refuses BEFORE any key can steer a read or a hash. The member must stand as a direct regular
+  non-link file whose bytes match. Render scratch is a directory governed by rendering-phase
+  recovery: package closure refuses it whenever it stands, and only the exact rendering-phase
+  bracket may remove it.
+  .
+  RAW AT V01-011. The V01-009 gate ran a separator replacement and a stringification BEFORE the
+  membership test — sanitisation that rewrote some invalid spellings into valid ones and coerced
+  non-string keys. The gate is now raw: keys must ALREADY be strings in the exact canonical
+  forward-slash spelling; ANY backslash refuses, including an otherwise-canonical Windows
+  spelling; nothing is stringified, normalized, case-folded, or separator-replaced; and malformed
+  keys and values are proven by audited cases to cause zero open, hash, YAML, or join-to-root
+  calls.
+closed_package_topology: >
+  ADDED V01-009. Membership is closed over DIRECTORIES as well as files. The required directory
+  structure is exactly what the canonical member paths imply; the receipts directory and the
+  attempt-owned render scratch are the only optional ones, and every other directory — INCLUDING AN
+  EMPTY ONE, which no file-level rule can ever see — is a refusal. No directory may stand below the
+  receipts directory: a nested directory is precisely where a receipt-shaped basename used to hide
+  from every top-level lineage rule.
+lineage_order_and_agreement: >
+  ADDED V01-010, in the ONE lineage authority (check:weekly_instructor_guide_runtime_records
+  owns it; the package checker and validate_package_runtime both delegate — the independent
+  archive-opinion loop the runtime cross-checker carried until V01-010 is gone). Beyond identity
+  and recording, every present archive must now AGREE and PRECEDE: the filename number equals the
+  archived receipt's own revision_seq; full archive digests are unique (one recorded predecessor
+  cannot stand under two numbers); and, where the standing receipt's digest resolves to its own
+  produced event, each archive must resolve to a produced event STRICTLY EARLIER in ledger order,
+  with the event's recorded revision_seq agreeing with the receipt's. The standing digest is
+  supplied only where it resolves: settlement validates freshly promoted trees whose terminal
+  does not exist yet BY CONSTRUCTION, and for those every recorded event is necessarily earlier,
+  so recorded-only attribution is exact rather than weakened — that ceiling is stated here, not
+  hidden.
+lineage_is_attributable_not_complete: >
+  ADDED V01-009, and its ceiling is unchanged. Every PRESENT archive must be a DIRECT, regular,
+  non-link file whose name parses, whose bytes hash to the digest its own name carries, whose
+  content validates as a receipt of this approval, plan, and target, whose number is below the
+  package's own revision_seq without duplicates, and — wherever attempt history is available — whose
+  digest was recorded by an EARLIER produced event of this approval. A directory or special entry
+  wearing an archive's name is refused, never validated in place. COMPLETENESS REMAINS DELIBERATELY
+  UNSUPPORTED: a package at revision_seq N is not required to carry archives 000..N-1, because exact
+  recovery legitimately rebuilds a lost tree from its bound governed bytes and the historical
+  archives are not among them. A deleted archive stays invisible, and this contract says so rather
+  than letting a reader assume more.
+the_run_report_is_recomposed: >
+  ADDED V01-009. The run report carries exactly the five things OPERATING_RULES section 10 obliges a
+  run report to separate without blurring — changed files, unresolved issues, warnings, gates, and
+  human-reserved decisions — and until V01-009 only its PRESENCE was ever checked, so an edited
+  heading, an omitted section, a changed warning, a falsified "None", or a rewritten human-reserved
+  statement was invisible to every pass in the kernel. It is now recomposed deterministically from
+  the frozen plan, the guide record, and the receipt, and compared byte-for-byte, exactly as the
+  markdown and the composed HTML already are. THE ARCHITECTURAL CHOICE, stated rather than
+  defaulted: recomposition over digest binding, because the report is a pure projection of records
+  the package already carries and already validates, so no grammar changed and no version moved for
+  it. It is deliberately NOT added to GOVERNED_RELS — that would change every existing governed
+  digest and would bind a derived projection as though it were a source. Its stability across a
+  rerender comes from reading reproducibility off the RECEIPT, which a rerender never rewrites.
+one_earlier_report_composition: >
+  ADDED at CURR-ASSESSMENT-GUIDE-PROGRAM-TIMING-V01-002 (2026-09-23), a corrective CANDIDATE.
+  CURR-ASSESSMENT-GUIDE-PROGRAM-TIMING-V01-001 revised the run report's NOT-checked line, and because
+  the report is recomposed byte for byte, an otherwise unchanged timing package produced before that
+  revision stopped validating on that one line. The standing report, read exactly as before, must
+  now equal EITHER the current composition of the package's frozen records OR the one earlier
+  composition of the SAME records: the report the kernel composed from
+  CURR-ASSESSMENT-GUIDE-METADATA-V01-003 through canonical main eaede8f, in which every meeting
+  without a time plan is stated in the one earlier NOT-checked sentence and every other byte is
+  identical. Nothing between them is admitted: no mixture of the two wordings, no prefix, no
+  whitespace folding, no ignored line, and no normalization. The producer writes only the current
+  composition, a record without a timing block has exactly one composition, and every other
+  obligation of this contract still runs on the record itself, so a named timing contradiction
+  refuses whichever wording the report carries.
+  .
+  WHAT IT VERIFIES IS A COMPOSITION, NOT A PROVENANCE. The report and the receipt carry no
+  trustworthy format identity (a path, a date, or a claimed version is not one), so recognizing the
+  earlier wording says nothing about which producer wrote the report and never implies that the
+  newer named-claim check ran when it was written. The earlier sentence also discloses less: no
+  count of named claims that agreed and no list of timed sentences left unchecked. A current package
+  whose report were replaced by the earlier composition of its own records would therefore validate
+  too; its record still passes every current check, and its unchecked sentences still stand in the
+  guide record and the page. No existing report, receipt, approval, digest, or package is rewritten.
+package_layout:
+  - weekly_instructor_guide.md            # the instructor-facing document; deterministic recomposition of the guide record
+  - weekly_instructor_guide.html          # the self-contained composed presentation the PDF is printed from
+  - weekly_instructor_guide.pdf           # the clean teacher-facing PDF printed from exactly that HTML
+  - _state/weekly_instructor_guide/approved_plan.yml        # frozen copy of the approved resolved plan
+  - _state/weekly_instructor_guide/approval_record.yml      # frozen copy of the recorded approval
+  - _state/weekly_instructor_guide/guide_record.yml         # the checked document record (contract:weekly_instructor_guide_document)
+  - _state/weekly_instructor_guide/assessment_projection.yml  # the bound projection copy, or the honest status record for a week without one
+  - _state/weekly_instructor_guide/render_evidence.yml      # the render evidence of the standing preview
+  - _state/weekly_instructor_guide/production_receipt.yml   # the receipt (contract:weekly_instructor_guide_runtime_records)
+  - _state/weekly_instructor_guide/run_report.md            # the honest run report, sections kept separate
+  - _state/weekly_instructor_guide/receipts/                # preserved revision lineage (receipt-NNN-<12hex>.yml), revisions only
+transient_state:
+  - _state/weekly_instructor_guide/staging_marker.yml       # ownership marker; exists only inside a staging tree
+  - _state/weekly_instructor_guide/render_transaction.yml   # rerender transaction marker; removed after the durable terminal
+  - _state/weekly_instructor_guide/previous-preview.pdf     # displaced preview held until a rerender swap completes
+pdf_integrity_is_mandatory: >
+  The stored preview must hash to the latest recorded binding whether or not the recorded
+  production measured byte-reproducible: reproducibility controls expectations for a NEWLY REBUILT
+  preview and never disables verification of the stored one. The render evidence is likewise bound
+  by digest in the history, so an edited evidence record earns no trust.
+the_delivery_boundary: >
+  The GOVERNED INTERNAL PACKAGE carries the frozen plan, the approval, the canonical document
+  record, the composed Markdown, the self-contained HTML, the PDF, the render evidence, the
+  receipt, the run report, and the preserved revision lineage. The TEACHER-FACING DELIVERY SURFACE
+  receives ONLY the clean PDF: internal HTML, Markdown, evidence, receipts, and ledgers are never
+  copied there, the delivered bytes are verified to hash to the package's own PDF, and an internal
+  file standing beside the delivered PDF is STOP AND FLAG with nothing removed. Producing the
+  private PDF is not sending, publishing, releasing, or accepting it.
+package_obligations: >
+  The markdown at the root must equal the deterministic recomposition of guide_record.yml; the HTML
+  must equal its own recomposition and carry no external font, image, script, stylesheet, or
+  network reference; the PDF
+  must hash to the receipt's recorded pdf binding (or, after a rerender, to the render evidence the
+  latest recorded event binds); the frozen plan must digest to the receipt's plan_digest and the
+  frozen approval must bind exactly that plan; the projection copy must hash to the plan's bound
+  digest (or be the honest status record the plan declares); the governed digest recomputed over the
+  frozen governed inputs must equal the receipt's; every instructor-facing byte passes the
+  logistics, privacy, and boundary screens; the frozen plan validated under the CONTROL AUTHORITY
+  its own pinned profile declares (V01-005: it was previously validated before that profile had been
+  resolved, so nothing inside a produced package measured control membership, the selection-scope
+  chain, or the typed values carried out of the instructor-input record — honestly, a tampered
+  frozen plan was already caught by the plan-digest comparison, so this was a declared-surface and
+  defence-in-depth defect rather than an exploitable one); and NOTHING unaccounted stands anywhere in the tree — an
+  unexplained file is a refusal, not a tolerated extra.
+staged_then_promoted: >
+  The complete package is assembled in the sibling staging directory (.<target-name>.wig-staging),
+  ownership-marked, validated there by check:weekly_instructor_guide_package, and promoted in one
+  atomic rename. A failed attempt before promotion removes only its own staging; a staging tree
+  without this approval's marker is somebody's work and is never deleted; a standing target that does
+  not verify as this approval's produced package is never deleted, overwritten, or adopted — a human
+  inspects it.
+checked_by: check:weekly_instructor_guide_package
+executable: scripts/_weekly_instructor_guide.py
+validator: scripts/validate_v3_weekly_instructor_guide.py
+reuses: >
+  The atomic-replacement seam and link-detection primitives of scripts/_authoring_runtime.py; the
+  shared boundary core; this kernel's OWN screens module
+  (scripts/_weekly_instructor_guide_screens.py) for logistics, privacy, clean output, and assessment
+  separation. CORRECTED AT V01-005: no successor surface imports the legacy section-neutrality
+  lexicon (scripts/_ig_week.py) — that module is byte-preserved for the legacy family and its
+  section-number probe is the wrong screen for a product bound to ONE course offering.
+lineage_numbering_and_its_limit: >
+  ADDED AT V01-005, with its ceiling stated rather than implied. Every preserved revision archive
+  must hash to a receipt an EARLIER produced event of this approval actually recorded, and its
+  NUMBER must be below the package's own revision_seq with no duplicate — an archive at or beyond
+  this revision asserts a predecessor that cannot exist, and a repeated number asserts two.
+  .
+  WHAT IS NOT CLAIMED: lineage COMPLETENESS. A package at revision N is NOT required to carry
+  archives 000..N-1, because exact recovery legitimately reconstructs a lost tree from its bound
+  governed bytes and the historical archives are not among them; widening the governed digest to
+  include them would change every existing governed digest and break the very recovery it would be
+  protecting. So a DELETED archive remains invisible to this check. The phrase "preserved revision
+  lineage" means content-corroborated and correctly numbered, not provably complete.
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+human_reserved: >
+  Reading, adopting, or handing over the guide; every decision past the private package boundary.
+limitations: >
+  A produced package is EVIDENCE that the bounded path did what its records say. It is a private
+  draft for human review — never reviewed, accepted, complete, accessible, or release-ready by
+  virtue of existing.

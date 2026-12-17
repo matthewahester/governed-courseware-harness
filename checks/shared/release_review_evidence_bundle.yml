@@ -1,0 +1,27 @@
+id: check:release_review_evidence_bundle
+kind: check
+version: 0.1.0
+title: Release Review evidence bundle (reference-only; no production lane/ownership; no inspection; delivery != publication)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/shared/release_review_evidence_bundle.yml
+executable: scripts/check_release_review_evidence_bundle.py
+provenance:
+  v2_source: curriculum-agent-v2/runbooks/shared/release_review.yml (by-path evidence discipline) + boundary doctrine
+  disposition: port_with_rewrite
+summary: >
+  Read-only check that the Release Review evidence bundle identifies the package under review BY PATH / ROLE /
+  STATUS + permitted metadata only, reusing the SHARED boundary core. Release Review owns no domain, claims no
+  production lane, and inspects no private content. Evidence only; certifies nothing.
+severity_model:
+  block:
+    - a claimed production lane (authoring / assessment_production) or claimed artifact ownership
+    - private-content read/inspection inferred from Release Review authority
+    - an AP/private artifact referenced as public or on a public/render/export surface; embedded private content (reference-only violated)
+    - a delivery / student-final / LMS-staging artifact claiming publication / release / deploy / lms_ready
+  never_automated:
+    - release; LMS publication; whether the package may be released
+limitations: >
+  Reference + identification EVIDENCE only. It inspects no private content, publishes nothing, and certifies nothing.

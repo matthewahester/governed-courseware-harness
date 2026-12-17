@@ -1,0 +1,181 @@
+# v3 record — active operator-guided runbook (produce one PRIVATE Assessment-Production package).
+id: runbook:assessment_production:produce_private_package
+kind: runbook
+version: 0.1.0
+title: Produce a private Assessment-Production package of key-free student drafts
+owner: assessment_production
+runnable: true
+lifecycle: active
+execution_classification: operator_guided
+run_attributes:
+  purpose: assess
+  lane: assessment_production
+  authorization: produce_private   # AP is explicit-authorization-only; never auto; never public; default posture held
+  target_surface: private          # AP is PRIVATE by construction; it CONSUMES the public outline, produces none
+provenance:
+  v2_source: curriculum-agent-v2/runbooks/assessment/assessment_production_private.yml (CORE draft flow + the assessment-DOCTRINE layers ecology/deep-practice/slice/validity now homed in Tranche 5E; verification/keying/security/PDF/delivery remain separate 5C capabilities)
+  disposition: port_with_rewrite
+summary: >
+  Active, resolver-selectable, operator-guided procedure: the operator creates the listed private records,
+  invokes the listed checks, and records evidence. It does not claim an autonomous AP executor. Produce ONE
+  private Assessment-Production package under an explicit produce_private authorization (and, ONLY
+  when it reads named existing private material, a named private-content access grant): derive the plan from
+  the Authoring-owned public outline (consumed by
+  reference), select cards, produce KEY-FREE student drafts (real prompts; every unverified answer held with a
+  reason), reason-code every non-produced card, reconcile the produced/held/deferred inventory with no silent
+  gap, prepare ONE neutral package-level review checklist, and end in an honest run report. The entire package
+  tree stays off every public render/export surface. All output paths are SYNTHETIC.
+entry_conditions:
+  - an explicit AP-private authorization (produce_private) for THIS course + scope (human-granted; logged; never self-granted)
+  - the Authoring-owned public assessment outline exists + passes its structural guard (contract:assessment_plan_public_outline) — AP CONSUMES it, never owns it
+  - a named private-content access grant (contract:private_content_access_grant) ONLY IF this run actually READS named existing private material (read is distinct from write; a run that authors drafts without reading existing private content needs no access grant)
+  - contract:selected_control_set is assembled
+required_inputs:
+  - contract:assessment_plan_public_outline        # the Authoring-owned public outline, by reference
+  - contract:selected_control_set
+  - contract:private_content_access_grant          # CONDITIONAL — required only when named existing private material is actually read (human-supplied; NOT produced by AP)
+governed_by:
+  - control:boundary_public_private_lms
+  - control:assessment_before_lessons
+  - control:assessment_ecology                    # Tranche 5E assessment doctrine (blocking full_course)
+  - control:assessment_deep_practice_intensity    # Tranche 5E (blocking full_course)
+  - control:assessment_slice_freshness            # Tranche 5E (advisory; enforce-mode declare-or-relabel)
+  - control:assessment_validity                   # Tranche 5E (blocking required; mode governance fails closed)
+  - control:source_authority_classification
+  - control:release_human_authority
+  - policy:narrative_charter_wins
+produces:
+  - contract:ap_production_plan
+  - contract:assessment_production_card
+  - contract:ap_student_draft
+  - contract:ap_package_manifest
+  - contract:rendered_semantic_review
+  - contract:ap_package_review_checklist
+  - contract:ap_private_package
+  - contract:selected_control_set
+  - contract:run_report
+checks:
+  - check:ap_access_grant
+  - check:ap_package_structure
+  - check:ap_private_boundary
+  - check:ap_assessment_ecology                    # Tranche 5E doctrine reconciliation
+  - check:ap_deep_practice_intensity
+  - check:ap_slice_policy
+  - check:ap_content_leakage
+  - check:ap_assessment_validity
+  - check:ap_coverage_binding
+  - check:public_boundary_scan
+  - check:run_resolution
+  - check:run_report_structure
+steps:
+  - id: ap.grant_and_plan
+    description: >
+      Confirm the explicit produce_private authorization + a named access grant (read distinct from write);
+      derive the production plan from the Authoring-owned public outline (by reference) — the PRODUCE list and
+      the reason-coded HELD list. AP does not own the public outline. No production without the authorization.
+    produces: [contract:ap_production_plan]
+    output_path: course_build/assessment_production/_plan/production_plan.md
+    checks: [check:ap_access_grant, check:ap_package_structure]
+    stop_conditions:
+      - AP attempted with no explicit produce_private authorization
+      - private-content access inferred from write authorization (no matching grant); AP content outside the named grant; a grant naming the wrong material/purpose
+      - the public outline's ownership reassigned to AP; state attempting to authorize AP or private access
+  - id: ap.select_cards
+    description: >
+      Select the assessment mechanism cards (item_bank is never the default); reference item-bank material by
+      path/role/status, never copied; a card producing a numeric/model answer holds it (verification is 5C).
+    produces: [contract:assessment_production_card]
+    output_path: course_build/assessment_production/cards/card.yml
+    checks: [check:ap_package_structure, check:ap_private_boundary]
+    stop_conditions:
+      - bank content copied rather than referenced
+      - any key/answer/rubric/secure/point/date/LMS content in a card
+  - id: ap.draft
+    description: >
+      For each produced card, draft a KEY-FREE student assignment (real numbered prompts; optional copy-paste-
+      safe starter code); hold every unverified numeric/model answer with a reason (never emitted, never
+      silently omitted). No key/solution/rubric in a student draft.
+    produces: [contract:ap_student_draft]
+    output_path: course_build/assessment_production/<family>/<id>_student.md
+    checks: [check:ap_private_boundary, check:public_boundary_scan]
+    stop_conditions:
+      - a key/answer/correct-answer/rubric/point/date/secure/LMS leak in a student draft
+      - an unverified answer emitted into the draft rather than held with a reason
+  - id: ap.account
+    description: >
+      Write the package inventory/manifest — produced / held / deferred DISTINCT, reason-coded — and reconcile:
+      planned == produced UNION held UNION deferred; every produced card has a member; no silent gap.
+    produces: [contract:ap_package_manifest]
+    output_path: course_build/assessment_production/_inventory.md
+    checks: [check:ap_package_structure]
+    stop_conditions:
+      - a produced card missing from the inventory
+      - a planned card neither produced nor reason-coded held/deferred (a silent gap); a hold with no reason
+  - id: ap.review_and_package
+    description: >
+      Prepare ONE neutral package-level review checklist (no rubric/points/scoring), and reconcile the whole
+      PRIVATE package — render_excluded true, package_root private, nothing on a public/_site/export/render path.
+    produces: [contract:ap_package_review_checklist, contract:ap_private_package]
+    output_path: course_build/assessment_production/_assessment_review_checklist.md
+    checks: [check:ap_private_boundary, check:public_boundary_scan]
+    stop_conditions:
+      - the AP tree or a private artifact on a public/render/export path; a package not render_excluded
+      - a scored rubric / point value in the review checklist
+  - id: ap.doctrine_reconcile
+    description: >
+      Reconcile the plan-time assessment-DOCTRINE declarations against the produced members (DECLARED FACTS only;
+      no prose read, no code run, no key produced): the ecology mix + deep-practice floor + exam-support mapping
+      (blocking in full_course), per-artifact deep-practice intensity against the by-role floor + machine-recomputed
+      counts (blocking in full_course), slice inventory/reuse identity + fingerprint (advisory; enforce-mode
+      declare-or-relabel), the advisory public-crib-overlap + answer-leakage detectors (never a release gate), the
+      delivery/prompt-sufficiency/stimulus consistency + validity-mode governance (blocking in required; fails
+      closed on a missing/placeholder rationale), and the member->artifact_spec->coverage-entry binding (no silent
+      member or coverage gap).
+    produces: [contract:ap_production_plan, contract:assessment_production_card, contract:ap_package_manifest]
+    output_path: course_build/assessment_production/_doctrine/_ecology_intensity_slice_validity_coverage.md
+    checks: [check:ap_assessment_ecology, check:ap_deep_practice_intensity, check:ap_slice_policy, check:ap_content_leakage, check:ap_assessment_validity, check:ap_coverage_binding]
+    stop_conditions:
+      - a full_course ecology floor / exam-support shortfall, or a dishonest deep-practice claim (integrity ERROR any mode)
+      - a counted deep-practice artifact below its by-role intensity floor (full_course), or a claimed intensity without machine backing
+      - an undeclared exact-slice reuse under slice_policy mode enforce (a DECLARED reviewable decision is required)
+      - a required-mode delivery contradiction / prompt insufficiency / stimulus inconsistency, or validity mode omitted/weakened/contradicted (a missing/placeholder optional/intentionally_absent rationale is a config ERROR)
+      - a produced member missing its artifact_spec or coverage entry (silent member/coverage gap)
+  - id: ap.rendered_review
+    description: >
+      Record the rendered-semantic-integrity review as EVIDENCE (one row per produced artifact): answerable from
+      givens, figure-domain match, counts/labels/boundaries agree, no derive-fact leaked, no absent-content
+      reference, claim meaningful on domain, delivery consistent, workload plausible, intended construct. The
+      checker verifies PRESENCE/coverage only; the ANSWERS are human/agent judgment; it is never inferred from
+      compilation or pagination.
+    produces: [contract:rendered_semantic_review]
+    output_path: course_build/assessment_production/_doctrine/_rendered_review.md
+    checks: [check:ap_assessment_validity]
+    stop_conditions:
+      - in required mode, no rendered-semantic-review record, or a produced artifact with no review row
+      - a review row inferred from successful compilation / pagination rather than a rendered-meaning inspection
+  - id: ap.resolve_controls
+    description: resolve the selected controls/contracts/checks via the bounded resolver.
+    produces: [contract:selected_control_set]
+    output_path: _state/selected_control_set.yml
+    checks: [check:run_resolution]
+  - id: ap.report
+    description: >
+      Write the honest run report — the produce/held/deferred accounting, boundary status, held-unverified
+      answers, human-reserved decisions prepared-not-finalized. No key/rubric/release claim.
+    produces: [contract:run_report]
+    output_path: _state/run_reports/produce_private_package.md
+    checks: [check:run_report_structure]
+stop_conditions:
+  - AP attempted without an explicit produce_private authorization, or with private access inferred from write authorization
+  - a public-outline ownership reassignment to AP; a key/answer/rubric/secure/point/date/LMS leak in an AP-core student draft
+  - the AP tree or a private artifact on a public/render/export path; an unverified answer emitted rather than held
+  - a produced card missing from the inventory; a planned card neither produced nor reason-coded held; bank content copied not referenced
+  - state attempting to authorize AP or private access
+human_reserved:
+  - the AP-private authorization decision; which cards/scope to produce; assessment security; the math/stat correctness sign-off (verification is Tranche 5C); acceptance; promotion; release
+forbidden_actions:
+  - producing any answer key, correct answer, worked solution, scored rubric, point value, or secure variant (Tranche 5C, separately authorized)
+  - rendering, exporting, paginating, producing student-final/PDF-style output, Delivery Preparation, or LMS work
+  - placing any AP artifact on a public/render/export surface or under _site/
+  - self-escalating the run's authorization; inferring private-content read from write authorization; claiming passed_automated for any human-reserved gate
+  - copying item-bank content instead of referencing it; emitting an unverified answer instead of holding it with a reason

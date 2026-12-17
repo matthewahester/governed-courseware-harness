@@ -1,0 +1,89 @@
+# v3-native, synthetic-only private-review PDF render vertical. It is intentionally separate from the AP
+# private-drafts core: that executor remains key-free draft/package generation and still does not render PDFs.
+id: runbook:assessment_production:render_synthetic_private_review_pdf
+kind: runbook
+version: 0.1.0
+title: Render canonical synthetic assessment private-review PDF
+owner: assessment_production
+runnable: true
+lifecycle: active
+execution_classification: autonomous_executor
+runtime_command: scripts/assessment_production_cli.py render-synthetic-private-review
+run_attributes:
+  purpose: assess
+  lane: assessment_production
+  authorization: produce_private
+  target_surface: private
+provenance:
+  v3_native: true
+  behavioral_reference_only: curriculum-agent-v2 assessment PDF-style fixture behavior
+  disposition: v3_native_synthetic_only_rewrite
+summary: >
+  Render exactly the fixed, wholly synthetic, key-free v3 assessment-PDF fixture through one resolver-pinned
+  private assessment_pdf_style profile. The output is a local private-review artifact plus profile-application
+  and rendered-layout evidence. It never opens or renders a real assessment package and is not a delivery,
+  student-final, LMS, or release path.
+entry_conditions:
+  - explicit named-human produce_private authorization for this narrow synthetic render
+  - the request names the canonical synthetic fixture identity, path, and exact byte hash
+  - exactly one active assessment_pdf_style/private template profile is selected by the resolver
+  - an explicit existing private target root with no public-course/render/LMS marker
+required_inputs:
+  - contract:assessment_private_review_render_request
+  - contract:selected_control_set
+  - contract:resolved_run_plan
+required_template_profiles:
+  - template_kind: assessment_pdf_style
+    surface: private
+governed_by:
+  - control:boundary_public_private_lms
+  - control:source_authority_classification
+  - control:release_human_authority
+  - control:accessibility_rendered_review
+  - policy:narrative_charter_wins
+produces:
+  - contract:assessment_private_review_render_receipt
+  - contract:assessment_pdf_layout_evidence
+  - contract:template_profile_application
+  - contract:selected_control_set
+  - contract:resolved_run_plan
+  - contract:run_report
+checks:
+  - check:run_resolution
+  - check:template_profile_application
+  - check:pdf_pagination_layout
+  - check:run_report_structure
+  - check:assessment_private_review_render
+steps:
+  - id: synthetic_review.resolve_and_bind
+    description: Resolve exactly one selected assessment_pdf_style/private profile, pin its canonical version/path, and reject any literal profile-path input or unconsumed template selection.
+    checks: [check:run_resolution, check:template_profile_application]
+  - id: synthetic_review.render_fixed_fixture
+    description: Read only the canonical repository synthetic body, render it locally with shell escape disabled, and extract page-level evidence from the actual PDF.
+    checks: [check:pdf_pagination_layout]
+  - id: synthetic_review.account_and_commit
+    description: Persist resolver evidence, profile-application evidence, layout evidence, PDF hash, report, and receipt under a new confined private render root, then atomically commit.
+    checks: [check:assessment_private_review_render, check:run_report_structure]
+stop_conditions:
+  - missing or non-human produce_private authorization
+  - a caller-supplied, private, public, external, or non-canonical body/source input
+  - missing, duplicate, mismatched, retired, authority-unsafe, or unconsumed assessment_pdf_style selection
+  - any public/_site/render/export/LMS target, traversal, symlink escape, existing-target overwrite, or failed local render/evidence extraction
+  - any delivery, LMS, release, student-final, key, solution, rubric, score, or real-assessment-content claim
+human_reserved:
+  - whether any real assessment may ever be rendered
+  - assessment correctness, pedagogical quality, accessibility conformance, source rights, security, acceptance, delivery, LMS publication, student-final promotion, and release
+deferred_verticals:
+  - real_assessment_content_rendering
+  - verification_and_keying
+  - secure_variants
+  - student_final
+  - instructor_companion
+  - delivery
+  - LMS
+  - release
+forbidden_actions:
+  - importing, executing, or reading v2 as a runtime dependency
+  - opening private assessment packages, item banks, keys, solutions, rubrics, student data, or external material
+  - accepting a caller-provided TeX/PDF/body/path/profile file as render input
+  - publishing, deploying, pushing, delivering, writing LMS artifacts, or releasing

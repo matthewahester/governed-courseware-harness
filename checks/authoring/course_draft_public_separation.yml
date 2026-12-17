@@ -1,0 +1,42 @@
+id: check:course_draft_public_separation
+kind: check
+version: 0.2.0
+title: Course Draft public/private separation (kernel v0.2; no machine/governance terminology student-visible)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/course_draft_public_separation.yml
+executable: scripts/check_course_draft_public_separation.py
+contract: contract:course_draft_bundle
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Course Draft kernel v0.2 was decided by Matt Hester in-session on 2026-08-05: student-visible QMD
+    and rendered pages carry no AW-2, grant or ledger identifiers, hashes or _state paths,
+    model_drafted_under_grant, grantor names, receipt terminology, or internal candidate/governance
+    explanations. Complete provenance lives in private sidecars and receipts; human-readable "draft"
+    labeling is acceptable.
+summary: >
+  Read-only lexical scan of every student-visible surface below a draft course root — authored and
+  composed QMD, staged SVG figures (whose title/desc/text a student reads), the emitted _quarto.yml,
+  and (when present) the rendered _site output — scanned raw, normalized, and emphasis-stripped so
+  markdown or entity splitting cannot hide a term a student still reads whole — against a CLOSED
+  machine/governance vocabulary: the AW-2 identifier, provenance labels (model-drafted forms), grant and
+  approval identifiers (cpg-/cda-), content hashes and hash terminology, _state paths and ledger paths,
+  ledger/witness/receipt/grant phrase forms, digest terminology, internal candidate and governance
+  vocabulary, and any supplied grantor/approver/recorder name. The draft's own private state is
+  deliberately NOT scanned — that is where complete provenance is supposed to live. The vocabulary is
+  identifier- and phrase-shaped so ordinary teaching prose (a finance course's "ledger", a grants
+  course's "grant") does not collide with it. Its --self-test proves the clean/ordinary-prose cases pass,
+  every vocabulary class detects, and the committed governance-term bad fixture is rejected.
+candidate_lab_extension: >
+  Student downloads of the instructional-lab family (.R, .csv, .tex, .bib, and .qmd files) are
+  student-visible and are scanned staged and rendered alike; no notes-only draft carries those suffixes, so
+  its scan is unchanged. Active for ordinary plans since 2026-09-26 (Matt Hester's owner record).
+limitations: >
+  A lexical boundary scan, not semantic review: a hit is boundary evidence and a clean scan is lexical
+  evidence, never certification; the genuinely ambiguous call stays human-reserved. It scans no private
+  sidecar, judges no pedagogy, and certifies no accessibility, correctness, rights, or readiness.

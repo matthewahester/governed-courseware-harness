@@ -1,0 +1,38 @@
+# Wholly synthetic request used only by validate_v3_assessment_review_render.py.
+schema_type: assessment_private_review_render_request
+request_id: synthetic-assessment-review-render-001
+human_authorization:
+  value: produce_private
+  grant_ref: human_decision:synthetic-assessment-review-render-001
+  granted_by: "Synthetic Course Owner"
+  source: direct_human_request
+  scope: "Render the fixed v3 synthetic key-free assessment body for private review only."
+resolution:
+  id: selection_request:synthetic_assessment_private_review_render
+  requested_runbook: runbook:assessment_production:render_synthetic_private_review_pdf
+  control_profile: control_profile:base_invariant
+  # The base invariant profile is the canonical control selector for this fixture;
+  # do not duplicate its invariant controls as operation-specific selections.
+  selected_controls: []
+  exercised_invariants:
+    - control:boundary_public_private_lms
+  invariant_notes:
+    control:release_human_authority: "No release action exists in this synthetic private-review render."
+    control:accessibility_rendered_review: "Rendered accessibility conformance remains human-reserved."
+  template_profile_selection:
+    - template_profile: template_profile:assessment_pdf_style_department_standard
+      expected_kind: assessment_pdf_style
+      expected_surface: private
+  operation:
+    lane: assessment_production
+    owner: assessment_production
+    authorization: produce_private
+    target_surface: private
+synthetic_fixture:
+  fixture_id: fixture:assessment_pdf_constant_synthetic_key_free_v1
+  canonical_path: examples/assessment_pdf_fixtures/body.tex
+  sha256: 7a24fe76e569b60dc53e7f468c5933d0a2a8a716d8b903d45c2f62bc0a9e4a0a
+  content_class: wholly_synthetic_key_free_constant
+  source_provenance: v3_repository_fixture
+output:
+  render_id: synthetic-review-render-001

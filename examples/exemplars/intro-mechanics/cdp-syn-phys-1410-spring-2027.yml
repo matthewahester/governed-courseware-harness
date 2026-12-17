@@ -1,0 +1,192 @@
+schema_type: course_draft_plan
+plan_id: cdp-syn-phys-1410-spring-2027
+kernel_version: 0.2.0
+course:
+  title: 'Introductory Physics I: Mechanics'
+  course_id: SYN-PHYS-1410
+  credits: 4
+  contact_pattern: three 50-minute lectures and one weekly in-person lab session per
+    week
+  delivery_mode: in_person
+syllabus:
+  path: syllabus.md
+  sha256: c81da52e31082fdcca34341032ac129be40fc0885bcb19abc210b0ba569b6be9
+  status: syllabus
+syllabus_facts:
+  credit_hours: 4
+  delivery_pattern: other
+  meeting_pattern: 'Lecture: MWF 10:00–10:50 AM (50 min) | Lab: Thursdays 2:00–3:50
+    PM (in-person, Science Hall 204)'
+  term: Spring 2027
+  calendar:
+    start_date: '2027-01-19'
+    end_date: '2027-04-30'
+    unit_count: 4
+course_intent: Students learn to read motion graphs, draw free-body diagrams, track
+  forces and momentum, and use work and energy to predict how real physical objects
+  move instead of just plugging into formulas blindly.
+audience: first-semester pre-health, biology, technology and general STEM majors who
+  have College Algebra and Trigonometry; no calculus is assumed
+outcomes:
+- id: OUT_01
+  outcome: Describe 1D and 2D motion using position/velocity/acceleration graphs and
+    constant-acceleration equations.
+- id: OUT_02
+  outcome: Draw clean free-body diagrams and apply Newton's three laws to blocks,
+    ramps, pulleys, and friction problems.
+- id: OUT_03
+  outcome: Analyze collisions and mechanical systems using conservation of energy,
+    work, power, and linear momentum.
+- id: OUT_04
+  outcome: Model simple harmonic motion (springs and pendulums) and read basic experimental
+    data tables and plots.
+constraints: 'Zero textbook cost; the free public course site holds everything students
+  need to study; a basic non-programmable scientific calculator is the only tool required.
+  Graded work, its timing and its submission stay in the LMS and never appear on the
+  site. This is a synthetic demonstration course: no real university, instructor or
+  student stands behind it.'
+units:
+- unit_id: unit-01
+  title: Motion in One and Two Dimensions
+  topics:
+  - displacement
+  - velocity and acceleration graphs
+  - free fall
+  - projectile motion
+  families:
+  - weekly_notes
+  - instructional_labs
+  exception: null
+- unit_id: unit-02
+  title: Forces and Newton's Laws
+  topics:
+  - inertia
+  - free-body diagrams
+  - static and kinetic friction
+  - tension
+  - inclined planes
+  - circular motion
+  families:
+  - weekly_notes
+  exception: null
+- unit_id: unit-03
+  title: Work, Energy and Momentum
+  topics:
+  - work by constant forces
+  - kinetic, gravitational and spring potential energy
+  - conservation of energy with friction losses
+  - impulse and one-dimensional elastic and inelastic collisions
+  families:
+  - weekly_notes
+  - instructional_labs
+  exception: null
+- unit_id: unit-04
+  title: Oscillations and Review
+  topics:
+  - Hooke's law
+  - simple harmonic motion
+  - energy exchange in springs and pendulums
+  - synthesis review
+  families:
+  - weekly_notes
+  exception: null
+artifact_families:
+- family_id: weekly_notes
+  basis: The saved reading of the syllabus plans 4 of its 4 units as lecture notes,
+    under the chosen starting configuration (lecture notes for every unit, with a
+    companion lab on the units the unit plan chooses).
+- family_id: instructional_labs
+  basis: 'The saved reading of the syllabus places labs on unit-01, unit-03: The syllabus
+    names Lab 1, Cart on an Inclined Track, as the ungraded companion practice lab
+    for Part I. The syllabus names Lab 2, Spring Stretch and Energy Conservation,
+    as the ungraded companion practice lab for Part III.'
+site_presentation:
+  profile: template_profile:site_layout_course_family_instructional_labs_offering_v2
+  version: 0.3.0
+  resolution: plan_override
+instructional_baseline:
+  profile: control_profile:course_draft_baseline
+  version: 0.2.0
+  resolution: plan_override
+  modifiers: []
+production_scope:
+  default:
+    prose_words:
+    - 2400
+    - 4800
+    meaning_bearing_visuals:
+    - 2
+    - 5
+    worked_examples_floor: 1
+    worked_examples_target: 2
+    transfer_example_expected: true
+  per_unit_exceptions: {}
+source_posture:
+  student_cost: zero_cost_required
+  primary_source_of_truth: course_site
+  open_sources: []
+  supplements_note: The syllabus names no textbook; the course-site notes are the
+    reading, at zero textbook cost.
+target_root: D:/gcs-exemplars/intro-mechanics/course-draft
+local_preview:
+  intent: true
+  mode: disabled_execution_quarto
+ceiling:
+  draft_only: true
+  no_publish: true
+  no_lms: true
+  no_release: true
+unresolved_blockers: []
+instructional_labs:
+  labs:
+  - unit_id: unit-01
+    role: companion
+    title: 'Lab 1: Cart on an Inclined Track'
+    purpose: Estimate a cart's acceleration down a low-friction inclined track from
+      a small synthetic motion-sensor dataset, by reading position-time and velocity-time
+      graphs and comparing the slope with g sin(theta).
+    basis: syllabus
+    basis_note: The syllabus names Lab 1, Cart on an Inclined Track, as the ungraded
+      companion practice lab for Part I.
+    workload: about an hour, in class or at home
+    setup:
+    - spreadsheet
+    demonstration: expected
+    downloads:
+    - name: cart_incline_motion.csv
+      role: dataset
+      purpose: About twenty-five synthetic time, position and velocity readings from
+        a motion sensor watching a cart roll down an inclined track, the data every
+        task uses.
+  - unit_id: unit-03
+    role: companion
+    title: 'Lab 2: Spring Stretch and Energy Conservation'
+    purpose: Find a spring's constant from synthetic force-stretch measurements, then
+      follow kinetic, spring potential and total energy through a synthetic oscillation
+      record and describe the small loss that friction causes.
+    basis: syllabus
+    basis_note: The syllabus names Lab 2, Spring Stretch and Energy Conservation,
+      as the ungraded companion practice lab for Part III.
+    workload: about an hour, in class or at home
+    setup:
+    - spreadsheet
+    demonstration: expected
+    downloads:
+    - name: spring_force_stretch.csv
+      role: dataset
+      purpose: About ten synthetic force and stretch measurements for one spring,
+        used to estimate its spring constant.
+    - name: spring_oscillation.csv
+      role: dataset
+      purpose: About twenty-five synthetic time, position and velocity readings from
+        a cart oscillating on that spring, used to follow its energy.
+  baseline:
+    profile: control_profile:course_draft_instructional_lab_baseline
+    version: 0.1.0
+offering_binding:
+  record:
+    path: offering-reading.r1.yml
+    sha256: 0c5a3039bc7853e620653c70fe268cfd5894f6fcd26957d6fffcdfcc9fb46521
+  configuration:
+    path: starting_configurations/course_draft_p5_lecture_with_companion_labs.0.3.0.yml
+    sha256: 640f6c7b8b74123fba7729cb124784e91f22c367604fb845e5e11799cb84b712

@@ -1,0 +1,12 @@
+# SYNTHETIC bad fixture — INERT. A held answer EMITS its value (a held answer records ref + reason only).
+# Expected: BLOCK (held means the value is not computed/emitted).
+schema_type: ap_private_artifact
+bad_for: [ap_private_boundary]
+expect_error_contains: "EMITS its value"
+artifact_kind: student_draft
+surface: private
+paths: [course_build/assessment_production/synthetic/q5_student.md]
+content:
+  prompts: ["1. Compute the value after 3 periods."]
+held_answers:
+  - {ref: q5, reason: unverified_answer, value: "133.1"}

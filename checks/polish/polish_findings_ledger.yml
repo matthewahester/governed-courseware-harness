@@ -1,0 +1,21 @@
+id: check:polish_findings_ledger
+kind: check
+version: 0.1.0
+title: Polish findings ledger structure
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/polish/polish_findings_ledger.yml
+executable: scripts/check_polish_findings_ledger.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only structural check of a produced polish_findings_ledger (analogue of the v2 refinement queue
+  checker): every finding carries exactly one disposition from the workflow enum; deferred, suppressed,
+  rejected, and routed carry a reason; a resolved finding references a rechecked batch; deferred findings
+  remain resumable and are never silently lost.
+limitations: >
+  Structure only; the disposition enum is a workflow position, never conflated with gate_status.

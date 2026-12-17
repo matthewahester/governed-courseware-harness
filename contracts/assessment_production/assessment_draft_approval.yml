@@ -1,0 +1,60 @@
+# v3 record — Assessment Production artifact contract. NON-EXECUTABLE specification (Assessment Draft
+# kernel v0.1: the approval; semantic version 0.2.0 covers the additive program-projection
+# vocabulary, while the runtime kernel remains 0.1.0).
+id: contract:assessment_draft_approval
+kind: artifact_contract
+version: 0.2.0
+title: Assessment Draft approval (plan-bound, human-decided, interface-recorded)
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-DRAFT-KERNEL-V01-001 (authorized by Matt Hester, 2026-08-10): the
+    instructor answers exactly one question — "Approve this Assessment draft plan and create the
+    private PDF preview?" — and the recording interface may never decide, infer, default, or
+    auto-confirm that answer.
+summary: >
+  ONE human approval for ONE resolved Assessment Draft plan: it binds the exact plan by canonical
+  digest AND by artifact filename, the exact plain-language summary the human read by name AND byte
+  digest, the one private target root, and the private_assessment_draft_and_preview scope — and it
+  distinguishes the human APPROVER from the interface that RECORDED the decision. The one approval
+  covers composing the initial key-free assessment, TeX generation, PDF compilation, bounded
+  structural/layout checks, the local private preview, repair of defects found during initial
+  production, same-plan revision, same-plan rerender, and exact reconstruction of a lost draft.
+  A negative, unclear, or missing response writes no approval; an unfilled template is refused as
+  an approval; a material plan change resolves to a new digest and takes a fresh decision.
+what_it_does_not_do: >
+  It permits no key, solution, rubric, scoring, or secure-variant creation, no student-final
+  promotion, no delivery, no LMS write, no publication, no release, no private-content access, no
+  correctness acceptance, and no accessibility sign-off — its grants_no_authority block signs every
+  one of those false, explicitly.
+the_harness_may_never_decide_an_approval: >
+  scripts/_assessment_draft.py exposes NO function that decides, forges, upgrades, or self-signs an
+  approval: draft-approve serializes a response a named human already gave, validates it against
+  this contract, and refuses anything but the exact affirmative — writing NOTHING on refusal.
+  approved_by must pass the repository's union human-authorship gate, recorded_by must differ from
+  approved_by, and the recorded question must be exactly the question the human actually answered.
+program_projection: >
+  Additive vocabulary (0.2.0, Assessment Program kernel v0.1). A child approval DERIVED from one
+  Assessment Program approval carries a closed program_authority block — the program approval by
+  digest-scoped name and id, the program plan by canonical digest, the program summary the human
+  ACTUALLY read by name and byte digest, and the one artifact id — together with the
+  program_approval_projection decision source and the PROGRAM approval question, because that is
+  the question the human answered; the per-document question was never posed. Such a record's own
+  summary binding names the DERIVED per-document summary, which exists for lifecycle verification
+  and is labeled here plainly: derived, never shown. The projection invariant is absolute — a
+  derived approval may authorize NOTHING that was not already fixed by canonical digest inside the
+  approved program plan at the moment the human decided; the block and the source travel together,
+  and a record carrying one without the other refuses. An ordinary approval carries neither and
+  validates exactly as recorded history always has: no historical approval is migrated,
+  re-questioned, or re-digested by this addition. Revoking the program approval halts FURTHER
+  projection and production but does not revoke an already-recorded child approval; each child
+  approval remains individually revocable through its own revocation block, and that asymmetry is
+  stated here rather than hidden.
+limitations: >
+  Approval attribution is a policy gate, not cryptographic identity authentication. An approval is
+  a production authorization for one bounded private draft — never a review verdict, a correctness
+  claim, or a readiness claim.

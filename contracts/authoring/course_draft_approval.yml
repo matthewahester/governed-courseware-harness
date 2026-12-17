@@ -1,0 +1,177 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (Course Draft kernel v0.2: the approval).
+id: contract:course_draft_approval
+kind: artifact_contract
+version: 0.2.0
+title: Course Draft approval (plan-bound, human-decided, interface-recorded)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Course Draft kernel v0.2 was decided by Matt Hester in-session on 2026-08-05 (decision_source:
+    explicit_decision_in_session; recorded at decisions/authoring/course_draft_kernel_v02.yml): the
+    normal user experience has ONE meaningful authorization — "Approve this Course draft plan and create
+    the local draft and preview?" — and the hand-authored unsigned-grant/finalize ceremony is retired
+    from the normal Course Draft path. Existing grants, receipts, and exercised ledger state remain
+    valid historical records and are not altered.
+summary: >
+  ONE human approval for ONE resolved Course Draft plan: it binds the exact plan by canonical digest,
+  the exact plain-language summary the human saw by byte digest, the exact target root, and the
+  local-draft-and-preview scope — and it distinguishes the human APPROVER from the interface/session
+  that RECORDED the decision. That one approval covers charter confirmation, local draft generation,
+  internal checking and repair, and a disabled-execution local render. Technical retries, repairs, and
+  rerenders under the unchanged approved plan and target never require another approval; a successful
+  matching run is recognized idempotently rather than spending a second authorization; a material change
+  to the plan, source posture, baseline, site profile, unit plan, or target refuses and requires a
+  revised plan and fresh approval.
+what_it_does_not_do: >
+  It permits no publication, no deployment, no LMS write, no release, no private-assessment access, no
+  correctness acceptance, no accessibility sign-off, no rights determination, no apply to any accepted
+  course, and no promotion. Holding one lets the bounded Course Draft kernel produce and locally preview
+  exactly the plan it binds — nothing else.
+
+# --- the one rule the record shape exists to enforce ------------------------------------------------------
+the_harness_may_never_decide_an_approval: >
+  scripts/_course_draft.py exposes NO function that decides, forges, upgrades, or self-signs an
+  approval: it LOADS one, MEASURES it against the resolved plan and the world, and REFUSES. The kernel's
+  plan step may emit an approval TEMPLATE whose human-authority fields are deliberately unfilled — a
+  template is refused as an approval until a human decision fills it — and `approved_by` must pass the
+  repository's single human-authorship gate (authoring_draft_grant.non_human_author, the same union the
+  Polish write path, AW-1, and AW-2 use). `recorded_by` is REQUIRED here, names the interface/session
+  that wrote the file, and may never equal `approved_by`: the writer of a record and the maker of a
+  decision are different roles, and collapsing them is how a machine-written file acquires human
+  provenance.
+
+required_fields:
+  - schema_type                      # course_draft_approval
+  - approval_id                      # cda-… (stable slug)
+  - approved_by                      # the human who decided (never a machine/model/state/report/operation)
+  - recorded_by                      # the interface/session that wrote the file; never equals approved_by
+  - decision_source                  # direct_human_approval | explicit_approval_file
+  - approved_on                      # YYYY-MM-DD or YYYY-MM-DDTHH:MM:SS
+  - approval_question                # exactly: "Approve this Course draft plan and create the local draft and preview?"
+  - response                         # approved — any other value is not an approval
+  - course                           # the plan's course title, restated
+  - plan_ref                         # the digest-scoped resolved plan file this approval binds
+  - plan_digest                      # canonical digest of the resolved plan as the human saw it
+  - summary_ref                      # the digest-scoped summary FILE the human read (approval_summary.<12hex>.md)
+  - summary_sha256                   # sha256 of the plain-language approval summary shown to the human
+  - target_root                      # the one place the draft and preview may be created
+  - scope                            # local_draft_and_preview
+  - covers                           # [charter_confirmation, local_draft_generation,
+                                     #  internal_checking_and_repair, disabled_execution_local_render]
+  - grants_no_authority              # the explicit negative-authority block (below)
+optional_fields:
+  - basis                            # what the human read before deciding
+  - response_verbatim                # the human's verbatim wording, kept beside the recorded response
+  - revoked / revocation             # revoked_by · revoked_on · reason
+
+# --- the recording interface -------------------------------------------------------------------------------
+recording_interface: >
+  `authoring_cli.py draft-approve` is the narrow interface that RECORDS an approval a human has
+  already given: it serializes the response, the approver's identity, the date, and the plan/summary
+  digests, and it validates the result against this contract before writing. It never decides,
+  infers, mints, upgrades, or auto-confirms an approval: any response other than the exact
+  affirmative refuses and writes NOTHING — declining or requesting changes creates no approval and no
+  exercise state. The recorded file is digest-scoped (approval.<plan digest prefix>.yml) and
+  IMMUTABLE: recording twice refuses and points at the existing record, and a changed plan resolves
+  to a new digest and takes a fresh decision. The approval_id is generated inside the safe vocabulary
+  (cda-[a-z0-9][a-z0-9.-]{2,80}) that names the attempt-history file; an id outside it is refused,
+  never sanitized.
+
+# --- the attempt history this approval's lifecycle writes --------------------------------------------------
+attempt_history: >
+  schema_type course_draft_approval_exercise, ledger_version 0.4.0, chain seed
+  'course_draft_approval_exercise/0.4.0', at the harness repository's
+  _state/course_draft/approval_exercises/<approval_id>.yml — governed field-by-field by
+  contract:course_draft_runtime_records and check:course_draft_runtime_records. Events:
+  attempt_started / produced / attempt_failed / recognized_prior_success / rerendered, with lifecycle
+  modes initial / revision / recovery / rerender on attempts and initial / revision / recovery on
+  productions; a RERENDER is a governed attempt terminated by exactly a rerendered event (or
+  attempt_failed), never by a production, so a promoted preview can never exist without its history;
+  produced and rerendered events BIND the output they left behind (the render-evidence file digest,
+  and on rerendered the promoted _site digest), and that binding is verified before another rerender;
+  at most one INITIAL production per approval; every revision production names its predecessor
+  receipt by digest. Corrupt or foreign-version history is reported and left byte-identical, never
+  repaired, normalized, or obeyed. AT RERENDER THE LIVE APPROVAL IS THE AUTHORITY: the frozen copy
+  inside the draft is historical evidence, and draft-render re-reads the recorded approval from THE
+  CANONICAL AUTHORITY SOURCE the production receipt bound — the input-root identity and the exact
+  approval, resolved-plan, and summary filenames — under the per-approval lock. A copied or
+  relocated packet does not qualify. The live record must validate, must not be revoked, must agree
+  with the frozen copy and the produced history on approval id, plan digest, target, human
+  attribution, course, scope, and summary binding, and its live resolved plan must parse and digest
+  to exactly the approval's plan digest; anything else fails closed.
+
+# --- binding, not naming -----------------------------------------------------------------------------------
+binding_is_by_digest: >
+  The approval binds the resolved plan by canonical digest and the summary by byte digest. Change the
+  plan — the syllabus interpretation, the source posture, the instructional baseline, the site profile,
+  the unit plan, or the target — and the approval stops matching: MATERIAL DRIFT is a refusal that asks
+  for a revised plan and a fresh approval, never a silent re-pointing of a human decision at material
+  the human never saw.
+
+# --- retries are technical; approvals are decisions --------------------------------------------------------
+retry_and_idempotency: >
+  This approval is deliberately NOT single-use. A failed attempt before promotion leaves no draft tree
+  and remains retryable under the unchanged approval; a successful matching run (same plan digest, same
+  target, receipt and staged bytes verifying) is recognized idempotently rather than "spending" another
+  user authorization. The same unchanged approval also covers: bundle REVISION (revised prose,
+  examples, visuals, tables, and navigation details staged completely and swapped in atomically, with
+  the superseded receipt preserved as lineage), EXACT RECOVERY of a lost draft tree (reconstruction
+  only when the rebuilt source tree and private governed records verify byte-identical to the
+  recorded digests — a materially different rebuild refuses and takes a fresh approval; the receipt
+  timestamp, render evidence, and a revised draft's receipt-lineage archive sit outside the
+  guarantee exactly as they sit outside the digests), preview
+  rerenders, and deterministic terminal settlement after a hard interruption. The kernel keeps a
+  hash-chained attempt history per approval — an implementation detail for evidence, never something a
+  user is asked to interpret — and corrupt history is reported and left byte-identical, never repaired
+  or obeyed.
+
+# --- negative authority, stated as fields so a checker can refuse their absence ---------------------------
+grants_no_authority:
+  publication: false
+  deployment: false
+  lms_write: false
+  release_authority: false
+  private_assessment_access: false
+  correctness_acceptance: false
+  accessibility_signoff: false
+  rights_determination: false
+  apply_to_accepted_course: false
+  promotion: false
+grants_no_authority_note: >
+  Required ON the approval record itself, values exactly as above, so the negative space is part of what
+  the human approved rather than an inference from silence. An approval asserting any of these true, or
+  omitting the block, is malformed and refused; a field claiming a capability this path does not have
+  (may_publish, may_deploy, may_release, may_write_lms, may_accept_correctness, may_signoff_accessibility,
+  may_determine_rights, reusable_for_other_plans) is refused rather than silently ignored.
+
+checked_by: check:course_draft_approval_structure
+executable: scripts/_course_draft.py
+validator: scripts/validate_v3_course_draft.py
+reuses: >
+  scripts/polish_workbench.canonical_digest (the SINGLE canonical-digest primitive) and
+  authoring_draft_grant.non_human_author (the SINGLE human-authorship gate union). No second digest
+  implementation and no second authorship gate is introduced.
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+
+approval_is_attributed_not_authenticated: >
+  `approved_by` is POLICY-ATTRIBUTED, exactly as the Polish write authorization, AW-1, and AW-2 record
+  for their own human fields: it is screened against the repository's known automation and fabrication
+  markers, and that is a policy gate, not cryptographic identity authentication. Nothing verifies that
+  the person named answered the question, and anyone able to write the file can write any name into it.
+  This contract neither improves on that ceiling nor pretends to.
+
+human_reserved: >
+  answering the approval question; revoking an approval; publication, deployment, LMS action, release,
+  correctness acceptance, accessibility sign-off, and rights determinations; whether the resulting draft
+  is any good.
+limitations: >
+  EVIDENCE + AUTHORIZATION substrate. A valid approval is evidence that a named human approved ONE
+  resolved Course Draft plan for local draft generation and preview, on the exact terms the summary
+  showed. It certifies no pedagogy, no correctness, no accessibility conformance, no source rights, and
+  no readiness; nothing produced under it is release-ready until a human, outside this path, says so.

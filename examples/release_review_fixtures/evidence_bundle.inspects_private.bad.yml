@@ -1,0 +1,10 @@
+# SYNTHETIC bad evidence bundle — infers private-content inspection of an artifact. Expected: BLOCK.
+schema_type: release_review_evidence_bundle
+bad_for: [release_review_evidence_bundle]
+expect_error_contains: "inspection of"
+bundle_id: rr-bad-03
+lane: none
+owns_artifact_domain: false
+reviewed_artifacts:
+  - {ref: "_state/assessment/w6/private_package", role: ap_package, status: accepted, surface: private, inspected: true}
+boundary_statement: "private; reference-only"

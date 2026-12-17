@@ -1,0 +1,208 @@
+# curriculum-agent-v3 — SIGNED human control selection (Instructor Guide).
+#
+# THIS RECORD IS OPERATIVE. Matt Hester approved the compact-meeting profile on 2026-07-27 subject to the
+# changes recorded below, so `status: passed_by_human` and `selection.selected: true`, and
+# template_profile:instructor_guide_compact_meeting_notes v0.3.0 is ACTIVE. Its `required` roles are now
+# grounded rather than downgraded to advisory.
+#
+# WHAT ACTIVATION DOES AND DOES NOT DO. It grounds the profile's required roles. It authorizes NO write,
+# certifies nothing, produces no guide, and creates no runnable path: there is still no generator, analyzer,
+# runbook, or resolver change anywhere in this family.
+#
+# THE BINDING IS TWO-WAY AND VALIDATED. This record names the profile id and its EXACT version; the profile
+# names this record in selection_decision_ref; and check:instructor_guide_control_selection refuses a signed
+# selection unless both hold and the profile is lifecycle:active. A stale-version signature binds nothing.
+# `decisions/` is an obliged governance surface in the canonical suite, which is the activation invariant
+# discharged rather than merely stated: the validator was owed BEFORE this signature, and it exists.
+#
+# WHERE EACH VALUE COMES FROM. Every value carries an `evidence_basis`, and there are two kinds. Most were
+# TRANSCRIBED from teaching guidance Matt had already written in his own private course workspace. Others are
+# DIRECTIONS he gave when approving, and are marked as such rather than blended in. `site_role` additionally
+# CONFLICTS with the sealed syllabus; its conflicts_with block records both positions and resolves neither.
+schema_type: instructor_guide_control_selection
+decisions:
+  - decision_id: instructor_guide_controls_compact_meeting_notes
+    decision_type: instructor_guide_control_selection
+    decision_maker: Matt Hester
+    decision_source: explicit_decision_file
+    date: "2026-07-27"
+    status: passed_by_human               # SIGNED 2026-07-27; this record is operative
+    profile_ref: template_profile:instructor_guide_compact_meeting_notes
+    profile_version: "0.3.0"
+    course_identity: course:intro-stats
+    term_identity: Fall 2026
+    selection:
+      selected: true                      # OPERATIVE; the profile is ACTIVE at the version named above
+      teaching_controls:
+        # --- term-scope: chosen once, holds across meetings ---
+        interaction_model:
+          proposed_value: quiet_class_fallback
+          evidence_basis: >
+            SELECTED 2026-07-27, confirming the transcribed value. The decider's own two-week instructor packets state the model directly: do not assume students
+            will talk; every prompt works as silent individual work; pose a short prompt, take 60-90 seconds
+            of silent individual writing, optionally compare with a neighbour, and if no one responds work
+            the answer at the board and give a parallel problem for another silent round. Structured student
+            work rather than a discussion that may never start.
+        class_time_stance:
+          proposed_value: do_not_re_narrate_the_page
+          evidence_basis: >
+            SELECTED 2026-07-27, confirming the transcribed value. The same packets state it as a rule for running class: the textbook page is the reading and class
+            time is for doing, not re-narrating; do not read the page aloud.
+        site_role:
+          proposed_value: shared_instructional_spine
+          evidence_basis: >
+            MATT'S CURRENT F26 DIRECTION, recorded as a term-scoped SELECTED choice: the public Intro Stats
+            course site is the shared instructional spine for BOTH sections. It is a directive about what the
+            site IS for the term, not an observation, which is why it can only be carried as `selected`.
+          conflicts_with:
+            source: the sealed Fall 2026 syllabus for MATH 21003
+            what_the_source_records: >
+              The sealed syllabus names Blackboard as the operational course home and records the public
+              Quarto site as existing in scaffold form and INTENTIONALLY NOT PROMOTED as a student-facing
+              surface for F26, to be reconsidered in a later term.
+            status: unresolved
+            approved_with_the_conflict_preserved: >
+              APPROVED 2026-07-27 as the F26 direction, EXPLICITLY WITHOUT resolving the conflict. The
+              instruction was to select the public site as the shared F26 instructional spine WHILE PRESERVING
+              the sealed-syllabus conflict for later AUTHORING reconciliation. Signing this selection
+              therefore makes the DIRECTION operative for guide shaping; it does not make the syllabus agree,
+              and it is not evidence that anything has been reconciled.
+            reconciliation_owner: authoring
+            reconciliation_note: >
+              Reconciliation is an AUTHORING act, not a Polish one: amending and re-sealing a syllabus is
+              course-material work under the Authoring owner, and this family neither performs nor schedules
+              it. Until it happens, a guide affected by the direction discloses BOTH positions.
+            resolution_is_human: >
+              Two operative statements disagree and this harness resolves neither. There are exactly two
+              honest outcomes, both human: amend and re-seal the syllabus so the direction becomes a COURSE
+              COMMITMENT, or change the direction so the syllabus stands. "Most recent statement wins" is a
+              resolution rule and is refused, because applying it would let a harness silently overwrite a
+              sealed institutional document with a working preference.
+            what_this_record_does_not_assert: >
+              It does NOT assert the syllabus has been amended, that the direction is a sealed-syllabus
+              commitment, that students have been told, or that the site is student-facing today. It records a
+              direction and a disagreement, and nothing more. Nothing in the Intro Stats repository is touched
+              by this record.
+            required_disclosure: >
+              A guide affected by this direction DISCLOSES BOTH positions. It may not state the direction
+              alone and leave a colleague to discover the syllabus position later.
+        fallback_depth:
+          proposed_value: embedded_example_plus_reference
+          evidence_basis: >
+            APPROVAL DIRECTION (2026-07-27), widening the earlier extra_practice_by_reference. At least ONE
+            alternate/fallback example must be EMBEDDED in the guide, with deeper practice permitted
+            ADDITIONALLY BY REFERENCE. The reasoning is operational: a colleague whose room stalls needs
+            something on the page, not a pointer to a bank they may not be able to open in the moment. The
+            existing packets already hold an instructor-use extra-practice bank and route to it by section
+            reference rather than by handout, and that routing continues, so the guide REFERENCES such a bank
+            and never carries its contents and the closed projection stays unwidened.
+          presence_not_endorsement: >
+            The embedded example is a PRESENCE requirement on the slot, not an endorsement of whatever fills
+            it. A `guide_suggestion` draft may fill it and is then marked unreviewed; filling the slot neither
+            closes the meeting-scope question beside it nor makes the draft anyone's choice.
+      presentation_controls:
+        granularity:
+          proposed_value: one_meeting
+          evidence_basis: >
+            The gap the profile exists to fill. The existing packets already cover the fortnight well; what
+            has no artifact is the ten minutes before a specific meeting.
+        audience:
+          proposed_value: co_instructor
+          evidence_basis: >
+            The motivating case is a second section taught from shared material by a second instructor, which
+            is what makes the section-variable slots and the register legend required rather than optional.
+        output_extent:
+          proposed_value: a two-page CORE meeting spread (a single double-sided sheet)
+          evidence_basis: >
+            REPLACES the v0.1.0 `length_ceiling` of 60 source lines. A source-line count measures what nobody
+            experiences and is defeated by reflowing prose, so the target is now what a colleague HOLDS: one
+            two-page meeting spread, a single double-sided sheet. Source length is advisory guidance and never
+            a gate, so no finding is raised for a line count. Nothing in the repository renders anything, so
+            this target is HUMAN-OWNED and unmeasured; that is the deliberate trade.
+          evidence_is_no_longer_tracked: >
+            The observation that prompted the change came from a worked guide built from the real course: it
+            ran 60 source lines until review added four things a receiving instructor needs, then ran 75, at
+            which point "the guide is too long" and "the number was wrong" were indistinguishable. That
+            artifact is NOT in the repository. It is private review material and now lives untracked under the
+            gitignored review path reported with this tranche, so a reader of a clone cannot verify the
+            observation. Stated rather than glossed.
+          approved_as_a_preference: >
+            APPROVED 2026-07-27 as a PREFERENCE, explicitly NOT a validity ceiling. The target governs the
+            CORE spread, meaning the roles a colleague reads before the meeting, and an embedded fallback
+            example or other appendix material may extend past it without making the guide invalid. Nothing is
+            rejected and no finding is raised for exceeding it. Nothing in the repository renders anything, so
+            the target remains HUMAN-OWNED and unmeasured; that is the deliberate trade.
+        register_legend:
+          proposed_value: shown
+          evidence_basis: >
+            APPROVED 2026-07-27: shown ONCE, with COMPACT labels in the meeting guide body. The legend appears
+            exactly once and prints each register's full display label against its gloss; the body carries the
+            short compact_label instead, so a mark costs a word rather than a phrase. Follows from audience
+            co_instructor, since marks that are not explained are noise to a reader who did not write them,
+            and a legend repeated on every block is noise of a different kind.
+        role_set:
+          proposed_value: >
+            all required roles, plus calendar_irregularity where it applies, plus proposed_support where a
+            meeting-scope control is unselected and a draft would help
+          evidence_basis: >
+            The profile's own applicability rules; carry_forward and proposed_support are advisory and may be
+            dropped without a finding. proposed_support is included precisely because the three meeting-scope
+            controls below are unselected: a colleague otherwise meets a blank space and a question, and a
+            draft on the page can be seen and rejected while an unstated assumption cannot.
+    unselected_controls:
+      # APPROVED 2026-07-27 to stay OPTIONAL, MEETING-SPECIFIC and NON-INHERITING. They are chosen per
+      # meeting; a term-level value is refused by check:instructor_guide_control_selection precisely because
+      # it would be carried into meetings it was never chosen for.
+      # DELIBERATELY LEFT OPEN, with the reason. These are meeting-scope controls: they are chosen per
+      # meeting and may never be carried forward from a sibling meeting, a sibling week, or a previous term.
+      # A term-level selection cannot supply them, and the harness may not default them. Since profile v0.2.0
+      # the harness may place a `proposed` DRAFT beside each open question; the question still stands, the
+      # draft is endorsed by nobody, and using a draft is not selecting it.
+      - control_id: meeting_emphasis
+        reason: >
+          meeting-scope. The single move a meeting must land differs by meeting; a term-level value would be
+          carried forward into meetings it was never chosen for.
+      - control_id: named_confusion
+        reason: >
+          meeting-scope. The likely error is specific to the material in front of the room that day.
+      - control_id: scope_boundary
+        reason: >
+          meeting-scope. Which adjacent topic to warn a colleague off changes with the week's neighbours.
+    scope_statement: >
+      A TEACHING and PRESENTATION selection only, and only at TERM scope. It selects how a room is run, what
+      class time is for, whether spare work is held, and what the document looks like. It does NOT authorize
+      a write, grant private-content access, certify pedagogy, correctness, accessibility, or release, decide
+      who receives a guide, or fill any section-variable slot. It supplies no meeting-scope value; those are
+      selected per meeting.
+    prepared_evidence: >
+      docs/instructor-guide-model.md sections 5, 6, 12, and 14 (the selected register, the three kinds of
+      statement about a course, what this tranche actually read, and the required-before-implementation
+      inputs); controls/policy/instructor_guide.yml (the closed control sets and the two selection rhythms);
+      template_profiles/instructor_guide.compact_meeting_notes.yml (the profile this selection would bind
+      to, at version 0.1.0); and the decider's own existing private two-week instructor packets.
+    evidence_read_scope: >
+      STATED PRECISELY, because the model requires a named grant for an OPERATION that reads an instructor
+      packet whole (model section 14). The packet read behind the evidence_basis lines above was a SCOPED
+      HUMAN-DIRECTED DESIGN READ, not a harness operation: it took the packets' teaching-conduct sections
+      (purpose, student-facing materials, how class should work, the per-day teaching plan, the assessment
+      rhythm, the co-instructor handoff notes) and deliberately did NOT open their instructor-use
+      practice-problem sections, any key material, any scenario file, or any item bank. Nothing from those
+      packets is reproduced here; each evidence_basis states what the packet SAYS about teaching conduct.
+      No private-content grant was held, and none was needed for a read of that scope. An operation that
+      would read a packet in full still requires one.
+    rationale: >
+      The profile cannot carry these choices itself: a profile that recorded its own teaching selections
+      would be the shaped artifact writing its own licence. They are recorded here, outside it, bound to the
+      profile id and version, so that a profile version change forces a fresh human look rather than
+      silently inheriting yesterday's answer.
+    grants_no_authority:
+      write_authorization: false
+      correctness_certification: false
+      accessibility_certification: false
+      release_authority: false
+      operating_authorization: false
+    limitations: >
+      Evidence about DOCUMENT SHAPE and TEACHING CONDUCT, staged and unsigned. It certifies no pedagogy, no
+      correctness, no accessibility conformance, and no release readiness; it grants no operating, write, or
+      private-content authority; and while its status is ready_for_human_review it activates nothing and
+      grounds nothing.

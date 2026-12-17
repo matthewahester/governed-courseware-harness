@@ -1,0 +1,56 @@
+# Course Draft starting configuration (contract:course_draft_starting_configuration). Chosen per course by
+# path and SHA-256, never a standing default. Immutable: a successor is a new file beside this one.
+schema_type: course_draft_starting_configuration
+configuration_id: course_draft_p2_lecture_three_credit_hybrid
+version: "0.2.0"
+title: Lecture course, three-credit hybrid
+description: >
+  Sets the standing Course Draft instructional baseline with two modifiers, statistics and visually
+  intensive and hybrid or studio supported, the quiet-math site presentation with offering wording, notes pages only,
+  orientation, review and exam as the unit exceptions a session may propose, and one unit per syllabus
+  unit. Together the two adjustments leave exactly 3 meaningful visuals per ordinary unit: the
+  statistics range of 3 to 8 visuals meets the hybrid range of 0 to 3 only at 3. It is chosen for one
+  course at a time and is never a standing default.
+standing: false
+chosen: per_course
+settings:
+  instructional_baseline:
+    profile: control_profile:course_draft_baseline
+    version: "0.2.0"
+  site_presentation:
+    profile: template_profile:site_layout_course_family_offering
+    version: "0.7.0"
+  modifiers:
+    - modifier_id: stats_visual_intensive
+      reason_template: "Quantitative course taught through data displays and graphs: {what this course's units show with them}"
+    - modifier_id: hybrid_studio_supported
+      reason_template: "Hybrid or studio delivery in which class time carries part of the instruction: {how this course's class time is used}"
+  family_shape:
+    shape: notes_only
+  proposed_exception_kinds: [orientation, review, exam]
+  unit_rule: one_unit_per_syllabus_unit
+supersedes:
+  path: starting_configurations/course_draft_p2_lecture_three_credit_hybrid.0.1.0.yml
+  sha256: 67b2926f86a93fd6ed29498e727d8c7ae32c23555df11f7b1b0a7b1de9b4cdca
+human_reserved:
+  - choosing a configuration for a course
+  - approving the plan derived through it
+  - any successor configuration
+  - making any configuration a default
+grants_no_authority:
+  standing_default: false
+  selector_repoint: false
+  course_plan_approval: false
+  real_course_run: false
+  publication: false
+  release: false
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-COURSE-DRAFT-PRESENTATION-V01-001 revision 1 (2026-09-29), under Matt Hester's instruction
+    "1 seems fair - go ahead a draft a prompt for an Opus implementer, once that is done we can move to
+    the next drafts", recorded in the packet's DISPOSITION.md: the offering successor of starting_configurations/course_draft_p2_lecture_three_credit_hybrid.0.1.0.yml, which stays unchanged. Chosen per
+    course and never a default (his default (c) of 2026-09-26, recorded in CURR-SYLLABUS-TO-PLAN-V01-001's
+    DISPOSITION.md).

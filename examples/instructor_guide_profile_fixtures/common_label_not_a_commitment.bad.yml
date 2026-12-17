@@ -1,0 +1,77 @@
+# BAD fixture — the `common` register's display_label does not read as a course commitment. The bare
+# word 'common' reads as 'the usual thing we both do' — a shared teaching default — when it means the
+# sealed syllabus committed to this and neither instructor may quietly re-decide it. A colleague who
+# misreads that one label misreads the only register that binds them.
+id: template_profile:instructor_guide_bad_common_label_not_a_commitment
+kind: template_profile
+template_kind: instructor_guide_profile
+version: 0.2.0
+title: BAD — the common register is labelled as a shared default
+surface: private
+lifecycle: proposed
+provenance: {v2_source: none, v3_native: true, disposition: v3_native}
+intended_artifact_family: a compact private instructor guide for one class meeting
+selection_evidence: bad fixture — one intended defect (a common display_label that is not a commitment)
+artifact_type: instructor_meeting_guide
+granularity: one_meeting
+audience: self
+overrides_controls: false
+does_not_override: [boundary, release, correctness, source, security]
+grants_no_authority: {write_authorization: false, correctness_certification: false, accessibility_certification: false, release_authority: false, operating_authorization: false}
+inherited_controls: [control:boundary_public_private_lms, control:release_human_authority, policy:instructor_guide]
+registers:
+  - {register_id: derived, display_label: from the course, gloss: an observed fact about the completed course}
+  - {register_id: selected, display_label: the instructor's choice, gloss: a recorded human teaching or presentation choice}
+  - {register_id: guide_suggestion, display_label: draft, unreviewed, gloss: teaching support the harness itself drafted; endorsed by nobody}
+  - {register_id: common, display_label: common practice, gloss: a section-invariant commitment carried by reference from the sealed syllabus}
+  - {register_id: section_variable, display_label: yours to fill, gloss: a slot belonging to the receiving instructor}
+  - {register_id: mixed, display_label: (container), gloss: not a register; a container whose child claims are each separately attributed}
+teaching_controls:
+  - {control_id: interaction_model, selection_scope: term, option_set: [quiet_class_fallback, discussion_led, paired_work, instructor_worked]}
+  - {control_id: class_time_stance, selection_scope: term, option_set: [do_not_re_narrate_the_page, narrate_the_page, mixed_by_section]}
+  - {control_id: meeting_emphasis, selection_scope: meeting, value_shape: one sentence}
+  - {control_id: named_confusion, selection_scope: meeting, value_shape: a list of confusion and one_line_fix pairs}
+  - {control_id: scope_boundary, selection_scope: meeting, value_shape: in_scope and explicitly_out lists}
+  - {control_id: fallback_depth, selection_scope: term, option_set: [none, parallel_problem, extra_practice_by_reference]}
+  - {control_id: site_role, selection_scope: term, option_set: [shared_instructional_spine, instructor_reference_only, not_used]}
+presentation_controls:
+  - {control_id: granularity, option_set: [one_meeting, one_week]}
+  - {control_id: audience, option_set: [self, co_instructor]}
+  - {control_id: output_extent, value_shape: a preferred rendered target plus a counting basis}
+  - {control_id: role_set, value_shape: a list of role_ids}
+  - {control_id: register_legend, option_set: [shown, hidden]}
+output_extent:
+  preferred_rendered_target: one two-page meeting spread (a single double-sided sheet)
+  counting_basis: the rendered artifact a reader holds, not source lines and not linked material
+  source_length_posture: advisory_guidance_never_a_gate
+  source_length_note: guidance for whoever writes a guide; never a gate and never a finding
+  enforcement_reality: nothing here renders anything, so nothing here measures pages; the target is human-owned
+assessment_projection:
+  projected_fields:
+    - {field: assessment_ref}
+    - {field: manifest_path}
+    - {field: assessment_type}
+    - {field: slot}
+    - {field: week}
+    - {field: declared_minutes}
+    - {field: declared_band}
+    - {field: companion_exists}
+    - {field: workflow_status}
+  excluded_and_why:
+    - {excluded: manifest free-text notes, reason: they describe what an item does, which is content and not metadata}
+  claim_ceiling: that an artifact exists, where, in what role, and at what workflow status
+  non_claim: it does not prove the artifact is correct or accepted, nor that a meeting fits any declared band
+roles:
+  - {role_id: meeting_identity, preferred_label: Meeting, register: derived, applicability: required, order_index: 10, source_basis: the sealed syllabus and the term calendar, authority_basis: {kind: human_profile_decision, evidence: a guide that does not say which meeting it is for cannot be filed or trusted}, claim_ceiling: identity and placement only, non_claim: it asserts nothing about what should happen in the meeting}
+  - {role_id: meeting_objective, preferred_label: The one thing, register: selected, applicability: advisory, order_index: 20, control_ref: meeting_emphasis, claim_ceiling: a named human chose this emphasis, non_claim: it is not asserted optimal or obligatory for anyone else}
+  - {role_id: class_flow, preferred_label: How the meeting goes, register: mixed, contributing_registers: [derived, selected], child_claim_attribution: required, applicability: advisory, order_index: 30, source_basis: the declared weekly rhythm and the meeting slot, control_ref: class_time_stance, claim_ceiling: a shape part observed and part chosen, non_claim: it is not a script and asserts no timing}
+  - {role_id: guide_suggestion_support, preferred_label: Drafted for you to react to, register: guide_suggestion, applicability: advisory, order_index: 40, claim_ceiling: a first draft the harness wrote, non_claim: reviewed by nobody and endorsed by no one}
+non_claims:
+  - that the meeting will fit the time available; a declared band is what a manifest declares
+  - that another instructor should adopt any of it
+  - that any proposed draft is correct, reviewed, or chosen by anyone
+limitations: bad fixture; document shape only, certifying nothing
+# The self-test asserts this fixture is rejected FOR THIS REASON, not merely rejected. A fixture
+# that starts failing for a different reason is a checker that drifted, and would otherwise pass unseen.
+bad_for: [instructor_guide_profile]
+expect_error_contains: 'must read as a COURSE COMMITMENT'

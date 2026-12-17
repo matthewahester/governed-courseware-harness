@@ -1,0 +1,70 @@
+id: check:course_draft_starting_configuration
+kind: check
+version: 0.1.0
+title: Course Draft starting configuration - closed grammar, forbidden categories, never standing, one-slot reason templates, exact-version profile resolution by slot, family shape and site presentation, governed file route and digest
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/course_draft_starting_configuration.yml
+executable: scripts/check_course_draft_starting_configuration.py
+contract: contract:course_draft_starting_configuration
+lifecycle: active
+status: active
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-SYLLABUS-TO-PLAN-V01-001 revision 1 (2026-09-26), CONTROL.md section 3C: a new, small, versioned,
+    governed record kind with its own contract, check with self-test, and fixtures, never a standing default, under
+    Matt Hester's step-2 approval and his default (c), "Starting configurations are chosen for each course and never
+    become automatic defaults", recorded in the packet's DISPOSITION.md. Matt Hester accepted the kind with the
+    ordinary route on 2026-09-27 and activated the route the same day
+    (decisions/authoring/course_draft_offering_route_activation.yml, mission
+    CURR-SYLLABUS-TO-PLAN-INTEGRATION-ACTIVATION-V01-001), when this check moved from proposed to active at 0.1.0.
+summary: >
+  The checker of contract:course_draft_starting_configuration. --path <file> checks one configuration against this
+  repository (a file under starting_configurations/ also takes the governed-file rules below). It refuses by name:
+  the closed grammar at every level (top level, settings, each profile selection, each modifier, the family shape,
+  supersedes, grants_no_authority, provenance); any key naming a forbidden category - a syllabus fact, identity,
+  term, section, instructor, calendar date, assessment setting or weight, source posture, target or delivery root,
+  or anything for the Assessment Program or Instructor Guide workflows - wherever it appears; standing other than
+  exactly false and chosen other than exactly per_course; any grants_no_authority flag other than exactly false; a
+  reason template without exactly one {slot}, or with another brace; repeated modifiers or exception kinds; and,
+  against the repository, a profile that does not resolve at its exact version, is neither active nor supported, is
+  a synthetic-fixture composition, or is not of the kind its slot needs; a modifier the selected baseline does not
+  record; an exception kind it does not recognize; a lab shape without a lab baseline or under a site presentation
+  with no instructional_labs navigation section; and a notes-only shape with a lab baseline or under a presentation
+  that requires a family. Governed files (configuration_problems): the path is forward-slash, directly under
+  starting_configurations/, never absolute, drive-qualified, traversing, or reached through a symlink or junction;
+  the raw SHA-256 equals a bound digest; the bytes are UTF-8 with no byte-order mark or carriage return; and the
+  file name is <configuration_id>.<version>.yml. It also exports reason_slot and completes_template, the one rule
+  for completing a modifier's reason template.
+
+  --self-test: every *.yml under starting_configurations/ is a sound governed configuration; the five initial
+  configurations (P1 to P5) stand; every later version of an id names its predecessor in supersedes (a successor
+  stands beside the file it supersedes); every committed negative fixture under
+  examples/course_draft_starting_configuration_fixtures/bad/ is refused for the reason its first line declares;
+  in-memory degradations of P1 and P4 (every forbidden key at the top level and inside settings, every
+  grants_no_authority flag, standing, chosen, unknown keys, templates, modifiers, exception kinds, stale, unknown,
+  forbidden, and wrong-kind profiles, lab baseline presence, and both site-layout mismatches) are each refused for
+  their declared reason; the reason-template rule holds on positive and negative cases (a placeholder or the slot's
+  own words complete nothing); and unsafe, missing, and drifted configuration paths are each refused for their
+  own reason. The route proof (SP05) adds the file-level refusals a committed tree cannot hold: a carriage return,
+  a byte-order mark, a misnamed file, a junction, and a successor with and without its predecessor named.
+inputs:
+  - starting_configurations/                                          # the governed configurations, one file per version
+  - examples/course_draft_starting_configuration_fixtures/bad/        # committed negative configurations
+  - control_profiles/                                                 # instructional and lab baselines, read by id
+  - template_profiles/                                                # site presentations, read by id
+writes: >
+  Nothing. Degradations are applied to in-memory copies. The executable sets sys.dont_write_bytecode before any
+  repository-local import.
+limitations: >
+  Structure and repository resolution only: a clean configuration is well formed and names profiles that stand at
+  the versions it pins, of the kind each slot needs. It decides no admission, binds no plan, and derives nothing -
+  choosing a configuration in an offering record, deriving a plan request, and re-deriving a bound plan belong to
+  scripts/_course_offering_interpretation.py and the Course Draft kernel. It certifies no suitability for any course,
+  pedagogy, correctness, accessibility conformance, source rights, or readiness, and it accepts, selects, and
+  activates nothing: the route's owner activation is a separate record.

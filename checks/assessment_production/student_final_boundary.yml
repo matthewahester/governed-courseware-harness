@@ -1,0 +1,31 @@
+id: check:student_final_boundary
+kind: check
+version: 0.1.0
+title: Student-final boundary (student-facing content only; scoring authorized; no LMS/date inference)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/assessment_production/student_final_boundary.yml
+executable: scripts/check_student_final_boundary.py
+provenance:
+  v2_source: curriculum-agent-v2/runbooks/assessment/assessment_production_private.yml (student-facing package) + docs/33 surface/artifact-maturity
+  disposition: port_with_rewrite
+summary: >
+  Read-only check of the student-final candidate boundary: the student package holds student-facing material
+  ONLY. It REUSES the shared boundary lexicon (_boundary_terms.py), carving out only the fields a student
+  legitimately sees (stems/prompts/options) and the separately-handled scoring/LMS fields, so there is no AP-only
+  competing taxonomy. It executes nothing and inspects no real assessment content (synthetic fixtures only).
+severity_model:
+  block:                                # ERROR — gates the run
+    - a key / solution / rubric-internal / verification-evidence / instructor-note / secure-metadata / draft-only marking in the student package
+    - a visible point value / scoring label without the applicable authorized rubric/scoring basis
+    - due-date / submission-mechanics / gradebook / authoritative-LMS content inferred into the student package
+    - mixed student-facing and instructor-only ownership in one artifact
+    - a produced student artifact omitted from the manifest inventory
+    - a private-content read inferred from the student-final (write) grant (read != write); a non-private/public surface
+  never_automated:
+    - approving the student-final form; authorizing visible scoring; delivery; release
+limitations: >
+  Boundary EVIDENCE, not authority. It certifies no assessment validity, difficulty, accessibility, or release;
+  it reuses the shared boundary core and adds no new authorization ladder.

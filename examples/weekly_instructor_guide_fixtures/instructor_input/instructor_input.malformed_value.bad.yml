@@ -1,0 +1,66 @@
+# SYNTHETIC BAD fixture - ONE declared defect over the clean record;
+# expect_error_contains names WHICH defect this fixture proves.
+schema_type: weekly_instructor_guide_instructor_input
+record_id: teaching-decisions-f2099-02
+course_label: STAT 20100
+term: Fall 2099
+course_version: course-version-2099
+offering: '02'
+input_version: '2'
+privacy_attestation:
+  attested_by: Casey Quill
+  attested_on: '2099-08-20'
+  statement: I attest this record carries no student-identifying information, no individual accommodation
+    detail, and no student performance data.
+decisions:
+- decision_id: term-interaction
+  kind: teaching_control
+  scope: term
+  control_ref: interaction_model
+  value: quiet_class_fallback
+  decided_by: Casey Quill
+  decided_on: '2099-08-20'
+  statement: Plan for a quiet room; structure tasks around individual work first.
+- decision_id: term-access-prep
+  kind: accessibility_planning
+  scope: term
+  decided_by: Casey Quill
+  decided_on: '2099-08-20'
+  statement: Bring large-print copies of any handout and read every display aloud when it first appears.
+- decision_id: wk05-mon-emphasis
+  kind: teaching_control
+  scope: meeting
+  week: 5
+  meeting_scope: monday
+  control_ref: meeting_emphasis
+  value: A comparison starts with both groups on the same scale, or it is not yet a comparison.
+  decided_by: Casey Quill
+  decided_on: '2099-09-18'
+  statement: A comparison starts with both groups on the same scale, or it is not yet a comparison.
+- decision_id: wk05-wed-confusion
+  kind: teaching_control
+  scope: meeting
+  week: 5
+  meeting_scope: wednesday
+  control_ref: named_confusion
+  value:
+  - confusion: Reading a difference in middles as a difference in individuals.
+    one_line_fix: Re-read one dot before any comparison.
+  decided_by: Casey Quill
+  decided_on: '2099-09-18'
+  statement: Expect the middles-versus-individuals confusion; fix it by re-reading one dot before any
+    comparison.
+- decision_id: wk05-fri-scope
+  kind: teaching_control
+  scope: meeting
+  week: 5
+  meeting_scope: friday
+  control_ref: scope_boundary
+  value:
+    in_scope:
+    - only one half
+  decided_by: Casey Quill
+  decided_on: '2099-09-18'
+  statement: Honest language and the ladder are in; naming formal designs or uncertainty machinery is
+    next week's material.
+expect_error_contains: must be exactly {in_scope, explicitly_out}

@@ -1,0 +1,650 @@
+# v3 migration record — LIVE-COURSE PROFILE CALIBRATION.
+#
+# WHAT THIS ANSWERS THAT THE PREVIOUS RECORD DID NOT.
+# migration/v2-course-quality-model.2026-07-29.yml reconstructed the weekly-page quality model from two
+# streams: the frozen v2 mechanisms, and "REAL PRODUCED COURSE WEEKS ... the actual public lesson notes under
+# <withheld>/courses/*/notes/week-*.qmd". It was careful, it was right about the corpus it
+# read, and its central methodological claim — where a declared threshold and observed practice disagree, the
+# ARTIFACTS win — is the claim this record applies to it in turn.
+#
+# The corpus it read was eight HARNESS BUILDS. The live courses are the ten published Git-backed repositories
+# (registries/course_portfolio.v3.yml), which are what students are actually pointed at, and reading them changes three conclusions
+# and adds two the earlier pass could not have reached.
+#
+# METHOD. Read-only observation with the SAME instrument (scripts/_artifact_observation.py), plus the governed
+# read-only preflight (scripts/authoring_preflight.py) which resolves a candidate control-profile composition,
+# observes the artifact independently, and reports property-level findings with provenance. 161 published
+# `notes/*.qmd` files surveyed (151 WEEKLY pages plus 10 course index pages); 256 files in the
+# build/diagnostic tree surveyed for comparison (240 weekly plus 16 index); 11 pages preflighted in full. NOTHING in the published repositories or under <withheld>/courses was opened for write, renamed,
+# rendered, staged, committed, or moved.
+#
+# WHAT THIS RECORD IS NOT. It changes no gate and grants no authority. Every profile it recommends is
+# `proposed` or staged, and every pedagogical judgment it names is reserved for the owner under
+# OPERATING_RULES.md sections 5, 8, and 9.
+id: migration_record:live_course_profile_calibration_2026_07_30
+kind: migration_analysis
+version: 0.1.0
+generated: 2026-07-30
+supersedes_nothing: >
+  It does not supersede migration/v2-course-quality-model.2026-07-29.yml. That record's property matrix stands
+  and is still the reference for what the assembled construction is. This record corrects its EVIDENCE BASE
+  claim, adds the family the earlier corpus could not contain, and records two defects found by putting the
+  resulting profiles in front of real pages.
+artifact_baseline: >
+  the published repositories {applied-statistics, bayesian-statistics, intro-probability, intro-stats, math-software,
+  modern-sas, nonparametrics, statistical-design, statistical-inference, statistical-modeling} and
+  <withheld>/courses/*-build-*/. All read-only. No file in either tree was opened for write,
+  renamed, rendered, staged, committed, or moved by this tranche.
+
+# ---------------------------------------------------------------------------------------------------
+# 0. The correction to the evidence base
+# ---------------------------------------------------------------------------------------------------
+evidence_base_correction:
+  what_the_earlier_record_read: >
+    Eight directories under <withheld>/courses matching `*-build-*`, 15 weekly pages each, 120 pages. It
+    described them as "the produced public lesson notes" and "the strong live courses".
+  what_they_actually_are: >
+    Harness build outputs. Eight of them were subsequently promoted into published repositories, so the
+    earlier record's conclusions about THOSE eight hold. What the corpus could not show is that the promoted
+    eight are not the whole portfolio.
+  what_the_published_repositories_add: >
+    TWO courses that were never harness builds and are not in the build tree at all: intro-stats and
+    math-software. Their own READMEs separate them from the rest in the repositories' own words — eight say
+    "assembled course material" / "assembled by Matt Hester", these two say they are "taught by Matt Hester"
+    at the author's institution. intro-stats is MATH 21003, the course the signed Instructor Guide selection
+    (decisions/instructor_guide/instructor_guide_control_selection.yml) names for Fall 2026, and its README
+    records that every page under `notes/` "has already been authored, reviewed, and approved for public
+    release" through a private rendered review.
+  why_it_matters: >
+    The taught courses do not carry the assembled spine, and the earlier record's "established default weekly
+    course construction" therefore described 8 of 10 published courses rather than all of them. Measured
+    against the assembled default, intro-stats Week 5 binds 1 of 14 roles and reports eight required roles
+    absent — on a published, taught, human-reviewed page. That is not a strict standard finding a weak page.
+    It is the wrong instrument.
+  what_did_NOT_change: >
+    Every property classification in the 2026-07-29 matrix. The spine, extent, worked-example, practice,
+    outcome, visual, interpretation, and claim-evidence properties are still the right properties, and the
+    assembled construction still exhibits them. What changed is the scope of the word "default".
+
+# ---------------------------------------------------------------------------------------------------
+# 1. The three published constructions
+# ---------------------------------------------------------------------------------------------------
+# Measured by projecting each shipped course-family anatomy profile over the same artifacts and counting role
+# bindings, required roles unbound, and headings the profile cannot name.
+observed_constructions:
+  - construction_id: assembled_weekly_note
+    courses:
+      - applied-statistics
+      - modern-sas
+      - statistical-design
+      - statistical-inference
+      - statistical-modeling
+      - intro-probability
+    shape: >
+      A fixed 12-beat spine (13 where a verification beat is added): The week question / Why this matters /
+      Learning goals / Core vocabulary / Concept development / Worked examples / A common mistake /
+      Low-stakes self-checks (ungraded) / Reading and source pointer / [Verification & reproducibility
+      status] / Public vs. graded / Looking ahead / See also.
+    described_by: template_profile:course_family_page_anatomy_weekly_course_note
+    fit_evidence: >
+      statistical-inference wk08 binds 12/14 declared roles with ZERO required roles unbound and 4 unmatched
+      headings. modern-sas wk05 the same. applied-statistics wk03: 12/14, 0 unbound, 3 unmatched.
+    measures:
+      prose_words: [2478, 5088]
+      level_2_sections: [9, 13]
+      counted_visuals: [0, 8]
+    note: >
+      intro-probability is a partial member: it carries the frame beats but substitutes derivation-family
+      beats for the middle ("Mathematical goal", "Notation", "Conceptual setup", "A convention warning"), and
+      binds only 6/14. Recorded rather than forced.
+
+  - construction_id: reading_guide_unit_note
+    courses:
+      - nonparametrics
+      - integral-transforms (build only; not published)
+    shape: >
+      Learning goals / Where we are / topic-named development / Worked example - <topic> / A common mistake /
+      Check your understanding (ungraded) / Reading guide / Accessibility notes / Assessment (descriptive
+      only) / Looking ahead.
+    described_by: template_profile:course_family_page_anatomy_reading_guide_unit_note
+    fit_evidence: >
+      integral-transforms wk06 binds 10/10 with zero unmatched headings. nonparametrics wk05 binds 8/10 with
+      one required role unbound (`convention_verification_audit`, a derivation-specific beat) and 4 unmatched.
+      Against the assembled profile nonparametrics binds only 4/14.
+    finding: >
+      THIS FAMILY IS NOT DERIVATION-SPECIFIC. The profile that describes it is named for integral transforms
+      and its control profile is named `derivation_note`, but a PUBLISHED STATISTICS course — nonparametrics,
+      "Resampling, Nonparametric & Robust Methods" — is its best-fitting member. The family is a house style,
+      not a discipline. The naming is now misleading and is raised as a ratification decision rather than
+      silently renamed.
+    measures:
+      prose_words: [1837, 2821]
+      level_2_sections: [8, 12]
+      counted_visuals: [4, 5]
+
+  - construction_id: instructor_supported_weekly_lesson
+    courses:
+      - intro-stats
+      - math-software (loosely; see the unrepresentable finding below)
+    shape: >
+      A five-beat FRAME around topic-named exposition: Why this week matters / [3-11 topic-named sections] /
+      [Worked example: <topic>] / Common mistakes / What you should be able to do by Friday / Assignments
+      this week / Read more in IMS / ISLBS.
+    described_by: template_profile:course_family_page_anatomy_instructor_supported_weekly_lesson
+    described_by_status: proposed, created in this tranche
+    fit_evidence: >
+      intro-stats wk05 binds 6/7 declared roles; wk12 binds 5/7. Against the assembled profile both bind 1/14.
+    measures:
+      prose_words: [2078, 4035]
+      level_2_sections: [8, 15]
+      counted_visuals: [0, 5]
+    distinguishing_properties:
+      - "Outcomes are stated at the END, after the exposition, not before it (14/15)."
+      - "Exposition sections are named for the week's ideas; ZERO body headings recur across weeks."
+      - "The boundary is marked PER GRADED ITEM with a lock glyph and a Blackboard routing sentence, rather than as one standing 'Public vs. graded' section."
+      - "Front matter carries a term-and-date subtitle and an explicit adaptation/licence line; the assembled family carries no term-specific data at all."
+      - "NO on-page ungraded practice set exists (0/15). The word 'ungraded' appears nowhere in the 15 weekly pages."
+
+# ---------------------------------------------------------------------------------------------------
+# 2. The calibration corpus, page by page
+# ---------------------------------------------------------------------------------------------------
+# Selected to cover materially different constructions, NOT to fit a drafted profile. Four of the eleven are
+# here specifically because a drafted profile does badly on them.
+calibration_corpus:
+  - case_id: C1
+    course: statistical-inference (published)
+    page: notes/week-08-hypothesis-tests-and-p-values.qmd
+    artifact_family: assembled weekly note
+    role: statistics visual-intensive instructional week
+    composition: control_profile:authoring_weekly_course_page_stats_visual_intensive
+    observed:
+      level_2_sections: 12
+      prose_words: 4027
+      counted_visuals: 8
+      local_output_asset_resolved: 8
+      local_output_asset_absent: 0
+      render_time_output_not_evaluated: 0
+      source_without_output: 0
+      executable_blocks: 1
+      detected_claim_lines: 4
+      interpretation_carriers_observed: 8
+      interpretation_carriers_absent: 0
+    anatomy: 12/14 roles bound, 0 required unbound, 4 unmatched headings
+    worked_examples: 2 instances (primary + explicitly labelled transfer example)
+    practice: enumerated self-check set, marked ungraded in the heading
+    learning_outcomes: enumerated, before the exposition
+    preflight_result: "blocked (1) — executable_claim_evidence"
+    why_representative: >
+      The portfolio's strongest observable page and the reference artifact of the previous tranche. It is
+      here to prove the calibration did not loosen anything: it still reports its one TRUE finding.
+  - case_id: C2
+    course: intro-stats (published, TAUGHT, MATH 21003 F26)
+    page: notes/week05-association.qmd
+    artifact_family: instructor-supported weekly lesson
+    role: normal Intro to Statistics instructional week
+    composition: control_profile:authoring_weekly_course_page_instructor_supported_lesson
+    observed:
+      level_2_sections: 10
+      prose_words: 2368
+      counted_visuals: 3
+      local_output_asset_resolved: 3
+      local_output_asset_absent: 0
+      render_time_output_not_evaluated: 0
+      source_without_output: 0
+      executable_blocks: 0
+      detected_claim_lines: 0
+      interpretation_carriers_observed: 3
+      interpretation_carriers_absent: 0
+    anatomy: 6/7 roles bound, 1 required unbound (independent_practice), 4 unmatched (topic sections, expected)
+    worked_examples: "1, heading-labelled ('A worked example: meat consumption and life expectancy')"
+    practice: NONE on page. Two linked exit-ticket PDFs plus two lock-marked Blackboard items.
+    learning_outcomes: 4 enumerated capabilities, stated at the END
+    preflight_result: "warning (3) — independent practice absent, anatomy role unbound, one thin interpretation carrier"
+    why_representative: >
+      The course actually being taught this term, and the page that exposed the family gap. Selected before
+      any taught-lesson profile existed, precisely so the profile could be built from it rather than the
+      reverse.
+  - case_id: C3
+    course: intro-stats (published, TAUGHT)
+    page: notes/week12-classical-hypothesis-testing.qmd
+    artifact_family: instructor-supported weekly lesson
+    role: taught week with numeric claims and no labelled worked-example heading
+    composition: control_profile:authoring_weekly_course_page_instructor_supported_lesson
+    observed:
+      level_2_sections: 12
+      prose_words: 3479
+      counted_visuals: 4
+      local_output_asset_resolved: 4
+      render_time_output_not_evaluated: 0
+      executable_blocks: 0
+      detected_claim_lines: 3
+      interpretation_carriers_observed: 4
+    anatomy: 5/7 bound, 1 required unbound, 7 unmatched
+    worked_examples: 0 heading-labelled; examples are embedded in the day-named topic sections
+    preflight_result: "blocked (1) executable_claim_evidence; warning (3)"
+    why_representative: >
+      The instrument's own limit, made visible. A taught week from week 7 onward carries its examples inside
+      topic sections, which a heading observer cannot see. The profile's worked-example CADENCE is advisory
+      for exactly this reason and its rationale says so.
+  - case_id: C4
+    course: integral-transforms-build-2026-07-10 (build; NOT published)
+    page: notes/week-06-laplace-transform-definition-roc.qmd
+    artifact_family: reading-guide unit note
+    role: mathematical derivation-oriented week
+    composition: control_profile:authoring_weekly_course_page_reading_guide_unit_note
+    observed:
+      level_2_sections: 10
+      prose_words: 2711
+      counted_visuals: 4
+      local_output_asset_resolved: 4
+      render_time_output_not_evaluated: 0
+      executable_blocks: 0
+      detected_claim_lines: 0
+      interpretation_carriers_observed: 4
+    anatomy: 10/10 bound, 0 required unbound, 0 unmatched — the cleanest fit in the corpus
+    preflight_result: "passed_automated (8), not_applicable (5), zero findings"
+    why_representative: >
+      The derivation family, and the page that exposed the missing instructional-function mapping. Before the
+      fix this page reported worked_examples `not_started` and practice/outcomes absent while carrying all
+      three beats.
+    honest_limit: >
+      NOT published. It is the only calibration case that is not in a live repository, and it is included
+      because no published course carries the convention-trap/verification-audit spine in full. Its sibling
+      family member nonparametrics IS published and is C6.
+  - case_id: C5
+    course: modern-sas (published)
+    page: notes/week-05-importing-cleaning-validating.qmd
+    artifact_family: assembled weekly note
+    role: computation-heavy week AND legitimate no-visual page
+    composition: control_profile:authoring_weekly_course_page
+    observed:
+      level_2_sections: 13
+      prose_words: 3265
+      counted_visuals: 0
+      code_blocks: 16
+      executable_blocks: 8
+      detected_claim_lines: 20
+      source_without_output: 0
+    anatomy: 12/14 bound, 0 required unbound
+    preflight_result: "blocked (1) executable_claim_evidence; the four visual properties correctly not_applicable"
+    why_representative: >
+      Two required corpus roles in one page. It is the most computation-heavy page in the portfolio (81
+      executable blocks and 190 detected claims across its 15 weeks) and it carries ZERO visuals across all
+      15 weeks — legitimately, because SAS output is tabular. It proves the visual properties report
+      `not_applicable` with a reason rather than penalising a course whose medium has no figures, and it is
+      the strongest argument against a portfolio-wide visual floor.
+  - case_id: C6
+    course: nonparametrics (published)
+    page: notes/week-05-bootstrap-distributions.qmd
+    artifact_family: reading-guide unit note
+    role: published statistics course in the family named for derivation
+    composition: control_profile:authoring_weekly_course_page_reading_guide_unit_note
+    observed:
+      level_2_sections: 12
+      prose_words: 1837
+      counted_visuals: 5
+      local_output_asset_resolved: 5
+      executable_blocks: 1
+      detected_claim_lines: 3
+      interpretation_carriers_observed: 5
+    anatomy: 8/10 bound, 1 required unbound (convention_verification_audit), 4 unmatched
+    preflight_result: "blocked (1) executable_claim_evidence; warning (2)"
+    why_representative: >
+      It breaks the family/discipline equation. A statistics course fits the derivation profile better than
+      the statistics profile (8/10 against 4/14), which is why the family binding is raised as a ratification
+      decision. It also sits 63 words below the derivation profile's advisory extent floor — a genuine
+      advisory report on a page that is fine, which is what an advisory posture is for.
+  - case_id: C7
+    course: bayesian-statistics (published)
+    page: notes/week-06-posterior-predictive.qmd
+    artifact_family: NONE — a hybrid
+    role: render-time figure production; the evidence-vocabulary case
+    composition: control_profile:authoring_weekly_course_page
+    observed:
+      level_2_sections: 14
+      prose_words: 2737
+      counted_visuals: 4
+      local_output_asset_resolved: 0
+      local_output_asset_absent: 0
+      render_time_output_not_evaluated: 4
+      executable_blocks: 4
+      detected_claim_lines: 6
+    anatomy: 7/14 bound (assembled), 3/7 (taught), 3/10 (reading-guide) — NO profile describes it
+    preflight_result: "blocked (1) executable_claim_evidence; warning (3); no profile describes this artifact"
+    why_representative: >
+      THE EVIDENCE-VOCABULARY CASE. All 27 of this course's figures are `#| label: fig-*` executable chunks
+      whose output exists only after Quarto renders. Every one resolves `not_evaluated` and NONE is `absent`.
+      Under the old setting name `rendered_output_required_for_declared_visual` a reader could reasonably have
+      concluded the harness had confirmed those figures render. It has not and cannot. It is also the corpus's
+      clearest hybrid: it carries the assembled frame with topic-named development and a reading guide, and no
+      profile on disk describes it.
+  - case_id: C8
+    course: intro-stats (published, TAUGHT)
+    page: notes/week15-final-review.qmd
+    artifact_family: instructor-supported weekly lesson, closing-review variant (UNDECLARED)
+    role: apparent review page whose artifact family requires classification
+    composition: control_profile:authoring_weekly_course_page_instructor_supported_lesson
+    observed:
+      level_2_sections: 8
+      prose_words: 2154
+      counted_visuals: 0
+      executable_blocks: 0
+      detected_claim_lines: 0
+    anatomy: 2/7 bound, 4 required unbound, 6 unmatched
+    preflight_result: "warning (5) — including visual_frequency below the family floor of 1"
+    why_representative: >
+      The classification case the mission asks for. The taught-lesson profile declares a
+      `closing_review_meeting` variant selected ONLY by an explicit `page_mode` metadata field, and this page
+      declares no such field — so it is measured as an ordinary instructional week and reports its four
+      missing beats. That is the conservative behaviour and it is deliberate: a filename-pattern selector
+      would fire on statistical-inference week-15, which is also named "final-review" and carries the FULL
+      assembled spine.
+  - case_id: C9
+    course: statistical-design-build-2026-07-06 (build)
+    page: notes/week-14-study-critique-and-design-memo-workshop.qmd
+    artifact_family: NONE — the unhomed lab/workshop family
+    role: workshop page whose artifact family requires classification
+    composition: control_profile:authoring_weekly_course_page
+    observed:
+      level_2_sections: 9
+      prose_words: 3411
+      counted_visuals: 4
+      local_output_asset_resolved: 4
+      executable_blocks: 1
+      detected_claim_lines: 12
+    anatomy: 3/14 bound, 7 required unbound, 9 unmatched. No profile describes it.
+    preflight_result: "blocked (1) executable_claim_evidence; warning (4); no profile describes this artifact"
+    why_representative: >
+      The open decision `lab_workshop_page_family_is_unhomed` from the weekly-note profile, checked against
+      the preflight. The result confirms the earlier reading: this is a different artifact family, not a
+      relaxed week, and the preflight now says "no profile describes this artifact" rather than crowning a
+      closest-of-several-bad-fits.
+  - case_id: C10
+    course: math-software (published, TAUGHT)
+    page: notes/week13-cas-bridge.qmd
+    artifact_family: NONE
+    role: the page no profile can represent
+    composition: control_profile:authoring_weekly_course_page_instructor_supported_lesson
+    observed:
+      level_2_sections: 5
+      prose_words: 634
+      counted_visuals: 0
+      executable_blocks: 0
+      detected_claim_lines: 0
+    anatomy: 0/7 bound under the taught profile; 1/14 under the assembled; 1/10 under the reading-guide
+    preflight_result: "warning (6); no profile describes this artifact"
+    why_representative: >
+      Deliberately included as a case the recommended hierarchy CANNOT represent, and reported as such rather
+      than filed under the nearest profile. See `courses_not_cleanly_representable` below.
+  - case_id: C11
+    course: statistical-inference (published)
+    page: notes/week-08-hypothesis-tests-and-p-values.qmd
+    artifact_family: assembled weekly note
+    role: the NON-EVALUABLE composition control case
+    composition: control_profile:base_invariant
+    preflight_result: blocked_no_page_construction_profile
+    why_representative: >
+      The same page as C1 through a composition that supplies no page-construction expectation. It proves the
+      blocking selection decision fires on a real artifact, and that the failure is reported as a named
+      human-reserved decision with a menu of capable compositions rather than as a silent run of
+      `not_started` rows.
+
+# ---------------------------------------------------------------------------------------------------
+# 3. Defects found by putting the profiles in front of real pages
+# ---------------------------------------------------------------------------------------------------
+# Each of these was invisible until a proposed profile met an artifact it did not author.
+defects_found_and_fixed:
+  - defect_id: proposed_profile_blocked_real_courses
+    what: >
+      `control_profile:authoring_weekly_course_page` states that while its anatomy profile is `proposed`, "its
+      role expectations evaluate at advisory posture", and the anatomy profile states "all roles are evaluated
+      at advisory posture while this profile is `proposed`". NOTHING IMPLEMENTED EITHER STATEMENT.
+    how_found: >
+      Preflighting intro-stats Week 5 against the default returned FOUR BLOCKING findings, including "worked
+      examples: 0 observed instance(s) is below the selected minimum of 1" on a page whose fifth section is
+      headed "A worked example: meat consumption and life expectancy". The label vocabulary of an unratified
+      profile does not contain "A worked example", and an unratified profile was rejecting a published course.
+    fix: >
+      scripts/check_page_observed_anatomy.py now demotes every profile-role-derived property to `warning` when
+      the selected anatomy profile is not `lifecycle: active`, records `posture_downgraded_because_profile_
+      unratified: true` on the row, and appends the reason to the finding text. The finding text itself is
+      preserved exactly: the evidence a reviewer sees is identical; only its authority to stop a run changes.
+    why_it_matters: >
+      Two governed records promised a conservative behaviour the code did not have. A profile awaiting its
+      owner's approval could have blocked an ordinary Authoring run under a standard the owner had not agreed
+      to — which is the self-escalation OPERATING_RULES.md section 5 forbids, arriving through a profile
+      rather than through an authorization.
+
+  - defect_id: derivation_profile_declared_no_instructional_functions
+    what: >
+      `template_profile:course_family_page_anatomy_reading_guide_unit_note` declared ten structural
+      roles and ZERO `instructional_function` values. Its role bindings worked (10/10 headings matched on a
+      real unit) but the FUNCTION view was empty, so every check reasoning in function vocabulary saw nothing.
+    how_found: >
+      Preflighting integral-transforms Week 6 reported `worked_examples: not_started` ("the selected anatomy
+      profile declares no role carrying the worked-example instructional function") and `practice` and
+      `learning_outcomes` absent — on a page carrying "Worked example - ...", "Check your understanding
+      (ungraded)", and "Learning goals", all three of them BOUND as roles.
+    fix: >
+      The ten roles are mapped onto the governed function vocabulary they already claimed in their own
+      rationales. No role, label, anchor, or applicability changed.
+    why_it_matters: >
+      This is the quiet form of the failure the whole observed-evidence layer exists to remove. Not a check
+      that reports wrongly — a check that reports `not_started` with an honest-sounding reason, forever, for
+      an entire course family, while the composition that selects it looks complete.
+    result: >
+      integral-transforms Week 6 now preflights with 8 properties passing, 5 not_applicable, and ZERO
+      findings. nonparametrics Week 5 dropped from 4 warnings and 2 not_started to 2 warnings.
+
+  - defect_id: family_fit_ranking_favoured_the_loosest_profile
+    what: >
+      The preflight's first family-fit implementation ranked compositions by counting blocked and warning
+      properties. Run over the corpus it repeatedly named
+      `control_profile:authoring_weekly_course_page_v3_generated_draft` — the profile whose floors are set for
+      a 120-word generated stub — as the "best fit" for real published pages.
+    how_found: Its own first run over the calibration corpus, on cases C6, C8, and C10.
+    fix: >
+      Fit is now measured on ROLE COVERAGE — how much of the artifact a profile's role vocabulary can account
+      for — and explicitly not on findings. A `describes_this_artifact` test was added so the tool can report
+      that NO profile describes a page instead of crowning the best of several bad fits.
+    why_it_matters: >
+      A ranking on findings does not find the profile that describes the artifact; it finds the profile that
+      demands least, every time. That is the escape hatch a calibration pass exists to close, and it appeared
+      inside the tool built to look for it. Recorded rather than quietly corrected.
+
+# ---------------------------------------------------------------------------------------------------
+# 4. Expectation classification, as calibrated
+# ---------------------------------------------------------------------------------------------------
+# Vocabulary as in migration/v2-course-quality-model.2026-07-29.yml, plus two the calibration required.
+classification_additions:
+  invariant_evidence_policy: >
+    Governs whether EVIDENCE COUNTS rather than what a course looks like. Locked in an invariant layer no
+    descendant profile may re-declare, in either direction. NEW in this tranche.
+  human_reserved_decision: >
+    The evidence supports more than one defensible answer and the answer is a pedagogy, delivery, or taxonomy
+    call. Recorded with its options, its evidence, and a recommendation; never answered by the harness.
+
+expectation_classification:
+  - expectation: page_anatomy.anatomy_profile
+    classification: course_family_specific
+    posture: structural
+    layer: page_construction
+    rationale: "Which shape a page is measured against. Three constructions are in live use; none is wrong."
+  - expectation: instructional_extent.minimum_prose_words
+    classification: profile_selectable
+    posture: advisory
+    layer: page_construction
+    values: {default: 2400, stats: 2500, derivation: 1900, taught: 2000, generated_draft: 120}
+    product_failure_prevented: >
+      A "weekly page" that is a pointer rather than material — a syllabus entry or a link list. Each value is
+      set below every observed page of its family and far above anything that could be a stub. None is set AT
+      an observed minimum, and none certifies that a page just above it teaches.
+  - expectation: worked_examples.minimum_instances
+    classification: invariant
+    posture: structural
+    layer: page_construction
+    rationale: >
+      Unchanged. Held by every construction that can be observed to carry it. Where a family embeds examples
+      in prose (taught weeks 7-15) the CADENCE is advisory and the reason is the instrument, not the course.
+  - expectation: practice.independent_practice_required
+    classification: human_reserved_decision
+    posture: structural
+    layer: page_construction
+    rationale: >
+      RECLASSIFIED. The 2026-07-29 matrix called this invariant on evidence of 120/120 build pages. The
+      published taught courses carry it 0/31. Both readings of that gap are defensible and they lead to
+      opposite work, so it is now an open decision (`taught_lesson_independent_practice_gap`) with the
+      structural expectation LEFT STANDING and reported until the owner answers.
+  - expectation: practice.independent_practice_must_be_marked_ungraded
+    classification: invariant
+    posture: structural
+    layer: page_construction
+    rationale: "Unchanged. Where a practice set exists, its ungraded marking is the boundary control's remit."
+  - expectation: learning_outcomes.required_on_page
+    classification: invariant
+    posture: structural
+    layer: page_construction
+    rationale: >
+      Held by all three constructions. POSITION is not: the assembled family states outcomes before the
+      exposition and the taught family after it, which is why `order_policy` is advisory everywhere.
+  - expectation: visual_evidence.declared_visual_must_be_observed_in_artifact
+    classification: invariant
+    posture: structural
+    layer: page_construction
+    renamed_from: rendered_output_required_for_declared_visual (split into two keys)
+  - expectation: visual_evidence.local_output_asset_must_resolve
+    classification: invariant
+    posture: structural
+    layer: page_construction
+    evidence: >
+      0 unresolved local asset references across ALL 161 published `notes/*.qmd` files and ALL 256
+      files in the build/diagnostic tree. The property costs the existing courses nothing and closes a
+      hole v2 could not see: its page reconciler was source-text only by its own declaration.
+    renamed_from: rendered_output_required_for_declared_visual
+  - expectation: visual_frequency.minimum_counted_visuals
+    classification: course_family_specific
+    posture: advisory
+    layer: page_construction
+    values: {default: 0, stats: 3, derivation: 3, taught: 1, generated_draft: 0}
+    product_failure_prevented: >
+      A statistics lesson that shows the student no picture. The default stays 0 because modern-sas carries
+      zero visuals across 15 weeks legitimately — its output is tabular — and a portfolio-wide floor would
+      report 15 findings against a course whose medium has no figures.
+  - expectation: interpretation.minimum_carrier_words
+    classification: course_family_specific
+    posture: advisory
+    layer: page_construction
+    values: {default: 20, stats: 30, taught: 20, generated_draft: 5}
+    rationale: >
+      The stats floor is tuned to a callout convention the taught family does not use. No tightening is
+      proposed for the taught family for that reason.
+  - expectation: interpretation.carrier_quality
+    classification: human_reserved_decision
+    posture: advisory
+    layer: page_construction
+    value: human_reserved
+    rationale: >
+      Made EXPLICIT in this tranche. What is observed is carrier presence, kind, distance, and length. Whether
+      the interpretation is any good is not observed, cannot be, and v2's keyword list stays unported.
+  - expectation: claim_evidence_integrity.minimum_anchor_length
+    classification: invariant_evidence_policy
+    posture: structural
+    layer: invariant_evidence_policy_LOCKED
+  - expectation: claim_evidence_integrity.blanket_anchor_distinct_line_limit
+    classification: invariant_evidence_policy
+    posture: structural
+    layer: invariant_evidence_policy_LOCKED
+    note: "A CEILING. Raising it weakens the guard while reading to a direction test as a tightening."
+  - expectation: claim_evidence_integrity.numeric_tolerance_relative_max
+    classification: invariant_evidence_policy
+    posture: structural
+    layer: invariant_evidence_policy_LOCKED
+    note: "A CEILING, as above."
+  - expectation: claim_evidence_integrity.numeric_tolerance_absolute_floor
+    classification: invariant_evidence_policy
+    posture: structural
+    layer: invariant_evidence_policy_LOCKED
+  - expectation: claim_evidence_integrity.stale_digest_behavior
+    classification: invariant_evidence_policy
+    posture: structural
+    layer: invariant_evidence_policy_LOCKED
+    value: report_stale_never_pass
+  - expectation: evidence_observation_policy.*
+    classification: invariant_evidence_policy
+    posture: structural
+    layer: invariant_evidence_policy_LOCKED
+    rationale: >
+      The seven-term vocabulary. `final_rendering_inspected: false` and `code_execution_performed: false` are
+      declared as VALUES rather than left implicit so a future capability change has to edit this layer and
+      say so. A capability that quietly starts being true is how a limitation becomes a false claim.
+  - expectation: cross_week_consistency.minimum_agreement
+    classification: human_reserved_decision
+    posture: advisory
+    layer: page_construction
+    value: null
+    rationale: >
+      Unchanged and still deliberately null. The published corpus reinforces it: intro-stats varies 8-15
+      level-2 sections across its weeks and is the strongest taught course in the portfolio, because its
+      variation is topic-named exposition rather than drift.
+  - expectation: course_family_binding.family_stems
+    classification: human_reserved_decision
+    posture: structural
+    layer: page_construction
+    rationale: >
+      RAISED FOR DECISION. The stems bind the statistics visual-argument standard by course-family name, and
+      the published corpus shows the name does not predict the construction: nonparametrics is a statistics
+      course whose pages fit the reading-guide family, and modern-sas is a statistics course with zero visuals
+      in 15 weeks. Binding a visual standard by discipline name is not supported by the published portfolio.
+
+# ---------------------------------------------------------------------------------------------------
+# 5. What the hierarchy cannot represent
+# ---------------------------------------------------------------------------------------------------
+courses_not_cleanly_representable:
+  - subject: math-software (published, taught)
+    what: >
+      16 weekly pages with NO recurring anatomy at all. Its most frequent heading appears on 9 of 16 pages
+      ("See also"); the next on 8 ("What you'll do this week"). Level-2 counts run 5-13 and prose runs
+      634-2832 words. Week 13 exists twice under two different names (`week13-cas-bridge` at 634 words and
+      `week13-portfolio-repo` at 1639).
+    fit: "0/7 roles under the taught profile; 1/14 assembled; 1/10 reading-guide."
+    disposition: >
+      NOT REPRESENTED, and deliberately not forced. Inventing a profile for it would mean describing a family
+      whose members do not agree with each other, which is a description of nothing. The preflight reports
+      "no profile describes this artifact" with its evidence, which is the honest answer and surfaces it as a
+      question for the owner rather than as a page-quality finding.
+    what_a_reader_should_not_conclude: >
+      That math-software is a bad course. It is a tools-and-workflow course whose weeks are genuinely
+      different from each other — a LaTeX week and a portfolio-assembly week have little structural reason to
+      look alike. What is true is that the harness cannot currently say anything useful about its pages.
+  - subject: bayesian-statistics (published)
+    what: >
+      A hybrid. It carries the assembled frame (week question, learning goals, core vocabulary, common
+      mistake, public vs. graded, looking ahead, see also) with topic-named development, a reading guide
+      instead of a source pointer, "Practice (ungraded)" instead of low-stakes self-checks, and an
+      "Interpretation guidance" beat that appears in no other course.
+    fit: "7/14 assembled, 3/7 taught, 3/10 reading-guide. No profile describes it."
+    disposition: >
+      NOT REPRESENTED. It could be homed by widening the assembled profile's accepted labels (its beats are
+      mostly the assembled beats under different names), but widening a label set to absorb a course is how a
+      family profile stops describing anything. Raised as a ratification decision instead.
+  - subject: the lab / report-workshop page
+    what: >
+      Already recorded as unhomed by the weekly-note profile in the previous tranche. The preflight confirms
+      it (C9: 3/14 roles, 7 required unbound) and adds nothing new.
+    disposition: "Unchanged. Still unhomed, still an open decision on that profile."
+  - subject: intro-probability (published)
+    what: >
+      Carries assembled frame beats with reading-guide-family middle beats ("Mathematical goal", "Notation",
+      "Conceptual setup", "A convention warning"). Binds 6/14 assembled, 2/10 reading-guide.
+    disposition: >
+      Marginal. It is closer to the assembled family than to anything else and is not reported here as
+      unrepresentable, but it is the weakest assembled-family fit in the published portfolio and is named so
+      the claim is not stronger than the evidence.
+
+limitations: >
+  This record is analysis. It changes no gate, grants no authority, and certifies nothing. Every count is an
+  observation of what IS published, never a claim about what must be published. Where it says a profile
+  "describes" a construction it means its role vocabulary accounts for the artifact's structure, never that
+  the artifact is good — pedagogical adequacy, mathematical correctness, accessibility conformance, source
+  rights, and release readiness stay human-reserved under OPERATING_RULES.md sections 8 and 9. No course file
+  was written, and no profile is marked accepted.

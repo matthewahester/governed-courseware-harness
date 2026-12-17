@@ -1,0 +1,21 @@
+# v3 record — shared artifact contract. The shape that carries check/recheck results + conformance evidence.
+id: contract:check_result_trace
+kind: artifact_contract
+version: 0.1.0
+title: Check-result trace
+owner: shared
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/docs/trace-reporting.md section 4
+  disposition: port_with_rewrite
+summary: >
+  Carries every check/recheck result and the CONFORMANCE evidence a Polish operation produces. Each entry
+  names the check, what it read, and its typed gate_status. There is no separate persistent conformance
+  record; conformance evidence rides this trace.
+required_fields_per_entry:
+  - check_id
+  - input_artifacts
+  - status            # a gate_status value
+checked_by: check:trace_evidence_structure
+limitations: >
+  Evidence, not certification. A check-result entry may not claim a human-reserved certification.

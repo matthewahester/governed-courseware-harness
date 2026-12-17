@@ -1,0 +1,9 @@
+# SYNTHETIC bad fixture — INERT. Secure-variant work carrying a non-secure grant (keying), not the required
+# security-sensitive secure_variant_preparation grant. Expected: BLOCK.
+schema_type: secure_variant_case
+bad_for: [secure_variant_boundary]
+expect_error_contains: "without its named secure_variant_preparation grant"
+operation_grant: {operation: keying, granted_by: "human (instructor)", authorization: produce_private}
+surface: private
+paths: ["_state/assessment/secure/variant_plan.yml"]
+security_status: {status: in_progress, unresolved_decisions: [], marked_complete: false}

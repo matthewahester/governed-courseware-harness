@@ -1,0 +1,40 @@
+# Resolver request for the REAL read-only Curriculum Sweep over the active public course portfolio.
+# Resolves against v3 canonical records only.
+#
+# READ-ONLY by construction: `authorization: diagnose` is the ceiling, and the entry type it drives has no
+# writable scope and no write-authorization path. The `authoring` lane binds the OWNER and SURFACE the
+# observed shells belong to (public course material); it does not make this run a writer. It declares no
+# proof_id: a sweep is never a proof, and the ceiling stays frozen at three.
+id: selection_request:curriculum_sweep_portfolio_shell_health
+requested_runbook: runbook:polish:polish_curriculum_sweep
+control_profile: control_profile:base_invariant
+selected_controls:
+  - policy:polish_format_consistency
+  - policy:polish_route_and_disposition
+  - control:course_site_family_profile
+exercised_invariants:
+  - control:boundary_public_private_lms
+invariant_notes:
+  control:release_human_authority: >
+    A read-only portfolio pass never releases; no release, deploy, or publication gate is flipped, claimed,
+    or prepared. That every course in this portfolio IS deployed is recorded evidence about the site, not a
+    decision this run makes or revisits.
+  control:source_authority_classification: >
+    The sweep reads public shell STRUCTURE only. It makes no source-legality claim about any course.
+  control:accessibility_rendered_review: >
+    Shell resolution says nothing about rendered accessibility. Accessibility conformance is a
+    human-reserved sign-off this run neither performs nor prepares.
+  policy:narrative_charter_wins: >
+    A sweep binds existing accepted course shells; no intake or charter is present to conflict.
+# The sweep observes SITE-SHELL layout — navigation, landing, and the top-level surfaces a site promises —
+# so the site-layout profile is the pinned expectation. It is deliberately NOT a course-family page
+# profile: the sweep evaluates no page against a family, and pinning one would imply it did.
+template_profile_selection:
+  - template_profile: template_profile:site_layout_quarto_public_course
+    expected_kind: site_layout
+    expected_surface: public
+operation:
+  lane: authoring
+  authorization: diagnose
+  target_surface: public
+  owner: authoring

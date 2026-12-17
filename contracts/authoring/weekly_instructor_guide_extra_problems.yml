@@ -1,0 +1,144 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (shape + obligations).
+# CANDIDATE record of the Weekly Instructor Guide kernel (product-reconciliation mission
+# CURR-WEEKLY-INSTRUCTOR-GUIDE-PRODUCT-RECONCILIATION-V01-003). Nothing here is ratified or activated.
+id: contract:weekly_instructor_guide_extra_problems
+kind: artifact_contract
+version: 0.1.0
+title: Weekly Instructor Guide extra-practice reserve (structured, ungraded, guide-authored)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Product-reconciliation mission CURR-WEEKLY-INSTRUCTOR-GUIDE-PRODUCT-RECONCILIATION-V01-003
+    (2026-08-23). The reserve is the guide's third layer: instructor-only extra practice, clearly
+    unassigned and ungraded, with a renderer-derived chooser and repeated structured problem cards.
+    The structure generalizes the successful teacher-facing prototype's appendix; no prototype
+    problem, prose, or number is carried into the repository.
+summary: >
+  The closed per-problem grammar of the instructor-only extra-practice reserve: a stable problem
+  identity, a deterministic contiguous order, a title, a kind, an instructional posture, meeting
+  applicability or flexible status, a use case, a student-facing prompt, an expected reasoning or
+  answer cue, a common wrong turn, an optional follow-up, the exact guide-authored origin
+  declaration, and optional machine-checkable arithmetic evidence. The plan DECLARES the reserve
+  target; the pinned content profile carries the floor it is verified against; and the appendix's
+  routing summary is DERIVED from these cards at composition, so the chooser can never drift from
+  what it routes to.
+what_it_does_not_do: >
+  It assigns nothing and grades nothing. It carries no assessment item and derives from none: a
+  problem or answer cue that references or is derived from a private assessment, an assessment
+  bank, a key, a rubric, a secure scenario or variant, or student work REFUSES. It makes no claim
+  that any problem is pedagogically viable — structural completeness, arithmetic-consistency
+  evidence, origin declarations, and boundary compliance are what the checks verify, and the
+  contract says so rather than implying more.
+required_fields:
+  - problem_id               # a stable letter-digit identity (m1, w2, f1, x1); unique in the reserve
+  - order_index              # deterministic and contiguous from 1
+  - title
+  - kind                     # numerical | verbal | mixed
+  - posture                  # the difficulty or instructional posture, in words
+  - applicability            # exactly {status, scope_ids}: meeting (exactly one scope) | flexible
+  - use_case                 # when to reach for it
+  - prompt                   # the student-facing prompt
+  - answer_cue               # the expected reasoning or answer cue
+  - wrong_turn               # the common wrong turn
+  - origin                   # the EXACT guide-authored origin literal
+optional_fields:
+  - follow_up                # an optional follow-up question
+  - arithmetic_evidence      # [{expression, equals} | {expression, approx}] — re-computed, never trusted
+the_origin_declaration_is_exact: >
+  Every problem asserts, in the profile's own exact literal, that it was authored for the guide and
+  is not an assessment item and not derived from one. A reworded origin refuses: the declaration is
+  the boundary claim, and a boundary claim that drifts is not a boundary claim.
+the_separation_claim_ceiling: >
+  STATED EXACTLY, because the earlier wording overclaimed. What is true: NO assessment source is an
+  admitted runtime input to this kernel — there is no Assessment Program import, no manifest read,
+  and no bank, key, rubric, secure-variant, or student-work path anywhere in its execution
+  boundary; every problem carries the exact guide-authored origin declaration; and the enumerated
+  lexical screens detect their declared cases and refuse them. What is NOT true, and is not
+  claimed: that any of this PROVES a problem was not derived from assessment material. A screen is
+  a finite lexicon over text, an origin literal is a model-authored declaration and NOT independent
+  provenance, and semantic resemblance to a real assessment item is beyond what any of these
+  mechanisms can see. They REDUCE RISK and DETECT THEIR DECLARED CASES. Human review of every
+  problem remains required before any use, and no record here may say otherwise.
+why_answer_cues_are_admissible_here: >
+  An answer cue is permitted PRECISELY BECAUSE the prompt is guide-authored and ungraded. The cue
+  is a preparation note for the person teaching, never an answer key: the appendix says so in its
+  governed introduction, and the assessment-separation screens refuse any cue whose text matches
+  their declared cases.
+  Nothing in this channel opens, reads, or reasons over an assessment, a bank, a key, a rubric, a
+  secure variant, or student work — that is an EXECUTION-BOUNDARY fact about absent code paths,
+  which is a different and weaker claim than proving that no authored problem resembles or was
+  derived from an assessment item.
+coverage_is_verified_never_assumed: >
+  The plan declares a per-meeting minimum and may RAISE the pinned profile's floor but never lower
+  it. Every scheduled meeting must carry at least that many meeting-applicable problems; additional
+  FLEXIBLE problems are permitted and belong to no single meeting. No total is fixed: the floor and
+  the week's own meeting count set the size, and nothing pads the reserve to a number.
+arithmetic_evidence_is_recomputed: >
+  Where a problem declares arithmetic evidence, each entry is evaluated through a CLOSED
+  +-*/() grammar over exact rationals and compared to the declared value (exactly, or after
+  rounding to the stated precision). A declaration that does not check refuses; an expression
+  outside the closed grammar refuses rather than being evaluated. A passing entry is EVIDENCE of
+  arithmetic consistency and never evidence that the problem teaches well.
+the_chooser_is_derived: >
+  The appendix's routing table is computed from the cards themselves — one row per problem, in card
+  order, carrying the display identity, the title, what it fits, its kind, and its use case. It is
+  never hand-authored, so a chooser that disagrees with a card is structurally impossible; the
+  rendered half additionally verifies one row per card and one card per row.
+teaching_format: >
+  ADDED IN PLACE, VERSION AND FIRST-FORMAT MEANING UNCHANGED (mission
+  CURR-WEEKLY-GUIDE-TEACHING-FORMAT-V01-001 and its correctives 001 to 003, 2026-10-01; its current
+  state updated in place at the 2026-10-02 activation). It describes a SECOND format, selected and
+  active since Matt Hester's owner epoch of 2026-10-02 (the standing default for new plans, while a
+  plan bound to an earlier epoch keeps the first format), which applies only when the pinned content
+  profile
+  declares a `teaching_format` block and the pinned print profile a flowing `layout`; the two halves
+  come as a pair or a record refuses as MISMATCHED PAIR. Everything above keeps its first-format
+  meaning exactly, and a first-format record, profile, or reserve reads exactly as before.
+  A teaching-format reserve is a closed list of problems with problem_id, order_index, title,
+  setting, task_type (compute, interpret, classify, critique, design, construct, explain), level
+  (quick, standard, harder, stretch), objectives (the learning-objective scope ids it practices, in
+  the objectives' order, or the literal any), prompt, walkthrough (the full solution, every number
+  shown), wrong_turn, and the exact origin literal, with an optional small table, arithmetic
+  evidence (required wherever there are numbers, recomputed, every declared result stated), and
+  follow_up. Every learning objective has at least the profile's per-objective floor of problems
+  that name it, and the week at least the profile's weekly floor (six); a problem marked any counts
+  toward the week only. The chooser is derived from the cards and shows the id, setting, task,
+  level, and objective. Its words name no day of the week, meeting pattern, or clock time (minutes
+  and hours may be units of its own data). The mechanical variety rules hold: no setting repeats
+  another problem's or a worked example's; at least three task types with none over half; and no
+  problem shares three or more distinctive numbers with a worked example, the shared example, or the
+  bound page. They are structural checks, not a judgment of the problems. Since corrective 002
+  (2026-10-01) a problem may carry `data_source` {citation, note}, each one line with no web address
+  and the same text screens, printed under the problem as "Data: <citation> <note>"; the authoring
+  standard asks for one such real-data problem a week when the topic allows, and a reviewer checks
+  its figures against the source. A problem's prompt uses no listed pointer phrase (the
+  board-problem screen, a list of the words by which a problem points elsewhere for its data, which
+  corrective 003 widened and narrowed). Since corrective 003 (2026-10-01) a malformed table or
+  `data_source` is refused by name; and the document's honest-claims screen reads a problem's title,
+  setting, table, solution, follow-up, and data source's note - never its prompt, its wrong turn, or
+  its data source's citation.
+checked_by: check:weekly_instructor_guide_extra_problems
+executable: scripts/_weekly_instructor_guide.py
+validator: scripts/validate_v3_weekly_instructor_guide.py
+reuses: >
+  The kernel's own pure screens (scripts/_weekly_instructor_guide_screens.py) for logistics,
+  privacy, assessment separation, clean output, and the arithmetic evaluator; the shared boundary
+  core for private paths and high-confidence leak phrases. One screen per concern, never a
+  parallel copy.
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+human_reserved: >
+  Whether any problem is worth using; whether its reasoning is correct; whether it suits a
+  particular room; and every decision to put one in front of anyone.
+limitations: >
+  A structural grammar and a set of lexical screens over declared problem cards. It proves
+  completeness, identity, ordering, coverage, and arithmetic consistency where declared; it
+  ESTABLISHES that no assessment source is an admitted runtime input; and it DETECTS its declared
+  separation cases. It does NOT prove semantic non-derivation from assessment material, and it
+  never proves pedagogical viability, correctness of the underlying statistics, or fitness for any
+  class. Human review before use is required, not optional.

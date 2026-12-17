@@ -1,0 +1,38 @@
+# SYNTHETIC validator fixture — an INDEPENDENT course-family profile decision.
+#
+# This record exists to exercise the GROUNDED branch of the authority model without letting any profile
+# approve itself. It is the separate human decision that a profile-only `required` expectation needs:
+# the profile says WHAT is expected; this says the profile APPLIES here and that a NAMED group of its
+# expectations is blocking.
+#
+# It approves a validator FIXTURE family and governs no real course. Note what it must carry to bind at
+# all: the course it was made for, the profile id, the profile VERSION, and a scope the profile itself
+# declares. Change the fixture profile's version and this record stops grounding anything — deliberately.
+schema_type: polish_course_family_profile_decision
+decision_type: course_family_profile_decision
+decision_maker: "Matt Hester"
+decision_source: explicit_decision_file
+date: "2026-07-18 (synthetic fixture)"
+
+course_identity: synthetic_contrast_course
+profile_ref: template_profile:course_family_page_anatomy_synthetic_contrast_family
+profile_version: 0.1.0
+
+selection:
+  selected: true
+  rationale: >
+    The synthetic contrast family is the profile under test for these synthetic pages. Selecting it is what
+    makes its expectations applicable at all; posture is decided separately below.
+
+posture_decisions:
+  - scope_kind: expectation_group
+    scope_ref: unit_structural_spine
+    posture: required
+    rationale: >
+      For this fixture family the structural spine is treated as a genuine requirement, so the validator can
+      prove that a grounded requirement really does block — and that removing this record returns it to
+      advisory.
+
+limitations: >
+  Binds profile posture only. It confers no write authorization, certifies no correctness, accessibility,
+  source legality, or release readiness, and governs no real course.

@@ -1,0 +1,807 @@
+# v3 EXPECTED-SKIP INVENTORY — the governed record of every validator case that is not executing.
+#
+# WHY THIS EXISTS. The canonical suite already refused to let "we could not run it" read as "we ran it and it
+# was clean" — but only at TOOL granularity, through the exit code. A validator that exits 0 while SKIPPING
+# cases internally reported plain `OK`. On 2026-07-30 skips were hoisted to suite level so they were at least
+# visible; visibility is not governance. A visible skip can still appear, change its reason, or multiply
+# without anything objecting, and the count of cases a green suite actually exercises could drift downward
+# permanently.
+#
+# This inventory closes that. Every skip the suite observes must appear here, matched by a STABLE CASE ID,
+# and check:skip_inventory reconciles observation against declaration on every run. The four regressions it
+# is built to catch:
+#
+#   * a NEW skip that nobody declared           -> undeclared_skip           (always an error)
+#   * an inventory entry that now EXECUTES      -> stale_inventory_entry     (the entry must be retired)
+#   * a declared skip whose REASON has drifted  -> skip_reason_drift         (the cause changed silently)
+#   * the total skip count rising               -> caught by the first rule, case by case
+#
+# WHAT A SKIP MAY NEVER DO. It may never become a pass. A case that cannot execute produces no evidence, and
+# `permits_clean_verdict: false` makes the canonical suite report a DEGRADED verdict rather than OK — so
+# required closure evidence that is not running cannot hide behind a green run.
+schema_type: expected_skip_inventory
+id: registry:expected_skips_v3
+version: 0.1.0
+generated: 2026-07-31
+
+# --- the classification vocabulary --------------------------------------------------------------------
+# Deliberately six words, distinguishing things that are genuinely different. Collapsing any two of them is
+# how "could not run" starts reading as "ran and was fine".
+classifications:
+  not_applicable: >
+    The case genuinely does not apply in this environment or configuration, and would not apply however the
+    environment changed. Nothing is owed. Permits a clean verdict.
+  prerequisite_unavailable: >
+    The case would apply, but a required input is not present — a durable workspace, a course tree, a
+    separate repository. Whether it permits a clean verdict depends on whether the case is required
+    evidence; a cold checkout legitimately lacks environment-dependent inputs.
+  temporarily_unavailable: >
+    The case applies and its input exists, but a governed change has made it unrunnable until a named
+    restoration action is taken. This is the honest state for evidence invalidated by a control revision.
+  waived_or_deferred: >
+    A human decision has deliberately deferred the case. Requires a governing decision record; the harness
+    may never waive a case on its own.
+  obsolete_pending_retirement: >
+    The case no longer describes anything the repository does, and should be retired by a governed edit
+    rather than left skipping forever.
+  unexpectedly_not_executed: >
+    A skip with no declared cause. ALWAYS an error — it is the shape a silently-disabled test takes, and it
+    may never be entered here as an accepted state.
+
+# --- required fields, so an entry cannot be a shrug ---------------------------------------------------
+entry_contract:
+  case_id: stable identifier the validator emits, e.g. C30
+  validator: the validator script that owns the case
+  suite_key: the key the canonical suite reports that validator under
+  title: what the case proves when it runs
+  classification: one of the vocabulary above
+  reason: why it is not executing, in plain terms
+  execution_condition: the concrete condition under which it would execute again
+  restoration_path: the action that would satisfy that condition
+  governing_decision: the decision record authorising the skip, or null where none is claimed
+  permits_clean_verdict: whether the canonical suite may still report OK while this case is skipped
+  is_required_evidence: whether the case carries evidence some claim depends on
+  reason_match: a stable substring the emitted reason must contain, so drift is detected
+
+# =====================================================================================================
+# THE INVENTORY
+# =====================================================================================================
+# =====================================================================================================
+# THE INVENTORY — skips expected in EVERY run
+# =====================================================================================================
+# EMPTY, and that is the point. The only entry this list ever held was C30, and C30 was RETIRED by owner
+# decision on 2026-07-31 rather than left as a permanently excused required-evidence gap. A retired case is
+# not a skip: it does not execute, does not emit a SKIPPED line, and may not sit here being forgiven every
+# run. scripts/validate_v3_closure.py C44 asserts both halves of that — no executing case may reuse the
+# identifier, and C30 may not reappear as a skip.
+#
+# An entry belongs here only if it is expected to skip in EVERY run of this repository as it stands. A case
+# listed here that is observed EXECUTING is STALE and must be retired from the list.
+expected_skips: []
+
+# --- cases RETIRED rather than skipped, kept so the withdrawal is auditable --------------------------
+retired_cases:
+  - case_id: C30
+    validator: scripts/validate_v3_closure.py
+    suite_key: closure
+    title: >
+      The completed Integral Transforms format-consistency case replays to `verified_closed` from durable
+      evidence, through the real operator path, with the course byte-identical before and after.
+    retired_on: "2026-07-31"
+    retired_by: Matt Hester
+    retired_by_decision: owner_decision_c30_disposition_2026_07_31
+    why_it_is_retired_and_not_skipped: >
+      A skip says "this could run, and did not". C30 says something stronger and worse: the claim it makes
+      is no longer TRUE of this repository, so no environment could make it run again. Leaving it as a
+      required-evidence skip would have meant carrying a permanently degraded verdict for a case nobody
+      could ever restore, which is a different kind of dishonesty from the one the skip inventory exists to
+      prevent. The owner retired the claim instead.
+    the_three_obstacles:
+      - >
+        `policy:polish_format_consistency` moved 0.1.0 -> 0.4.0, so the resolver refuses to resume the
+        stored plan. The ONLY obstacle a re-record could clear.
+      - >
+        The CLOSURE PROTOCOL moved 0.1.0 -> 0.2.0 and deliberately does not re-derive historical evidence.
+        Re-resolving a COPY to current controls removes the stale-pin refusal and yields
+        `closure_invalidated`, naming the historical protocol. This is exactly what C40 asserts as CORRECT,
+        so no amount of re-pinning clears it.
+      - >
+        The handoff names the retired profile identity
+        `template_profile:course_family_page_anatomy_integral_transforms_public_notes` while the plan pins
+        its successor. The supersession alias makes the retired identity READABLE, deliberately not EQUAL.
+    why_it_could_not_be_re_recorded: >
+      The repaired defect no longer exists — today's analyzer reports it gone, because it was fixed. The only
+      current Integral Transforms finding is `awaiting_human` / `human_reserved` and no automated repair may
+      touch it. A new repair needs a fresh PREVIEW-BOUND authorization: the historical grant names preview
+      `dc3fe7041f185f59..` and the live file has since diverged from both its preimage and its postimage, so
+      reuse is refused as a TOCTOU violation. Manufacturing the precondition would mean writing the defect
+      back into a live course and fabricating the evidence under test.
+    historical_evidence_preserved_at:
+      - _state/polish/integral_transforms_format_consistency_01
+      - _state/polish/itx_fc_repair_week15_01
+    historical_evidence_is_untouched: >
+      Not asserted, MEASURED. C43 hashes both workspaces before and after it runs and fails if a single byte
+      moved. Neither directory has changed since 2026-07-18.
+    assurance_role_replaced_by: C42
+    non_promotion_guarded_by: C43
+    identifier_reuse_guarded_by: C44
+    what_the_replacement_does_not_claim: >
+      C42 exercises the same closure PROPERTY under the current protocol over a governed synthetic course.
+      It is not a replay of the historical live-course repair and does not describe itself as one; C44
+      refuses a C42 title containing "Integral Transforms" or "replay".
+
+
+# =====================================================================================================
+# ENVIRONMENT-CONDITIONAL SKIPS
+# =====================================================================================================
+# Cases that skip only where a MACHINE-DEPENDENT input is missing: a real course checkout, a durable
+# `_state/` workspace (gitignored, so absent from any cold export), or an OS privilege. On this workstation
+# every one of them EXECUTES; on a cold clone most would not.
+#
+# They are separated from `expected_skips` deliberately. An entry in that list is expected in EVERY run, so a
+# case there that is observed EXECUTING is STALE and must be retired. An entry here executing is the normal
+# and better outcome, not a drifted record - one combined list would either accuse a case of staleness for
+# running, or stop detecting stale entries altogether.
+#
+# Being listed here is NOT permission to skip quietly. Each entry is still classified, drift-checked against
+# its `reason_match`, counted in the suite skip total, and still carries `permits_clean_verdict` - so a cold
+# checkout that cannot run required evidence degrades the verdict exactly as C30 does here.
+environment_conditional_skips:
+  - case_id: C42
+    validator: scripts/validate_v3_closure.py
+    suite_key: closure
+    title: >
+      A CURRENT-protocol repair reconciles to verified_closed through the real operator path over a
+      governed synthetic course.
+    classification: prerequisite_unavailable
+    reason: >
+      One of the two committed synthetic fixtures it drives (examples/format_consistency/synthetic_family_b
+      or examples/polish_external/synthetic_write) is absent from this checkout.
+    execution_condition: Both committed synthetic fixture directories are present.
+    restoration_path: Restore the committed fixtures; both are tracked, so a full checkout has them.
+    governing_decision: owner_decision_c30_disposition_2026_07_31
+    is_required_evidence: true
+    permits_clean_verdict: false
+    permits_clean_verdict_reasoning: >
+      C42 carries the assurance role retired C30 gave up: it is the ONLY case that drives the closure
+      lifecycle end to end through the real operator path — inspect, select, handoff, preview-bound
+      authorized repair, recheck, re-observe, reconcile — and proves reconciliation does not move the
+      artifact root. A run that did not exercise it has not tested that claim, so the suite degrades rather
+      than reporting OK. Unlike C30 this is restorable by an ordinary checkout, not by a human operation.
+    reason_match: "the committed synthetic fixture"
+
+  - case_id: C43
+    validator: scripts/validate_v3_closure.py
+    suite_key: closure
+    title: >
+      The retired C30 historical evidence still does not promote to a current verified_closed.
+    classification: prerequisite_unavailable
+    reason: >
+      The preserved historical Integral Transforms workspaces live under the gitignored durable-state tree,
+      so they do not exist in a cold export of the committed tree; and where they do exist, opening the
+      historical operation re-validates its spec, which names the Integral Transforms course tree as a
+      SIBLING of the repository (`../courses/integral-transforms-build-2026-07-10`), absent on a machine
+      where the repository does not live beside its courses (as since the 2026-09-11 move to local disk).
+    execution_condition: >
+      Both preserved historical ITX workspaces are present under _state/polish/ AND the course tree their
+      specs name is present: the REPAIR spec's absolute artifact_root, and the FC operation spec's
+      `../courses/integral-transforms-build-2026-07-10` resolved against the repository root, exactly as
+      polish_format_consistency resolves it.
+    restoration_path: >
+      None available by checkout — the evidence is durable local state, and the course tree is a separate
+      repository that must sit beside the harness. This guard is corroborating, not sole: C40 asserts the
+      same non-promotion rule against synthetic historical records unconditionally.
+    governing_decision: owner_decision_c30_disposition_2026_07_31
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: >
+      The rule it guards — historical protocol evidence does not re-derive current closure — is asserted
+      unconditionally by C40 over synthetic records. C43 adds the same assertion against the REAL preserved
+      evidence, which strengthens it where that evidence exists and claims nothing where it does not.
+    reason_match: "the preserved historical ITX evidence"
+    additional_causes:
+      - reason_match: "is not reachable from this checkout"
+        classification: prerequisite_unavailable
+        reason: >
+          The durable workspaces are present but the Integral Transforms course tree their specs name is
+          not: the REPAIR spec's absolute root, or (since 2026-09-17, tested as the reader resolves it) the
+          FC operation spec's relative sibling root. Opening the operation and re-resolving the plan
+          re-validate those specs, which read that tree. This is the shape a checkout gets when `_state/`
+          is copied in without the sibling course repository, and the shape the canonical checkout has
+          had since the repository moved off the Teaching tree.
+
+
+  - case_id: C29
+    validator: scripts/validate_v3_closure.py
+    suite_key: closure
+    title: A governed external write over a synthetic root leaves the closure record honest.
+    classification: prerequisite_unavailable
+    reason: The synthetic external-write fixture is absent from this checkout.
+    execution_condition: examples/polish_external/synthetic_write is present.
+    restoration_path: Restore the committed fixture directory; it is tracked, so a full checkout has it.
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: >
+      The external-write closure path is also exercised by the live-apply validator positive and negative
+      batteries, so this case is corroborating rather than sole evidence.
+    reason_match: "the synthetic external-write fixture is not present"
+
+  - case_id: R04
+    validator: scripts/validate_v3_reinspection.py
+    suite_key: reinspection
+    title: >
+      A committed course family carrying an OPEN profile decision drives the binding-carry case end to end.
+    classification: prerequisite_unavailable
+    reason: The Integral Transforms build checkout is not present beside this repository.
+    execution_condition: ../courses/integral-transforms-build-2026-07-10 exists.
+    restoration_path: Check the course build out beside the harness; it is a separate repository.
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: >
+      Binding carry is proved synthetically by the surrounding reinspection cases; this one adds a real
+      committed family, which strengthens the evidence without being the only source of it.
+    reason_match: "no committed course family with an OPEN profile"
+
+  - case_id: R20
+    validator: scripts/validate_v3_reinspection.py
+    suite_key: reinspection
+    title: A real durable Polish workspace re-resolves and its delta is describable.
+    classification: prerequisite_unavailable
+    reason: >
+      Durable `_state/` is gitignored, so the real workspace does not exist in a cold export of the committed
+      tree; and where it does exist, opening the historical operation re-validates its spec, which names the
+      Integral Transforms course tree as a SIBLING of the repository, absent on a machine where the
+      repository does not live beside its courses. NOTE this is not the 2026-07-30 skip: that one was an
+      identity rename and was RESOLVED by the supersession alias (see resolved_skips). This entry covers the
+      two ordinary absent-input causes only.
+    execution_condition: >
+      The real durable ITX Polish workspace exists under _state/polish/ AND
+      ../courses/integral-transforms-build-2026-07-10 exists beside the repository.
+    restoration_path: >
+      Run the real governed Polish operation on this machine (a human-initiated act) with the course build
+      checked out beside the harness.
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: >
+      The re-resolution logic is proved by synthetic reinspection cases in the same validator; the real
+      workspace corroborates against genuine recorded evidence.
+    reason_match: "durable `_state/` is gitignored"
+    additional_causes:
+      - reason_match: "the course tree its operation spec inspects"
+        classification: prerequisite_unavailable
+        reason: >
+          The durable workspace is present but the Integral Transforms course tree its operation spec
+          inspects is not present beside the repository (guarded 2026-09-17, after the canonical checkout
+          reached the operation and it raised inside the case).
+
+  - case_id: R21
+    validator: scripts/validate_v3_reinspection.py
+    suite_key: reinspection
+    title: A real durable workspace is byte-unchanged by re-resolution.
+    classification: prerequisite_unavailable
+    reason: >
+      Durable `_state/` is gitignored and absent from a cold export; and where it is present, the Integral
+      Transforms course tree its operation spec inspects (a sibling of the repository) may be absent.
+    execution_condition: >
+      The real durable ITX Polish workspace exists under _state/polish/ AND
+      ../courses/integral-transforms-build-2026-07-10 exists beside the repository.
+    restoration_path: >
+      Run the real governed Polish operation on this machine with the course build checked out beside the
+      harness.
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: >
+      Zero-write on re-resolution is proved synthetically in the same validator.
+    reason_match: "durable `_state/` is gitignored"
+    additional_causes:
+      - reason_match: "the course tree its operation spec inspects"
+        classification: prerequisite_unavailable
+        reason: >
+          The durable workspace is present but the Integral Transforms course tree its operation spec
+          inspects is not present beside the repository (guarded 2026-09-17).
+
+  - case_id: R22
+    validator: scripts/validate_v3_reinspection.py
+    suite_key: reinspection
+    title: A real durable SWEEP workspace re-resolves without mutation.
+    classification: prerequisite_unavailable
+    reason: Durable `_state/` is gitignored and absent from a cold export.
+    execution_condition: The real durable sweep workspace exists under _state/.
+    restoration_path: Run the real governed sweep on this machine.
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: >
+      Corroborating evidence; the synthetic cases carry the claim.
+    reason_match: "durable `_state/` is gitignored"
+
+  - case_id: R23
+    validator: scripts/validate_v3_reinspection.py
+    suite_key: reinspection
+    title: A real durable workspace supersession delta classifies correctly.
+    classification: prerequisite_unavailable
+    reason: >
+      Durable `_state/` is gitignored and absent from a cold export; and where it is present, the Integral
+      Transforms course tree its operation spec inspects (a sibling of the repository) may be absent.
+    execution_condition: >
+      The real durable ITX Polish workspace exists under _state/polish/ AND
+      ../courses/integral-transforms-build-2026-07-10 exists beside the repository.
+    restoration_path: >
+      Run the real governed Polish operation on this machine with the course build checked out beside the
+      harness.
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: >
+      Corroborating evidence; supersession classification is proved synthetically, including by the R24/R25
+      cases added with the alias.
+    reason_match: "durable `_state/` is gitignored"
+    additional_causes:
+      - reason_match: "the course tree its operation spec inspects"
+        classification: prerequisite_unavailable
+        reason: >
+          The durable workspace is present but the Integral Transforms course tree its operation spec
+          inspects is not present beside the repository (guarded 2026-09-17; the classification runs
+          through the historical operation, which re-validates the spec).
+
+  - case_id: P13
+    validator: scripts/validate_v3_format_consistency.py
+    suite_key: format_consistency
+    title: A real Integral Transforms format-consistency run over the published course tree.
+    classification: prerequisite_unavailable
+    reason: The Integral Transforms course tree is not present on this machine.
+    execution_condition: The course tree exists at the declared artifact root.
+    restoration_path: Check the course repository out beside the harness.
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: >
+      The format-consistency operator is exercised over synthetic roots by the rest of this validator; the
+      real-course case widens the evidence rather than being its only source.
+    reason_match: "the course tree is not present at"
+
+  - case_id: P19
+    validator: scripts/validate_v3_format_consistency.py
+    suite_key: format_consistency
+    title: Format-consistency decisions persist across runs over a real course tree.
+    classification: prerequisite_unavailable
+    reason: The real course tree is not present on this machine.
+    execution_condition: The real course tree exists at the declared artifact root.
+    restoration_path: Check the course repository out beside the harness.
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: Decision persistence is proved synthetically in the same validator.
+    reason_match: "the real course tree is not present"
+
+  - case_id: P20
+    validator: scripts/validate_v3_format_consistency.py
+    suite_key: format_consistency
+    title: Advisory findings aggregate correctly over a real course tree.
+    classification: prerequisite_unavailable
+    reason: The real course tree is not present on this machine.
+    execution_condition: The real course tree exists at the declared artifact root.
+    restoration_path: Check the course repository out beside the harness.
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: Advisory aggregation is proved synthetically in the same validator.
+    reason_match: "the real course tree is not present"
+
+  - case_id: P21
+    validator: scripts/validate_v3_format_consistency.py
+    suite_key: format_consistency
+    title: Aggregation bucketing is stable over a real course tree.
+    classification: prerequisite_unavailable
+    reason: The real course tree is not present on this machine.
+    execution_condition: The real course tree exists at the declared artifact root.
+    restoration_path: Check the course repository out beside the harness.
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: Bucketing is proved synthetically in the same validator.
+    reason_match: "the real course tree is not present"
+
+  - case_id: G31
+    validator: scripts/validate_v3_instructor_guide.py
+    suite_key: instructor_guide
+    title: >
+      An Instructor Guide PREPARE run leaves BOTH real source repositories byte-identical.
+    classification: prerequisite_unavailable
+    reason: >
+      The real F26 prep spec lives under gitignored `_state/`, or the real Intro Statistics checkouts it
+      names are not present on this machine.
+    execution_condition: >
+      The real prep spec _state/ig_f26_week04_wednesday/instructor_guide_prepare_operation.yml exists AND
+      both the public and private artifact roots it names exist.
+    restoration_path: Check both course repositories out beside the harness.
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: >
+      The synthetic zero-write proof runs unconditionally and carries the claim; this case adds the real
+      trees. It is listed here because until 2026-07-31 it was appended to RESULTS as a PASS whose reason the
+      printer showed only on failure - a case that never ran reported as passed. It now reports as a skip.
+    reason_match: "the real Intro Statistics checkouts are not present"
+
+  - case_id: LA03
+    validator: scripts/validate_v3_live_apply.py
+    suite_key: live_apply
+    title: A live target replaced by an escaping symlink is refused.
+    classification: prerequisite_unavailable
+    reason: Creating a symbolic link requires a privilege this account or platform may not hold.
+    execution_condition: os.symlink succeeds and the created path is a link.
+    restoration_path: Run with symlink privilege (Developer Mode or an elevated shell on Windows).
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: >
+      Scope containment is enforced by two independent guards and is exercised by the neighbouring
+      escaping-target and excluded-target negatives, which need no privilege.
+    reason_match: "the privilege or platform facility this negative test needs is not available"
+
+  - case_id: LA04
+    validator: scripts/validate_v3_live_apply.py
+    suite_key: live_apply
+    title: A subdirectory junction escaping the artifact root is refused at open.
+    classification: prerequisite_unavailable
+    reason: Directory junctions are a Windows facility and mklink may be unavailable or refused.
+    execution_condition: mklink /J succeeds and the junction resolves.
+    restoration_path: Run on a Windows volume where junction creation is permitted.
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: >
+      The realpath containment guard it exercises is also exercised by the lexical escape negative.
+    reason_match: "the privilege or platform facility this negative test needs is not available"
+
+  # --- the rendered narrow-viewport layout case (2026-08-09, commit gate 004) ---
+  # CD55 measures the live-family preview's real box geometry in a headless browser. The ONLY condition
+  # that may skip it is the genuine absence of an installed Chromium-family browser; a browser that is
+  # present but fails to launch, publish DevTools, complete the WebSocket handshake, answer, screenshot,
+  # or clean up is an ERROR (scripts/_render_probe.py raises ProbeFailure for all of those, and only
+  # browser DISCOVERY raises BrowserUnavailable). It is REQUIRED EVIDENCE: it is the only case that
+  # measures the rendered layout of the LIVE-FAMILY landing and lesson pages (CD60 measures the
+  # sectioned default's overflow protections, which is a different property on a different world), so a
+  # machine without a browser must not report an unqualified clean verdict.
+  # --- the sectioned presentation's measured small-screen protections (2026-08-09) ---
+  # CD60 measures the SECTIONED default's rendered pages at 390 and 1440 CSS pixels. Same rule as CD55:
+  # the ONLY skippable condition is the genuine absence of an installed Chromium-family browser; a
+  # browser that is present but malfunctions is a ProbeFailure and an ERROR. It is REQUIRED EVIDENCE —
+  # the profile RECORDS small-screen claims, and this is the case that measures them, so a machine
+  # without a browser must not report an unqualified clean verdict.
+  - case_id: CD60
+    validator: scripts/validate_v3_course_draft.py
+    suite_key: course_draft
+    title: >
+      The sectioned presentation's small-screen protections hold on a really rendered draft: no page
+      overflows the document at narrow or desktop width, and the stylesheet's math selectors address the
+      MathML the kernel actually emits.
+    classification: prerequisite_unavailable
+    reason: >
+      No compatible Chromium-family browser is installed, so the browser's own box geometry — the only
+      honest measurement of a responsive layout — cannot be obtained.
+    execution_condition: >
+      A Chromium-family browser (Microsoft Edge, Google Chrome, or Chromium) is installed and
+      discoverable at one of the probe's known paths or on PATH.
+    restoration_path: Install a Chromium-family browser and re-run scripts/validate_v3_course_draft.py.
+    governing_decision: null
+    is_required_evidence: true
+    permits_clean_verdict: false
+    permits_clean_verdict_reasoning: >
+      No other case measures the rendered geometry of the sectioned presentation under wide mathematics
+      and a wide table (CD55 measures the live-family landing and lesson layout, a different property),
+      so a run that skipped it has not exercised the overflow claims the profile records. The parts of
+      this case that need no browser — the stylesheet digest pin, the MathML-selector agreement, and the
+      no-document-overflow-suppression rule — run even when it skips.
+    reason_match: "no compatible Chromium-family browser is installed on this machine"
+
+  - case_id: CD55
+    validator: scripts/validate_v3_course_draft.py
+    suite_key: course_draft
+    title: >
+      The rendered live-family preview fits a narrow viewport: document scroll width never exceeds the
+      viewport, the hero and landing text stay inside it, and the desktop lesson contents rail survives.
+    classification: prerequisite_unavailable
+    reason: >
+      No compatible Chromium-family browser is installed, so the browser's own box geometry — the only
+      honest measurement of a responsive layout — cannot be obtained.
+    execution_condition: >
+      A Chromium-family browser (Microsoft Edge, Google Chrome, or Chromium) is installed and
+      discoverable at one of the probe's known paths or on PATH.
+    restoration_path: Install a Chromium-family browser and re-run scripts/validate_v3_course_draft.py.
+    governing_decision: null
+    is_required_evidence: true
+    permits_clean_verdict: false
+    permits_clean_verdict_reasoning: >
+      Nothing else in the suite measures rendered layout. Every other presentation case reads emitted or
+      staged BYTES, which a page can satisfy while still pushing its content off the side of a narrow
+      screen — that is exactly the defect this case exists to catch. With no browser the property is
+      simply unmeasured, so the verdict is DEGRADED rather than clean.
+    reason_match: "no compatible Chromium-family browser is installed"
+
+  - case_id: LA11
+    validator: scripts/validate_v3_live_apply.py
+    suite_key: live_apply
+    title: A reparse point redirecting a public target into an excluded subtree is refused.
+    classification: prerequisite_unavailable
+    reason: Creating the redirecting link requires symlink privilege.
+    execution_condition: os.symlink succeeds and the created path is a link.
+    restoration_path: Run with symlink privilege.
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: >
+      The exclusion guard is exercised directly by the excluded-target negative; this case adds the
+      resolved-realpath variant.
+    reason_match: "the privilege or platform facility this negative test needs is not available"
+
+  - case_id: B2
+    validator: scripts/validate_v3_profile_calibration.py
+    suite_key: profile_calibration
+    title: Preflighting a REAL published page through base_invariant blocks instead of reporting nothing.
+    classification: prerequisite_unavailable
+    reason: >
+      The published course repositories live OUTSIDE this repository, in the folder the environment
+      variable CURRICULUM_AGENT_V3_PUBLISHED_ROOT names, and are absent here (the variable is unset or names
+      no such checkout), so the live-course material this case reads does not exist in this environment.
+    execution_condition: The published course repositories are present at the declared root.
+    restoration_path: >
+      Check the published course repositories out into one folder outside this repository and set
+      CURRICULUM_AGENT_V3_PUBLISHED_ROOT to that folder. They are read-only to this harness and are never
+      copied into it.
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: >
+      The calibration validator reports these per-case as N/A AND as governed skips, and its own summary
+      counts them, so a run without the published courses cannot be read as having exercised them. The
+      profile behaviours they check are also exercised over synthetic material by the unguarded cases.
+    reason_match: "the published course repositories are outside this repository"
+  - case_id: E1
+    validator: scripts/validate_v3_profile_calibration.py
+    suite_key: profile_calibration
+    title: Family fit never names the generated-draft composition the best fit for a published page.
+    classification: prerequisite_unavailable
+    reason: >
+      The published course repositories live OUTSIDE this repository, in the folder the environment
+      variable CURRICULUM_AGENT_V3_PUBLISHED_ROOT names, and are absent here (the variable is unset or names
+      no such checkout), so the live-course material this case reads does not exist in this environment.
+    execution_condition: The published course repositories are present at the declared root.
+    restoration_path: >
+      Check the published course repositories out into one folder outside this repository and set
+      CURRICULUM_AGENT_V3_PUBLISHED_ROOT to that folder. They are read-only to this harness and are never
+      copied into it.
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: >
+      The calibration validator reports these per-case as N/A AND as governed skips, and its own summary
+      counts them, so a run without the published courses cannot be read as having exercised them. The
+      profile behaviours they check are also exercised over synthetic material by the unguarded cases.
+    reason_match: "the published course repositories are outside this repository"
+  - case_id: E2
+    validator: scripts/validate_v3_profile_calibration.py
+    suite_key: profile_calibration
+    title: An artifact no profile describes is reported as such, not filed under the closest bad fit.
+    classification: prerequisite_unavailable
+    reason: >
+      The published course repositories live OUTSIDE this repository, in the folder the environment
+      variable CURRICULUM_AGENT_V3_PUBLISHED_ROOT names, and are absent here (the variable is unset or names
+      no such checkout), so the live-course material this case reads does not exist in this environment.
+    execution_condition: The published course repositories are present at the declared root.
+    restoration_path: >
+      Check the published course repositories out into one folder outside this repository and set
+      CURRICULUM_AGENT_V3_PUBLISHED_ROOT to that folder. They are read-only to this harness and are never
+      copied into it.
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: >
+      The calibration validator reports these per-case as N/A AND as governed skips, and its own summary
+      counts them, so a run without the published courses cannot be read as having exercised them. The
+      profile behaviours they check are also exercised over synthetic material by the unguarded cases.
+    reason_match: "the published course repositories are outside this repository"
+  - case_id: E3
+    validator: scripts/validate_v3_profile_calibration.py
+    suite_key: profile_calibration
+    title: An UNHOMED artifact stops at a needs_owner_decision boundary that routes nothing.
+    classification: prerequisite_unavailable
+    reason: >
+      The published course repositories live OUTSIDE this repository, in the folder the environment
+      variable CURRICULUM_AGENT_V3_PUBLISHED_ROOT names, and are absent here (the variable is unset or names
+      no such checkout), so the live-course material this case reads does not exist in this environment.
+    execution_condition: The published course repositories are present at the declared root.
+    restoration_path: >
+      Check the published course repositories out into one folder outside this repository and set
+      CURRICULUM_AGENT_V3_PUBLISHED_ROOT to that folder. They are read-only to this harness and are never
+      copied into it.
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: >
+      The calibration validator reports these per-case as N/A AND as governed skips, and its own summary
+      counts them, so a run without the published courses cannot be read as having exercised them. The
+      profile behaviours they check are also exercised over synthetic material by the unguarded cases.
+    reason_match: "the published course repositories are outside this repository"
+  - case_id: E4
+    validator: scripts/validate_v3_profile_calibration.py
+    suite_key: profile_calibration
+    title: The homing boundary cannot be switched off with --no-compare.
+    classification: prerequisite_unavailable
+    reason: >
+      The published course repositories live OUTSIDE this repository, in the folder the environment
+      variable CURRICULUM_AGENT_V3_PUBLISHED_ROOT names, and are absent here (the variable is unset or names
+      no such checkout), so the live-course material this case reads does not exist in this environment.
+    execution_condition: The published course repositories are present at the declared root.
+    restoration_path: >
+      Check the published course repositories out into one folder outside this repository and set
+      CURRICULUM_AGENT_V3_PUBLISHED_ROOT to that folder. They are read-only to this harness and are never
+      copied into it.
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: >
+      The calibration validator reports these per-case as N/A AND as governed skips, and its own summary
+      counts them, so a run without the published courses cannot be read as having exercised them. The
+      profile behaviours they check are also exercised over synthetic material by the unguarded cases.
+    reason_match: "the published course repositories are outside this repository"
+  - case_id: F1
+    validator: scripts/validate_v3_profile_calibration.py
+    suite_key: profile_calibration
+    title: Every published course tree this validator read is byte-identical afterwards.
+    classification: prerequisite_unavailable
+    reason: >
+      The published course repositories live OUTSIDE this repository, in the folder the environment
+      variable CURRICULUM_AGENT_V3_PUBLISHED_ROOT names, and are absent here (the variable is unset or names
+      no such checkout), so the live-course material this case reads does not exist in this environment.
+    execution_condition: The published course repositories are present at the declared root.
+    restoration_path: >
+      Check the published course repositories out into one folder outside this repository and set
+      CURRICULUM_AGENT_V3_PUBLISHED_ROOT to that folder. They are read-only to this harness and are never
+      copied into it.
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: >
+      The calibration validator reports these per-case as N/A AND as governed skips, and its own summary
+      counts them, so a run without the published courses cannot be read as having exercised them. The
+      profile behaviours they check are also exercised over synthetic material by the unguarded cases.
+    reason_match: "the published course repositories are outside this repository"
+
+  # --- the weekly teaching guide's second edition, 0.2.0 (2026-12-08, CURR-GUIDE-V02-ASSESSMENT-HARDEN-001):
+  # the calm layout's render checks on real Edge prints read word boxes with Poppler's pdftotext -bbox ---
+  - case_id: WT213
+    validator: scripts/validate_v3_weekly_teaching_guide.py
+    suite_key: weekly_teaching_guide
+    title: >
+      The fixture week prints through Edge under the calm layout and passes its four render checks.
+    classification: prerequisite_unavailable
+    reason: >
+      The pdftotext the run uses is not Poppler's (Git for Windows ships Xpdf's, which has no -bbox), so
+      the second edition's calm render checks cannot read word boxes from a real Edge print.
+    execution_condition: >
+      The run's pdftotext is Poppler's: CURRICULUM_AGENT_V3_PDFTOTEXT names one, or the first pdftotext on
+      PATH is Poppler's.
+    restoration_path: >
+      Set CURRICULUM_AGENT_V3_PDFTOTEXT to a Poppler pdftotext (MiKTeX ships one) for the run.
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: >
+      WT212 asserts every calm render rule unconditionally over synthetic word boxes, including the refusal
+      of a pdftotext that is not Poppler's, and a production run under the calm layout refuses by name
+      without Poppler rather than skipping its checks. The real prints corroborate where Poppler is
+      configured. On 2026-12-09, selecting the second edition, Matt Hester decided these stay
+      environment-conditional, so a run without Poppler still reaches a clean verdict; the validation
+      runs for that selection named Poppler, and all four executed and passed there.
+    reason_match: "the pdftotext in use is not Poppler's"
+
+  - case_id: WT214
+    validator: scripts/validate_v3_weekly_teaching_guide.py
+    suite_key: weekly_teaching_guide
+    title: >
+      Negative control: a line wider than the text column is refused as SHRUNK and MARGIN on a real print.
+    classification: prerequisite_unavailable
+    reason: >
+      The pdftotext the run uses is not Poppler's (Git for Windows ships Xpdf's, which has no -bbox), so
+      the second edition's calm render checks cannot read word boxes from a real Edge print.
+    execution_condition: >
+      The run's pdftotext is Poppler's: CURRICULUM_AGENT_V3_PDFTOTEXT names one, or the first pdftotext on
+      PATH is Poppler's.
+    restoration_path: >
+      Set CURRICULUM_AGENT_V3_PDFTOTEXT to a Poppler pdftotext (MiKTeX ships one) for the run.
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: >
+      WT212 asserts every calm render rule unconditionally over synthetic word boxes, including the refusal
+      of a pdftotext that is not Poppler's, and a production run under the calm layout refuses by name
+      without Poppler rather than skipping its checks. The real prints corroborate where Poppler is
+      configured. On 2026-12-09, selecting the second edition, Matt Hester decided these stay
+      environment-conditional, so a run without Poppler still reaches a clean verdict; the validation
+      runs for that selection named Poppler, and all four executed and passed there.
+    reason_match: "the pdftotext in use is not Poppler's"
+
+  - case_id: WT215
+    validator: scripts/validate_v3_weekly_teaching_guide.py
+    suite_key: weekly_teaching_guide
+    title: >
+      Negative control: a page pushed in front of the week map is refused as FIRST PAGE on a real print.
+    classification: prerequisite_unavailable
+    reason: >
+      The pdftotext the run uses is not Poppler's (Git for Windows ships Xpdf's, which has no -bbox), so
+      the second edition's calm render checks cannot read word boxes from a real Edge print.
+    execution_condition: >
+      The run's pdftotext is Poppler's: CURRICULUM_AGENT_V3_PDFTOTEXT names one, or the first pdftotext on
+      PATH is Poppler's.
+    restoration_path: >
+      Set CURRICULUM_AGENT_V3_PDFTOTEXT to a Poppler pdftotext (MiKTeX ships one) for the run.
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: >
+      WT212 asserts every calm render rule unconditionally over synthetic word boxes, including the refusal
+      of a pdftotext that is not Poppler's, and a production run under the calm layout refuses by name
+      without Poppler rather than skipping its checks. The real prints corroborate where Poppler is
+      configured. On 2026-12-09, selecting the second edition, Matt Hester decided these stay
+      environment-conditional, so a run without Poppler still reaches a clean verdict; the validation
+      runs for that selection named Poppler, and all four executed and passed there.
+    reason_match: "the pdftotext in use is not Poppler's"
+
+  - case_id: WT216
+    validator: scripts/validate_v3_weekly_teaching_guide.py
+    suite_key: weekly_teaching_guide
+    title: >
+      Negative control: a print without the page-number footer is refused as PAGE NUMBER.
+    classification: prerequisite_unavailable
+    reason: >
+      The pdftotext the run uses is not Poppler's (Git for Windows ships Xpdf's, which has no -bbox), so
+      the second edition's calm render checks cannot read word boxes from a real Edge print.
+    execution_condition: >
+      The run's pdftotext is Poppler's: CURRICULUM_AGENT_V3_PDFTOTEXT names one, or the first pdftotext on
+      PATH is Poppler's.
+    restoration_path: >
+      Set CURRICULUM_AGENT_V3_PDFTOTEXT to a Poppler pdftotext (MiKTeX ships one) for the run.
+    governing_decision: null
+    is_required_evidence: false
+    permits_clean_verdict: true
+    permits_clean_verdict_reasoning: >
+      WT212 asserts every calm render rule unconditionally over synthetic word boxes, including the refusal
+      of a pdftotext that is not Poppler's, and a production run under the calm layout refuses by name
+      without Poppler rather than skipping its checks. The real prints corroborate where Poppler is
+      configured. On 2026-12-09, selecting the second edition, Matt Hester decided these stay
+      environment-conditional, so a run without Poppler still reaches a clean verdict; the validation
+      runs for that selection named Poppler, and all four executed and passed there.
+    reason_match: "the pdftotext in use is not Poppler's"
+
+# --- skips that were RESOLVED rather than governed, kept so the fix is legible ------------------------
+resolved_skips:
+  - case_ids: [R20, R21, R23]
+    validator: scripts/validate_v3_reinspection.py
+    was: >
+      Skipped from 2026-07-30 because the owner-ratified rename of the reading-guide family retired an id the
+      real durable ITX workspace pins, so polish_supersession classified that workspace `unsupported` — a pin
+      naming a record that no longer exists breaks the current resolution too, and what changed could not be
+      shown.
+    resolved_on: "2026-07-31"
+    resolved_by: >
+      The supersession ALIAS. The successor profile declares `superseded_ids`; polish_resolver.load_canonical
+      indexes the retired identity as `lifecycle: superseded` pointing at its successor and refuses it for
+      new selection; polish_supersession.plan_delta collapses the removed/added pair into an
+      `identity_supersessions` row with SUPERSEDED (not UNSUPPORTED) semantics. Historical pins are readable
+      again without one byte of `_state/` being rewritten.
+    outcome: >
+      All three cases EXECUTE and pass. The narrow skip guard that permitted them to skip was deleted rather
+      than left dormant — a skip path that can no longer fire is a place a future real failure could hide.
+      They are recorded here, not in `expected_skips`, precisely because they are no longer skips.
+
+limitations: >
+  This inventory governs which validator cases are NOT executing and what that costs. It certifies nothing
+  about any course, and a declared skip is never evidence that the skipped case would pass. Its only claims
+  are that every skip is declared, classified, attributed, and counted, and that a skip carrying
+  `permits_clean_verdict: false` prevents the canonical suite from reporting a clean verdict.

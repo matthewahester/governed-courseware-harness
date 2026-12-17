@@ -1,0 +1,128 @@
+schema_type: course_draft_plan
+plan_id: cdp-syn-envs-2200-spring-2027
+kernel_version: 0.2.0
+course:
+  title: Quantitative Environmental Modeling
+  course_id: SYN-ENVS-2200
+  credits: 3
+  contact_pattern: two 75-minute meetings per week
+  delivery_mode: in_person
+syllabus:
+  path: syllabus.md
+  sha256: 5784254ea2c7c60054a1607c3cbd8bf5bf610214278929995674aad97d244b1f
+  status: syllabus
+syllabus_facts:
+  credit_hours: 3
+  delivery_pattern: standard_three_credit
+  meeting_pattern: Tuesday and Thursday, 75 minutes
+  term: Spring 2027
+  calendar:
+    start_date: '2027-01-19'
+    end_date: '2027-04-30'
+    unit_count: 3
+course_intent: 'Students learn to build and question the small quantitative models
+  that environmental scientists use every day: a lake treated as a box with water
+  and nutrients flowing through it, a pollutant that decays at a steady rate, a population
+  of algae that grows until something limits it, and a chain of causes that runs from
+  a rainstorm on a farm field to a fish kill in a lake downstream.'
+audience: second-year students in environmental science, biology, geography and engineering
+  who have taken college algebra and one semester of introductory biology or chemistry
+outcomes:
+- id: OUT_01
+  outcome: Set up a mass balance for a lake or a reach of river, compute a residence
+    time and a steady-state concentration, and say what each assumption in the model
+    buys and costs.
+- id: OUT_02
+  outcome: Describe first-order decay, exponential growth and logistic growth with
+    equations and graphs, and recognize reinforcing and balancing feedback loops in
+    a written description of a system.
+- id: OUT_03
+  outcome: Draw a causal diagram that runs from land use and weather to runoff, nutrient
+    loading, algal blooms and low oxygen, and use it to say which comparisons in observational
+    data could mislead because a common cause drives both of the things being compared.
+constraints: 'Zero student cost; the public course site is the primary source of truth;
+  graded work stays in the LMS, which remains authoritative for section logistics
+  and graded details. This is a synthetic demonstration course: no real offering,
+  institution, instructor, watershed, or student stands behind it.'
+units:
+- unit_id: unit-01
+  title: Stocks, flows and box models
+  topics:
+  - mass balance
+  - residence time
+  - steady state
+  - a phosphorus model of a single lake
+  families:
+  - weekly_notes
+  exception: null
+- unit_id: unit-02
+  title: Rates, decay and feedback
+  topics:
+  - first-order decay and half-life
+  - exponential and logistic growth of algae
+  - reinforcing and balancing feedback loops
+  families:
+  - weekly_notes
+  exception: null
+- unit_id: unit-03
+  title: Causal pathways in watersheds
+  topics:
+  - land cover and storm runoff
+  - nutrient export coefficients
+  - from nitrogen load to algal blooms and low bottom-water oxygen
+  - common causes that can make a comparison mislead
+  families:
+  - weekly_notes
+  exception: null
+artifact_families:
+- family_id: weekly_notes
+  basis: The saved reading of the syllabus plans 3 of its 3 units as lecture notes,
+    under the chosen starting configuration (lecture notes for every unit, no labs).
+site_presentation:
+  profile: template_profile:site_layout_course_family_reference_v2
+  version: 0.8.0
+  resolution: plan_override
+instructional_baseline:
+  profile: control_profile:course_draft_baseline
+  version: 0.2.0
+  resolution: plan_override
+  modifiers:
+  - modifier_id: stats_visual_intensive
+    reason: 'Quantitative course taught through data displays and graphs: box-model
+      stock-and-flow diagrams, decay and logistic growth curves, and causal pathway
+      diagrams from land use to lake oxygen'
+production_scope:
+  default:
+    prose_words:
+    - 2400
+    - 4800
+    meaning_bearing_visuals:
+    - 3
+    - 8
+    worked_examples_floor: 1
+    worked_examples_target: 2
+    transfer_example_expected: true
+  per_unit_exceptions: {}
+source_posture:
+  student_cost: zero_cost_required
+  primary_source_of_truth: course_site
+  open_sources: []
+  supplements_note: The course notes are the course text; students never have to buy
+    materials.
+target_root: D:/gcs-exemplars/environmental-modeling/course-draft
+local_preview:
+  intent: true
+  mode: disabled_execution_quarto
+ceiling:
+  draft_only: true
+  no_publish: true
+  no_lms: true
+  no_release: true
+unresolved_blockers: []
+offering_binding:
+  record:
+    path: offering-reading.r1.yml
+    sha256: b2a7e683ec86e65f4355389cfdacdff67ebae86fba91579fdab32a66253e0bac
+  configuration:
+    path: starting_configurations/course_draft_p1_lecture_without_labs_reference.0.2.0.yml
+    sha256: 001c65c666837901e34a36951853ee92cff414c95fdad4348b06e1fbc097cfd3

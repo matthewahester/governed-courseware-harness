@@ -1,0 +1,12 @@
+# SYNTHETIC bad fixture — INERT. A staged artifact sits outside the declared private staging root. Expected: BLOCK.
+schema_type: delivery_case
+bad_for: [delivery_preparation]
+expect_error_contains: "OUTSIDE the declared private staging root"
+operation_grant: {operation: delivery_preparation, granted_by: "human (instructor)", authorization: produce_private}
+surface: private
+staging_root: "_state/delivery/w6"
+staged_artifacts:
+  - {path: "_state/other/exam6_student.md", label: student_final, validation_status: valid}
+produced_artifacts: ["_state/other/exam6_student.md"]
+manifest_inventory: []
+claims: {lms_published: false, released: false, lms_ready: false, human_accepted: false}

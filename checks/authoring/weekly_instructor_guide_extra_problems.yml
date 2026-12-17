@@ -1,0 +1,48 @@
+# v3 record — check declaration. CANDIDATE record of the Weekly Instructor Guide kernel
+# (product-reconciliation mission CURR-WEEKLY-INSTRUCTOR-GUIDE-PRODUCT-RECONCILIATION-V01-003).
+id: check:weekly_instructor_guide_extra_problems
+kind: check
+version: 0.1.0
+title: Weekly Instructor Guide extra-practice reserve (structure, coverage, assessment separation)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/weekly_instructor_guide_extra_problems.yml
+executable: scripts/check_weekly_instructor_guide_extra_problems.py
+contract: contract:weekly_instructor_guide_extra_problems
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Product-reconciliation mission CURR-WEEKLY-INSTRUCTOR-GUIDE-PRODUCT-RECONCILIATION-V01-003
+    (2026-08-23); contract:weekly_instructor_guide_extra_problems.
+summary: >
+  Validates the guide's instructor-only extra-practice reserve against the PINNED CONTENT
+  PROFILE's reserve grammar and the plan's schedule-derived meetings: the closed per-problem field
+  set (stable identity, contiguous deterministic order, title, kind, instructional posture, meeting
+  applicability or flexible status, use case, student-facing prompt, expected reasoning or answer
+  cue, common wrong turn, optional follow-up, and the EXACT guide-authored origin literal), unique
+  problem identities, per-meeting coverage at or above the profile's floor with flexible problems
+  permitted beside it, mechanical re-evaluation of any declared arithmetic evidence through a
+  closed +-*/() grammar over exact rationals, and the assessment-separation boundary — a problem or
+  cue referencing or derived from an assessment, a bank, a key, a rubric, a secure scenario or
+  variant, or student work is DETECTED and refused, as is a scoring fact, a logistics leak,
+  internal language, or a private path - detection of declared cases, never proof of
+  non-derivation. It also derives the appendix chooser from the cards, so the routing summary
+  cannot drift from what it routes to. Its --self-test validates the clean reserve fixture, refuses
+  every problems.*.bad.yml fixture for its declared defect, exercises focused in-memory mutations
+  (duplicate identity, order gap, each missing required field, drifted origin, assessment-derived
+  cue, key/secure/student-work references, scoring facts, an unknown meeting scope, a two-scope
+  meeting problem, coverage below the floor, failing and out-of-grammar arithmetic, clock-time and
+  raw-date logistics, internal language), and PROVES THE PROFILE FLOOR IS MATERIAL by raising it
+  and requiring the verdict to change. BLOCKING wherever a reserve is carried, never for release.
+limitations: >
+  Structure, coverage, arithmetic-consistency evidence, and the DECLARED separation cases only.
+  It does NOT prove semantic non-derivation from assessment material: no assessment source is an
+  admitted runtime input, the origin literal is a MODEL-AUTHORED declaration rather than
+  independent provenance, and the screens are a finite lexicon that reduces risk and detects what
+  it enumerates. It NEVER claims that a problem is pedagogically viable, that its reasoning is
+  sound, or that it suits any room; human review before use is required, not optional, and every
+  judgment about use stays with the human.

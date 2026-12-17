@@ -1,0 +1,34 @@
+id: check:ap_assessment_validity
+kind: check
+version: 0.1.0
+title: AP assessment validity (delivery / prompt sufficiency / stimulus / rendered-review)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/assessment_production/ap_assessment_validity.yml
+executable: scripts/check_ap_assessment_validity.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/shared/ap_assessment_validity.yml + scripts/check_ap_assessment_validity.py
+  disposition: port_with_rewrite
+summary: >
+  Read-only reconciliation of four families from AUTHOR DECLARATIONS + cross-surface consistency — (1)
+  delivery/workload, (2) per-item prompt sufficiency, (3) per-figure stimulus semantics, (4) rendered-semantic-
+  review PRESENCE/coverage. It reads no prose, opens no image, recomputes no mathematics, and never infers the
+  rendered review from compilation or pagination. Validity-mode governance fails closed.
+severity_model:
+  mode_signal: assessment_validity.mode   # required (default) | optional | intentionally_absent ; absent block = legacy SKIP
+  block:                                  # ERROR
+    - mode governance (CONFIG, ERROR in every non-legacy mode): unknown mode; optional without a substantive rationale; intentionally_absent without a substantive rationale
+    - required: delivery contradictions (oral+written; in_class_written+latex without software; computer_based+handwritten); prompt insufficiency (transformed_relation without operator; roc/strip/order/inversion without operator or params; parity on a one-sided domain without extension; recognition_only+transformed_relation without operator); stimulus inconsistency (reveals_prohibited shown; entity-count mismatch; derive-value shown; annotation absent; geometry incompatible; unknown stimulus_role); rendered_review missing/partial
+    - CONFIG findings (family mode/rendered_review, and "must be a mapping/list", "not one of", "no resolvable delivery", "no item_sufficiency") stay ERROR even in optional
+  warn:
+    - timing overload (always WARN); in optional, the downgraded SUBSTANTIVE (content) delivery/prompt/stimulus findings
+  skip:
+    - legacy (no assessment_validity block) — labelled NOT-validated, never a pass; intentionally_absent with a substantive rationale
+  never_automated:
+    - whether a declaration is apt; the rendered-review ANSWERS; validity of the content, difficulty, correctness, accessibility, release
+limitations: >
+  Reconciles AUTHOR DECLARATIONS for internal + cross-surface consistency and verifies the rendered-review lens
+  for PRESENCE/coverage only. It authorizes no production and certifies nothing about the content's validity,
+  difficulty, correctness, accessibility, or release, and never removes or weakens accessibility text.

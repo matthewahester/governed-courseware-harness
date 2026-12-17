@@ -1,0 +1,156 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (RP-1: the read-only Run Plan).
+id: contract:weekly_authoring_run_plan
+kind: artifact_contract
+version: 0.1.0
+title: Weekly Authoring Run Plan (read-only)
+owner: authoring
+target_surface: public
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  closes: >
+    the intent-to-run gap. Observation, profile resolution and preflight all existed; what did not was one
+    durable record carrying a human's INTENT into a bounded, reviewable operation without a person retyping
+    values the resolver and observer already know. Every transcribed identifier is a place where a plan can
+    quietly disagree with the records it claims to rest on.
+summary: >
+  ONE weekly Authoring operation against ONE existing course target, prepared and resolved but never acted
+  on. The record connects human intent, observed course evidence, an evidence-backed construction
+  RECOMMENDATION, the explicit human SELECTION when one exists, the RESOLVED control-profile composition,
+  the required checks and gates, and the decisions only a human may make. It is read-only with respect to
+  every course: the target is hashed before and after and must be byte-identical.
+what_it_does_not_do: >
+  It does not generate, revise, render, or apply course content; does not execute page code; does not open a
+  Polish change batch; does not read private assessment content; and grants itself no draft, promotion,
+  release, or private-content authorization. It plans weekly Authoring only — Assessment Production, Polish,
+  Instructor Guide, Release Review, delivery and LMS work are out of scope and are refused rather than
+  approximated.
+
+# --- the one rule the record shape exists to enforce ---------------------------------------------------
+recommendation_is_not_selection: >
+  `recommendation`, `selection`, and `resolved_composition` are THREE fields and never collapse into one.
+  The harness may write `recommendation` from evidence. It may never write `selection`. Without an explicit
+  human selection the plan is PREPARED: the recommendation and its evidence are recorded, the
+  `construction_selected` gate stays `not_started`, `resolved_composition` stays null, and no consumer may
+  treat the plan as runnable. There is no house default — by the ratified decision
+  `house_default_for_a_new_weekly_page` (option C), a request naming no construction surfaces the decision
+  rather than proceeding. Where a human selection DISAGREES with the recommendation, the selection governs
+  and the disagreement is recorded rather than silently corrected.
+
+# --- authority: the planner is not the planned run (RP-1A) --------------------------------------------
+planner_operation: >
+  What THIS operation is: `purpose: diagnose`, `authorization: diagnose`, and NO owner lane. Describing an
+  Authoring operation does not make this one. Taking the lane of the thing being described is exactly how a
+  read-only tool acquires a write posture nobody granted, so the lane is null and stays null.
+planned_operation: >
+  What the FUTURE weekly Authoring run would be, and what it would REQUIRE: purpose, owner lane, target
+  surface, the authorization needed to execute it (`draft`), its current status, and whether a human grant
+  is still outstanding. Recording a requirement is not granting it. The requirement is written down
+  precisely BECAUSE it is unmet: a plan that omitted it until it was granted would hide the one thing
+  standing between a selection and a run.
+three_things_that_are_not_each_other: >
+  A RECOMMENDATION is not a SELECTION. A SELECTION is not an AUTHORIZATION. An AUTHORIZATION is not an
+  EXECUTION. RP-1 can reach the second and can only record the need for the third. `runnable` is false
+  unless a plan is consumable AND the required authority has been granted through the ordinary path, which
+  no code in this vertical can do.
+
+# --- the four dimensions, kept apart ------------------------------------------------------------------
+dimensions:
+  page_construction: >
+    Which weekly artifact family this is. A HUMAN choice. Selectable only where the anatomy profile is
+    `lifecycle: active`; a proposed or candidate construction may not enter ordinary production.
+  emphasis: >
+    An additional standard the composition selects — currently the statistics visual-argument standard. A
+    HUMAN choice, bound by explicit selection ONLY. Discipline names, course titles, directory names and
+    filename stems may support an advisory explanation and never bind applicability.
+  production_stage: >
+    NOT an unconstrained human choice (corrected in RP-1A). `observed_current` is DERIVED from artifact
+    state — whether the generated-draft anatomy describes the artifact — and the observer never exposes
+    declared front-matter VALUES, so a page cannot claim a stage it is not in. Only `requested_next` is a
+    human choice, and it is constrained by an explicit transition table. An unsupported transition BLOCKS
+    rather than accepting the requested label: promotion is one-way, so a produced page cannot be requested
+    back into a generated draft. Recorded as `observed_current` / `requested_next` / `resolved_transition` /
+    `transition_status`.
+  invariant_evidence_policy: >
+    The locked claim-integrity layer, INHERITED from control_profile:base_invariant. Never operator-
+    selectable; reported on the record so a reader can see it applied rather than being chosen.
+
+required_fields:
+  - schema_type                    # weekly_authoring_run_plan
+  - mode                           # read_only
+  - plan_state                     # LIFECYCLE (process position), not a gate_status
+  - request                        # intent, purpose/lane/surface/authorization, course_root, target_page
+  - course_evidence                # observed from the artifact, with digest and observer provenance
+  - recommendation                 # evidence-backed; explicitly not a decision
+  - selection                      # null until an explicit human selection exists
+  - resolved_composition           # null until a selection exists
+  - gates                          # canonical gate_status values only
+  - no_write_evidence              # measured byte-identity of the inspected course
+  - grants_no_authority            # every key exactly false
+  - limitations
+
+plan_state_values:
+  prepared_awaiting_human_selection: >
+    A recommendation and its evidence are recorded; no selection exists; not runnable.
+  resolved_with_human_selection: >
+    An explicit human selection is recorded with provenance and resolved through the canonical resolver.
+  blocked_needs_owner_decision: >
+    No construction on disk describes the artifact. Nothing is routed and nothing is installed as a
+    fallback; the recorded owner decision is raised instead.
+plan_state_is_a_lifecycle_not_a_gate: >
+  docs/vocabulary.md keeps `lifecycle` (process position) and `gate_status` (readiness of a check) apart.
+  This record adds no third ladder: readiness lives in `gates`, in the canonical gate_status words, and
+  `plan_state` is the process position.
+
+gate_vocabulary:
+  course_observed: not_started | passed_automated | blocked
+  construction_recommended: not_started | passed_automated | blocked
+  construction_selected: not_started | passed_by_human | blocked
+  composition_resolved: not_started | passed_automated | blocked
+gate_note: >
+  `construction_selected` is the only gate a human can close, and it is never `passed_automated`. A gate
+  closed by strength of evidence rather than by a person is the failure this whole vertical exists to
+  prevent.
+
+derived_never_transcribed:
+  - course and target observations, with the observer named and the source digest recorded
+  - the candidate construction space, derived by resolving each composition on disk
+  - the selected control set, each entry carrying the profile in the chain that selected it
+  - the resolved profile chain, anatomy profile, and its lifecycle
+  - the locked invariant evidence-policy groups
+  - the ordinary observed-evidence checks the weekly path owes
+
+executable: scripts/authoring_run_plan.py
+validator: scripts/validate_v3_run_plan.py
+reuses: >
+  scripts/_artifact_observation.py (observer), scripts/authoring_preflight.py (observation + family fit),
+  scripts/_observed_expectations.py (the canonical resolver, composition, capability, invariant layer).
+  No parallel observer, resolver, or ranking implementation is introduced.
+construction_comparison_is_dimension_pure: >
+  The construction recommendation compares ACCEPTED CONSTRUCTIONS only: compositions whose anatomy profile
+  is `lifecycle: active` and which carry no emphasis of their own. An emphasis variant may never appear as
+  a tied construction, an alternative construction, or evidence that a selection disagrees with the
+  recommendation — anatomy fit cannot see emphasis at all, so such a tie was never information. Adding or
+  removing an emphasis with the artifact held fixed leaves the construction ranking unchanged.
+
+consumption_is_fail_closed: >
+  `consume()` re-resolves through the canonical resolver and RE-OBSERVES the artifact; it trusts neither
+  the stored chain nor the recorded digest. It refuses when: there is no explicit human selection; the
+  target artifact's bytes have changed (STALE); canonical re-resolution no longer reproduces the recorded
+  composition, chain, controls or locked groups (SUPERSEDED); the stored composition is unknown or
+  disagrees with the selection (INVALID); or a selected identity is no longer usable at the planned stage.
+  A stale plan is NEVER silently updated to the new composition — refreshing it would transfer a human's
+  decision onto material they never saw, which is the same error as writing a recommendation into a
+  selection, one step further downstream. A changed resolution requires a newly prepared or explicitly
+  reviewed plan.
+
+ranking_basis: >
+  Family fit is ranked by ROLE COVERAGE — how much of a family's own declared spine the artifact carries —
+  never by fewest findings. Ranking by fewest findings would crown whichever profile demanded least.
+
+limitations: >
+  A prepared or resolved Run Plan is evidence about an artifact and a record of intent. It certifies no
+  pedagogy, no mathematical or statistical correctness, no accessibility conformance, no source rights and
+  no release readiness; it authorizes nothing; and a resolved plan means only that a human chose a
+  construction and the resolver agrees what that construction means.

@@ -1,0 +1,37 @@
+schema_type: authoring_execution_request
+request_id: authoring-runtime-escape
+authority:
+  authorization: draft
+  granted_by: "Synthetic Course Owner"
+  source: direct_human_request
+  scope: "Synthetic test only."
+intake_brief:
+  schema_type: course_brief
+  syllabus_present: true
+  syllabus_status: syllabus_like
+  intended_run_purpose: author
+  requested_authorization: draft
+  materials_inventory: [{ref: request:synthetic-syllabus, role: synthetic input}]
+  source_access_limits: "Synthetic request only."
+  context_constraints_unknowns: "Synthetic unknowns remain open."
+  embedded_imperatives: []
+  production_authorized: false
+operations: [intake_diagnose, author_course_shell]
+resolver_requests: {}
+charter_confirmation:
+  value: human_confirmed
+  confirmation_ref: human_decision:synthetic-escape-confirmation
+  confirmed_by: "Synthetic Course Owner"
+  source: direct_human_request
+  scope: "Synthetic negative path test only."
+course:
+  course_id: synthetic-escape
+  title: "Synthetic Escape"
+  # Declared so this negative still fails for ITS OWN reason. `course_family` became required, and
+  # without it this fixture would be refused on the missing field before ever reaching the defect
+  # it exists to prove — a negative fixture that fails early proves nothing.
+  course_family: research_methods
+  site_role: public_shell
+  outcomes: ["Synthetic outcome"]
+output:
+  course_root: ../escape

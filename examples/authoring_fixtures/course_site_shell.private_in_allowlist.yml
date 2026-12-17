@@ -1,0 +1,17 @@
+# SYNTHETIC BAD shell — a PRIVATE sibling on the public render allow-list. MUST be rejected (stop-and-flag leak).
+schema_type: course_site_shell
+fixture_kind: bad
+bad_for: [course_shell_structure, public_boundary_scan]
+course: "EXMP 202"
+quarto_project_config:
+  project_type: website
+  navbar: {sections: [Home, Notes]}
+  sidebar: {style: floating, sections: [Notes]}
+  theme: cosmo
+house_style_stylesheet: styles.css
+landing_page: index.qmd
+section_directories: [notes]
+content_spine_pages: [notes/index.qmd]
+navigation_structure: present
+render_allow_list: [index.qmd, notes, assessment_production/keys]   # BAD: private sibling on the render allow-list
+site_role_declared: public_shell

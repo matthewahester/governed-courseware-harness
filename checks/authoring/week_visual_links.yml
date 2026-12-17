@@ -1,0 +1,25 @@
+id: check:week_visual_links
+kind: check
+version: 0.1.0
+title: Week / visual / page reconciliation (advisory, warn-only)
+check_type: reconciliation
+automated_or_reviewer: automated
+blocking: false
+severity: warning
+descriptive_only: false
+canonical_path: checks/authoring/week_visual_links.yml
+executable: scripts/check_week_visual_links.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/authoring/week_visual_links.yml + page_visual_evidence.yml (consolidated, warn-only)
+  disposition: port_with_rewrite
+summary: >
+  Read-only WARN-ONLY reconciliation of the visual chain (week plan <-> visual plan <-> public page). Over a
+  real artifact it EXITS 0 even on drift — a visual reconciliation / quality concern is advisory by doctrine
+  and NEVER a release gate. It surfaces as WARNINGS: a page visual id not present in the visual plan (drift);
+  a planned visual absent from the page; and a page visual whose only evidence is non-executed source code
+  (source_without_output — shown-but-not-run code is a lab/teaching activity, not rendered visual evidence,
+  and never satisfies a required/recommended visual decision). Its --self-test asserts the DETECTOR works
+  (clean -> 0 findings; a drift/source-only fixture -> >=1 finding) but the check never gates.
+limitations: >
+  Advisory reconciliation only — it reads records/source text, renders nothing, and certifies nothing. It
+  MUST NOT become a release gate; the rendered-artifact + assistive-technology review is separate human work.

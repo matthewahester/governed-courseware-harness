@@ -1,0 +1,19 @@
+# SYNTHETIC bad fixture — INERT. A card marked produced (card_c) is missing from the package inventory.
+# Expected: BLOCK (a produced item must be present in the inventory).
+schema_type: ap_package
+bad_for: [ap_package_structure]
+expect_error_contains: "missing from the inventory"
+public_outline_owner: authoring
+production_plan:
+  planned: [card_a, card_c]
+cards:
+  - {card_id: card_a, status: produced, bank_reference: {path: item_bank/synthetic/q1, role: seed, status: referenced}}
+  - {card_id: card_c, status: produced, bank_reference: {path: item_bank/synthetic/q3, role: seed, status: referenced}}
+manifest:
+  planned: [card_a, card_c]
+  produced: [card_a]
+  held: []
+  deferred: [{card_ref: card_c, reason: "held pending a later run"}]
+review_checklist:
+  covers_produced: [card_a]
+  review_prompts: ["Is each draft a real, answerable assignment?"]

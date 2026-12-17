@@ -1,0 +1,91 @@
+# v3 record — Assessment Production artifact contract. NON-EXECUTABLE (the named private-content access grant).
+# Content-access permission is DISTINCT from write authorization — read is not inferred from write.
+id: contract:private_content_access_grant
+kind: artifact_contract
+version: 0.2.0
+title: Private-Content Access Grant
+# 0.2.0 (CURR-ASSESSMENT-DRAFT-EXISTING-SOURCE-ORIGIN-V01-002): ADDITIVE. The 0.1.0 inline form the
+# AP-core executor consumes is unchanged in every field and every decision; the successor adds an
+# OPTIONAL dated, sourced, recorded, revocable form for a grant supplied as a STANDALONE FILE, and a
+# strict file-record validation entry point beside the untouched inline one. Nothing here mints,
+# infers, defaults, transcribes, or expires a grant.
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/runbooks/assessment/assessment_production_private.yml (explicit AP-private authorization) + curriculum-agent-v3 boundary-model read-not-write
+  disposition: port_with_rewrite
+summary: >
+  A human-granted record that names the private MATERIAL (by path / role / status) an Assessment-Production run
+  may READ, and the PURPOSE it may read it for — independently of any write authorization. It composes with the
+  three-surface boundary model (docs/boundary-model.md): private-content READ permission is a separate,
+  explicit grant and is NEVER inferred from a general write authorization (produce_private is a WRITE
+  authorization, not a read permission). AP content must stay within the named material.
+required_fields:
+  - grant_id                               # synthetic id
+  - named_material                         # [{path, role, status}] — the material this grant permits reading, BY REFERENCE
+  - purpose                                # a substantive statement of WHAT this read is for (not a generic placeholder)
+  - read_permission                        # must be 'granted' (read is affirmatively granted here, never inferred from write)
+  - scope                                  # course / unit / assessment scope the grant covers
+  - granted_by                             # the human who granted it (never self-granted; never state-supplied)
+  - boundary_statement                     # private; off the render allow-list
+bounded_private_drafts_core_fields:
+  - private_root_identity                  # named scope label required when this grant is used for a bounded private-root read
+  - private_root_fingerprint               # SHA-256 of the canonical CLI --private-root path, preventing same-relative-path root substitution
+successor_v0_2_0_optional_fields:          # ADDITIVE (2026-09-02). Optional in the contract; when ANY is present the dated form is in force.
+  - granted_on                             # strict YYYY-MM-DD; the day the human gave the permission. Never in the future: a grant is prospective from that day.
+  - decision_source                        # closed to exactly explicit_decision_in_session — the one explicit owner-decision source this repository records
+  - recorded_by                            # the interface or person that WROTE the file; REQUIRED with the dated form, non-blank after trimming, and NEVER equal to granted_by (compared after trimming and case-folding)
+  - revoked                                # boolean; absent means not revoked
+  - revocation                             # present ONLY when revoked is true, and then REQUIRED as a complete mapping: exactly {revoked_by, revoked_on, reason}; revoked_by passes the human screen, revoked_on is strict YYYY-MM-DD not before granted_on, reason is substantive. Any revocation key (null included) without revoked true refuses; revoked true with a null, non-mapping, incomplete, or unknown-field block refuses.
+standalone_file_form: >
+  A grant supplied as a standalone FILE (rather than inline in an AP execution request) declares
+  `schema_type: private_content_access_grant`, carries the nine 0.1.0 fields, and may carry the dated
+  successor fields. It is validated through the strict entry point
+  `check_ap_access_grant.validate_grant_record` — closed grammar, every textual scalar an ACTUAL STRING
+  (a list, mapping, number, boolean, or YAML-typed date in grant_id, the root identity or fingerprint,
+  purpose, scope, read_permission, granted_by, boundary_statement, granted_on, decision_source,
+  recorded_by, or a revocation member is refused by type, never converted — so a date is written quoted),
+  the repository's UNION human-authorship gate on granted_by and revocation attribution, strict dates, the
+  read-is-not-write decision through the shared boundary core, and every intended read path inside
+  named_material. The AP-core executor's inline
+  acceptance (_assessment_runtime._read_grant, closed to the nine fields, no schema_type) is untouched: an
+  inline grant that adds successor fields is refused there exactly as before.
+lifecycle_stated_exactly: >
+  A dated grant is PROSPECTIVE (it gates reads that happen after the human gave it), VALIDATED AT EVERY
+  USE (a consumer re-reads and re-validates the file before every governed operation that depends on
+  it), and REVOCABLE by a human through the revocation block (granting and revoking stay human-reserved).
+  REVOCABLE, STATED EXACTLY: a changed grant has different bytes, and a plan binds the grant by SHA-256
+  and is immutable — so for a plan already bound, adding a revocation surfaces first as GRANT DRIFT at
+  every governed seam, while a NEWLY bound grant that carries revoked true refuses as revoked. In
+  neither case does an existing immutable plan silently accept edited grant bytes; honoring an amended
+  grant takes a revised plan and a fresh approval. It is NOT single-use — this is a READ grant with no
+  exercise ledger, unlike the single-use WRITE grants of Authoring — and it does NOT expire: no expiry
+  engine, no counter, and no automatic lapse exist, and none is implied. A consumer that needs to stop
+  honoring a grant asks the human to revoke it.
+never_minted: >
+  No function, CLI verb, template writer, default, inference, or state-derived path in this repository
+  creates, completes, or transcribes a grant. A grant is a file a human supplied. A plan may REFERENCE a
+  grant and bind it by SHA-256; a plan may never contain its authority fields — a plan that carries
+  authorized_by, authorized_on, granted_by, read_permission, or its own purpose in place of a grant is
+  refused by name, because a plan attesting to its own private-content authority is exactly the
+  self-escalation OPERATING_RULES §5 forbids.
+access_rule: >
+  read != write. A run holding produce_private (a WRITE authorization) may NOT read private content without a
+  matching grant whose read_permission is granted, named_material covers the content, and (for the bounded
+  private-drafts executor) private_root_identity and private_root_fingerprint match the explicitly selected private root. AP content
+  referencing material OUTSIDE the named_material is refused. A grant naming the wrong material or carrying a
+  missing/generic purpose is refused. Neither state nor a write authorization may synthesize this grant.
+checked_by: check:ap_access_grant                  # validate() for the inline form; validate_grant_record() for the standalone 0.2.0 file form
+control_traces:
+  - control:boundary_public_private_lms
+  - control:source_authority_classification
+private_public_boundary: >
+  PRIVATE authorization substrate — off every public surface. It names material by reference; it copies no
+  content. It grants READ only; it authorizes no write, no production, and no release.
+gate_effect: >
+  It scopes private-content READ. A run without a matching grant fails closed (read is not inferred from
+  write); it certifies no correctness and authorizes no production.
+human_reserved: granting/revoking access; the AP-private production authorization; assessment security; release.
+limitations: >
+  EVIDENCE + AUTHORIZATION substrate, not production authority. It names what may be read and why; it produces
+  nothing and verifies nothing.

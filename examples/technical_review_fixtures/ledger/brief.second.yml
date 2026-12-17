@@ -1,0 +1,89 @@
+# Synthetic brief (contract:technical_review_brief, grammar 0.3.0) of the made-up SECOND review of SYN 1010, for the
+# findings ledger's fixture (mission CURR-TECHNICAL-REVIEW-V03-001). It is brief.yml in every field but three: its
+# grammar; its earlier findings, which are carry-second.json, what the ledger's carry writes for F-001 and F-002 of
+# the made-up first review once their change is linked, so that the second review's recheck is taken (R1); and its
+# finding set S1, the set those two findings were found in (the earlier set as a digest list, which the first review's
+# kit compared with itself), so that the build checks them against it (R5). Every name, date and sentence below is
+# made up for the fixture; no text of a real course.
+schema_type: technical_review_brief
+grammar_version: "0.3.0"
+brief_id: trb-syn-1010-fixture-r1
+review:
+  review_id: SYN-1010-TECH-REVIEW-002
+  revision: 1
+subject: The second review of the made-up course SYN 1010, for the change that reworded unit 1.
+finding_letter: G
+surface: public
+requests:
+- request_id: C1
+  words: make the first unit's questions ask a little more of students
+  said_by: A. Instructor
+  said_on: 2026-01-05
+  standing: own_words
+- request_id: C2
+  words: "Correct the two earlier findings in unit 1."
+  said_by: A. Instructor
+  said_on: 2026-01-06
+  standing: accepted_recommendation
+  reading: The orchestrating session read this as covering the page and its figure.
+standing_rules:
+- rule_id: R1
+  words: no page names a weekday
+  said_by: A. Instructor
+  said_on: 2026-01-02
+  effect: A page that names a weekday is not used as it stands.
+  breach: refused
+protected_content:
+- protection_id: P1
+  words: unit 3 stays as it is until the summer study ends
+  said_by: B. Researcher
+  said_on: 2026-01-03
+  unchanged_files:
+  - notes/unit-03.qmd
+  protected_ideas:
+  - the median resists one extreme value
+  - choosing between the mean and the median for a skewed list
+  not_protected:
+  - computing the mean of a short list
+  applies_to: text that the change added to units 1 and 2
+course_facts:
+- fact_id: K1
+  statement: SYN 1010 is a made-up first course in quantitative reasoning, with one unit page a week.
+  source: the fixture's own plan
+earlier_findings:
+  path: carry-second.json
+  sha256: 28d970900f4d1260f28aa7670544edd03415dddc01544389f3c17a10d5c1ba6a
+  carry:
+  - F-001
+  - F-002
+  strip_prefix: after/
+finding_sets:
+- set_id: S1
+  form: digest_list
+  record: ../lists/earlier.sha256
+  root: ../sets/earlier
+  sha256: e0c8d130797a1ec4ac23aa9225d3e47e89a731e2103d65b1ebd58a788279fc1d
+items:
+  units:
+  - unit-01
+  - unit-02
+  coding_scale:
+  - remember
+  - understand
+  - apply
+  - analyze
+  - evaluate
+  - create
+parts:
+- edits
+- corrections
+- requests
+- coding
+- level_and_order
+forms:
+  kinds_added:
+  - unclear wording
+withheld:
+- the writer's own description of each edit
+- the writer's recomputed numbers
+- the earlier review's levels

@@ -1,0 +1,10 @@
+# DECLARATIVE repair record (anchored substitutions; NO executable code). Consumed by the external-operation
+# adapter to reproduce a PREVIEW. Fail-closed if an anchor is absent or its occurrence count does not match.
+schema_type: polish_declarative_repair
+target_file: page.qmd
+selected_fixes:
+  - EXT-F1
+transforms:
+  - anchor: "W(alpha, beta)"
+    replacement: "W(beta, alpha)"
+    occurrences: 1

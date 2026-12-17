@@ -1,0 +1,35 @@
+# v3 record — Authoring-intake artifact contract. NON-EXECUTABLE specification (governing narrative).
+id: contract:course_charter
+kind: artifact_contract
+version: 0.1.0
+title: Course Charter
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/contracts/intake/course_charter.yml
+  disposition: port_with_rewrite
+summary: >
+  The confirmed-or-provisional governing NARRATIVE of a course — intent, audience, constraints, and first
+  slice. It GOVERNS ON CONFLICT: a derived model or route tag that disagrees with the charter is recompiled;
+  the charter stands. It records the authorization a human granted and can never raise it. Large-scale
+  production is BLOCKED until a human CONFIRMS the charter.
+required_fields:
+  - course_intent                       # what the course is for; the design rationale
+  - audience                            # level + prerequisites + math maturity, as known
+  - constraints                         # institutional / delivery / tooling / time
+  - assessment_architecture_status      # outline present? aligned? (shape only)
+  - production_strategy_summary         # a pointer to contract:production_strategy
+  - unresolved_decisions                # open questions triaged blocker | non-blocker | deferrable
+  - human_confirmed_authority_status    # provisional | human_confirmed (who confirmed; when)
+  - narrative_wins_rule                 # explicit: this narrative governs over any derived model/tag
+gate_effect: >
+  blocking_gate — large-scale content production is blocked until human_confirmed_authority_status is
+  human_confirmed. A provisional charter supports diagnosis only.
+checked_by: check:derived_model_charter_consistency
+private_public_boundary: >
+  PRIVATE governing record — off the render allow-list, never under _site/. It carries no graded content
+  and no student data; it records authorization and can never self-escalate it.
+human_reserved: charter confirmation (authorizes large-scale production); sealing; production/release authority + IP; the boundary call.
+limitations: >
+  The governing narrative, not a checker output; it certifies nothing automatically and its confirmation is
+  human-reserved. Unknowns stay unknown — the charter is not completed by invention.

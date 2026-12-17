@@ -1,0 +1,118 @@
+# v3 record — active runbook (the Authoring public course-shell procedure).
+id: runbook:authoring:author_course_shell
+kind: runbook
+version: 0.1.0
+title: Author or review a public course shell
+owner: authoring
+runnable: true
+lifecycle: active
+execution_classification: autonomous_executor
+executor_script: scripts/authoring_cli.py
+run_attributes:
+  purpose: author
+  lane: authoring
+  authorization: draft            # public render only under a separate promote_public; this run promotes nothing
+  target_surface: public          # the shell is a public candidate, drafted private; render/promotion is gated
+provenance:
+  v2_source: curriculum-agent-v2/runbooks/authoring/author_course_shell.yml
+  disposition: port_with_rewrite
+summary: >
+  Build OR review the PUBLIC course shell (structure + navigation + public syllabus stub) from the intake
+  outputs. STRUCTURE/LAYOUT ONLY — not lesson production. A public candidate; it promotes nothing and produces
+  no lesson/assignment/lab/assessment content. The bounded executor accepts an explicit request below a new
+  target-root-relative course root, writes a local draft candidate, and respects the public/private render
+  boundary.
+entry_conditions:
+  - explicit human-confirmed charter evidence is supplied in the bounded Authoring request; the runtime does not infer or upgrade it
+  - the request names course/model/strategy inputs and one resolver selection for this runbook; prior intake records are evidence, not implicit runtime reads
+required_inputs:
+  - contract:course_charter
+  - contract:derived_course_model
+  - contract:production_strategy
+  - contract:source_authority_map
+  - contract:selected_control_set
+required_template_profiles:
+  # The request selects the canonical profile; this runbook binds only the required artifact-shape slot.
+  - template_kind: site_layout
+    surface: public
+governed_by:
+  - control:course_site_family_profile
+  - control:boundary_public_private_lms
+  - control:source_authority_classification
+  - policy:narrative_charter_wins
+produces:
+  - contract:course_site_shell
+  - contract:course_navigation
+  - contract:public_syllabus_stub
+  - contract:template_profile_application
+  - contract:selected_control_set
+  - contract:run_report
+observed_evidence_applicability:
+  applicable: false
+  determination: >
+    check:page_observed_anatomy and check:page_observed_visual_evidence are NOT declared by this runbook, and
+    that is a recorded determination rather than an omission. Both derive their applicability from the resolved
+    control-profile composition selecting a `course_family_page_anatomy` profile, which describes the
+    instructional anatomy of a weekly LESSON page. This operation produces neither: its artifacts are governed
+    by a site_layout profile, they carry no week plan, no visual plan, and no worked-example/practice/outcome spine, so
+    there is nothing for an instructional-anatomy or visual-evidence reconciliation to compare. The retained v2
+    obligation these checks discharge (`authoring_page_observed_evidence`) is likewise scoped to the week page
+    chain: v2's own page reconciler ran over week notes.
+  re_evaluate_if: >
+    this operation ever produces an artifact for which a course-family page-anatomy profile is selected, or
+    ever emits a declared visual or an executable-claims record.
+checks:
+  - check:course_shell_structure
+  - check:public_boundary_scan
+  - check:accessibility_static_lint
+  - check:template_profile_application
+  - check:run_resolution
+  - check:run_report_structure
+steps:
+  - id: author.shell.scaffold
+    description: scaffold the public Quarto shell (project type website, navbar, floating sidebar, theme/footer, section dirs) with a render allow-list that EXCLUDES every private sibling; declare site_role; structure only, no lessons/assessments.
+    produces: [contract:course_site_shell]
+    output_path: _quarto.yml
+    checks: [check:course_shell_structure, check:public_boundary_scan]
+    stop_conditions:
+      - missing _quarto.yml / project type website / navbar / floating sidebar / a content-spine page (structural)
+      - any private sibling on the render allow-list (boundary STOP)
+      - any lesson / assignment / lab / assessment content (that is week-authoring / Assessment Production)
+  - id: author.shell.navigation
+    description: configure the public navigation (navbar, floating sidebar aligned to the production strategy, per-page TOC); all labels public-safe; no private/LMS-only targets.
+    produces: [contract:course_navigation]
+    output_path: _quarto.yml
+    checks: [check:course_shell_structure, check:public_boundary_scan]
+    stop_conditions:
+      - a private / LMS-only nav target (assessment_production/, _state/, /lms/, *_key.*, bank/)
+      - a section that is not in the production strategy (orphan/dangling nav)
+  - id: author.shell.syllabus_stub
+    description: draft a public-safe syllabus SUMMARY (never claims sealed/release-authorized); no LMS-only mechanics; consistent with the charter (a contradiction recompiles the summary, narrative wins); live-text accessible.
+    produces: [contract:public_syllabus_stub]
+    output_path: syllabus.qmd
+    checks: [check:public_boundary_scan, check:accessibility_static_lint]
+    stop_conditions:
+      - any LMS-only / graded / secure detail on the public summary (boundary STOP)
+      - the summary claims to be sealed or release-authorized; exposing the sealed syllabus without explicit authorization
+  - id: resolve.controls
+    description: resolve the selected control set against the registries + canonical records (versions pin, traces exist), via the bounded resolver.
+    produces: [contract:selected_control_set]
+    output_path: _state/resolution/author_course_shell/selected_control_set.yml
+    checks: [check:run_resolution]
+  - id: report.run
+    description: write the honest run report (controls resolved, checks run, boundary + accessibility status as evidence, shell file set + site_role, human-reserved decisions prepared-not-finalized, deferred work).
+    produces: [contract:run_report]
+    output_path: _state/run_reports/author_course_shell.md
+    checks: [check:run_report_structure]
+stop_conditions:
+  - missing required shell structure or navigation (structural STOP)
+  - any private sibling on the render allow-list, or any private/LMS-only nav target (boundary STOP)
+  - the public syllabus summary claiming to be sealed or release-authorized
+  - any lesson / assignment / lab / assessment content (that is week-authoring / Assessment Production)
+human_reserved:
+  - course title/year + the section-menu; the ambiguous boundary call; the diagnostic-grade vs course-grade promotion call; public promotion; accessibility conformance; source legality; sealing; release
+forbidden_actions:
+  - producing any week content / assignment / lab / assessment (that is week-authoring / Assessment Production)
+  - generating any private item / key / rubric / scoring detail / secure package
+  - rendering to _site/ as part of this source-authoring operation, exporting, deploying, staging, or committing. The separate bounded authoring_cli render command is the only local-render exception: it accepts a generated draft candidate, writes only that candidate's _site/, requires disabled code execution, and never deploys or publishes.
+  - self-escalating the run's authorization; claiming passed_automated for any human-reserved gate

@@ -1,0 +1,85 @@
+schema_type: assessment_program_plan
+kernel_version: 0.1.0
+course:
+  title: Synthetic Foundations of Data Reasoning
+syllabus_declarations:
+  families:
+    - family_key: homework
+      syllabus_name: Homework
+      document_family: problem_set
+    - family_key: weekly_quizzes
+      syllabus_name: Weekly Quizzes
+      document_family: quiz_exam
+    - family_key: project
+      syllabus_name: Project
+      document_family: analytic_project_brief
+    - family_key: final_exam
+      syllabus_name: Final Exam
+      document_family: quiz_exam
+  calendar:
+    term_start: 2026-08-24
+    term_end: 2026-12-11
+    weeks:
+      - week: 1
+        start_date: 2026-08-24
+        label: Week 1
+      - week: 2
+        start_date: 2026-08-24
+        label: Week 2
+      - week: 3
+        start_date: 2026-08-24
+        label: Week 3
+artifacts:
+  - artifact_id: hw-01
+    family_key: homework
+    occurrence_id: hw-01-occ
+    title: "Homework 1: Describing data"
+    disposition: produce
+    occurrence:
+      week: 1
+      date: null
+      unresolved: false
+  - artifact_id: hw-02
+    family_key: homework
+    occurrence_id: hw-02-occ
+    title: "Homework 2: Sampling"
+    disposition: produce
+    occurrence:
+      week: 2
+      date: null
+      unresolved: false
+  - artifact_id: quiz-01
+    family_key: weekly_quizzes
+    occurrence_id: quiz-01-occ
+    title: Quiz 1
+    disposition: produce
+    occurrence:
+      week: 2
+      date: null
+      unresolved: false
+  - artifact_id: hostile-01
+    family_key: homework
+    occurrence_id: hostile-occ
+    title: Hostile entry
+    disposition: produce
+    occurrence:
+      week: null
+      date: null
+      unresolved: true
+  - artifact_id: project-01
+    family_key: project
+    occurrence_id: project-01-occ
+    title: Course project brief
+    disposition: hold
+    hold_reason: the syllabus declares checkpoints it does not specify
+    occurrence:
+      week: null
+      date: null
+      unresolved: true
+  - artifact_id: final-01
+    family_key: final_exam
+    occurrence_id: final-01-occ
+    title: Cumulative final
+    disposition: defer
+    defer_reason: deferred to a later program run
+note: "SYNTHETIC program plan for contract:courseware_product_view"

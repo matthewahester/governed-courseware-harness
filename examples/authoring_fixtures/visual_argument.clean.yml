@@ -1,0 +1,55 @@
+# SYNTHETIC clean fixture — INERT. A stats-family week planned as a visual ARGUMENT: 4 counted artifacts
+# (standard_note family floor), every required role carried by a counted artifact, every worked example
+# carrying its own visual move, and the code scaffold PAIRED with its expected-output visual. Expected 0/0.
+# SELECTION IS THE DISCRIMINATOR (rebound 2026-07-30; owner-ratified decision
+# `family_binding_by_discipline_name` = option B). This fixture's composition SELECTED
+# control:statistics_visual_argument_standard, which is why the standard binds here. `course_family`
+# below is metadata only and is NOT what activates it — the same fixture with any other course name
+# would still be bound, and a statistics-named course that did not select would not be.
+schema_type: visual_argument_plan
+bad_for: []
+warn_for: []
+visual_argument_standard_selection: selected
+course_family: statistical_inference
+visual_need_decision: required
+visual_argument_plan:
+  visual_intensity: high
+  intensity_rationale: "high is the stats-family default for a hypothesis-testing concept note"
+  page_profile: standard_note
+  minimum_visible_artifacts: 4
+  minimum_example_visuals: 2
+  required_visual_roles: [anchor, example_support, misconception]
+  code_scaffolds_count: paired_only
+  worked_examples:
+    - example_id: w06_worked_clinic_wait
+      visual_artifact_ids: [w06_null_density, w06_tail_shade]
+    - example_id: w06_worked_coin_transfer
+      visual_artifact_ids: [w06_alpha_boundary]
+visual_artifacts:
+  - id: w06_null_density
+    evidence_category: distribution_plot
+    visual_role: anchor
+    public_or_private: public
+    caption: "The null sampling distribution of the mean wait time under H0 (synthetic; seed 200)."
+  - id: w06_tail_shade
+    evidence_category: shaded_region_plot
+    visual_role: example_support
+    public_or_private: public
+    caption: "The same null curve with both tails beyond the observed statistic shaded — the p-value IS this area."
+  - id: w06_alpha_boundary
+    evidence_category: shaded_region_plot
+    visual_role: misconception
+    public_or_private: public
+    caption: "Rejection region at alpha 0.05 versus the observed statistic — close to the boundary is not 'probably true'."
+  - id: w06_ci_test_table
+    evidence_category: comparison_table
+    conceptual_contrast: "the CI/test duality — the same evidence read as an interval versus as a decision"
+    visual_role: comparison
+    public_or_private: public
+    caption: "Confidence-interval reading vs hypothesis-test reading of the same sample."
+  - id: w06_sim_scaffold
+    evidence_category: code_scaffold
+    paired_output_artifact_id: w06_tail_shade
+    visual_role: practice
+    public_or_private: public
+    caption: "Simulation scaffold reproducing the shaded-tail figure (teaching activity; the figure above is the evidence)."

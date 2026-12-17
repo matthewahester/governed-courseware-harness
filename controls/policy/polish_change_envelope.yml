@@ -1,0 +1,31 @@
+# v3 foundation record — policy control. NON-EXECUTABLE specification (shape + doctrine).
+id: policy:polish_change_envelope
+kind: policy_control
+version: 0.1.0
+title: Polish change envelope
+owner: polish
+default_control_level: strict_completeness
+decision_authority: reviewer
+provenance:
+  v2_source: controls/policy/refinement_safe_change_envelope.yml
+  disposition: port_with_rewrite
+summary: >
+  Bounds an AUTHORIZED Polish write. Unlike the v2 refinement envelope (which permitted no edits in the
+  pilot), the v3 envelope governs a real, owner-scoped change batch. Every automatic change must satisfy
+  all five conditions or it is queued/deferred rather than applied.
+conditions:
+  - id: bounded
+    rule: one issue or one artifact or one tool family or one accepted batch; never an autonomous fix-everything sweep
+  - id: owner_scoped
+    rule: exactly one owner_lane, one target_surface, one authorization, one baseline manifest; files_written stay within target_surface
+  - id: authorized
+    rule: the specific authorization is present; a private-content edit additionally requires a named private-content grant
+  - id: previewed_and_hash_gated
+    rule: a preview exists and every target-file current hash matches its recorded preimage SHA-256 before apply; a mismatch means stale
+  - id: reversible_recorded
+    rule: rollback is a bounded inverse patch or corrective batch, never a repository-wide reset; post and preimage hashes recorded
+forbidden:
+  - certifying any human-reserved decision (correctness, accessibility conformance, source legality, security, boundary, release, LMS publication)
+  - writing outside the batch target surface, or placing any private content on a public surface
+limitations: >
+  Evidence, not certification. A clean recheck prepares a human decision; it never certifies one.

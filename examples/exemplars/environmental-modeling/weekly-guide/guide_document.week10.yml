@@ -1,0 +1,705 @@
+# SYNTHETIC Weekly Teaching Guide document for the synthetic exemplar SYN-ENVS-2200 (Quantitative Environmental
+# Modeling), Spring 2027, Week 10 "Tracing causal pathways from watershed runoff to algal blooms", written by Claude
+# Code (Opus 5.5) on 2026-12-12 for mission CURR-HARNESS-V1-EXEMPLARS-3-4-001, under the Weekly Teaching Guide 0.2.0
+# (calm_v2) content profile. ONE GUIDE FOR THE WHOLE WEEK, organized by the two learning objectives the Unit 3 course
+# page states for this part of the unit. It carries no graded work and no assessment key: its practice is ungraded
+# teaching examples and reserve problems written for this guide. Every watershed, lake and number is invented;
+# nothing here describes a real course, person, place or study. plan_ref, plan_digest and the plan-mirroring fields
+# (offering, meeting scopes, dropped meetings) are bound from the resolved plan; they are never printed.
+schema_type: weekly_instructor_guide_document
+guide_id: wig-syn-envs-2200-s2027-week10
+plan_ref: plan.week10.request.resolved.e6a390d711c7.yml
+plan_digest: e6a390d711c7ab86f23cf0a19d3c3e5aba540119273f1fbe00e99d283c3e509d
+course:
+  label: SYN-ENVS-2200
+  title: Quantitative Environmental Modeling
+  term: Spring 2027
+  offering: "01"
+week:
+  number: 10
+  theme: Tracing causal pathways from watershed runoff to algal blooms
+meeting_scopes:
+  - {scope_id: meeting-a, label: Meeting A, order_index: 1}
+  - {scope_id: meeting-b, label: Meeting B, order_index: 2}
+dropped_meetings: []
+objective_scopes:
+  - {scope_id: o1, order_index: 1, objective_claim: lg-1, stopping_points: [e1]}
+  - {scope_id: o2, order_index: 2, objective_claim: lg-2, stopping_points: [lecture]}
+open_questions: []
+roles:
+  # ======================== the week overview ========================
+  - role_id: week_arc
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: arc-goal
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/unit-03-causal-pathways.qmd
+        text: >-
+          This week students learn to estimate a watershed's yearly nitrogen load from its land cover, and to
+          trace the causal pathway from storm runoff to low bottom-water oxygen while watching for a common
+          cause that could imitate it.
+      - claim_id: arc-build
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          It builds on the first two units. The load students estimate here is the inflow of the lake box from
+          Unit 1, and the algae that load feeds grow and level off as the logistic model of Unit 2 describes.
+      - claim_id: arc-shape
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          The two objectives build in order. The first turns a land-cover map into a nitrogen load with export
+          coefficients. The second follows that nitrogen through algae to low oxygen, and asks how much of a
+          lake's oxygen problem the algae explain once warm, calm weather is set aside. Cedar Run and Cedar Pond
+          carry both objectives.
+  - role_id: week_learning_goals
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: lg-1
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/unit-03-causal-pathways.qmd
+        text: Estimate a watershed's yearly nitrogen load from land-cover areas and export coefficients.
+      - claim_id: lg-2
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/unit-03-causal-pathways.qmd
+        text: Trace a causal pathway from storm runoff to low bottom-water oxygen and name a confounder that could imitate it.
+  - role_id: shared_example
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: sx-cedar
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          Cedar Run, an invented stream, drains 2,000 hectares into Cedar Pond: 600 hectares of forest, 500 of
+          pasture, 200 of urban land and 700 of row crops. Cedar Pond is shallow and sheltered, and in its warm
+          summers the water turns green and the bottom water runs low on oxygen. The numbers are made up for the
+          board and describe no real stream or pond.
+  - role_id: week_materials
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: wm-figures
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/unit-03-causal-pathways.qmd
+        text: The course page draws three figures for this week - the causal pathway from rain to low oxygen, the export coefficients by land cover, and twenty lake-summers of algae and oxygen.
+      - claim_id: wm-sheet
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Print the export-coefficient table and the six Cedar Pond summers, and keep a wide stretch of board free for the causal diagram.
+  - role_id: accessibility_preparation
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: acc-read
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Read each table's headings and units aloud, and describe each arrow of the causal diagram in words as you draw it, naming where it starts, where it ends and its label.
+  - role_id: homework_questions
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: hw-week
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          Take questions on the logistic model. If nobody asks, the idea most worth revisiting is the carrying
+          capacity: in a real lake the nutrient supply sets it, and this week's nitrogen load is that supply.
+  - role_id: provenance_and_limits
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: pl-footer
+        register: derived
+        presentation: body
+        source_ref: profile
+        text: An instructor review copy of private planning material for this course offering. Drafted suggestions and worked numbers are unreviewed and no review event occurs before this document reaches you, so check them before teaching. Pedagogy, pacing, examples, accessibility provisions, and any use with anyone remain the instructor's decisions.
+  # ======================== Objective 1: estimate a watershed's nitrogen load ========================
+  - role_id: objective_takeaways
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: tk-1-sum
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: A watershed's yearly load is the sum, over its land covers, of each area times its export coefficient.
+      - claim_id: tk-1-weight
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Weight by area. A modest area of row crops can send more nitrogen than a much larger forest.
+      - claim_id: tk-1-limits
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Export coefficients give a first estimate for comparing options, not a measurement of any one year.
+  - role_id: objective_warm_up
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: wu-1-q
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        topic: Which half sends more nitrogen?
+        text: "Put this question on the board as the class settles:"
+        board: >-
+          A watershed is half forest and half cornfield. Which half sends more nitrogen to the lake each year,
+          and roughly how many times more? What would you need to know to say?
+      - claim_id: wu-1-listen
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          Take two or three answers and listen for land cover. If no one asks how much each kind of land loses
+          per hectare, say that is exactly what an export coefficient gives, and that cropland loses close to
+          nine times as much as forest.
+  - role_id: objective_lecture
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: lc-1-page
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/unit-03-causal-pathways.qmd
+        text: A watershed's yearly nitrogen load is estimated as the sum, over its land-cover types, of each area times that cover's export coefficient.
+      - claim_id: lc-1-coef
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: What an export coefficient is
+        text: >-
+          An export coefficient is the average nitrogen one hectare of a land cover sends to streams each year,
+          in kilograms per hectare per year. Forest loses little. Row crops, fertilized and bare for part of the
+          year, lose the most. The table gives the course page's four values.
+      - claim_id: lc-1-sum
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: Weighting by area
+        text: >-
+          Write the sum on the board and say the units aloud: hectares times kilograms per hectare per year
+          gives kilograms per year. Stress the weighting, because a cover's share of the load can be far larger
+          than its share of the land.
+        board: |-
+          load = sum of (area × export coefficient)
+          kg per year = hectares × kg per hectare per year
+      - claim_id: lc-1-limits
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: What the estimate leaves out
+        text: >-
+          The coefficients are averages over many watersheds and many years. A wet year can send two or three
+          times the average, and soils, slopes and buffer strips change the real numbers. Use the estimate to
+          compare options, then check it against stream samples.
+  - role_id: objective_worked_examples
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: we-1
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Work both examples at the board, writing every number and its unit as you say it.
+  - role_id: objective_confusions
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: cf-1-average
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: Just average the four coefficients and multiply by the whole area.
+        text: Ask which cover has the most land. Each coefficient counts in proportion to its area, and a plain average gives a small cover as much weight as a large one.
+      - claim_id: cf-1-biggest
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: The biggest area sends the most nitrogen.
+        text: Not if it is forest. In Cedar Run the forest is 30 percent of the land but sends only about 6 percent of the nitrogen.
+      - claim_id: cf-1-year
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: The estimate tells us this year's load.
+        text: It is a long-run average. A wet spring can send far more than the estimate, and a dry one far less.
+  - role_id: objective_quick_check
+    scope: o1
+    status: satisfied
+    claims: []
+  - role_id: objective_notes_space
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: nt-1
+        register: derived
+        presentation: record_only
+        source_ref: profile
+        text: The rendered writable lines are unnamed blank space belonging to whoever holds the paper; nothing else is asserted.
+  # ======================== Objective 2: trace the pathway and name a confounder ========================
+  - role_id: objective_takeaways
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: tk-2-path
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Each arrow in a causal diagram is one causal claim, and a path runs through mediators from cause to effect.
+      - claim_id: tk-2-common
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: A common cause of two variables can make them move together even if neither affects the other.
+      - claim_id: tk-2-fair
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: To judge one arrow, compare like with like by holding the common cause roughly fixed.
+  - role_id: objective_warm_up
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: wu-2-q
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        topic: Green water, dead fish
+        text: "Put this question on the board as the class settles:"
+        board: >-
+          A lake's greenest summers are also its summers with the least oxygen near the bottom. Do the algae
+          cause the low oxygen? What else could make both happen?
+      - claim_id: wu-2-listen
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          Take two answers and listen for the weather. If no one mentions heat, ask what warm, still days do to a
+          lake; that question opens this objective's lecture.
+  - role_id: objective_lecture
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: lc-2-page
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/unit-03-causal-pathways.qmd
+        text: Warm, calm water is a confounder of the link between algae and low oxygen, because it speeds algal growth and also lowers bottom-water oxygen directly.
+      - claim_id: lc-2-path
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: Following the path
+        text: >-
+          Draw the diagram one arrow at a time. Heavy rain raises storm runoff, runoff carries fertilizer
+          nitrogen to the lake, nitrogen feeds algal growth, and decaying algae use up bottom-water oxygen.
+          Runoff, the load and the algae are mediators: break any one link and rain stops mattering to oxygen.
+      - claim_id: lc-2-common
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: The common cause
+        text: >-
+          Now add warm, calm water with two arrows. One goes to algae, because heat speeds growth. One goes
+          straight to low oxygen, because warm water holds less oxygen and calm water stops the wind mixing it
+          down. A comparison of green and clear summers mixes both routes.
+      - claim_id: lc-2-fair
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: Comparing like with like
+        text: >-
+          To judge the arrow from algae to oxygen, compare summers with similar weather. If greener water still
+          goes with less oxygen among warm summers and among cool ones, the arrow holds up, though the raw gap
+          overstates it. The diagram marks that arrow as the one in question.
+  - role_id: objective_worked_examples
+    scope: o2
+    status: satisfied
+    claims: []
+  - role_id: objective_confusions
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: cf-2-all
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: Greener summers always have less oxygen, so the algae explain all of it.
+        text: Ask what else moves both. Warm, calm weather lowers oxygen even with no algae at all, so part of the raw gap belongs to the weather.
+      - claim_id: cf-2-delay
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: If we cut fertilizer and the lake does not improve next summer, fertilizer never mattered.
+        text: Nitrogen stored in the sediment keeps feeding algae, and the lake responds on its own time scale. A delay is not the absence of a link.
+      - claim_id: cf-2-roles
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: A mediator and a common cause are the same thing.
+        text: A mediator sits on the path between cause and effect. A common cause sits outside the path and points to both ends of the link.
+  - role_id: objective_quick_check
+    scope: o2
+    status: satisfied
+    claims: []
+  - role_id: objective_notes_space
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: nt-2
+        register: derived
+        presentation: record_only
+        source_ref: profile
+        text: The rendered writable lines are unnamed blank space belonging to whoever holds the paper; nothing else is asserted.
+visuals:
+  - visual_id: v-coefficients
+    primitive: semantic_table
+    placement: {scope: o1, role_id: objective_lecture}
+    description: The course page's yearly nitrogen export coefficients for four land covers.
+    adaptation:
+      source_concept: the course page's figure of yearly nitrogen export by land cover
+      preserved_information: each land cover and its export coefficient, row for row
+      source_ref: public_course:course-draft-bundle/content/unit-03-causal-pathways.qmd
+    payload:
+      header: [Land cover, Nitrogen export (kg per hectare per year)]
+      rows:
+        - [Forest, "2.5"]
+        - [Pasture, "9"]
+        - [Urban, "11"]
+        - [Row crops, "22"]
+  - visual_id: v-pathway
+    primitive: causal_diagram
+    placement: {scope: o2, role_id: objective_lecture}
+    description: How heavy rain reaches low bottom-water oxygen, the common cause, and the one arrow to question.
+    payload:
+      nodes:
+        - {node_id: rain, label: Heavy rain}
+        - {node_id: runoff, label: Storm runoff}
+        - {node_id: nload, label: Nitrogen load to the lake}
+        - {node_id: algae, label: Algal biomass}
+        - {node_id: lowox, label: Low bottom-water oxygen}
+        - {node_id: warm, label: "Warm, calm water"}
+      edges:
+        - {from: rain, to: runoff, label: washes off fields}
+        - {from: runoff, to: nload, label: carries fertilizer}
+        - {from: nload, to: algae, label: feeds algal growth}
+        - {from: algae, to: lowox, label: decay uses up oxygen, in_question: true}
+        - {from: warm, to: algae, label: speeds growth}
+        - {from: warm, to: lowox, label: holds less oxygen}
+worked_examples:
+  - example_id: e1
+    order_index: 1
+    objective_scope: o1
+    title: Cedar Run's yearly nitrogen load
+    setting: The Cedar Run watershed
+    statement: >-
+      Cedar Run drains 600 ha of forest, 500 ha of pasture, 200 ha of urban land and 700 ha of row crops.
+      Their yearly nitrogen export coefficients are 2.5, 9, 11 and 22 kg per hectare per year. Estimate the
+      stream's yearly nitrogen load and the share of it that comes from row crops.
+    steps:
+      - title: Multiply each area by its coefficient
+        text: Each area in hectares times its coefficient in kilograms per hectare per year gives that cover's load in kilograms per year.
+        table:
+          header: [Land cover, Area (ha), Coefficient, Load (kg per year)]
+          rows:
+            - [Forest, "600", "2.5", "600 × 2.5 = 1,500"]
+            - [Pasture, "500", "9", "500 × 9 = 4,500"]
+            - [Urban, "200", "11", "200 × 11 = 2,200"]
+            - [Row crops, "700", "22", "700 × 22 = 15,400"]
+      - title: Add the loads
+        text: 1,500 + 4,500 + 2,200 + 15,400 = 23,600 kg of nitrogen a year, roughly 24 tonnes.
+      - title: Compare shares of land and load
+        text: Row crops cover 700 / 2,000 = 0.35, or 35 percent, of the land but send 15,400 / 23,600 ≈ 65 percent of the nitrogen.
+    ask_the_class:
+      - question: Which land cover would you target first to cut the load, and why?
+        expected_answer: Row crops. They send about two thirds of the nitrogen from about a third of the land.
+        at_step: 3
+    answer: About 23,600 kg of nitrogen a year, roughly 65 percent of it from row crops on 35 percent of the land.
+    emphasize: Keep units on every product. Hectares times kilograms per hectare per year gives kilograms per year.
+    common_error: Averaging the four coefficients instead of weighting each by its area.
+    arithmetic_evidence:
+      - {expression: 600*2.5, equals: 1500}
+      - {expression: 500*9, equals: 4500}
+      - {expression: 200*11, equals: 2200}
+      - {expression: 700*22, equals: 15400}
+      - {expression: 1500+4500+2200+15400, equals: 23600}
+      - {expression: 700/2000, equals: 0.35}
+  - example_id: e2
+    order_index: 2
+    objective_scope: o1
+    title: Trading row crops for forest
+    setting: A conservation easement on Cedar Run
+    statement: >-
+      Cedar Run now sends 23,600 kg of nitrogen a year. A conservation easement would return 300 ha of its row
+      crops, which export 22 kg per hectare per year, to forest, which exports 2.5. Estimate the new yearly
+      load and the percent change.
+    steps:
+      - title: Change per converted hectare
+        text: Each converted hectare goes from 22 to 2.5 kg a year, a drop of 22 − 2.5 = 19.5 kg.
+      - title: Change for the whole easement
+        text: 300 × 19.5 = 5,850 kg of nitrogen a year less.
+      - title: New load and percent change
+        text: 23,600 − 5,850 = 17,750 kg a year, a cut of 5,850 / 23,600 ≈ 25 percent.
+    ask_the_class:
+      - question: Would returning the same 300 ha of row crops to pasture cut as much?
+        expected_answer: No. Each hectare would drop by 22 − 9 = 13 kg, so 300 × 13 = 3,900 kg, about two thirds as much.
+        at_step: 3
+    answer: About 17,750 kg of nitrogen a year, roughly a quarter less than the current load.
+    emphasize: A change of land cover changes the load by the area converted times the difference between the two coefficients.
+    common_error: Subtracting the whole forest load instead of the difference between the two coefficients.
+    arithmetic_evidence:
+      - {expression: 22-2.5, equals: 19.5}
+      - {expression: 300*19.5, equals: 5850}
+      - {expression: 23600-5850, equals: 17750}
+      - {expression: 22-9, equals: 13}
+      - {expression: 300*13, equals: 3900}
+  - example_id: e3
+    order_index: 3
+    objective_scope: o2
+    title: Six summers at Cedar Pond
+    setting: A local paper's claim about Cedar Pond
+    statement: >-
+      A local paper says Cedar Pond's greenest summers have its lowest bottom-water oxygen, so algae alone
+      cause its fish kills. Use the six summers in the table to separate the algae from the weather.
+    table:
+      kind: data
+      header: [Summer, Weather, Chlorophyll (µg/L), Bottom oxygen (mg/L)]
+      rows:
+        - ["1", cool, "24", "7.4"]
+        - ["2", cool, "30", "7.0"]
+        - ["3", cool, "36", "6.6"]
+        - ["4", warm, "54", "3.6"]
+        - ["5", warm, "60", "3.0"]
+        - ["6", warm, "66", "2.4"]
+    steps:
+      - title: Compare the two kinds of summer
+        text: Warm summers average 60 µg/L of chlorophyll and 3.0 mg/L of oxygen; cool summers average 30 and 7.0. The raw gap is 30 more chlorophyll with 4.0 less oxygen.
+      - title: Look within each kind of summer
+        text: Among cool summers, 36 − 24 = 12 more chlorophyll goes with 7.4 − 6.6 = 0.8 less oxygen. Among warm summers, 12 more goes with 3.6 − 2.4 = 1.2 less.
+      - title: Scale to the raw gap
+        text: At those rates, 30 more chlorophyll goes with 30 / 12 × 0.8 = 2.0 to 30 / 12 × 1.2 = 3.0 less oxygen, short of the 4.0 raw gap.
+      - title: Name the common cause
+        text: Warm, calm weather raises algae and also lowers oxygen directly, so part of the 4.0 mg/L belongs to the weather, not the algae.
+    ask_the_class:
+      - question: What does warm, calm weather do to bottom-water oxygen even with no algae at all?
+        expected_answer: Warm water holds less dissolved oxygen, and calm weather stops the wind mixing oxygen down to the bottom.
+        at_step: 4
+    answer: Within each kind of summer, the algae go with about 2.0 to 3.0 mg/L of the 4.0 mg/L gap; warm, calm weather, a common cause of both, goes with the rest.
+    emphasize: Comparing like with like shrinks the confounding, but it is still an observational comparison, so state the result as an association within each kind of summer.
+    common_error: Reading the raw 4.0 mg/L gap as the effect of the algae alone.
+    arithmetic_evidence:
+      - {expression: (24+30+36)/3, equals: 30}
+      - {expression: (54+60+66)/3, equals: 60}
+      - {expression: (7.4+7.0+6.6)/3, equals: 7.0}
+      - {expression: (3.6+3.0+2.4)/3, equals: 3.0}
+      - {expression: 60-30, equals: 30}
+      - {expression: 7.0-3.0, equals: 4.0}
+      - {expression: 36-24, equals: 12}
+      - {expression: 7.4-6.6, equals: 0.8}
+      - {expression: 3.6-2.4, equals: 1.2}
+      - {expression: 30/12*0.8, equals: 2.0}
+      - {expression: 30/12*1.2, equals: 3.0}
+quick_checks:
+  - objective_scope: o1
+    topic: A two-cover watershed
+    question: >-
+      A 1,000-hectare watershed has 400 ha of forest, exporting 2.5 kg of nitrogen per hectare per year, and
+      600 ha of row crops, exporting 22. What is its yearly nitrogen load, and which cover sends most of it?
+    expected_answer: >-
+      400 × 2.5 = 1,000 kg and 600 × 22 = 13,200 kg, so about 14,200 kg of nitrogen a year, nearly all of it
+      from the row crops.
+    arithmetic_evidence:
+      - {expression: 400*2.5, equals: 1000}
+      - {expression: 600*22, equals: 13200}
+      - {expression: 1000+13200, equals: 14200}
+  - objective_scope: o2
+    topic: Mediators and a common cause
+    question: >-
+      Name the mediators on the path from heavy rain to low bottom-water oxygen, and one common cause of
+      algal biomass and low oxygen.
+    expected_answer: >-
+      Storm runoff, the nitrogen load and algal biomass are the mediators. Warm, calm water is a common cause
+      of algae and low oxygen.
+extra_problems:
+  - problem_id: x1
+    order_index: 1
+    title: A load from four land covers
+    setting: The Birch Hollow watershed
+    task_type: compute
+    level: standard
+    objectives: [o1]
+    prompt: >-
+      A local study gives these yearly nitrogen export coefficients for the hypothetical Birch Hollow
+      watershed, in kg per hectare per year: forest 3, hayfield 7, suburban land 14, and corn and soybeans
+      28. The watershed has 900 ha of forest, 450 ha of hayfield, 250 ha of suburban land and 1,350 ha of
+      corn and soybeans.
+    parts:
+      - label: a
+        prompt: Find the yearly nitrogen load from each land cover.
+        walkthrough: Forest 900 × 3 = 2,700; hayfield 450 × 7 = 3,150; suburban land 250 × 14 = 3,500; corn and soybeans 1,350 × 28 = 37,800 kg of nitrogen a year.
+      - label: b
+        prompt: Find the total load and the load per hectare.
+        walkthrough: 2,700 + 3,150 + 3,500 + 37,800 = 47,150 kg a year over 900 + 450 + 250 + 1,350 = 2,950 ha, or 47,150 / 2,950 ≈ 16.0 kg per hectare.
+      - label: c
+        prompt: What share of the load comes from corn and soybeans, and what share of the land do they cover?
+        walkthrough: 37,800 / 47,150 ≈ 80 percent of the load, from 1,350 / 2,950 ≈ 46 percent of the land.
+    walkthrough: Weight each coefficient by its area, then add. The crop land dominates the total.
+    wrong_turn: Averaging the four coefficients and multiplying by the total area, which gives the small suburban area as much weight as the large crop area.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: 900*3, equals: 2700}
+      - {expression: 450*7, equals: 3150}
+      - {expression: 250*14, equals: 3500}
+      - {expression: 1350*28, equals: 37800}
+      - {expression: 2700+3150+3500+37800, equals: 47150}
+      - {expression: 900+450+250+1350, equals: 2950}
+  - problem_id: x2
+    order_index: 2
+    title: A report that forgot the areas
+    setting: A town report on Elk Creek
+    task_type: critique
+    level: harder
+    objectives: [o1]
+    prompt: >-
+      A town report on the hypothetical Elk Creek watershed averages four export coefficients, 4, 10, 16 and
+      30 kg per hectare per year, to get 15, then multiplies by the watershed's 3,000 ha to estimate 45,000 kg
+      of nitrogen a year. The watershed is 2,400 ha of forest at 4, 300 ha of pasture at 10, 200 ha of town
+      land at 16 and 100 ha of cropland at 30. Critique the estimate and correct it.
+    walkthrough: >-
+      The plain average gives 100 ha of cropland the same weight as 2,400 ha of forest. Weighted by area, the
+      load is 2,400 × 4 + 300 × 10 + 200 × 16 + 100 × 30 = 9,600 + 3,000 + 3,200 + 3,000 = 18,800 kg a year.
+      The report overstates the load by a factor of about 45,000 / 18,800 ≈ 2.4.
+    wrong_turn: Accepting the method because each coefficient is right. The coefficients are fine; the missing area weights are the problem.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: (4+10+16+30)/4, equals: 15}
+      - {expression: 15*3000, equals: 45000}
+      - {expression: 2400*4, equals: 9600}
+      - {expression: 300*10, equals: 3000}
+      - {expression: 200*16, equals: 3200}
+      - {expression: 100*30, equals: 3000}
+      - {expression: 9600+3000+3200+3000, equals: 18800}
+  - problem_id: x3
+    order_index: 3
+    title: Path or common cause?
+    setting: Arrows in a lake association's diagram
+    task_type: classify
+    level: quick
+    objectives: [o2]
+    prompt: |-
+      A lake association's causal diagram has these four arrows. Classify each as a link on the pathway from storm runoff to low bottom-water oxygen, or as an arrow from a common cause.
+      (a) Storm runoff to nitrogen load.
+      (b) Warm, calm water to low bottom-water oxygen.
+      (c) Nitrogen load to algal biomass.
+      (d) Warm, calm water to algal biomass.
+    walkthrough: |-
+      (a) Pathway: runoff carries nitrogen to the lake.
+      (b) Common cause: warm water holds less oxygen whatever the algae do.
+      (c) Pathway: nitrogen feeds algal growth.
+      (d) Common cause: the weather that lowers oxygen also speeds algal growth, so (b) and (d) together make algae and low oxygen move as a pair.
+    wrong_turn: Calling (d) a pathway link because it ends at algae. It starts outside the path, at the common cause.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+  - problem_id: x4
+    order_index: 4
+    title: Cropland and pond oxygen
+    setting: A county survey of farm ponds
+    task_type: interpret
+    level: standard
+    objectives: [o2]
+    prompt: >-
+      A hypothetical county survey of farm ponds finds that ponds with more fertilized cropland around them
+      have lower bottom-water oxygen in late summer. Flat lowland is the easiest land to farm, and lowland
+      ponds are shallow, so they warm quickly.
+    parts:
+      - label: a
+        prompt: Trace the causal pathway from fertilized cropland to low bottom-water oxygen, naming each mediator.
+        walkthrough: Cropland raises storm runoff, runoff carries fertilizer nitrogen to the pond, the nitrogen feeds algae, and decaying algae use up bottom-water oxygen. Runoff, the nitrogen load and the algae are the mediators.
+      - label: b
+        prompt: Name a confounder and the two arrows it adds.
+        walkthrough: Lowland position. It points to more cropland, because flat land is farmed, and to low oxygen, because lowland ponds are shallow and warm quickly, and warm water holds less oxygen.
+      - label: c
+        prompt: Describe a comparison that would hold the confounder roughly fixed.
+        walkthrough: Compare ponds in similar positions and of similar depth, lowland against lowland and upland against upland. If oxygen still falls as cropland rises within each group, the pathway holds up.
+    walkthrough: Trace the path first, then look for a variable outside it that points to both ends.
+    wrong_turn: Treating pond depth as a mediator. The fertilizer does not make the pond shallow; depth sits outside the path.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+  - problem_id: x5
+    order_index: 5
+    title: Calm summers and windy summers
+    setting: Eight summers at Heron Lake
+    task_type: compute
+    level: harder
+    objectives: [o2]
+    prompt: >-
+      Hypothetical Heron Lake has eight summers on record, four windy and four calm. The table gives each
+      summer's chlorophyll and bottom-water oxygen. Find the raw oxygen gap between calm and windy summers,
+      then estimate how much of it goes with the algae by looking within each kind of summer.
+    table:
+      header: [Summer, Weather, Chlorophyll (µg/L), Bottom oxygen (mg/L)]
+      rows:
+        - ["1", windy, "21", "8.1"]
+        - ["2", windy, "27", "7.8"]
+        - ["3", windy, "33", "7.5"]
+        - ["4", windy, "39", "7.2"]
+        - ["5", calm, "41", "4.3"]
+        - ["6", calm, "47", "4.0"]
+        - ["7", calm, "53", "3.7"]
+        - ["8", calm, "59", "3.4"]
+    walkthrough: >-
+      Windy summers average (21 + 27 + 33 + 39) / 4 = 30 µg/L and (8.1 + 7.8 + 7.5 + 7.2) / 4 = 7.65 mg/L;
+      calm summers average 50 µg/L and 3.85 mg/L. The raw gap is 50 − 30 = 20 more chlorophyll with
+      7.65 − 3.85 = 3.8 less oxygen. Within each kind of summer, 18 more chlorophyll goes with 0.9 less
+      oxygen, or 0.9 / 18 = 0.05 per µg/L, so 20 more goes with 20 × 0.05 = 1.0 less. The algae go with
+      about 1.0 of the 3.8 mg/L gap, and calm weather with the rest.
+    wrong_turn: Dividing the raw oxygen gap by the raw chlorophyll gap and calling that the effect of the algae. It mixes in the effect of calm weather.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: (21+27+33+39)/4, equals: 30}
+      - {expression: (8.1+7.8+7.5+7.2)/4, equals: 7.65}
+      - {expression: (41+47+53+59)/4, equals: 50}
+      - {expression: (4.3+4.0+3.7+3.4)/4, equals: 3.85}
+      - {expression: 50-30, equals: 20}
+      - {expression: 7.65-3.85, equals: 3.8}
+      - {expression: 39-21, equals: 18}
+      - {expression: 8.1-7.2, equals: 0.9}
+      - {expression: 4.3-3.4, equals: 0.9}
+      - {expression: 0.9/18, equals: 0.05}
+      - {expression: 20*0.05, equals: 1.0}
+  - problem_id: x6
+    order_index: 6
+    title: Did the cover crops help the lake?
+    setting: A cover-crop program on the Fox River
+    task_type: design
+    level: stretch
+    objectives: [o1, o2]
+    prompt: >-
+      The hypothetical Fox River watershed council will pay farmers to plant winter cover crops on 800 ha of
+      row crops, expected to cut their nitrogen export from 24 to 16 kg per hectare per year. Design a plan
+      that predicts the change in load and then judges, over the following summers, whether bottom-water
+      oxygen in the river's lake improved because of the program.
+    walkthrough: >-
+      Predict first: 800 × (24 − 16) = 800 × 8 = 6,400 kg less nitrogen a year. Then measure stream nitrogen
+      and the lake's summer chlorophyll and bottom oxygen for several years before and after. Because weather
+      drives both algae and oxygen, compare summers of similar temperature and wind, or compare with a similar
+      lake whose watershed had no program. Expect a delay, since nitrogen stored in the sediment can keep
+      feeding algae for a few years.
+    wrong_turn: Comparing one summer before with one summer after. A single warm, calm summer can hide or exaggerate any change.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: 24-16, equals: 8}
+      - {expression: 800*8, equals: 6400}
+provenance_and_limits: An instructor review copy of private planning material for this course offering. Drafted suggestions and worked numbers are unreviewed and no review event occurs before this document reaches you, so check them before teaching. Pedagogy, pacing, examples, accessibility provisions, and any use with anyone remain the instructor's decisions.

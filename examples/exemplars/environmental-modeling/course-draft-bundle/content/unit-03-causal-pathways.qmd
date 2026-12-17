@@ -1,0 +1,138 @@
+# Unit 3: Causal pathways in watersheds
+
+::: {.callout-note}
+These notes belong to a synthetic demonstration course. An AI model wrote them. Every watershed, lake and number in them is invented for teaching, and no text is copied from a published book or website.
+:::
+
+## The question this unit answers
+
+After a wet spring, a lake downstream of farmland and a growing town turns green by midsummer. By late summer, fishers find dead fish along the shore, and a water sample from near the bottom shows almost no dissolved oxygen. Everyone has an explanation. Farmers point to the town's lawns and storm drains. Town residents point to the fields. A local paper blames the heat wave. Who is right?
+
+Probably all of them, in part. This unit gives you two tools for sorting the explanations out. The first is arithmetic: export coefficients, which turn a map of land cover into an estimate of how much nitrogen a watershed sends to its lake each year. The second is a way of drawing and reading chains of causes: the causal diagram, which shows how rain on a field can lead, step by step, to low oxygen at the bottom of a lake, and which warns you when a comparison in the data could mislead because something else drives both of the things being compared.
+
+### Why a chain of causes needs a diagram
+
+The story from field to fish kill has at least five links: rain, runoff, nutrient load, algal growth and oxygen loss. Each link is ordinary science. The trouble starts when people reason about the chain as a whole using data that cover only part of it. A town might notice that its greenest summers are also its summers with the lowest oxygen and conclude that algae explain everything. Another town might cut its fertilizer use and see no change in its lake for years and conclude that fertilizer never mattered. Both conclusions can be wrong, and a causal diagram shows why: it makes every link, and every outside influence, visible at once, so you can ask which comparison actually tests which link.
+
+## What you will be able to do
+
+By the end of this unit you should be able to:
+
+- Estimate a watershed's yearly nitrogen load from land-cover areas and export coefficients.
+- Trace a causal pathway from storm runoff to low bottom-water oxygen and name a confounder that could imitate it.
+- Read a causal diagram, follow a path through it, and identify the mediators along a path.
+- Explain why a strong correlation between two variables on a pathway can overstate the effect of one on the other, and describe a comparison that would reduce the problem.
+- Judge which land-cover change would reduce a watershed's load the most, and say what the export-coefficient method leaves out.
+
+## Words we will use carefully
+
+- **Watershed.** All the land that drains to one point on a stream or one lake. Rain falling anywhere in the watershed can end up at that point.
+- **Land cover.** What covers the ground: forest, pasture, row crops, pavement and roofs, wetland.
+- **Export coefficient.** The average amount of a nutrient that one hectare of a land-cover type sends to streams each year, in kilograms per hectare per year. A hectare is 10,000 square metres, a square 100 metres on a side, a little larger than a soccer field.
+- **Nutrient load.** The total mass of a nutrient delivered to a lake in a year, in kilograms per year.
+- **Eutrophication.** The over-enrichment of a water body with nutrients, leading to dense algal growth.
+- **Hypoxia.** Dissolved oxygen low enough, usually below about 2 milligrams per litre, to stress or kill fish.
+- **Causal diagram.** A drawing in which each arrow means "a change here causes a change there", with no arrow going in a circle.
+- **Mediator.** A variable on a path between a cause and its effect, through which the cause works: runoff mediates the effect of rain on the nitrogen load.
+- **Confounder.** A common cause of two variables, which can make them move together even if neither affects the other. Also called a common cause.
+
+## From land to lake: a causal pathway
+
+### Reading a causal diagram
+
+The figure draws the story as a causal diagram. Read each arrow as "more of this causes more, or less, of that".
+
+![A causal pathway from rain and land cover to low oxygen](../assets/figures/unit-03/causal-pathway.svg){fig-alt="Causal diagram: heavy rain and paved or farmed land raise storm runoff, which carries nitrogen to the lake; nitrogen feeds algae; decaying algae use up bottom-water oxygen. Warm, calm water has dashed arrows to both algae and low oxygen."}
+
+Start at the left. Heavy rain and paved or farmed land both increase storm runoff: rain supplies the water, and pavement, roofs and bare cropland let it run off rather than soak in. Runoff carries nitrogen, from fertilizer, manure, lawns and pet waste, into streams and on to the lake, raising the nitrogen load. The nitrogen feeds algal growth. When the algae die, they sink, and bacteria decomposing them near the bottom use up dissolved oxygen faster than it can be replaced. The result is low oxygen in the bottom water.
+
+That chain is a single causal path: rain, runoff, nitrogen load, algae, low oxygen. Every variable in the middle is a mediator. Rain affects oxygen only through runoff, the load and the algae; block any link, and rain stops mattering to the oxygen.
+
+Now look at the box in the lower left, warm, calm water, with its dashed arrows. Warm weather speeds the growth of algae, so it points to algal biomass. It also points directly to low oxygen, by two physical routes. Warm water holds less dissolved oxygen than cold water: at 25 degrees Celsius, fully saturated water holds about 8 milligrams per litre, against about 11 at 10 degrees. And calm, hot weather lets the lake stratify, with a warm surface layer floating on cold bottom water, so wind and waves can no longer mix oxygen from the air down to the bottom. Warm, calm water is a confounder of the link between algae and low oxygen: it causes both.
+
+### Export coefficients and the nitrogen load
+
+How much nitrogen a watershed sends to its lake depends mostly on what covers its land. Decades of stream measurements have been summarized as export coefficients: typical yearly losses of a nutrient per hectare of each land-cover type. The figure shows a set of invented coefficients in the range that real studies report for nitrogen.
+
+![Yearly nitrogen export by land cover](../assets/figures/unit-03/export-coefficients.svg){fig-alt="Bar chart of nitrogen export in kilograms per hectare per year: forest 2.5, pasture 9, urban 11, row crops 22."}
+
+Forest loses little: its soil holds water and its plants take up nitrogen through a long growing season. Pasture and urban land lose several times more. Row crops, fertilized heavily and bare for part of the year, lose the most, nearly nine times as much as forest.
+
+The estimate of a watershed's yearly load is a sum over land-cover types:
+
+$$\text{load} = \sum_{\text{cover types}} \text{area} \times \text{export coefficient}.$$
+
+With areas in hectares and coefficients in kilograms per hectare per year, the load comes out in kilograms per year. That load is the inflow $L$ of the box model in Unit 1, so export coefficients are the link between a land-use map and the lake model you already know.
+
+### When a comparison can mislead
+
+The causal diagram also tells you when data could mislead. Suppose you collect, for twenty summers across several lakes in one region, the average summer chlorophyll, a measure of algal biomass, and the bottom-water oxygen in late summer. The figure plots them.
+
+![Algal biomass and bottom-water oxygen in twenty lake-summers](../assets/figures/unit-03/bloom-oxygen-by-summer.svg){fig-alt="Scatter plot of bottom-water oxygen against chlorophyll for 20 lake-summers. Ten cool summers cluster at low chlorophyll and high oxygen, ten warm summers at high chlorophyll and low oxygen; within each group oxygen falls more gently."}
+
+Taken together, the twenty summers show a very strong negative relationship: more chlorophyll, less oxygen. But the points fall into two clusters. The cool summers sit at the upper left, with less algae and more oxygen. The warm summers sit at the lower right, with more algae and less oxygen. Warm, calm weather moves a summer down and to the right at once, by speeding algal growth and by lowering oxygen directly. Part of the pattern in the pooled data is the confounder at work, not the algae.
+
+## Worked example: the yearly nitrogen load of the Willow Creek watershed
+
+Willow Creek drains 4,000 hectares into Willow Lake. A land-cover map shows 1,200 hectares of forest, 800 of pasture, 300 of urban land and 1,700 of row crops. Using the export coefficients in the figure, estimate the creek's yearly nitrogen load, and find which land-cover type contributes most.
+
+**Step 1: one product per cover type.**
+
+| land cover | area (ha) | coefficient (kg/ha/yr) | load (kg/yr) |
+|---|---|---|---|
+| forest | 1,200 | 2.5 | 3,000 |
+| pasture | 800 | 9 | 7,200 |
+| urban | 300 | 11 | 3,300 |
+| row crops | 1,700 | 22 | 37,400 |
+| total | 4,000 | | 50,900 |
+
+**Step 2: the total.** Adding the column gives about 50,900 kilograms of nitrogen a year, roughly 51 tonnes.
+
+**Step 3: the shares.** Row crops cover $1700/4000 = 42.5$ percent of the watershed but send $37400/50900 \approx 73$ percent of the nitrogen. Forest covers 30 percent of the land and sends about 6 percent of the nitrogen. Shares of load and shares of area can be very different, and the difference is where management attention pays off.
+
+**Step 4: a land-use change.** Suppose a conservation program converts 500 hectares of row crops to pasture. Each converted hectare changes from 22 to 9 kilograms a year, a drop of 13, so the load falls by $500 \times 13 = 6{,}500$ kilograms, to 44,400, about 13 percent less. Converting the same 500 hectares of row crops to forest would cut $500 \times 19.5 = 9{,}750$ kilograms instead.
+
+**Step 5: what the estimate is and is not.** Export coefficients are averages over many watersheds and many years. A wet year can send two or three times the average load, a dry year much less, because the load travels with runoff. Soils, slopes, distance to the stream and conservation practices such as buffer strips change the real numbers. The method gives a defensible first estimate and a fair comparison of options, not a measurement. Before spending money on a program, a watershed group would want stream samples to check it.
+
+## Worked example: how much of the oxygen drop do the algae explain?
+
+Return to the twenty lake-summers. Lake managers want to know how much bottom-water oxygen would improve if they could reduce algae, for example by cutting the nitrogen load. A tempting approach is to fit one line to all twenty summers and read its slope.
+
+**Step 1: the pooled comparison.** Across all twenty summers the correlation is about $-0.94$, and the least-squares slope is about $-0.080$ milligrams per litre of oxygen for each microgram per litre of chlorophyll. Taken at face value, cutting chlorophyll by 10 micrograms per litre would raise bottom oxygen by about 0.8 milligrams per litre.
+
+**Step 2: compare like with like.** The diagram says warm, calm weather is a common cause of more algae and less oxygen, so a fairer comparison holds the weather roughly fixed by looking within each kind of summer. Within the ten cool summers the slope is about $-0.046$, and within the ten warm summers about $-0.028$. The correlations within groups are weaker too, about $-0.61$ and $-0.72$.
+
+**Step 3: interpret the gap.** Within a kind of summer, 10 more micrograms per litre of chlorophyll goes with roughly 0.3 to 0.5 milligrams per litre less oxygen, about a third to a half of what the pooled slope suggested. The pooled line credited the algae with oxygen losses that the warm, calm weather caused directly. Between the two groups, the average chlorophyll differs by about 38 micrograms per litre and the average oxygen by about 3.5 milligrams per litre; the within-group slopes attribute only something like 1 to 2 milligrams per litre of that oxygen gap to the algae.
+
+**Step 4: state the conclusion honestly.** The data support a real link between algae and low oxygen: within each kind of summer, greener lakes still have less oxygen at the bottom, as the decay pathway predicts. But the pooled slope overstates how much cutting algae would help, because part of it belongs to the weather. Even the within-group comparison is still observational. Lakes differ in depth and shape too, and those could confound the comparison further. An experiment, or a study that follows the same lakes as their nitrogen loads change, would be a stronger test.
+
+### The same reasoning in a new setting: roads and mayflies
+
+A survey of thirty streams finds that streams whose watersheds have many roads have far fewer kinds of mayflies, insects that need cool, clean, oxygen-rich water. A causal story is easy to tell: roads add runoff, salt and sediment, which harm mayflies. That pathway is real. But think about where roads are built. They follow valleys, and lowland valley streams are naturally warmer, slower and siltier than mountain streams, so they would host fewer mayfly species even without roads.
+
+Draw the diagram. Roads point to runoff and salt, which point to fewer mayflies: the pathway. Valley position points to more roads and also, directly, to warmer, slower water and fewer mayflies: the confounder. The fair comparison holds valley position roughly fixed, comparing lowland streams with many roads against lowland streams with few, and upland against upland. If the gap in mayfly species shrinks a lot within those groups, much of the pooled difference was the valley, not the roads. The setting has changed from lakes and algae to streams and insects, but the reasoning is the same: find the common cause, then compare like with like.
+
+## A misreading to avoid
+
+A common misreading is that a strong correlation between two variables on a causal pathway measures how strongly one causes the other. The twenty lake-summers show how this goes wrong. The pooled correlation between chlorophyll and oxygen is $-0.94$, very strong, and the pooled slope looks like a precise measure of the algae's effect. Yet a good part of that relationship comes from a common cause, warm, calm weather, that pushes both variables at once.
+
+The correction is not to discard the correlation. It does carry information: it is what the decay pathway predicts, and the relationship persists, more weakly, within each kind of summer. The correction is to ask, before reading a slope as an effect, what else could move both variables, and to look for a comparison that holds that common cause roughly fixed. A causal diagram is how you ask that question systematically. If an arrow from some third variable points to both ends of the link you care about, the raw comparison is confounded.
+
+The reverse mistake is just as tempting: concluding from a weak or absent correlation that a link does not exist. A lake that receives less nitrogen after farmers change their practices may show no improvement for several years, because nutrients stored in its sediment keep feeding algae. The link from load to algae is real; the delay, which the box model of Unit 1 predicts, hides it in short records.
+
+## Try it yourself
+
+These are for practice; nothing here is handed in. Work them on paper, then compare your reasoning with a classmate.
+
+1. The Alder Brook watershed has 2,600 hectares of forest, 400 of pasture, 150 of urban land and 350 of row crops. Using the export coefficients in the figure, estimate its yearly nitrogen load. Compare its load per hectare with Willow Creek's, and explain the difference in one sentence.
+2. A developer proposes converting 200 hectares of forest in the Alder Brook watershed to housing. By how much would the yearly load change? Which other single change of 200 hectares in that watershed would offset it?
+3. In a coastal bay, summers with more boat traffic also have murkier water. Draw a causal diagram with at least one pathway from boats to murky water and at least one confounder. Describe a comparison that would hold your confounder roughly fixed.
+4. A lake association finds that years with more spring rain are followed by summers with lower bottom-water oxygen. Using the causal pathway figure, list the mediators between rain and oxygen, and name one way rain could affect oxygen without going through nitrogen.
+
+## Where to read more
+
+These notes are the course text, and every example in them is invented to keep the arithmetic clear. The [syllabus](../syllabus.qmd) shows where this unit sits in the course, and the [resources page](../resources/index.qmd) lists the free tools the course uses. When you read a report that links land use to water quality, look for two things from this unit: how the nutrient load was estimated, and whether the comparisons it relies on could be confounded by weather, geography or the shape of the lakes.
+
+## Where this goes next
+
+This unit closes the course by joining its pieces. The load you estimate with export coefficients is the inflow of the box model in [Unit 1](unit-01.qmd). The algae it feeds grow and level off as the logistic model of [Unit 2](unit-02.qmd) describes, and the feedback loops there return in the lake's oxygen budget. A watershed management plan, at its simplest, is all three units together: estimate the load, predict the lake's response, and check the comparisons before you believe them.

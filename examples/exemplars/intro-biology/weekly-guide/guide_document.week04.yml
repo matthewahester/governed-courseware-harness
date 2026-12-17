@@ -1,0 +1,740 @@
+# SYNTHETIC Weekly Teaching Guide document for the synthetic exemplar SYN-BIOL-1400 (Introductory Quantitative
+# Biology), Fall 2027, Week 4 "How inhibitors shift the saturation curve", written by Claude Code (Opus 5.5) on
+# 2026-12-10 for mission CURR-HARNESS-V1-SHOREUP-001, under the Weekly Teaching Guide 0.2.0 (calm_v2) content profile.
+# It is a demonstration of the private-surface teacher guide workflow: ONE GUIDE FOR THE WHOLE WEEK, organized by the
+# two learning objectives the Unit 1 course page states for this part of the unit. It carries no graded work and no
+# assessment key: its practice is ungraded teaching examples and reserve problems written for this guide. Every
+# enzyme, inhibitor, organism and number is invented; nothing here describes a real course, person or study.
+# plan_ref, plan_digest and the plan-mirroring fields (offering, meeting scopes, dropped meetings) are bound from the
+# resolved plan; they are never printed.
+schema_type: weekly_instructor_guide_document
+guide_id: wig-syn-biol-1400-f2027-week04
+plan_ref: plan.week04.request.resolved.f49f43d6fed2.yml
+plan_digest: f49f43d6fed2fb8a7649d618bb8419d322ffa46b65d0ed3a6fd66ae88ea0aaf1
+course:
+  label: SYN-BIOL-1400
+  title: Introductory Quantitative Biology
+  term: Fall 2027
+  offering: "01"
+week:
+  number: 4
+  theme: How inhibitors shift the saturation curve
+meeting_scopes:
+  - {scope_id: monday, label: Monday, order_index: 1}
+  - {scope_id: wednesday, label: Wednesday, order_index: 2}
+  - {scope_id: friday, label: Friday, order_index: 3}
+dropped_meetings: []
+objective_scopes:
+  - {scope_id: o1, order_index: 1, objective_claim: lg-1, stopping_points: [e1]}
+  - {scope_id: o2, order_index: 2, objective_claim: lg-2, stopping_points: [lecture, e3]}
+open_questions: []
+roles:
+  # ======================== the week overview ========================
+  - role_id: week_arc
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: arc-goal
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/unit-01-enzyme-kinetics.qmd
+        text: >-
+          This week students learn how inhibitors change the saturation curve: a competitive inhibitor
+          raises the apparent Km and leaves Vmax unchanged, and a noncompetitive inhibitor lowers Vmax and
+          leaves Km unchanged.
+      - claim_id: arc-build
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          It builds on reading the saturation curve. Students should already know that Vmax is the plateau
+          and Km the substrate concentration at half of it, and this week they watch an inhibitor move one
+          of those two numbers. It completes Unit 1's last outcome, telling the two kinds of inhibition
+          apart graphically.
+      - claim_id: arc-shape
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          The two objectives build in order. The first makes reading and using Vmax and Km quick and sure,
+          including what goes wrong when measurements stop too early. The second moves those two numbers
+          with an inhibitor and teaches the class to tell the two kinds apart. Enzyme H in the shared
+          example opens the first objective and returns with its two inhibitors in the second.
+  - role_id: week_learning_goals
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: lg-1
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/unit-01-enzyme-kinetics.qmd
+        text: Read the maximum rate Vmax and the half-saturation constant Km from a saturation curve, and use the Michaelis-Menten equation to predict a rate.
+      - claim_id: lg-2
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/unit-01-enzyme-kinetics.qmd
+        text: Tell a competitive inhibitor from a noncompetitive one by how each changes the curve.
+  - role_id: shared_example
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: sx-enzyme-h
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          Enzyme H, an invented enzyme, has Vmax = 80 µmol/min and Km = 4 mM. Inhibitor P is competitive
+          and Inhibitor Q is noncompetitive, each at a set concentration. Initial rates in µmol/min at 4, 12
+          and 36 mM substrate: no inhibitor 40, 60 and 72; with P 20, 40 and 60; with Q 20, 30 and 36. The
+          numbers are made up for the board and describe no real enzyme.
+  - role_id: week_materials
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: wm-figures
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/unit-01-enzyme-kinetics.qmd
+        text: The course page draws three curves for this week - the saturation curve, a competitive inhibitor's curve, and a noncompetitive inhibitor's curve.
+      - claim_id: wm-sheet
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Print the shared table of Enzyme H's rates, and have graph paper ready so the class can sketch the three curves on one set of axes.
+  - role_id: accessibility_preparation
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: acc-read
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Read each graph's axes, plateau and half-rate point aloud when it first appears, and describe each curve's shape in words as well as pointing to it.
+  - role_id: homework_questions
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: hw-week
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          Take questions on last week's work. If nobody asks, the idea most worth revisiting is that Km is
+          read at half of Vmax, on the steep part of the curve; this week's inhibitors move exactly those
+          two numbers.
+  - role_id: provenance_and_limits
+    scope: guide
+    status: satisfied
+    claims:
+      - claim_id: pl-footer
+        register: derived
+        presentation: body
+        source_ref: profile
+        text: An instructor review copy of private planning material for this course offering. Drafted suggestions and worked numbers are unreviewed and no review event occurs before this document reaches you, so check them before teaching. Pedagogy, pacing, examples, accessibility provisions, and any use with anyone remain the instructor's decisions.
+  # ======================== Objective 1: read Vmax and Km, and predict a rate ========================
+  - role_id: objective_takeaways
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: tk-1-km
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Km is the substrate concentration at half of Vmax, on the steep part of the curve, not where it levels off.
+      - claim_id: tk-1-where
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: "Find where S sits relative to Km before any arithmetic: at Km, half speed; at nine times Km, 90 percent."
+      - claim_id: tk-1-early
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: A curve measured before it levels off gives a Vmax that is too low and a Km that is too small.
+  - role_id: objective_warm_up
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: wu-1-q
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        topic: Doubling the substrate
+        text: "Put this question on the board as the class settles:"
+        board: >-
+          An enzyme runs at half its top speed. If you double the substrate concentration, does the rate
+          double? What would you need to know to say how much it rises?
+      - claim_id: wu-1-listen
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          Take two or three answers and listen for the leveling off. If someone asks where the enzyme sits
+          on its curve, say that is what Km tells you: doubling from S = Km gives two thirds of top speed,
+          not all of it.
+  - role_id: objective_lecture
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: lc-1-curve
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: The curve and its two numbers
+        text: >-
+          Start from the curve. With a fixed amount of enzyme, the rate climbs almost in proportion at low
+          substrate, then bends and levels off once nearly every active site is busy. Two numbers describe
+          it: Vmax, the plateau, and Km, the substrate concentration at half of Vmax. Write the equation on
+          the board:
+        board: |-
+          v = Vmax × S / (Km + S)
+          At S = Km, the rate is Vmax / 2.
+      - claim_id: lc-1-read
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: Reading the numbers from a graph
+        text: >-
+          Read Vmax as the level the curve approaches, halve it, go across to the curve, and drop straight
+          down to the substrate axis: that is Km. Warn that a curve measured only on its rising part gives a
+          plateau that is too low, and so a Km that is too small.
+      - claim_id: lc-1-fraction
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: Where S sits relative to Km
+        text: >-
+          Before any arithmetic, ask where S sits relative to Km. Dividing the equation by Vmax gives the
+          fraction of top speed, S / (Km + S). The table shows how slowly it approaches one: nine times as
+          much substrate takes the enzyme only from half speed to 90 percent.
+  - role_id: objective_worked_examples
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: we-1
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: Work both examples at the board, writing every number as you say it.
+  - role_id: objective_confusions
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: cf-1-flat
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: Km is where the curve levels off.
+        text: Point to the plateau and halve it. Km is where the curve reaches that half value, on the steep early part.
+      - claim_id: cf-1-fast
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: A bigger Km means a faster enzyme.
+        text: Speed at saturation is Vmax, a separate number. Km says how much substrate it takes to get halfway there.
+      - claim_id: cf-1-highest
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: The highest rate we measured is Vmax.
+        text: Only if the curve had leveled off. If the rates were still climbing, the true plateau is higher.
+  - role_id: objective_quick_check
+    scope: o1
+    status: satisfied
+    claims: []
+  - role_id: objective_notes_space
+    scope: o1
+    status: satisfied
+    claims:
+      - claim_id: nt-1
+        register: derived
+        presentation: record_only
+        source_ref: profile
+        text: The rendered writable lines are unnamed blank space belonging to whoever holds the paper; nothing else is asserted.
+  # ======================== Objective 2: tell a competitive inhibitor from a noncompetitive one ========================
+  - role_id: objective_takeaways
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: tk-2-comp
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: A competitive inhibitor raises the apparent Km and leaves Vmax unchanged, so enough substrate restores the rate.
+      - claim_id: tk-2-non
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: A noncompetitive inhibitor lowers Vmax and leaves Km unchanged, so no amount of substrate restores the rate.
+      - claim_id: tk-2-end
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: "Look at the high-substrate end of the curve: that is where the two kinds of inhibitor differ."
+  - role_id: objective_warm_up
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: wu-2-q
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        topic: Can more substrate beat a drug?
+        text: "Put this question on the board as the class settles:"
+        board: A drug slows an enzyme. Can giving the enzyme much more substrate bring the rate back? Say what your answer depends on.
+      - claim_id: wu-2-listen
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        text: >-
+          Take two answers and listen for where the drug binds. If no one says it, ask whether the drug and
+          the substrate could be competing for the same spot; that question is this objective's lecture.
+  - role_id: objective_lecture
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: lc-2-page
+        register: derived
+        presentation: body
+        source_ref: public_course:course-draft-bundle/content/unit-01-enzyme-kinetics.qmd
+        text: A competitive inhibitor raises the apparent Km and leaves Vmax unchanged; a noncompetitive inhibitor lowers the apparent Vmax and leaves Km unchanged.
+      - claim_id: lc-2-compete
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: Competing for the active site
+        text: >-
+          A competitive inhibitor resembles the substrate and binds the active site without being
+          converted. Substrate and inhibitor compete, so more substrate is needed for any given rate and the
+          half-saturation point moves right. At very high substrate, substrate wins nearly every site and
+          the enzyme still reaches the same plateau. Write the shift on the board:
+        board: "Competitive: apparent Km = Km × (1 + I / KI), and Vmax is unchanged."
+      - claim_id: lc-2-away
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: Acting away from the active site
+        text: >-
+          A noncompetitive inhibitor binds elsewhere. An enzyme molecule carrying it can bind substrate but
+          cannot convert it, so it is out of service. Fewer working molecules mean a lower plateau, while the
+          free ones still reach half their own top speed at the same Km. More substrate cannot help.
+        board: "Noncompetitive: apparent Vmax = Vmax / (1 + I / KI), and Km is unchanged."
+      - claim_id: lc-2-tell
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        subheading: Telling them apart
+        text: >-
+          Send the class to the right-hand end of the graph. If the inhibited curve creeps up toward the
+          same plateau, the inhibitor is competitive; if it has flattened at a lower level, it is
+          noncompetitive. At low substrate the two can look alike, as the shared table shows at 4 mM. The
+          diagram asks the competitive case's key question.
+  - role_id: objective_worked_examples
+    scope: o2
+    status: satisfied
+    claims: []
+  - role_id: objective_confusions
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: cf-2-vmax
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: An inhibitor lowers Vmax.
+        text: Only a noncompetitive one. Ask what happens at very high substrate; a competitive inhibitor's curve still climbs to the same plateau.
+      - claim_id: cf-2-low
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: Both inhibitors give the same rate, so they work the same way.
+        text: At 4 mM they do. Look at 36 mM in the shared table, where P leaves 60 of the 72 and Q leaves only 36.
+      - claim_id: cf-2-favorable
+        register: guide_suggestion
+        presentation: body
+        drafted: true
+        student_says: The inhibitor makes the reaction less favorable.
+        text: An inhibitor changes how fast the enzyme works, not the reaction's free-energy change. It slows the rate and does not shift the equilibrium.
+  - role_id: objective_quick_check
+    scope: o2
+    status: satisfied
+    claims: []
+  - role_id: objective_notes_space
+    scope: o2
+    status: satisfied
+    claims:
+      - claim_id: nt-2
+        register: derived
+        presentation: record_only
+        source_ref: profile
+        text: The rendered writable lines are unnamed blank space belonging to whoever holds the paper; nothing else is asserted.
+visuals:
+  - visual_id: v-fractions
+    primitive: semantic_table
+    placement: {scope: o1, role_id: objective_lecture}
+    description: The course page's table of how the fraction of top speed grows with substrate concentration.
+    adaptation:
+      source_concept: the course page's table of the fraction of Vmax at multiples of Km
+      preserved_information: each substrate concentration and its fraction of Vmax, row for row
+      source_ref: public_course:course-draft-bundle/content/unit-01-enzyme-kinetics.qmd
+    payload:
+      header: [Substrate concentration, Fraction of Vmax]
+      rows:
+        - [S = Km, "1/2"]
+        - [S = 3 Km, "3/4"]
+        - [S = 9 Km, "9/10"]
+        - [S = 99 Km, "99/100"]
+  - visual_id: v-fingerprints
+    primitive: semantic_table
+    placement: {scope: o2, role_id: objective_lecture}
+    description: The course page's table of how each kind of inhibitor changes the saturation curve.
+    adaptation:
+      source_concept: the course page's table for telling the two kinds of inhibitor apart on a graph
+      preserved_information: each feature of the curve and how each inhibitor changes it, row for row
+      source_ref: public_course:course-draft-bundle/content/unit-01-enzyme-kinetics.qmd
+    payload:
+      header: [What you see, Competitive inhibitor, Noncompetitive inhibitor]
+      rows:
+        - [Plateau Vmax, Unchanged, Lowered]
+        - [Half-saturation point Km, Moves to higher S, Unchanged]
+        - [Curves at very high substrate, Converge, Stay apart]
+        - ["Can more substrate restore the rate?", "Yes", "No"]
+  - visual_id: v-route
+    primitive: causal_diagram
+    placement: {scope: o2, role_id: objective_lecture}
+    description: How a competitive inhibitor reaches the rate, and the one arrow to question.
+    payload:
+      nodes:
+        - {node_id: inhibitor, label: Competitive inhibitor concentration}
+        - {node_id: km, label: Apparent Km}
+        - {node_id: substrate, label: Substrate concentration}
+        - {node_id: vmax, label: Plateau Vmax}
+        - {node_id: rate, label: Initial rate}
+      edges:
+        - {from: inhibitor, to: km, label: raises it}
+        - {from: km, to: rate, label: slows the climb}
+        - {from: substrate, to: rate, label: fills active sites}
+        - {from: vmax, to: rate, label: sets the ceiling}
+        - {from: inhibitor, to: vmax, label: "lowers it?", in_question: true}
+worked_examples:
+  - example_id: e1
+    order_index: 1
+    objective_scope: o1
+    title: Reading Enzyme H's two numbers
+    setting: Enzyme H in a test tube
+    statement: >-
+      With a fixed amount of Enzyme H and no inhibitor, the initial rate is 40 µmol/min at 4 mM
+      substrate, 60 at 12 mM and 72 at 36 mM, and the curve levels off toward 80 µmol/min. Find Vmax and
+      Km, then use the equation to check the three rates.
+    steps:
+      - title: Read the plateau
+        text: The rates level off toward 80 µmol/min, so Vmax = 80 µmol/min.
+      - title: Halve it and read across
+        text: Half of 80 is 80 / 2 = 40 µmol/min, and the rate is 40 at 4 mM, so Km = 4 mM.
+      - title: Check with the equation
+        text: Divide S by Km + S to get the fraction of top speed, then multiply by Vmax.
+        table:
+          header: [Substrate S, Fraction S / (Km + S), Rate 80 × fraction]
+          rows:
+            - [4 mM, 4 / 8 = 0.5, 40 µmol/min]
+            - [12 mM, 12 / 16 = 0.75, 60 µmol/min]
+            - [36 mM, 36 / 40 = 0.9, 72 µmol/min]
+    ask_the_class:
+      - question: Where does Km sit on the curve, on the steep part or the flat part?
+        expected_answer: On the steep part. At S = Km the enzyme runs at only half its top speed.
+        at_step: 2
+    answer: Vmax = 80 µmol/min and Km = 4 mM. The equation gives 40, 60 and 72 µmol/min at 4, 12 and 36 mM, matching the measurements.
+    emphasize: "Find where S sits relative to Km first: at Km, half speed; at three times Km, three quarters; at nine times Km, nine tenths."
+    common_error: Reading Km off the flat part of the curve, where the rate is already close to Vmax.
+    arithmetic_evidence:
+      - {expression: 80/2, equals: 40}
+      - {expression: 4/(4+4), equals: 0.5}
+      - {expression: 12/(4+12), equals: 0.75}
+      - {expression: 36/(4+36), equals: 0.9}
+      - {expression: 80*0.75, equals: 60}
+      - {expression: 80*0.9, equals: 72}
+  - example_id: e2
+    order_index: 2
+    objective_scope: o1
+    title: Measurements that stop too early
+    setting: A lab group's short run of measurements
+    statement: >-
+      Enzyme H has Vmax = 80 µmol/min and Km = 4 mM. A lab group measured it only up to 12 mM, where the
+      rate was 60 µmol/min, took 60 as Vmax, and read Km as the concentration giving half of 60. Find the
+      Km the group would read, and explain why it is too small.
+    steps:
+      - title: The group's half-rate
+        text: The group halves 60 and looks for 60 / 2 = 30 µmol/min, below the true half-rate of 40.
+      - title: Where the true curve gives 30
+        text: Solve 80 × S / (4 + S) = 30. Then 80 S = 120 + 30 S, so 50 S = 120 and S = 2.4 mM.
+      - title: Compare with the true Km
+        text: 2.4 mM is below the true Km of 4 mM, because the plateau the group halved was too low.
+    ask_the_class:
+      - question: How could the group have seen from the data that the curve had not leveled off?
+        expected_answer: The rate was still climbing between the last two measurements. A plateau needs several readings at about the same height.
+    answer: The group reads Km = 2.4 mM, too small, because 60 µmol/min is below the true plateau of 80, so its half, 30, is below the true half-rate of 40.
+    emphasize: A curve that has not leveled off gives a plateau that is too low, and every number read from it inherits the error.
+    common_error: Taking the highest measured rate as Vmax while the curve is still rising.
+    arithmetic_evidence:
+      - {expression: 60/2, equals: 30}
+      - {expression: 50*2.4, equals: 120}
+      - {expression: 80*2.4/(4+2.4), equals: 30}
+  - example_id: e3
+    order_index: 3
+    objective_scope: o2
+    title: A competitive inhibitor in numbers
+    setting: Inhibitor P and Enzyme H
+    statement: >-
+      Inhibitor P competes with the substrate for Enzyme H's active site (Vmax = 80 µmol/min, Km = 4 mM).
+      At the concentration used, I = 2 KI. Find the apparent Km, the rates with P at 4, 12 and 36 mM, and
+      the substrate concentration that restores the 40 µmol/min Enzyme H makes at 4 mM without P.
+    steps:
+      - title: Find the apparent Km
+        text: Apparent Km = 4 × (1 + 2) = 12 mM. Vmax stays at 80 µmol/min.
+      - title: Find the rates with P
+        text: Use the same equation with the apparent Km in place of Km.
+        table:
+          header: [Substrate S, Rate with P, Rate without P]
+          rows:
+            - [4 mM, 80 × 4 / (12 + 4) = 20, "40"]
+            - [12 mM, 80 × 12 / (12 + 12) = 40, "60"]
+            - [36 mM, 80 × 36 / (12 + 36) = 60, "72"]
+      - title: Restore the rate
+        text: 40 µmol/min is half of the unchanged Vmax, and with P half of Vmax comes at the apparent Km, 12 mM, which is 12 / 4 = 3 times as much substrate.
+    ask_the_class:
+      - question: As the substrate keeps rising past 36 mM, does the gap between the two curves grow or shrink?
+        expected_answer: It shrinks. At very high substrate both curves approach the same plateau of 80 µmol/min.
+        at_step: 2
+    answer: The apparent Km is 12 mM. With P the rates are 20, 40 and 60 µmol/min at 4, 12 and 36 mM, and raising the substrate to 12 mM restores 40 µmol/min.
+    emphasize: A competitive inhibitor only moves the half-saturation point. Enough substrate still reaches the same plateau.
+    common_error: Lowering Vmax as well as raising Km.
+    arithmetic_evidence:
+      - {expression: 4*(1+2), equals: 12}
+      - {expression: 80*4/(12+4), equals: 20}
+      - {expression: 80*12/(12+12), equals: 40}
+      - {expression: 80*36/(12+36), equals: 60}
+      - {expression: 12/4, equals: 3}
+  - example_id: e4
+    order_index: 4
+    objective_scope: o2
+    title: Telling P from Q in a table
+    setting: The shared table of Enzyme H's rates
+    statement: >-
+      The table gives Enzyme H's initial rates, in µmol/min, with no inhibitor, with Inhibitor P and with
+      Inhibitor Q. Decide which inhibitor is competitive and which is noncompetitive, and say what Q does
+      to the plateau.
+    table:
+      kind: data
+      header: [Substrate S, No inhibitor, With P, With Q]
+      rows:
+        - [4 mM, "40", "20", "20"]
+        - [12 mM, "60", "40", "30"]
+        - [36 mM, "72", "60", "36"]
+    steps:
+      - title: Look at low substrate first
+        text: At 4 mM both inhibitors give 20 µmol/min, so this row alone cannot tell them apart.
+      - title: Divide by the uninhibited rate
+        text: Divide each inhibited rate by the rate without inhibitor at the same S.
+        table:
+          header: [Substrate S, P / none, Q / none]
+          rows:
+            - [4 mM, 20 / 40 = 0.5, 20 / 40 = 0.5]
+            - [12 mM, 40 / 60 ≈ 0.67, 30 / 60 = 0.5]
+            - [36 mM, 60 / 72 ≈ 0.83, 36 / 72 = 0.5]
+      - title: Read the pattern
+        text: P's share climbs from 0.5 toward 1 as substrate rises, so P is competitive. Q's share stays at 0.5, so Q is noncompetitive, with a plateau of 80 / 2 = 40 µmol/min.
+    ask_the_class:
+      - question: From the 4 mM row alone, can you tell the two inhibitors apart?
+        expected_answer: No. Both give 20 µmol/min there; only the higher concentrations separate them.
+        at_step: 1
+    answer: P is competitive, since its share of the uninhibited rate climbs from 0.5 toward 1 as substrate rises. Q is noncompetitive; it leaves half the rate at every concentration, a plateau of 40 µmol/min.
+    emphasize: Two inhibitors can look identical at low substrate. The high-substrate end of the curve is where they differ.
+    common_error: Deciding from the 4 mM row alone, where both inhibitors give 20 µmol/min.
+    arithmetic_evidence:
+      - {expression: 20/40, equals: 0.5}
+      - {expression: 30/60, equals: 0.5}
+      - {expression: 36/72, equals: 0.5}
+      - {expression: 80/2, equals: 40}
+quick_checks:
+  - objective_scope: o1
+    topic: Reading a new enzyme's curve
+    question: >-
+      An enzyme's rates level off toward 50 µmol/min and reach 25 µmol/min at 3 mM substrate. What are
+      Vmax and Km, and what rate does the equation predict at 9 mM?
+    expected_answer: >-
+      Vmax = 50 µmol/min and Km = 3 mM, since 25 is half of 50. At 9 mM, v = 50 × 9 / (3 + 9) = 450 / 12
+      = 37.5 µmol/min, three quarters of Vmax, because 9 mM is three times Km.
+    arithmetic_evidence:
+      - {expression: 50*9/(3+9), equals: 37.5}
+      - {expression: 450/12, equals: 37.5}
+  - objective_scope: o2
+    topic: A plateau cut in half
+    question: >-
+      With an inhibitor present, an enzyme's curve levels off at half its usual plateau but still reaches
+      half of that lower plateau at the usual Km. Which kind of inhibitor is it, and would more substrate
+      restore the rate?
+    expected_answer: >-
+      Noncompetitive, since Vmax is lowered and Km is unchanged. More substrate cannot restore the rate,
+      because the inhibitor does not compete with the substrate; the top speed itself is lower.
+extra_problems:
+  - problem_id: x1
+    order_index: 1
+    title: Three rates from two numbers
+    setting: A soil bacterium's enzyme
+    task_type: compute
+    level: standard
+    objectives: [o1]
+    prompt: A hypothetical soil bacterium's enzyme has Vmax = 30 µmol/min and Km = 2 mM.
+    parts:
+      - label: a
+        prompt: Predict the rate at S = 2 mM, and give it as a fraction of Vmax.
+        walkthrough: v = 30 × 2 / (2 + 2) = 60 / 4 = 15 µmol/min, one half of Vmax, since S = Km.
+      - label: b
+        prompt: Predict the rate at S = 6 mM, and give it as a fraction of Vmax.
+        walkthrough: v = 30 × 6 / (2 + 6) = 180 / 8 = 22.5 µmol/min, three quarters of Vmax, since S is three times Km.
+      - label: c
+        prompt: Predict the rate at S = 18 mM, and give it as a fraction of Vmax.
+        walkthrough: v = 30 × 18 / (2 + 18) = 540 / 20 = 27 µmol/min, nine tenths of Vmax, since S is nine times Km.
+      - label: d
+        prompt: How many times more substrate takes the enzyme from half speed to 90 percent of top speed?
+        walkthrough: 18 / 2 = 9 times as much substrate.
+    walkthrough: Each answer follows from where S sits relative to Km, at one, three and nine times Km.
+    wrong_turn: Doubling the rate when the substrate doubles. Past Km, each extra millimolar buys less and less rate.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: 30*2/(2+2), equals: 15}
+      - {expression: 30*6/(2+6), equals: 22.5}
+      - {expression: 30*18/(2+18), equals: 27}
+      - {expression: 18/2, equals: 9}
+  - problem_id: x2
+    order_index: 2
+    title: A report with a low plateau
+    setting: A lab group's report on a yeast enzyme
+    task_type: critique
+    level: harder
+    objectives: [o1]
+    prompt: >-
+      A lab group measured a hypothetical yeast enzyme at substrate concentrations up to 18 mM. Their
+      highest rate, 90 µmol/min at 18 mM, was still higher than their rate at 12 mM, and they reported Vmax = 90
+      µmol/min and Km = 3.6 mM. A later fit over a wider range gives Vmax = 120 µmol/min and Km = 6 mM.
+      Critique the report, and check the group's numbers against the fitted curve.
+    walkthrough: >-
+      The rates were still climbing, so 90 µmol/min is not a plateau. On the fitted curve the rate at 18 mM
+      is 120 × 18 / (6 + 18) = 2160 / 24 = 90 µmol/min, only three quarters of the true Vmax. Halving 90
+      gives 45, and the fitted curve reaches 45 at 120 × 3.6 / (6 + 3.6) = 432 / 9.6 = 45, so 3.6 mM is
+      where the group read its half-rate: a Km that is too small because the plateau was too low.
+      Measuring out to 54 mM, 54 / 6 = 9 times the fitted Km, would have shown a rate of 120 × 54 / (6 + 54) =
+      108 µmol/min, 90 percent of Vmax, with the curve visibly leveling off.
+    wrong_turn: Blaming the arithmetic. The group halved and read correctly; the plateau they halved was too low.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: 120*18/(6+18), equals: 90}
+      - {expression: 2160/24, equals: 90}
+      - {expression: 90/2, equals: 45}
+      - {expression: 120*3.6/(6+3.6), equals: 45}
+      - {expression: 432/9.6, equals: 45}
+      - {expression: 54/6, equals: 9}
+      - {expression: 120*54/(6+54), equals: 108}
+  - problem_id: x3
+    order_index: 3
+    title: Which number moved?
+    setting: Three inhibitors described in a lab notebook
+    task_type: classify
+    level: quick
+    objectives: [o2]
+    prompt: |-
+      For each description of an inhibitor's effect on a saturation curve, say whether the inhibitor is competitive, noncompetitive, or neither pure case.
+      (a) The plateau falls from 50 to 25 µmol/min, and each curve reaches half of its own plateau at 2 mM.
+      (b) The half-saturation point moves from 2 mM to 5 mM, and at very high substrate both curves approach 50 µmol/min.
+      (c) The plateau falls and the half-saturation point moves.
+    walkthrough: |-
+      (a) Noncompetitive: Vmax is halved, 50 / 2 = 25 µmol/min, and Km stays at 2 mM.
+      (b) Competitive: Km rises from 2 to 5 mM, 5 / 2 = 2.5 times as large, and Vmax stays at 50 µmol/min.
+      (c) Neither pure case. An inhibitor that changes both numbers is a mixed inhibitor, which the course page names but the course does not work with.
+    wrong_turn: Calling (a) competitive because the inhibited curve lies lower. Every inhibitor lowers the curve; what matters is which number moves.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: 50/2, equals: 25}
+      - {expression: 5/2, equals: 2.5}
+  - problem_id: x4
+    order_index: 4
+    title: An antibiotic that competes
+    setting: An antibiotic and a bacterial enzyme
+    task_type: compute
+    level: standard
+    objectives: [o2]
+    prompt: >-
+      A hypothetical antibiotic is a competitive inhibitor of a bacterial enzyme with Km = 1 mM and Vmax =
+      40 nmol/min. At the dose given, its concentration in the cell is three times its KI. (a) Find the
+      apparent Km. (b) Find the rate at 1 mM substrate with and without the antibiotic. (c) What substrate
+      concentration restores the uninhibited rate at 1 mM?
+    walkthrough: >-
+      (a) Apparent Km = 1 × (1 + 3) = 4 mM. (b) Without the antibiotic, v = 40 × 1 / (1 + 1) = 20 nmol/min;
+      with it, v = 40 × 1 / (4 + 1) = 8 nmol/min. (c) 20 nmol/min is half of the unchanged Vmax, reached
+      when S equals the apparent Km, so 4 mM, which is 4 / 1 = 4 times the usual substrate.
+    wrong_turn: Lowering Vmax as well. A competitive inhibitor leaves the plateau at 40 nmol/min.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: 1*(1+3), equals: 4}
+      - {expression: 40*1/(1+1), equals: 20}
+      - {expression: 40*1/(4+1), equals: 8}
+      - {expression: 4/1, equals: 4}
+  - problem_id: x5
+    order_index: 5
+    title: An unknown inhibitor in a table
+    setting: A plant enzyme and an unknown inhibitor
+    task_type: interpret
+    level: harder
+    objectives: [o2]
+    prompt: >-
+      Without inhibitor, a hypothetical plant enzyme has Vmax = 70 µmol/min and Km = 5 mM. The table gives
+      its initial rates in µmol/min with and without an unknown inhibitor. Interpret the data: which kind of
+      inhibitor is it, and what are its apparent Vmax and Km?
+    table:
+      header: [Substrate S, No inhibitor, With the inhibitor]
+      rows:
+        - [5 mM, "35", "14"]
+        - [15 mM, "52.5", "21"]
+        - [45 mM, "63", "25.2"]
+    walkthrough: >-
+      Divide each inhibited rate by the uninhibited one: 14 / 35 = 0.4, 21 / 52.5 = 0.4, and 25.2 / 63 =
+      0.4. The inhibitor leaves the same 0.4 of the rate at every concentration, even at 45 mM, so more
+      substrate does not help: it is noncompetitive. Its apparent Vmax is 70 × 0.4 = 28 µmol/min, and half
+      of that, 28 / 2 = 14 µmol/min, is reached at the same 5 mM, so Km is unchanged.
+    wrong_turn: Calling it competitive because the inhibited rate rises with substrate. Both kinds of inhibited curve rise; only a competitive one closes the gap.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: 70*5/(5+5), equals: 35}
+      - {expression: 70*15/(5+15), equals: 52.5}
+      - {expression: 70*45/(5+45), equals: 63}
+      - {expression: 14/35, equals: 0.4}
+      - {expression: 21/52.5, equals: 0.4}
+      - {expression: 25.2/63, equals: 0.4}
+      - {expression: 70*0.4, equals: 28}
+      - {expression: 28/2, equals: 14}
+  - problem_id: x6
+    order_index: 6
+    title: Designing the test for a new compound
+    setting: A new compound in a research lab
+    task_type: design
+    level: stretch
+    objectives: [o1, o2]
+    prompt: >-
+      A research group has a new compound that slows a hypothetical enzyme whose Km is about 2 mM. Design an
+      experiment that decides whether the compound is a competitive or a noncompetitive inhibitor: what you
+      would hold fixed, which substrate concentrations you would use, what you would compare, and what result
+      would point to each kind.
+    walkthrough: >-
+      Hold the amount of enzyme, the temperature and the compound's concentration fixed, and measure initial
+      rates with and without the compound at substrate concentrations from a quarter of Km to ten times it,
+      such as 2 / 4 = 0.5, 2, 6 and 2 × 10 = 20 mM, so the curve is seen both rising and leveling off. Compare the plateaus and the
+      half-saturation points. If the inhibited rates close in on the uninhibited ones at high substrate and
+      the half point moves right, the compound is competitive. If the inhibited curve levels off lower and
+      reaches half its own plateau at the same Km, it is noncompetitive. If both numbers move, it is neither
+      pure case.
+    wrong_turn: Measuring only at low substrate, where the two kinds of inhibitor can slow the rate by the same amount.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: 2/4, equals: 0.5}
+      - {expression: 2*10, equals: 20}
+provenance_and_limits: An instructor review copy of private planning material for this course offering. Drafted suggestions and worked numbers are unreviewed and no review event occurs before this document reaches you, so check them before teaching. Pedagogy, pacing, examples, accessibility provisions, and any use with anyone remain the instructor's decisions.

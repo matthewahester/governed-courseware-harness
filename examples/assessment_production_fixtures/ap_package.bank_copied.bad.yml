@@ -1,0 +1,18 @@
+# SYNTHETIC bad fixture — INERT. A card COPIES item-bank content instead of referencing it by path/role/status.
+# Expected: BLOCK (bank material is referenced, never copied).
+schema_type: ap_package
+bad_for: [ap_package_structure]
+expect_error_contains: "COPIES bank"
+public_outline_owner: authoring
+production_plan:
+  planned: [card_a]
+cards:
+  - {card_id: card_a, status: produced, bank_content: "Q1 (copied verbatim from the bank): a synthetic word problem stem."}
+manifest:
+  planned: [card_a]
+  produced: [card_a]
+  held: []
+  deferred: []
+review_checklist:
+  covers_produced: [card_a]
+  review_prompts: ["Is each draft a real, answerable assignment?"]

@@ -1,0 +1,40 @@
+# v3 record — Assessment Production artifact contract. NON-EXECUTABLE (the package-level review checklist).
+id: contract:ap_package_review_checklist
+kind: artifact_contract
+version: 0.1.0
+title: AP Package Review Checklist
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/runbooks/assessment/assessment_production_private.yml (_assessment_review_checklist.md; ONE neutral package-level checklist)
+  disposition: port_with_rewrite
+summary: >
+  ONE neutral, package-level instructor read-through checklist — the AP draft flow's 'review' deliverable. It
+  carries neutral review PROMPTS (is each draft a real, answerable assignment; is the package key-free; is the
+  accounting honest) and states which produced artifacts it covers. It carries NO rubric dimensions, point
+  values, scoring, or grading configuration — those belong to a SEPARATELY authorized module (Tranche 5C). It
+  prepares a human review; it certifies nothing.
+required_fields:
+  - checklist_id                           # synthetic id
+  - review_prompts                         # neutral instructor read-through prompts (no scoring)
+  - covers_produced                        # the produced card_ids this checklist covers
+  - boundary_statement                     # private; no rubric/points/scoring
+review_rule: >
+  ONE neutral package-level checklist covering every produced artifact; it carries NO rubric dimension, point
+  value, scored criterion, grading tolerance, or LMS grading configuration (a scored rubric in the checklist is
+  rejected). It is human-review PREPARATION, never a verdict.
+checked_by: check:ap_package_structure
+also_checked_by:
+  - check:ap_private_boundary
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+private_public_boundary: >
+  PRIVATE review-prep record — off the render allow-list. No scoring/rubric/points; no release claim.
+gate_effect: >
+  Review-preparation structure only — present and covering the produced set, scoring-free. It certifies no
+  quality, correctness, or release readiness.
+human_reserved: the review itself (a human reads and judges); acceptance; release.
+limitations: >
+  EVIDENCE + review preparation, not authority. It frames a human read-through; it scores nothing and
+  certifies nothing. Scored rubrics / grading are Tranche 5C.

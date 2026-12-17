@@ -1,0 +1,55 @@
+# v3 canonical control — an assessment_control: assessment VALIDITY (delivery / prompt-sufficiency / stimulus
+# semantics / rendered-semantic review). Validity-mode governance FAILS CLOSED where required.
+id: control:assessment_validity
+kind: assessment_control
+version: 0.1.0
+title: Assessment validity — delivery, prompt sufficiency, and stimulus semantics
+owner: assessment_production           # the assessment-DOCTRINE owner (a PRIVATE AP draft-flow control)
+default_control_level: strict_completeness   # a required-mode run's delivery / sufficiency / stimulus contracts must be complete + internally consistent, and its rendered-semantic review recorded, before the package is accepted
+decision_authority: reviewer           # a reviewer confirms the declared contracts are apt + performs the rendered-semantic review; whether a declaration is apt, the review answers, and any release stay human-reserved (authority-model 3)
+provenance:
+  v2_source: curriculum-agent-v2/controls/assessment/assessment_validity.yml
+  disposition: port_with_rewrite
+summary: >
+  A private AP run makes its DELIVERY conditions, per-item PROMPT SUFFICIENCY, and per-figure STIMULUS SEMANTICS
+  explicit as structured declarations BEFORE item authoring, and records a rendered-semantic-integrity REVIEW as
+  evidence, so stimulus and delivery semantics are COHERENT with the declared assessment form. It catches defects
+  a full-course draft can ship with while every prior gate is green: a delivery-mode contradiction (an oral
+  assessment demanding a written submission; a closed-book handwritten exam whose response medium is LaTeX); a
+  prompt that requests an output its givens do not determine; a stimulus that leaks a fact the student must derive,
+  drops a referenced annotation, or shows the wrong geometry; and a workload with no credible time budget.
+  DECLARED-FACT + cross-surface reconciliation only — it certifies NO pedagogy, difficulty, assessment validity of
+  the content, correctness, accessibility, or release, and produces no keys/points/rubrics. The rendered-semantic
+  review is evidence about the rendered assessment's MEANING and COMPLETENESS — it is NOT PDF pagination,
+  correctness, accessibility, LMS readiness, or release, and may never be inferred from successful compilation or
+  pagination alone.
+applies_when: >
+  A private AP run declaring an assessment_validity section on contract:ap_production_plan. required is the
+  governing DEFAULT (an omitted mode normalizes to required): each produced artifact declares a resolvable
+  delivery (contract:ap_production_plan default + per-member contract:assessment_production_card override) and
+  per-item item_sufficiency, each student-embedded stimulus declares stimulus_semantics, and a
+  contract:rendered_semantic_review record covers every produced artifact. optional is a complete evaluation in
+  ADVISORY posture (still requires structurally complete declarations + a substantive rationale; NOT equivalent to
+  passing the required gate).
+does_not_apply_when: >
+  mode: intentionally_absent (with a substantive, non-placeholder recorded rationale) records that validity
+  evaluation was DELIBERATELY NOT performed (never a validated / normal posture); and a legacy manifest declaring
+  no validity mode is a clearly-labelled NOT-validated SKIP at the checker boundary only (never a pass). optional
+  / intentionally_absent both REQUIRE a rationale; a missing / placeholder rationale is a configuration ERROR
+  (validity-mode governance fails closed). It never authorizes producing any graded artifact, key, rubric, or
+  point value.
+required_trace: >
+  an assessment_validity section (mode + rationale) + a package-default assessment_delivery on
+  contract:ap_production_plan; per-member delivery overrides + per-item item_sufficiency + per-figure
+  stimulus_semantics on contract:assessment_production_card; a contract:rendered_semantic_review record covering
+  every produced artifact; all reconciled by check:ap_assessment_validity; and a run-report "assessment_validity"
+  line stating the mode + the timing advisories + that the rendered-semantic review is required post-generation.
+  (docs/trace-reporting.md.)
+limitations: >
+  It reconciles AUTHOR DECLARATIONS (delivery / givens / requested outputs / stimulus semantics) for internal +
+  cross-surface consistency and requires the rendered-review lens as recorded EVIDENCE. Whether a declaration is
+  APT (a domain mislabelled, a time estimate optimistic, a figure's declared entities wrong) and whether the
+  rendered-review ANSWERS are correct are human/agent judgment; it reads no question prose, opens no image, and
+  recomputes no mathematics. It is NOT human release authority, does NOT authorize private item/key/rubric/package
+  generation, and certifies nothing about assessment validity of the content, difficulty, correctness,
+  accessibility, or release. It never removes or weakens accessibility text.

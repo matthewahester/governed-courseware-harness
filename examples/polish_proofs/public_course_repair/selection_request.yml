@@ -1,0 +1,28 @@
+# The explicit resolution REQUEST for the authorized Proof-1 public-course repair (SYNTHETIC).
+# The bounded resolver (scripts/polish_resolver.py) resolves this against v3 canonical records + registry.
+id: selection_request:public_course_repair
+requested_runbook: runbook:polish:polish_repair_authoring
+# The base invariant profile the resolver expands into the invariant control floor (Tranche 3).
+control_profile: control_profile:base_invariant
+selected_controls:
+  - policy:polish_change_envelope
+  - policy:polish_route_and_disposition
+  - policy:polish_recheck_and_closure   # required by the repair runbook it selects
+# Which invariant floor controls this synthetic operation actually EXERCISES (honest; the rest are
+# resolved but marked not_applicable with a recorded reason — never fabricated as exercised).
+exercised_invariants:
+  - control:boundary_public_private_lms
+invariant_notes:
+  control:release_human_authority: Polish repair never releases; no release/deploy/publish gate is flipped.
+  control:source_authority_classification: Synthetic content only; no external source is used, cited, or adapted.
+  control:accessibility_rendered_review: This repair makes no accessibility claim; no rendered review is performed.
+  policy:narrative_charter_wins: A repair binds an existing baseline; no intake/charter is present to conflict.
+template_profile_selection:
+  - template_profile: template_profile:page_anatomy_public_course_page
+    expected_kind: page_anatomy
+    expected_surface: public
+operation:
+  lane: authoring
+  authorization: draft
+  target_surface: public
+  owner: authoring

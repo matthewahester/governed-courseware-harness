@@ -1,0 +1,131 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape). v3-native.
+# EXTENDS the existing template/profile architecture (contract:template_profile) with one further
+# template_kind. It is NOT a parallel profile system: a course-family profile is an ordinary canonical
+# template_profile record, registered in the same registry, pinned by the same bounded resolver, selected
+# through the same contract:template_profile_selection, and bound by the same authority-safety rules.
+id: contract:course_family_page_profile
+kind: artifact_contract
+version: 0.1.0
+title: Course-family page-anatomy profile
+owner: authoring
+target_surface: public
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  A reusable, declarative description of how ONE COURSE FAMILY's public lesson pages are actually built:
+  its title model, its semantic structural roles and the labels/aliases that denote them, how each
+  expectation applies, its named page variants, its common-but-not-required patterns, and its permitted
+  exceptions. It exists so that a course is reviewed against ITS OWN conventions instead of a generic page
+  profile written for a different family.
+why_not_the_generic_page_anatomy_kind: >
+  The generic template_kind `page_anatomy` expresses exactly one thing — a title level plus a flat list of
+  required section names at levels — and is consumed by check:template_conformance. It cannot express a
+  PROHIBITED duplicate title, accepted aliases, semantic roles distinct from labels, applicability,
+  variants, optional or topic-dependent patterns, permitted exceptions, or an unresolved posture decision.
+  A separate template_kind keeps the two records unambiguous about which engine owns them, and makes a
+  selection that asks for a course-family profile structurally unable to resolve the generic one.
+template_kind: course_family_page_anatomy
+required_fields:
+  # --- identity + inheritance ---
+  - id
+  - kind                        # template_profile
+  - template_kind               # course_family_page_anatomy
+  - version
+  - title
+  - surface
+  - lifecycle                   # proposed | active | deprecated
+  - intended_artifact_family
+  - selection_evidence          # why THIS family needs its own profile (the evidence that selected it)
+  - provenance
+  - overrides_controls          # must be exactly false
+  - does_not_override           # must include boundary, release, correctness, source, security
+  - grants_no_authority         # the five explicit false declarations (see below)
+  - inherited_controls          # the department controls this profile defers to
+  # --- expectations ---
+  - title_policy                # yaml_title, markdown_h1, permitted_title_source_combinations, authority_basis
+  - match_policy                # default_mode (exact|normalized|normalized_prefix), prefix_separators
+  - variants                    # each: variant_id, default?, selection_rules, evidence
+  - structural_roles            # see below
+  - order_policy                # strict_relative | advisory | none
+optional_fields:
+  - expectation_group           # a named scope anchor an INDEPENDENT human posture decision may reference
+  - trusted_metadata_fields     # the only page metadata a variant rule may read
+  - unresolved_variant_behavior # review_required (default) | default_variant
+  - optional_patterns           # common but non-required structures; advisory | topic_dependent only
+  - permitted_exceptions        # named, scoped, evidence-bearing exceptions
+  - unresolved_decisions        # open human decisions, with decision_options and a conservative behaviour
+  - finding_behavior            # SEVERITY tuning only, capped by the engine ceiling
+  - limitations
+structural_role_fields:
+  - role_id                     # the SEMANTIC identity, independent of any display string
+  - expectation_group           # OPTIONAL scope anchor; the only handle an independent human posture
+                                #   decision may grab. Required in practice for a `required` expectation
+                                #   grounded in human_profile_decision that no declared decision covers,
+                                #   otherwise that expectation is permanently un-groundable.
+  - preferred_label             # the family's preferred display label
+  - accepted_labels             # aliases that denote the SAME role
+  - accepted_anchors            # governed anchors that denote the same role when the label differs
+  - match_mode                  # optional per-role override of match_policy.default_mode
+  - prefix_separators           # optional per-role override, for normalized_prefix matching
+  - label_policy                # preferred_enforced | aliases_equal
+  - expected_level              # 1-6
+  - cardinality                 # {min, max}
+  - order_index                 # relative order within the family
+  - applicability               # {default: <mode>, <variant_id>: <mode>, ...}
+  - authority_basis             # REQUIRED whenever any applicability is `required`
+  - rationale
+  - evidence
+applicability_modes: [required, advisory, optional, topic_dependent, not_applicable, human_decision_pending]
+applicability_note: >
+  These describe HOW an expectation applies. They are NOT a readiness ladder and are never conflated with
+  gate_status, control_level, or decision_authority. A missing advisory, optional, or not-applicable
+  expectation is not a failure.
+authority_basis_kinds: [inherited_control, department_invariant, human_profile_decision]
+authority_grounding_rule: >
+  A `required` expectation produces a probable-inconsistency finding ONLY when its authority_basis is
+  actually grounded: an inherited_control / department_invariant basis must name a control the profile
+  lists in inherited_controls AND that the run's selected control set actually EXERCISES; a
+  human_profile_decision basis requires a SEPARATE, human-authored decision record
+  (contract:polish_course_family_profile_decision) that binds to this course identity, this profile id and
+  this profile VERSION, and records `required` for a scope THIS PROFILE declares. Otherwise the expectation
+  is evaluated at ADVISORY posture and the downgrade is recorded as evidence. Writing `required` in a
+  profile therefore cannot, by itself, create blocking authority — and neither can approving the profile
+  from inside the profile, because no field of the profile is read as evidence of human approval.
+profile_cannot_authorize_itself: >
+  A profile DEFINES expectations and confers nothing. Whether it APPLIES to a course (selection) and
+  whether its profile-only expectations are BLOCKING (posture) are independent human decisions recorded
+  outside it. Consequently a profile may not carry approved_by, approval_ref, human_approved,
+  profile_approved, or selected_for_course; `lifecycle` is descriptive metadata and grounds nothing. None
+  of an operation spec, a report, durable state, a fixture, an observation record, or analyzer output can
+  supply that grounding either — only a verified human decision record can.
+variant_selection_rule: >
+  A variant is selected by durable profile-declared rules. `profile_declared_path_pattern` is trusted
+  profile data. `artifact_metadata` reads the page itself and may decide only a variant that RELAXES
+  NOTHING relative to the default variant (relaxation is computed by the engine from the profile's own
+  applicability data, never declared); otherwise it is corroborating evidence only. This is what prevents
+  a page from asserting its way into an easier variant.
+grants_no_authority:
+  summary: >
+    A mandatory, explicit block. Every key must be exactly false, and it is checked both statically
+    (check:course_family_page_profile) and at runtime before any evaluation runs.
+  keys: [write_authorization, correctness_certification, accessibility_certification, release_authority, operating_authorization]
+forbidden:
+  - recording its own approval or selection (approved_by, approval_ref, human_approved, profile_approved,
+    selected_for_course) — the approved thing may not be the approver
+  - conferring write authorization, or naming a writable scope or an authorized preview id
+  - certifying correctness, accessibility conformance, source legality, or release readiness
+  - overriding a control, the public/private/LMS boundary, or any human-reserved decision
+  - carrying a private item-content field name or a private-marked path
+  - carrying a pre-baked human answer to one of its own unresolved decisions
+  - setting a finding class, choosing an evaluation outcome, or raising a severity above the engine ceiling
+  - declaring a `required` conservative behaviour for an UNRESOLVED decision
+  - a variant named `default` (it would shadow the applicability fallback key)
+  - one label or anchor denoting two different semantic roles within one profile
+checked_by: check:course_family_page_profile
+selected_by: contract:template_profile_selection
+consumed_by: runbook:polish:polish_format_consistency
+limitations: >
+  A profile SHAPES review. It certifies no pedagogy, correctness, accessibility, source legality, or
+  release readiness, and it grants no operating or write authority of any kind.

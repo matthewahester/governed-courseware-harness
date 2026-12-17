@@ -1,0 +1,93 @@
+# curriculum-agent-v3 - OWNER ACTIVATION: the Studio Authoring Bridge integration seam, routes A and C, for each
+# installation's own owner.
+#
+# WHAT THIS IS. Matt Hester's explicit in-session decision of 2026-12-02, after the independent review of packet G1
+# ("G1 activation (2026-12-02): I activate the bridge contract 0.14.0 for each installation's own owner on routes A and C."),
+# making the Studio Authoring Bridge's production path of contract 0.14.0, drafting and the syllabus reading, an ACTIVE
+# integration seam of this harness, for routes A and C only, for each installation's own owner (amendment 3 to the
+# source-use posture, the contract's source_use.users): each owner drafts in their own installed Governed Courseware
+# Studio, on route A through their own Claude Code sign-in and on route C through their own model connections
+# (amendment 2), and uses the syllabus reading on their own syllabi (amendment 1). Amendment 3 rests on his D13 of
+# 2026-12-01 ("D13: amend activation scope to each installation's own owner via G1"), his choice of option (a) in the
+# decision table of the release's standalone web scoping. This record binds the activated contract and check records
+# by exact path and SHA-256, so a later edit to either is visible as drift against this decision. It was recorded by
+# Claude Code, refreshing packet GCS-REL-G1's record after its review; the recording decides nothing. The records of
+# 2026-10-24, which activated 0.9.0, 2026-10-27, which activated 0.11.0, 2026-10-30, which activated 0.12.0, and
+# 2026-11-06, which activated 0.13.0 for the decision maker's own use, stay unedited in the contract's
+# activation_history and activate nothing.
+#
+# HOW IT IS ENFORCED. The bridge's runtime gate is the contract's own `activation` line; this record is
+# not read at run time. The bridge's check (check:v3_studio_authoring_bridge) fails unless an active
+# contract has exactly one such record, valid and pinning the contract's and the check's current bytes,
+# and an inactive contract has none. The Studio runs only a sealed export of a v3 commit whose checks
+# passed.
+#
+# WHAT IT IS NOT. Not route B, not the web site, not use of an installation by anyone other than its owner, not a
+# real-course run for anyone else, not other people's syllabi, not publication, not a release, not acceptance of any
+# draft, and not a widening of the source-use limits.
+schema_type: integration_seam_activation
+activation_id: studio-authoring-bridge-2026-12-02
+seam: contract:studio_authoring_bridge
+decision_maker: Matt Hester
+decision_source: explicit_decision_in_session
+decided_on: "2026-12-02"
+recorded_by: Claude Code (GCS-REL-G1 refresh, after its review)
+status: recorded
+response_verbatim: "G1 activation (2026-12-02): I activate the bridge contract 0.14.0 for each installation's own owner on routes A and C."
+activates:
+  contract:
+    id: contract:studio_authoring_bridge
+    version: "0.14.0"
+    record: contracts/integration/studio_authoring_bridge.yml
+    sha256: 3387657a36919922b0b5dce5d69ae8ac398a9e1c9a6c6ba9f9372cb28f18bb31
+  check:
+    id: check:v3_studio_authoring_bridge
+    version: "0.14.0"
+    record: checks/integration/studio_authoring_bridge.yml
+    sha256: f39f8f24f88a8c6c7a8e0e61aefd046793e6cd15259f853182443fe5ddf1ce3a
+  protocol: curriculum-agent-studio-authoring-bridge/v0.1
+scope:
+  routes:
+    - A
+    - C
+  route_a: Claude Code, through the installation owner's own sign-in (the owner's own plan)
+  route_c: the installation owner's own model connections, a model server on the owner's own computer or the owner's department's server through the owner's own SSH tunnel (amendment 2 to the source-use posture)
+  users: installation_owner_only
+  surface: installed_governed_courseware_studio
+consumer: >
+  The Governed Courseware Studio, installed on its owner's own machine, with its "Preview drafting" switch
+  turned on by that owner. Its own gates (the switch; for route A its pinned Claude Code build; for route C a
+  connection whose check passed at its current revision; its sealed engine and the approval of each job) are
+  the Studio's and are unchanged by this record.
+evidence_basis: >
+  The source-use posture review and its disposition (AP1 to AP5, route A), its amendment 1 and that
+  disposition (RA1 to RA6, the syllabus reading), its amendment 2 and that disposition (CA1 to CA8, route C),
+  its amendment 3 (each installation's own owner, the contract's source_use.users, on D13), and the bridge's
+  check, which proves both states in test worlds only (copies of the checkout), with a labelled synthetic
+  fixture of this record; the check is not evidence about any real course. Activation is an owner authority
+  decision and does not relabel that evidence.
+human_reserved:
+  - route B (the Anthropic API), by its own amendment to the source-use posture and its own decision
+  - the web site, by its own amendment
+  - use of an installation by anyone other than its owner, by its own amendment, and every real-course run for anyone else
+  - other people's syllabi, by their own amendment with a data-handling decision (RA6)
+  - each job's own approval, given by the installation's owner in the Studio
+  - every source-rights and licence determination and every private-content read grant
+  - publication, deployment, LMS action, release, correctness acceptance, accessibility sign-off
+grants_no_authority:
+  route_b: false
+  real_course_runs_for_others: false
+  publication: false
+  model_permission_beyond_routes_a_and_c: false
+  source_use_widening: false
+  deployment: false
+  release: false
+  correctness_certification: false
+  accessibility_certification: false
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+limitations: >
+  A recorded decision for routes A and C, for each installation's own owner. It certifies nothing about any
+  course, page, source or right, it accepts no draft, and it changes no bridge or kernel code.

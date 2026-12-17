@@ -1,0 +1,270 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (shape + obligations).
+# CANDIDATE record of the Weekly Instructor Guide kernel v0.1 (operating-session proposal, mission
+# CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-001).
+# Product-reconciled under CURR-WEEKLY-INSTRUCTOR-GUIDE-PRODUCT-RECONCILIATION-V01-003
+# (2026-08-23): the product is ONE private Weekly Instructor Guide for ONE ACTUAL COURSE
+# OFFERING. Nothing here is ratified or activated.
+id: contract:weekly_instructor_guide_document
+kind: artifact_contract
+version: 0.7.0   # 0.6.0 -> 0.7.0 (CURR-ASSESSMENT-GUIDE-PROGRAM-TIMING-V01-001): the named-assessment rule
+                 #   applies UNIFORMLY — a sentence on a meeting WITHOUT a time plan that names an
+                 #   allocated assessment is held to that assessment's own allocation exactly as a
+                 #   guide-level sentence is; the meeting's own time stays NOT checked; its verdict
+                 #   counts what was read, the named claims that agreed, and the timed sentences
+                 #   not checked (see printed_texts_are_read_for_pacing).
+                 # 0.5.0 -> 0.6.0 (CURR-ASSESSMENT-GUIDE-METADATA-V01-003): the displayed-pacing rule's READ
+                 #   SURFACE is the whole printed surface the checker enumerates for its other
+                 #   guards (claim texts, point-of-use cues, rendered open questions, visual strings,
+                 #   meeting labels, the week theme, the provenance footer, the unresolved-question
+                 #   lead), never the flow prose alone; each text is attributed structurally to the
+                 #   meeting it is bound to or is guide-level; a guide-level time claim naming an
+                 #   allocated assessment is held to that allocation, one naming none is carried in
+                 #   the verdict as NOT checked against any meeting; and the run-report verdict names
+                 #   what was read (see printed_texts_are_read_for_pacing).
+                 # 0.4.0 -> 0.5.0 (CURR-ASSESSMENT-GUIDE-METADATA-V01-002): the OPTIONAL assessment_workload
+                 #   block (present iff the plan derived one, equal to it, printed once on the overview
+                 #   page) and the DISPLAYED-PACING PROSE rule: on a meeting that carries a time plan, a
+                 #   sentence that times an allocated assessment states the allocation's own figures
+                 #   (TIMING CONTRADICTION otherwise), timed teaching plus the set-aside minutes fit the
+                 #   span (OVERFILLED FLOW), an unreadable time claim refuses (UNVERIFIABLE TIMING),
+                 #   a sentence timing an undeclared entry refuses (SETTING UNDECLARED), untimed prose
+                 #   stays flexible, and the run report states each meeting's verdict (checked / NOT
+                 #   checked), never a check it did not make.
+                 # 0.3.0 -> 0.4.0 (CURR-ASSESSMENT-GUIDE-METADATA-V01-001): the OPTIONAL
+                 # meeting_time_plans block below; a record without it composes byte-identically
+title: Weekly Instructor Guide document record (the guide as a checked structure)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Operating-session proposal, mission CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-001 (2026-08-21). The
+    register grammar — total and exclusive attribution, body versus record_only presentation, section
+    neutrality, point-of-use warnings, no governance narration on the page — is the Instructor Guide
+    family's discipline (policy:instructor_guide, docs/instructor-guide-model.md), reused here as an
+    ADDITIVE Authoring-owned successor grammar. contract:instructor_meeting_guide and its checkers are
+    untouched beside it.
+summary: >
+  The Weekly Instructor Guide as a RECORD first and a document second: one week, schedule-derived
+  meeting scopes, and roles instantiated per scope, where every atomic claim carries exactly one
+  register and names what stands behind it. The model drafts guide_suggestion material under the
+  approved plan; the harness validates the record against the plan and this contract BEFORE anything
+  is rendered, composes the instructor-facing markdown deterministically from the checked record, and
+  renders the private review PDF from that.
+what_it_does_not_do: >
+  It decides no pedagogy: a guide_suggestion claim is visibly unreviewed and can never masquerade as a
+  syllabus commitment, a derived fact, or an instructor selection. It carries no section logistics, no
+  private assessment content, no student data, no governance narration, no register marks on the page,
+  and no claim that anything fits its time.
+required_fields:
+  - schema_type              # weekly_instructor_guide_document
+  - guide_id                 # wig-<slug>
+  - plan_ref                 # the exact resolved-plan filename this document was drafted under
+  - plan_digest              # the plan's canonical digest; a document authored from another plan stages nothing
+  - course                   # {label, title, term, offering} (+ the plan's optional, explicitly
+                             #   carried instructor) — must agree with the plan exactly
+  - week                     # {number, theme?} — must agree with the plan; NO meeting-level dates anywhere
+  - meeting_scopes           # [{scope_id, label, order_index}] — must equal the plan's derived instances exactly
+  - dropped_meetings         # [{weekday, reason}] — must equal the plan's drops (dates omitted from the document record)
+  - roles                    # the role instances; see the_role_and_claim_grammar
+  - open_questions           # [{question_id, control_ref, meeting_scope?, question, status: open}]
+  - visuals                  # print-native visual objects at their point of use; each names a
+                             #   primitive from the PINNED PRINT PROFILE's closed vocabulary, its
+                             #   placement (scope + role, where the content profile permits one), a
+                             #   textual/semantic description, an optional adaptation record, and a
+                             #   primitive-specific payload whose labels are real text
+  - extra_problems           # the instructor-only reserve
+                             #   (contract:weekly_instructor_guide_extra_problems)
+  - provenance_and_limits    # the one restrained footer text (machine-drafted disclosure + no-review-event statement)
+optional_fields:
+  - assessment_refs          # opaque assessment_ref ids the document references; each must exist in the bound projection
+  - meeting_time_plans       # present exactly when the resolved plan derived one, and EQUAL to it: the
+                             #   displayed pacing of graded work (see displayed_pacing_is_the_derivation)
+displayed_pacing_is_the_derivation: >
+  Added at 0.4.0 (mission CURR-ASSESSMENT-GUIDE-METADATA-V01-001). When the resolved plan carries
+  meeting_time_plans, the record carries the same block, EXACTLY; a record that drops it, adds one
+  the plan never derived, or shows a different figure (12 where the plan derived 15) refuses as a
+  TIMING DISAGREEMENT and is never reconciled. The composers render the block, only when present,
+  as a "Time set aside for graded work" list on the meeting page — every line a deterministic
+  projection of the block through the one shared display function, ending with the sentence that
+  the minutes are planned lengths, not measured times — and the rendered check requires the
+  heading and each exact line on the page. The meeting's own flexible flow prose is untouched:
+  the time plan states what is set aside, never a minute-by-minute script.
+printed_texts_are_read_for_pacing: >
+  Added at 0.5.0 (V01-002) and widened to the whole printed surface at 0.6.0
+  (CURR-ASSESSMENT-GUIDE-METADATA-V01-003). When the record carries a timing block, EVERY printed
+  text the checker enumerates for its other guards — every body claim's text and point-of-use
+  cue, every open question the pinned profile renders at its point of use, every string a visual
+  carries (payload strings and the description printed as its caption), the meeting labels, the
+  week theme, the provenance footer, and the profile's unresolved-question lead — is read sentence
+  by sentence for time claims, from ONE enumeration, so the pacing scan can never read a narrower
+  set than the boundary and clean-output guards. Each text is attributed structurally: a role's or
+  a visual placement's scope when it is one of the record's declared meetings, else guide-level;
+  nothing is attributed from words. On a meeting that carries a time plan, a bound sentence that
+  names one allocated in-class assessment (public label or family word) states the allocation's
+  own figures — sitting, handling, or their sum — or refuses (TIMING CONTRADICTION); an unreadable
+  time claim or one naming more than one allocated assessment refuses (UNVERIFIABLE TIMING); every
+  other minute figure bound to the page is teaching or activity time and, with the set-aside
+  minutes, may not exceed the meeting span (OVERFILLED FLOW). A guide-level sentence that names one
+  allocated assessment is held to that allocation under the same rule; one that names none has no
+  meeting to be summed into and no allocation to be held to, so it is carried in the verdict, with
+  its location and text, as NOT checked against any meeting — never refused silently and never
+  reported as checked. A timed sentence anywhere that names an entry whose setting the assessment
+  plan does not declare refuses (SETTING UNDECLARED). Untimed prose is never read. A meeting
+  without a time plan has no time budget: its minutes are never added up against its length, and
+  its verdict is NOT checked. Since 0.7.0 (CURR-ASSESSMENT-GUIDE-PROGRAM-TIMING-V01-001) a sentence
+  bound to such a meeting follows the guide-level rule exactly: naming one allocated in-class
+  assessment it is held to THAT assessment's own allocation (TIMING CONTRADICTION otherwise; an
+  unreadable figure or two allocated names beside a figure is UNVERIFIABLE TIMING) — a named
+  duration, never a placement and never a budget — and naming none it is carried in the verdict,
+  with its location, as NOT checked. The meeting's verdict counts the named claims that agreed and
+  the run report states the three facts separately (the meeting's own time not checked; the named
+  claims that agreed with their allocations; the timed sentences not checked), so a meeting is
+  never reported checked because one named claim was. The verdict names what was read —
+  an inventory per surface kind — so "checked" is a claim about a meeting whose every enumerated
+  printed text was read. NOT read, and disclosed as such in the run report: the practice appendix
+  (problem texts, chooser table), the profile's own banner, headings, labels, and cue fallback,
+  and the derived time-plan and workload lines, which are projections of blocks held equal to the
+  plan and agree by construction.
+the_role_and_claim_grammar: >
+  CORRECTED AT V01-002: the PINNED PROFILE (contract:weekly_instructor_guide_profile) owns the
+  document shape, and the document never restates what the profile owns. A role instance is exactly
+  {role_id, scope, status (satisfied | unsatisfied_unselected | not_applicable | omitted_advisory),
+  reason (iff not satisfied), claims} — labels, order, list-versus-prose rendering, multiplicity,
+  applicability, presentation policy, register constraints, source-authority constraints, and
+  human-control constraints are all read from the profile at validation and composition. Role
+  identity is the pair (scope, role_id) along the plan's schedule-derived meeting axis. A claim is
+  {claim_id, register (derived | selected | guide_suggestion | common), text, presentation (body |
+  record_only), plus register-specific bindings}. Attribution is TOTAL and EXCLUSIVE. A derived
+  claim carries source_ref naming a source the plan binds AND the profile role permits; a common
+  claim carries a syllabus fact reference; a SELECTED claim is a DETERMINISTIC PROJECTION of one
+  carried human decision — its text equals the decision's statement exactly after one narrow
+  normalization (whitespace runs collapse to single spaces, edges trimmed; never semantic
+  equivalence, model judgment, or paraphrase) and its decision must match the role's declared
+  control or decision-kind relationship; a guide_suggestion claim carries drafted: true, carries
+  unverified plus a point-of-use cue where mathematical, may name the open question it stands
+  beside, and may NEVER carry a decision_ref — citing a human record does not make model text a
+  human's.
+presentation_is_unprinted_attribution: >
+  The rendered page prints NO register mark, display label, or legend. Every body claim appears in
+  the composed markdown under the PROFILE'S OWN headings; no record_only claim does — and
+  record-only treatment is legitimate ONLY where the profile declares it. A drafted mathematical
+  body claim renders its point-of-use cue where it is read. UNRESOLVED QUESTIONS RENDER AT THEIR
+  ACTUAL POINT OF USE: where the profile declares render_question_at_point_of_use on a
+  control-bearing role, every open question for that control renders at the role's own position
+  under the governed lead — a rendered pedagogical control's open question never hides in the
+  record. provenance_and_limits renders as ONE restrained footer EQUAL to the profile's governed
+  footer_text.
+the_three_layer_grammar: >
+  WEEK LAYER: course and week identity, end-of-week learning goals, the week-level instructional
+  arc, an optional shared invented example or data object, and concise week-level teaching
+  principles, cautions, or preparation facts. MEETING LAYER, instantiated once for EVERY scheduled
+  meeting and no others: exactly one move to land, an optional opening move, a teaching visual or
+  board object at its intended point of use, a small profile-bounded set of possible prompts, a
+  flexible lesson flow, an anchor example, likely confusions, a quiet-room fallback, an explicit
+  in-scope/out-of-scope boundary, a brief closing check, and an OPTIONAL bounded notes area (zero
+  notes is valid). APPENDIX LAYER: the instructor-only extra practice, clearly marked unassigned
+  and ungraded, a renderer-derived chooser, the repeated structured problem cards, and the final
+  privacy/use disclaimer. There is NO dedicated feedback or notes page: post-use observations
+  belong in an internal human-authored record outside the teacher-facing artifact, and a feedback
+  surface in the visible document refuses.
+the_offering_boundary_is_a_mechanism: >
+  The audience is course_offering_instructor: the document binds ONE ACTUAL COURSE OFFERING and
+  carries that offering's own facts. Dates, weekdays, slots, and times reach the page ONLY through
+  the plan's schedule-derived meeting instances — the document record itself carries scope ids and
+  labels and NO dates, so a date-bearing meeting field is a derivation arriving by another route
+  and refuses, and a raw clock time or ISO date inside free claim text refuses as a logistics fact
+  outside the schedule authority. Every free text the document would PRINT is additionally scanned
+  for LMS shells, office hours, rooms, due-date phrases, student-data carriers, email and phone
+  shapes, internal/machine language, and any person the PLAN does not explicitly carry; a hit fails
+  the run closed. No role and no claim may wear the section_variable register: this guide has no
+  other offering to leave a slot for.
+no_hard_coded_rhythm: >
+  Nothing in this grammar names a course, a term, a weekday list, a meeting count, or a section. The
+  meeting axis is whatever the plan derived from the schedule; a document that carries a scope the
+  plan does not declare, or drops one it does, refuses.
+one_canonical_record_three_outputs: >
+  There is ONE canonical structured document record. The instructor-facing Markdown, the
+  self-contained HTML, and the printed PDF are all MECHANICALLY COMPOSED from it — never separately
+  hand-maintained. The record is validated (attribution, bindings, offering boundary, visuals,
+  reserve) BEFORE anything is composed and BEFORE any render; the package check then re-derives
+  BOTH the Markdown and the HTML and refuses a tree whose bytes do not equal the recomposition, so
+  an edit to either output is detectable rather than authoritative.
+teaching_format: >
+  ADDED IN PLACE, VERSION AND FIRST-FORMAT MEANING UNCHANGED (mission
+  CURR-WEEKLY-GUIDE-TEACHING-FORMAT-V01-001 and its correctives 001 to 003, 2026-10-01; its current
+  state updated in place at the 2026-10-02 activation). It describes a SECOND format, selected and
+  active since Matt Hester's owner epoch of 2026-10-02 (the standing default for new plans, while a
+  plan bound to an earlier epoch keeps the first format), which applies only when the pinned content
+  profile
+  declares a `teaching_format` block and the pinned print profile a flowing `layout`; the two halves
+  come as a pair or a record refuses as MISMATCHED PAIR. Everything above keeps its first-format
+  meaning exactly, and a first-format record, profile, or reserve reads exactly as before.
+  Under the teaching format the record is ONE GUIDE FOR THE WHOLE WEEK, organized by the week's
+  learning objectives. Its guide-scope roles are the overview. `objective_scopes` ([{scope_id o1,
+  o2, ..., order_index, objective_claim}]) names one section for each body claim of the overview's
+  learning objectives, in their order, and the profile's objective-scope roles are instantiated once
+  per objective scope (what students should leave with, the warm-up, the lecture, the worked examples,
+  the likely confusions, the quick check, the notes). `worked_examples` (one or two per objective:
+  title, setting, the statement as written on the board, steps, answer, emphasize, common_error, an
+  optional small table, and arithmetic evidence recomputed wherever there are numbers) and
+  `quick_checks` (exactly one per objective: topic, question, and expected_answer, never worded as
+  graded work) are closed blocks bound to objective scopes. A drafted claim may carry the board,
+  subheading, student_says, and topic extensions where its role admits them, and every likely
+  confusion carries student_says (a thing a student
+  says, with the claim's text as the reply). The record carries no meeting_time_plans,
+  assessment_workload, or assessment_refs, and its open questions are the week's own (no meeting
+  scope and no meeting-scoped control). meeting_scopes, dropped_meetings, and the offering stay
+  exact mirrors of the plan and are never printed: the composed guide names no meeting, weekday,
+  clock time, meeting length, or section; the record's own words name no day of the week, meeting
+  pattern, or clock time, and no minute or hour figure outside a problem's own data; so one record
+  composes to the same Markdown and HTML for every section of the course. Its extra problems follow
+  the teaching-format grammar of contract:weekly_instructor_guide_extra_problems. Since corrective
+  002 (2026-10-01): an `objective_scopes` entry may list `stopping_points` (the literal lecture, or
+  one of that objective's own worked-example ids, each once, in the order the section prints them),
+  printed in place as one line and in the week map; the kernel composes the week map (each
+  objective's number and statement, warm-up topic, worked examples by title, quick check, and places
+  to stop) from the record and prints it at the top of the overview, and a record that carries one
+  refuses; exactly one claim of each warm-up carries the `topic` extension, and every quick check a
+  `topic`; every objective opens with two or three drafted full-sentence takeaways (role
+  objective_takeaways); a worked example's table declares its `kind`, data (printed with the problem)
+  or result (printed after the steps and before the answer), and an example may carry one or two
+  `ask_the_class` questions {question, expected_answer, optional at_step}; worked examples that share
+  three or more distinctive numbers with the shared example appear in at most two objectives; and an
+  open question may raise only a control the format reads (none in profile 0.1.0, so the choices list
+  does not print). Since corrective 003 (2026-10-01): a worked example's statement and a quick check's
+  question use no listed pointer phrase (the board-problem screen, a list of the words by which a
+  problem points elsewhere for its data, read with curly quotes as straight ones); unless a learning
+  objective names a listed inference term (a p-value, an interval estimate, a hypothesis, a standard
+  error, significance, and the rest of the format module's list), no text the guide's author writes
+  uses a listed overclaiming phrase, while a derived, common, or selected claim, a data source's
+  citation, and an adapted visual's payload are never screened, since no author may reword a
+  source's or the instructor's own words; a result table needs a statement that carries a numeral of
+  its own, so a statement's data never leave the board; a place to stop after the lecture needs a
+  lecture that prints, and the week map prints no line for a part with nothing to name; a malformed
+  `ask_the_class` is refused by name; and, with a plan, every carried instructor decision the format
+  uses prints as a selected claim in a section that allows it, so none prints nowhere. These are
+  structural checks over the record, not a judgment of teaching quality.
+checked_by: check:weekly_instructor_guide_document
+executable: scripts/_weekly_instructor_guide.py
+validator: scripts/validate_v3_weekly_instructor_guide.py
+reuses: >
+  This product's OWN pure screens (scripts/_weekly_instructor_guide_screens.py) for clean output,
+  the offering boundary and privacy, assessment separation, and the closed arithmetic evaluator;
+  the shared boundary core scripts/_boundary_terms.py; the key-free lexicon
+  scripts/_key_free_draft_safety.py. CORRECTED AT V01-004: the legacy section-neutrality lexicon
+  (scripts/_ig_week.py) is deliberately NOT applied here and the kernel does not import it — that
+  lexicon refuses every clock time and calendar date, which an offering-bound product legitimately
+  prints. It remains byte-preserved for the legacy Instructor Guide family that still needs it.
+  One screen per concern, never a parallel copy.
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+human_reserved: >
+  Reviewing any drafted content; selecting any teaching control; pedagogical acceptance; handover.
+limitations: >
+  A checked structure, not a verdict. Every guide_suggestion claim caps at ready_for_human_review and
+  no check may advance it; the record certifies no pedagogy, no correctness, no completeness, and no
+  accessibility, and a clean document check is evidence for a human review that has not happened.

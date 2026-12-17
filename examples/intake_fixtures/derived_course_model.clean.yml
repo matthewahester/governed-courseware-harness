@@ -1,0 +1,29 @@
+# SYNTHETIC derived course model — INERT, NOT real. Placeholder EXMP 200. Subordinate to the charter.
+schema_type: derived_course_model
+fixture_kind: clean
+course: "EXMP 200"
+subordinate_to_charter: true
+human_confirmed_authority_status: provisional
+outcomes:
+  - {id: OUT_1, statement_ref: "<outcome_1_ref>"}
+  - {id: OUT_2, statement_ref: "<outcome_2_ref>"}
+grading_categories_and_weights:
+  weights_complete: true
+  categories:
+    - {name: problem_sets, weight: 60}
+    - {name: final_exam, weight: 40}
+outcome_assessment_alignment:
+  - {outcome_id: OUT_1, assessment_families: [problem_set]}
+  - {outcome_id: OUT_2, assessment_families: [written_exam]}
+boundary_explicit:
+  public: [syllabus_stub]
+  private: [keys]
+  lms: [graded_submission]
+explicit_unknowns: []
+open_decisions:
+  - {id: DEC_modality, severity: non_blocker, status: open}
+contradiction_resolution: none            # no contradiction; on one, the resolution is recompile_derived_model
+production_gate:
+  status: blocked
+  reason: "charter is provisional"
+production_authorized: false

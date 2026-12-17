@@ -1,0 +1,183 @@
+schema_type: course_draft_plan
+plan_id: cdp-syn-data-2100-spring-2027
+kernel_version: 0.2.0
+course:
+  title: Introductory Data Science
+  course_id: SYN-DATA-2100
+  credits: 3
+  contact_pattern: two 75-minute lab sessions per week
+  delivery_mode: in_person
+syllabus:
+  path: syllabus.md
+  sha256: 61a24bc77f0489aa0d120171ef5b97e1c0524e34195ebc0a2cdbc9079d548063
+  status: syllabus
+syllabus_facts:
+  credit_hours: 3
+  delivery_pattern: standard_three_credit
+  meeting_pattern: Tuesday and Thursday, 75 minutes
+  term: Spring 2027
+  calendar:
+    start_date: '2027-01-19'
+    end_date: '2027-04-30'
+    unit_count: 3
+course_intent: 'Students learn to work with real-looking data from start to finish:
+  to clean and summarize a table, to describe how two variables move together, and
+  to say how much a number computed from a sample could change from one sample to
+  the next.'
+audience: first- and second-year undergraduates in any major; college algebra is the
+  only prerequisite
+outcomes:
+- id: OUT_01
+  outcome: Summarize a quantitative variable with a histogram, a box plot, and the
+    mean, median, standard deviation and interquartile range, and choose the summary
+    that suits its shape.
+- id: OUT_02
+  outcome: Describe the relationship between two quantitative variables with a scatter
+    plot, the correlation and a least-squares line, and check the line with a residual
+    plot.
+- id: OUT_03
+  outcome: Estimate a mean or a proportion with a confidence interval, by resampling
+    and by formula, and explain what the confidence level does and does not promise.
+constraints: 'Zero student cost; the public course site is the primary source of truth;
+  graded work stays in the LMS, which remains authoritative for section logistics
+  and graded details. This is a synthetic demonstration course: no real offering,
+  institution, instructor, or student stands behind it.'
+units:
+- unit_id: unit-01
+  title: Exploring and summarizing data
+  topics:
+  - distributions
+  - center and spread
+  - histograms and box plots
+  - comparing groups
+  families:
+  - instructional_labs
+  exception: null
+- unit_id: unit-02
+  title: Relationships and fitted lines
+  topics:
+  - scatter plots
+  - correlation
+  - least-squares lines
+  - residuals
+  families:
+  - instructional_labs
+  exception: null
+- unit_id: unit-03
+  title: Sampling variability and confidence intervals
+  topics:
+  - sampling distributions
+  - the standard error
+  - bootstrap intervals
+  - intervals built with a critical value
+  families:
+  - instructional_labs
+  exception: null
+artifact_families:
+- family_id: instructional_labs
+  basis: 'The saved reading of the syllabus places labs on unit-01, unit-02, unit-03:
+    The syllabus teaches Unit 1 through Lab 1, Summarizing bike-share trip durations,
+    an ungraded lab. The syllabus teaches Unit 2 through Lab 2, Fitting a line to
+    apartment rents, an ungraded lab. The syllabus teaches Unit 3 through Lab 3, Resampling
+    a cafe spending sample, an ungraded lab.'
+site_presentation:
+  profile: template_profile:site_layout_course_family_instructional_labs_offering_v2
+  version: 0.3.0
+  resolution: plan_override
+instructional_baseline:
+  profile: control_profile:course_draft_baseline
+  version: 0.2.0
+  resolution: plan_override
+  modifiers: []
+production_scope:
+  default:
+    prose_words:
+    - 2400
+    - 4800
+    meaning_bearing_visuals:
+    - 2
+    - 5
+    worked_examples_floor: 1
+    worked_examples_target: 2
+    transfer_example_expected: true
+  per_unit_exceptions: {}
+source_posture:
+  student_cost: zero_cost_required
+  primary_source_of_truth: course_site
+  open_sources: []
+  supplements_note: The labs and their datasets are the course text; students never
+    have to buy materials.
+target_root: D:/gcs-exemplars/intro-data-science/course-draft
+local_preview:
+  intent: true
+  mode: disabled_execution_quarto
+ceiling:
+  draft_only: true
+  no_publish: true
+  no_lms: true
+  no_release: true
+unresolved_blockers: []
+instructional_labs:
+  labs:
+  - unit_id: unit-01
+    role: primary
+    title: 'Lab 1: Summarizing bike-share trip durations'
+    purpose: Summarize forty synthetic bike-share trip durations with a histogram,
+      a box plot and numerical summaries, and compare members with casual riders.
+    basis: syllabus
+    basis_note: The syllabus teaches Unit 1 through Lab 1, Summarizing bike-share
+      trip durations, an ungraded lab.
+    workload: about one class meeting, in class or at home
+    setup:
+    - spreadsheet
+    demonstration: expected
+    downloads:
+    - name: bike_trips.csv
+      role: dataset
+      purpose: Forty synthetic bike-share trips with the rider type, the kind of day
+        and the trip duration, the data every task uses.
+  - unit_id: unit-02
+    role: primary
+    title: 'Lab 2: Fitting a line to apartment rents'
+    purpose: Describe how monthly rent rises with apartment size in thirty synthetic
+      listings, fit a least-squares line, and check it with a residual plot.
+    basis: syllabus
+    basis_note: The syllabus teaches Unit 2 through Lab 2, Fitting a line to apartment
+      rents, an ungraded lab.
+    workload: about one class meeting, in class or at home
+    setup:
+    - r
+    demonstration: expected
+    downloads:
+    - name: apartment_rents.csv
+      role: dataset
+      purpose: Thirty synthetic apartment listings with the size in square feet and
+        the monthly rent in US dollars, the data every task uses.
+  - unit_id: unit-03
+    role: primary
+    title: 'Lab 3: Resampling a cafe spending sample'
+    purpose: Resample forty synthetic cafe purchases to see how much a sample mean
+      varies, and build a bootstrap interval and a critical-value interval for the
+      mean amount spent.
+    basis: syllabus
+    basis_note: The syllabus teaches Unit 3 through Lab 3, Resampling a cafe spending
+      sample, an ungraded lab.
+    workload: about one class meeting, in class or at home
+    setup:
+    - r
+    demonstration: expected
+    downloads:
+    - name: cafe_spending.csv
+      role: dataset
+      purpose: Forty synthetic cafe purchases with the amount spent in US dollars
+        and the part of the day, the data every task uses.
+  baseline:
+    profile: control_profile:course_draft_instructional_lab_baseline
+    version: 0.1.0
+offering_binding:
+  record:
+    path: offering-reading.r1.yml
+    sha256: 3a9a6fb5e95b5e06ac33c5db0b95cb3d0bf3d6f3f99aa6afdfb400dfb662bc78
+  configuration:
+    path: starting_configurations/course_draft_p4_lab_led.0.3.0.yml
+    sha256: a89730d271acabec23da414c4dcf52d291dd702ce1fc1dae5381c4d3ae9477c4

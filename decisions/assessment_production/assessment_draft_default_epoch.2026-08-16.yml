@@ -1,0 +1,93 @@
+# curriculum-agent-v3 — RECORDED owner decision: Assessment Draft default epoch, 2026-08-16.
+#
+# WHAT THIS IS. The FOURTH immutable epoch of the Assessment Draft standing defaults. It succeeds
+# the 2026-08-14 epoch, which is UNTOUCHED, stays on disk, and stays the resolution authority for
+# every plan that recorded it.
+#
+# WHY A NEW EPOCH RATHER THAN AN EDIT. A resolved plan binds the decision record it resolved from by
+# SHA-256 and the kernel re-measures THAT record at production, revision, rendering, and recovery.
+# Editing the 2026-08-14 record in place would invalidate every approval that resolved from it.
+#
+# IMMUTABILITY. Once recorded, this file's bytes do not change.
+schema_type: assessment_draft_owner_decision
+decision_id: assessment_draft_default_epoch_2026_08_16
+decision_maker: Matt Hester
+decision_source: authorized_mission_directive
+decided_on: "2026-08-16"
+recorded_by: operating assistant session (CURR-ASSESSMENT-PROGRAM-PRODUCTION-V01-001)
+status: recorded
+
+decision: >
+  One addition to the standing Assessment Draft arrangement, additive and visible in the intake
+  before approval: a dedicated EXIT TICKET document family now exists, paired with its own
+  anatomy record — a short in-class artifact with one or two prompts, answered on the handout in
+  compact spacing with a modest working area, and collected during the meeting.
+
+  Everything else is unchanged from the 2026-08-14 epoch: the term-bearing course-handout
+  appearance, the concise separate-paper problem-set arrangement, and the recorded arrangements
+  for the quiz or exam, guided worksheet, and analytic or project brief families. The quiz-or-exam
+  family's standing pairing remains the exam-sitting anatomy; a short-sitting quiz arrangement
+  exists as a separate record a plan may select visibly, never silently.
+
+  Nothing here changes an existing approval: a plan that resolved from the 2026-08-14, 2026-08-13,
+  or 2026-08-10 epoch keeps resolving, recomposing, revising, and rerendering exactly as it did,
+  with the family pairings its own epoch recorded.
+
+standing_defaults:
+  pdf_appearance:
+    profile: template_profile:assessment_pdf_style_course_handout_standard_v2
+    version: "0.2.0"
+  family_pairings:
+    problem_set:
+      profile: template_profile:assessment_document_anatomy_problem_set_v3
+      version: "0.3.0"
+    quiz_exam:
+      profile: template_profile:assessment_document_anatomy_quiz_exam
+      version: "0.1.0"
+    guided_worksheet:
+      profile: template_profile:assessment_document_anatomy_guided_worksheet
+      version: "0.1.0"
+    analytic_project_brief:
+      profile: template_profile:assessment_document_anatomy_analytic_project_brief
+      version: "0.1.0"
+    exit_ticket:
+      profile: template_profile:assessment_document_anatomy_exit_ticket
+      version: "0.1.0"
+
+human_reserved:
+  - approving each Assessment Draft plan (one plan, one approval)
+  - approving each Assessment program plan (one program, one approval)
+  - reviewing any produced draft; nothing produced under this decision is student-ready
+  - keys, solutions, scoring, verification, secure variants, student-final promotion, delivery,
+    LMS writes, publication, and release (all outside the Assessment Draft path entirely)
+  - ratifying or revising this standing arrangement, opening a new default epoch, and repointing
+    the current-default selector at one
+  - ratifying the exit-ticket anatomy and the short-sitting quiz anatomy for real-course use
+  - correctness acceptance, accessibility sign-off, and rights determinations
+
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+  profile_activation: false
+
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-PROGRAM-PRODUCTION-V01-001 directed a dedicated exit-ticket document
+    family for the course-program Assessment Production workflow, additive over the 2026-08-14
+    epoch and preserving every recorded approval's bytes. Recorded as a successor epoch beside the
+    earlier three following the established structure, so the change is additive and never an
+    edit. This record is a working default recorded under that mission; its ratification for
+    real-course use remains with Matt.
+
+limitations: >
+  A recorded decision, not an authorization. Consuming it lets the Assessment Draft plan resolver
+  fill the standing appearance and the family pairing for plans resolved from this epoch; every plan
+  still requires its own named-human approval, and every authority listed under human_reserved stays
+  where it is. It certifies no pedagogy, no correctness, no accessibility conformance, and no
+  readiness of any kind.

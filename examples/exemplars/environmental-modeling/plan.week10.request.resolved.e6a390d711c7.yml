@@ -1,0 +1,141 @@
+schema_type: weekly_instructor_guide_plan
+plan_id: wigp-syn-envs-2200-s2027-01-week10
+kernel_version: 0.14.0
+course:
+  label: SYN-ENVS-2200
+  title: Quantitative Environmental Modeling
+  term: Spring 2027
+  version: course-version-2027
+  offering: '01'
+week:
+  number: 10
+  start_date: '2027-03-29'
+  end_date: '2027-04-02'
+  theme: Tracing causal pathways from watershed runoff to algal blooms
+sources:
+  official_syllabus:
+    path: syllabus.md
+    sha256: 5784254ea2c7c60054a1607c3cbd8bf5bf610214278929995674aad97d244b1f
+    identity:
+      course_label: SYN-ENVS-2200
+      title: Quantitative Environmental Modeling
+      term: Spring 2027
+      evidence: SYN-ENVS-2200, Quantitative Environmental Modeling, is offered by the Department of Environmental Science at Example State University.
+    facts:
+    - fact_id: grading-quizzes
+      kind: assessment_inventory
+      family: quiz
+      statement: Quizzes are part of the graded work.
+      evidence: 'Quizzes (drop 2): 15%.'
+    - fact_id: grading-problem-sets
+      kind: assessment_inventory
+      family: homework
+      statement: Problem sets are part of the graded work.
+      evidence: 'Problem sets: 25%.'
+    - fact_id: grading-project
+      kind: assessment_inventory
+      family: project
+      statement: A modeling project is part of the graded work.
+      evidence: 'Modeling project: 30%.'
+    - fact_id: grading-final
+      kind: assessment_inventory
+      family: final
+      statement: A final exam is part of the graded work.
+      evidence: 'Final exam: 30%.'
+    - fact_id: outcome-causal-pathways
+      kind: learning_outcome
+      statement: Draw a causal diagram that runs from land use and weather to runoff, nutrient loading, algal blooms and low oxygen, and use it to say which comparisons in observational data could mislead because a common cause drives both of the things being compared.
+      evidence: Draw a causal diagram that runs from land use and weather to runoff, nutrient loading, algal blooms and low oxygen, and use it to say which comparisons in observational data could mislead because a common cause drives both of the things being compared.
+    - fact_id: materials-open
+      kind: commitment
+      statement: All course materials are provided on the public course site at no cost.
+      evidence: All course materials are on the public course site at no cost
+  schedule_calendar:
+    path: weekly-guide/schedule.yml
+    sha256: 189f7ffdbd0a9ade5506226d644d93a0f74f3968c0e03e42ef75dad7eedde74f
+  public_course:
+    members:
+    - path: course-draft-bundle/content/unit-03-causal-pathways.qmd
+      sha256: 532dc7c9473f4a6e4d6e7e96ce78e98769ac2b91876cf78108396b6e1a18fd73
+      role: week_page
+  assessment_projection:
+    status: not_applicable
+    reason: the teaching format leaves graded work out of the guide
+  instructor_input:
+    path: weekly-guide/instructor-input.yml
+    sha256: c1d17de568198eceea46996c2f4cdfc25af6af9139ae2862612f89da75b291d8
+extra_problem_reserve:
+  min_per_meeting: 2
+target_root: D:/gcs-exemplars-private/environmental-modeling/weekly-guide-week10
+delivery:
+  clean_pdf_path: D:/gcs-exemplars-private/environmental-modeling/teacher-pdfs/weekly-guide-week10.pdf
+ceiling:
+  private_only: true
+  draft_only: true
+  no_publication: true
+  no_lms: true
+  no_release: true
+unresolved_blockers: []
+meeting_instances:
+- scope_id: meeting-a
+  weekday: tuesday
+  date: '2027-03-30'
+  order_index: 1
+  label: Meeting A
+- scope_id: meeting-b
+  weekday: thursday
+  date: '2027-04-01'
+  order_index: 2
+  label: Meeting B
+dropped_meetings: []
+instructor_decisions: []
+conflicts: []
+omissions:
+- what: assessment planning metadata
+  reason: the teaching format leaves graded work out of the guide
+profile:
+  ref: template_profile:instructor_guide_weekly_teaching_guide_v2
+  template_kind: weekly_instructor_guide_profile
+  version: 0.2.0
+  record_path: template_profiles/instructor_guide.weekly_teaching_guide_v2.yml
+  record_sha256: 200889fab47c1c588518231cfe6994ac16389324eea75fe15b4ed45344649fc3
+print_profile:
+  ref: template_profile:instructor_guide_weekly_teaching_guide_print_v2
+  template_kind: weekly_instructor_guide_print_profile
+  version: 0.2.0
+  record_path: template_profiles/instructor_guide.weekly_teaching_guide_print_v2.yml
+  record_sha256: e03d653c35e72eac6c5f611cbd0e00e59d5d8cdeeda10e3e95cea83306a3dc97
+default_authority:
+  selector:
+    record: decisions/instructor_guide/weekly_instructor_guide_current_default.yml
+    schema_type: weekly_instructor_guide_default_selector
+    selector_version: 0.1.0
+  epoch:
+    decision_id: weekly_instructor_guide_default_epoch_2026_12_09
+    epoch_version: 0.3.0
+    record: decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-12-09.yml
+    sha256: eae8b77ae6ebeda7e7db9846ac3a297094fde25b96f3382d33e47558d15f1348
+  content_profile:
+    profile: template_profile:instructor_guide_weekly_teaching_guide_v2
+    version: 0.2.0
+    record: template_profiles/instructor_guide.weekly_teaching_guide_v2.yml
+    sha256: 200889fab47c1c588518231cfe6994ac16389324eea75fe15b4ed45344649fc3
+  print_profile:
+    profile: template_profile:instructor_guide_weekly_teaching_guide_print_v2
+    version: 0.2.0
+    record: template_profiles/instructor_guide.weekly_teaching_guide_print_v2.yml
+    sha256: e03d653c35e72eac6c5f611cbd0e00e59d5d8cdeeda10e3e95cea83306a3dc97
+  pins_supplied: neither
+resolution:
+  resolved: true
+  profile_lifecycle: active
+  activation: owner_recorded
+  kernel: normal_private_authoring_path
+  evidence: synthetic_fixture_only
+  authority_order:
+  - official_syllabus
+  - schedule_calendar
+  - public_course
+  - assessment_projection
+  - instructor_input
+  conflict_detection: enumerated_mechanical_refusals_plus_declared_known

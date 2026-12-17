@@ -1,0 +1,184 @@
+# v3 record — active runbook (author one Authoring week slice).
+id: runbook:authoring:author_week_slice
+kind: runbook
+version: 0.1.0
+title: Author one Authoring week slice
+owner: authoring
+runnable: true
+lifecycle: active
+execution_classification: autonomous_executor
+executor_script: scripts/authoring_cli.py
+run_attributes:
+  purpose: author
+  lane: authoring
+  authorization: draft            # public render only under a separate promote_public; this run promotes nothing
+  target_surface: public          # planning is private; the page is a public candidate (render/promotion gated)
+provenance:
+  v2_source: curriculum-agent-v2/runbooks/authoring/author_week_slice.yml (core + Patch-51 visual-argument + Patch-64A executable-claims + Patch-40/42 visual-decision-summary; the visual_asset_manifest is consolidated into contract:visual_plan)
+  disposition: port_with_rewrite
+summary: >
+  Author one week slice: write the week plan BEFORE drafting prose (examples, misconceptions, source pointers
+  (titles only), low-stakes practice, and the compact visual-reasoning decision); where a visual is decided,
+  author the detailed visual plan (purpose, provenance posture, artifact relationship, accessibility
+  strategy) AND — for a statistics-family week — the conditional visual_argument_plan (honest evidence
+  categories, page-profile targets, required roles, one visual-move-or-rationale per worked example); then
+  draft the public page to the reused page anatomy, leading with a worked example and keeping math/code
+  live-text, provenance, and assessment-by-shape boundaries. The bounded runtime writes a public visual-plan
+  note (caption plus nonvisual equivalent) for a planned visual; it does not fabricate or claim a rendered/static
+  visual artifact or visual evidence. The wholly synthetic rich-course parity fixture is the narrow exception:
+  its checked manifest may insert an inert local SVG and records that bounded insertion without making a quality
+  or accessibility claim. Capture the page's executable/numeric claims to a PRIVATE executable-claims
+  evidence record when the selected mode requires it; end in the honest run report carrying the per-page
+  visual-argument projection and, for a full-course build, the visual_decision_summary. Output paths must be
+  explicitly declared, remain draft-scoped, and honor the public/private boundary.
+entry_conditions:
+  - a human-confirmed course_charter exists; a site_role is declared
+  - the public course shell exists (runbook:authoring:author_course_shell) — the section spine this week fills
+required_inputs:
+  - selected pedagogy controls for the week
+  - source SECTION TITLES only (map, don't mine)
+  - contract:selected_control_set
+required_template_profiles:
+  # The request selects the canonical profile; this runbook binds only the required artifact-shape slot.
+  - template_kind: page_anatomy
+    surface: public
+governed_by:
+  - control:multiple_representations_visual_reasoning
+  - control:statistics_visual_argument_standard      # stats-family visual-argument density/role standard (advisory)
+  - control:worked_examples_cognitive_load
+  - control:source_authority_classification
+  - control:boundary_public_private_lms
+  - control:accessibility_rendered_review
+  - policy:narrative_charter_wins
+produces:
+  - contract:week_plan
+  - contract:visual_plan
+  - contract:public_course_page
+  - contract:executable_claims_evidence              # PRIVATE captured-execution evidence (when the mode requires it)
+  - contract:template_profile_application
+  - contract:selected_control_set
+  - contract:run_report
+checks:
+  - check:week_plan_structure
+  - check:visual_plan_structure
+  - check:visual_argument_plan                        # stats-family visual-argument record (block) + targets (warn)
+  - check:week_visual_links
+  - check:public_page_structure
+  - check:executable_claims_evidence                  # public numeric/output claims reconciled to private evidence
+  # --- OBSERVED-ARTIFACT evidence (2026-07-30). These two read the WRITTEN page rather than the request, so a
+  # declaration can no longer be its own proof. They are declared here — not left optional — because the whole
+  # failure they exist to close was a check that could be silently absent: an undeclared check produces no
+  # discharge record, and an absent record is indistinguishable from a passing one. Declared, they are
+  # resolver-pinned into the run plan and the declared-versus-discharged reconciliation demands a record.
+  # Applicability is DERIVED from the resolved control-profile composition (which anatomy profile it selects),
+  # never from an optional request field; where the composition selects none, each property is recorded
+  # `not_started` WITH its reason rather than dropped.
+  - check:page_observed_anatomy                       # observed anatomy/extent/examples/practice/outcomes
+  - check:page_observed_visual_evidence               # observed visual + claim-integrity evidence
+  - check:template_conformance
+  - check:public_boundary_scan
+  - check:accessibility_static_lint
+  - check:template_profile_application
+  - check:run_resolution
+  - check:run_report_structure
+  - check:visual_decision_summary                     # full-course visual_decision_summary projection (structural)
+steps:
+  - id: plan.week.examples_and_visuals
+    description: write the week plan BEFORE prose (examples, misconceptions, source pointers (titles only), low-stakes practice, the compact visual_need_decision tied to >=1 example/misconception); not_needed requires a rationale.
+    produces: [contract:week_plan]
+    output_path: _authoring/week_plans/<week-slug>.yml
+    checks: [check:week_plan_structure]
+    stop_conditions:
+      - a structural week_plan violation (a missing planning beat, a not_needed without rationale, a required/recommended decision with no visual_plan_ref)
+      - any graded content or mined source prose in the plan
+  - id: plan.week.visual_detail
+    description: where a visual is decided, author the detailed visual plan (role, teaching purpose, provenance posture original/synthetic, artifact relationship, accessibility strategy essential-message -> nonvisual equivalent). For a STATISTICS-family week, ALSO author the conditional visual_argument_plan block (visual_intensity, page_profile, counted-artifact + per-example targets, required roles, honest per-artifact evidence_category, and one worked_examples row per major worked example — visual ids OR a substantive rationale); a stats-family week omits the block only with a substantive exemption. Density targets are authoring targets; the RECORD is structural.
+    produces: [contract:visual_plan]
+    output_path: _authoring/visual_plans/<week-slug>.yml
+    checks: [check:visual_plan_structure, check:visual_argument_plan, check:week_visual_links]
+    stop_conditions:
+      - a mined third-party figure; no accessibility strategy for a meaning-bearing visual
+      - a required/recommended visual with no linked visual plan
+      - a stats-family week with no visual_argument_plan and no substantive exemption; a required role carried only by a code_scaffold/decorative_image/off-profile notation_table/contrast-less table; a worked example with neither a visual nor a rationale
+  - id: author.week.page
+    description: draft the public page to the reused page anatomy — lead with a worked example, keep math/code live-text, carry per-component provenance, and describe assessment by shape only (LMS authoritative). The bounded runtime emits a Visual plan note with the planned caption and nonvisual equivalent, not a fabricated rendered/static visual artifact or visual-evidence claim. No graded/private content reaches the public surface. A later authorized visual-production workflow, not this runtime, must supply any rendered/static artifact and its evidence.
+    produces: [contract:public_course_page, contract:page_instructional_observation]
+    output_path: notes/<week-slug>.qmd
+    checks: [check:public_page_structure, check:template_conformance, check:public_boundary_scan, check:accessibility_static_lint, check:week_visual_links, check:page_observed_anatomy, check:page_observed_visual_evidence]
+    observation_order: >
+      The page is WRITTEN first and then OBSERVED. That order is load-bearing rather than incidental: the
+      observed side of every reconciliation in this step must come from the artifact that was actually produced,
+      and building the evidence before the page existed is exactly what forced the previous implementation to
+      derive it from the request instead.
+    stop_conditions:
+      - a public/private boundary leak; any private artifact on the render allow-list
+      - a missing page anatomy, a missing source basis, or a meaning-bearing visual with no nonvisual equivalent
+      - treating a shown-but-not-run (eval:false) source chunk as the example's rendered visual evidence
+      - a role the resolved anatomy profile requires is absent from the WRITTEN page
+      - a declared visual that no id/anchor, asset-target, or caption signal locates in the written page
+      - a declared visual whose local asset reference resolves to no file
+      - a declared learning outcome that the written page does not state
+      - plotting source shown with neither execution nor an adjacent rendered visual (source_without_output)
+  - id: capture.week.executable_claims
+    description: >
+      CONDITIONAL (when the course-level executable_claims_mode is required|optional). Capture the public
+      page's executable/numeric claims (output-promising code comments, Verify prose, simulation captions,
+      count/locked slices) to a PRIVATE contract:executable_claims_evidence record — each claim reconciled to
+      a captured value within a tolerance, or recorded a substantive non-claim. The record establishes
+      REPRODUCTION only, never correctness (the sign-off is human-reserved), and stays private (off the render
+      allow-list). This step RECORDS evidence; it executes nothing here and the check never runs code.
+    produces: [contract:executable_claims_evidence]
+    output_path: _state/execution_evidence/<week-slug>.yml # PRIVATE; never public
+    checks: [check:executable_claims_evidence, check:page_observed_visual_evidence]
+    claim_integrity: >
+      The evidence record is additionally reconciled against the OBSERVED page by
+      check:page_observed_visual_evidence, which resolves each record anchor against the artifact's own numeric
+      lines. Six outcomes stay distinguishable and none of them is allowed to collapse into another: a claim
+      specifically supported; a detected claim no record entry covers (unsupported); an anchor that locates
+      nothing on the page; an anchor that locates lines whose numbers do not include the claimed value
+      (claim_not_on_page); one broad anchor reaching the profile's distinct-line limit (blanket_anchor); and a
+      claim the record itself marks not-run, whose attribution is therefore not evaluated. Nothing is executed
+      at any point.
+    stop_conditions:
+      - a claim marked matching while captured and claimed values disagree; a standing mismatch; computed_and_reproduced with no captured evidence (theater)
+      - an automated correctness sign-off; the private evidence record placed on a public surface
+      - (required mode) a public executable claim with no covering record
+      - an evidence anchor that locates nothing in the observed page (the record cites evidence not attributable to this artifact)
+      - an anchor that locates page lines whose numbers do not include the claimed value within the resolved tolerance
+      - one anchor blanketing the resolved distinct-detected-line limit, which is refused coverage rather than granted it
+      - an evidence record whose cited source_digest does not match the observed page digest (stale)
+  - id: resolve.controls
+    description: resolve the selected controls/contracts/checks against the registries + canonical records via the bounded resolver.
+    produces: [contract:selected_control_set]
+    output_path: _state/resolution/author_week_slice/selected_control_set.yml
+    checks: [check:run_resolution]
+  - id: report.run
+    description: >
+      write the honest run report (the six separated sections) — controls resolved, checks run (advisory
+      visual/density findings kept advisory), the per-week visual_need_decision + rationale, boundary +
+      accessibility status as evidence, human-reserved decisions prepared-not-finalized. It ALSO carries the
+      per-page visual-argument projection (page | intensity | required roles | planned ids | page evidence by
+      category | worked examples with/without visuals | unmet_visual_standard) and — for a full-course/express
+      build — the visual_decision_summary (one row per scheduled week: decision + rationale + asset/status).
+      A code_scaffold/notation_table/decorative_image is never reported as counted visual evidence; the
+      private executable-claims evidence it summarizes stays private. See
+      examples/run_reports/author_week_slice.visual_projections.md.
+    produces: [contract:run_report]
+    output_path: _state/run_reports/author_week_slice.md
+    checks: [check:run_report_structure, check:visual_decision_summary]
+stop_conditions:
+  - a structural week_plan / visual_plan / visual_argument_plan / public_page violation (gates the artifact, not release)
+  - a public/private boundary leak or a private path on the render allow-list; a private executable-claims record on a public surface
+  - treating shown-but-not-run (eval false) source code as a rendered visual, or as satisfying a required/recommended visual decision, or counting it in the full-course visual_decision_summary
+  - a full-course run report missing the visual_decision_summary or omitting a scheduled week/decision/rationale
+  - an executable-claims record marked matching when captured and claimed values disagree; computed_and_reproduced without substantive captured evidence
+human_reserved:
+  - the pedagogical depth decisions; visual sufficiency; rendered accessibility conformance; mathematical/statistical correctness; source license confirmation; public promotion; release
+forbidden_actions:
+  - producing any graded item / key / rubric (that is Assessment Production, separately authorized)
+  - rendering to _site/ as part of this source-authoring operation, exporting, deploying, staging, or committing. The separate bounded authoring_cli render command is the only local-render exception: it accepts a generated draft candidate, writes only that candidate's _site/, requires disabled code execution, and never deploys or publishes.
+  - executing page source code (the executable-claims capture RECORDS evidence; the checks run nothing)
+  - self-escalating the run's authorization; claiming passed_automated for any human-reserved gate; claiming an automated correctness sign-off on an executable-claims record
+  - reclassifying an advisory visual reconciliation / density / quality finding into a release gate
+  - counting a code_scaffold / notation_table / decorative_image toward a required visual role or the stats-family visible-artifact target
+  - promoting or leaking the PRIVATE executable-claims evidence record onto a public surface

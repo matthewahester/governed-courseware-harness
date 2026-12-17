@@ -1,0 +1,315 @@
+# SYNTHETIC corrective cases for check:course_offering_interpretation (mission CURR-OFFERING-INTERPRETATION-RECORD-V01-003,
+# the second corrective, after Codex's review of V01-002). Each case names a committed positive record as its base, applies
+# in-memory mutations and, where stated, in-memory source patches (the patched source is rebound to its patched digest in
+# memory), and declares the EXACT set of finding codes the checker must return; a positive variant (expect_codes: []) must
+# validate, and the focused validator also derives from it and asserts what the derivations must show. Nothing here is
+# written anywhere; no bound input or committed record changes. ON = negative case, OV = positive variant.
+# --- C1: source-support privacy carried through an intermediate confirmation --------------------------------------------
+- schema_type: course_offering_interpretation_case
+  case_id: OV26
+  title: C1 THE REQUIRED COUNTEREXAMPLE - F-weeks private, a public decision confirms the unchanged five weeks with no basis, and I-contact and I-cd-pattern rest on that decision
+  base: records/math-101.r1.yml
+  mutations:
+    - {op: set, target: F-weeks, key: classification, value: private_lms}
+    - {op: append, section: decisions, entry: {decision_id: M-confirm-weeks, field: calendar.week_count, value: 5, statement: Confirm the week count., words: The course runs five instructional weeks., decided_by: Casey Human Owner, decided_on: "2099-05-01", status: passed_by_human, classification: public_eligible}}
+    - {op: set, target: I-contact, key: basis, value: [F-meetings, M-confirm-weeks]}
+    - {op: set, target: I-cd-pattern, key: basis, value: [F-meetings, M-confirm-weeks]}
+  expect_codes: []
+  note: a valid reading (the support relation is inferred by the module, so admission does not refuse it); the validator asserts the Course Draft refuses course.contact_pattern and syllabus_facts.delivery_pattern as PRIVATE_DEPENDENCY naming F-weeks
+- schema_type: course_offering_interpretation_case
+  case_id: OV27
+  title: C1 CONTRAST - the same dependency chain with a PUBLIC supporting fact derives, with complete origins
+  base: records/math-101.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-confirm-weeks, field: calendar.week_count, value: 5, statement: Confirm the week count., words: The course runs five instructional weeks., decided_by: Casey Human Owner, decided_on: "2099-05-01", status: passed_by_human, classification: public_eligible}}
+    - {op: set, target: I-contact, key: basis, value: [F-meetings, M-confirm-weeks]}
+    - {op: set, target: I-cd-pattern, key: basis, value: [F-meetings, M-confirm-weeks]}
+  expect_codes: []
+  note: the validator asserts each emitted value's origins name M-confirm-weeks and its supporting fact F-weeks
+- schema_type: course_offering_interpretation_case
+  case_id: OV28
+  title: C1 A LONGER CHAIN - I-cd-pattern rests on a decided contact pattern, which rests on a further confirmation of the confirmed private week count
+  base: records/math-101.r1.yml
+  mutations:
+    - {op: set, target: F-weeks, key: classification, value: private_lms}
+    - {op: append, section: decisions, entry: {decision_id: M-confirm-weeks, field: calendar.week_count, value: 5, statement: Confirm the week count., words: The course runs five instructional weeks., decided_by: Casey Human Owner, decided_on: "2099-05-01", status: passed_by_human, classification: public_eligible}}
+    - {op: append, section: decisions, entry: {decision_id: M-reconfirm-weeks, field: calendar.week_count, value: 5, basis: [M-confirm-weeks], statement: Confirm the confirmed week count again., words: "Five instructional weeks, as confirmed.", decided_by: Casey Human Owner, decided_on: "2099-05-02", status: passed_by_human, classification: public_eligible}}
+    - {op: remove, target: I-contact}
+    - {op: append, section: decisions, entry: {decision_id: M-contact, field: offering.contact_pattern, value: three class meetings per week for five weeks, basis: [M-reconfirm-weeks], statement: Set the contact pattern from the confirmed weeks., words: The class meets three times a week for five weeks., decided_by: Casey Human Owner, decided_on: "2099-05-02", status: passed_by_human, classification: public_eligible}}
+    - {op: set, target: I-cd-pattern, key: basis, value: [F-meetings, M-contact]}
+  expect_codes: []
+  note: a further confirmation declassifies nothing; the validator asserts both Course Draft values refuse as PRIVATE_DEPENDENCY naming F-weeks
+- schema_type: course_offering_interpretation_case
+  case_id: ON93
+  title: C1 DIRECT CONFIRMATION PRIVACY - public readings resting on a PRIVATE confirmation are a downgrade at admission
+  base: records/math-101.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-confirm-weeks, field: calendar.week_count, value: 5, statement: Confirm the week count., words: The course runs five instructional weeks., decided_by: Casey Human Owner, decided_on: "2099-05-01", status: passed_by_human, classification: private_lms}}
+    - {op: set, target: I-contact, key: basis, value: [F-meetings, M-confirm-weeks]}
+    - {op: set, target: I-cd-pattern, key: basis, value: [F-meetings, M-confirm-weeks]}
+  expect_codes: [CLASSIFICATION_DOWNGRADE]
+  note: an EXPLICIT dependency on a private entry still refuses at admission, unchanged
+- schema_type: course_offering_interpretation_case
+  case_id: OV29
+  title: C1 DIRECT CONFIRMATION PRIVACY - declared private, the same readings are admitted and stay private
+  base: records/math-101.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-confirm-weeks, field: calendar.week_count, value: 5, statement: Confirm the week count., words: The course runs five instructional weeks., decided_by: Casey Human Owner, decided_on: "2099-05-01", status: passed_by_human, classification: private_lms}}
+    - {op: set, target: I-contact, key: basis, value: [F-meetings, M-confirm-weeks]}
+    - {op: set, target: I-contact, key: classification, value: private_lms}
+    - {op: set, target: I-cd-pattern, key: basis, value: [F-meetings, M-confirm-weeks]}
+    - {op: set, target: I-cd-pattern, key: classification, value: private_lms}
+  expect_codes: []
+  note: the Course Draft refuses both readings and the guide refuses the privately confirmed week count and its row
+- schema_type: course_offering_interpretation_case
+  case_id: OV30
+  title: C1 UNRELATED EQUAL VALUE - a private 5% weight beside the confirmed five-week count is no admitted dependency
+  base: records/math-101.r1.yml
+  source_patches:
+    syllabus: [{find: "| Homework | 80% |", replace: "| Homework | 80% |\n\nParticipation counts for 5%."}]
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-confirm-weeks, field: calendar.week_count, value: 5, statement: Confirm the week count., words: The course runs five instructional weeks., decided_by: Casey Human Owner, decided_on: "2099-05-01", status: passed_by_human, classification: public_eligible}}
+    - {op: set, target: I-contact, key: basis, value: [F-meetings, M-confirm-weeks]}
+    - {op: set, target: I-cd-pattern, key: basis, value: [F-meetings, M-confirm-weeks]}
+    - {op: append, section: facts, entry: {fact_id: C-participation, field: assessment.component, value: Participation, evidence: ["Participation counts for 5%."], classification: private_lms}}
+    - {op: append, section: facts, entry: {fact_id: W-participation, field: assessment.weight, about: C-participation, value: 5, evidence: ["Participation counts for 5%."], classification: private_lms}}
+  expect_codes: []
+  note: support matches field, about, and value; the validator asserts the Course Draft derives public and no origin is the private weight
+- schema_type: course_offering_interpretation_case
+  case_id: OV31
+  title: C1 COALESCED FACTS - two identical week-count facts and a confirmation of them form no dependency cycle
+  base: records/math-101.r1.yml
+  mutations:
+    - {op: append, section: facts, entry: {fact_id: F-weeks-again, field: calendar.week_count, value: 5, evidence: ["The course runs five instructional weeks."], classification: public_eligible}}
+    - {op: append, section: decisions, entry: {decision_id: M-confirm-weeks, field: calendar.week_count, value: 5, statement: Confirm the week count., words: The course runs five instructional weeks., decided_by: Casey Human Owner, decided_on: "2099-05-01", status: passed_by_human, classification: public_eligible}}
+    - {op: set, target: I-contact, key: basis, value: [F-meetings, M-confirm-weeks]}
+  expect_codes: []
+  note: facts carry no support edge of their own, so the relation adds no cycle; both facts support the confirmation
+# --- C2: governors and complete support on the guide's calendar rows ------------------------------------------------------
+- schema_type: course_offering_interpretation_case
+  case_id: OV32
+  title: C2 A PRIVATE GOVERNING CONFIRMATION with a public matching fact - the shown public passage must not bypass the governor
+  base: records/hist-3190.r3.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-confirm-start, field: calendar.term_start, value: "2027-01-11", statement: Confirm the first day of classes., words: "Classes begin January 11, 2027.", decided_by: Casey Human Owner, decided_on: "2099-01-04", status: passed_by_human, classification: private_lms}}
+    - {op: append, section: decisions, entry: {decision_id: M-confirm-end, field: calendar.term_end, value: "2027-04-30", statement: Confirm the last day of classes., words: "Classes end April 30, 2027.", decided_by: Casey Human Owner, decided_on: "2099-01-04", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+  note: the guide refuses the term-start row as PRIVATE_DEPENDENCY; the Course Draft refuses its start date; the Assessment Program derives
+- schema_type: course_offering_interpretation_case
+  case_id: OV33
+  title: C2 MIXED SUPPORT - a public and a private fact state the same term start in separate, non-overlapping passages
+  base: records/hist-3190.r3.yml
+  source_patches:
+    syllabus: [{find: "The seminar meets fifteen weeks.", replace: "The seminar meets fifteen weeks. Orientation materials open when classes begin on January 11, 2027."}]
+  mutations:
+    - {op: append, section: facts, entry: {fact_id: F-term-start-private, field: calendar.term_start, value: "2027-01-11", evidence: ["Orientation materials open when classes begin on January 11, 2027."], classification: private_lms}}
+  expect_codes: []
+  note: the guide refuses the row by name rather than showing the public passage and discarding the private support
+- schema_type: course_offering_interpretation_case
+  case_id: OV34
+  title: C2 PRIVATE-ONLY BOUNDARIES - both term-boundary facts private; the guide refuses their rows by name instead of omitting them silently
+  base: records/hist-3190.r3.yml
+  mutations:
+    - {op: set, target: F-term-start, key: classification, value: private_lms}
+    - {op: set, target: F-term-end, key: classification, value: private_lms}
+  expect_codes: []
+  note: a changed outcome of the row rule (V01-002 omitted a boundary with no public fact); the Course Draft refuses both dates and the Assessment Program derives
+# --- C3: section-free only on affirmative evidence; combinations from the recorded components ----------------------------
+- schema_type: course_offering_interpretation_case
+  case_id: ON94
+  title: C3 THE REQUIRED COUNTEREXAMPLE - ON89 with the decided label MATH 101 (101), departing from the sourced MATH 101, section 101
+  base: records/math-101.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-label-combined, field: course.label, value: "MATH 101 (101)", departs_from: [F-label], statement: Label the course with its section., words: "Label the course MATH 101 (101).", decided_by: Casey Human Owner, decided_on: "2099-05-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: [LABEL_CARRIES_OFFERING]
+  note: V01-002 derived Course Draft and Assessment Program fragments reporting section_free, because the parentheses matched no listed joiner
+- schema_type: course_offering_interpretation_case
+  case_id: ON95
+  title: C3 HIST 3190 (01), decided and departing from the sourced HIST 3190, is the catalog label joined to the section
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-label-paren, field: course.label, value: "HIST 3190 (01)", departs_from: [F-label], statement: Label the course with its section., words: "Label the course HIST 3190 (01).", decided_by: Casey Human Owner, decided_on: "2099-01-04", status: passed_by_human, classification: public_eligible}}
+  expect_codes: [LABEL_CARRIES_OFFERING]
+- schema_type: course_offering_interpretation_case
+  case_id: ON96
+  title: C3 A SPACED SEPARATOR - HIST 3190 - 01 departing from HIST 3190; the governing decision cannot override the recorded combination
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-label-spaced, field: course.label, value: "HIST 3190 - 01", departs_from: [F-label], statement: Label the course with its section., words: "Label the course HIST 3190 - 01.", decided_by: Casey Human Owner, decided_on: "2099-01-04", status: passed_by_human, classification: public_eligible}}
+  expect_codes: [LABEL_CARRIES_OFFERING]
+  note: V01-002 reported confirmed_by_decision here
+- schema_type: course_offering_interpretation_case
+  case_id: ON97
+  title: C3 a sourced MATH 101 (101) whose bound schedule records the catalog label MATH 101
+  base: records/math-101.r1.yml
+  source_patches:
+    syllabus: [{find: "# MATH 101: Synthetic", replace: "# MATH 101 (101): Synthetic"}]
+  mutations:
+    - {op: set, target: F-label, key: value, value: "MATH 101 (101)"}
+    - {op: set, target: F-label, key: evidence, value: ["MATH 101 (101): Synthetic Quantitative Reasoning"]}
+    - {op: set, target: F-title, key: evidence, value: ["MATH 101 (101): Synthetic Quantitative Reasoning"]}
+  expect_codes: [LABEL_CARRIES_OFFERING]
+- schema_type: course_offering_interpretation_case
+  case_id: ON98
+  title: C3 a section keyword inside parentheses - HIST 3190 (Sec. 01) names the offering's section
+  base: records/hist-3190.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-label-keyword, field: course.label, value: "HIST 3190 (Sec. 01)", departs_from: [F-label], statement: Label the course with its section., words: "Label the course HIST 3190 (Sec. 01).", decided_by: Casey Human Owner, decided_on: "2099-01-04", status: passed_by_human, classification: public_eligible}}
+  expect_codes: [LABEL_CARRIES_OFFERING]
+- schema_type: course_offering_interpretation_case
+  case_id: OV35
+  title: C3 UNRESOLVED - a sourced HIST 3190 (01) with nothing recorded to settle it is a valid reading whose label derivations block
+  base: records/hist-3190.r1.yml
+  source_patches:
+    syllabus: [{find: "# HIST 3190: Public Memory", replace: "# HIST 3190 (01): Public Memory"}]
+  mutations:
+    - {op: set, target: F-label, key: value, value: "HIST 3190 (01)"}
+    - {op: set, target: F-label, key: evidence, value: ["HIST 3190 (01): Public Memory and the Built Environment"]}
+    - {op: set, target: F-title, key: evidence, value: ["HIST 3190 (01): Public Memory and the Built Environment"]}
+  expect_codes: []
+  note: V01-002 derived these fragments reporting section_free; every derivation needing the label now blocks with LABEL_OFFERING_AMBIGUOUS
+- schema_type: course_offering_interpretation_case
+  case_id: OV36
+  title: C3 a named human decision settles that genuine ambiguity, disclosed as human-confirmed with its provenance
+  base: records/hist-3190.r1.yml
+  source_patches:
+    syllabus: [{find: "# HIST 3190: Public Memory", replace: "# HIST 3190 (01): Public Memory"}]
+  mutations:
+    - {op: set, target: F-label, key: value, value: "HIST 3190 (01)"}
+    - {op: set, target: F-label, key: evidence, value: ["HIST 3190 (01): Public Memory and the Built Environment"]}
+    - {op: set, target: F-title, key: evidence, value: ["HIST 3190 (01): Public Memory and the Built Environment"]}
+    - {op: append, section: decisions, entry: {decision_id: M-label-confirm, field: course.label, value: "HIST 3190 (01)", statement: Confirm the catalog label., words: "The catalog label is HIST 3190 (01).", decided_by: Casey Human Owner, decided_on: "2099-01-04", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+# --- C4: a decision's attached syllabus quotes, typed-checked before they evidence its value ----------------------------
+- schema_type: course_offering_interpretation_case
+  case_id: OV37
+  title: C4 POSITIVE - a decision-only program-calendar end whose attached quote states the complete date in its end role extends the calendar beyond the term end
+  base: records/syn-201-ap.r1.yml
+  source_patches:
+    syllabus: [{find: "after this syllabus is issued.", replace: "after this syllabus is issued. The assessment calendar closes 2099-12-11."}]
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-ap-calendar-end, field: assessment_program.calendar_end, value: "2099-12-11", quotes: ["The assessment calendar closes 2099-12-11."], statement: End the program calendar after the final exam period., words: End the Assessment Program calendar on 2099-12-11., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+  note: the program calendar runs 2099-08-24 to 2099-12-11, 16 weeks, a week past the term end 2099-12-04; the receiving program checks admit it over the patched syllabus
+- schema_type: course_offering_interpretation_case
+  case_id: OV38
+  title: C4 POSITIVE - decision-only no-class dates backed by matching no-class passages
+  base: records/syn-201-ap.r1.yml
+  mutations:
+    - {op: remove, target: F-no-class-2}
+    - {op: remove, target: F-no-class-3}
+    - {op: append, section: decisions, entry: {decision_id: M-no-class-2, field: calendar.no_class_date, value: "2099-11-26", quotes: ["There is no class on 2099-11-26."], statement: No class on the Thursday of the holiday., words: There is no class on 2099-11-26., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+    - {op: append, section: decisions, entry: {decision_id: M-no-class-3, field: calendar.no_class_date, value: "2099-11-27", quotes: ["There is no class on 2099-11-27."], statement: No class on the Friday of the holiday., words: There is no class on 2099-11-27., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+  note: the program fragment equals the fact-based one; provenance names the decisions and the evidence kind
+- schema_type: course_offering_interpretation_case
+  case_id: OV39
+  title: C4 POSITIVE - with no term-end fact, the governing decision's eligible attached quote backs the guide's term-end row and the program's evidence
+  base: records/hist-3190.r3.yml
+  mutations:
+    - {op: remove, target: F-term-end}
+    - {op: append, section: decisions, entry: {decision_id: M-term-end, field: calendar.term_end, value: "2027-04-30", quotes: ["Classes begin Monday, January 11, 2027, and end Friday, April 30, 2027."], statement: Record the last day of classes., words: "Classes end April 30, 2027.", decided_by: Casey Human Owner, decided_on: "2099-01-04", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+- schema_type: course_offering_interpretation_case
+  case_id: OV40
+  title: C4 POSITIVE - a CHANGED term end uses its fresh, eligible attached quote and does not inherit the departed date's passage
+  base: records/syn-201-ap.r1.yml
+  source_patches:
+    syllabus: [{find: "The course meets three times each week.", replace: "The course meets three times each week. Two make-up meetings extend the term, so classes end 2099-12-11."}]
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-end-changed, field: calendar.term_end, value: "2099-12-11", departs_from: [F-term-end], quotes: ["Two make-up meetings extend the term, so classes end 2099-12-11."], statement: End the term after the make-up meetings., words: Classes end 2099-12-11., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+- schema_type: course_offering_interpretation_case
+  case_id: OV41
+  title: C4 unchanged confirmations that also attach eligible quotes keep citing their matching facts first
+  base: records/syn-201-ap.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-confirm-start, field: calendar.term_start, value: "2099-08-24", quotes: ["Classes begin 2099-08-24."], statement: Confirm the first day of classes., words: Classes begin 2099-08-24., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+    - {op: append, section: decisions, entry: {decision_id: M-confirm-end, field: calendar.term_end, value: "2099-12-04", quotes: ["Classes end 2099-12-04."], statement: Confirm the last day of classes., words: Classes end 2099-12-04., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+- schema_type: course_offering_interpretation_case
+  case_id: OV42
+  title: C4 WRONG VALUE - the attached quote states the term end, not the decided program-calendar end
+  base: records/syn-201-ap.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-ap-calendar-end, field: assessment_program.calendar_end, value: "2099-12-11", quotes: ["Classes end 2099-12-04."], statement: End the program calendar after the final exam period., words: End the Assessment Program calendar on 2099-12-11., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+  note: a valid decision; the program blocks with AP_CALENDAR_EVIDENCE_MISSING and says why the quote is not evidence
+- schema_type: course_offering_interpretation_case
+  case_id: OV43
+  title: C4 WRONG ROLE - the attached quote gives the decided date as a beginning
+  base: records/syn-201-ap.r1.yml
+  source_patches:
+    syllabus: [{find: "after this syllabus is issued.", replace: "after this syllabus is issued. The final exam period begins 2099-12-11."}]
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-ap-calendar-end, field: assessment_program.calendar_end, value: "2099-12-11", quotes: ["The final exam period begins 2099-12-11."], statement: End the program calendar after the final exam period., words: End the Assessment Program calendar on 2099-12-11., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+- schema_type: course_offering_interpretation_case
+  case_id: OV44
+  title: C4 ABSENT QUOTE - a decided program-calendar end with no attached quote
+  base: records/syn-201-ap.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-ap-calendar-end, field: assessment_program.calendar_end, value: "2099-12-11", statement: End the program calendar after the final exam period., words: End the Assessment Program calendar on 2099-12-11., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+- schema_type: course_offering_interpretation_case
+  case_id: OV45
+  title: C4 PARTIAL DATE - the attached quote names the day and month but no year
+  base: records/syn-201-ap.r1.yml
+  source_patches:
+    syllabus: [{find: "after this syllabus is issued.", replace: "after this syllabus is issued. The assessment calendar closes December 11."}]
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-ap-calendar-end, field: assessment_program.calendar_end, value: "2099-12-11", quotes: ["The assessment calendar closes December 11."], statement: End the program calendar after the final exam period., words: End the Assessment Program calendar on 2099-12-11., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+- schema_type: course_offering_interpretation_case
+  case_id: OV46
+  title: C4 WEEKDAY DISAGREEMENT - the attached quote calls 2099-12-11, a Friday, a Thursday
+  base: records/syn-201-ap.r1.yml
+  source_patches:
+    syllabus: [{find: "after this syllabus is issued.", replace: "after this syllabus is issued. The assessment calendar closes Thursday, 2099-12-11."}]
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-ap-calendar-end, field: assessment_program.calendar_end, value: "2099-12-11", quotes: ["The assessment calendar closes Thursday, 2099-12-11."], statement: End the program calendar after the final exam period., words: End the Assessment Program calendar on 2099-12-11., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+  note: an attached quote that fails the typed check stays recorded context, so the record is valid; the program blocks and names the weekday
+- schema_type: course_offering_interpretation_case
+  case_id: OV47
+  title: C4 PRIVATE DIRECT - a PRIVATE decision's eligible attached quote cannot put its term on the guide
+  base: records/stat-20100-igp.r1.yml
+  mutations:
+    - {op: remove, target: F-term}
+    - {op: append, section: decisions, entry: {decision_id: M-term-quoted, field: offering.term, value: Fall 2099, quotes: ["Term: Fall 2099"], statement: Set the term., words: The term is Fall 2099., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: private_lms}}
+  expect_codes: []
+- schema_type: course_offering_interpretation_case
+  case_id: OV48
+  title: C4 PRIVATE MATCHING SUPPORT - a usable public attached quote does not discard the private fact stating the same term
+  base: records/stat-20100-igp.r1.yml
+  source_patches:
+    syllabus: [{find: "- Delivery: in-person workshops", replace: "- Delivery: in-person workshops\n- Offered in the Fall 2099 term."}]
+  mutations:
+    - {op: set, target: F-term, key: classification, value: private_lms}
+    - {op: append, section: decisions, entry: {decision_id: M-term-quoted, field: offering.term, value: Fall 2099, quotes: ["Offered in the Fall 2099 term."], statement: Set the term., words: The term is Fall 2099., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+- schema_type: course_offering_interpretation_case
+  case_id: OV49
+  title: C4 CONTRAST - the same public attached quote beside a PUBLIC term fact derives, both pieces of evidence named by kind
+  base: records/stat-20100-igp.r1.yml
+  source_patches:
+    syllabus: [{find: "- Delivery: in-person workshops", replace: "- Delivery: in-person workshops\n- Offered in the Fall 2099 term."}]
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-term-quoted, field: offering.term, value: Fall 2099, quotes: ["Offered in the Fall 2099 term."], statement: Set the term., words: The term is Fall 2099., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: []
+- schema_type: course_offering_interpretation_case
+  case_id: ON99
+  title: C4 an attached quote that does not occur in the bound syllabus refuses, as before
+  base: records/syn-201-ap.r1.yml
+  mutations:
+    - {op: append, section: decisions, entry: {decision_id: M-ap-calendar-end, field: assessment_program.calendar_end, value: "2099-12-11", quotes: ["The assessment calendar closes 2099-12-11."], statement: End the program calendar after the final exam period., words: End the Assessment Program calendar on 2099-12-11., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: [QUOTE_NOT_FOUND]
+- schema_type: course_offering_interpretation_case
+  case_id: ON100
+  title: C4 a public decision's attached quote may not quote the text of a private fact
+  base: records/stat-20100-igp.r1.yml
+  mutations:
+    - {op: set, target: F-term, key: classification, value: private_lms}
+    - {op: append, section: decisions, entry: {decision_id: M-term-quoted, field: offering.term, value: Fall 2099, quotes: ["Term: Fall 2099"], statement: Set the term., words: The term is Fall 2099., decided_by: Casey Human Owner, decided_on: "2099-08-01", status: passed_by_human, classification: public_eligible}}
+  expect_codes: [CLASSIFICATION_SPAN_CONFLICT]
+  note: the span rule is unchanged and reads the declared classes; the same words cannot be both

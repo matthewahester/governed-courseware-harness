@@ -1,0 +1,65 @@
+# SYNTHETIC Assessment Draft fixture — wholly invented, key-free, no real course content.
+schema_type: assessment_draft_plan
+plan_id: adp-synthetic-study-brief
+kernel_version: 0.1.0
+course:
+  title: Introductory Statistics (synthetic)
+  label: STAT 20100
+  term: Fall 2026
+public_sources:
+- source_id: syllabus
+  title: Synthetic course outline
+  role: coverage_basis
+  access: local_file
+  path: course_sources/syllabus.md
+  sha256: b0a9749492cd5a21357cd49d3616b026f704dd41d0a495874732eb11aa8da67c
+- source_id: unit-notes
+  title: Synthetic public unit notes
+  role: outcome_basis
+  access: local_manifest
+  manifest_path: course_sources/unit-notes.manifest.yml
+  manifest_sha256: 6d6ade542c40d1b17bf34af805f16d92dce453cc96a53d4fde84aa1e55eaf2a3
+- source_id: department-page
+  title: Synthetic department course page
+  role: topic_reference
+  access: public_url_reference
+  url: https://example.edu/synthetic/stat-20100
+assessment:
+  family: analytic_project_brief
+  title: Small Study Brief
+  purpose: A short synthetic analytic brief planning a two-group comparison.
+coverage:
+  units:
+  - Unit 3
+  topics:
+  - Study design
+  - Variability
+  outcomes:
+  - Plan a defensible small comparison.
+  - Anticipate sources of variability.
+expectations:
+  student_time_minutes: 90
+  item_count: 3
+  item_types:
+  - scenario_prompt
+  - planning_task
+balance:
+  interpretation: heavy
+  computation: light
+  visual_reasoning: moderate
+  explanation: heavy
+  transfer: moderate
+allowed_resources: []
+response:
+  medium: on_paper
+  response_space_policy: inherit
+adjustments: []
+target_root: D:/synthetic-assessment-draft-home/analytic_project_brief
+ceiling:
+  draft_only: true
+  no_publication: true
+  no_lms: true
+  no_release: true
+  no_answer_material: true
+unresolved_assumptions: []
+unresolved_blockers: []

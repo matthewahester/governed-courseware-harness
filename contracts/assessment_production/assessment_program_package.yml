@@ -1,0 +1,96 @@
+# v3 record — Assessment Production artifact contract. NON-EXECUTABLE specification (Assessment
+# Program kernel v0.1: the produced program package and its runtime records).
+id: contract:assessment_program_package
+kind: artifact_contract
+version: 0.1.0
+title: Assessment Program package (child draft trees, manifest, receipt, attempt history)
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-PROGRAM-PRODUCTION-V01-001 (authorized by Matt Hester, 2026-08-16):
+    after the one program approval, every approved child draft is produced through the established
+    single-document path, and the program accounts for the whole plan exactly.
+summary: >
+  ONE produced program package, whose COMPLETION IS DECLARED ATOMICALLY (see
+  completion_gate below): assessments/<artifact_id>/ holds one child draft tree
+  per produced assessment (each with its own preview, frozen records, receipt, and the child
+  path's atomic staging lifecycle), and _state/assessment_program/ holds the program records —
+  the frozen approved program plan, the frozen program approval, the manifest, the receipt, and
+  the run report. THE RECONCILIATION RULE is exact and two-fold: planned equals produced plus
+  held plus deferred by count AND by identity, every held or deferred entry carries its reason,
+  and nothing unaccounted stands in the tree — a silent gap refuses. Every produced entry binds
+  its child by digest: the child plan's canonical digest, the child receipt's bytes, and the
+  child preview's bytes; the program receipt binds the manifest by digest; and the hash-chained,
+  lock-serialized, append-only program attempt history lives in the harness repository's own
+  private state (_state/assessment_program/approval_exercises/), where terminals follow the
+  evidence — an interrupted run is settled from the disk state alone, and a failed child ends an
+  attempt honestly with completed children standing and NO manifest written.
+what_it_does_not_do: >
+  No member of the package is an answer key, solution, rubric, score, secure variant,
+  student-final copy, delivery artifact, LMS write, publication, or release — member names are
+  screened against answer-material tokens, the child trees carry the single-document kernel's
+  full key-free discipline, and the package lives on a private target whose lineage carries no
+  public, course, publication, or LMS marker.
+doctrine_evidence: >
+  The manifest carries ONE closed doctrine-evidence block: the plan-time ecology and
+  deep-practice results, the package-time coverage-binding and package-accounting results, the
+  explicitly non-passing validity disposition, and a projection digest. The independent package
+  check RECOMPUTES every projection from the frozen approved plan and the members actually
+  produced and compares them with what was recorded; missing, malformed, fabricated, or drifted
+  evidence refuses, and a recorded check that carries blocking errors is never settled. The
+  receipt reports the actual dispositions rather than a generic pass, and the run report keeps
+  four things apart: checks that ran, warnings, the validity check that was deliberately not
+  performed, and what remains human-reserved.
+completion_gate: >
+  A produced package is declared complete ATOMICALLY, and the claim is stated exactly: this is a
+  COMPLETION DECLARATION, not whole-tree filesystem atomicity, and it does not promise that a
+  failed run leaves no partial final target. A failed run MAY leave real, individually governed
+  child draft trees standing in their approved locations, because a produced child records its
+  own home and may never be relocated. What is guaranteed is that no partial program can
+  validate, be recognized, or be reported as a completed Assessment Program package. An owned
+  incompleteness marker binding the plan digest, approval id, target, and records-staging
+  location is created before the first child act; a marker that cannot be created produces no
+  child; a matching marker resumes deterministically; and a foreign, malformed, drifted,
+  link-backed, or uncorroborated marker refuses without touching the target. The five program
+  records are assembled in an owned staging subtree and promoted by ONE atomic rename into
+  records/ only after every child exists, the inventory reconciles, and the whole package
+  validates; the marker is removed LAST, as the single act that makes completion visible; and a
+  terminal missing after that removal is settled exactly once from the completed evidence on
+  disk. Target content carrying neither a corroborated marker nor a corroborated completed
+  package is never adopted.
+two_readings_of_one_tree: >
+  The manifest is IMMUTABLE ORIGINAL PRODUCTION EVIDENCE and is never rewritten, refreshed or
+  reinterpreted. It records what each produced child was at the moment the program completed,
+  and its page counts are historical MEASUREMENTS of that moment rather than a requirement that
+  a later child be the same size. Because the one program approval explicitly covers each child's
+  standing lifecycle — same-plan revision, same-plan rerender and exact reconstruction — a
+  produced child may legitimately differ from that record later. Two readings therefore exist and
+  are kept apart. The DEFAULT snapshot reading asks whether the package is still byte-for-byte
+  what the manifest accounted for; production and every pre-promotion call use it unchanged, and
+  a difference is a finding a human reads. The explicitly requested CURRENT-STATE reading asks
+  whether the package as it stands now is internally consistent with that original: a changed
+  standing receipt is accepted only when the child's own byte-preserved archived receipts carry a
+  verified same-plan chain back to the exact receipt the manifest recorded, under the same frozen
+  plan, recorded approval, assessment identity and governed target, with the anchored original
+  corroborating the manifest's recorded preview digest, page count and child plan digest.
+  Unexplained drift still refuses in both readings, and the snapshot differences stay visible in
+  the current-state report even when it passes. READ SAFETY IS SHARED BY BOTH READINGS: containment
+  is established before any enumeration, open or hash, with every path proved outward-in and a
+  manifest artifact id judged against the established grammar before a path is built from it, so an
+  ancestor link or junction refuses before it is followed. That guard only ever refuses an unsafe
+  path; it loosens no comparison and adds no authority, production or bypass mechanism. Neither reading is a human review; a third thing,
+  the human decision about the changed assessment, is reserved and is recorded nowhere here.
+limitations: >
+  Evidence, never certification: a reconciled package proves the bounded path did what its
+  records say — not that any assessment is correct, well-calibrated, fair, accessible, or ready
+  for any student. Reviewing every draft, and every decision beyond it, stays with the human.
+  The current-state reading is an internal evidence check over local records: it authenticates no
+  external approval history, proves no execution, establishes no irreversible revocation,
+  authorizes no further operation, and does not make the records tamper-proof — a consistently
+  fabricated history is not excluded by hashes alone. The containment guard is what one reading
+  process can observe of a tree it does not lock: it is not a syscall-level guarantee and not
+  protection against concurrent modification during the check.

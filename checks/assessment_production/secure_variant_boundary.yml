@@ -1,0 +1,28 @@
+id: check:secure_variant_boundary
+kind: check
+version: 0.1.0
+title: Secure variant boundary (private security-sensitive plan; named grant; no public leak; no auto-complete)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/assessment_production/secure_variant_boundary.yml
+executable: scripts/check_secure_variant_boundary.py
+provenance:
+  v2_source: curriculum-agent-v2/runbooks/assessment/assessment_production_private.yml (secure_variant handling) + docs/34 secure_exam_authorization
+  disposition: port_with_rewrite
+summary: >
+  Read-only check of the secure exam-variant plan/manifest boundary. Secure variants are PRIVATE and
+  security-sensitive. It reconciles a declared plan and reuses the SHARED boundary core (on_public_render_surface
+  + surface_decision); it executes nothing and inspects no real secure content (synthetic fixtures only).
+severity_model:
+  block:                                # ERROR — gates the run
+    - secure-variant work without its named secure_variant_preparation (security-sensitive) operation grant
+    - secure metadata or variant mappings on a public/render/export surface (or a non-private surface)
+    - an unresolved security decision silently marked resolved/complete
+    - a private-content read inferred from the secure-variant (write) grant (read != write)
+  never_automated:
+    - exam-security decisions; approving a secure variant; whether a variant is releasable; release
+limitations: >
+  Boundary + authorization EVIDENCE, not authority. It certifies no exam security and grants no release; it
+  reuses the shared boundary core (no AP-only competing taxonomy) and adds no new authorization ladder.

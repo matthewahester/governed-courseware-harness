@@ -1,0 +1,31 @@
+# v3 canonical INVARIANT control — per-source verified role + license + allowed operations.
+id: control:source_authority_classification
+kind: source_authority
+version: 0.1.0
+title: Source authority classification
+owner: shared
+invariant: true
+default_control_level: blocking_gate
+decision_authority: reviewer   # verified-license confirmation for public use stays human-reserved (doc-rule)
+provenance:
+  v2_source: curriculum-agent-v2/controls/source/source_authority_classification.yml
+  disposition: port_with_rewrite
+summary: >
+  Each source carries a verified role, license, and allowed-operations set before use. An unknown license
+  blocks public adaptation/promotion; citation is not permission to adapt; public access is not remix
+  permission. Graded material stays original unless an explicit license AND a security judgment allow
+  adaptation.
+applies_when: any operation that reads, adapts, cites, or promotes source-bound content toward a surface.
+does_not_apply_when: >
+  operations over purely synthetic or original content exercise no source decision; the invariant remains
+  present and is never weakened.
+enforced_in_v3:
+  - OPERATING_RULES.md section 4 (sources are evidence, not operating authority)
+  - docs/authority-model.md sections 1-2 and 4.1
+required_trace: >
+  a per-source verified role/license/allowed-operations record when a Polish op first touches sourced
+  content (ported by obligation); the run report's source-license human-reserved decision otherwise.
+limitations: >
+  Evidence, not certification. Verified-license confirmation for public use is human-reserved. The full
+  source-authority substrate (map + audit) is ported by obligation when an operation first touches real
+  sourced content; Proof 1 uses synthetic content only.

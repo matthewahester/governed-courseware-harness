@@ -1,0 +1,45 @@
+# v3 record — Delivery artifact contract. NON-EXECUTABLE (private Delivery-Preparation package manifest).
+id: contract:delivery_package_manifest
+kind: artifact_contract
+version: 0.1.0
+title: Delivery Package Manifest (private staging inventory)
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2 assessment_delivery contract concept (package inventory for delivery) + contracts/assessment/assessment_package_inventory.yml
+  disposition: port_with_rewrite
+summary: >
+  The staged INVENTORY produced by Delivery Preparation: every artifact staged into the declared private staging
+  root, its label, and its validation status. It is an honest inventory — it may not OMIT a produced artifact,
+  and it makes no publication/release/human-acceptance claim. Every staged path stays within the declared
+  private staging root and off every public/export surface.
+required_fields:
+  - manifest_id                        # synthetic id
+  - plan_ref                          # the delivery_preparation_plan this manifest belongs to
+  - staging_root                      # the declared PRIVATE staging root (mirrors the plan)
+  - staged_artifacts                  # every staged artifact (path + label + validation_status), no omission
+  - produced_artifacts                # what Delivery Preparation produced (must all be inventoried)
+  - boundary_statement                # private staging; off every public render/export surface
+inventory_rule: >
+  Every produced/staged artifact is present in the inventory — a produced artifact omitted from the manifest is
+  a failure. Each staged path stays within the declared private staging root. The manifest asserts no LMS
+  publication, release, `lms_ready`, or human acceptance.
+authorization_rule: >
+  The manifest is produced only under the run's `delivery_preparation` operation grant + produce_private ceiling
+  (contract:delivery_preparation_plan). It adds no new authorization ladder and authorizes no publication or
+  release.
+checked_by: check:delivery_preparation
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+private_public_boundary: >
+  PRIVATE staging inventory — off every public render/export surface, within the declared staging root. It
+  inventories staged paths by reference; it publishes nothing.
+gate_effect: >
+  It records the staged inventory. A produced artifact omitted from the manifest, a staged path outside the
+  private staging root, or a publication/release/lms_ready/human-acceptance claim fails closed. It certifies no
+  LMS readiness and grants no release.
+human_reserved: LMS publication; final release; delivery acceptance.
+limitations: >
+  PRIVATE inventory substrate, not delivery or release. It lists staged artifacts by reference; it publishes
+  nothing and certifies no readiness.

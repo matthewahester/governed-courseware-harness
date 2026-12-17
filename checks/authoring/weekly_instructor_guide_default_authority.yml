@@ -1,0 +1,59 @@
+# v3 record — check declaration. ADDED by mission
+# CURR-WEEKLY-INSTRUCTOR-GUIDE-NORMAL-PATH-ACTIVATION-V01-019 (2026-08-28).
+# AMENDED 0.3.0 -> 0.4.0 by mission CURR-INSTRUCTOR-GUIDE-PROGRAM-ACTIVATION-PIN-REPAIR-V01-005A
+# (2026-08-29): --live now validates each listed epoch at the depth its recorded status earns.
+id: check:weekly_instructor_guide_default_authority
+kind: check
+version: 0.4.0
+title: Weekly Instructor Guide default authority (epoch + current-default selector)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/weekly_instructor_guide_default_authority.yml
+executable: scripts/check_weekly_instructor_guide_default_authority.py
+contract: contract:weekly_instructor_guide_default_authority
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-WEEKLY-INSTRUCTOR-GUIDE-NORMAL-PATH-ACTIVATION-V01-019 (2026-08-28).
+summary: >
+  Validates the two records that carry the Weekly Instructor Guide standing selection. For an
+  IMMUTABLE EPOCH: the closed field set, a NAMED HUMAN decision_maker distinct from the recorder,
+  the exactly-false negative-authority block, exactly one content profile and one print profile
+  pinned by exact id AND version, the governed product-direction vocabulary, the mechanically
+  required honest evidence labels, and a non-empty deferred-questions list. At epoch grammar 0.3.0
+  it also validates the closed Program authority and digest-before-content pins for the active
+  runbook and policy, while preserving the earlier epoch grammar as history. Against the repository,
+  the TWO-WAY binding requires each selected profile to resolve at its exact pinned version,
+  carry this family's own closed template kind, sit on the private surface, be lifecycle `active`,
+  and name a decision record back that selects it at that exact version. For the CURRENT-DEFAULT
+  SELECTOR: the closed field set, the exactly-false negative-authority block, a governed and
+  link-free decisions/ route to every epoch it names, 64-hex digests, exactly one epoch marked
+  current, no duplicate epoch ids, a note on every listed epoch, and exact agreement between
+  current_epoch and its known_epochs entry on record, digest, and epoch version. Every named epoch
+  is loaded DIGEST BEFORE CONTENT and refused as a DEFECT if its immutable bytes drifted.
+  Its --self-test exercises in-memory epoch and selector mutations, confirms a foreign decision or
+  selector schema is passed over rather than judged, and since 0.4.0 runs a live-scope regression in
+  a temporary world it builds and removes itself.
+  --live measures the standing pair and EVERY epoch it lists, at the depth that epoch's recorded
+  STATUS earns. Immutable identity and complete internal grammar are required of every listed epoch,
+  current or superseded. Standing cross-record authority — both profile bindings and, at epoch
+  grammar 0.3.0, the Program runbook and policy pins still resolving and still matching today's
+  records — is required of the CURRENT DEFAULT only, and of the pointer's own target whatever the
+  listing says. A superseded epoch is immutable and can never be brought back into agreement with a
+  record that has since changed, so its historical external pins are not measured against today's
+  bytes. This weakens nothing about running an existing plan: the runtime seam still re-establishes
+  FULL contextual authority against the exact epoch that plan bound, so a plan bound to an unsound or
+  drifted epoch still refuses. --live is therefore CURRENT-DEFAULT HEALTH, not a promise that every
+  historical plan remains executable forever. The scope is keyed to status alone — never to a
+  decision id, a digest, an error string, or whether an epoch selects a Program — and the status
+  vocabulary stays exactly current and superseded.
+  BLOCKING wherever a default is resolved, never for release.
+limitations: >
+  Structure and cross-record agreement only. It proves the weekly and optional Program selections
+  are recorded and exact; it never judges whether the selected shapes are pedagogically apt, and it
+  certifies no correctness, accessibility, timing, or readiness. It approves no plan and authorizes
+  no run.

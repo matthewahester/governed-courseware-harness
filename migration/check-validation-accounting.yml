@@ -1,0 +1,230 @@
+# Check-validation accounting — durable record reconciling the 50 canonical executable checks with their
+# validation mechanism (R4 of the follow-up audit's 50-vs-45 note). Every canonical check has an EXPLICIT
+# validation mechanism; none is silently unexercised. Generated from the registry; do not hand-edit counts.
+accounting_type: check_validation_accounting
+generated_note: mechanisms verified by running each check's mechanism (self-test exit 0 / bootstrap exit 0 / the 5 path-mode checks exercised green inside validate_v3_proofs.py)
+totals:
+  canonical_checks: 53
+  self_test: 47
+  bootstrap_reference: 1
+  integration_proof: 5
+  silently_unexercised: 0
+reconciliation: >-
+  The follow-up audit's '50 canonical / 45 self-tested' note resolves as 44 checker-local self-tests
+  + 1 bootstrap/reference (check:foundation_integrity IS validate_v3_bootstrap.py)
+  + 5 integration-proof checks (path-mode, exercised green inside validate_v3_proofs.py over Proof-1 produced
+  records) = 50. The 5 integration checks are path-driven by construction (they validate a produced artifact),
+  so an artificial no-arg self-test would be dishonest; validate_v3_proofs.py is their honest validation.
+checks:
+  - id: check:foundation_integrity
+    executable: scripts/validate_v3_bootstrap.py
+    validation_mechanism: bootstrap_reference
+    validated_by: scripts/validate_v3_bootstrap.py (running the bootstrap IS this check)
+  - id: check:template_conformance
+    executable: scripts/check_template_conformance.py
+    validation_mechanism: integration_proof
+    validated_by: scripts/validate_v3_proofs.py (path-mode, over Proof-1 produced records)
+  - id: check:polish_workspace_structure
+    executable: scripts/check_polish_workspace_structure.py
+    validation_mechanism: integration_proof
+    validated_by: scripts/validate_v3_proofs.py (path-mode, over Proof-1 produced records)
+  - id: check:polish_findings_ledger
+    executable: scripts/check_polish_findings_ledger.py
+    validation_mechanism: integration_proof
+    validated_by: scripts/validate_v3_proofs.py (path-mode, over Proof-1 produced records)
+  - id: check:polish_change_batch
+    executable: scripts/check_polish_change_batch.py
+    validation_mechanism: integration_proof
+    validated_by: scripts/validate_v3_proofs.py (path-mode, over Proof-1 produced records)
+  - id: check:run_report_structure
+    executable: scripts/check_run_report_structure.py
+    validation_mechanism: integration_proof
+    validated_by: scripts/validate_v3_proofs.py (path-mode, over Proof-1 produced records)
+  - id: check:trace_evidence_structure
+    executable: scripts/check_trace_evidence_structure.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_trace_evidence_structure.py (no-arg checker-local self-test)
+  - id: check:semantic_coverage
+    executable: scripts/check_semantic_coverage.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_semantic_coverage.py (no-arg checker-local self-test)
+  - id: check:template_profile_structure
+    executable: scripts/check_template_profile_structure.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_template_profile_structure.py (no-arg checker-local self-test)
+  - id: check:run_resolution
+    executable: scripts/polish_resolver.py
+    validation_mechanism: self_test
+    validated_by: scripts/polish_resolver.py (no-arg checker-local self-test)
+  - id: check:control_profile_structure
+    executable: scripts/check_control_profile_structure.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_control_profile_structure.py (no-arg checker-local self-test)
+  - id: check:course_brief_structure
+    executable: scripts/check_course_brief_structure.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_course_brief_structure.py (no-arg checker-local self-test)
+  - id: check:derived_model_charter_consistency
+    executable: scripts/check_derived_model_charter_consistency.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_derived_model_charter_consistency.py (no-arg checker-local self-test)
+  - id: check:source_authority_map_structure
+    executable: scripts/check_source_authority_map_structure.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_source_authority_map_structure.py (no-arg checker-local self-test)
+  - id: check:instruction_integrity_scan
+    executable: scripts/check_instruction_integrity_scan.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_instruction_integrity_scan.py (no-arg checker-local self-test)
+  - id: check:course_shell_structure
+    executable: scripts/check_course_shell_structure.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_course_shell_structure.py (no-arg checker-local self-test)
+  - id: check:public_boundary_scan
+    executable: scripts/check_public_boundary_scan.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_public_boundary_scan.py (no-arg checker-local self-test)
+  - id: check:public_assessment_outline_structure
+    executable: scripts/check_public_assessment_outline_structure.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_public_assessment_outline_structure.py (no-arg checker-local self-test)
+  - id: check:accessibility_static_lint
+    executable: scripts/check_accessibility_static_lint.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_accessibility_static_lint.py (no-arg checker-local self-test)
+  - id: check:week_plan_structure
+    executable: scripts/check_week_plan_structure.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_week_plan_structure.py (no-arg checker-local self-test)
+  - id: check:visual_plan_structure
+    executable: scripts/check_visual_plan_structure.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_visual_plan_structure.py (no-arg checker-local self-test)
+  - id: check:week_visual_links
+    executable: scripts/check_week_visual_links.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_week_visual_links.py (no-arg checker-local self-test)
+  - id: check:public_page_structure
+    executable: scripts/check_public_page_structure.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_public_page_structure.py (no-arg checker-local self-test)
+  - id: check:visual_argument_plan
+    executable: scripts/check_visual_argument_plan.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_visual_argument_plan.py (no-arg checker-local self-test)
+  - id: check:executable_claims_evidence
+    executable: scripts/check_executable_claims_evidence.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_executable_claims_evidence.py (no-arg checker-local self-test)
+  - id: check:visual_decision_summary
+    executable: scripts/check_visual_decision_summary.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_visual_decision_summary.py (no-arg checker-local self-test)
+  - id: check:control_model
+    executable: scripts/check_control_model.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_control_model.py (no-arg checker-local self-test)
+  - id: check:boundary_model
+    executable: scripts/check_boundary_model.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_boundary_model.py (no-arg checker-local self-test)
+  - id: check:ap_package_structure
+    executable: scripts/check_ap_package_structure.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_ap_package_structure.py (no-arg checker-local self-test)
+  - id: check:ap_private_boundary
+    executable: scripts/check_ap_private_boundary.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_ap_private_boundary.py (no-arg checker-local self-test)
+  - id: check:ap_access_grant
+    executable: scripts/check_ap_access_grant.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_ap_access_grant.py (no-arg checker-local self-test)
+  - id: check:verification_record_integrity
+    executable: scripts/check_verification_record_integrity.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_verification_record_integrity.py (no-arg checker-local self-test)
+  - id: check:ap_operation_grant
+    executable: scripts/check_ap_operation_grant.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_ap_operation_grant.py (no-arg checker-local self-test)
+  - id: check:rubric_key_separation
+    executable: scripts/check_rubric_key_separation.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_rubric_key_separation.py (no-arg checker-local self-test)
+  - id: check:secure_variant_boundary
+    executable: scripts/check_secure_variant_boundary.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_secure_variant_boundary.py (no-arg checker-local self-test)
+  - id: check:student_final_boundary
+    executable: scripts/check_student_final_boundary.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_student_final_boundary.py (no-arg checker-local self-test)
+  - id: check:instructor_companion_separation
+    executable: scripts/check_instructor_companion_separation.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_instructor_companion_separation.py (no-arg checker-local self-test)
+  - id: check:delivery_preparation
+    executable: scripts/check_delivery_preparation.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_delivery_preparation.py (no-arg checker-local self-test)
+  - id: check:pdf_pagination_layout
+    executable: scripts/check_pdf_pagination.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_pdf_pagination.py (no-arg checker-local self-test)
+  - id: check:release_review_evidence_bundle
+    executable: scripts/check_release_review_evidence_bundle.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_release_review_evidence_bundle.py (no-arg checker-local self-test)
+  - id: check:qa_report_structure
+    executable: scripts/check_qa_report_structure.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_qa_report_structure.py (no-arg checker-local self-test)
+  - id: check:accessibility_report_structure
+    executable: scripts/check_accessibility_report_structure.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_accessibility_report_structure.py (no-arg checker-local self-test)
+  - id: check:release_checklist_structure
+    executable: scripts/check_release_checklist_structure.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_release_checklist_structure.py (no-arg checker-local self-test)
+  - id: check:release_gate_status_consistency
+    executable: scripts/check_release_gate_status_consistency.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_release_gate_status_consistency.py (no-arg checker-local self-test)
+  - id: check:ap_assessment_ecology
+    executable: scripts/check_ap_assessment_ecology.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_ap_assessment_ecology.py (no-arg checker-local self-test)
+  - id: check:ap_deep_practice_intensity
+    executable: scripts/check_ap_deep_practice_intensity.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_ap_deep_practice_intensity.py (no-arg checker-local self-test)
+  - id: check:ap_assessment_validity
+    executable: scripts/check_ap_assessment_validity.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_ap_assessment_validity.py (no-arg checker-local self-test)
+  - id: check:ap_slice_policy
+    executable: scripts/check_ap_slice_policy.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_ap_slice_policy.py (no-arg checker-local self-test)
+  - id: check:ap_content_leakage
+    executable: scripts/check_ap_content_leakage.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_ap_content_leakage.py (no-arg checker-local self-test)
+  - id: check:ap_coverage_binding
+    executable: scripts/check_ap_coverage_binding.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_ap_coverage_binding.py (no-arg checker-local self-test)
+  - id: check:polish_external_operation_structure
+    executable: scripts/check_polish_external_operation_structure.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_polish_external_operation_structure.py (no-arg checker-local self-test) + scripts/validate_v3_cli.py fail-closed negatives
+  - id: check:polish_repair_closure
+    executable: scripts/check_polish_repair_closure.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_polish_repair_closure.py (no-arg checker-local self-test over 3 good + 16 bad fixtures)
+  - id: check:course_family_page_profile
+    executable: scripts/check_course_family_page_profile.py
+    validation_mechanism: self_test
+    validated_by: scripts/check_course_family_page_profile.py --self-test (every canonical course-family profile accepted; 27 bad fixtures, each carrying one intended governance defect and each rejected for that defect's own reason) + scripts/validate_v3_format_consistency.py

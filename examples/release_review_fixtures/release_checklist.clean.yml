@@ -1,0 +1,25 @@
+# SYNTHETIC release checklist — INERT, non-production. Organizes the single release bar; automated / reviewer /
+# human-reserved status kept distinct; no self-release; the final release decision is human-reserved. Expected 0 errors.
+schema_type: release_checklist
+bad_for: []
+release_tier: minimum_viable_release
+required_gates:
+  - {gate: boundary, evidence_source: "qa_report#public_private_lms_boundary_status", automated_status: passed_automated, reviewer_status: not_applicable, human_reserved_status: not_applicable}
+  - {gate: source_legality, evidence_source: "qa_report#source_provenance_status", automated_status: not_applicable, reviewer_status: ready_for_human_review, human_reserved_status: ready_for_human_review}
+  - {gate: accessibility_conformance, evidence_source: "accessibility_report#human_review_status", automated_status: not_applicable, reviewer_status: ready_for_human_review, human_reserved_status: ready_for_human_review}
+  - {gate: correctness, evidence_source: "qa_report#correctness_reviewer_status", automated_status: not_applicable, reviewer_status: ready_for_human_review, human_reserved_status: ready_for_human_review}
+  - {gate: pedagogy, evidence_source: "qa_report#pedagogy_reviewer_status", automated_status: not_applicable, reviewer_status: ready_for_human_review, human_reserved_status: ready_for_human_review}
+  - {gate: release, evidence_source: "human_decision_trace", automated_status: not_applicable, reviewer_status: not_applicable, human_reserved_status: ready_for_human_review}
+human_reserved_decision_status:
+  - {gate: release, status: ready_for_human_review}
+  - {gate: accessibility_conformance, status: ready_for_human_review}
+  - {gate: correctness, status: ready_for_human_review}
+  - {gate: source_legality, status: ready_for_human_review}
+  - {gate: pedagogy, status: ready_for_human_review}
+final_release_decision: {status: ready_for_human_review, set_by: human_reserved, human_decision_trace_ref: null}
+unresolved_items:
+  blocking_failures: []
+  holds: []
+  warnings: []
+  deferred: ["rendered accessibility + assistive-technology review (human step)"]
+no_self_release_statement: "The checklist and the run CANNOT release, deploy, seal, or publish; only a human records the final release decision (passed_by_human with decision_maker + scope + date). No passed_automated path closes the release bar."

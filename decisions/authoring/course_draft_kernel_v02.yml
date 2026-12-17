@@ -1,0 +1,95 @@
+# curriculum-agent-v3 — RECORDED owner decision: the Course Draft kernel v0.2 base case.
+#
+# THIS RECORD TRANSCRIBES a decision Matt Hester gave in-session on 2026-08-05 (mission
+# CURR-COURSE-DRAFT-KERNEL-V02-001, decision_source: explicit_decision_in_session). It is the governed
+# home of the standing defaults the Course Draft kernel resolves, and of the ONE scoped supersession it
+# makes. It is NOT an authoring_profile_ratification_package (that checker ignores this schema_type by
+# design), it activates no blocking anatomy posture, and it grants no write, production, correctness,
+# accessibility, rights, or release authority of any kind. A Course Draft still runs only under a
+# plan-bound human approval (contract:course_draft_approval), one per plan.
+schema_type: course_draft_owner_decision
+decision_id: course_draft_kernel_v02_base_case
+decision_maker: Matt Hester
+decision_source: explicit_decision_in_session
+decided_on: "2026-08-05"
+recorded_by: operating assistant session (CURR-COURSE-DRAFT-KERNEL-V02-001)
+status: recorded
+
+decision: >
+  "Course draft" is the user-facing name of the normal course-production path. The ordinary base case
+  begins with a syllabus, normally for a three-credit college course. The syllabus determines the actual
+  course: unit count, calendar, topics, outcomes, delivery pattern, labs/projects, source needs, and
+  appropriate adjustments. The course site should be the student's primary source of truth and require
+  zero student cost. The normal user experience has exactly one meaningful authorization — "Approve this
+  Course draft plan and create the local draft and preview?" — which covers charter confirmation, local
+  draft generation, internal checking and repair, and a disabled-execution local render. Publication,
+  deployment, LMS writes, release, correctness acceptance, accessibility sign-off, and rights
+  determinations remain separate and human-reserved. Technical retries, repairs, and rerenders under an
+  unchanged approved plan and target must not require another approval; a material change to the
+  syllabus interpretation, source posture, instructional baseline, site profile, unit plan, or target
+  requires a revised plan and fresh approval.
+
+# --- the standing defaults the kernel may resolve automatically ------------------------------------------
+# Resolved AUTOMATICALLY only when the plan's syllabus facts support the ordinary base case (a three-credit
+# college course); both remain overridable through the resolved Course Draft plan, and every resolution —
+# default or override — is shown in the pre-approval plan and summary. Pins are exact id AND exact version,
+# the same two-way pinning every other selection in this repository uses.
+standing_defaults:
+  site_presentation:
+    profile: template_profile:site_layout_course_site_standard
+    version: "0.2.0"
+  instructional_baseline:
+    profile: control_profile:course_draft_baseline
+    version: "0.2.0"
+  base_case_conditions:
+    credit_hours: 3
+    delivery_pattern: standard_three_credit
+
+# --- the one scoped supersession -------------------------------------------------------------------------
+supersession:
+  supersedes: >
+    the "no default family / no default composition" posture (house_default_for_a_new_weekly_page =
+    C_no_default, ratified 2026-07-30; carried to the family level for AW-2 on 2026-08-04) — ONLY for the
+    normal Course Draft base case resolved by runbook:authoring:course_draft. When the syllabus facts
+    support the base case, the standing site presentation and standing instructional baseline above
+    resolve without the user choosing profile ids, and the resolution is shown in the plan the human
+    approves.
+  does_not_generalize_to: >
+    unrelated Authoring, Assessment Production, Polish, release, or private-content paths. AW-0, AW-1,
+    AW-2, the Run Plan, the preflight menus, and every other selection surface keep the ratified
+    C_no_default posture unchanged. Nothing here installs a default anywhere outside the Course Draft
+    kernel's own plan resolution, and the ratified decision record itself is not edited.
+
+# --- what stays human-reserved ----------------------------------------------------------------------------
+human_reserved:
+  - approving each Course Draft plan (one plan, one approval)
+  - publication, deployment, LMS writes, and release
+  - correctness acceptance, accessibility sign-off, and rights determinations
+  - evaluating any produced draft; nothing produced under this decision is release-ready
+  - revising this decision, the standing defaults, or the base-case conditions
+
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+  profile_activation: false
+
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Matt Hester's 2026-08-05 in-session direction for mission CURR-COURSE-DRAFT-KERNEL-V02-001: the
+    normal Course Draft path must return to the successful v2 division of labor — the model authors
+    complete, flexibly structured QMD lesson pages and their assets; structured records govern the
+    syllabus-derived plan, profiles, sources, targets, approval, manifest, receipts, and provenance; the
+    harness constrains, validates, observes, stages, and renders those pages, and must not reconstruct
+    substantive teaching prose through one-flat-field-per-heading templates.
+
+limitations: >
+  A recorded decision, not an authorization. Consuming it lets the Course Draft plan resolver fill two
+  standing selections for the ordinary base case; every plan still requires its own human approval, and
+  every authority listed under human_reserved stays where it is. It certifies no pedagogy, no
+  correctness, no accessibility conformance, no source rights, and no readiness.

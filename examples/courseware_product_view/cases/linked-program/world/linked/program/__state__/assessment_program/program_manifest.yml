@@ -1,0 +1,75 @@
+schema_type: assessment_program_manifest
+manifest_version: 0.1.0
+program_plan_digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+approval_id: apa-synthetic-program
+planned:
+  - artifact_id: hw-01
+    family_key: homework
+    disposition: produce
+  - artifact_id: hw-02
+    family_key: homework
+    disposition: produce
+  - artifact_id: quiz-01
+    family_key: weekly_quizzes
+    disposition: produce
+  - artifact_id: hostile-01
+    family_key: homework
+    disposition: produce
+  - artifact_id: project-01
+    family_key: project
+    disposition: hold
+  - artifact_id: final-01
+    family_key: final_exam
+    disposition: defer
+produced:
+  - artifact_id: hw-01
+    family_key: homework
+    draft_ref: assessments/hw-01
+    child_plan_digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    child_approval_ref: children/hw-01.approval.yml
+    receipt_sha256: 09504d1a0963897c8807dc6ac8118e94130b0338721986220214078c2df09d62
+    pdf_sha256: 15e8bec0cd1063c043bad7537ffcba0d58a6a9834e50179faf6fc90459850f2c
+    n_pages: 3
+    recognized_prior_success: false
+  - artifact_id: hw-02
+    family_key: homework
+    draft_ref: assessments/hw-02
+    child_plan_digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    child_approval_ref: children/hw-02.approval.yml
+    receipt_sha256: "9999999999999999999999999999999999999999999999999999999999999999"
+    pdf_sha256: c63c3431b4acbf2aa9a0606e4483100c6c2191862be03c0a1bffef407871afe6
+    n_pages: 3
+    recognized_prior_success: false
+  - artifact_id: quiz-01
+    family_key: weekly_quizzes
+    draft_ref: assessments/quiz-01
+    child_plan_digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    child_approval_ref: children/quiz-01.approval.yml
+    receipt_sha256: a0777e8285e0b4bd816e562f78cfb7719b83548c7078e88f80612b94458299af
+    pdf_sha256: 93ef469d40e6509bcb18cb5c46b00274c581557c1755fd163a9e3e4ee0b4d902
+    n_pages: 3
+    recognized_prior_success: false
+  - artifact_id: hostile-01
+    family_key: homework
+    draft_ref: ../outside/escape
+    child_plan_digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    child_approval_ref: children/x.approval.yml
+    receipt_sha256: "9999999999999999999999999999999999999999999999999999999999999999"
+    pdf_sha256: "9999999999999999999999999999999999999999999999999999999999999999"
+    n_pages: 1
+    recognized_prior_success: false
+held:
+  - artifact_id: project-01
+    reason: the syllabus declares checkpoints it does not specify
+deferred:
+  - artifact_id: final-01
+    reason: deferred to a later program run
+reconciliation:
+  planned_count: 6
+  produced_count: 4
+  held_count: 1
+  deferred_count: 1
+  complete: true
+doctrine_evidence:
+  note: synthetic
+boundary_statement: every entry is a private draft-only artifact (SYNTHETIC FIXTURE)

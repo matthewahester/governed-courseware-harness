@@ -1,0 +1,54 @@
+# v3 foundation record — runbook. NON-EXECUTABLE specification (procedure).
+id: runbook:polish:polish_repair_authoring
+kind: runbook
+version: 0.1.0
+title: Polish repair (Authoring-owned write)
+owner: polish
+run_attributes:
+  purpose: polish
+  lane: authoring
+  authorization: draft
+  target_surface: public
+provenance:
+  v2_source: runbooks/refinement/refinement_review.yml split into an Authoring-owned repair
+  disposition: port_with_rewrite
+summary: >
+  An owner-scoped Polish repair of an existing public or student-facing artifact, executed under
+  Authoring ownership. Bounded, previewed, preimage-hash-gated, and rechecked, per the Polish change
+  envelope.
+governed_by:
+  - policy:polish_change_envelope
+  - policy:polish_route_and_disposition
+  # The closure protocol is the TAIL of a repair: this runbook opens the handoff that the recheck /
+  # receipt / episode / closure chain reconciles, and all four of those contracts already declare
+  # `governed_by: policy:polish_recheck_and_closure`. Until now that policy was the ONE registered
+  # control named by no profile and no runbook, so the resolver could never bind it and no
+  # selected_control_set could ever carry it — the doctrine was real, its engine and checker were
+  # real, and the control was unreachable. Declared here, the resolver's required-control gate
+  # enforces it. It is deliberately NOT added to `checks:` — nothing reconciles a runbook's declared
+  # checks against what a run discharged, so that would add a second declared-only obligation.
+  - policy:polish_recheck_and_closure
+produces:
+  - contract:polish_change_batch
+  - contract:run_report
+  - contract:check_result_trace
+  - contract:human_decision_trace
+checks:
+  - check:polish_change_batch
+  - check:template_conformance
+  - check:run_report_structure
+  - check:trace_evidence_structure
+steps:
+  - id: repair.preview
+    description: assemble a change batch; record per-file preimage SHA-256; generate a diff or a described change
+  - id: repair.apply
+    description: apply only when hashes match, a preview exists, and the authorization is present; record postimage hashes
+  - id: repair.recheck
+    description: run required rechecks including the boundary guard and template conformance; append to recheck history
+stop_conditions:
+  - foundational greenfield scope reached, hand off to Authoring groundwork
+  - a stale batch (a hash mismatch), re-preview against the new baseline
+human_reserved:
+  - promotion to public; accessibility conformance; source legality; correctness
+forbidden_actions:
+  - writing outside the Authoring target surface; placing any private content on a public surface

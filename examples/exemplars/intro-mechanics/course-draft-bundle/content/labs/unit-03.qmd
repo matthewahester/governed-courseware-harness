@@ -1,0 +1,78 @@
+# Lab 2: Spring Stretch and Energy Conservation
+
+::: {.callout-note}
+This lab belongs to a synthetic demonstration course. An AI model wrote it, and its datasets were generated to behave like real measurements; no real spring or cart was measured. No text is copied from a published book or website. The lab is ungraded practice: nothing from it is handed in.
+:::
+
+## What this lab is for
+
+The Unit 3 notes say that a spring stores energy $\tfrac12 k x^2$ and that, without friction, kinetic and spring potential energy trade places while their sum stays fixed. This lab tests both ideas on data. In the first part you find a spring's constant $k$ from a set of force and stretch measurements, using Hooke's law. In the second part a 0.500 kg cart attached to that same spring oscillates on a low-friction track, and a motion sensor records its position and velocity. You will compute its kinetic, spring potential and total energy at every reading and see whether the total stays constant, and, if it does not, how much is lost and where it goes.
+
+By the end of the lab you will be able to:
+
+- estimate a spring constant from the slope of a force-stretch graph;
+- compute kinetic energy and spring potential energy from measured positions and velocities;
+- judge whether mechanical energy is conserved within the scatter of the data, and estimate the fraction lost to friction;
+- check a spring constant against an oscillation period, using the period formula from Unit 4.
+
+## Before you start: setup and tools
+
+You need a spreadsheet program that can make scatter plots, add a linear trend line with its equation shown, and fill a formula down a column. Read the Unit 3 sections on the work done by a spring and on conservation of energy first, including the paragraphs on what friction does to mechanical energy. Allow about an hour, in class or at home.
+
+## Files you need for this lab
+
+Download two files:
+
+- [spring_force_stretch.csv](../downloads/unit-03/spring_force_stretch.csv) holds ten measurements for one spring. The column `force_N` is the force pulling on the spring in newtons, and `stretch_m` is how far the spring stretched from its natural length, in metres, to the nearest millimetre.
+- [spring_oscillation.csv](../downloads/unit-03/spring_oscillation.csv) holds twenty-five readings of a 0.500 kg cart oscillating on that spring. The column `time_s` is the time in seconds, in steps of 0.05 s; `position_m` is the cart's displacement from equilibrium in metres, positive toward the sensor; and `velocity_m_s` is its velocity in metres per second, with the same sign convention.
+
+Plot force against stretch first. The points should lie close to a straight line through the origin, as in the figure.
+
+![Force against stretch for the lab spring](../assets/figures/unit-03/lab-force-stretch.svg){fig-alt="Ten points of force against stretch, from 0.5 N at about 0.02 m to 5.0 N at about 0.21 m, lying close to a straight line that would pass through the origin."}
+
+Then plot position against time from the second file. The cart swings back and forth about zero, and its swings shrink very slightly over the run.
+
+![Position of the oscillating cart against time](../assets/figures/unit-03/lab-oscillation-positions.svg){fig-alt="Twenty-five position readings from 0 to 1.2 s swinging between about plus 0.1 m and minus 0.1 m, a little more than one full cycle, with the later peaks slightly lower than the first."}
+
+## Watch it once: a worked demonstration
+
+Here is the energy method on one made-up reading, for a different setup that is easy to check by hand. A 0.25 kg cart on a spring of constant 20 N/m is at $x = 0.050$ m, moving at $v = 0.40$ m/s.
+
+- Spring potential energy: $\tfrac12 k x^2 = \tfrac12 (20)(0.050)^2 = 0.025$ J.
+- Kinetic energy: $\tfrac12 m v^2 = \tfrac12 (0.25)(0.40)^2 = 0.020$ J.
+- Total mechanical energy: $0.025 + 0.020 = 0.045$ J.
+
+Doing this for every row gives a column of totals. If the totals stay the same to within the scatter of the measurements, mechanical energy is conserved. If they drift steadily downward, something, usually friction, is turning mechanical energy into heat. The size of the drift, as a fraction of the starting total, tells you how important that loss is over the run.
+
+## Your task, step by step
+
+1. Make a scatter plot of force against stretch from the first file, with stretch on the horizontal axis.
+2. Add a linear trend line and display its equation. The slope is your estimate of the spring constant $k$ in newtons per metre. Note the intercept too: for an ideal spring it should be close to zero.
+3. In the oscillation file, add a column for spring potential energy, $\tfrac12 k x^2$, using your value of $k$ and the position column.
+4. Add a column for kinetic energy, $\tfrac12 m v^2$, using $m = 0.500$ kg and the velocity column.
+5. Add a column for the total mechanical energy, the sum of the two, and plot all three energy columns against time on one chart.
+6. Compare the average total energy of the first five rows with the average of the last five rows, and compute the percentage lost over the run.
+7. Read the oscillation period from your position plot, as the time between the first two peaks, and compare it with $2\pi\sqrt{m/k}$ using your value of $k$.
+8. Write three or four sentences on whether mechanical energy was conserved, how much was lost, where it went, and whether your period agrees with the spring constant.
+
+### Checkpoint 1: the spring constant and the energy columns hang together
+
+Your spring constant should come out a little under 24 N/m, and the intercept of the trend line should be small, within a few hundredths of a newton of zero. In the oscillation file, the kinetic energy should be near zero where the position is near its largest size, and largest where the position crosses zero; the potential energy should do the opposite. If both energy columns peak at the same rows, check that you used position in the potential energy and velocity in the kinetic energy, and that you squared each one.
+
+### Checkpoint 2: the totals and the period
+
+Your total energy should start a little above 0.11 J and end a little above 0.10 J, a loss of roughly ten percent over the run, with some row-to-row scatter. Your period from the plot should be close to 0.9 s, and $2\pi\sqrt{m/k}$ with your spring constant should agree with it to within a few percent. If your totals jump around by much more than a hundredth of a joule from one row to the next, check that every row uses the same value of $k$.
+
+## What the energy tells you
+
+The kinetic and potential energy columns rise and fall out of step, each reaching its largest value when the other is near zero. That is the exchange the Unit 3 notes describe: as the cart moves toward equilibrium, the spring gives up its stored energy and the cart speeds up; as it moves away, the cart slows and the spring stores the energy again. On your chart the two curves should look like the energy-exchange figure in the Unit 4 notes, with two energy cycles for each cycle of the motion.
+
+The total, though, is not perfectly flat. It wanders a little from row to row because each energy is computed from measured numbers that carry small errors, and squaring a number with an error makes the error larger in proportion. More importantly, the total drifts downward over the run. That steady drift is not noise. It is mechanical energy being turned into heat by friction in the wheels and track and by air drag, the thermal term in the Unit 3 energy equation. A loss of around ten percent in a little over a second is consistent with a low-friction track: the cart would keep oscillating for many more cycles before the swings died away.
+
+The period check ties the two parts of the lab together. The spring constant you found by pulling on the spring, in the first part, predicts how fast the cart oscillates, in the second part. Agreement between the two is good evidence that both measurements are sound and that the spring obeys Hooke's law over the range of stretches the cart used.
+
+Finally, write down one change to the experiment that would reduce the energy loss, and one that would let you measure it more precisely.
+
+## What you will have at the end
+
+You will have a force-stretch plot with its trend line and your spring constant; an oscillation table with spring potential, kinetic and total energy columns; one chart of all three energies against time; the percentage of mechanical energy lost over the run; a comparison of the measured and predicted periods; and a short paragraph interpreting them. The [Unit 3 notes](../notes/unit-03.qmd) explain the energy accounting this lab uses, and the [Unit 4 notes](../notes/unit-04.qmd) develop the oscillation itself, including the period formula you used in step 7.

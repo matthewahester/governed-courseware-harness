@@ -1,0 +1,971 @@
+[
+  {
+    "objectID": "labs/unit-03.html",
+    "href": "labs/unit-03.html",
+    "title": "Lab 2: Spring Stretch and Energy Conservation",
+    "section": "",
+    "text": "Note\n\n\n\nThis lab belongs to a synthetic demonstration course. An AI model wrote it, and its datasets were generated to behave like real measurements; no real spring or cart was measured. No text is copied from a published book or website. The lab is ungraded practice: nothing from it is handed in.\n\n\n\n\nThe Unit 3 notes say that a spring stores energy 12kx2\\tfrac12 k x^2 and that, without friction, kinetic and spring potential energy trade places while their sum stays fixed. This lab tests both ideas on data. In the first part you find a spring’s constant kk from a set of force and stretch measurements, using Hooke’s law. In the second part a 0.500 kg cart attached to that same spring oscillates on a low-friction track, and a motion sensor records its position and velocity. You will compute its kinetic, spring potential and total energy at every reading and see whether the total stays constant, and, if it does not, how much is lost and where it goes.\nBy the end of the lab you will be able to:\n\nestimate a spring constant from the slope of a force-stretch graph;\ncompute kinetic energy and spring potential energy from measured positions and velocities;\njudge whether mechanical energy is conserved within the scatter of the data, and estimate the fraction lost to friction;\ncheck a spring constant against an oscillation period, using the period formula from Unit 4.\n\n\n\n\nYou need a spreadsheet program that can make scatter plots, add a linear trend line with its equation shown, and fill a formula down a column. Read the Unit 3 sections on the work done by a spring and on conservation of energy first, including the paragraphs on what friction does to mechanical energy. Allow about an hour, in class or at home.\n\n\n\nDownload two files:\n\nspring_force_stretch.csv holds ten measurements for one spring. The column force_N is the force pulling on the spring in newtons, and stretch_m is how far the spring stretched from its natural length, in metres, to the nearest millimetre.\nspring_oscillation.csv holds twenty-five readings of a 0.500 kg cart oscillating on that spring. The column time_s is the time in seconds, in steps of 0.05 s; position_m is the cart’s displacement from equilibrium in metres, positive toward the sensor; and velocity_m_s is its velocity in metres per second, with the same sign convention.\n\nPlot force against stretch first. The points should lie close to a straight line through the origin, as in the figure.\n\n\n\nForce against stretch for the lab spring\n\n\nThen plot position against time from the second file. The cart swings back and forth about zero, and its swings shrink very slightly over the run.\n\n\n\nPosition of the oscillating cart against time\n\n\n\n\n\nHere is the energy method on one made-up reading, for a different setup that is easy to check by hand. A 0.25 kg cart on a spring of constant 20 N/m is at x=0.050x = 0.050 m, moving at v=0.40v = 0.40 m/s.\n\nSpring potential energy: 12kx2=12(20)(0.050)2=0.025\\tfrac12 k x^2 = \\tfrac12 (20)(0.050)^2 = 0.025 J.\nKinetic energy: 12mv2=12(0.25)(0.40)2=0.020\\tfrac12 m v^2 = \\tfrac12 (0.25)(0.40)^2 = 0.020 J.\nTotal mechanical energy: 0.025+0.020=0.0450.025 + 0.020 = 0.045 J.\n\nDoing this for every row gives a column of totals. If the totals stay the same to within the scatter of the measurements, mechanical energy is conserved. If they drift steadily downward, something, usually friction, is turning mechanical energy into heat. The size of the drift, as a fraction of the starting total, tells you how important that loss is over the run.\n\n\n\n\nMake a scatter plot of force against stretch from the first file, with stretch on the horizontal axis.\nAdd a linear trend line and display its equation. The slope is your estimate of the spring constant kk in newtons per metre. Note the intercept too: for an ideal spring it should be close to zero.\nIn the oscillation file, add a column for spring potential energy, 12kx2\\tfrac12 k x^2, using your value of kk and the position column.\nAdd a column for kinetic energy, 12mv2\\tfrac12 m v^2, using m=0.500m = 0.500 kg and the velocity column.\nAdd a column for the total mechanical energy, the sum of the two, and plot all three energy columns against time on one chart.\nCompare the average total energy of the first five rows with the average of the last five rows, and compute the percentage lost over the run.\nRead the oscillation period from your position plot, as the time between the first two peaks, and compare it with 2πm/k2\\pi\\sqrt{m/k} using your value of kk.\nWrite three or four sentences on whether mechanical energy was conserved, how much was lost, where it went, and whether your period agrees with the spring constant.\n\n\n\nYour spring constant should come out a little under 24 N/m, and the intercept of the trend line should be small, within a few hundredths of a newton of zero. In the oscillation file, the kinetic energy should be near zero where the position is near its largest size, and largest where the position crosses zero; the potential energy should do the opposite. If both energy columns peak at the same rows, check that you used position in the potential energy and velocity in the kinetic energy, and that you squared each one.\n\n\n\nYour total energy should start a little above 0.11 J and end a little above 0.10 J, a loss of roughly ten percent over the run, with some row-to-row scatter. Your period from the plot should be close to 0.9 s, and 2πm/k2\\pi\\sqrt{m/k} with your spring constant should agree with it to within a few percent. If your totals jump around by much more than a hundredth of a joule from one row to the next, check that every row uses the same value of kk.\n\n\n\n\nThe kinetic and potential energy columns rise and fall out of step, each reaching its largest value when the other is near zero. That is the exchange the Unit 3 notes describe: as the cart moves toward equilibrium, the spring gives up its stored energy and the cart speeds up; as it moves away, the cart slows and the spring stores the energy again. On your chart the two curves should look like the energy-exchange figure in the Unit 4 notes, with two energy cycles for each cycle of the motion.\nThe total, though, is not perfectly flat. It wanders a little from row to row because each energy is computed from measured numbers that carry small errors, and squaring a number with an error makes the error larger in proportion. More importantly, the total drifts downward over the run. That steady drift is not noise. It is mechanical energy being turned into heat by friction in the wheels and track and by air drag, the thermal term in the Unit 3 energy equation. A loss of around ten percent in a little over a second is consistent with a low-friction track: the cart would keep oscillating for many more cycles before the swings died away.\nThe period check ties the two parts of the lab together. The spring constant you found by pulling on the spring, in the first part, predicts how fast the cart oscillates, in the second part. Agreement between the two is good evidence that both measurements are sound and that the spring obeys Hooke’s law over the range of stretches the cart used.\nFinally, write down one change to the experiment that would reduce the energy loss, and one that would let you measure it more precisely.\n\n\n\nYou will have a force-stretch plot with its trend line and your spring constant; an oscillation table with spring potential, kinetic and total energy columns; one chart of all three energies against time; the percentage of mechanical energy lost over the run; a comparison of the measured and predicted periods; and a short paragraph interpreting them. The Unit 3 notes explain the energy accounting this lab uses, and the Unit 4 notes develop the oscillation itself, including the period formula you used in step 7.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 2: Spring Stretch and Energy Conservation"
+    ]
+  },
+  {
+    "objectID": "labs/unit-03.html#what-this-lab-is-for",
+    "href": "labs/unit-03.html#what-this-lab-is-for",
+    "title": "Lab 2: Spring Stretch and Energy Conservation",
+    "section": "",
+    "text": "The Unit 3 notes say that a spring stores energy 12kx2\\tfrac12 k x^2 and that, without friction, kinetic and spring potential energy trade places while their sum stays fixed. This lab tests both ideas on data. In the first part you find a spring’s constant kk from a set of force and stretch measurements, using Hooke’s law. In the second part a 0.500 kg cart attached to that same spring oscillates on a low-friction track, and a motion sensor records its position and velocity. You will compute its kinetic, spring potential and total energy at every reading and see whether the total stays constant, and, if it does not, how much is lost and where it goes.\nBy the end of the lab you will be able to:\n\nestimate a spring constant from the slope of a force-stretch graph;\ncompute kinetic energy and spring potential energy from measured positions and velocities;\njudge whether mechanical energy is conserved within the scatter of the data, and estimate the fraction lost to friction;\ncheck a spring constant against an oscillation period, using the period formula from Unit 4.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 2: Spring Stretch and Energy Conservation"
+    ]
+  },
+  {
+    "objectID": "labs/unit-03.html#before-you-start-setup-and-tools",
+    "href": "labs/unit-03.html#before-you-start-setup-and-tools",
+    "title": "Lab 2: Spring Stretch and Energy Conservation",
+    "section": "",
+    "text": "You need a spreadsheet program that can make scatter plots, add a linear trend line with its equation shown, and fill a formula down a column. Read the Unit 3 sections on the work done by a spring and on conservation of energy first, including the paragraphs on what friction does to mechanical energy. Allow about an hour, in class or at home.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 2: Spring Stretch and Energy Conservation"
+    ]
+  },
+  {
+    "objectID": "labs/unit-03.html#files-you-need-for-this-lab",
+    "href": "labs/unit-03.html#files-you-need-for-this-lab",
+    "title": "Lab 2: Spring Stretch and Energy Conservation",
+    "section": "",
+    "text": "Download two files:\n\nspring_force_stretch.csv holds ten measurements for one spring. The column force_N is the force pulling on the spring in newtons, and stretch_m is how far the spring stretched from its natural length, in metres, to the nearest millimetre.\nspring_oscillation.csv holds twenty-five readings of a 0.500 kg cart oscillating on that spring. The column time_s is the time in seconds, in steps of 0.05 s; position_m is the cart’s displacement from equilibrium in metres, positive toward the sensor; and velocity_m_s is its velocity in metres per second, with the same sign convention.\n\nPlot force against stretch first. The points should lie close to a straight line through the origin, as in the figure.\n\n\n\nForce against stretch for the lab spring\n\n\nThen plot position against time from the second file. The cart swings back and forth about zero, and its swings shrink very slightly over the run.\n\n\n\nPosition of the oscillating cart against time",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 2: Spring Stretch and Energy Conservation"
+    ]
+  },
+  {
+    "objectID": "labs/unit-03.html#watch-it-once-a-worked-demonstration",
+    "href": "labs/unit-03.html#watch-it-once-a-worked-demonstration",
+    "title": "Lab 2: Spring Stretch and Energy Conservation",
+    "section": "",
+    "text": "Here is the energy method on one made-up reading, for a different setup that is easy to check by hand. A 0.25 kg cart on a spring of constant 20 N/m is at x=0.050x = 0.050 m, moving at v=0.40v = 0.40 m/s.\n\nSpring potential energy: 12kx2=12(20)(0.050)2=0.025\\tfrac12 k x^2 = \\tfrac12 (20)(0.050)^2 = 0.025 J.\nKinetic energy: 12mv2=12(0.25)(0.40)2=0.020\\tfrac12 m v^2 = \\tfrac12 (0.25)(0.40)^2 = 0.020 J.\nTotal mechanical energy: 0.025+0.020=0.0450.025 + 0.020 = 0.045 J.\n\nDoing this for every row gives a column of totals. If the totals stay the same to within the scatter of the measurements, mechanical energy is conserved. If they drift steadily downward, something, usually friction, is turning mechanical energy into heat. The size of the drift, as a fraction of the starting total, tells you how important that loss is over the run.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 2: Spring Stretch and Energy Conservation"
+    ]
+  },
+  {
+    "objectID": "labs/unit-03.html#your-task-step-by-step",
+    "href": "labs/unit-03.html#your-task-step-by-step",
+    "title": "Lab 2: Spring Stretch and Energy Conservation",
+    "section": "",
+    "text": "Make a scatter plot of force against stretch from the first file, with stretch on the horizontal axis.\nAdd a linear trend line and display its equation. The slope is your estimate of the spring constant kk in newtons per metre. Note the intercept too: for an ideal spring it should be close to zero.\nIn the oscillation file, add a column for spring potential energy, 12kx2\\tfrac12 k x^2, using your value of kk and the position column.\nAdd a column for kinetic energy, 12mv2\\tfrac12 m v^2, using m=0.500m = 0.500 kg and the velocity column.\nAdd a column for the total mechanical energy, the sum of the two, and plot all three energy columns against time on one chart.\nCompare the average total energy of the first five rows with the average of the last five rows, and compute the percentage lost over the run.\nRead the oscillation period from your position plot, as the time between the first two peaks, and compare it with 2πm/k2\\pi\\sqrt{m/k} using your value of kk.\nWrite three or four sentences on whether mechanical energy was conserved, how much was lost, where it went, and whether your period agrees with the spring constant.\n\n\n\nYour spring constant should come out a little under 24 N/m, and the intercept of the trend line should be small, within a few hundredths of a newton of zero. In the oscillation file, the kinetic energy should be near zero where the position is near its largest size, and largest where the position crosses zero; the potential energy should do the opposite. If both energy columns peak at the same rows, check that you used position in the potential energy and velocity in the kinetic energy, and that you squared each one.\n\n\n\nYour total energy should start a little above 0.11 J and end a little above 0.10 J, a loss of roughly ten percent over the run, with some row-to-row scatter. Your period from the plot should be close to 0.9 s, and 2πm/k2\\pi\\sqrt{m/k} with your spring constant should agree with it to within a few percent. If your totals jump around by much more than a hundredth of a joule from one row to the next, check that every row uses the same value of kk.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 2: Spring Stretch and Energy Conservation"
+    ]
+  },
+  {
+    "objectID": "labs/unit-03.html#what-the-energy-tells-you",
+    "href": "labs/unit-03.html#what-the-energy-tells-you",
+    "title": "Lab 2: Spring Stretch and Energy Conservation",
+    "section": "",
+    "text": "The kinetic and potential energy columns rise and fall out of step, each reaching its largest value when the other is near zero. That is the exchange the Unit 3 notes describe: as the cart moves toward equilibrium, the spring gives up its stored energy and the cart speeds up; as it moves away, the cart slows and the spring stores the energy again. On your chart the two curves should look like the energy-exchange figure in the Unit 4 notes, with two energy cycles for each cycle of the motion.\nThe total, though, is not perfectly flat. It wanders a little from row to row because each energy is computed from measured numbers that carry small errors, and squaring a number with an error makes the error larger in proportion. More importantly, the total drifts downward over the run. That steady drift is not noise. It is mechanical energy being turned into heat by friction in the wheels and track and by air drag, the thermal term in the Unit 3 energy equation. A loss of around ten percent in a little over a second is consistent with a low-friction track: the cart would keep oscillating for many more cycles before the swings died away.\nThe period check ties the two parts of the lab together. The spring constant you found by pulling on the spring, in the first part, predicts how fast the cart oscillates, in the second part. Agreement between the two is good evidence that both measurements are sound and that the spring obeys Hooke’s law over the range of stretches the cart used.\nFinally, write down one change to the experiment that would reduce the energy loss, and one that would let you measure it more precisely.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 2: Spring Stretch and Energy Conservation"
+    ]
+  },
+  {
+    "objectID": "labs/unit-03.html#what-you-will-have-at-the-end",
+    "href": "labs/unit-03.html#what-you-will-have-at-the-end",
+    "title": "Lab 2: Spring Stretch and Energy Conservation",
+    "section": "",
+    "text": "You will have a force-stretch plot with its trend line and your spring constant; an oscillation table with spring potential, kinetic and total energy columns; one chart of all three energies against time; the percentage of mechanical energy lost over the run; a comparison of the measured and predicted periods; and a short paragraph interpreting them. The Unit 3 notes explain the energy accounting this lab uses, and the Unit 4 notes develop the oscillation itself, including the period formula you used in step 7.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 2: Spring Stretch and Energy Conservation"
+    ]
+  },
+  {
+    "objectID": "labs/index.html",
+    "href": "labs/index.html",
+    "title": "Labs",
+    "section": "",
+    "text": "Labs\nEach lab below is a hands-on session. Its page says what the lab is for, what to set up, which files to download, the steps to work through, how to check your progress, and what you will have made by the end. Labs are ungraded practice; graded work stays in the LMS.\n\nLab 1: Cart on an Inclined Track — Estimate a cart’s acceleration down a low-friction inclined track from a small synthetic motion-sensor dataset, by reading position-time and velocity-time graphs and comparing the slope with g sin(theta). Time: about an hour, in class or at home. Setup: a spreadsheet program. Files: cart_incline_motion.csv.\nLab 2: Spring Stretch and Energy Conservation — Find a spring’s constant from synthetic force-stretch measurements, then follow kinetic, spring potential and total energy through a synthetic oscillation record and describe the small loss that friction causes. Time: about an hour, in class or at home. Setup: a spreadsheet program. Files: spring_force_stretch.csv, spring_oscillation.csv.",
+    "crumbs": [
+      "Home",
+      "Labs"
+    ]
+  },
+  {
+    "objectID": "notes/unit-03.html",
+    "href": "notes/unit-03.html",
+    "title": "Unit 3: Work, Energy and Momentum",
+    "section": "",
+    "text": "Note\n\n\n\nThese notes belong to a synthetic demonstration course. An AI model wrote them, and every number and example in them is made up for teaching. No text is copied from a published book or website.\n\n\n\n\nIn Unit 2 we predicted motion one instant at a time: find the net force, divide by the mass, and follow the acceleration forward with the equations of Unit 1. That method always works in principle, but it can be slow. A sled sliding down a curved, bumpy hill has a different slope, and so a different acceleration, at every point. Two carts that bang together push on each other with a force that rises and falls in a few thousandths of a second. Following the force step by step in such cases is hard. This unit introduces two quantities, energy and momentum, that let us skip the details in between and connect the start of a process directly to its end.\n\n\nEnergy and momentum are bookkeeping tools. Each is a number you can compute for an object or a system at any moment, and each changes only in specific, countable ways. Energy changes when forces do work. Momentum changes when forces act over time. When nothing outside the system does work, or when nothing outside it pushes, the totals stay fixed, and those two conservation laws let you solve problems that would be painful with forces alone. They also apply far beyond mechanics: the same energy accounting runs through chemistry, biology and engineering.\n\n\n\n\nBy the end of this unit you should be able to:\n\ncompute the work done by a constant force, including a force at an angle to the motion, and the power delivered;\nuse the work-energy theorem to relate the net work on an object to its change in kinetic energy;\ncompute gravitational and spring potential energy, and use conservation of energy, including the energy turned to heat by friction;\ncompute momentum and impulse, and relate the average force in a short collision to the change in momentum;\nuse conservation of momentum for one-dimensional collisions, and tell an elastic collision from an inelastic one by its kinetic energy.\n\n\n\n\n\nThe work done by a constant force FF on an object that moves a displacement dd is W=FdcosθW = F d \\cos\\theta, where θ\\theta is the angle between the force and the displacement. Work is measured in joules: 1 J = 1 N·m.\nKinetic energy is the energy of motion, K=12mv2K = \\tfrac12 m v^2.\nGravitational potential energy near Earth’s surface is Ug=mghU_g = m g h, measured from a height you choose as zero.\nSpring potential energy is Us=12kx2U_s = \\tfrac12 k x^2, where kk is the spring constant and xx is the stretch or compression from the spring’s natural length.\nMechanical energy is the sum of kinetic and potential energy. Thermal energy is the energy that friction turns into warmth of the surfaces.\nPower is the rate of doing work, P=W/tP = W / t, measured in watts: 1 W = 1 J/s.\nMomentum is p→=mv→\\vec p = m \\vec v, a vector, in kg·m/s. Impulse is the product of an average force and the time it acts, J→=F→avgΔt\\vec J = \\vec F_{\\text{avg}}\\,\\Delta t, with the same unit.\n\n\n\n\n\n\nA force does work on an object when the object moves with some part of its motion along the force. Pull a suitcase 10 m along a level floor with a 50 N force along the handle at 30° above the floor, and you do 50×10×cos30∘=43350 \\times 10 \\times \\cos 30^\\circ = 433 J of work. Only the part of the force along the motion counts. A force perpendicular to the motion, such as the normal force on the suitcase or gravity on a puck sliding across level ice, does no work. A force opposite to the motion, such as kinetic friction, does negative work: it takes energy away from the object’s motion.\n\n\n\nTwo people can do the same work at very different rates. Lifting a 50 kg crate 3.0 m onto a loading dock takes 50×9.8×3.0=147050 \\times 9.8 \\times 3.0 = 1470 J of work against gravity however it is done. Doing it in 4.0 s takes an average power of 1470/4.0=3681470/4.0 = 368 W. Doing it in 12 s takes about 123 W. Machines are rated by power because the rate, not the total, is what limits how fast a job gets done.\n\n\n\nWhen several forces act on an object, the total work they do equals the change in the object’s kinetic energy:\nWnet=ΔK=12mvf2−12mvi2.\nW_{\\text{net}} = \\Delta K = \\tfrac12 m v_f^2 - \\tfrac12 m v_i^2 .\n\nThis follows from Newton’s second law and the constant-acceleration equations, but its value is that it holds whatever path the object takes. Positive net work speeds an object up; negative net work slows it down.\n\n\n\nA spring does not push with a constant force. Hooke’s law says the force needed to hold an ideal spring stretched by xx is F=kxF = kx, which grows steadily with the stretch. To find the work, use the same idea as the area under a velocity-time graph in Unit 1: the work is the area under the force-stretch graph.\n\n\n\nThe force needed to stretch a 160 N/m spring, with the work shaded\n\n\nThe shaded triangle has area 12(0.25)(40)=5.0\\tfrac12 (0.25)(40) = 5.0 J, and in general the work to stretch a spring from its natural length to xx is 12kx2\\tfrac12 k x^2. That work is stored in the spring as potential energy, ready to be returned.\n\n\n\n\n\n\nWhen you lift a box, you do work against gravity, and that work is not lost: let the box fall and it comes back as kinetic energy. We say it was stored as gravitational potential energy, mghmgh. Only changes in potential energy matter, so you may put h=0h = 0 wherever is convenient, often at the lowest point of the motion. Likewise, a compressed or stretched spring stores 12kx2\\tfrac12 kx^2.\n\n\n\nIf only gravity and springs do work on a system, its mechanical energy stays constant:\nKi+Ui=Kf+Uf.\nK_i + U_i = K_f + U_f .\n\nWhen kinetic friction also acts, the surfaces get warmer, and the mechanical energy falls by exactly the energy turned to heat. Writing EthE_{\\text{th}} for that thermal energy,\nKi+Ui=Kf+Uf+Eth,\nK_i + U_i = K_f + U_f + E_{\\text{th}} ,\n\nand for a constant friction force fkf_k acting over a sliding distance dd, Eth=fkdE_{\\text{th}} = f_k d. The total energy is still conserved. It has only moved into a form that does not help the object move.\n\n\n\nEnergy bars for a 30 kg sled at the top and the bottom of a hill\n\n\n\n\n\n\n\n\nNewton’s second law can be written in terms of momentum: the net force on an object equals the rate at which its momentum changes. Over a short time, the impulse of the net force equals the change in momentum:\nF→avgΔt=Δp→=mv→f−mv→i.\n\\vec F_{\\text{avg}}\\,\\Delta t = \\Delta \\vec p = m\\vec v_f - m\\vec v_i .\n\nThis is the right tool when a force is large, brief and complicated, as in a bounce or a crash. A 0.50 kg ball hits a wall at 6.0 m/s and rebounds at 4.0 m/s. Taking the rebound direction as positive, its momentum changes from −3.0-3.0 to +2.0+2.0 kg·m/s, a change of 5.0 kg·m/s. If the contact lasts 0.020 s, the wall’s average force on the ball is 5.0/0.020=2505.0/0.020 = 250 N. A softer wall that stretched the contact to 0.050 s would deliver the same impulse with an average force of only 100 N, which is the idea behind airbags and padded helmets.\n\n\n\nWhen two objects collide, each pushes on the other with equal and opposite forces for the same time, by Newton’s third law. Their impulses are equal and opposite, so whatever momentum one gains, the other loses. If no outside force has a significant effect during the collision, the total momentum of the pair is the same before and after:\nm1v1i+m2v2i=m1v1f+m2v2f.\nm_1 v_{1i} + m_2 v_{2i} = m_1 v_{1f} + m_2 v_{2f} .\n\nMomentum is conserved in every collision of this kind. Kinetic energy is a different matter. In an elastic collision the total kinetic energy is also unchanged; hard steel balls and carts with magnetic bumpers come close. In an inelastic collision some kinetic energy becomes heat, sound or permanent deformation. When the objects stick together, the collision is perfectly inelastic, and the loss of kinetic energy is as large as momentum conservation allows.\n\n\n\nTwo carts before and after a collision, if they stick and if the collision is elastic\n\n\n\n\n\nWith three tools in hand, the hardest step in a problem is often deciding which to use. A few questions sort most problems quickly.\nDoes the problem ask about a moment, such as an acceleration or a tension at one instant? Then use forces and Newton’s second law, as in Unit 2. Energy and momentum tell you about the start and the end of a process, not about what happens at one point in the middle.\nDoes it connect speeds to heights, stretches or distances, with no mention of time? Then try energy. Energy is a single number, not a vector, so there are no components to split, and the path between the start and the end does not matter. Remember to include a thermal term whenever something slides with friction.\nDoes it involve a collision, an explosion, or two objects pushing each other apart, especially one where the forces are large and brief? Then use momentum, which is conserved even when kinetic energy is not. Use the impulse form when the question asks about the force or the contact time.\nMany real problems use two tools in sequence. A block that slides down a ramp and then hits another block calls for energy on the ramp and momentum in the collision, and then perhaps energy again for what happens afterward. The skill is to split the story into stages and to ask, for each stage, which quantity is conserved there. In a collision, kinetic energy is usually not conserved, so energy cannot carry you across the moment of impact; momentum can.\n\n\n\n\nA 30 kg sled starts from rest at the top of a snowy hill and slides to the bottom, 8.0 m lower, along a slope 20 m long. At the bottom it is moving at 11.0 m/s. How much energy did friction turn into heat, and what was the average friction force along the slope?\nChoose zero height at the bottom of the hill.\nEnergy at the top. Ki=0K_i = 0 and Ui=mgh=30×9.8×8.0=2352U_i = mgh = 30 \\times 9.8 \\times 8.0 = 2352 J.\nEnergy at the bottom. Uf=0U_f = 0 and Kf=12(30)(11.0)2=1815K_f = \\tfrac12 (30)(11.0)^2 = 1815 J.\nThermal energy. Eth=2352−1815=537E_{\\text{th}} = 2352 - 1815 = 537 J. The energy bars above show this accounting: the total is 2352 J at both ends of the run.\nAverage friction force. The friction acts over the 20 m of slope, so fk=537/20=26.9f_k = 537/20 = 26.9 N on average.\nCheck. Without friction the sled would reach 2gh=2×9.8×8.0=12.5\\sqrt{2gh} = \\sqrt{2 \\times 9.8 \\times 8.0} = 12.5 m/s. The measured 11.0 m/s is a little less, as it should be. Notice what we did not need: the shape of the hill. Energy accounting cared only about the drop in height and the sliding distance.\n\n\n\nA 1.5 kg cart moving at 2.0 m/s runs into a 0.5 kg cart at rest on a level, low-friction track. Find the velocities after the collision if the carts stick together, and if instead the collision is elastic, and compare the kinetic energies.\nMomentum before. 1.5×2.0+0.5×0=3.01.5 \\times 2.0 + 0.5 \\times 0 = 3.0 kg·m/s. The kinetic energy before is 12(1.5)(2.0)2=3.0\\tfrac12(1.5)(2.0)^2 = 3.0 J.\nIf they stick. The 2.0 kg pair moves at 3.0/2.0=1.53.0/2.0 = 1.5 m/s. Its kinetic energy is 12(2.0)(1.5)2=2.25\\tfrac12(2.0)(1.5)^2 = 2.25 J, so 0.75 J, a quarter of the original, became heat and sound.\nIf elastic. Two unknowns need two equations: momentum, 1.5v1+0.5v2=3.01.5 v_1 + 0.5 v_2 = 3.0, and kinetic energy, 12(1.5)v12+12(0.5)v22=3.0\\tfrac12(1.5)v_1^2 + \\tfrac12(0.5)v_2^2 = 3.0. For a one-dimensional elastic collision these together give the standard results v1=m1−m2m1+m2v1i=1.0v_1 = \\frac{m_1 - m_2}{m_1 + m_2} v_{1i} = 1.0 m/s and v2=2m1m1+m2v1i=3.0v_2 = \\frac{2 m_1}{m_1 + m_2} v_{1i} = 3.0 m/s.\nCheck. Momentum: 1.5(1.0)+0.5(3.0)=3.01.5(1.0) + 0.5(3.0) = 3.0 kg·m/s. Kinetic energy: 0.75+2.25=3.00.75 + 2.25 = 3.0 J. Both are conserved, as the figure shows. The light cart leaves faster than the heavy cart arrived, which surprises people the first time; it is the same effect that lets a golf club send a ball off faster than the club head moves.\n\n\nA spring of constant 160 N/m is compressed 0.25 m and used to launch a 0.40 kg block along a level, frictionless surface. The block then slides up a frictionless ramp. How fast does it leave the spring, and how high up the ramp does it rise?\nThe spring stores 12(160)(0.25)2=5.0\\tfrac12 (160)(0.25)^2 = 5.0 J, the area in the spring figure above. With no friction, all of it becomes kinetic energy: 12(0.40)v2=5.0\\tfrac12 (0.40) v^2 = 5.0, so v=5.0v = 5.0 m/s. On the ramp the kinetic energy turns into gravitational potential energy, and the block stops rising when mgh=5.0mgh = 5.0 J, at h=5.0/(0.40×9.8)=1.28h = 5.0/(0.40 \\times 9.8) = 1.28 m.\nWhat carried over from the sled is the habit of listing the energy at the start and at the end and setting the totals equal. What changed is the form the energy starts in, a spring rather than a height, and the absence of friction, so no thermal term appears. The ramp’s angle never entered the calculation.\n\n\n\n\nA common misreading is that momentum and kinetic energy are two names for the same thing, so that if one is conserved, the other must be. They are different quantities. Momentum is a vector and can cancel: two equal carts moving toward each other at equal speeds have zero total momentum but plenty of kinetic energy. When they stick and stop, momentum is still conserved at zero while every joule of kinetic energy has gone into heat and sound. In collisions, check momentum first; it is conserved whenever outside forces are small. Then check kinetic energy to learn what kind of collision it was.\nA second misreading is that friction destroys energy. It turns mechanical energy into thermal energy, and the total stays the same. When an energy calculation does not balance, look for the friction term before deciding the numbers are wrong.\n\n\n\n\nYou push a box 4.0 m across a floor with a horizontal force of 25 N. How much work do you do on the box?\nA 2.0 kg rock is dropped from a height of 5.0 m. Using energy, find its speed just before it lands.\nA 1200 kg car moving at 2.0 m/s bumps into a 900 kg car at rest, and their bumpers lock. Find their common speed just after the collision.\nHow much energy is stored in a spring of constant 300 N/m compressed by 0.10 m?\n\nTo check your work: you do 100 J of work; the rock lands at about 9.9 m/s; the cars move off together at about 1.14 m/s; and the spring stores 1.5 J.\n\n\n\nThis course has no required textbook: these notes are the reading. The free-body diagrams and friction rules in the Unit 2 notes supply the forces whose work this unit counts, and the area idea behind the spring figure first appeared with the velocity-time graph in the Unit 1 notes. Rework each worked example on this page with energy bars drawn by hand before you check them against the figures.\n\n\n\nThe companion lab, Lab 2: Spring Stretch and Energy Conservation, asks you to find a spring’s constant from synthetic force and stretch readings and then follow the kinetic, spring potential and total energy of a cart oscillating on that spring, including the small loss that friction causes. Unit 4 takes that oscillation as its subject: why a mass on a spring, or a pendulum, swings back and forth with a steady period, and how energy passes between its forms in every cycle. The course home lists every unit and lab.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "3 — Work, Energy and Momentum"
+    ]
+  },
+  {
+    "objectID": "notes/unit-03.html#where-this-unit-starts",
+    "href": "notes/unit-03.html#where-this-unit-starts",
+    "title": "Unit 3: Work, Energy and Momentum",
+    "section": "",
+    "text": "In Unit 2 we predicted motion one instant at a time: find the net force, divide by the mass, and follow the acceleration forward with the equations of Unit 1. That method always works in principle, but it can be slow. A sled sliding down a curved, bumpy hill has a different slope, and so a different acceleration, at every point. Two carts that bang together push on each other with a force that rises and falls in a few thousandths of a second. Following the force step by step in such cases is hard. This unit introduces two quantities, energy and momentum, that let us skip the details in between and connect the start of a process directly to its end.\n\n\nEnergy and momentum are bookkeeping tools. Each is a number you can compute for an object or a system at any moment, and each changes only in specific, countable ways. Energy changes when forces do work. Momentum changes when forces act over time. When nothing outside the system does work, or when nothing outside it pushes, the totals stay fixed, and those two conservation laws let you solve problems that would be painful with forces alone. They also apply far beyond mechanics: the same energy accounting runs through chemistry, biology and engineering.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "3 — Work, Energy and Momentum"
+    ]
+  },
+  {
+    "objectID": "notes/unit-03.html#what-you-will-be-able-to-do",
+    "href": "notes/unit-03.html#what-you-will-be-able-to-do",
+    "title": "Unit 3: Work, Energy and Momentum",
+    "section": "",
+    "text": "By the end of this unit you should be able to:\n\ncompute the work done by a constant force, including a force at an angle to the motion, and the power delivered;\nuse the work-energy theorem to relate the net work on an object to its change in kinetic energy;\ncompute gravitational and spring potential energy, and use conservation of energy, including the energy turned to heat by friction;\ncompute momentum and impulse, and relate the average force in a short collision to the change in momentum;\nuse conservation of momentum for one-dimensional collisions, and tell an elastic collision from an inelastic one by its kinetic energy.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "3 — Work, Energy and Momentum"
+    ]
+  },
+  {
+    "objectID": "notes/unit-03.html#words-we-will-use-carefully",
+    "href": "notes/unit-03.html#words-we-will-use-carefully",
+    "title": "Unit 3: Work, Energy and Momentum",
+    "section": "",
+    "text": "The work done by a constant force FF on an object that moves a displacement dd is W=FdcosθW = F d \\cos\\theta, where θ\\theta is the angle between the force and the displacement. Work is measured in joules: 1 J = 1 N·m.\nKinetic energy is the energy of motion, K=12mv2K = \\tfrac12 m v^2.\nGravitational potential energy near Earth’s surface is Ug=mghU_g = m g h, measured from a height you choose as zero.\nSpring potential energy is Us=12kx2U_s = \\tfrac12 k x^2, where kk is the spring constant and xx is the stretch or compression from the spring’s natural length.\nMechanical energy is the sum of kinetic and potential energy. Thermal energy is the energy that friction turns into warmth of the surfaces.\nPower is the rate of doing work, P=W/tP = W / t, measured in watts: 1 W = 1 J/s.\nMomentum is p→=mv→\\vec p = m \\vec v, a vector, in kg·m/s. Impulse is the product of an average force and the time it acts, J→=F→avgΔt\\vec J = \\vec F_{\\text{avg}}\\,\\Delta t, with the same unit.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "3 — Work, Energy and Momentum"
+    ]
+  },
+  {
+    "objectID": "notes/unit-03.html#work-and-kinetic-energy",
+    "href": "notes/unit-03.html#work-and-kinetic-energy",
+    "title": "Unit 3: Work, Energy and Momentum",
+    "section": "",
+    "text": "A force does work on an object when the object moves with some part of its motion along the force. Pull a suitcase 10 m along a level floor with a 50 N force along the handle at 30° above the floor, and you do 50×10×cos30∘=43350 \\times 10 \\times \\cos 30^\\circ = 433 J of work. Only the part of the force along the motion counts. A force perpendicular to the motion, such as the normal force on the suitcase or gravity on a puck sliding across level ice, does no work. A force opposite to the motion, such as kinetic friction, does negative work: it takes energy away from the object’s motion.\n\n\n\nTwo people can do the same work at very different rates. Lifting a 50 kg crate 3.0 m onto a loading dock takes 50×9.8×3.0=147050 \\times 9.8 \\times 3.0 = 1470 J of work against gravity however it is done. Doing it in 4.0 s takes an average power of 1470/4.0=3681470/4.0 = 368 W. Doing it in 12 s takes about 123 W. Machines are rated by power because the rate, not the total, is what limits how fast a job gets done.\n\n\n\nWhen several forces act on an object, the total work they do equals the change in the object’s kinetic energy:\nWnet=ΔK=12mvf2−12mvi2.\nW_{\\text{net}} = \\Delta K = \\tfrac12 m v_f^2 - \\tfrac12 m v_i^2 .\n\nThis follows from Newton’s second law and the constant-acceleration equations, but its value is that it holds whatever path the object takes. Positive net work speeds an object up; negative net work slows it down.\n\n\n\nA spring does not push with a constant force. Hooke’s law says the force needed to hold an ideal spring stretched by xx is F=kxF = kx, which grows steadily with the stretch. To find the work, use the same idea as the area under a velocity-time graph in Unit 1: the work is the area under the force-stretch graph.\n\n\n\nThe force needed to stretch a 160 N/m spring, with the work shaded\n\n\nThe shaded triangle has area 12(0.25)(40)=5.0\\tfrac12 (0.25)(40) = 5.0 J, and in general the work to stretch a spring from its natural length to xx is 12kx2\\tfrac12 k x^2. That work is stored in the spring as potential energy, ready to be returned.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "3 — Work, Energy and Momentum"
+    ]
+  },
+  {
+    "objectID": "notes/unit-03.html#potential-energy-and-conservation-of-energy",
+    "href": "notes/unit-03.html#potential-energy-and-conservation-of-energy",
+    "title": "Unit 3: Work, Energy and Momentum",
+    "section": "",
+    "text": "When you lift a box, you do work against gravity, and that work is not lost: let the box fall and it comes back as kinetic energy. We say it was stored as gravitational potential energy, mghmgh. Only changes in potential energy matter, so you may put h=0h = 0 wherever is convenient, often at the lowest point of the motion. Likewise, a compressed or stretched spring stores 12kx2\\tfrac12 kx^2.\n\n\n\nIf only gravity and springs do work on a system, its mechanical energy stays constant:\nKi+Ui=Kf+Uf.\nK_i + U_i = K_f + U_f .\n\nWhen kinetic friction also acts, the surfaces get warmer, and the mechanical energy falls by exactly the energy turned to heat. Writing EthE_{\\text{th}} for that thermal energy,\nKi+Ui=Kf+Uf+Eth,\nK_i + U_i = K_f + U_f + E_{\\text{th}} ,\n\nand for a constant friction force fkf_k acting over a sliding distance dd, Eth=fkdE_{\\text{th}} = f_k d. The total energy is still conserved. It has only moved into a form that does not help the object move.\n\n\n\nEnergy bars for a 30 kg sled at the top and the bottom of a hill",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "3 — Work, Energy and Momentum"
+    ]
+  },
+  {
+    "objectID": "notes/unit-03.html#momentum-and-collisions",
+    "href": "notes/unit-03.html#momentum-and-collisions",
+    "title": "Unit 3: Work, Energy and Momentum",
+    "section": "",
+    "text": "Newton’s second law can be written in terms of momentum: the net force on an object equals the rate at which its momentum changes. Over a short time, the impulse of the net force equals the change in momentum:\nF→avgΔt=Δp→=mv→f−mv→i.\n\\vec F_{\\text{avg}}\\,\\Delta t = \\Delta \\vec p = m\\vec v_f - m\\vec v_i .\n\nThis is the right tool when a force is large, brief and complicated, as in a bounce or a crash. A 0.50 kg ball hits a wall at 6.0 m/s and rebounds at 4.0 m/s. Taking the rebound direction as positive, its momentum changes from −3.0-3.0 to +2.0+2.0 kg·m/s, a change of 5.0 kg·m/s. If the contact lasts 0.020 s, the wall’s average force on the ball is 5.0/0.020=2505.0/0.020 = 250 N. A softer wall that stretched the contact to 0.050 s would deliver the same impulse with an average force of only 100 N, which is the idea behind airbags and padded helmets.\n\n\n\nWhen two objects collide, each pushes on the other with equal and opposite forces for the same time, by Newton’s third law. Their impulses are equal and opposite, so whatever momentum one gains, the other loses. If no outside force has a significant effect during the collision, the total momentum of the pair is the same before and after:\nm1v1i+m2v2i=m1v1f+m2v2f.\nm_1 v_{1i} + m_2 v_{2i} = m_1 v_{1f} + m_2 v_{2f} .\n\nMomentum is conserved in every collision of this kind. Kinetic energy is a different matter. In an elastic collision the total kinetic energy is also unchanged; hard steel balls and carts with magnetic bumpers come close. In an inelastic collision some kinetic energy becomes heat, sound or permanent deformation. When the objects stick together, the collision is perfectly inelastic, and the loss of kinetic energy is as large as momentum conservation allows.\n\n\n\nTwo carts before and after a collision, if they stick and if the collision is elastic\n\n\n\n\n\nWith three tools in hand, the hardest step in a problem is often deciding which to use. A few questions sort most problems quickly.\nDoes the problem ask about a moment, such as an acceleration or a tension at one instant? Then use forces and Newton’s second law, as in Unit 2. Energy and momentum tell you about the start and the end of a process, not about what happens at one point in the middle.\nDoes it connect speeds to heights, stretches or distances, with no mention of time? Then try energy. Energy is a single number, not a vector, so there are no components to split, and the path between the start and the end does not matter. Remember to include a thermal term whenever something slides with friction.\nDoes it involve a collision, an explosion, or two objects pushing each other apart, especially one where the forces are large and brief? Then use momentum, which is conserved even when kinetic energy is not. Use the impulse form when the question asks about the force or the contact time.\nMany real problems use two tools in sequence. A block that slides down a ramp and then hits another block calls for energy on the ramp and momentum in the collision, and then perhaps energy again for what happens afterward. The skill is to split the story into stages and to ask, for each stage, which quantity is conserved there. In a collision, kinetic energy is usually not conserved, so energy cannot carry you across the moment of impact; momentum can.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "3 — Work, Energy and Momentum"
+    ]
+  },
+  {
+    "objectID": "notes/unit-03.html#worked-example-1-a-sled-on-a-hill-with-friction",
+    "href": "notes/unit-03.html#worked-example-1-a-sled-on-a-hill-with-friction",
+    "title": "Unit 3: Work, Energy and Momentum",
+    "section": "",
+    "text": "A 30 kg sled starts from rest at the top of a snowy hill and slides to the bottom, 8.0 m lower, along a slope 20 m long. At the bottom it is moving at 11.0 m/s. How much energy did friction turn into heat, and what was the average friction force along the slope?\nChoose zero height at the bottom of the hill.\nEnergy at the top. Ki=0K_i = 0 and Ui=mgh=30×9.8×8.0=2352U_i = mgh = 30 \\times 9.8 \\times 8.0 = 2352 J.\nEnergy at the bottom. Uf=0U_f = 0 and Kf=12(30)(11.0)2=1815K_f = \\tfrac12 (30)(11.0)^2 = 1815 J.\nThermal energy. Eth=2352−1815=537E_{\\text{th}} = 2352 - 1815 = 537 J. The energy bars above show this accounting: the total is 2352 J at both ends of the run.\nAverage friction force. The friction acts over the 20 m of slope, so fk=537/20=26.9f_k = 537/20 = 26.9 N on average.\nCheck. Without friction the sled would reach 2gh=2×9.8×8.0=12.5\\sqrt{2gh} = \\sqrt{2 \\times 9.8 \\times 8.0} = 12.5 m/s. The measured 11.0 m/s is a little less, as it should be. Notice what we did not need: the shape of the hill. Energy accounting cared only about the drop in height and the sliding distance.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "3 — Work, Energy and Momentum"
+    ]
+  },
+  {
+    "objectID": "notes/unit-03.html#worked-example-2-two-carts-collide-on-a-track",
+    "href": "notes/unit-03.html#worked-example-2-two-carts-collide-on-a-track",
+    "title": "Unit 3: Work, Energy and Momentum",
+    "section": "",
+    "text": "A 1.5 kg cart moving at 2.0 m/s runs into a 0.5 kg cart at rest on a level, low-friction track. Find the velocities after the collision if the carts stick together, and if instead the collision is elastic, and compare the kinetic energies.\nMomentum before. 1.5×2.0+0.5×0=3.01.5 \\times 2.0 + 0.5 \\times 0 = 3.0 kg·m/s. The kinetic energy before is 12(1.5)(2.0)2=3.0\\tfrac12(1.5)(2.0)^2 = 3.0 J.\nIf they stick. The 2.0 kg pair moves at 3.0/2.0=1.53.0/2.0 = 1.5 m/s. Its kinetic energy is 12(2.0)(1.5)2=2.25\\tfrac12(2.0)(1.5)^2 = 2.25 J, so 0.75 J, a quarter of the original, became heat and sound.\nIf elastic. Two unknowns need two equations: momentum, 1.5v1+0.5v2=3.01.5 v_1 + 0.5 v_2 = 3.0, and kinetic energy, 12(1.5)v12+12(0.5)v22=3.0\\tfrac12(1.5)v_1^2 + \\tfrac12(0.5)v_2^2 = 3.0. For a one-dimensional elastic collision these together give the standard results v1=m1−m2m1+m2v1i=1.0v_1 = \\frac{m_1 - m_2}{m_1 + m_2} v_{1i} = 1.0 m/s and v2=2m1m1+m2v1i=3.0v_2 = \\frac{2 m_1}{m_1 + m_2} v_{1i} = 3.0 m/s.\nCheck. Momentum: 1.5(1.0)+0.5(3.0)=3.01.5(1.0) + 0.5(3.0) = 3.0 kg·m/s. Kinetic energy: 0.75+2.25=3.00.75 + 2.25 = 3.0 J. Both are conserved, as the figure shows. The light cart leaves faster than the heavy cart arrived, which surprises people the first time; it is the same effect that lets a golf club send a ball off faster than the club head moves.\n\n\nA spring of constant 160 N/m is compressed 0.25 m and used to launch a 0.40 kg block along a level, frictionless surface. The block then slides up a frictionless ramp. How fast does it leave the spring, and how high up the ramp does it rise?\nThe spring stores 12(160)(0.25)2=5.0\\tfrac12 (160)(0.25)^2 = 5.0 J, the area in the spring figure above. With no friction, all of it becomes kinetic energy: 12(0.40)v2=5.0\\tfrac12 (0.40) v^2 = 5.0, so v=5.0v = 5.0 m/s. On the ramp the kinetic energy turns into gravitational potential energy, and the block stops rising when mgh=5.0mgh = 5.0 J, at h=5.0/(0.40×9.8)=1.28h = 5.0/(0.40 \\times 9.8) = 1.28 m.\nWhat carried over from the sled is the habit of listing the energy at the start and at the end and setting the totals equal. What changed is the form the energy starts in, a spring rather than a height, and the absence of friction, so no thermal term appears. The ramp’s angle never entered the calculation.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "3 — Work, Energy and Momentum"
+    ]
+  },
+  {
+    "objectID": "notes/unit-03.html#the-misreading-to-avoid",
+    "href": "notes/unit-03.html#the-misreading-to-avoid",
+    "title": "Unit 3: Work, Energy and Momentum",
+    "section": "",
+    "text": "A common misreading is that momentum and kinetic energy are two names for the same thing, so that if one is conserved, the other must be. They are different quantities. Momentum is a vector and can cancel: two equal carts moving toward each other at equal speeds have zero total momentum but plenty of kinetic energy. When they stick and stop, momentum is still conserved at zero while every joule of kinetic energy has gone into heat and sound. In collisions, check momentum first; it is conserved whenever outside forces are small. Then check kinetic energy to learn what kind of collision it was.\nA second misreading is that friction destroys energy. It turns mechanical energy into thermal energy, and the total stays the same. When an energy calculation does not balance, look for the friction term before deciding the numbers are wrong.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "3 — Work, Energy and Momentum"
+    ]
+  },
+  {
+    "objectID": "notes/unit-03.html#try-it-yourself",
+    "href": "notes/unit-03.html#try-it-yourself",
+    "title": "Unit 3: Work, Energy and Momentum",
+    "section": "",
+    "text": "You push a box 4.0 m across a floor with a horizontal force of 25 N. How much work do you do on the box?\nA 2.0 kg rock is dropped from a height of 5.0 m. Using energy, find its speed just before it lands.\nA 1200 kg car moving at 2.0 m/s bumps into a 900 kg car at rest, and their bumpers lock. Find their common speed just after the collision.\nHow much energy is stored in a spring of constant 300 N/m compressed by 0.10 m?\n\nTo check your work: you do 100 J of work; the rock lands at about 9.9 m/s; the cars move off together at about 1.14 m/s; and the spring stores 1.5 J.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "3 — Work, Energy and Momentum"
+    ]
+  },
+  {
+    "objectID": "notes/unit-03.html#where-to-read-more",
+    "href": "notes/unit-03.html#where-to-read-more",
+    "title": "Unit 3: Work, Energy and Momentum",
+    "section": "",
+    "text": "This course has no required textbook: these notes are the reading. The free-body diagrams and friction rules in the Unit 2 notes supply the forces whose work this unit counts, and the area idea behind the spring figure first appeared with the velocity-time graph in the Unit 1 notes. Rework each worked example on this page with energy bars drawn by hand before you check them against the figures.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "3 — Work, Energy and Momentum"
+    ]
+  },
+  {
+    "objectID": "notes/unit-03.html#where-this-goes-next",
+    "href": "notes/unit-03.html#where-this-goes-next",
+    "title": "Unit 3: Work, Energy and Momentum",
+    "section": "",
+    "text": "The companion lab, Lab 2: Spring Stretch and Energy Conservation, asks you to find a spring’s constant from synthetic force and stretch readings and then follow the kinetic, spring potential and total energy of a cart oscillating on that spring, including the small loss that friction causes. Unit 4 takes that oscillation as its subject: why a mass on a spring, or a pendulum, swings back and forth with a steady period, and how energy passes between its forms in every cycle. The course home lists every unit and lab.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "3 — Work, Energy and Momentum"
+    ]
+  },
+  {
+    "objectID": "notes/unit-01.html",
+    "href": "notes/unit-01.html",
+    "title": "Unit 1: Motion in One and Two Dimensions",
+    "section": "",
+    "text": "Note\n\n\n\nThese notes belong to a synthetic demonstration course. An AI model wrote them, and every number and example in them is made up for teaching. No text is copied from a published book or website.\n\n\n\n\nBefore we can explain why things move the way they do, we need a precise way to say how they move. A bus pulls away from a stop, cruises, and brakes at the next corner. A ball leaves a player’s foot, rises, slows, and comes back down some distance away. A dropped phone falls faster and faster until it hits the floor. In everyday speech we describe these with words like fast, slow, speeding up and far. In physics we describe them with three quantities that change with time, position, velocity and acceleration, and with graphs and equations that connect them.\n\n\nEvery later unit in this course leans on this one. When we study forces in Unit 2, the thing a force changes is an object’s velocity, so we must already know what velocity and acceleration mean and how to read them from a graph. When we study energy in Unit 3, the kinetic energy of an object depends on its speed, which we will often get from the motion equations of this unit. Students who skim the description of motion usually struggle later, not because forces or energy are hard, but because they are unsure which quantity a number refers to. So we go slowly here, and we insist on units, signs and graphs from the start.\n\n\n\n\nBy the end of this unit you should be able to:\n\ndescribe one-dimensional motion with position, displacement, velocity and acceleration, keeping track of sign and unit;\nread velocity from the slope of a position-time graph, acceleration from the slope of a velocity-time graph, and displacement from the area under a velocity-time graph;\nchoose and use the constant-acceleration equations to find an unknown time, distance or velocity;\ntreat free fall as motion with a constant downward acceleration of about 9.8 m/s², the same for every object when air resistance is small;\nsplit a projectile’s motion into an unchanging horizontal motion and a free-fall vertical motion, and combine them to find a range, a flight time or a landing speed.\n\n\n\n\n\nPosition xx is where an object is, measured from a chosen origin along a chosen axis, in metres. Position can be negative: it only means the object is on the negative side of the origin.\nDisplacement Δx=xf−xi\\Delta x = x_f - x_i is the change in position. It is not the same as distance travelled: a runner who completes one lap of a track has run 400 m but has zero displacement.\nAverage velocity over an interval is the displacement divided by the time taken, v‾=Δx/Δt\\bar v = \\Delta x / \\Delta t, in metres per second. Its sign tells you the direction.\nInstantaneous velocity is the velocity at one moment, the limit of the average velocity over shorter and shorter intervals around that moment. Its size is the speed.\nAcceleration is the rate at which velocity changes, a=Δv/Δta = \\Delta v / \\Delta t, in metres per second per second (m/s²). An object can be moving forward while accelerating backward; that is what braking is.\nFree fall is motion under gravity alone, with air resistance small enough to ignore. Near Earth’s surface its acceleration has size g=9.8g = 9.8 m/s² and points down.\nA projectile is an object launched into the air and then left to move under gravity alone.\n\n\n\n\n\n\nEvery motion problem starts with two choices that are yours to make: where x=0x = 0 is, and which direction counts as positive. Neither choice changes the physics, but it fixes the signs of every number that follows, so write both down. For a bus on a straight road, a natural choice puts the origin at the bus stop and makes the direction of travel positive. For a dropped phone, you might put the origin at the hand that drops it and make downward positive, so that every quantity in the problem comes out positive. Other choices are also correct. What is not correct is changing your mind halfway through a problem.\n\n\n\nPlot an object’s position on the vertical axis against time on the horizontal axis. Over any interval, the average velocity is the rise of the graph divided by the run, which is the slope of the straight line joining the two ends of that interval. If the graph is itself a straight line, the slope is the same over every interval and the velocity is constant. If the graph curves upward, the slope grows with time and the object is speeding up in the positive direction. The instantaneous velocity at a moment is the slope of the line that just touches the graph there, its tangent.\nA useful habit is to read a position-time graph in words before you calculate anything: where does the object start, which way does it go, does it go faster or slower as time passes, and does it ever stop or turn around? A turning point shows as a peak or a valley, where the tangent is flat and the velocity is momentarily zero.\n\n\n\nNow plot velocity against time. The slope of this graph is the acceleration, and the area between the graph and the time axis is the displacement. The area rule is worth understanding rather than memorising. Over a short time Δt\\Delta t, an object moving at velocity vv moves vΔtv\\,\\Delta t, which is the area of a thin rectangle of height vv and width Δt\\Delta t. Adding up all such thin rectangles gives the whole area under the graph. Area below the time axis counts as negative displacement, because the velocity there is negative.\nThe graph below follows a city bus between two stops. It speeds up steadily from rest for 8.0 s, cruises at 12 m/s for 6.0 s, and then brakes steadily to a stop over another 6.0 s.\n\n\n\nVelocity against time for a bus that speeds up, cruises and brakes\n\n\nThe rising segment has slope 12/8.0=1.512/8.0 = 1.5 m/s², the flat segment has slope zero, and the falling segment has slope −12/6.0=−2.0-12/6.0 = -2.0 m/s². The three shaded areas are the distances covered in each phase, and they add to the distance between the stops.\n\n\n\nWhen the acceleration is constant, the velocity-time graph is a straight line, and its slope and area give three equations that connect the five quantities of the motion: the displacement Δx\\Delta x, the initial velocity v0v_0, the final velocity vv, the acceleration aa and the time tt.\nv=v0+at\nv = v_0 + a t\n\nΔx=v0t+12at2\n\\Delta x = v_0 t + \\tfrac{1}{2} a t^2\n\nv2=v02+2aΔx\nv^2 = v_0^2 + 2 a \\,\\Delta x\n\nThe first is the slope rule written as an equation. The second is the area of the trapezoid under a straight velocity-time line. The third comes from eliminating the time between the first two, and it is the one to reach for when a problem says nothing about time. Each equation leaves out one of the five quantities, so a good strategy is to list the quantities you know, name the one you want, and pick the equation that leaves out the one you neither know nor want.\nThese equations hold only while the acceleration is constant. When it changes, as it does for the bus at 8 s and again at 14 s, split the motion into phases, each with its own constant acceleration, and use the final velocity of one phase as the initial velocity of the next.\n\n\n\n\n\n\nDrop a heavy ball and a light ball from the same height at the same time, and, as long as air resistance is small, they land together. Their positions match at every instant. The acceleration of a freely falling object does not depend on its mass: it is g=9.8g = 9.8 m/s² downward for a pebble, a bowling ball or a person, near Earth’s surface. Unit 2 explains why. The pull of gravity on the heavier ball is larger, but so is its resistance to changing its motion, and the two grow in exactly the same proportion.\n\n\n\nDistance fallen against time for two balls of different mass\n\n\nWith downward taken as positive and the object released from rest, the constant-acceleration equations give the distance fallen and the speed after a time tt:\nd=12gt2,v=gt.\nd = \\tfrac{1}{2} g t^2, \\qquad v = g t.\n\nAfter 1.0 s a dropped object has fallen 4.9 m and is moving at 9.8 m/s. After 1.5 s it has fallen about 11.0 m and is moving at 14.7 m/s. The distance grows with the square of the time, which is why the graph curves upward: in the second half-second the object covers three times the distance it covered in the first.\n\n\n\nAn object thrown straight up is in free fall from the moment it leaves the hand, on the way up as well as on the way down. Its acceleration is gg downward the whole time, including at the very top, where its velocity is momentarily zero. A common slip is to say that the acceleration is zero at the top. If it were, the velocity would stay at zero and the object would hang in the air. Instead the velocity passes through zero and keeps changing, from upward to downward, at the same steady rate.\n\n\n\n\n\n\nA ball kicked across a field moves both sideways and up and down. The key idea of two-dimensional motion is that, for a projectile, these two motions do not affect each other. Gravity pulls only downward, so it changes only the vertical part of the velocity. Nothing pushes the ball sideways once it is in the air, if we ignore air resistance, so the horizontal part of the velocity stays the same for the whole flight. A projectile is therefore two simple motions running side by side on one clock: steady motion across, and free fall up and down.\n\n\n\nIf a ball is launched at speed v0v_0 at an angle θ\\theta above the horizontal, its horizontal and vertical velocity components at launch are\nvx=v0cosθ,vy0=v0sinθ.\nv_x = v_0 \\cos\\theta, \\qquad v_{y0} = v_0 \\sin\\theta .\n\nFrom then on, vxv_x stays fixed and vyv_y falls by 9.8 m/s every second. The time is shared: whatever time the vertical motion takes to bring the ball back to the ground is also the time the horizontal motion has to carry it forward.\n\n\n\n\nUse the bus graph above. How far apart are the two stops, and what is the bus’s average velocity over the trip?\nPlan. The motion has three phases with constant acceleration in each. The distance in each phase is the area under its piece of the velocity-time graph.\nSpeeding up. The bus starts from rest and reaches 12 m/s in 8.0 s, so its acceleration is a=(12−0)/8.0=1.5a = (12 - 0)/8.0 = 1.5 m/s². The area of the first triangle is 12(8.0)(12)=48\\tfrac{1}{2}(8.0)(12) = 48 m. As a check, Δx=v0t+12at2=0+12(1.5)(8.0)2=48\\Delta x = v_0 t + \\tfrac12 a t^2 = 0 + \\tfrac12(1.5)(8.0)^2 = 48 m.\nCruising. At a steady 12 m/s for 6.0 s the bus covers 12×6.0=7212 \\times 6.0 = 72 m, the rectangle in the middle.\nBraking. The bus slows from 12 m/s to rest in 6.0 s, an acceleration of −2.0-2.0 m/s². The triangle’s area is 12(6.0)(12)=36\\tfrac12(6.0)(12) = 36 m. The third equation agrees: 0=122+2(−2.0)Δx0 = 12^2 + 2(-2.0)\\Delta x gives Δx=144/4.0=36\\Delta x = 144/4.0 = 36 m.\nAnswer. The stops are 48+72+36=15648 + 72 + 36 = 156 m apart. The whole trip takes 20 s, so the average velocity is 156/20=7.8156/20 = 7.8 m/s in the direction of travel. Notice that the average is not the cruising speed, and it is not half the cruising speed either: it depends on how long the bus spends in each phase.\n\n\n\nA ball leaves level ground at 15.0 m/s, 40° above the horizontal. How high does it rise, how long is it in the air, and how far away does it land?\n\n\n\nThe path of a ball launched at 15 m/s and 40 degrees, with its velocity components\n\n\nComponents. vx=15.0cos40∘=11.5v_x = 15.0\\cos 40^\\circ = 11.5 m/s and vy0=15.0sin40∘=9.64v_{y0} = 15.0\\sin 40^\\circ = 9.64 m/s.\nHighest point. At the top the vertical velocity is zero. From vy2=vy02−2ghv_y^2 = v_{y0}^2 - 2 g h with vy=0v_y = 0, the greatest height is h=vy02/(2g)=(9.64)2/19.6=4.74h = v_{y0}^2/(2g) = (9.64)^2/19.6 = 4.74 m.\nTime in the air. The vertical velocity falls from 9.64 m/s to zero in 9.64/9.8=0.9849.64/9.8 = 0.984 s. On level ground the fall back down takes the same time, so the flight lasts 2×0.984=1.972 \\times 0.984 = 1.97 s.\nRange. During those 1.97 s the ball moves across at a steady 11.5 m/s, so it lands 11.5×1.97=22.611.5 \\times 1.97 = 22.6 m away.\nCheck. The figure shows the ball arriving with the same speed it left with, 9.64 m/s downward and 11.5 m/s across, which is what we expect when it lands at its launch height. The horizontal arrows are all the same length, because nothing changed the horizontal velocity.\n\n\nA marble rolls off the edge of a table 1.20 m high at 2.50 m/s. Where does it land, and how fast is it going when it gets there?\nThis looks different, since there is no launch angle, but the method is the same. The marble leaves the table moving horizontally, so its vertical velocity starts at zero. The vertical motion is a drop from rest through 1.20 m, which takes t=2(1.20)/9.8=0.495t = \\sqrt{2(1.20)/9.8} = 0.495 s. In that time the horizontal motion carries the marble 2.50×0.495=1.242.50 \\times 0.495 = 1.24 m from the foot of the table. At landing its vertical velocity is 9.8×0.495=4.859.8 \\times 0.495 = 4.85 m/s downward and its horizontal velocity is still 2.50 m/s, so its speed is 2.502+4.852=5.46\\sqrt{2.50^2 + 4.85^2} = 5.46 m/s.\nWhat carried over is the decision to treat the two directions separately and to let the vertical motion set the clock. What changed is only which vertical motion we had: a throw up and back down before, a drop from rest now.\n\n\n\n\nThe most persistent misreading in this unit is that heavier objects fall faster. It feels right, because a feather drifts down while a stone drops, and because a heavy object seems to need more effort to hold up. But the feather is slowed by the air, not by its small mass. In a vacuum tube, or for any pair of compact objects where air resistance is small, a light object and a heavy object dropped together land together, as the free-fall graph above shows. The heavier one is pulled harder, but it also needs a larger force to reach the same acceleration, and Unit 2 shows that these two effects cancel exactly.\nA second misreading is to treat velocity and acceleration as if they must point the same way. A braking bus moves forward with a backward acceleration. A ball at the top of its flight has zero vertical velocity but a full downward acceleration. Whenever you write down an acceleration, ask separately which way the object is moving and which way its velocity is changing.\n\n\n\n\nA car starts from rest and reaches 24 m/s in 8.0 s with steady acceleration. Find its acceleration and the distance it covers in that time.\nA stone dropped from a footbridge hits the water 2.0 s later. Ignoring air resistance, how high is the bridge above the water, and how fast is the stone moving when it hits?\nUsing the bus graph, find the bus’s velocity 17 s after it leaves the first stop, and the distance it has covered by then.\nA ball is thrown horizontally at 8.0 m/s from a ledge 5.0 m above level ground. How far from the foot of the ledge does it land?\n\nTo check your work: the car’s acceleration is 3.0 m/s² and it covers 96 m; the bridge is about 19.6 m high and the stone hits at 19.6 m/s; at 17 s the bus is moving at 6.0 m/s and has covered 147 m; and the ball lands about 8.1 m from the foot of the ledge after a fall of about 1.01 s.\n\n\n\nThis course has no required textbook: these notes and the lab pages on this site are the reading. Read the companion lab page for this unit next, then come back to the sections above on the velocity-time graph and its slope, which the lab puts to work on real-looking data. If a step in a worked example feels too quick, redo it with your own numbers before moving on.\n\n\n\nThe companion lab, Lab 1: Cart on an Inclined Track, gives you motion-sensor readings from a cart rolling down a tilted track and asks you to read its acceleration from the slope of a velocity-time graph and compare it with what the tilt alone predicts. Unit 2 then asks why objects accelerate at all. It introduces forces, and Newton’s second law connects the net force on an object to the acceleration you have learned to measure here. The course home lists every unit and lab.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "1 — Motion in One and Two Dimensions"
+    ]
+  },
+  {
+    "objectID": "notes/unit-01.html#where-this-unit-starts",
+    "href": "notes/unit-01.html#where-this-unit-starts",
+    "title": "Unit 1: Motion in One and Two Dimensions",
+    "section": "",
+    "text": "Before we can explain why things move the way they do, we need a precise way to say how they move. A bus pulls away from a stop, cruises, and brakes at the next corner. A ball leaves a player’s foot, rises, slows, and comes back down some distance away. A dropped phone falls faster and faster until it hits the floor. In everyday speech we describe these with words like fast, slow, speeding up and far. In physics we describe them with three quantities that change with time, position, velocity and acceleration, and with graphs and equations that connect them.\n\n\nEvery later unit in this course leans on this one. When we study forces in Unit 2, the thing a force changes is an object’s velocity, so we must already know what velocity and acceleration mean and how to read them from a graph. When we study energy in Unit 3, the kinetic energy of an object depends on its speed, which we will often get from the motion equations of this unit. Students who skim the description of motion usually struggle later, not because forces or energy are hard, but because they are unsure which quantity a number refers to. So we go slowly here, and we insist on units, signs and graphs from the start.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "1 — Motion in One and Two Dimensions"
+    ]
+  },
+  {
+    "objectID": "notes/unit-01.html#what-you-will-be-able-to-do",
+    "href": "notes/unit-01.html#what-you-will-be-able-to-do",
+    "title": "Unit 1: Motion in One and Two Dimensions",
+    "section": "",
+    "text": "By the end of this unit you should be able to:\n\ndescribe one-dimensional motion with position, displacement, velocity and acceleration, keeping track of sign and unit;\nread velocity from the slope of a position-time graph, acceleration from the slope of a velocity-time graph, and displacement from the area under a velocity-time graph;\nchoose and use the constant-acceleration equations to find an unknown time, distance or velocity;\ntreat free fall as motion with a constant downward acceleration of about 9.8 m/s², the same for every object when air resistance is small;\nsplit a projectile’s motion into an unchanging horizontal motion and a free-fall vertical motion, and combine them to find a range, a flight time or a landing speed.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "1 — Motion in One and Two Dimensions"
+    ]
+  },
+  {
+    "objectID": "notes/unit-01.html#words-we-will-use-carefully",
+    "href": "notes/unit-01.html#words-we-will-use-carefully",
+    "title": "Unit 1: Motion in One and Two Dimensions",
+    "section": "",
+    "text": "Position xx is where an object is, measured from a chosen origin along a chosen axis, in metres. Position can be negative: it only means the object is on the negative side of the origin.\nDisplacement Δx=xf−xi\\Delta x = x_f - x_i is the change in position. It is not the same as distance travelled: a runner who completes one lap of a track has run 400 m but has zero displacement.\nAverage velocity over an interval is the displacement divided by the time taken, v‾=Δx/Δt\\bar v = \\Delta x / \\Delta t, in metres per second. Its sign tells you the direction.\nInstantaneous velocity is the velocity at one moment, the limit of the average velocity over shorter and shorter intervals around that moment. Its size is the speed.\nAcceleration is the rate at which velocity changes, a=Δv/Δta = \\Delta v / \\Delta t, in metres per second per second (m/s²). An object can be moving forward while accelerating backward; that is what braking is.\nFree fall is motion under gravity alone, with air resistance small enough to ignore. Near Earth’s surface its acceleration has size g=9.8g = 9.8 m/s² and points down.\nA projectile is an object launched into the air and then left to move under gravity alone.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "1 — Motion in One and Two Dimensions"
+    ]
+  },
+  {
+    "objectID": "notes/unit-01.html#describing-motion-along-a-line",
+    "href": "notes/unit-01.html#describing-motion-along-a-line",
+    "title": "Unit 1: Motion in One and Two Dimensions",
+    "section": "",
+    "text": "Every motion problem starts with two choices that are yours to make: where x=0x = 0 is, and which direction counts as positive. Neither choice changes the physics, but it fixes the signs of every number that follows, so write both down. For a bus on a straight road, a natural choice puts the origin at the bus stop and makes the direction of travel positive. For a dropped phone, you might put the origin at the hand that drops it and make downward positive, so that every quantity in the problem comes out positive. Other choices are also correct. What is not correct is changing your mind halfway through a problem.\n\n\n\nPlot an object’s position on the vertical axis against time on the horizontal axis. Over any interval, the average velocity is the rise of the graph divided by the run, which is the slope of the straight line joining the two ends of that interval. If the graph is itself a straight line, the slope is the same over every interval and the velocity is constant. If the graph curves upward, the slope grows with time and the object is speeding up in the positive direction. The instantaneous velocity at a moment is the slope of the line that just touches the graph there, its tangent.\nA useful habit is to read a position-time graph in words before you calculate anything: where does the object start, which way does it go, does it go faster or slower as time passes, and does it ever stop or turn around? A turning point shows as a peak or a valley, where the tangent is flat and the velocity is momentarily zero.\n\n\n\nNow plot velocity against time. The slope of this graph is the acceleration, and the area between the graph and the time axis is the displacement. The area rule is worth understanding rather than memorising. Over a short time Δt\\Delta t, an object moving at velocity vv moves vΔtv\\,\\Delta t, which is the area of a thin rectangle of height vv and width Δt\\Delta t. Adding up all such thin rectangles gives the whole area under the graph. Area below the time axis counts as negative displacement, because the velocity there is negative.\nThe graph below follows a city bus between two stops. It speeds up steadily from rest for 8.0 s, cruises at 12 m/s for 6.0 s, and then brakes steadily to a stop over another 6.0 s.\n\n\n\nVelocity against time for a bus that speeds up, cruises and brakes\n\n\nThe rising segment has slope 12/8.0=1.512/8.0 = 1.5 m/s², the flat segment has slope zero, and the falling segment has slope −12/6.0=−2.0-12/6.0 = -2.0 m/s². The three shaded areas are the distances covered in each phase, and they add to the distance between the stops.\n\n\n\nWhen the acceleration is constant, the velocity-time graph is a straight line, and its slope and area give three equations that connect the five quantities of the motion: the displacement Δx\\Delta x, the initial velocity v0v_0, the final velocity vv, the acceleration aa and the time tt.\nv=v0+at\nv = v_0 + a t\n\nΔx=v0t+12at2\n\\Delta x = v_0 t + \\tfrac{1}{2} a t^2\n\nv2=v02+2aΔx\nv^2 = v_0^2 + 2 a \\,\\Delta x\n\nThe first is the slope rule written as an equation. The second is the area of the trapezoid under a straight velocity-time line. The third comes from eliminating the time between the first two, and it is the one to reach for when a problem says nothing about time. Each equation leaves out one of the five quantities, so a good strategy is to list the quantities you know, name the one you want, and pick the equation that leaves out the one you neither know nor want.\nThese equations hold only while the acceleration is constant. When it changes, as it does for the bus at 8 s and again at 14 s, split the motion into phases, each with its own constant acceleration, and use the final velocity of one phase as the initial velocity of the next.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "1 — Motion in One and Two Dimensions"
+    ]
+  },
+  {
+    "objectID": "notes/unit-01.html#free-fall",
+    "href": "notes/unit-01.html#free-fall",
+    "title": "Unit 1: Motion in One and Two Dimensions",
+    "section": "",
+    "text": "Drop a heavy ball and a light ball from the same height at the same time, and, as long as air resistance is small, they land together. Their positions match at every instant. The acceleration of a freely falling object does not depend on its mass: it is g=9.8g = 9.8 m/s² downward for a pebble, a bowling ball or a person, near Earth’s surface. Unit 2 explains why. The pull of gravity on the heavier ball is larger, but so is its resistance to changing its motion, and the two grow in exactly the same proportion.\n\n\n\nDistance fallen against time for two balls of different mass\n\n\nWith downward taken as positive and the object released from rest, the constant-acceleration equations give the distance fallen and the speed after a time tt:\nd=12gt2,v=gt.\nd = \\tfrac{1}{2} g t^2, \\qquad v = g t.\n\nAfter 1.0 s a dropped object has fallen 4.9 m and is moving at 9.8 m/s. After 1.5 s it has fallen about 11.0 m and is moving at 14.7 m/s. The distance grows with the square of the time, which is why the graph curves upward: in the second half-second the object covers three times the distance it covered in the first.\n\n\n\nAn object thrown straight up is in free fall from the moment it leaves the hand, on the way up as well as on the way down. Its acceleration is gg downward the whole time, including at the very top, where its velocity is momentarily zero. A common slip is to say that the acceleration is zero at the top. If it were, the velocity would stay at zero and the object would hang in the air. Instead the velocity passes through zero and keeps changing, from upward to downward, at the same steady rate.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "1 — Motion in One and Two Dimensions"
+    ]
+  },
+  {
+    "objectID": "notes/unit-01.html#motion-in-two-dimensions",
+    "href": "notes/unit-01.html#motion-in-two-dimensions",
+    "title": "Unit 1: Motion in One and Two Dimensions",
+    "section": "",
+    "text": "A ball kicked across a field moves both sideways and up and down. The key idea of two-dimensional motion is that, for a projectile, these two motions do not affect each other. Gravity pulls only downward, so it changes only the vertical part of the velocity. Nothing pushes the ball sideways once it is in the air, if we ignore air resistance, so the horizontal part of the velocity stays the same for the whole flight. A projectile is therefore two simple motions running side by side on one clock: steady motion across, and free fall up and down.\n\n\n\nIf a ball is launched at speed v0v_0 at an angle θ\\theta above the horizontal, its horizontal and vertical velocity components at launch are\nvx=v0cosθ,vy0=v0sinθ.\nv_x = v_0 \\cos\\theta, \\qquad v_{y0} = v_0 \\sin\\theta .\n\nFrom then on, vxv_x stays fixed and vyv_y falls by 9.8 m/s every second. The time is shared: whatever time the vertical motion takes to bring the ball back to the ground is also the time the horizontal motion has to carry it forward.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "1 — Motion in One and Two Dimensions"
+    ]
+  },
+  {
+    "objectID": "notes/unit-01.html#worked-example-1-a-bus-between-two-stops",
+    "href": "notes/unit-01.html#worked-example-1-a-bus-between-two-stops",
+    "title": "Unit 1: Motion in One and Two Dimensions",
+    "section": "",
+    "text": "Use the bus graph above. How far apart are the two stops, and what is the bus’s average velocity over the trip?\nPlan. The motion has three phases with constant acceleration in each. The distance in each phase is the area under its piece of the velocity-time graph.\nSpeeding up. The bus starts from rest and reaches 12 m/s in 8.0 s, so its acceleration is a=(12−0)/8.0=1.5a = (12 - 0)/8.0 = 1.5 m/s². The area of the first triangle is 12(8.0)(12)=48\\tfrac{1}{2}(8.0)(12) = 48 m. As a check, Δx=v0t+12at2=0+12(1.5)(8.0)2=48\\Delta x = v_0 t + \\tfrac12 a t^2 = 0 + \\tfrac12(1.5)(8.0)^2 = 48 m.\nCruising. At a steady 12 m/s for 6.0 s the bus covers 12×6.0=7212 \\times 6.0 = 72 m, the rectangle in the middle.\nBraking. The bus slows from 12 m/s to rest in 6.0 s, an acceleration of −2.0-2.0 m/s². The triangle’s area is 12(6.0)(12)=36\\tfrac12(6.0)(12) = 36 m. The third equation agrees: 0=122+2(−2.0)Δx0 = 12^2 + 2(-2.0)\\Delta x gives Δx=144/4.0=36\\Delta x = 144/4.0 = 36 m.\nAnswer. The stops are 48+72+36=15648 + 72 + 36 = 156 m apart. The whole trip takes 20 s, so the average velocity is 156/20=7.8156/20 = 7.8 m/s in the direction of travel. Notice that the average is not the cruising speed, and it is not half the cruising speed either: it depends on how long the bus spends in each phase.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "1 — Motion in One and Two Dimensions"
+    ]
+  },
+  {
+    "objectID": "notes/unit-01.html#worked-example-2-a-ball-launched-at-an-angle",
+    "href": "notes/unit-01.html#worked-example-2-a-ball-launched-at-an-angle",
+    "title": "Unit 1: Motion in One and Two Dimensions",
+    "section": "",
+    "text": "A ball leaves level ground at 15.0 m/s, 40° above the horizontal. How high does it rise, how long is it in the air, and how far away does it land?\n\n\n\nThe path of a ball launched at 15 m/s and 40 degrees, with its velocity components\n\n\nComponents. vx=15.0cos40∘=11.5v_x = 15.0\\cos 40^\\circ = 11.5 m/s and vy0=15.0sin40∘=9.64v_{y0} = 15.0\\sin 40^\\circ = 9.64 m/s.\nHighest point. At the top the vertical velocity is zero. From vy2=vy02−2ghv_y^2 = v_{y0}^2 - 2 g h with vy=0v_y = 0, the greatest height is h=vy02/(2g)=(9.64)2/19.6=4.74h = v_{y0}^2/(2g) = (9.64)^2/19.6 = 4.74 m.\nTime in the air. The vertical velocity falls from 9.64 m/s to zero in 9.64/9.8=0.9849.64/9.8 = 0.984 s. On level ground the fall back down takes the same time, so the flight lasts 2×0.984=1.972 \\times 0.984 = 1.97 s.\nRange. During those 1.97 s the ball moves across at a steady 11.5 m/s, so it lands 11.5×1.97=22.611.5 \\times 1.97 = 22.6 m away.\nCheck. The figure shows the ball arriving with the same speed it left with, 9.64 m/s downward and 11.5 m/s across, which is what we expect when it lands at its launch height. The horizontal arrows are all the same length, because nothing changed the horizontal velocity.\n\n\nA marble rolls off the edge of a table 1.20 m high at 2.50 m/s. Where does it land, and how fast is it going when it gets there?\nThis looks different, since there is no launch angle, but the method is the same. The marble leaves the table moving horizontally, so its vertical velocity starts at zero. The vertical motion is a drop from rest through 1.20 m, which takes t=2(1.20)/9.8=0.495t = \\sqrt{2(1.20)/9.8} = 0.495 s. In that time the horizontal motion carries the marble 2.50×0.495=1.242.50 \\times 0.495 = 1.24 m from the foot of the table. At landing its vertical velocity is 9.8×0.495=4.859.8 \\times 0.495 = 4.85 m/s downward and its horizontal velocity is still 2.50 m/s, so its speed is 2.502+4.852=5.46\\sqrt{2.50^2 + 4.85^2} = 5.46 m/s.\nWhat carried over is the decision to treat the two directions separately and to let the vertical motion set the clock. What changed is only which vertical motion we had: a throw up and back down before, a drop from rest now.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "1 — Motion in One and Two Dimensions"
+    ]
+  },
+  {
+    "objectID": "notes/unit-01.html#the-misreading-to-avoid",
+    "href": "notes/unit-01.html#the-misreading-to-avoid",
+    "title": "Unit 1: Motion in One and Two Dimensions",
+    "section": "",
+    "text": "The most persistent misreading in this unit is that heavier objects fall faster. It feels right, because a feather drifts down while a stone drops, and because a heavy object seems to need more effort to hold up. But the feather is slowed by the air, not by its small mass. In a vacuum tube, or for any pair of compact objects where air resistance is small, a light object and a heavy object dropped together land together, as the free-fall graph above shows. The heavier one is pulled harder, but it also needs a larger force to reach the same acceleration, and Unit 2 shows that these two effects cancel exactly.\nA second misreading is to treat velocity and acceleration as if they must point the same way. A braking bus moves forward with a backward acceleration. A ball at the top of its flight has zero vertical velocity but a full downward acceleration. Whenever you write down an acceleration, ask separately which way the object is moving and which way its velocity is changing.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "1 — Motion in One and Two Dimensions"
+    ]
+  },
+  {
+    "objectID": "notes/unit-01.html#try-it-yourself",
+    "href": "notes/unit-01.html#try-it-yourself",
+    "title": "Unit 1: Motion in One and Two Dimensions",
+    "section": "",
+    "text": "A car starts from rest and reaches 24 m/s in 8.0 s with steady acceleration. Find its acceleration and the distance it covers in that time.\nA stone dropped from a footbridge hits the water 2.0 s later. Ignoring air resistance, how high is the bridge above the water, and how fast is the stone moving when it hits?\nUsing the bus graph, find the bus’s velocity 17 s after it leaves the first stop, and the distance it has covered by then.\nA ball is thrown horizontally at 8.0 m/s from a ledge 5.0 m above level ground. How far from the foot of the ledge does it land?\n\nTo check your work: the car’s acceleration is 3.0 m/s² and it covers 96 m; the bridge is about 19.6 m high and the stone hits at 19.6 m/s; at 17 s the bus is moving at 6.0 m/s and has covered 147 m; and the ball lands about 8.1 m from the foot of the ledge after a fall of about 1.01 s.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "1 — Motion in One and Two Dimensions"
+    ]
+  },
+  {
+    "objectID": "notes/unit-01.html#where-to-read-more",
+    "href": "notes/unit-01.html#where-to-read-more",
+    "title": "Unit 1: Motion in One and Two Dimensions",
+    "section": "",
+    "text": "This course has no required textbook: these notes and the lab pages on this site are the reading. Read the companion lab page for this unit next, then come back to the sections above on the velocity-time graph and its slope, which the lab puts to work on real-looking data. If a step in a worked example feels too quick, redo it with your own numbers before moving on.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "1 — Motion in One and Two Dimensions"
+    ]
+  },
+  {
+    "objectID": "notes/unit-01.html#where-this-goes-next",
+    "href": "notes/unit-01.html#where-this-goes-next",
+    "title": "Unit 1: Motion in One and Two Dimensions",
+    "section": "",
+    "text": "The companion lab, Lab 1: Cart on an Inclined Track, gives you motion-sensor readings from a cart rolling down a tilted track and asks you to read its acceleration from the slope of a velocity-time graph and compare it with what the tilt alone predicts. Unit 2 then asks why objects accelerate at all. It introduces forces, and Newton’s second law connects the net force on an object to the acceleration you have learned to measure here. The course home lists every unit and lab.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "1 — Motion in One and Two Dimensions"
+    ]
+  },
+  {
+    "objectID": "resources/index.html",
+    "href": "resources/index.html",
+    "title": "Resources",
+    "section": "",
+    "text": "Resources\nThe course site is the primary source of truth for this course, at no cost to students. These open sources support and extend it:\n\nnone recorded\n\nThe syllabus names no textbook; the course-site notes are the reading, at zero textbook cost.",
+    "crumbs": [
+      "Home",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "syllabus.html",
+    "href": "syllabus.html",
+    "title": "Syllabus summary",
+    "section": "",
+    "text": "Introductory Physics I: Mechanics (SYN-PHYS-1410) — 4 credits.\n\n\n\nStudents learn to read motion graphs, draw free-body diagrams, track forces and momentum, and use work and energy to predict how real physical objects move instead of just plugging into formulas blindly.\n\n\n\n\nDescribe 1D and 2D motion using position/velocity/acceleration graphs and constant-acceleration equations.\nDraw clean free-body diagrams and apply Newton’s three laws to blocks, ramps, pulleys, and friction problems.\nAnalyze collisions and mechanical systems using conservation of energy, work, power, and linear momentum.\nModel simple harmonic motion (springs and pendulums) and read basic experimental data tables and plots.\n\n\n\n\nAll course materials are provided on this site at no cost. Open sources in support:\n\nnone recorded\n\n\n\n\nThis is a draft site. Your section’s meeting days and times are in its syllabus and in your course’s learning management system. The LMS remains authoritative for section logistics and graded details."
+  },
+  {
+    "objectID": "syllabus.html#course-identity",
+    "href": "syllabus.html#course-identity",
+    "title": "Syllabus summary",
+    "section": "",
+    "text": "Introductory Physics I: Mechanics (SYN-PHYS-1410) — 4 credits."
+  },
+  {
+    "objectID": "syllabus.html#purpose",
+    "href": "syllabus.html#purpose",
+    "title": "Syllabus summary",
+    "section": "",
+    "text": "Students learn to read motion graphs, draw free-body diagrams, track forces and momentum, and use work and energy to predict how real physical objects move instead of just plugging into formulas blindly."
+  },
+  {
+    "objectID": "syllabus.html#outcomes-overview",
+    "href": "syllabus.html#outcomes-overview",
+    "title": "Syllabus summary",
+    "section": "",
+    "text": "Describe 1D and 2D motion using position/velocity/acceleration graphs and constant-acceleration equations.\nDraw clean free-body diagrams and apply Newton’s three laws to blocks, ramps, pulleys, and friction problems.\nAnalyze collisions and mechanical systems using conservation of energy, work, power, and linear momentum.\nModel simple harmonic motion (springs and pendulums) and read basic experimental data tables and plots."
+  },
+  {
+    "objectID": "syllabus.html#materials-and-access",
+    "href": "syllabus.html#materials-and-access",
+    "title": "Syllabus summary",
+    "section": "",
+    "text": "All course materials are provided on this site at no cost. Open sources in support:\n\nnone recorded"
+  },
+  {
+    "objectID": "syllabus.html#logistics",
+    "href": "syllabus.html#logistics",
+    "title": "Syllabus summary",
+    "section": "",
+    "text": "This is a draft site. Your section’s meeting days and times are in its syllabus and in your course’s learning management system. The LMS remains authoritative for section logistics and graded details."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Introductory Physics I: Mechanics",
+    "section": "",
+    "text": "Students learn to read motion graphs, draw free-body diagrams, track forces and momentum, and use work and energy to predict how real physical objects move instead of just plugging into formulas blindly."
+  },
+  {
+    "objectID": "index.html#what-you-will-learn",
+    "href": "index.html#what-you-will-learn",
+    "title": "Introductory Physics I: Mechanics",
+    "section": "What you will learn",
+    "text": "What you will learn\n\nDescribe 1D and 2D motion using position/velocity/acceleration graphs and constant-acceleration equations.\nDraw clean free-body diagrams and apply Newton’s three laws to blocks, ramps, pulleys, and friction problems.\nAnalyze collisions and mechanical systems using conservation of energy, work, power, and linear momentum.\nModel simple harmonic motion (springs and pendulums) and read basic experimental data tables and plots."
+  },
+  {
+    "objectID": "index.html#how-the-course-runs",
+    "href": "index.html#how-the-course-runs",
+    "title": "Introductory Physics I: Mechanics",
+    "section": "How the course runs",
+    "text": "How the course runs\nIntroductory Physics I: Mechanics runs in Spring 2027, from January 19 to April 30, 2027. Classes meet in person. Your section’s meeting days and times are in its syllabus and in your course’s learning management system. It is organized in 4 units. Zero textbook cost; the free public course site holds everything students need to study; a basic non-programmable scientific calculator is the only tool required. Graded work, its timing and its submission stay in the LMS and never appear on the site. This is a synthetic demonstration course: no real university, instructor or student stands behind it."
+  },
+  {
+    "objectID": "index.html#start-here",
+    "href": "index.html#start-here",
+    "title": "Introductory Physics I: Mechanics",
+    "section": "Start here",
+    "text": "Start here\nBegin with Motion in One and Two Dimensions, then follow the unit list in the sidebar."
+  },
+  {
+    "objectID": "index.html#how-to-use-this-site",
+    "href": "index.html#how-to-use-this-site",
+    "title": "Introductory Physics I: Mechanics",
+    "section": "How to use this site",
+    "text": "How to use this site\nEverything you need is on this site, at no cost: unit notes, labs and the files they use, the syllabus summary, the schedule, and supporting resources. The LMS remains authoritative for section logistics and graded details."
+  },
+  {
+    "objectID": "schedule.html",
+    "href": "schedule.html",
+    "title": "Schedule",
+    "section": "",
+    "text": "Schedule\nSpring 2027 runs from January 19 to April 30, 2027. Your section’s meeting days and times are in its syllabus and in your course’s learning management system.\n\n\n\nUnit\nTopic focus\nLab\n\n\n\n\nMotion in One and Two Dimensions\ndisplacement, velocity and acceleration graphs, free fall, projectile motion\nLab 1: Cart on an Inclined Track\n\n\nForces and Newton’s Laws\ninertia, free-body diagrams, static and kinetic friction, tension, inclined planes, circular motion\n—\n\n\nWork, Energy and Momentum\nwork by constant forces, kinetic, gravitational and spring potential energy, conservation of energy with friction losses, impulse and one-dimensional elastic and inelastic collisions\nLab 2: Spring Stretch and Energy Conservation\n\n\nOscillations and Review\nHooke’s law, simple harmonic motion, energy exchange in springs and pendulums, synthesis review\n—\n\n\n\nThe LMS remains authoritative for section logistics and graded details."
+  },
+  {
+    "objectID": "notes/index.html",
+    "href": "notes/index.html",
+    "title": "Unit notes",
+    "section": "",
+    "text": "Unit notes\nThe units below are the teaching spine of the course:\n\nMotion in One and Two Dimensions — with a companion lab\nForces and Newton’s Laws\nWork, Energy and Momentum — with a companion lab\nOscillations and Review",
+    "crumbs": [
+      "Home",
+      "Notes"
+    ]
+  },
+  {
+    "objectID": "notes/unit-02.html",
+    "href": "notes/unit-02.html",
+    "title": "Unit 2: Forces and Newton’s Laws",
+    "section": "",
+    "text": "Note\n\n\n\nThese notes belong to a synthetic demonstration course. An AI model wrote them, and every number and example in them is made up for teaching. No text is copied from a published book or website.\n\n\n\n\nUnit 1 described motion without asking what causes it. This unit asks. Why does a crate dragged across a floor speed up only if you pull hard enough? Why does a block on a steep ramp slide while the same block on a gentle ramp stays put? Why can a car take a curve at one speed but skid out at a higher one? Newton’s three laws answer all of these with one idea: the acceleration of an object is set by the net force on it, divided by its mass.\n\n\nThe laws themselves fit on an index card. Almost every mistake students make in using them comes from bookkeeping: a force left out, a force counted twice, a force put on the wrong object, or a component taken with the wrong sign. The free-body diagram is the tool that prevents those mistakes. Much of this unit is about drawing one well and turning it, step by step, into equations you can solve. Time spent on clean diagrams now saves far more time in every later unit, because energy and momentum problems also start from knowing which forces act.\n\n\n\n\nBy the end of this unit you should be able to:\n\nstate Newton’s three laws and say which object each force in a situation acts on;\nidentify the weight, normal, tension and friction forces on an object and give each a direction;\ndraw a clean free-body diagram for one object, and for each object of a connected system;\nwrite Newton’s second law along chosen axes, including axes tilted along an incline, and solve for an acceleration or an unknown force;\ndecide whether static friction can hold an object at rest, and use kinetic friction once it slides;\nexplain circular motion at constant speed as motion with an inward net force, and find the largest speed friction allows on a flat curve.\n\n\n\n\n\nA force is a push or a pull exerted on one object by another. Every force has an agent, the object doing the pushing or pulling, and a receiver. If you cannot name the agent, the force is probably not there.\nThe net force F→net=∑F→\\vec F_{\\text{net}} = \\sum \\vec F is the vector sum of all the forces on one object.\nMass mm, in kilograms, measures inertia, an object’s resistance to changes in its velocity. Weight is the gravitational force on an object, mgmg downward, in newtons. A 20 kg crate has a weight of about 196 N on Earth.\nThe normal force is the push a surface exerts on an object pressed against it, perpendicular to the surface. It is not always equal to the weight.\nTension is the pull exerted by a rope, string or cable, along its own length and away from the object it is attached to.\nFriction is the force a surface exerts parallel to itself. Static friction opposes the tendency to slide and can take any size up to a largest value; kinetic friction opposes actual sliding and has a nearly fixed size.\nA free-body diagram shows one object, drawn as a box or a dot, with an arrow for every force on it and nothing else: no velocity arrows and no forces the object exerts on others.\n\nOne newton is the force that gives a 1 kg mass an acceleration of 1 m/s², so 1 N = 1 kg·m/s².\n\n\n\n\n\nAn object with zero net force on it keeps its velocity. If it is at rest it stays at rest, and if it is moving it keeps moving in a straight line at constant speed. Motion does not need a force to keep it going; a change in motion does. A puck on smooth ice glides a long way, and it slows only because of the small friction and air drag that remain. This law also tells us that when an object moves at constant velocity, the forces on it must balance, which is often the quickest way to find an unknown force.\n\n\n\nThe acceleration of an object is proportional to the net force on it and inversely proportional to its mass:\nF→net=∑F→=ma→.\n\\vec F_{\\text{net}} = \\sum \\vec F = m \\vec a .\n\nThis is a vector equation, so in practice we use it one component at a time:\n∑Fx=max,∑Fy=may.\n\\sum F_x = m a_x, \\qquad \\sum F_y = m a_y .\n\nThree habits make it work. First, the sum runs over the forces on one object only. Second, the acceleration points along the net force, which need not be the direction of motion: a car that is braking moves forward while its acceleration points backward. Third, when you know the acceleration along some axis is zero, as it is perpendicular to the floor for a crate that stays on the floor, the forces along that axis must balance, and that is usually how the normal force is found.\n\n\n\nForces come in pairs. If object A pushes on object B, then B pushes on A with a force of the same size in the opposite direction. The two forces of a pair always act on different objects, so they never appear on the same free-body diagram and never cancel each other. When you lean on a wall, the wall pushes back on you; when a horse pulls a cart, the cart pulls back on the horse. The horse moves forward because the ground pushes forward on its hooves harder than the cart pulls back, a fact about the forces on the horse alone.\n\n\n\n\n\n\n\nChoose one object and draw it as a simple box or dot, away from everything else.\nGo around the object and list everything that touches it. Each contact can exert a normal force, a friction force, or, for a rope, a tension.\nAdd the non-contact forces. In this course that is the weight, mgmg straight down.\nDraw each force as an arrow starting on the object, pointing the way the force acts, and label it.\nChoose axes. Put one axis along the direction the object accelerates, or along the surface it moves on, so that the acceleration has only one component.\nSplit any force that is not along an axis into components, and then write ∑F=ma\\sum F = ma along each axis.\n\nThe diagram below follows these steps for a 20 kg crate dragged across a level floor by a rope that pulls at 30° above the horizontal.\n\n\n\nFree-body diagram of a crate dragged by a rope at 30 degrees above the horizontal\n\n\nNotice that the normal force, 156 N, is smaller than the weight. The rope lifts a little on the crate, so the floor does not have to push as hard. That one detail changes the friction force too.\n\n\n\nAn ideal rope, light and unstretchable, pulls along its length with the same tension at both ends. If you lift a 2.0 kg bucket with a rope and the bucket speeds up upward at 1.5 m/s², the bucket’s free-body diagram has the tension TT up and the weight mgmg down. Taking up as positive, T−mg=maT - mg = ma, so T=m(g+a)=2.0×11.3=22.6T = m(g + a) = 2.0 \\times 11.3 = 22.6 N. The tension is larger than the bucket’s 19.6 N weight because the rope must both hold the bucket up and speed it up. If the bucket moved up at constant speed instead, the tension would equal the weight exactly.\n\n\n\n\n\n\nPush gently on a heavy box on the floor and it does not move. The floor’s static friction pushes back with exactly the force needed to keep the box at rest. Push harder and static friction grows to match, but only up to a largest value,\nfs,max=μsN,\nf_{s,\\max} = \\mu_s N ,\n\nwhere μs\\mu_s is the coefficient of static friction for the two surfaces and NN is the normal force. Once your push exceeds that value, the box breaks free and slides. From then on the floor exerts kinetic friction, whose size is nearly constant,\nfk=μkN,\nf_k = \\mu_k N ,\n\nwith a coefficient of kinetic friction μk\\mu_k that is usually smaller than μs\\mu_s. That is why a box is harder to start than to keep moving.\n\n\n\nFriction force on a 12 kg box as a horizontal push grows\n\n\nRead the graph from left to right. Along the rising line, friction equals the push and the box stays put. At 52.9 N the box starts to slide, and friction drops to 41.2 N and stays there no matter how hard you push. The extra push beyond 41.2 N is what accelerates the box.\n\n\n\nThe formulas use the normal force NN, not the weight mgmg. On a level floor with only horizontal pushes, the two are equal. But a rope that pulls upward, a push that presses downward, or a tilted surface all change the normal force, and friction changes with it. Always find NN from the forces perpendicular to the surface before you compute friction.\n\n\n\n\nOn a ramp, tilt the axes so that one runs along the slope and the other is perpendicular to it. The normal force and friction then lie along the axes, and only the weight needs splitting. For a ramp at angle θ\\theta, the weight has a component mgsinθmg\\sin\\theta down the slope and mgcosθmg\\cos\\theta into the surface. Because the block does not sink into the ramp or lift off it, the forces perpendicular to the slope balance, so N=mgcosθN = mg\\cos\\theta.\n\n\n\nFree-body diagram of a 4.0 kg block on a 30 degree ramp\n\n\n\n\n\nAn object moving in a circle at constant speed is accelerating, because the direction of its velocity keeps changing. The acceleration points toward the centre of the circle and has size ac=v2/ra_c = v^2/r for a circle of radius rr. By the second law, something must supply a net inward force of mv2/rm v^2/r. That force is not a new kind of force; it is whichever real force points inward. For a ball on a string it is the tension, for a satellite it is gravity, and for a car on a flat curve it is static friction from the road on the tyres.\n\n\n\nThe 20 kg crate in the first diagram is pulled by a rope with tension 80 N at 30° above the horizontal. The coefficient of kinetic friction between crate and floor is 0.30. Find the crate’s acceleration.\nForces. Weight mg=20×9.8=196mg = 20 \\times 9.8 = 196 N down; normal force NN up; kinetic friction fkf_k opposite the motion; tension 80 N at 30°.\nComponents of the tension. Horizontal: 80cos30∘=69.380\\cos 30^\\circ = 69.3 N. Vertical: 80sin30∘=40.080\\sin 30^\\circ = 40.0 N.\nVertical axis. The crate does not leave the floor, so ay=0a_y = 0: N+40.0−196=0N + 40.0 - 196 = 0, which gives N=156N = 156 N.\nFriction. fk=μkN=0.30×156=46.8f_k = \\mu_k N = 0.30 \\times 156 = 46.8 N.\nHorizontal axis. 69.3−46.8=20ax69.3 - 46.8 = 20 \\, a_x, so ax=22.5/20=1.12a_x = 22.5/20 = 1.12 m/s².\nCheck. If the rope were horizontal, the normal force would be the full 196 N, friction would be 58.8 N, and the 80 N pull would give (80−58.8)/20=1.06(80 - 58.8)/20 = 1.06 m/s². Tilting the rope gives up some forward pull but reduces friction by more, so the tilted rope wins slightly here.\n\n\n\nA 4.0 kg block is placed at rest on a ramp tilted at 30°. The coefficients of friction are μs=0.40\\mu_s = 0.40 and μk=0.25\\mu_k = 0.25. Does it slide, and if so, with what acceleration?\nComponents of the weight. mg=39.2mg = 39.2 N. Down the slope: 39.2sin30∘=19.639.2\\sin 30^\\circ = 19.6 N. Into the surface: 39.2cos30∘=33.939.2\\cos 30^\\circ = 33.9 N, so N=33.9N = 33.9 N.\nCan static friction hold it? The most static friction can provide is 0.40×33.9=13.60.40 \\times 33.9 = 13.6 N up the slope. The block needs 19.6 N of support along the slope to stay at rest, which is more than 13.6 N, so it slides.\nSliding. Kinetic friction is 0.25×33.9=8.480.25 \\times 33.9 = 8.48 N up the slope. Taking down the slope as positive, 19.6−8.48=4.0a19.6 - 8.48 = 4.0\\,a, so a=2.78a = 2.78 m/s² down the slope.\nA shortcut worth knowing. The mass cancels throughout. A block at rest on a ramp starts to slide when tanθ&gt;μs\\tan\\theta &gt; \\mu_s, and once sliding its acceleration is g(sinθ−μkcosθ)g(\\sin\\theta - \\mu_k\\cos\\theta). Here tan30∘=0.577\\tan 30^\\circ = 0.577, which exceeds 0.40, and 9.8(0.500−0.25×0.866)=2.789.8(0.500 - 0.25 \\times 0.866) = 2.78 m/s², as before.\n\n\nA car rounds a flat curve of radius 40 m. The coefficient of static friction between tyres and dry road is 0.60. What is the largest speed at which the car can take the curve without skidding?\nThe free-body diagram has the weight down, the normal force up, and static friction pointing toward the centre of the curve. Vertically the forces balance, so N=mgN = mg. The inward force must be mv2/rmv^2/r, and static friction can supply at most μsN=μsmg\\mu_s N = \\mu_s m g. Setting them equal at the largest speed gives mv2/r=μsmgm v^2/r = \\mu_s m g, so\nvmax=μsgr=0.60×9.8×40=15.3 m/s,\nv_{\\max} = \\sqrt{\\mu_s g r} = \\sqrt{0.60 \\times 9.8 \\times 40} = 15.3 \\text{ m/s},\n\nabout 55 km/h. What carried over from the ramp example is the procedure: list the forces, choose axes along the acceleration, balance the forces on the axis with no acceleration, and compare what static friction would have to supply with the most it can supply. What changed is the direction of the acceleration, which now points toward the centre of a circle. As on the ramp, the mass cancels, so a heavy truck and a light car on the same tyres have the same limit.\n\n\n\n\nThe commonest misreading in this unit is that a moving object must have a force pushing it along in the direction of motion. Students draw a forward arrow on a ball in flight, or on a puck gliding across ice, and label it the force of the throw. Once the ball leaves the hand, the hand no longer touches it and exerts no force on it. The ball keeps moving forward because of the first law, not because of a remembered push. On a free-body diagram, every arrow needs an agent touching the object now, or gravity.\nA second misreading is that the normal force always equals the weight. It does on a level floor with nothing else pushing up or down, and nowhere else. On a ramp it is mgcosθmg\\cos\\theta. With a rope pulling up at an angle it is less than mgmg. With someone pressing down on a box it is more. Find it from the perpendicular forces every time.\n\n\n\n\nAn 8.0 kg box is pushed across a level floor by a horizontal force of 40 N. The coefficient of kinetic friction is 0.20. Draw its free-body diagram and find its acceleration.\nFor the 12 kg box in the friction graph, what horizontal push is needed to start it moving? If the push is then held at that value, what is the box’s acceleration once it slides?\nWhat is the steepest ramp angle at which the 4.0 kg block of the second worked example can rest without sliding?\nA horse pulls a cart forward. Name the third-law partner of the force the horse exerts on the cart, and say which object that partner acts on.\n\nTo check your work: the box accelerates at about 3.04 m/s²; the 12 kg box starts at 52.9 N and then accelerates at about 0.98 m/s²; the steepest angle has tanθ=0.40\\tan\\theta = 0.40, about 21.8°; and the partner is the cart pulling backward on the horse.\n\n\n\nThis course has no required textbook: these notes are the reading. The constant-acceleration equations used in the worked examples are in the Unit 1 notes, and the free-fall section there is worth rereading now that you know why every object falls with the same acceleration. Redraw each free-body diagram on this page from memory before you check it against the figure.\n\n\n\nUnit 3 looks at the same forces from a different angle. Instead of asking what acceleration a force produces at each instant, it asks how much a force changes an object’s speed over a distance, which leads to work and energy, and how much it changes an object’s motion over a short time, which leads to impulse and momentum. Problems like the ramp, which took a free-body diagram and two steps here, often take one line there. The course home lists every unit and lab.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "2 — Forces and Newton's Laws"
+    ]
+  },
+  {
+    "objectID": "notes/unit-02.html#where-this-unit-starts",
+    "href": "notes/unit-02.html#where-this-unit-starts",
+    "title": "Unit 2: Forces and Newton’s Laws",
+    "section": "",
+    "text": "Unit 1 described motion without asking what causes it. This unit asks. Why does a crate dragged across a floor speed up only if you pull hard enough? Why does a block on a steep ramp slide while the same block on a gentle ramp stays put? Why can a car take a curve at one speed but skid out at a higher one? Newton’s three laws answer all of these with one idea: the acceleration of an object is set by the net force on it, divided by its mass.\n\n\nThe laws themselves fit on an index card. Almost every mistake students make in using them comes from bookkeeping: a force left out, a force counted twice, a force put on the wrong object, or a component taken with the wrong sign. The free-body diagram is the tool that prevents those mistakes. Much of this unit is about drawing one well and turning it, step by step, into equations you can solve. Time spent on clean diagrams now saves far more time in every later unit, because energy and momentum problems also start from knowing which forces act.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "2 — Forces and Newton's Laws"
+    ]
+  },
+  {
+    "objectID": "notes/unit-02.html#what-you-will-be-able-to-do",
+    "href": "notes/unit-02.html#what-you-will-be-able-to-do",
+    "title": "Unit 2: Forces and Newton’s Laws",
+    "section": "",
+    "text": "By the end of this unit you should be able to:\n\nstate Newton’s three laws and say which object each force in a situation acts on;\nidentify the weight, normal, tension and friction forces on an object and give each a direction;\ndraw a clean free-body diagram for one object, and for each object of a connected system;\nwrite Newton’s second law along chosen axes, including axes tilted along an incline, and solve for an acceleration or an unknown force;\ndecide whether static friction can hold an object at rest, and use kinetic friction once it slides;\nexplain circular motion at constant speed as motion with an inward net force, and find the largest speed friction allows on a flat curve.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "2 — Forces and Newton's Laws"
+    ]
+  },
+  {
+    "objectID": "notes/unit-02.html#words-we-will-use-carefully",
+    "href": "notes/unit-02.html#words-we-will-use-carefully",
+    "title": "Unit 2: Forces and Newton’s Laws",
+    "section": "",
+    "text": "A force is a push or a pull exerted on one object by another. Every force has an agent, the object doing the pushing or pulling, and a receiver. If you cannot name the agent, the force is probably not there.\nThe net force F→net=∑F→\\vec F_{\\text{net}} = \\sum \\vec F is the vector sum of all the forces on one object.\nMass mm, in kilograms, measures inertia, an object’s resistance to changes in its velocity. Weight is the gravitational force on an object, mgmg downward, in newtons. A 20 kg crate has a weight of about 196 N on Earth.\nThe normal force is the push a surface exerts on an object pressed against it, perpendicular to the surface. It is not always equal to the weight.\nTension is the pull exerted by a rope, string or cable, along its own length and away from the object it is attached to.\nFriction is the force a surface exerts parallel to itself. Static friction opposes the tendency to slide and can take any size up to a largest value; kinetic friction opposes actual sliding and has a nearly fixed size.\nA free-body diagram shows one object, drawn as a box or a dot, with an arrow for every force on it and nothing else: no velocity arrows and no forces the object exerts on others.\n\nOne newton is the force that gives a 1 kg mass an acceleration of 1 m/s², so 1 N = 1 kg·m/s².",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "2 — Forces and Newton's Laws"
+    ]
+  },
+  {
+    "objectID": "notes/unit-02.html#newtons-three-laws",
+    "href": "notes/unit-02.html#newtons-three-laws",
+    "title": "Unit 2: Forces and Newton’s Laws",
+    "section": "",
+    "text": "An object with zero net force on it keeps its velocity. If it is at rest it stays at rest, and if it is moving it keeps moving in a straight line at constant speed. Motion does not need a force to keep it going; a change in motion does. A puck on smooth ice glides a long way, and it slows only because of the small friction and air drag that remain. This law also tells us that when an object moves at constant velocity, the forces on it must balance, which is often the quickest way to find an unknown force.\n\n\n\nThe acceleration of an object is proportional to the net force on it and inversely proportional to its mass:\nF→net=∑F→=ma→.\n\\vec F_{\\text{net}} = \\sum \\vec F = m \\vec a .\n\nThis is a vector equation, so in practice we use it one component at a time:\n∑Fx=max,∑Fy=may.\n\\sum F_x = m a_x, \\qquad \\sum F_y = m a_y .\n\nThree habits make it work. First, the sum runs over the forces on one object only. Second, the acceleration points along the net force, which need not be the direction of motion: a car that is braking moves forward while its acceleration points backward. Third, when you know the acceleration along some axis is zero, as it is perpendicular to the floor for a crate that stays on the floor, the forces along that axis must balance, and that is usually how the normal force is found.\n\n\n\nForces come in pairs. If object A pushes on object B, then B pushes on A with a force of the same size in the opposite direction. The two forces of a pair always act on different objects, so they never appear on the same free-body diagram and never cancel each other. When you lean on a wall, the wall pushes back on you; when a horse pulls a cart, the cart pulls back on the horse. The horse moves forward because the ground pushes forward on its hooves harder than the cart pulls back, a fact about the forces on the horse alone.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "2 — Forces and Newton's Laws"
+    ]
+  },
+  {
+    "objectID": "notes/unit-02.html#drawing-a-free-body-diagram",
+    "href": "notes/unit-02.html#drawing-a-free-body-diagram",
+    "title": "Unit 2: Forces and Newton’s Laws",
+    "section": "",
+    "text": "Choose one object and draw it as a simple box or dot, away from everything else.\nGo around the object and list everything that touches it. Each contact can exert a normal force, a friction force, or, for a rope, a tension.\nAdd the non-contact forces. In this course that is the weight, mgmg straight down.\nDraw each force as an arrow starting on the object, pointing the way the force acts, and label it.\nChoose axes. Put one axis along the direction the object accelerates, or along the surface it moves on, so that the acceleration has only one component.\nSplit any force that is not along an axis into components, and then write ∑F=ma\\sum F = ma along each axis.\n\nThe diagram below follows these steps for a 20 kg crate dragged across a level floor by a rope that pulls at 30° above the horizontal.\n\n\n\nFree-body diagram of a crate dragged by a rope at 30 degrees above the horizontal\n\n\nNotice that the normal force, 156 N, is smaller than the weight. The rope lifts a little on the crate, so the floor does not have to push as hard. That one detail changes the friction force too.\n\n\n\nAn ideal rope, light and unstretchable, pulls along its length with the same tension at both ends. If you lift a 2.0 kg bucket with a rope and the bucket speeds up upward at 1.5 m/s², the bucket’s free-body diagram has the tension TT up and the weight mgmg down. Taking up as positive, T−mg=maT - mg = ma, so T=m(g+a)=2.0×11.3=22.6T = m(g + a) = 2.0 \\times 11.3 = 22.6 N. The tension is larger than the bucket’s 19.6 N weight because the rope must both hold the bucket up and speed it up. If the bucket moved up at constant speed instead, the tension would equal the weight exactly.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "2 — Forces and Newton's Laws"
+    ]
+  },
+  {
+    "objectID": "notes/unit-02.html#friction",
+    "href": "notes/unit-02.html#friction",
+    "title": "Unit 2: Forces and Newton’s Laws",
+    "section": "",
+    "text": "Push gently on a heavy box on the floor and it does not move. The floor’s static friction pushes back with exactly the force needed to keep the box at rest. Push harder and static friction grows to match, but only up to a largest value,\nfs,max=μsN,\nf_{s,\\max} = \\mu_s N ,\n\nwhere μs\\mu_s is the coefficient of static friction for the two surfaces and NN is the normal force. Once your push exceeds that value, the box breaks free and slides. From then on the floor exerts kinetic friction, whose size is nearly constant,\nfk=μkN,\nf_k = \\mu_k N ,\n\nwith a coefficient of kinetic friction μk\\mu_k that is usually smaller than μs\\mu_s. That is why a box is harder to start than to keep moving.\n\n\n\nFriction force on a 12 kg box as a horizontal push grows\n\n\nRead the graph from left to right. Along the rising line, friction equals the push and the box stays put. At 52.9 N the box starts to slide, and friction drops to 41.2 N and stays there no matter how hard you push. The extra push beyond 41.2 N is what accelerates the box.\n\n\n\nThe formulas use the normal force NN, not the weight mgmg. On a level floor with only horizontal pushes, the two are equal. But a rope that pulls upward, a push that presses downward, or a tilted surface all change the normal force, and friction changes with it. Always find NN from the forces perpendicular to the surface before you compute friction.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "2 — Forces and Newton's Laws"
+    ]
+  },
+  {
+    "objectID": "notes/unit-02.html#inclined-planes",
+    "href": "notes/unit-02.html#inclined-planes",
+    "title": "Unit 2: Forces and Newton’s Laws",
+    "section": "",
+    "text": "On a ramp, tilt the axes so that one runs along the slope and the other is perpendicular to it. The normal force and friction then lie along the axes, and only the weight needs splitting. For a ramp at angle θ\\theta, the weight has a component mgsinθmg\\sin\\theta down the slope and mgcosθmg\\cos\\theta into the surface. Because the block does not sink into the ramp or lift off it, the forces perpendicular to the slope balance, so N=mgcosθN = mg\\cos\\theta.\n\n\n\nFree-body diagram of a 4.0 kg block on a 30 degree ramp",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "2 — Forces and Newton's Laws"
+    ]
+  },
+  {
+    "objectID": "notes/unit-02.html#circular-motion",
+    "href": "notes/unit-02.html#circular-motion",
+    "title": "Unit 2: Forces and Newton’s Laws",
+    "section": "",
+    "text": "An object moving in a circle at constant speed is accelerating, because the direction of its velocity keeps changing. The acceleration points toward the centre of the circle and has size ac=v2/ra_c = v^2/r for a circle of radius rr. By the second law, something must supply a net inward force of mv2/rm v^2/r. That force is not a new kind of force; it is whichever real force points inward. For a ball on a string it is the tension, for a satellite it is gravity, and for a car on a flat curve it is static friction from the road on the tyres.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "2 — Forces and Newton's Laws"
+    ]
+  },
+  {
+    "objectID": "notes/unit-02.html#worked-example-1-dragging-a-crate-with-a-rope",
+    "href": "notes/unit-02.html#worked-example-1-dragging-a-crate-with-a-rope",
+    "title": "Unit 2: Forces and Newton’s Laws",
+    "section": "",
+    "text": "The 20 kg crate in the first diagram is pulled by a rope with tension 80 N at 30° above the horizontal. The coefficient of kinetic friction between crate and floor is 0.30. Find the crate’s acceleration.\nForces. Weight mg=20×9.8=196mg = 20 \\times 9.8 = 196 N down; normal force NN up; kinetic friction fkf_k opposite the motion; tension 80 N at 30°.\nComponents of the tension. Horizontal: 80cos30∘=69.380\\cos 30^\\circ = 69.3 N. Vertical: 80sin30∘=40.080\\sin 30^\\circ = 40.0 N.\nVertical axis. The crate does not leave the floor, so ay=0a_y = 0: N+40.0−196=0N + 40.0 - 196 = 0, which gives N=156N = 156 N.\nFriction. fk=μkN=0.30×156=46.8f_k = \\mu_k N = 0.30 \\times 156 = 46.8 N.\nHorizontal axis. 69.3−46.8=20ax69.3 - 46.8 = 20 \\, a_x, so ax=22.5/20=1.12a_x = 22.5/20 = 1.12 m/s².\nCheck. If the rope were horizontal, the normal force would be the full 196 N, friction would be 58.8 N, and the 80 N pull would give (80−58.8)/20=1.06(80 - 58.8)/20 = 1.06 m/s². Tilting the rope gives up some forward pull but reduces friction by more, so the tilted rope wins slightly here.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "2 — Forces and Newton's Laws"
+    ]
+  },
+  {
+    "objectID": "notes/unit-02.html#worked-example-2-will-the-block-slide-down-the-ramp",
+    "href": "notes/unit-02.html#worked-example-2-will-the-block-slide-down-the-ramp",
+    "title": "Unit 2: Forces and Newton’s Laws",
+    "section": "",
+    "text": "A 4.0 kg block is placed at rest on a ramp tilted at 30°. The coefficients of friction are μs=0.40\\mu_s = 0.40 and μk=0.25\\mu_k = 0.25. Does it slide, and if so, with what acceleration?\nComponents of the weight. mg=39.2mg = 39.2 N. Down the slope: 39.2sin30∘=19.639.2\\sin 30^\\circ = 19.6 N. Into the surface: 39.2cos30∘=33.939.2\\cos 30^\\circ = 33.9 N, so N=33.9N = 33.9 N.\nCan static friction hold it? The most static friction can provide is 0.40×33.9=13.60.40 \\times 33.9 = 13.6 N up the slope. The block needs 19.6 N of support along the slope to stay at rest, which is more than 13.6 N, so it slides.\nSliding. Kinetic friction is 0.25×33.9=8.480.25 \\times 33.9 = 8.48 N up the slope. Taking down the slope as positive, 19.6−8.48=4.0a19.6 - 8.48 = 4.0\\,a, so a=2.78a = 2.78 m/s² down the slope.\nA shortcut worth knowing. The mass cancels throughout. A block at rest on a ramp starts to slide when tanθ&gt;μs\\tan\\theta &gt; \\mu_s, and once sliding its acceleration is g(sinθ−μkcosθ)g(\\sin\\theta - \\mu_k\\cos\\theta). Here tan30∘=0.577\\tan 30^\\circ = 0.577, which exceeds 0.40, and 9.8(0.500−0.25×0.866)=2.789.8(0.500 - 0.25 \\times 0.866) = 2.78 m/s², as before.\n\n\nA car rounds a flat curve of radius 40 m. The coefficient of static friction between tyres and dry road is 0.60. What is the largest speed at which the car can take the curve without skidding?\nThe free-body diagram has the weight down, the normal force up, and static friction pointing toward the centre of the curve. Vertically the forces balance, so N=mgN = mg. The inward force must be mv2/rmv^2/r, and static friction can supply at most μsN=μsmg\\mu_s N = \\mu_s m g. Setting them equal at the largest speed gives mv2/r=μsmgm v^2/r = \\mu_s m g, so\nvmax=μsgr=0.60×9.8×40=15.3 m/s,\nv_{\\max} = \\sqrt{\\mu_s g r} = \\sqrt{0.60 \\times 9.8 \\times 40} = 15.3 \\text{ m/s},\n\nabout 55 km/h. What carried over from the ramp example is the procedure: list the forces, choose axes along the acceleration, balance the forces on the axis with no acceleration, and compare what static friction would have to supply with the most it can supply. What changed is the direction of the acceleration, which now points toward the centre of a circle. As on the ramp, the mass cancels, so a heavy truck and a light car on the same tyres have the same limit.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "2 — Forces and Newton's Laws"
+    ]
+  },
+  {
+    "objectID": "notes/unit-02.html#the-misreading-to-avoid",
+    "href": "notes/unit-02.html#the-misreading-to-avoid",
+    "title": "Unit 2: Forces and Newton’s Laws",
+    "section": "",
+    "text": "The commonest misreading in this unit is that a moving object must have a force pushing it along in the direction of motion. Students draw a forward arrow on a ball in flight, or on a puck gliding across ice, and label it the force of the throw. Once the ball leaves the hand, the hand no longer touches it and exerts no force on it. The ball keeps moving forward because of the first law, not because of a remembered push. On a free-body diagram, every arrow needs an agent touching the object now, or gravity.\nA second misreading is that the normal force always equals the weight. It does on a level floor with nothing else pushing up or down, and nowhere else. On a ramp it is mgcosθmg\\cos\\theta. With a rope pulling up at an angle it is less than mgmg. With someone pressing down on a box it is more. Find it from the perpendicular forces every time.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "2 — Forces and Newton's Laws"
+    ]
+  },
+  {
+    "objectID": "notes/unit-02.html#try-it-yourself",
+    "href": "notes/unit-02.html#try-it-yourself",
+    "title": "Unit 2: Forces and Newton’s Laws",
+    "section": "",
+    "text": "An 8.0 kg box is pushed across a level floor by a horizontal force of 40 N. The coefficient of kinetic friction is 0.20. Draw its free-body diagram and find its acceleration.\nFor the 12 kg box in the friction graph, what horizontal push is needed to start it moving? If the push is then held at that value, what is the box’s acceleration once it slides?\nWhat is the steepest ramp angle at which the 4.0 kg block of the second worked example can rest without sliding?\nA horse pulls a cart forward. Name the third-law partner of the force the horse exerts on the cart, and say which object that partner acts on.\n\nTo check your work: the box accelerates at about 3.04 m/s²; the 12 kg box starts at 52.9 N and then accelerates at about 0.98 m/s²; the steepest angle has tanθ=0.40\\tan\\theta = 0.40, about 21.8°; and the partner is the cart pulling backward on the horse.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "2 — Forces and Newton's Laws"
+    ]
+  },
+  {
+    "objectID": "notes/unit-02.html#where-to-read-more",
+    "href": "notes/unit-02.html#where-to-read-more",
+    "title": "Unit 2: Forces and Newton’s Laws",
+    "section": "",
+    "text": "This course has no required textbook: these notes are the reading. The constant-acceleration equations used in the worked examples are in the Unit 1 notes, and the free-fall section there is worth rereading now that you know why every object falls with the same acceleration. Redraw each free-body diagram on this page from memory before you check it against the figure.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "2 — Forces and Newton's Laws"
+    ]
+  },
+  {
+    "objectID": "notes/unit-02.html#where-this-goes-next",
+    "href": "notes/unit-02.html#where-this-goes-next",
+    "title": "Unit 2: Forces and Newton’s Laws",
+    "section": "",
+    "text": "Unit 3 looks at the same forces from a different angle. Instead of asking what acceleration a force produces at each instant, it asks how much a force changes an object’s speed over a distance, which leads to work and energy, and how much it changes an object’s motion over a short time, which leads to impulse and momentum. Problems like the ramp, which took a free-body diagram and two steps here, often take one line there. The course home lists every unit and lab.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "2 — Forces and Newton's Laws"
+    ]
+  },
+  {
+    "objectID": "notes/unit-04.html",
+    "href": "notes/unit-04.html",
+    "title": "Unit 4: Oscillations and Review",
+    "section": "",
+    "text": "Note\n\n\n\nThese notes belong to a synthetic demonstration course. An AI model wrote them, and every number and example in them is made up for teaching. No text is copied from a published book or website.\n\n\n\n\nA cart tied to a spring, pulled aside and let go, slides back and forth past its resting point again and again. A child on a swing, a guitar string, a car on its suspension after a bump, and the quartz crystal in a watch all do something similar. Each has a resting position, called equilibrium, and a force that pushes it back toward equilibrium whenever it is displaced. The result is an oscillation, a motion that repeats itself with a steady period. This unit studies the simplest and most important kind, simple harmonic motion, and then uses it to review the whole course, because an oscillating spring needs every tool we have built: graphs of motion, forces, and energy.\n\n\nOscillations look new, but almost nothing in them is. The restoring force is Hooke’s law from Unit 3. The acceleration it causes is Newton’s second law from Unit 2. The position, velocity and acceleration graphs are read exactly as in Unit 1. And the energy passes between kinetic and spring potential forms just as it did when a spring launched a block. Working through oscillations is therefore a way to practise the whole course on one system, which is how we will use the second half of this unit.\n\n\n\n\nBy the end of this unit you should be able to:\n\ndescribe simple harmonic motion with its amplitude, period and frequency, and read them from a position-time graph;\nexplain why a Hooke’s-law restoring force produces simple harmonic motion, and compute the period of a mass on a spring;\ncompute the period of a simple pendulum for small swings, and say what it does and does not depend on;\nfollow the exchange between kinetic and potential energy during an oscillation, and use energy to find a maximum speed;\nchoose among kinematics, forces, energy and momentum to solve a problem that combines several of them.\n\n\n\n\n\nEquilibrium is the position where the net force on the object is zero; we measure displacement xx from it.\nA restoring force always points back toward equilibrium. For an ideal spring it obeys Hooke’s law, F=−kxF = -kx, where the minus sign records that the force is opposite to the displacement.\nSimple harmonic motion is the oscillation produced by a restoring force proportional to displacement.\nThe amplitude AA is the largest displacement from equilibrium.\nThe period TT is the time for one complete cycle, in seconds. The frequency f=1/Tf = 1/T is the number of cycles per second, in hertz (Hz).\nThe angular frequency ω=2πf=2π/T\\omega = 2\\pi f = 2\\pi / T, in radians per second, is a convenient way to write the motion.\n\n\n\n\n\n\nPull a cart on a spring to a displacement xx and let go. The only horizontal force on it, ignoring friction, is the spring force −kx-kx, so by the second law its acceleration is\na=−kmx.\na = -\\frac{k}{m}\\,x .\n\nThe acceleration is always toward equilibrium and grows with the distance from it. Far out, the cart is pulled back hard and slows quickly; near the middle, the pull is weak, but the cart is moving at its fastest and overshoots. On the far side the spring pushes instead of pulls, and the cycle repeats. The motion that satisfies this equation is a cosine wave in time,\nx(t)=Acos(ωt),ω=km,\nx(t) = A\\cos(\\omega t), \\qquad \\omega = \\sqrt{\\frac{k}{m}} ,\n\nfor a cart released from rest at x=Ax = A. The period is therefore\nT=2πmk.\nT = 2\\pi\\sqrt{\\frac{m}{k}} .\n\n\n\n\nPosition against time for a 0.40 kg mass on a 25 N/m spring\n\n\n\n\n\nThe period formula holds two surprises. First, the amplitude does not appear. Pull the cart twice as far and it travels twice as far each cycle, but it also moves faster, and the two effects cancel exactly: the period stays the same. That is why oscillators make good clocks. Second, the mass does appear, unlike in free fall. A heavier cart on the same spring oscillates more slowly, because the spring’s force on it is the same at each displacement but must accelerate more mass. A stiffer spring, with larger kk, oscillates faster.\n\n\n\nThe ideas of Unit 1 apply directly. The velocity is the slope of the position-time graph, so it is zero at the peaks and valleys, where the cart turns around, and largest as the curve crosses zero, where the cart passes through equilibrium. The acceleration is largest in size at the peaks and valleys, where the spring is stretched or compressed most, and zero at equilibrium. The largest speed is vmax=Aωv_{\\max} = A\\omega and the largest acceleration is amax=Aω2a_{\\max} = A\\omega^2.\n\n\n\n\n\n\nWith no friction, the cart and spring form a system whose mechanical energy stays constant. At the turning points the cart is momentarily at rest and all the energy is stored in the spring, 12kA2\\tfrac12 k A^2. At equilibrium the spring is at its natural length and all the energy is kinetic, 12mvmax2\\tfrac12 m v_{\\max}^2. In between, the two share the total:\n12mv2+12kx2=12kA2.\n\\tfrac12 m v^2 + \\tfrac12 k x^2 = \\tfrac12 k A^2 .\n\n\n\n\nKinetic, spring potential and total energy over one period\n\n\nTwo features of the graph are worth noticing. The energy curves complete two cycles for every one cycle of the motion, because the cart passes through equilibrium twice and reaches a turning point twice in each period. And the two curves always add to the flat total, which is conservation of energy shown at every instant rather than only at the start and the end.\n\n\n\nThe energy equation answers questions the cosine formula makes awkward. Suppose you want the cart’s speed when it is halfway out, at x=A/2x = A/2, and you do not care when it gets there. The spring then holds 12k(A/2)2\\tfrac12 k (A/2)^2, which is one quarter of the total, so the other three quarters is kinetic. The speed is therefore 3/4≈0.87\\sqrt{3/4} \\approx 0.87 of the largest speed. Halfway out, the cart is still moving at almost nine tenths of its top speed. It spends most of its time near the ends of its swing, where it moves slowly, and passes quickly through the middle.\nThis is the same reasoning you used in Unit 3 for a block launched by a spring, applied at every point of the motion instead of only at the start and the end. It is also a good check on any number you compute from the cosine formula: whatever position and speed you find, the kinetic and spring energies they imply must add to the total.\n\n\n\nA real cart on a real track loses a little energy in every cycle to friction and air drag. Its amplitude shrinks slowly, and the total-energy line slopes gently downward instead of staying flat. This is called damping. For light damping, the period barely changes; only the size of the swings does. You will see this directly in the second companion lab, where the total energy you compute from the data falls by a small amount over a few cycles.\n\n\n\n\nA small heavy bob on a light string of length LL, pulled aside and released, swings back and forth. The force that brings it back is the part of its weight along its path, mgsinθmg\\sin\\theta, pointing toward the lowest point.\n\n\n\nA simple pendulum on a 1.50 m string and the forces on its bob\n\n\nFor small swings, up to about 15°, sinθ\\sin\\theta is very nearly proportional to the displacement along the arc, so the restoring force behaves like a spring force and the motion is simple harmonic, with period\nT=2πLg.\nT = 2\\pi\\sqrt{\\frac{L}{g}} .\n\nThe mass of the bob has dropped out. A heavier bob feels a larger restoring force, but it also needs a larger force for the same acceleration, exactly the cancellation that makes all objects fall together in Unit 1. Only the length and the strength of gravity set the period.\n\n\nThe pendulum formula rests on an approximation, and it is worth knowing where it breaks. For a swing of 10° the true period is longer than the formula’s by less than one percent, which is smaller than most timing errors in a classroom. At 30° the difference is close to two percent, and at 60° it is about seven percent. For large swings the restoring force grows more slowly than the displacement, so the bob is pulled back less hard than a spring would pull it, and each cycle takes a little longer. A mass on an ideal spring has no such limit, because Hooke’s law holds at every displacement the spring can safely reach.\nThe practical lesson is the one that runs through the whole course: every formula comes with conditions. The constant-acceleration equations need constant acceleration, the friction rules need surfaces that behave simply, energy conservation without a thermal term needs no sliding friction, and the pendulum formula needs small swings. Before using a formula, say aloud the condition it needs and check that your problem meets it.\n\n\n\n\nA 0.40 kg cart on a spring of constant 25 N/m is pulled 0.08 m from equilibrium and released. Find its period, its total energy, its largest speed, and its largest acceleration.\nAngular frequency and period. ω=k/m=25/0.40=62.5=7.91\\omega = \\sqrt{k/m} = \\sqrt{25/0.40} = \\sqrt{62.5} = 7.91 rad/s, so T=2π/ω=0.795T = 2\\pi/\\omega = 0.795 s. The frequency is 1/0.795=1.261/0.795 = 1.26 Hz.\nTotal energy. At release all the energy is in the spring: 12kA2=12(25)(0.08)2=0.080\\tfrac12 k A^2 = \\tfrac12 (25)(0.08)^2 = 0.080 J.\nLargest speed. At equilibrium all of it is kinetic: 12(0.40)vmax2=0.080\\tfrac12 (0.40) v_{\\max}^2 = 0.080, so vmax=0.40=0.632v_{\\max} = \\sqrt{0.40} = 0.632 m/s. The formula Aω=0.08×7.91=0.632A\\omega = 0.08 \\times 7.91 = 0.632 m/s agrees.\nLargest acceleration. At the turning points, amax=kA/m=25×0.08/0.40=5.0a_{\\max} = kA/m = 25 \\times 0.08/0.40 = 5.0 m/s², or Aω2=0.08×62.5=5.0A\\omega^2 = 0.08 \\times 62.5 = 5.0 m/s².\nCheck. The two figures above show this cart: the position graph has a period of 0.795 s and an amplitude of 0.08 m, and the energy graph has a total of 0.080 J.\n\n\n\nWhat is the period of a pendulum 1.50 m long for small swings, and how long must a pendulum be to have a period of exactly 2.00 s?\nPeriod. T=2π1.50/9.8=2π×0.391=2.46T = 2\\pi\\sqrt{1.50/9.8} = 2\\pi \\times 0.391 = 2.46 s.\nLength for a 2.00 s period. Solve the formula for LL: L=gT2/(4π2)=9.8×4.00/39.5=0.993L = g T^2/(4\\pi^2) = 9.8 \\times 4.00/39.5 = 0.993 m.\nCheck. The period grows with the square root of the length, so the shorter pendulum should have a shorter period, and it does. A 2.00 s pendulum ticks once per second at each end of its swing, which is why old pendulum clocks often had pendulums just under a metre long.\n\n\nThis example reviews the course in one problem. A 0.50 kg block is released from rest at the top of a frictionless ramp 0.45 m high. At the bottom it slides along a level, frictionless floor into a spring of constant 200 N/m, compresses it, and is pushed back. Find its speed at the bottom of the ramp, the largest compression of the spring, and how long the block stays in contact with the spring.\nRamp: energy. mgh=0.50×9.8×0.45=2.21mgh = 0.50 \\times 9.8 \\times 0.45 = 2.21 J becomes kinetic energy, so v=2gh=8.82=2.97v = \\sqrt{2gh} = \\sqrt{8.82} = 2.97 m/s.\nSpring: energy again. At the largest compression the block stops and all 2.21 J is in the spring: 12(200)x2=2.21\\tfrac12 (200) x^2 = 2.21, so x=0.149x = 0.149 m.\nContact time: oscillation. While touching the spring, the block is a mass on a spring moving through half a cycle, from equilibrium out to the turning point and back. Half a period is πm/k=π0.50/200=0.157\\pi\\sqrt{m/k} = \\pi\\sqrt{0.50/200} = 0.157 s, whatever the block’s speed.\nWhat carried over from the spring cart is the energy exchange between kinetic and spring forms and the period formula. What is new is joining stages: energy on the ramp, energy into the spring, and simple harmonic motion for the timing.\n\n\n\n\n\n\nEvery problem in this course can be started by asking what it wants and what it gives.\n\nA position, velocity or time for motion with constant acceleration: the equations of Unit 1, with a sketch of the velocity-time graph.\nAn acceleration or a force at one moment: a free-body diagram and Newton’s second law from Unit 2.\nA speed related to a height, a stretch or a distance, with no time involved: energy from Unit 3, with a thermal term if anything slides with friction.\nA collision, or a force over a short time: momentum and impulse from Unit 3.\nAnything that repeats: simple harmonic motion from this unit, built on Hooke’s law and energy.\n\n\n\n\nFor review, take one worked example from each unit and solve it a second way. Find the sled’s speed with forces and kinematics instead of energy; find the ramp block’s acceleration in Unit 2 with energy over a measured distance. When two methods agree, you understand both. When they disagree, the disagreement shows you exactly where a sign, a component or a missing force went wrong.\n\n\n\n\nThe commonest misreading in this unit is that a bigger swing takes longer. It seems natural, since a bigger swing covers more distance. But the object also moves faster on a bigger swing, and for simple harmonic motion the two effects cancel: the period does not depend on the amplitude. A related misreading carries the pendulum rule over to springs, or the other way round. A heavier bob does not change a pendulum’s period, but a heavier cart on the same spring does oscillate more slowly. The difference is that gravity’s restoring pull on the bob grows with its mass, while a spring’s pull does not.\n\n\n\n\nFind the period of a 0.50 kg mass on a spring of constant 18 N/m.\nWhat would the period of a 1.0 m pendulum be on the Moon, where gg is about 1.6 m/s²?\nThe amplitude of a mass-spring oscillator is doubled. What happens to its total energy, its largest speed, and its period?\nA 0.20 kg mass oscillates on a spring with amplitude 0.05 m and largest speed 0.50 m/s. Find the angular frequency and the spring constant.\n\nTo check your work: the period is about 1.05 s; the Moon pendulum’s period is about 5.0 s; the energy becomes four times as large, the largest speed doubles and the period is unchanged; and ω=10\\omega = 10 rad/s, so k=mω2=20k = m\\omega^2 = 20 N/m.\n\n\n\nThis course has no required textbook: these notes are the reading. For review, the earlier units are the place to go back to: the Unit 1 notes for graphs of motion, the Unit 2 notes for free-body diagrams, and the Unit 3 notes for energy and momentum. The companion lab for Unit 3 uses an oscillating cart, and it is a good review exercise for this unit too.\n\n\n\nThis is the last unit of the course. Lab 2: Spring Stretch and Energy Conservation lets you see the energy exchange of this unit in data, including the slow loss that damping causes. For review, work back through the worked examples of each unit in turn, starting from the course home, which lists every unit and lab.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "4 — Oscillations and Review"
+    ]
+  },
+  {
+    "objectID": "notes/unit-04.html#where-this-unit-starts",
+    "href": "notes/unit-04.html#where-this-unit-starts",
+    "title": "Unit 4: Oscillations and Review",
+    "section": "",
+    "text": "A cart tied to a spring, pulled aside and let go, slides back and forth past its resting point again and again. A child on a swing, a guitar string, a car on its suspension after a bump, and the quartz crystal in a watch all do something similar. Each has a resting position, called equilibrium, and a force that pushes it back toward equilibrium whenever it is displaced. The result is an oscillation, a motion that repeats itself with a steady period. This unit studies the simplest and most important kind, simple harmonic motion, and then uses it to review the whole course, because an oscillating spring needs every tool we have built: graphs of motion, forces, and energy.\n\n\nOscillations look new, but almost nothing in them is. The restoring force is Hooke’s law from Unit 3. The acceleration it causes is Newton’s second law from Unit 2. The position, velocity and acceleration graphs are read exactly as in Unit 1. And the energy passes between kinetic and spring potential forms just as it did when a spring launched a block. Working through oscillations is therefore a way to practise the whole course on one system, which is how we will use the second half of this unit.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "4 — Oscillations and Review"
+    ]
+  },
+  {
+    "objectID": "notes/unit-04.html#what-you-will-be-able-to-do",
+    "href": "notes/unit-04.html#what-you-will-be-able-to-do",
+    "title": "Unit 4: Oscillations and Review",
+    "section": "",
+    "text": "By the end of this unit you should be able to:\n\ndescribe simple harmonic motion with its amplitude, period and frequency, and read them from a position-time graph;\nexplain why a Hooke’s-law restoring force produces simple harmonic motion, and compute the period of a mass on a spring;\ncompute the period of a simple pendulum for small swings, and say what it does and does not depend on;\nfollow the exchange between kinetic and potential energy during an oscillation, and use energy to find a maximum speed;\nchoose among kinematics, forces, energy and momentum to solve a problem that combines several of them.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "4 — Oscillations and Review"
+    ]
+  },
+  {
+    "objectID": "notes/unit-04.html#words-we-will-use-carefully",
+    "href": "notes/unit-04.html#words-we-will-use-carefully",
+    "title": "Unit 4: Oscillations and Review",
+    "section": "",
+    "text": "Equilibrium is the position where the net force on the object is zero; we measure displacement xx from it.\nA restoring force always points back toward equilibrium. For an ideal spring it obeys Hooke’s law, F=−kxF = -kx, where the minus sign records that the force is opposite to the displacement.\nSimple harmonic motion is the oscillation produced by a restoring force proportional to displacement.\nThe amplitude AA is the largest displacement from equilibrium.\nThe period TT is the time for one complete cycle, in seconds. The frequency f=1/Tf = 1/T is the number of cycles per second, in hertz (Hz).\nThe angular frequency ω=2πf=2π/T\\omega = 2\\pi f = 2\\pi / T, in radians per second, is a convenient way to write the motion.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "4 — Oscillations and Review"
+    ]
+  },
+  {
+    "objectID": "notes/unit-04.html#simple-harmonic-motion",
+    "href": "notes/unit-04.html#simple-harmonic-motion",
+    "title": "Unit 4: Oscillations and Review",
+    "section": "",
+    "text": "Pull a cart on a spring to a displacement xx and let go. The only horizontal force on it, ignoring friction, is the spring force −kx-kx, so by the second law its acceleration is\na=−kmx.\na = -\\frac{k}{m}\\,x .\n\nThe acceleration is always toward equilibrium and grows with the distance from it. Far out, the cart is pulled back hard and slows quickly; near the middle, the pull is weak, but the cart is moving at its fastest and overshoots. On the far side the spring pushes instead of pulls, and the cycle repeats. The motion that satisfies this equation is a cosine wave in time,\nx(t)=Acos(ωt),ω=km,\nx(t) = A\\cos(\\omega t), \\qquad \\omega = \\sqrt{\\frac{k}{m}} ,\n\nfor a cart released from rest at x=Ax = A. The period is therefore\nT=2πmk.\nT = 2\\pi\\sqrt{\\frac{m}{k}} .\n\n\n\n\nPosition against time for a 0.40 kg mass on a 25 N/m spring\n\n\n\n\n\nThe period formula holds two surprises. First, the amplitude does not appear. Pull the cart twice as far and it travels twice as far each cycle, but it also moves faster, and the two effects cancel exactly: the period stays the same. That is why oscillators make good clocks. Second, the mass does appear, unlike in free fall. A heavier cart on the same spring oscillates more slowly, because the spring’s force on it is the same at each displacement but must accelerate more mass. A stiffer spring, with larger kk, oscillates faster.\n\n\n\nThe ideas of Unit 1 apply directly. The velocity is the slope of the position-time graph, so it is zero at the peaks and valleys, where the cart turns around, and largest as the curve crosses zero, where the cart passes through equilibrium. The acceleration is largest in size at the peaks and valleys, where the spring is stretched or compressed most, and zero at equilibrium. The largest speed is vmax=Aωv_{\\max} = A\\omega and the largest acceleration is amax=Aω2a_{\\max} = A\\omega^2.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "4 — Oscillations and Review"
+    ]
+  },
+  {
+    "objectID": "notes/unit-04.html#energy-in-an-oscillation",
+    "href": "notes/unit-04.html#energy-in-an-oscillation",
+    "title": "Unit 4: Oscillations and Review",
+    "section": "",
+    "text": "With no friction, the cart and spring form a system whose mechanical energy stays constant. At the turning points the cart is momentarily at rest and all the energy is stored in the spring, 12kA2\\tfrac12 k A^2. At equilibrium the spring is at its natural length and all the energy is kinetic, 12mvmax2\\tfrac12 m v_{\\max}^2. In between, the two share the total:\n12mv2+12kx2=12kA2.\n\\tfrac12 m v^2 + \\tfrac12 k x^2 = \\tfrac12 k A^2 .\n\n\n\n\nKinetic, spring potential and total energy over one period\n\n\nTwo features of the graph are worth noticing. The energy curves complete two cycles for every one cycle of the motion, because the cart passes through equilibrium twice and reaches a turning point twice in each period. And the two curves always add to the flat total, which is conservation of energy shown at every instant rather than only at the start and the end.\n\n\n\nThe energy equation answers questions the cosine formula makes awkward. Suppose you want the cart’s speed when it is halfway out, at x=A/2x = A/2, and you do not care when it gets there. The spring then holds 12k(A/2)2\\tfrac12 k (A/2)^2, which is one quarter of the total, so the other three quarters is kinetic. The speed is therefore 3/4≈0.87\\sqrt{3/4} \\approx 0.87 of the largest speed. Halfway out, the cart is still moving at almost nine tenths of its top speed. It spends most of its time near the ends of its swing, where it moves slowly, and passes quickly through the middle.\nThis is the same reasoning you used in Unit 3 for a block launched by a spring, applied at every point of the motion instead of only at the start and the end. It is also a good check on any number you compute from the cosine formula: whatever position and speed you find, the kinetic and spring energies they imply must add to the total.\n\n\n\nA real cart on a real track loses a little energy in every cycle to friction and air drag. Its amplitude shrinks slowly, and the total-energy line slopes gently downward instead of staying flat. This is called damping. For light damping, the period barely changes; only the size of the swings does. You will see this directly in the second companion lab, where the total energy you compute from the data falls by a small amount over a few cycles.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "4 — Oscillations and Review"
+    ]
+  },
+  {
+    "objectID": "notes/unit-04.html#the-simple-pendulum",
+    "href": "notes/unit-04.html#the-simple-pendulum",
+    "title": "Unit 4: Oscillations and Review",
+    "section": "",
+    "text": "A small heavy bob on a light string of length LL, pulled aside and released, swings back and forth. The force that brings it back is the part of its weight along its path, mgsinθmg\\sin\\theta, pointing toward the lowest point.\n\n\n\nA simple pendulum on a 1.50 m string and the forces on its bob\n\n\nFor small swings, up to about 15°, sinθ\\sin\\theta is very nearly proportional to the displacement along the arc, so the restoring force behaves like a spring force and the motion is simple harmonic, with period\nT=2πLg.\nT = 2\\pi\\sqrt{\\frac{L}{g}} .\n\nThe mass of the bob has dropped out. A heavier bob feels a larger restoring force, but it also needs a larger force for the same acceleration, exactly the cancellation that makes all objects fall together in Unit 1. Only the length and the strength of gravity set the period.\n\n\nThe pendulum formula rests on an approximation, and it is worth knowing where it breaks. For a swing of 10° the true period is longer than the formula’s by less than one percent, which is smaller than most timing errors in a classroom. At 30° the difference is close to two percent, and at 60° it is about seven percent. For large swings the restoring force grows more slowly than the displacement, so the bob is pulled back less hard than a spring would pull it, and each cycle takes a little longer. A mass on an ideal spring has no such limit, because Hooke’s law holds at every displacement the spring can safely reach.\nThe practical lesson is the one that runs through the whole course: every formula comes with conditions. The constant-acceleration equations need constant acceleration, the friction rules need surfaces that behave simply, energy conservation without a thermal term needs no sliding friction, and the pendulum formula needs small swings. Before using a formula, say aloud the condition it needs and check that your problem meets it.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "4 — Oscillations and Review"
+    ]
+  },
+  {
+    "objectID": "notes/unit-04.html#worked-example-1-a-cart-on-a-spring",
+    "href": "notes/unit-04.html#worked-example-1-a-cart-on-a-spring",
+    "title": "Unit 4: Oscillations and Review",
+    "section": "",
+    "text": "A 0.40 kg cart on a spring of constant 25 N/m is pulled 0.08 m from equilibrium and released. Find its period, its total energy, its largest speed, and its largest acceleration.\nAngular frequency and period. ω=k/m=25/0.40=62.5=7.91\\omega = \\sqrt{k/m} = \\sqrt{25/0.40} = \\sqrt{62.5} = 7.91 rad/s, so T=2π/ω=0.795T = 2\\pi/\\omega = 0.795 s. The frequency is 1/0.795=1.261/0.795 = 1.26 Hz.\nTotal energy. At release all the energy is in the spring: 12kA2=12(25)(0.08)2=0.080\\tfrac12 k A^2 = \\tfrac12 (25)(0.08)^2 = 0.080 J.\nLargest speed. At equilibrium all of it is kinetic: 12(0.40)vmax2=0.080\\tfrac12 (0.40) v_{\\max}^2 = 0.080, so vmax=0.40=0.632v_{\\max} = \\sqrt{0.40} = 0.632 m/s. The formula Aω=0.08×7.91=0.632A\\omega = 0.08 \\times 7.91 = 0.632 m/s agrees.\nLargest acceleration. At the turning points, amax=kA/m=25×0.08/0.40=5.0a_{\\max} = kA/m = 25 \\times 0.08/0.40 = 5.0 m/s², or Aω2=0.08×62.5=5.0A\\omega^2 = 0.08 \\times 62.5 = 5.0 m/s².\nCheck. The two figures above show this cart: the position graph has a period of 0.795 s and an amplitude of 0.08 m, and the energy graph has a total of 0.080 J.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "4 — Oscillations and Review"
+    ]
+  },
+  {
+    "objectID": "notes/unit-04.html#worked-example-2-designing-a-pendulum",
+    "href": "notes/unit-04.html#worked-example-2-designing-a-pendulum",
+    "title": "Unit 4: Oscillations and Review",
+    "section": "",
+    "text": "What is the period of a pendulum 1.50 m long for small swings, and how long must a pendulum be to have a period of exactly 2.00 s?\nPeriod. T=2π1.50/9.8=2π×0.391=2.46T = 2\\pi\\sqrt{1.50/9.8} = 2\\pi \\times 0.391 = 2.46 s.\nLength for a 2.00 s period. Solve the formula for LL: L=gT2/(4π2)=9.8×4.00/39.5=0.993L = g T^2/(4\\pi^2) = 9.8 \\times 4.00/39.5 = 0.993 m.\nCheck. The period grows with the square root of the length, so the shorter pendulum should have a shorter period, and it does. A 2.00 s pendulum ticks once per second at each end of its swing, which is why old pendulum clocks often had pendulums just under a metre long.\n\n\nThis example reviews the course in one problem. A 0.50 kg block is released from rest at the top of a frictionless ramp 0.45 m high. At the bottom it slides along a level, frictionless floor into a spring of constant 200 N/m, compresses it, and is pushed back. Find its speed at the bottom of the ramp, the largest compression of the spring, and how long the block stays in contact with the spring.\nRamp: energy. mgh=0.50×9.8×0.45=2.21mgh = 0.50 \\times 9.8 \\times 0.45 = 2.21 J becomes kinetic energy, so v=2gh=8.82=2.97v = \\sqrt{2gh} = \\sqrt{8.82} = 2.97 m/s.\nSpring: energy again. At the largest compression the block stops and all 2.21 J is in the spring: 12(200)x2=2.21\\tfrac12 (200) x^2 = 2.21, so x=0.149x = 0.149 m.\nContact time: oscillation. While touching the spring, the block is a mass on a spring moving through half a cycle, from equilibrium out to the turning point and back. Half a period is πm/k=π0.50/200=0.157\\pi\\sqrt{m/k} = \\pi\\sqrt{0.50/200} = 0.157 s, whatever the block’s speed.\nWhat carried over from the spring cart is the energy exchange between kinetic and spring forms and the period formula. What is new is joining stages: energy on the ramp, energy into the spring, and simple harmonic motion for the timing.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "4 — Oscillations and Review"
+    ]
+  },
+  {
+    "objectID": "notes/unit-04.html#putting-the-course-together",
+    "href": "notes/unit-04.html#putting-the-course-together",
+    "title": "Unit 4: Oscillations and Review",
+    "section": "",
+    "text": "Every problem in this course can be started by asking what it wants and what it gives.\n\nA position, velocity or time for motion with constant acceleration: the equations of Unit 1, with a sketch of the velocity-time graph.\nAn acceleration or a force at one moment: a free-body diagram and Newton’s second law from Unit 2.\nA speed related to a height, a stretch or a distance, with no time involved: energy from Unit 3, with a thermal term if anything slides with friction.\nA collision, or a force over a short time: momentum and impulse from Unit 3.\nAnything that repeats: simple harmonic motion from this unit, built on Hooke’s law and energy.\n\n\n\n\nFor review, take one worked example from each unit and solve it a second way. Find the sled’s speed with forces and kinematics instead of energy; find the ramp block’s acceleration in Unit 2 with energy over a measured distance. When two methods agree, you understand both. When they disagree, the disagreement shows you exactly where a sign, a component or a missing force went wrong.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "4 — Oscillations and Review"
+    ]
+  },
+  {
+    "objectID": "notes/unit-04.html#the-misreading-to-avoid",
+    "href": "notes/unit-04.html#the-misreading-to-avoid",
+    "title": "Unit 4: Oscillations and Review",
+    "section": "",
+    "text": "The commonest misreading in this unit is that a bigger swing takes longer. It seems natural, since a bigger swing covers more distance. But the object also moves faster on a bigger swing, and for simple harmonic motion the two effects cancel: the period does not depend on the amplitude. A related misreading carries the pendulum rule over to springs, or the other way round. A heavier bob does not change a pendulum’s period, but a heavier cart on the same spring does oscillate more slowly. The difference is that gravity’s restoring pull on the bob grows with its mass, while a spring’s pull does not.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "4 — Oscillations and Review"
+    ]
+  },
+  {
+    "objectID": "notes/unit-04.html#try-it-yourself",
+    "href": "notes/unit-04.html#try-it-yourself",
+    "title": "Unit 4: Oscillations and Review",
+    "section": "",
+    "text": "Find the period of a 0.50 kg mass on a spring of constant 18 N/m.\nWhat would the period of a 1.0 m pendulum be on the Moon, where gg is about 1.6 m/s²?\nThe amplitude of a mass-spring oscillator is doubled. What happens to its total energy, its largest speed, and its period?\nA 0.20 kg mass oscillates on a spring with amplitude 0.05 m and largest speed 0.50 m/s. Find the angular frequency and the spring constant.\n\nTo check your work: the period is about 1.05 s; the Moon pendulum’s period is about 5.0 s; the energy becomes four times as large, the largest speed doubles and the period is unchanged; and ω=10\\omega = 10 rad/s, so k=mω2=20k = m\\omega^2 = 20 N/m.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "4 — Oscillations and Review"
+    ]
+  },
+  {
+    "objectID": "notes/unit-04.html#where-to-read-more",
+    "href": "notes/unit-04.html#where-to-read-more",
+    "title": "Unit 4: Oscillations and Review",
+    "section": "",
+    "text": "This course has no required textbook: these notes are the reading. For review, the earlier units are the place to go back to: the Unit 1 notes for graphs of motion, the Unit 2 notes for free-body diagrams, and the Unit 3 notes for energy and momentum. The companion lab for Unit 3 uses an oscillating cart, and it is a good review exercise for this unit too.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "4 — Oscillations and Review"
+    ]
+  },
+  {
+    "objectID": "notes/unit-04.html#where-this-goes-next",
+    "href": "notes/unit-04.html#where-this-goes-next",
+    "title": "Unit 4: Oscillations and Review",
+    "section": "",
+    "text": "This is the last unit of the course. Lab 2: Spring Stretch and Energy Conservation lets you see the energy exchange of this unit in data, including the slow loss that damping causes. For review, work back through the worked examples of each unit in turn, starting from the course home, which lists every unit and lab.",
+    "crumbs": [
+      "Home",
+      "Notes",
+      "4 — Oscillations and Review"
+    ]
+  },
+  {
+    "objectID": "labs/unit-01.html",
+    "href": "labs/unit-01.html",
+    "title": "Lab 1: Cart on an Inclined Track",
+    "section": "",
+    "text": "Note\n\n\n\nThis lab belongs to a synthetic demonstration course. An AI model wrote it, and its dataset was generated to behave like real measurements; no real cart was measured. No text is copied from a published book or website. The lab is ungraded practice: nothing from it is handed in.\n\n\n\n\nThe Unit 1 notes show that the slope of a velocity-time graph is the acceleration. This lab puts that idea to work on data. A motion sensor at the top of a low-friction track, tilted at 4.0° to the horizontal, watched a cart roll down the track and recorded its position and velocity twenty-five times in a little over a second. You will plot the readings, read the cart’s acceleration from the slope of the velocity-time graph, check it a second way, and compare it with the acceleration that the tilt alone predicts, gsinθg\\sin\\theta.\nThe comparison is the heart of the lab. If the track were perfectly frictionless and the cart a sliding block, its acceleration down the slope would be gsinθg\\sin\\theta exactly. Real carts do not quite reach that value, and deciding whether your measured value is close enough, and why it falls short, is the kind of judgment experimental physics asks for.\nBy the end of the lab you will be able to:\n\nread an acceleration from the slope of a velocity-time graph, and a starting velocity from its intercept;\ncheck one estimate of an acceleration against an independent one made from the positions;\ncompare a measured acceleration with a prediction, as a percentage difference, and give a physical reason for the gap;\nexplain why a straight-line fit to many points is steadier than the slope between two neighbouring points.\n\n\n\n\nYou need a spreadsheet program that can make a scatter plot and add a trend line with its equation shown, such as a free office suite or an online spreadsheet. Every common spreadsheet has this option in its chart menu: look for “trend line” or “trendline”, choose linear, and tick the box that displays the equation. Step 6 also uses a second-order polynomial trend line, which sits in the same menu.\nRead the Unit 1 sections on the velocity-time graph and on the constant-acceleration equations first. You will also need a calculator for gsinθg\\sin\\theta, with g=9.8g = 9.8 m/s². Allow about an hour, in class or at home.\n\n\n\nDownload one file:\n\ncart_incline_motion.csv holds twenty-five readings from the motion sensor, one per row.\n\nIt has three columns. The column time_s is the time in seconds since the sensor started recording, in steps of 0.05 s. The column position_m is the cart’s distance in metres down the track from where it was when recording began. The column velocity_m_s is the sensor’s own reading of the cart’s velocity down the track, in metres per second. Positions are given to the nearest millimetre. The cart was released a moment before recording began, so it is already moving in the first row.\nOpen the file and plot position against time before you do anything else. Your plot should look like the figure: the points rise slowly at first and then faster, curving upward, because the cart speeds up.\n\n\n\nPosition readings from the motion sensor\n\n\n\n\n\nHere is the whole method on a small, made-up dataset that is easy to check by hand. A different cart on a track tilted at 3.0° gives these velocity readings:\n\n\n\ntime (s)\nvelocity (m/s)\n\n\n\n\n0.0\n0.30\n\n\n0.5\n0.56\n\n\n1.0\n0.79\n\n\n1.5\n1.06\n\n\n2.0\n1.29\n\n\n\nPlotted against time, the five points lie close to a straight line. A linear trend line through them has a slope of about 0.50 m/s² and crosses the time axis’s zero at about 0.30 m/s. The slope is the acceleration; the intercept is the velocity when recording began.\n\n\n\nVelocity against time for the demonstration data\n\n\nNow the prediction. For a 3.0° tilt, gsinθ=9.8×sin3.0∘=0.513g\\sin\\theta = 9.8 \\times \\sin 3.0^\\circ = 0.513 m/s². The measured 0.50 m/s² is lower by (0.513−0.50)/0.513(0.513 - 0.50)/0.513, about 3 percent. A measured value a few percent below gsinθg\\sin\\theta is typical for a rolling cart: a little friction in the wheel bearings, a little air drag, and the energy that goes into spinning the wheels all hold it back slightly. A measured value well above gsinθg\\sin\\theta would be a warning sign of a mistake, since nothing in the setup pushes the cart down the slope harder than gravity does.\n\n\n\n\nOpen the data and make a scatter plot of velocity against time, with time on the horizontal axis and velocity on the vertical axis.\nAdd a linear trend line to the velocity plot and display its equation. Record the slope as your first estimate of the acceleration and the intercept as the cart’s velocity when recording began, each with its unit.\nFit separate linear trend lines to the first thirteen and the last thirteen velocity points, sharing the middle point, and record both slopes.\nCompute the predicted acceleration gsinθg\\sin\\theta for the track’s tilt of 4.0°, using g=9.8g = 9.8 m/s².\nCompute the percentage difference between your first estimate and the prediction, as the difference divided by the prediction.\nAs an independent check, add a second-order polynomial trend line to your position-time plot. For constant acceleration, position follows x=v0t+12at2x = v_0 t + \\tfrac12 a t^2, so twice the coefficient of t2t^2 is a second estimate of the acceleration. Record it.\nWrite down your two estimates of the acceleration, the prediction, the percentage difference, and three or four sentences on how well they agree and why the measured value differs from the prediction.\n\n\n\nYour velocity points should rise from a little above 0.1 m/s in the first row to about 0.9 m/s in the last, lying close to a straight line but not exactly on it: a few points sit slightly above or below their neighbours. If your velocities fall instead of rise, check that you plotted the velocity column and not the time column on the vertical axis. If your position plot is a straight line rather than a curve, you have probably plotted velocity against position by mistake.\n\n\n\nYour slope from all the velocity points should come out a little above 0.6 m/s², and your intercept a little above 0.1 m/s. The two half-data slopes should agree with each other and with the full slope to within about ten percent. The polynomial estimate from the positions should agree with the velocity-time slope to within a few percent. The prediction for 4.0° is about 0.68 m/s², so your measured acceleration should fall a few percent below it. If the polynomial estimate is about half of the others, you have not yet doubled the t2t^2 coefficient.\n\n\n\n\nYour velocity points scatter a little around their trend line. That scatter is measurement noise, the small random errors every sensor makes. A trend line copes with noise by using all twenty-five points at once, so its slope is far steadier than the slope between any two neighbouring points, which could be thrown off by a single unlucky reading. The half-data fits show this directly: each uses fewer points, so the two slopes differ from each other more than either differs from the full fit.\nThe polynomial fit is a different way of averaging, applied to the positions instead of the velocities. That it agrees with the velocity-time slope is evidence that the acceleration really was constant over the run. If the acceleration had changed, for example because of a rough patch on the track, the velocity points would bend away from a straight line, and the two halves would give clearly different slopes.\nThe gap between your measured acceleration and gsinθg\\sin\\theta is the most interesting result. The prediction treats the cart as a block sliding without friction. A real cart has wheels that must be set spinning, bearings with a little friction, and a body that pushes air aside. Each takes a small share of the work that gravity does, so the cart speeds up a little less than a frictionless block would. Unit 2 will let you describe this as a small friction force up the slope, and Unit 3 as energy turned to heat and to the wheels’ rotation. A difference of a few percent is consistent with these effects. A difference of twenty or thirty percent would suggest something else, such as a tilt angle that was measured wrongly.\nFinally, write down one change to the experiment that would give a more reliable estimate of the acceleration, and say why it would help.\n\n\n\nYou will have two plots, position against time with its polynomial fit and velocity against time with its linear fit; two estimates of the cart’s acceleration with their units; the predicted value gsinθg\\sin\\theta and the percentage difference from it; and a short paragraph explaining the agreement between your estimates and the gap between measurement and prediction. Keep them with your Unit 1 notes: the Unit 1 notes explain the slope and area ideas the lab uses, and the Unit 2 notes return to this same cart when they explain where its acceleration comes from.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 1: Cart on an Inclined Track"
+    ]
+  },
+  {
+    "objectID": "labs/unit-01.html#what-this-lab-is-for",
+    "href": "labs/unit-01.html#what-this-lab-is-for",
+    "title": "Lab 1: Cart on an Inclined Track",
+    "section": "",
+    "text": "The Unit 1 notes show that the slope of a velocity-time graph is the acceleration. This lab puts that idea to work on data. A motion sensor at the top of a low-friction track, tilted at 4.0° to the horizontal, watched a cart roll down the track and recorded its position and velocity twenty-five times in a little over a second. You will plot the readings, read the cart’s acceleration from the slope of the velocity-time graph, check it a second way, and compare it with the acceleration that the tilt alone predicts, gsinθg\\sin\\theta.\nThe comparison is the heart of the lab. If the track were perfectly frictionless and the cart a sliding block, its acceleration down the slope would be gsinθg\\sin\\theta exactly. Real carts do not quite reach that value, and deciding whether your measured value is close enough, and why it falls short, is the kind of judgment experimental physics asks for.\nBy the end of the lab you will be able to:\n\nread an acceleration from the slope of a velocity-time graph, and a starting velocity from its intercept;\ncheck one estimate of an acceleration against an independent one made from the positions;\ncompare a measured acceleration with a prediction, as a percentage difference, and give a physical reason for the gap;\nexplain why a straight-line fit to many points is steadier than the slope between two neighbouring points.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 1: Cart on an Inclined Track"
+    ]
+  },
+  {
+    "objectID": "labs/unit-01.html#before-you-start-setup-and-tools",
+    "href": "labs/unit-01.html#before-you-start-setup-and-tools",
+    "title": "Lab 1: Cart on an Inclined Track",
+    "section": "",
+    "text": "You need a spreadsheet program that can make a scatter plot and add a trend line with its equation shown, such as a free office suite or an online spreadsheet. Every common spreadsheet has this option in its chart menu: look for “trend line” or “trendline”, choose linear, and tick the box that displays the equation. Step 6 also uses a second-order polynomial trend line, which sits in the same menu.\nRead the Unit 1 sections on the velocity-time graph and on the constant-acceleration equations first. You will also need a calculator for gsinθg\\sin\\theta, with g=9.8g = 9.8 m/s². Allow about an hour, in class or at home.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 1: Cart on an Inclined Track"
+    ]
+  },
+  {
+    "objectID": "labs/unit-01.html#files-you-need-for-this-lab",
+    "href": "labs/unit-01.html#files-you-need-for-this-lab",
+    "title": "Lab 1: Cart on an Inclined Track",
+    "section": "",
+    "text": "Download one file:\n\ncart_incline_motion.csv holds twenty-five readings from the motion sensor, one per row.\n\nIt has three columns. The column time_s is the time in seconds since the sensor started recording, in steps of 0.05 s. The column position_m is the cart’s distance in metres down the track from where it was when recording began. The column velocity_m_s is the sensor’s own reading of the cart’s velocity down the track, in metres per second. Positions are given to the nearest millimetre. The cart was released a moment before recording began, so it is already moving in the first row.\nOpen the file and plot position against time before you do anything else. Your plot should look like the figure: the points rise slowly at first and then faster, curving upward, because the cart speeds up.\n\n\n\nPosition readings from the motion sensor",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 1: Cart on an Inclined Track"
+    ]
+  },
+  {
+    "objectID": "labs/unit-01.html#watch-it-once-a-worked-demonstration",
+    "href": "labs/unit-01.html#watch-it-once-a-worked-demonstration",
+    "title": "Lab 1: Cart on an Inclined Track",
+    "section": "",
+    "text": "Here is the whole method on a small, made-up dataset that is easy to check by hand. A different cart on a track tilted at 3.0° gives these velocity readings:\n\n\n\ntime (s)\nvelocity (m/s)\n\n\n\n\n0.0\n0.30\n\n\n0.5\n0.56\n\n\n1.0\n0.79\n\n\n1.5\n1.06\n\n\n2.0\n1.29\n\n\n\nPlotted against time, the five points lie close to a straight line. A linear trend line through them has a slope of about 0.50 m/s² and crosses the time axis’s zero at about 0.30 m/s. The slope is the acceleration; the intercept is the velocity when recording began.\n\n\n\nVelocity against time for the demonstration data\n\n\nNow the prediction. For a 3.0° tilt, gsinθ=9.8×sin3.0∘=0.513g\\sin\\theta = 9.8 \\times \\sin 3.0^\\circ = 0.513 m/s². The measured 0.50 m/s² is lower by (0.513−0.50)/0.513(0.513 - 0.50)/0.513, about 3 percent. A measured value a few percent below gsinθg\\sin\\theta is typical for a rolling cart: a little friction in the wheel bearings, a little air drag, and the energy that goes into spinning the wheels all hold it back slightly. A measured value well above gsinθg\\sin\\theta would be a warning sign of a mistake, since nothing in the setup pushes the cart down the slope harder than gravity does.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 1: Cart on an Inclined Track"
+    ]
+  },
+  {
+    "objectID": "labs/unit-01.html#your-task-step-by-step",
+    "href": "labs/unit-01.html#your-task-step-by-step",
+    "title": "Lab 1: Cart on an Inclined Track",
+    "section": "",
+    "text": "Open the data and make a scatter plot of velocity against time, with time on the horizontal axis and velocity on the vertical axis.\nAdd a linear trend line to the velocity plot and display its equation. Record the slope as your first estimate of the acceleration and the intercept as the cart’s velocity when recording began, each with its unit.\nFit separate linear trend lines to the first thirteen and the last thirteen velocity points, sharing the middle point, and record both slopes.\nCompute the predicted acceleration gsinθg\\sin\\theta for the track’s tilt of 4.0°, using g=9.8g = 9.8 m/s².\nCompute the percentage difference between your first estimate and the prediction, as the difference divided by the prediction.\nAs an independent check, add a second-order polynomial trend line to your position-time plot. For constant acceleration, position follows x=v0t+12at2x = v_0 t + \\tfrac12 a t^2, so twice the coefficient of t2t^2 is a second estimate of the acceleration. Record it.\nWrite down your two estimates of the acceleration, the prediction, the percentage difference, and three or four sentences on how well they agree and why the measured value differs from the prediction.\n\n\n\nYour velocity points should rise from a little above 0.1 m/s in the first row to about 0.9 m/s in the last, lying close to a straight line but not exactly on it: a few points sit slightly above or below their neighbours. If your velocities fall instead of rise, check that you plotted the velocity column and not the time column on the vertical axis. If your position plot is a straight line rather than a curve, you have probably plotted velocity against position by mistake.\n\n\n\nYour slope from all the velocity points should come out a little above 0.6 m/s², and your intercept a little above 0.1 m/s. The two half-data slopes should agree with each other and with the full slope to within about ten percent. The polynomial estimate from the positions should agree with the velocity-time slope to within a few percent. The prediction for 4.0° is about 0.68 m/s², so your measured acceleration should fall a few percent below it. If the polynomial estimate is about half of the others, you have not yet doubled the t2t^2 coefficient.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 1: Cart on an Inclined Track"
+    ]
+  },
+  {
+    "objectID": "labs/unit-01.html#what-the-numbers-tell-you",
+    "href": "labs/unit-01.html#what-the-numbers-tell-you",
+    "title": "Lab 1: Cart on an Inclined Track",
+    "section": "",
+    "text": "Your velocity points scatter a little around their trend line. That scatter is measurement noise, the small random errors every sensor makes. A trend line copes with noise by using all twenty-five points at once, so its slope is far steadier than the slope between any two neighbouring points, which could be thrown off by a single unlucky reading. The half-data fits show this directly: each uses fewer points, so the two slopes differ from each other more than either differs from the full fit.\nThe polynomial fit is a different way of averaging, applied to the positions instead of the velocities. That it agrees with the velocity-time slope is evidence that the acceleration really was constant over the run. If the acceleration had changed, for example because of a rough patch on the track, the velocity points would bend away from a straight line, and the two halves would give clearly different slopes.\nThe gap between your measured acceleration and gsinθg\\sin\\theta is the most interesting result. The prediction treats the cart as a block sliding without friction. A real cart has wheels that must be set spinning, bearings with a little friction, and a body that pushes air aside. Each takes a small share of the work that gravity does, so the cart speeds up a little less than a frictionless block would. Unit 2 will let you describe this as a small friction force up the slope, and Unit 3 as energy turned to heat and to the wheels’ rotation. A difference of a few percent is consistent with these effects. A difference of twenty or thirty percent would suggest something else, such as a tilt angle that was measured wrongly.\nFinally, write down one change to the experiment that would give a more reliable estimate of the acceleration, and say why it would help.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 1: Cart on an Inclined Track"
+    ]
+  },
+  {
+    "objectID": "labs/unit-01.html#what-you-will-have-at-the-end",
+    "href": "labs/unit-01.html#what-you-will-have-at-the-end",
+    "title": "Lab 1: Cart on an Inclined Track",
+    "section": "",
+    "text": "You will have two plots, position against time with its polynomial fit and velocity against time with its linear fit; two estimates of the cart’s acceleration with their units; the predicted value gsinθg\\sin\\theta and the percentage difference from it; and a short paragraph explaining the agreement between your estimates and the gap between measurement and prediction. Keep them with your Unit 1 notes: the Unit 1 notes explain the slope and area ideas the lab uses, and the Unit 2 notes return to this same cart when they explain where its acceleration comes from.",
+    "crumbs": [
+      "Home",
+      "Labs",
+      "Lab 1: Cart on an Inclined Track"
+    ]
+  }
+]

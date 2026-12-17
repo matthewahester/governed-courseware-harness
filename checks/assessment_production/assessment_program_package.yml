@@ -1,0 +1,75 @@
+id: check:assessment_program_package
+kind: check
+version: 0.1.0
+title: Assessment Program package (exact reconciliation, digest-bound children, closed inventory)
+check_type: structural_and_rendered_layout
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/assessment_production/assessment_program_package.yml
+executable: scripts/check_assessment_program_package.py
+contract: contract:assessment_program_package
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-PROGRAM-PRODUCTION-V01-001 (authorized by Matt Hester, 2026-08-16):
+    planned equals produced plus held plus deferred, exactly, with every child bound by digest.
+summary: >
+  Read-only check of one produced Assessment Program package: the closed root inventory
+  (assessments/ and the program records, nothing else, no member name resembling answer
+  material); the frozen program plan revalidating to one canonical digest; the frozen program
+  approval revalidating and agreeing with it; the manifest reconciling planned == produced +
+  held + deferred by count AND by identity with reasons on every hold and deferral; every
+  produced child tree present with its receipt and preview hashing to exactly the recorded
+  digests and revalidating through the established single-document package check; the receipt
+  binding the manifest by digest; and the run report carrying its honest sections. Its
+  --self-test runs the manifest reconciliation battery and the child-receipt shape battery with
+  no toolchain required; path mode requires pdftotext for the per-child rendered-text screening
+  and reports its absence as a finding.
+current_state_reading: >
+  The DEFAULT reading is a SNAPSHOT check against the immutable manifest and is unchanged: a
+  produced child's receipt and preview hash to exactly the digests recorded when the program was
+  produced, or they are findings. The explicitly requested --current-state reading (ordinary API
+  validate_current_state) adds a second reading for a package whose children have since moved
+  through their own recorded lifecycle. It changes exactly two comparisons: a standing child
+  receipt differing from the manifest's is accepted only when walking revision_of through THAT
+  child's own byte-preserved archived receipts reaches the exact original the manifest recorded,
+  and the standing preview is then left to the established child package check's own
+  reproducibility rules rather than to the original snapshot. Every used receipt must recognise
+  its schema, kernel version and runbook, record a produced mode, carry a positive non-boolean
+  consecutive sequence and syntactically valid digests, and agree with every other used receipt on
+  the frozen child plan, the recorded child approval, the assessment identity and the governed
+  target; the anchored original must corroborate the manifest's recorded preview digest, page
+  count and child plan digest. A missing or mutated archive, an unreachable anchor, an ambiguous
+  or mislocated candidate, a repeated reference, a forged sequence, a link or path escape, and any
+  malformed archived record are findings, never a silent pass — a malformed record including a
+  scalar or sequence document, a duplicate key, an unhashable key, a mixed-type key at any depth,
+  and invalid UTF-8. Traversal is bounded and contained, and BOTH readings share that containment:
+  every path is proved outward-in before any enumeration, open or hash, so a symlink, junction or
+  other reparse point in any ancestor refuses before it is followed, and a manifest artifact id is
+  judged against the established grammar before a path is built from it. No sibling child or
+  private root is enumerated. The reading writes nothing, rewrites no manifest, produces no new record, and takes
+  no incompleteness or synthetic-authority bypass. The snapshot differences stay visible in its
+  report even when it passes.
+retained_doctrine_evidence: >
+  It recomputes the retained-doctrine projections from the frozen approved plan and the members
+  actually produced, and compares them with the manifest's recorded doctrine evidence: missing,
+  malformed, fabricated, or drifted evidence refuses, a recorded check carrying blocking errors
+  is never accepted as settled, and a validity disposition claiming a pass refuses because on
+  this path that check is deliberately not performed.
+limitations: >
+  Evidence, never certification: a clean package proves the bounded path did what its records
+  say — not that any assessment is correct, well-calibrated, fair, accessible, or ready for any
+  student. The shared read-safety guard refuses an unsafe path; it is not a syscall-level
+  guarantee and not protection against a tree edited concurrently with the check. The public API is
+  backward compatible rather than byte-identical: validate_path gained two keyword-only parameters
+  that default off, and the containment guard changes behaviour only on a path a previous version
+  would have followed. The current-state reading is an INTERNAL EVIDENCE CHECK over local records:
+  it does
+  not authenticate the external approval history, prove that any operation actually ran,
+  establish irreversible revocation, authorize any further operation, or make the local records
+  tamper-proof, and a consistently fabricated history is not excluded by hashes alone. A verified
+  successor means the retained records reconcile; it is not a human review of the changed
+  assessment and it is not an acceptance.

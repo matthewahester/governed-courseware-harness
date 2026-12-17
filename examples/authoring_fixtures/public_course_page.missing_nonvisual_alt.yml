@@ -1,0 +1,21 @@
+# SYNTHETIC BAD page — a MEANING-BEARING visual with no nonvisual alternative, and image-only math. MUST be
+# rejected: a meaning-bearing visual requires a nonvisual equivalent, and math must be live-text (not an image).
+schema_type: public_course_page
+fixture_kind: bad
+bad_for: [public_page_structure]
+week: 4
+sections: [Overview, Worked Example, Practice]
+worked_or_example_case: "a worked example"
+source_pointer: "OER ch.5 (title only)"
+provenance:
+  source_basis: "synthetic"
+  license_note: "CC BY 4.0"
+  adaptation_level: original
+  provenance_owner: instructor
+  public_private: public
+math_rendering: image_only                          # BAD: math as an image, not live text
+code_rendering: live_text
+visuals:
+  - {visual_id: VP_week4_curve, meaning_bearing: true, nonvisual_alternative: "", evidence: rendered}   # BAD: no nonvisual alternative
+public_private_boundary_note: "the LMS is authoritative"
+next_week_bridge: "next week"

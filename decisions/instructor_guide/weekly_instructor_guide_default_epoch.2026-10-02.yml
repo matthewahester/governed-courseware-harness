@@ -1,0 +1,162 @@
+# curriculum-agent-v3 — RECORDED owner decision: Weekly Instructor Guide default epoch, 2026-10-02.
+# IMMUTABLE ONCE RECORDED.
+#
+# WHAT THIS IS. The successor epoch that makes the TEACHING FORMAT the standing default for NEW Weekly
+# Instructor Guide plans: one private guide per instructional week, organized by the week's learning
+# objectives, serving every section of an offering whatever its meeting pattern. It selects and
+# activates the teaching content and print profiles (both 0.1.0) and carries the Instructor Guide
+# Program's selection and activation forward unchanged, so each week a new Program plan produces
+# inherits the same pair.
+#
+# WHY IT EXISTS. Matt Hester asked on 2026-09-30 for the harness to change, because the weekly guides
+# were hard to use. The teaching format was built under CURR-WEEKLY-GUIDE-TEACHING-FORMAT-V01-001 and
+# its correctives 001 to 003; on 2026-10-02 he accepted corrective 003 and approved the closeout plan
+# that makes the format the default, integrates it, and cleans up after the merge. This record is that
+# default, recorded by the implementing session of the integration-and-activation mission.
+#
+# WHY A NEW EPOCH RATHER THAN AN EDIT. A resolved plan binds the epoch it resolved from by path and
+# SHA-256, and the kernel re-measures THAT record at production, revision, rendering, and recovery.
+# Editing an earlier epoch would invalidate every approval that bound it, so the default changes by a
+# new epoch and a repointed selector. The 2026-08-28, 2026-08-29 and 2026-08-29-r1 epochs stay on disk,
+# unchanged, and each stays the authority for every plan that bound it.
+#
+# IMMUTABILITY. Once recorded, this file's bytes do not change. An error in it costs a correction
+# epoch, as the 2026-08-29 pin defect did.
+schema_type: weekly_instructor_guide_owner_decision
+decision_id: weekly_instructor_guide_default_epoch_2026_10_02
+epoch_version: "0.3.0"
+decision_maker: Matt Hester
+decision_source: explicit_decision_in_session
+decided_on: "2026-10-02"
+recorded_by: implementing assistant session (CURR-WEEKLY-GUIDE-TEACHING-FORMAT-V01-001, integration and activation)
+status: recorded
+
+decision: >
+  The teaching format becomes the standing default for NEW Weekly Instructor Guide plans: one private
+  guide per instructional week, organized by the week's learning objectives, serving every section of
+  the offering whatever its meeting pattern. This record selects and activates the teaching content
+  profile and its print profile, and the weekly runbook stays active.
+
+  It carries the Instructor Guide Program's selection and activation forward unchanged, so each week
+  of a Program now inherits the teaching pair.
+
+  Graded work stays out of the guide: a plan declares no class-time allocations and binds no
+  assessment projection.
+
+  The first format's profiles stay on disk, and every earlier epoch stays the authority for every plan
+  that bound it. This record approves no plan and authorizes no run.
+
+standing_defaults:
+  content_profile:
+    profile: template_profile:instructor_guide_weekly_teaching_guide
+    version: "0.1.0"
+    record: template_profiles/instructor_guide.weekly_teaching_guide.yml
+    sha256: e6ff150688cf4e98beff8ed57d40b68848a1527bea28667639fd30736b9c2914
+  print_profile:
+    profile: template_profile:instructor_guide_weekly_teaching_guide_print
+    version: "0.1.0"
+    record: template_profiles/instructor_guide.weekly_teaching_guide_print.yml
+    sha256: 2da375566e01ce758086e67273ebcdea007c2595f5392b903b0b2be5b9c1020a
+
+# Carried UNCHANGED from the 2026-08-29-r1 epoch: the same Program, kernel, validation scope, and the
+# same runbook and policy bytes.
+program_authority:
+  program_id: instructor_guide_program
+  kernel_version: "0.3.0"
+  validation_scope: synthetic_fixture_only
+  runbook:
+    id: runbook:authoring:instructor_guide_program
+    version: "0.3.0"
+    record: runbooks/authoring/instructor_guide_program.yml
+    sha256: 0f41e4cf7269d7d1e93eeb04535b2e6227b438a52d2d3ccd9009e58bd7fc9d7e
+  policy:
+    id: policy:instructor_guide_program
+    version: "0.3.0"
+    record: controls/policy/instructor_guide_program.yml
+    sha256: 04d849d1d321ec80582af69d4671dea4650d5ba0400ca6869dbe8be99bb367f4
+
+product_direction:
+  product: >
+    One private instructor-facing Weekly Instructor Guide per instructional week, organized by the
+    week's learning objectives and serving every section of the offering whatever its meeting pattern,
+    with the Instructor Guide Program providing term accounting and orchestration without composing,
+    rendering, or rewriting any child guide.
+  layers: one_week_overview_then_one_section_per_learning_objective
+  appendix: >
+    The instructor-only extra problems, each tagged with the learning objective it practices: at least
+    one per objective and at least six per week.
+  audience_posture: >
+    Instructors teach from the guide as written, in any section of the offering.
+  extent_posture: teachable_as_written_over_condensation
+
+decision_effects:
+  content_profile_selection: true
+  print_profile_selection: true
+  profile_lifecycle_activation: true
+  runbook_activation: true
+  normal_private_authoring_default_selection: true
+  instructor_guide_program_selection: true
+  instructor_guide_program_lifecycle_activation: true
+  instructor_guide_program_runbook_activation: true
+  instructor_guide_program_cli_exposure: true
+
+evidence_posture:
+  synthetic_kernel_evidence: >
+    The teaching format's evidence is synthetic: its dedicated validator, its synthetic demonstration
+    week, and the two-pattern identity test (one guide under a Monday/Wednesday/Friday plan and a
+    Tuesday/Thursday plan prints identically). The objective test run over the public Fall 2026 course
+    pages was a word-list check, not validation. Selection does not relabel any of it as real-course
+    validation.
+  human_product_evidence: >
+    Matt Hester read the demonstration guides and directed three correctives. The original candidate
+    and correctives 001 and 002 were each reviewed by a separate session; he accepted corrective 003
+    without a separate review, by his choice. The hand-written sample guide of 2026-09-30, pinned in the
+    original mission record, was the design target. This is human product evidence; it is not
+    validation evidence for the format, the weekly kernel, or the Program.
+  no_real_course_run: >
+    No real-course run of the teaching format has occurred, through the weekly kernel or the
+    Instructor Guide Program.
+
+deferred_hardening_questions:
+  - whether graded work ever returns to the guide
+  - whether the format should read any week-level instructor choice
+  - whether accessibility conformance work is taken on for the printed artifact
+  - approval attribution remains policy-attributed rather than cryptographic identity authentication
+
+human_reserved:
+  - approving each standalone Weekly Instructor Guide plan and each Instructor Guide Program plan
+  - authorizing every real-course run
+  - reviewing each guide's correctness, pedagogy, claims, and accessibility against the authoring standard's checklist
+  - handing a guide to anyone, publishing, or performing any LMS action
+  - opening another immutable epoch and repointing the selector
+
+grants_no_authority:
+  weekly_instructor_guide_plan_approval: false
+  instructor_guide_program_plan_approval: false
+  real_course_execution: false
+  write_from_default_resolution: false
+  publication: false
+  lms_action: false
+  release: false
+  correctness_certification: false
+  accessibility_certification: false
+
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Matt Hester's direction of 2026-09-30, "lets not worry about the revamp - lets work on changing the
+    harness and then we will run the guides for the current intro to stats", and his two replies of
+    2026-10-02, recorded in the integration-and-activation mission's DISPOSITION.md: "accepted - any
+    other clouseout stuff before i run a new set of instruction guides?" (accepting corrective 003) and
+    "looks like a good plan - lets skip independent check since it was just a few changes and proceed
+    with the rest" (approving the closeout plan whose second item made the teaching format the default
+    for weekly guides). Recorded under mission CURR-WEEKLY-GUIDE-TEACHING-FORMAT-V01-001, integration
+    and activation.
+
+limitations: >
+  A selection and activation decision, not a plan approval or a real-course run. Synthetic evidence
+  stays synthetic; correctness, pedagogy, accessibility, review, publication, LMS action, and release
+  remain outside this record. Nothing about any plan bound to an earlier epoch changes: a resolved plan
+  re-measures the epoch it actually bound, never whichever epoch is current today.

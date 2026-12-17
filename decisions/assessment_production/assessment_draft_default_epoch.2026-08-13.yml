@@ -1,0 +1,97 @@
+# curriculum-agent-v3 — RECORDED owner decision: Assessment Draft default epoch, 2026-08-13.
+#
+# WHAT THIS IS. The SECOND immutable epoch of the Assessment Draft standing defaults. It succeeds
+# the 2026-08-10 epoch, which is UNTOUCHED, stays on disk, and stays the resolution authority for
+# every plan that recorded it.
+#
+# WHY A NEW EPOCH RATHER THAN AN EDIT. A resolved plan binds the decision record it resolved from by
+# SHA-256 and the kernel re-measures THAT record at production, revision, rendering, and recovery.
+# Editing the 2026-08-10 record in place would invalidate every approval that resolved from it.
+#
+# IMMUTABILITY. Once recorded, this file's bytes do not change.
+schema_type: assessment_draft_owner_decision
+decision_id: assessment_draft_default_epoch_2026_08_13
+decision_maker: Matt Hester
+decision_source: authorized_mission_directive
+decided_on: "2026-08-13"
+recorded_by: operating assistant session (CURR-ASSESSMENT-DRAFT-RESPONSE-PRESENTATION-V02-001)
+status: recorded
+
+decision: >
+  Two corrections to the standing Assessment Draft arrangement, both additive and both visible in
+  the intake before approval.
+
+  FIRST, the printed page identifies its term. The standing appearance becomes a course-handout
+  record whose title block is a centered three-line hierarchy — course label, assessment title, and
+  the term the plan already carried — built generically from the plan's own fields. Geometry,
+  typography, restraint, and chrome are otherwise unchanged from the 2026-08-10 appearance.
+
+  SECOND, where students write becomes an explicit, human-facing choice separate from the physical
+  medium: on the handout, or on separate paper. Ordinary problem-set and practice-review work is
+  completed on separate paper, so that family's standing arrangement resolves to separate paper with
+  compact question spacing and one printed instruction saying so; no working areas are laid out, and
+  a source that declares one refuses rather than being quietly dropped. Quiz or exam, guided
+  worksheet, and analytic or project brief keep their 2026-08-10 on-handout arrangement and their
+  v0.1.0 anatomy records, because the working space on those pages is used. Every one of these
+  selections appears in the intake in ordinary language and stays overridable through the plan
+  before approval.
+
+  Nothing here changes an existing approval: a plan that resolved from the 2026-08-10 epoch keeps
+  resolving, recomposing, revising, and rerendering exactly as it did, with its historical
+  single-line title and its historical response behavior.
+
+standing_defaults:
+  pdf_appearance:
+    profile: template_profile:assessment_pdf_style_course_handout_standard_v2
+    version: "0.2.0"
+  family_pairings:
+    problem_set:
+      profile: template_profile:assessment_document_anatomy_problem_set_v2
+      version: "0.2.0"
+    quiz_exam:
+      profile: template_profile:assessment_document_anatomy_quiz_exam
+      version: "0.1.0"
+    guided_worksheet:
+      profile: template_profile:assessment_document_anatomy_guided_worksheet
+      version: "0.1.0"
+    analytic_project_brief:
+      profile: template_profile:assessment_document_anatomy_analytic_project_brief
+      version: "0.1.0"
+
+human_reserved:
+  - approving each Assessment Draft plan (one plan, one approval)
+  - reviewing any produced draft; nothing produced under this decision is student-ready
+  - keys, solutions, scoring, verification, secure variants, student-final promotion, delivery,
+    LMS writes, publication, and release (all outside the Assessment Draft path entirely)
+  - ratifying or revising this standing arrangement, opening a new default epoch, and repointing
+    the current-default selector at one
+  - deciding whether the analytic or project brief family should also move to separate paper; it
+    was left on its 2026-08-10 arrangement here rather than changed without instruction
+  - correctness acceptance, accessibility sign-off, and rights determinations
+
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+  profile_activation: false
+
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-DRAFT-RESPONSE-PRESENTATION-V02-001 directed one bounded correction to
+    the Assessment Draft response-layout and identification seams, additive over the 2026-08-10
+    epoch and preserving the autonomy of the first organic run's scope, prose, examples, and length.
+    Recorded as a successor epoch beside the original following the established structure, so the
+    change is additive and never an edit. This record is a working default recorded under that
+    mission; its ratification for real-course use remains with Matt.
+
+limitations: >
+  A recorded decision, not an authorization. Consuming it lets the Assessment Draft plan resolver
+  fill the standing appearance and the family pairing for plans resolved from this epoch; every plan
+  still requires its own named-human approval, and every authority listed under human_reserved stays
+  where it is. It certifies no pedagogy, no correctness, no accessibility conformance, and no
+  readiness of any kind.

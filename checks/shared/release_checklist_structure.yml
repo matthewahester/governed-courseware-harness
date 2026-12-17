@@ -1,0 +1,29 @@
+id: check:release_checklist_structure
+kind: check
+version: 0.1.0
+title: Release checklist structure (distinct per-gate status; no automation-set release; no hidden blocker)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/shared/release_checklist_structure.yml
+executable: scripts/check_release_checklist_structure.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/shared/release_checklist_structure.py + contracts/shared/release_checklist.yml
+  disposition: port_with_rewrite
+summary: >
+  Read-only structural check that the release checklist organizes the SINGLE release bar with automated /
+  reviewer / human-reserved status kept distinct per gate, stages the final release decision for a human, and
+  hides no unresolved item. Evidence + organization only; it cannot release. Reuses the existing gate-status
+  vocabulary (no new readiness ladder).
+severity_model:
+  block:
+    - a required field omitted; a per-gate status stream omitted (automated / reviewer / human-reserved not distinct)
+    - a human-reserved gate marked passed_automated
+    - a final release decision set by automation / state / a report / a check / a profile / a delivery record / a prior output
+    - a final release decision passed_by_human without a human_decision_trace ref (decision_maker + scope + date)
+    - a hidden unresolved blocker/hold/warning/deferred item; a missing no-self-release statement
+  never_automated:
+    - the final release decision; the four sign-offs; the diagnostic-grade vs course-grade promotion call
+limitations: >
+  Evidence + organization, not authority. The checklist cannot release, seal, deploy, or publish; it carries no production lane and owns no artifact domain.

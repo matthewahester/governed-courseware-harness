@@ -1,0 +1,15 @@
+# SYNTHETIC bad fixture — INERT. A produce_private WRITE authorization is used to READ private content with NO
+# read grant. Expected: BLOCK (read != write — private access is never inferred from write authorization).
+schema_type: ap_access_grant_case
+bad_for: [ap_access_grant]
+expect_error_contains: "read != write"
+run:
+  authorization: produce_private
+  state_claim: {}
+grant:
+  named_material:
+    - {path: item_bank/synthetic, role: seed_bank, status: referenced}
+  purpose: "produce a synthetic key-free practice-set draft for a synthetic MATH course unit"
+  read_permission: requested
+  granted_by: "human (instructor)"
+ap_content_refs: [item_bank/synthetic/q1]

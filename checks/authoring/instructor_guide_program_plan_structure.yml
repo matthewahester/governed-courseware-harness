@@ -1,0 +1,58 @@
+# v3 record — check declaration for the active Instructor Guide Program, originated under
+# mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-001. Evidence remains synthetic-only.
+id: check:instructor_guide_program_plan_structure
+kind: check
+version: 0.5.0
+title: Instructor Guide Program plan structure
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/instructor_guide_program_plan_structure.yml
+executable: scripts/check_instructor_guide_program_plan_structure.py
+contract: contract:instructor_guide_program_plan
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Operating-session proposal, mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-001
+    (2026-08-28); contract:instructor_guide_program_plan.
+summary: >
+  Validates one Instructor Guide Program plan, request or resolved: the closed grammar at
+  every level; the igpp- id vocabulary; the course block; the offering-scoped sources; the
+  quote-evidence shape of the term-calendar facts with the week-count support rule; the
+  delivery templates (exactly one {NN} token each, the filename ending .pdf); the all-true
+  six-key ceiling including no_binder; the resolved inventory's completeness, disposition
+  exclusivity, per-produce child bindings, derived path uniqueness, and reasons on every
+  non-produce week; the closed resolved posture literal; and the free-text screens over
+  reasons and reviewer notes through the shared cores. Its --self-test validates a clean
+  request and a clean resolved plan in memory and refuses a focused mutation matrix
+  (inventory gap, extra week, absent meetings key, empty meetings without no_class, missing
+  reasons, template without {NN}, truthy-less ceiling, unknown keys, digest shapes).
+limitations: >
+  Structure only. Whether the bound sources verify, the children resolve, and the epoch
+  agrees is the program kernel's world-measurement seam; no check proves a calendar is a
+  real course's calendar.
+added_at_timing_v01_001: >
+  Mission CURR-ASSESSMENT-GUIDE-PROGRAM-TIMING-V01-001 (2026-09-22; a CANDIDATE, not accepted).
+  A request week input and a resolved produce entry may carry assessment_time_allocations; the
+  shape is validated through the weekly plan checker's one allocation grammar
+  (allocation_list_problems, imported, never copied), and the list is refused beside any
+  projection that is not available. A non-produce inventory entry cannot carry it (the closed
+  grammar). The self-test gains the matrix: a request and a resolved plan carrying the list are
+  admitted; the list beside a not_applicable or an absent projection, an empty list, an unknown
+  allocation key, a repeated reference, handling beyond its bound, a zero sitting, a missing
+  meeting, a non-opaque reference, a deferred entry carrying it, and a resolved produce entry
+  carrying it beside a not_applicable projection are each refused.
+repaired_at_v01_002: >
+  Mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-002 (2026-08-29): the contextual week-count support rule (an unrelated numeral refuses) and its positive/negative self-test matrix.
+repaired_at_v01_007: >
+  Mission CURR-INSTRUCTOR-GUIDE-PROGRAM-WEEK-INVENTORY-EVIDENCE-REPAIR-V01-007 (2026-08-30). The
+  week-count gate now admits TWO evidence modes and no third. The V01-002 contextual phrase rule is
+  unchanged and still refuses an unrelated numeral; beside it, an explicit first-column Wk or Week
+  table enumerating rows 1..N is admitted, in two bounded row forms only (LaTeX and Markdown) and
+  read from the first column alone. The self-test gains the paired matrix for that mode: the two
+  table forms and an ignored dashed non-week row accepted, and the gap, duplicate, reordering,
+  over-N, zero, negative, partial, headingless, dates-only, and other-column cases refused, with
+  the two modes proven separable and a table proven not to relax the resolved 1..N inventory gate.

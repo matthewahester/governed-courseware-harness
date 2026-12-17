@@ -1,0 +1,12 @@
+# SYNTHETIC bad fixture — INERT. The instructor companion placed on a public render surface (docs/). Expected: BLOCK.
+schema_type: instructor_companion_case
+bad_for: [instructor_companion_separation]
+expect_error_contains: "public/render/export surface"
+operation_grant: {operation: instructor_companion_assembly, granted_by: "human (instructor)", authorization: produce_private}
+surface: private
+paths: ["docs/instructor/companion.md"]
+companion_inventory:
+  - {member: "exam6_answer_key.md", role: answer_key}
+student_package_inventory: ["exam6_student.md"]
+included_in_student_package: false
+ownership: instructor_only

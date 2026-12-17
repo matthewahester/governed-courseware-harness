@@ -1,0 +1,193 @@
+# module-flow.yml: how governed-courseware-harness (GCH 1.0) takes a syllabus to drafts, in one machine-readable file.
+# Written by hand from the files it names; the companion of map-data.yml, whose component ids, facts and basis commit
+# it uses. build_map.py checks it (every command exists in its script, every path exists) and generates
+# course-production-map.tex from it.
+# EXPLANATORY, NEVER AUTHORITY (OPERATING_RULES.md sections 4 and 9). Where this file and the repository disagree,
+# the repository is right and this file is out of date.
+record: course_production_map
+system: governed-courseware-harness
+short_name: GCH
+data: map-data.yml
+
+# --- the stages every workflow shares, in order -------------------------------------------------------------------
+# `who` is one of: instructor, harness, outside (a person or an AI assistant, outside the harness). `text` follows it.
+stages:
+  - {id: start, name: "Start", who: instructor, text: "brings the material"}
+  - {id: plan, name: "Plan", who: harness, text: "resolves the request and writes a plain summary"}
+  - {id: approve, name: "One approval", who: instructor, text: "answers as a named person; the command only records it"}
+  - {id: write, name: "Write and check", who: outside, text: "writes the content, then checks it with the harness"}
+  - {id: produce, name: "Produce", who: harness, text: "verifies everything again and builds the draft"}
+  - {id: result, name: "Where it stops", who: instructor, text: "reviews local drafts at ready_for_human_review"}
+
+# --- the five workflow paths ----------------------------------------------------------------------------------------
+# `commands` are verbs of `cli`; build_map.py checks that each one is defined there.
+workflows:
+  - id: course_draft
+    name: "Course Draft"
+    surface: "Student-facing draft"
+    owner: authoring
+    cli: scripts/authoring_cli.py
+    gch: "gch authoring"
+    skill: .agents/skills/gch-course-draft/SKILL.md
+    runbook: runbooks/authoring/course_draft.yml
+    model: docs/course-draft-model.md
+    epoch: "{course_draft_epoch}"
+    kernel: "{course_draft_kernel}"
+    defaults: "Neutral site presentation {site_presentation} and the course draft baseline"
+    programs: "Quarto"
+    contracts: [contracts/authoring/course_draft_plan.yml, contracts/authoring/course_draft_approval.yml,
+                contracts/authoring/course_draft_bundle.yml]
+    commands:
+      plan: [offering-check, offering-plan-request, draft-plan]
+      approve: [draft-approve]
+      write: []
+      produce: [draft-produce]
+      later: [draft-revise, draft-render]
+    stages:
+      start: "A syllabus, and a choice of starting configuration P1 to P5"
+      write: "Complete pages and figures, listed in one bundle"
+      result: "A local draft course website with a preview"
+  - id: assessment_draft
+    name: "Assessment Draft"
+    surface: "Private, key-free"
+    owner: assessment_production
+    cli: scripts/assessment_production_cli.py
+    gch: "gch assessment"
+    skill: .agents/skills/gch-assessment-draft/SKILL.md
+    runbook: runbooks/assessment_production/assessment_draft.yml
+    model: docs/assessment-draft-model.md
+    epoch: "{assessment_epoch}"
+    kernel: "{assessment_draft_kernel}"
+    defaults: "Tagged PDF appearance {pdf_appearance} and problem-set structure {problem_set_structure}"
+    programs: "Pinned TeX Live 2026 tree (tagged) or XeLaTeX (untagged)"
+    contracts: [contracts/assessment_production/assessment_draft_plan.yml,
+                contracts/assessment_production/assessment_draft_approval.yml,
+                contracts/assessment_production/assessment_draft_source.yml]
+    commands:
+      plan: [draft-plan]
+      approve: [draft-approve]
+      write: [source-check]
+      produce: [draft-produce]
+      later: [draft-revise, draft-render]
+    stages:
+      start: "A request for one assessment, with its course context"
+      write: "One key-free source file"
+      result: "One private assessment PDF"
+  - id: assessment_program
+    name: "Assessment Program"
+    surface: "Private, key-free"
+    owner: assessment_production
+    cli: scripts/assessment_production_cli.py
+    gch: "gch assessment"
+    skill: .agents/skills/gch-assessment-program/SKILL.md
+    runbook: runbooks/assessment_production/assessment_program.yml
+    model: docs/assessment-program-model.md
+    epoch: "{assessment_epoch}"
+    kernel: "{assessment_program_kernel}"
+    defaults: "The Assessment Draft defaults, for every assessment it makes"
+    programs: "As for Assessment Draft"
+    contracts: [contracts/assessment_production/assessment_program_plan.yml,
+                contracts/assessment_production/assessment_program_approval.yml,
+                contracts/assessment_production/assessment_program_package.yml]
+    commands:
+      plan: [program-plan]
+      approve: [program-approve]
+      write: [source-check]
+      produce: [program-produce]
+      later: [program-guide-planning-export]
+    stages:
+      start: "The official syllabus: grades, dates and rules"
+      write: "One key-free source for each assessment, in batches"
+      result: "A private PDF for each assessment, and an account of every one planned"
+  - id: weekly_guide
+    name: "Weekly Instructor Guide"
+    surface: "Private, for the teacher"
+    owner: authoring
+    cli: scripts/authoring_cli.py
+    gch: "gch authoring"
+    skill: .agents/skills/gch-weekly-guide/SKILL.md
+    runbook: runbooks/authoring/weekly_instructor_guide.yml
+    model: docs/weekly-instructor-guide-model.md
+    epoch: "{guide_epoch}"
+    kernel: "{weekly_guide_kernel}"
+    defaults: "Teaching format {teaching_format}, the calm layout ({guide_layout})"
+    programs: "Microsoft Edge and Poppler"
+    contracts: [contracts/authoring/weekly_instructor_guide_plan.yml,
+                contracts/authoring/weekly_instructor_guide_approval.yml,
+                contracts/authoring/weekly_instructor_guide_document.yml]
+    commands:
+      plan: [weekly-guide-plan]
+      approve: [weekly-guide-approve]
+      write: [weekly-guide-document-check]
+      produce: [weekly-guide-produce]
+      later: [weekly-guide-revise, weekly-guide-render]
+    stages:
+      start: "The syllabus, the schedule and the instructor's privacy statement"
+      write: "One guide document for the week"
+      result: "A private guide and one clean teacher PDF"
+  - id: guide_program
+    name: "Instructor Guide Program"
+    surface: "Private, for the teacher"
+    owner: authoring
+    cli: scripts/authoring_cli.py
+    gch: "gch authoring"
+    skill: .agents/skills/gch-guide-program/SKILL.md
+    runbook: runbooks/authoring/instructor_guide_program.yml
+    model: docs/instructor-guide-program-model.md
+    epoch: "{guide_epoch}"
+    kernel: "{guide_program_kernel}"
+    defaults: "The weekly guide defaults, for every week it makes"
+    programs: "As for the weekly guide"
+    contracts: [contracts/authoring/instructor_guide_program_plan.yml,
+                contracts/authoring/instructor_guide_program_approval.yml,
+                contracts/authoring/instructor_guide_program_package.yml]
+    commands:
+      plan: [weekly-guide-program-plan]
+      approve: [weekly-guide-program-approve]
+      write: [weekly-guide-document-check]
+      produce: [weekly-guide-program-produce]
+      later: []
+    stages:
+      start: "As for one week, with every week of the term in the schedule"
+      write: "One guide document for each week the plan produces"
+      result: "A private guide and teacher PDF for each week, and an account of the term"
+
+# --- what crosses between the paths -------------------------------------------------------------------------------
+handoffs:
+  - from: assessment_program
+    to: assessment_draft
+    what: "Each approved assessment is made by the Assessment Draft kernel, under the one program approval."
+    evidence: docs/assessment-program-model.md
+  - from: guide_program
+    to: weekly_guide
+    what: "Each approved week is made by the weekly guide kernel, under the one program approval."
+    evidence: docs/instructor-guide-program-model.md
+  - from: assessment_program
+    to: weekly_guide
+    what: "The planning export tells a guide which assessments a week holds, never what is in them. Active since 2026-09-23; guides in teaching format {teaching_format} use none."
+    evidence: contracts/assessment_production/assessment_program_guide_planning_export.yml
+
+# --- beside the path ------------------------------------------------------------------------------------------------
+polish:
+  name: "Polish Toolkit"
+  cli: scripts/polish_cli.py
+  gch: "gch polish"
+  steps: [inspect, select, preview, approve, apply, recheck]
+  text: "Repairs a draft that already exists. One owner, one surface and one approval for each change, applied only if the file is unchanged since the preview."
+  evidence: docs/polish-model.md
+technical_review:
+  name: "Technical Review"
+  cli: scripts/technical_review_cli.py
+  text: "Version {technical_review}, a proposed candidate. Nothing selects it, and it is not one of the workflows."
+  evidence: docs/technical-review-model.md
+other_operations: >
+  The remaining runbooks (intake, the earlier authoring and assessment steps, secure variants, delivery preparation,
+  release review) are older or operator-guided procedures. They can be selected, and the validators exercise them, but
+  the five paths here are the ordinary ones.
+
+# --- what only a person does ----------------------------------------------------------------------------------------
+after_the_ceiling:
+  - "Read every page, and judge whether it is correct and right for the course"
+  - "Sign off correctness, accessibility and source rights"
+  - "Publish the website, post the PDFs to the LMS, and teach from the guide"
+no_code_for: "No code in the harness publishes, deploys, releases or writes to an LMS."

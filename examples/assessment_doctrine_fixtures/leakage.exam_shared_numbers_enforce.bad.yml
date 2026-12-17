@@ -1,0 +1,12 @@
+assessment_slice_policy:
+  mode: enforce
+bad_for:
+- ap_content_leakage
+expect_error_contains: forbidden
+members:
+- assessment_role: written_exam
+  card_ref: ex1
+  is_graded: true
+  public_overlap_detected: true
+  public_prep_slice_separation: shared_world_shared_numbers
+schema_type: ap_leakage

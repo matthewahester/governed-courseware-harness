@@ -1,0 +1,118 @@
+# v3 record — Assessment Draft PDF appearance (semantic-tagged successor,
+# CURR-ASSESSMENT-TAGGED-PDF-FOUNDATION-V01-002).
+#
+# SUCCESSOR, NOT AN EDIT. The v0.1.0 and v0.2.0 course-handout records are UNTOUCHED and remain
+# the resolution authority for every plan that already bound them. Every value under
+# handout_params below is IDENTICAL to course_handout_standard_v2: this record changes how the
+# document is RENDERED, not how the handout looks.
+#
+# DORMANT BY CONSTRUCTION. No epoch pairs this profile, the current-default selector is
+# unchanged, and there is no owner activation record. It is reachable only when a plan names it
+# explicitly as a `plan_override` pdf_appearance selection. Nothing resolves it by default, and
+# no Assessment Program artifact acquires it without being written to ask for it.
+#
+# SELECTED BY DATA, NOT BY NAME. The kernel never compares a profile id to decide how to render.
+# It renders tagged when a profile carries a VALID semantic_renderer block and legacy when a
+# profile does not, whatever either profile happens to be called.
+id: template_profile:assessment_pdf_style_course_handout_standard_tagged_v1
+kind: template_profile
+template_kind: assessment_pdf_style
+version: 0.1.0
+title: Assessment PDF appearance — course handout standard, semantically tagged (v0.1)
+surface: private
+lifecycle: active
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-TAGGED-PDF-FOUNDATION-V01-002: an earlier review found that produced
+    assessment PDFs carried no document structure, so a reader relying on structure met an
+    untagged page. This successor renders the SAME visual handout through a portable LuaLaTeX
+    toolchain that emits structure generated from the assessment source itself — headings, lists,
+    table header cells, figures with their own alternative text, formulas, and links — rather
+    than inferred from where ink landed on the page. The measured appearance is unchanged from
+    the v0.2 record.
+overrides_controls: false
+does_not_override: [boundary, release, correctness, source, security]
+handout_params:
+  typeface_request: times_new_roman
+  fontsize_pt: 12
+  margin_in: 1.0
+  line_spacing: 1.0
+  title_treatment: centered_large
+  name_date_rule: full_width
+  directions_heading_text: Instructions
+  monochrome: true
+  question_numbering: arabic_period
+  footer_page_number: centered
+  draft_note_text: "Draft — instructor review only."
+  response_rule_spacing_pt: 22.0
+  table_rules: booktabs
+  code_presentation: plain_indent
+  callout_presentation: outline_box
+  list_marker: bullet
+  overflow_guard: true
+  title_layout: stacked_with_term
+# The closed renderer block. Its PRESENCE is what selects the tagged renderer; its absence, on
+# every other profile, is the historical XeLaTeX path exactly. `identity` names the toolchain the
+# digests below were measured against; the ABSOLUTE root is supplied per run and is deliberately
+# not part of plan identity, because where a tree sits on a disk is not a property of the
+# approved assessment.
+semantic_renderer:
+  engine: lualatex_tagged
+  contract_version: 0.1.0
+  document_language: en-US
+  math_setup: mathml_se
+  toolchain:
+    identity: texlive-2026-assessment-tagging-v01
+    # Executables carry an explicit CLOSED ROLE. Nothing here is identified by list position, so
+    # reordering or extending this list can never change which programme is run.
+    executables:
+      - role: engine
+        relative_path: bin/windows/lualatex.exe
+        sha256: cc944a1db010b47fcf5ccb5d1b184cba208fe7fea9f18bec414940e6fd3e24a6
+      - role: resolver
+        relative_path: bin/windows/kpsewhich.exe
+        sha256: 90e5bd3477fb1af7f9d1f8c858de31137aab4df57b29928ba82b7d00b2dd85db
+    # The installed-tree record, verified before anything is compiled.
+    inventory:
+      relative_path: tlpkg/texlive.tlpdb
+      sha256: 60dc45b3cd3a82cc399b55c32d1a1521fea9612f6e7af581a8529954ba96eecf
+    # Each package names what the RESOLVER is asked for, so a run can prove that the file the
+    # engine will actually load is this contained file — not merely that a file with this digest
+    # exists somewhere under the root.
+    packages:
+      - kpse_name: tagpdf.sty
+        relative_path: texmf-dist/tex/latex/tagpdf/tagpdf.sty
+        sha256: 6392301f5ef785e468eef9ea5285f8cc2fc1602145690d79e56d5dde65b53b83
+      - kpse_name: pdfmanagement-init.sty
+        relative_path: texmf-dist/tex/latex/pdfmanagement/pdfmanagement-init.sty
+        sha256: e1a020a39f90384abd8aaa32abf0be862cd279117b46d97347ae92513ffb6928
+      - kpse_name: documentmetadata-support.ltx
+        relative_path: texmf-dist/tex/latex/latex-lab/documentmetadata-support.ltx
+        sha256: 14ae7fe0fb63e05bf57313be3eaadadd75e774aa7e83ee8d0b5e972c85ff27e3
+      - kpse_name: luamml.sty
+        relative_path: texmf-dist/tex/lualatex/luamml/luamml.sty
+        sha256: 8159bf3b1ef55f814defa767f11e4254313f7a8f4ac37a3cb7f8106e7772971c
+      - kpse_name: tikz.sty
+        relative_path: texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+        sha256: 6e39ff4fdf9f126aff28880a7dd59fccc0e6735409d92ca455cdd2a4f2b4db53
+      - kpse_name: hyperref.sty
+        relative_path: texmf-dist/tex/latex/hyperref/hyperref.sty
+        sha256: da65dca8a44a4946284e6344ed731c9c1c6629bf7bd636b176a0cb2ea50af0cb
+intake:
+  appearance_summary: >
+    a restrained black-and-white course handout: twelve-point Times type on US Letter
+    paper with one-inch margins, a centered three-line title naming the course,
+    assessment, and term, a clean Name and Date line where used, a short bold
+    Instructions heading, plainly numbered questions, well-spaced tables and
+    mathematics, a centered page number, and document structure for reading software
+note: >
+  The shared visual identity of every Assessment Draft family: page geometry, type, restraint,
+  and chrome only — never item content and never answer material. This record adds MECHANICAL
+  document structure to the rendered PDF. It makes no accessibility claim of any kind: it does
+  not establish PDF/UA conformance, accessibility conformance or certification, any Blackboard
+  Ally outcome, screen-reader or keyboard usability, human reading-order quality, mathematical
+  accessibility for any particular assistive-technology stack, or readiness of any sort. Those
+  are separate human judgements and none of them is performed here.

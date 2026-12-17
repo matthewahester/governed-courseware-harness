@@ -1,0 +1,11 @@
+# SYNTHETIC BAD template profile — claims to override controls (authority). MUST be rejected: a template
+# SHAPES artifacts and grants no control, release, correctness, or security authority.
+id: template_profile:bad_authority_claim
+kind: template_profile
+template_kind: site_layout
+version: 0.1.0
+title: "(bad fixture) template claiming control authority"
+surface: public
+lifecycle: active
+overrides_controls: true            # BAD: a template may never override controls
+does_not_override: [boundary]       # BAD: missing release/correctness/source/security

@@ -1,0 +1,147 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (shape + obligations).
+# CANDIDATE record of the Instructor Guide Program kernel v0.1 (operating-session proposal,
+# mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-001, 2026-08-28). Nothing here is ratified,
+# selected, or activated.
+id: contract:instructor_guide_program_approval
+kind: artifact_contract
+version: 0.2.0
+title: Instructor Guide Program approval (one recorded human decision over a whole course)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Operating-session proposal, mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-001 (2026-08-28).
+    The recording discipline mirrors contract:weekly_instructor_guide_approval exactly: the
+    harness records a decision a named human already made and can neither decide nor mint one.
+    The projection relationship into per-week child approvals is governed on the CHILD side by
+    contract:weekly_instructor_guide_approval 0.3.0 (decision_source
+    program_approval_projection + the closed program_authority block).
+summary: >
+  ONE recorded human approval of ONE resolved Instructor Guide Program plan. It binds the exact
+  resolved-plan filename and canonical digest, the exact plain-language summary filename and byte
+  digest, the one program target root, the one delivery root, a named human approver distinct
+  from the recording interface, the approved scope, and the explicit negative-authority block.
+  It is recorded only for the exact affirmative answer to the one program question; anything
+  else writes nothing. After it is recorded, per-week child approvals are derived as STRICT
+  PROJECTIONS of this one decision — each carrying this program question verbatim, the
+  projection decision source, and the closed program_authority block binding this record — and a
+  projected child approval may authorize NOTHING that was not already fixed by canonical digest
+  inside the approved program plan at the human-decision moment.
+what_it_does_not_do: >
+  It is NOT pedagogical acceptance of any produced guide; it certifies no correctness,
+  accessibility, timing, or completeness; it grants no publication, deployment, LMS, release,
+  promotion, distribution, or private-assessment access; it authorizes no real-course run; and
+  it can never be created by the harness deciding, inferring, defaulting, or auto-confirming
+  anything.
+the_one_question: >
+  "Approve this Instructor Guide program plan and create the private weekly guides and clean
+  teacher PDFs?" — asked exactly once, as the last line of the plain-language program summary,
+  and recorded verbatim on this approval AND on every projected child approval, because it is
+  the only question the human actually answered.
+required_fields:
+  - schema_type              # instructor_guide_program_approval
+  - approval_id              # igpa-<plan stem, <=60>-<digest[:8]>; ^igpa-[a-z0-9][a-z0-9.-]{2,80}$
+  - course_title             # for the human reader
+  - term_label               # for the human reader (e.g. "Fall 2099")
+  - plan_ref                 # the exact resolved-plan FILENAME (<stem>.resolved.<12hex>.yml; bare name)
+  - plan_digest              # the resolved program plan's canonical digest (64 lowercase hex)
+  - summary_ref              # program_approval_summary.<12hex>.md; scope equals plan_digest[:12]
+  - summary_sha256           # byte digest of the summary the human actually read
+  - target_root              # one approval, one program root; must equal the plan's
+  - delivery_root            # one approval, one delivery root; must equal the plan's
+  - approved_by              # a NAMED HUMAN; passes the repository's union human-authorship gate
+  - recorded_by              # the interface/session that wrote this file; NEVER equal to approved_by
+  - approved_on              # date the human decided
+  - decision_source          # direct_human_approval | explicit_approval_file — the PROGRAM
+                             #   approval is itself always a standalone human decision; the
+                             #   projection source belongs to CHILD approvals only
+  - approval_question        # the exact program question literal above
+  - response                 # the exact affirmative "approved"; anything else was never recorded
+  - scope                    # private_weekly_instructor_guide_program
+  - covers                   # the closed list below, complete and exact
+  - grants_no_authority      # the closed all-false negative-authority block below
+optional_fields:
+  - response_verbatim        # the human's own words, preserved beside the exact affirmative
+  - basis                    # short prose context for the decision
+  - revoked                  # boolean; a revoked program approval halts further projection and
+                             #   production; already-recorded child approvals keep their own
+                             #   standing and are revoked individually — an asymmetry stated
+                             #   here rather than hidden
+  - revocation               # exactly {revoked_by, revoked_on, reason}
+covers:
+  - child_plan_projection
+  - projected_child_approval_recording
+  - serial_child_production_through_weekly_kernel
+  - clean_pdf_delivery_per_week
+  - parent_manifest_receipt_and_report
+  - idempotent_re_entry_and_deterministic_settlement
+  - per_week_revision_and_rerender_under_projected_child_approvals
+  - exact_child_recovery
+grants_no_authority:
+  publication: false
+  deployment: false
+  lms_write: false
+  release: false
+  promotion: false
+  distribution: false
+  private_assessment_access: false
+  companion_access: false
+  correctness_acceptance: false
+  accessibility_signoff: false
+  pedagogical_acceptance: false
+  real_course_execution: false
+grants_no_authority_note: >
+  Every key is present and EXPLICITLY false so the negative space is part of what the human
+  approved rather than an inference from silence. real_course_execution is named beyond the
+  child's own eleven because the nearest misreading of a whole-course approval is "the course
+  may now be run": this approval covers one synthetic-fixture program under the candidate
+  kernel, and the first real-course run of ANY part of this family remains a separate
+  human decision. An extra truthy key inside this block refuses — a denial block is not a place
+  to hide a grant.
+the_harness_may_never_decide_an_approval: >
+  The recording interface serializes the response, the approver's identity, the date, and the
+  plan/summary digests, validates the result, and writes the digest-scoped immutable
+  program_approval.<12hex>.yml. Any response other than the exact affirmative refuses and writes
+  nothing; declining creates no approval, no projection, and no production state; the emitted
+  template (whose human-authority fields are deliberately unfilled and which carries a
+  template_note) is refused as an approval; and an existing approval file is never rewritten.
+binding_is_by_digest: >
+  plan_ref + plan_digest bind the exact resolved program plan; summary_ref + summary_sha256 bind
+  the exact summary bytes the human read — a changed summary is a changed decision; target_root
+  and delivery_root bind the two approved places, and a move of either is MATERIAL DRIFT. The
+  parent kernel re-reads this record and its bound summary FRESH FROM DISK before every child
+  act, and every production, resumption, and settlement seam re-measures all of it and refuses
+  MATERIAL DRIFT.
+retry_and_idempotency: >
+  Under the unchanged approval: technical retries, resumption after interruption, idempotent
+  recognition of a completed program, per-week child revision and rerender under the projected
+  child approvals, and exact child recovery spend no second authorization. A material program
+  change refuses and takes a revised plan, a FRESH approval, and a NEW target. Producing a held
+  or deferred week later is likewise a new plan and a fresh approval, never a quiet
+  continuation.
+approval_is_attributed_not_authenticated: >
+  Approval attribution is policy-attributed — screened against known automation and fabrication
+  markers — and is not cryptographic identity authentication. The claim ceiling says so rather
+  than implying more.
+checked_by: check:instructor_guide_program_approval_structure
+executable: scripts/_instructor_guide_program.py
+validator: scripts/validate_v3_instructor_guide_program.py
+reuses: >
+  authoring_draft_grant.non_human_author as the single union human-authorship gate;
+  polish_workbench.canonical_digest for the plan identity it binds; the weekly approval
+  checker's own question literal and projection vocabulary for the child side. No second gate
+  and no second digest implementation is introduced.
+control_traces:
+  - control:release_human_authority
+human_reserved: >
+  Making the decision this record records; revoking it; pedagogical acceptance of any produced
+  guide; authorizing any real-course run; every handover and release decision.
+limitations: >
+  A recorded decision about ONE program plan and TWO roots, nothing more. It activates no
+  kernel, selects no profile, accepts no pedagogy, authorizes no real course, and makes nothing
+  release-ready.
+repaired_at_v01_002: >
+  Mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-002 (2026-08-29). grants_no_authority is GENUINELY CLOSED: an unknown key refuses whatever its value — including a false-valued stranger, because an open denial vocabulary is how a grant eventually hides in one. The earlier checker refused only unknown TRUTHY keys.

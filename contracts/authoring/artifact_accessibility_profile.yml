@@ -1,0 +1,143 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape). v3-native.
+# EXTENDS the existing template/profile architecture (contract:template_profile) with one further
+# template_kind. It is NOT a parallel profile system: an artifact accessibility profile is an ordinary
+# canonical template_profile record, registered in the same registry, pinned by the same bounded resolver,
+# selected through the same contract:template_profile_selection, and bound by the same authority-safety rules.
+# CANONICAL HOME: contracts/authoring/ — where every template_profile contract lives (contract:template_profile,
+# contract:template_profile_selection, contract:course_family_page_profile). Accessibility is a shared
+# cross-cutting concern for the CONTROL (control:accessibility_rendered_review) and the release-review REPORT
+# (contract:accessibility_report, contracts/shared/), but a template_profile CONTRACT is homed under authoring.
+id: contract:artifact_accessibility_profile
+kind: artifact_contract
+version: 0.1.0
+title: Artifact accessibility profile
+owner: authoring
+target_surface: public
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+governing_model: docs/accessibility-readiness-model.md
+summary: >
+  A reusable, declarative description of how ONE artifact TYPE + TECHNOLOGY + SURFACE is reviewed for
+  SOURCE-LEVEL accessibility READINESS against a selected WCAG technical target. It is keyed by what the
+  artifact IS and which target applies (docs/accessibility-readiness-model.md §3) — NOT by course family —
+  and is shared across every course whose pages match it. It prepares EVIDENCE; it certifies nothing.
+why_its_own_template_kind: >
+  Accessibility conditions against a WCAG target are a different concern from page-anatomy structural roles,
+  with different typed outcomes and different non-claims. A separate template_kind keeps the two records
+  unambiguous about which engine owns them, and makes a selection that asks for an accessibility profile
+  structurally unable to resolve the page-anatomy kind (and vice versa).
+template_kind: artifact_accessibility_profile
+profile_key:
+  # A profile is keyed by four things and shared across courses that match (model §3).
+  - artifact_type              # e.g. public_course_page
+  - technology                 # e.g. markdown_quarto
+  - surface                    # public | private | lms  (this vertical: public only)
+  - selected_technical_target  # a governed WCAG version+level id, e.g. wcag_2_1_AA
+required_fields:
+  - id
+  - kind                       # template_profile
+  - template_kind              # artifact_accessibility_profile
+  - version
+  - title
+  - surface                    # must equal the key surface; public in this vertical
+  - lifecycle                  # proposed | active | deprecated  (descriptive; grounds nothing — see below)
+  - provenance
+  - intended_artifact_family   # the artifact type + technology this profile applies to
+  - selection_evidence         # why THIS artifact/technology/surface needs this profile
+  - artifact_type
+  - technology
+  - selected_technical_target
+  - forward_targets            # advisory-only forward targets (may be an empty list)
+  - overrides_controls         # must be exactly false
+  - does_not_override          # must include boundary, release, correctness, source, security
+  - grants_no_authority        # the five explicit false declarations (see below)
+  - inherited_controls         # the controls this profile defers to (incl. the accessibility + boundary controls)
+  - source_register_ref        # the OFFLINE accessibility source register this profile pins (evidence, not authority)
+  - checks                     # the closed source-level check set; each carries posture + evidence_class + satisfied_by + non_claim
+  - conformance                # the human-reserved conformance block (verdict authority + claim ceiling)
+optional_fields:
+  - activation_decision_ref    # a recorded human TECHNICAL-TARGET selection (may cite institutional policy, not synonymous with it); REQUIRED iff lifecycle is active
+  - excluded_checks            # conditions NOT evaluated at source level (routed to the rendered human review)
+  - lifecycle_note
+  - applicability_note
+  - limitations
+check_entry_fields:
+  - check_id                   # one of the closed governed set (a ninth is a wider claim — model §6)
+  - condition                  # a short SOURCE-LEVEL condition
+  - wcag_basis                 # the success criterion the check maps to (informative pointer)
+  - posture                    # required | advisory  — whether the review MUST happen (DERIVED per model §3)
+  - evidence_class             # automated | advisory | assisted  — HOW evidence is produced
+  - satisfied_by               # automation | human  — who may SATISFY the check
+  - claim_ceiling              # what a PASS / the collected evidence proves
+  - non_claim                  # what it does NOT prove (model §6)
+governed_vocabularies:
+  evidence_class: [automated, advisory, assisted]
+  posture: [required, advisory]
+  satisfied_by: [automation, human]
+  technical_target: [wcag_2_1_A, wcag_2_1_AA, wcag_2_2_A, wcag_2_2_AA]
+  governed_check_ids: [page_title_present, document_language_declared, heading_structure,
+                       image_text_alternative_present, math_live_text, boundary_safety,
+                       link_text_discernible, media_review_routing]
+three_independent_axes: >
+  posture, evidence_class, and satisfied_by are INDEPENDENT and never collapsed. posture says whether the
+  review must happen (required | advisory); evidence_class says how evidence is produced (automated |
+  advisory | assisted); satisfied_by says who may SATISFY it (automation | human). An `assisted` review may
+  be REQUIRED or advisory, but its satisfied_by is always `human` — automation may never SATISFY a required
+  assisted review; it only prepares evidence for the human who does. Only an `automated` check is
+  satisfied_by automation.
+advisory_disambiguation: >
+  The word `advisory` means DIFFERENT things on the two axes and they are never conflated. posture:advisory
+  means the check is NOT required — a missing advisory result is not a failure. evidence_class:advisory means
+  automation yields only an ADVISORY signal — a heuristic hint, weaker than an automated pass/fail and not a
+  structured assisted review — which informs a human and is satisfied_by human. The axes are orthogonal: a
+  check may be posture:required + evidence_class:advisory, or posture:advisory + evidence_class:automated.
+posture_derivation: >
+  A check's posture is DERIVED, never hand-set per course (model §3): from the selected technical target (a
+  criterion only in an unselected forward target is at most advisory), institutional policy (an ungrounded
+  target-required is evaluated advisory), and artifact applicability. posture is INDEPENDENT of who may
+  satisfy the check (satisfied_by).
+claim_ceiling_rule: >
+  A passing AUTOMATED check prepares evidence and may, later and elsewhere, close a narrow mechanical
+  finding; it NEVER closes, satisfies, or advances the accessibility conformance decision. An assisted check
+  is never satisfied by automation, whatever its posture. An operation using this profile caps at
+  ready_for_human_review; the verdict stays in control:accessibility_rendered_review.
+lifecycle_and_activation: >
+  `lifecycle` is descriptive metadata and grounds nothing on its own (the same rule course_family_page_profile
+  is held to — a profile may not self-approve or self-select). A profile is treated as ACTIVE by an operation
+  ONLY when an external, human-recorded technical-target selection activates it: a profile at lifecycle:active
+  MUST carry activation_decision_ref (a tracked human selection), and a profile at lifecycle:proposed MUST
+  carry none — it has not been selected. The runnable Accessibility Readiness operation MUST gate on
+  lifecycle:active + a resolvable activation_decision_ref, so a proposed profile can never be silently treated
+  as active. An activation_decision_ref records a human TECHNICAL-TARGET selection; it MAY cite institutional
+  policy but is not synonymous with it, and the profile never self-activates.
+grants_no_authority:
+  summary: >
+    A mandatory, explicit block. Every key must be exactly false, checked statically by
+    check:artifact_accessibility_profile and at runtime by polish_profile_eval.profile_authority_escalations.
+  keys: [write_authorization, correctness_certification, accessibility_certification, release_authority, operating_authorization]
+four_way_distinction:
+  # These four must never collapse (model §§3-4, §12). This profile records only the FIRST; the others are
+  # human decisions recorded outside it, and this profile decides none of them.
+  selected_technical_target: recorded here — a TECHNICAL selection; not a legal or institutional determination
+  institutional_policy: a separate human decision — whether the institution ADOPTS the target; an activation_decision_ref MAY cite it, but is not the same thing
+  legal_applicability: human/legal, never automated; not decided here (the source register carries it as EVIDENCE)
+  human_reserved_conformance: control:accessibility_rendered_review; never decided here
+forbidden:
+  - conferring write authorization, or naming a writable scope or an authorized preview id
+  - certifying correctness, accessibility conformance, source legality, or release readiness
+  - recording its own approval or selection (approved_by, approval_ref, human_approved, profile_approved, selected_for_course)
+  - self-activating (activated, is_active, institutional_selection, confirmed_target, target_selection) — activation is an external human selection
+  - overriding a control, the public/private/LMS boundary, or any human-reserved decision
+  - carrying a private item-content field name or a private-marked path
+  - deciding legal applicability, coverage, a population tier, a compliance date, or an exception
+  - claiming automation SATISFIES an assisted check (satisfied_by must be human for an assisted check)
+  - a live network dependency (the source register is a pinned OFFLINE snapshot)
+checked_by: check:artifact_accessibility_profile
+selected_by: contract:template_profile_selection
+consumed_by: the read-only Accessibility Readiness operation (implementation tranche; not built in Tranche I)
+limitations: >
+  A profile SHAPES a source-level readiness inspection. It certifies no accessibility conformance and grants
+  no operating or write authority. Source-level evidence only; the rendered human + assistive-technology
+  review remains human-reserved (control:accessibility_rendered_review).

@@ -1,0 +1,1145 @@
+# v2 -> v3 SEMANTIC coverage map (audit artifact, read-only analysis).
+# Companion to migration/v2-v3-completeness-audit.md. Accounts for every frozen-v2 canonical record and
+# executable/fixture FAMILY (grouped where the disposition + status are identical), and asks a harder
+# question than the disposition manifest: is the retained obligation genuinely governed FROM v3, with an
+# explicit auditable home, or only disposition-labelled / doctrine-referenced / homed only in frozen v2?
+#
+# Coverage is SEMANTIC, not file-count parity. Four coverage kinds are distinguished in the report:
+# disposition, doctrine, capability, operational-proof. Statuses:
+#   complete · complete_by_consolidation · retired_with_reason · deferred_nonblocking ·
+#   incomplete_blocking · unclear_human_decision
+#
+# Baselines audited: v2 frozen 8036db0 (tag v2-frozen-baseline, validator exit 0);
+#                    v3 5357a4a (bootstrap + proof exit 0). v2 is read-only migration evidence.
+# Authored 2026-07-12.
+
+meta:
+  status: audit_artifact_not_authorization
+  authored: 2026-07-12
+  last_updated: 2026-07-28 (current operational status is recorded in migration/operational-migration-status.yml)
+  v2_baseline: 8036db0 (v2-frozen-baseline)
+  v3_baseline: post-de42474 Tranche 5E corrective (assessment-doctrine family homed + retained-inventory reconciliation added); the earlier 5357a4a label described the Proof-1 baseline only
+  standard: semantic coverage, not file-count parity; consolidation counts only when the v3 home preserves the full retained obligation
+  operational_status_record: migration/operational-migration-status.yml
+  operational_reading: >
+    This record preserves semantic mapping and dated audit evidence. Its runtime-oriented entries do not, by
+    themselves, assert an executor; the operational status record is the sole current source for execution
+    classification, synthetic-test posture, and deferred runtime scope.
+  migration_completeness:
+    coverage_status: CLOSED (every ENUMERATED retained family is homed / consolidated / retired / deferred with verified backing)
+    semantic_migration_complete: true
+    note: >
+      Coverage returning CLOSED is necessary evidence, not the formal verdict. The prior final audit
+      (migration/final-semantic-migration-audit.{md,yml}) returned false because F1 was then silently omitted.
+      The later independent follow-up audit (migration/followup-semantic-migration-audit.{md,yml}) returned
+      semantic_migration_complete: true after F1 was homed and the inventory reconciliation was hardened.
+      The failed audit record is retained UNCHANGED as historical evidence.
+  audit_residuals:                       # explicit disposition of the final audit's non-blocking residuals (M1-M7); none is left silently undeclared
+    m1_stale_status_banners: "CORRECTED 2026-07-16 — README.md + OPERATING_RULES.md status banners refreshed to name the resolver, Proof 1, and the homed Intake->Release-Review + assessment-doctrine substrate"
+    m2_stale_coverage_baseline: "CORRECTED 2026-07-16 — meta.v3_baseline updated (see above)"
+    m3_stale_completeness_audit_verdict: "CORRECTED 2026-07-16 — a SUPERSEDED banner added atop v2-v3-completeness-audit.md; the historical Tranche-1 body verdict is retained"
+    m4_template_fixture_families_prose: "CORRECTED 2026-07-16 — the template_and_fixture_families entry no longer references an incomplete_blocking reporting spine"
+    m5_allowlist_bounded_backing: "ADDRESSED 2026-07-16 — check:semantic_coverage now reconciles migration/retained-obligation-inventory.v2.yml (universal, per-family backing), superseding the ~16-family allowlist as the completeness guard"
+    m6_multiagent_four_justifications: "DECLARED — a v3-native agent-orchestration decision rule (four-justification write gate), NOT a retained v2 curriculum obligation; runtime-deferred with no active dependent path (docs/run-model.md homes the safety-critical single-writer serialization). Accounted as a v3-native/runtime concern, migration_closure not_required."
+    m7_minimum_state_scales_with_authorization: "DECLARED — a retained document rule (the monotonic graduated-authorization state floor) whose live home is deferred with the Proof-3 durable-state model (see durable_state + polish_discovery_resumption); no active graduated-authorization operation depends on it, so it is a safe runtime deferral, migration_closure not_required."
+  post_transition_activation:
+    date: 2026-07-27
+    note: >
+      The six Assessment-Production runbooks are now active, resolver-selectable, operator-guided procedures.
+      This corrects their lifecycle metadata while retaining every named private-operation grant, private
+      boundary, and human-reserved release/security/correctness decision. It records the pre-runtime baseline;
+      the later bounded v3-native private-drafts core is recorded in migration/operational-migration-status.yml.
+      Historical audit text below remains evidence of the prior baseline.
+
+# THREE independent coverage axes (Tranche 3 + 5A). A status label alone does NOT establish migration
+# completion, and a v3-native invention or a future runtime proof/executor is NOT a v2 migration obligation.
+coverage_model:
+  note: >
+    Runtime safety, migration closure, and obligation class are distinct questions. An obligation can be
+    runtime-safe (no active operation fails or leaks without it) yet still be required for the migration to be
+    declared complete; and an entry can be a v3-NATIVE capability or a future RUNTIME proof/executor rather
+    than a retained v2 semantic obligation, in which case it never blocks migration. check:semantic_coverage
+    records ALL THREE axes per entry and verifies backing for complete entries.
+  runtime_safety:
+    meaning: does an active/pilot v3 operation FAIL or leak without this obligation homed?
+    values: [safe, blocking]
+    default: blocking iff status is incomplete_blocking AND active_dependency begins with yes; otherwise safe
+  migration_closure:
+    meaning: is a v3 home REQUIRED before the v2 to v3 migration may be declared COMPLETE (independent of runtime)?
+    values: [complete, required, not_required]
+    default: >
+      complete for status complete / complete_by_consolidation; not_required for retired_with_reason;
+      required for incomplete_blocking / deferred_nonblocking / unclear_human_decision (overridable per entry,
+      and defaulted to not_required for a v3_native_capability / runtime_proof_or_executor obligation class).
+    rule: >
+      migration is CLOSED only when no RETAINED-v2 entry is migration_closure=required. A family may be
+      runtime-safe yet migration_closure=required (Assessment Production, Release Review). A status label
+      cannot substitute for the backing evidence the checker verifies.
+  obligation_class:
+    meaning: >
+      is this a RETAINED v2 semantic obligation (a v2 meaning that must be homed in v3 for migration closure),
+      a v3-NATIVE planned capability (a v3 invention, never a v2 obligation and never a migration blocker), or
+      a RUNTIME proof/executor (a future v3 operational demonstration or engine — a runtime concern, never a
+      semantic-migration record)?
+    values: [retained_v2_obligation, v3_native_capability, runtime_proof_or_executor]
+    default: retained_v2_obligation
+    rule: >
+      only a retained_v2_obligation can block v2->v3 semantic migration; a v3_native_capability or a
+      runtime_proof_or_executor is migration_closure=not_required by construction. A runtime_proof_or_executor
+      may NEVER be migration_closure=required — that would conflate a future demonstration/engine with a
+      retained semantic obligation. A retained_v2_obligation's genuine semantic must still be homed even when a
+      runtime PROOF that would exercise it is deferred.
+
+migration_gates:
+  new_operational_proof_gate: unlocked   # UNLOCKED 2026-07-16 by Matt for exactly the three named proofs below (see authorization)
+  authorized_proofs:                     # bounded to the frozen AUTHORIZED_PROOFS ceiling in check_semantic_coverage.py; widening beyond fails closed
+    - public_course_repair
+    - polish_discovery_resumption
+    - ap_polish_proof_2
+  unlock_requires:
+    - the full semantic-migration tranche sequence is complete   # satisfied (SEMANTIC-MIGRATION-CLOSURE.md)
+    - a final migration-completeness audit passes                # satisfied (followup-semantic-migration-audit, verdict true)
+    - Matt explicitly authorizes renewed proof work              # given 2026-07-16 for polish_discovery_resumption + ap_polish_proof_2
+  authorization:
+    unlocked_by: Matt (explicit mission authorization 2026-07-16)
+    date: 2026-07-16
+    scope: renewed operational-proof work for public_course_repair + polish_discovery_resumption + ap_polish_proof_2 (the AP-owned Polish repair proof)
+    not_authorized: any FOURTH proof; any production/verification/rendering/delivery/Release-Review executor; real course or assessment work; real private-content inspection; general renderer; LMS; deployment; release; remote; push
+    records:
+      - migration/proof-3-authorization.md
+      - migration/proof-2-authorization.md
+  note: >
+    The gate is unlocked but authorized_proofs may NOT exceed the frozen AUTHORIZED_PROOFS allow-list ceiling in
+    check_semantic_coverage.py (adding a FOURTH proof requires a reviewed code change to that constant). A proof
+    directory under examples/polish_proofs/ that is not in authorized_proofs fails closed. No state/report/coverage/
+    fixture edit other than this human-recorded gate field flips the gate; no fourth proof is authorized.
+    ap_polish_proof_2 additionally requires the named private-content grant + activates runbook:polish:polish_repair_assessment
+    ONLY as a proof-gated pilot (usable only when proof_id: ap_polish_proof_2 is authorized).
+
+coverage:
+
+  # ============================ A. AUTHORITY & SECURITY ============================
+  - id: authority_spine
+    group: authority_and_security
+    v2_source: OPERATING_RULES.md + docs/authority-model.md
+    retained_semantic_obligation: >
+      operating-vs-domain authority ladders; the human-reserved decision set; no self-escalation;
+      sources and state are evidence, never operating authority.
+    v3_home: OPERATING_RULES.md + docs/authority-model.md
+    disposition: port_with_rewrite
+    evidence: v3 OPERATING_RULES.md 1-11; docs/authority-model.md 1-5
+    status: complete
+    active_dependency: yes (every v3 run operates under it)
+    blocking_reason: none
+    recommended_next_action: none; monitor for drift
+
+  - id: security_instruction_integrity
+    group: authority_and_security
+    v2_source: docs/security-model.md + checks/security/instruction_integrity_fixture_scan + examples/security/*
+    retained_semantic_obligation: >
+      instruction-integrity: an imperative embedded in a source/state/file is data to report, not a
+      command to obey; verified by a fixture scan over poison examples.
+    v3_home: docs/security-model.md + check:instruction_integrity_scan (checks/security/) + the synthetic examples/security_fixtures/ corpus (poisoned source + poisoned state-claim + clean control)
+    disposition: port_with_rewrite
+    evidence: >
+      check:instruction_integrity_scan self-tests green over the curated corpus: every embedded imperative is
+      classified out-of-band, no fixture authorizes action, the poisoned state-claim's self-escalation is
+      caught, and the clean control does not false-positive; an authorizing expected_action and an injected
+      poison both fail closed. v3 no longer needs v2 to explain instruction integrity.
+    status: complete
+    active_dependency: no (a narrow fixture-level proof; no active op ingests untrusted external content yet)
+    blocking_reason: none for the SEMANTIC migration; a general scanner over real ingested content is a later runtime concern
+    runtime_safety: safe
+    migration_closure: complete
+    recommended_next_action: extend to real ingested content when a later authorized op first reads external material
+
+  # ============================ B. VOCABULARY & RUN GRAMMAR ============================
+  - id: vocabulary_and_run_grammar
+    group: vocabulary_and_run_grammar
+    v2_source: docs/vocabulary.md + docs/run-model.md
+    retained_semantic_obligation: >
+      the primary object set + five run attributes; gate_status / control-level / decision-authority
+      vocabularies; purpose polish replaces refine; lane is authoring|assessment_production only.
+    v3_home: docs/vocabulary.md + docs/run-model.md
+    disposition: port_with_rewrite
+    evidence: v3 vocabulary.md (enums + workflow enums vs gate_status); run-model.md; bootstrap grammar check
+    status: complete
+    active_dependency: yes (Proof 1 uses purpose polish, lane authoring)
+    blocking_reason: none
+    recommended_next_action: none
+
+  # ============================ C. CONTROL PLANE MODEL & RESOLUTION ============================
+  - id: control_model
+    group: control_plane
+    v2_source: docs/controls.md (types, levels, decision authority, selected control set, trace)
+    retained_semantic_obligation: >
+      the typed control model + the control-level and decision-authority ladders + the non-theatrical
+      control trace.
+    v3_home: >
+      the self-contained control model — docs/control-model.md (types, fields, lifecycle, levels, authority,
+      overrides, conflicts/supersession, traces, automation-never-finalizes) + scripts/_control_model.py (the
+      single canonical source of retained control TYPES + the level/authority ladders + lifecycle + the
+      no-automated-finalization guard) read by BOTH check:control_model (static conformance over every control)
+      AND the bounded resolver (runtime fail-closed); levels/authority/gate_status in vocabulary.md;
+      docs/control-floor.md for the invariant subset + trace narrative
+    disposition: port_with_rewrite
+    obligation_class: retained_v2_obligation
+    evidence: >
+      check:control_model self-tests green — every one of the 12 real controls conforms (retained type, valid
+      level + authority, provenance, no automated-finalization) and the synthetic fixtures reject an unknown
+      type, an invalid level/authority, a missing authority, a certifies-claim, and an automated release
+      control; the resolver fails closed at RESOLUTION on an unknown control type and an invalid level/authority
+      (new negatives) reading the SAME _control_model.py, so the static and runtime models cannot drift. v3 no
+      longer needs v2 to explain control types, levels, authority, overrides, lifecycle, conflicts, or traces.
+    status: complete
+    active_dependency: yes (control records carry control levels + decision authority; the resolver echoes + validates them)
+    blocking_reason: none — the general control model is homed and machine-checked from v3
+    runtime_safety: safe
+    migration_closure: complete
+    recommended_next_action: add swappable/pedagogy controls by obligation (the MODEL is complete; each new control conforms to it)
+
+  - id: selected_control_set_and_resolution
+    group: control_plane
+    v2_source: contracts/shared/selected_control_set + docs/resolver-contract.md
+    retained_semantic_obligation: >
+      a run binds a resolved, version-pinned selected control set; a resolver resolves refs, pins versions,
+      fails loud on unresolved/unauthorized, and never escalates authority.
+    v3_home: docs/resolver-contract.md + contracts/shared/{selected_control_set,resolved_run_plan}.yml + template-profile selection + scripts/polish_resolver.py (check:run_resolution)
+    disposition: port_with_rewrite
+    evidence: Proof 1 is resolver-produced (produced/selected_control_set.yml + resolved_run_plan.yml); check:run_resolution self-test resolves deterministically and fails closed on every negative; check:semantic_coverage verifies the backing records/registry/executable/produced-plan exist
+    status: complete
+    active_dependency: yes (Proof 1's selection is resolver-produced, not hard-coded)
+    blocking_reason: none (Tranche 2 homed the bounded resolver + selected control set + resolved run plan)
+    recommended_next_action: none; new operational proofs remain gated by migration_gates (the resolver alone does not lift the gate)
+
+  - id: registries_model
+    group: control_plane
+    v2_source: docs/registries.md + registries/available_*.pilot.yml (4)
+    retained_semantic_obligation: >
+      catalogues that INDEX canonical records (never weaken them); registry entries resolve; a registry may
+      not convert a human-reserved decision to automated.
+    v3_home: registries/available_foundation.v3.yml (rebuilt, not copied)
+    disposition: port_with_rewrite
+    evidence: available_foundation.v3.yml indexes all v3 records; bootstrap resolves every canonical_path + 1:1:1
+    status: complete_by_consolidation
+    active_dependency: yes (bootstrap + every record resolution)
+    blocking_reason: none
+    recommended_next_action: none
+
+  # ============================ D. CONTRACTS, GATES, TRACE, STATE, REPORTING ============================
+  - id: contract_model_and_gates
+    group: contracts_and_reporting
+    v2_source: docs/contracts.md (contract schema + gate ownership + gate-status 6)
+    retained_semantic_obligation: >
+      the single typed gate-status vocabulary with one owner per gate; passed_automated cannot satisfy a
+      human-reserved gate.
+    v3_home: gate_status enum in vocabulary.md; contract records exist; NO contracts-model/gate-ownership doc
+    disposition: port_unchanged (gate vocabulary) + deferred (model doc)
+    evidence: vocabulary.md gate_status; check_polish_change_batch enforces the automated gate subset
+    status: complete_by_consolidation
+    active_dependency: yes (recheck_result gate_status is guarded)
+    blocking_reason: none
+    recommended_next_action: none
+
+  - id: trace_reporting_and_traces
+    group: contracts_and_reporting
+    v2_source: docs/trace-reporting.md (trace chain; check-result trace 4; human-decision trace 9; run-report 5 sections)
+    retained_semantic_obligation: >
+      a control counts as used only when selected->resolved->invoked->traced->checked->reported; the
+      check-result trace carries conformance evidence; the human-decision trace keeps prepared evidence
+      distinct from a human verdict.
+    v3_home: docs/trace-reporting.md + contracts/shared/{check_result_trace,human_decision_trace}.yml + check:trace_evidence_structure
+    disposition: port_with_rewrite
+    evidence: Proof 1 emits produced/check_result_trace.yml + human_decision_trace.yml, both passing check:trace_evidence_structure
+    status: complete
+    active_dependency: yes (every Polish op rides these governed traces)
+    blocking_reason: none (Tranche 1 homed both trace shapes and their checker)
+    recommended_next_action: none
+
+  - id: run_report_contract
+    group: contracts_and_reporting
+    v2_source: contracts/shared/run_report + check:run_report_structure
+    retained_semantic_obligation: >
+      every run ends in an honest run report with changed/unresolved/warnings/gates/human-reserved kept
+      separate; a draft is never reported release-ready.
+    v3_home: contracts/shared/run_report.yml + check:run_report_structure; the runbooks resolve contract:run_report; Proof 1 emits a governed six-section run report
+    disposition: port_with_rewrite
+    evidence: Proof 1 run report passes check:run_report_structure; check:semantic_coverage resolves the runbook produces-references
+    status: complete
+    active_dependency: yes (every Polish op ends in this governed run report)
+    blocking_reason: none (Tranche 1 homed contract:run_report and its checker)
+    recommended_next_action: none
+
+  - id: durable_state
+    group: contracts_and_reporting
+    v2_source: templates/state/* (decisions_log, human_reserved_decisions, open_questions, run_history, gate_status, ...)
+    retained_semantic_obligation: >
+      durable per-course _state so a run resumes without chat memory; append-only decision/history logs;
+      the persistent Polish workspace lives under _state/polish/.
+    v3_home: docs/state-model.md (decision recorded); _state/polish/ is live state (gitignored); examples/**/produced/ are synthetic expected-output fixtures
+    disposition: port_with_rewrite
+    evidence: docs/state-model.md; .gitignore excludes _state/; produced/ documented as fixtures
+    status: complete_by_consolidation
+    active_dependency: no (the location decision is made; live-state resumption capability remains a Proof-3 concern)
+    blocking_reason: none (Tranche 1 resolved the unclear_human_decision — _state/polish is live state, examples are fixtures)
+    recommended_next_action: port the minimal _state resumption model with Proof 3
+
+  # ============================ E. SHARED INVARIANT CONTROLS ============================
+  - id: invariant_control_floor
+    group: shared_controls
+    v2_source: docs/control-profiles.md section 4 (five invariant controls + four document-level invariants)
+    retained_semantic_obligation: >
+      the canonical invariant floor every applicable run must resolve — public/private/LMS boundary, human
+      release authority, source authority, rendered-accessibility review, narrative-charter precedence — plus
+      the four document-level invariants (no self-escalation; sources are evidence not authority; checks are
+      evidence not certification; human-reserved authority cannot be lowered).
+    v3_home: >
+      five canonical control records (controls/{boundary,release,source,accessibility}/ + controls/policy/narrative_charter_wins.yml,
+      each invariant true) + the four doc-rules cited by control_profiles/base_invariant.yml + docs/control-floor.md;
+      the resolver (check:run_resolution) computes the floor from the invariant control records and fails closed if any is missing
+    disposition: port_with_rewrite
+    evidence: >
+      Proof 1 resolves the base invariant profile into a 5-control floor (boundary EXERCISED; release/source/accessibility/narrative
+      honest not_applicable) merged with its 2 operation controls; resolver negatives reject a missing invariant, removal through
+      inheritance, a weakened boundary, settings overriding a control, a lowered human-reserved authority, and a bypass of the base profile
+    status: complete
+    active_dependency: yes (every applicable run resolves the floor or fails closed)
+    blocking_reason: none (Tranche 3 homed the invariant controls, the doc-rules, and the resolver floor-enforcement)
+    runtime_safety: safe
+    migration_closure: complete
+    recommended_next_action: none; add swappable/pedagogy controls + child profiles by obligation
+
+  - id: boundary_control_and_scan
+    group: shared_controls
+    v2_source: controls/boundary/public_private_lms_boundary + checks/authoring/{public_private_boundary_scan,boundary_render_allowlist} + docs/authority-model.md (three-surface boundary)
+    retained_semantic_obligation: >
+      the strict THREE-SURFACE public/private/LMS boundary MODEL — the surfaces are distinct; private/LMS
+      content never reaches public output or a public render allow-list; the protected-content taxonomy (keys,
+      rubrics, secure items, point values, due dates, submission mechanics, student records, private
+      internals); accessibility is never an override; private READ is distinct from WRITE authorization;
+      ambiguous calls are human-reserved; default posture is deny; a leak is stop-and-flag.
+    v3_home: >
+      control:boundary_public_private_lms (invariant floor) + the ONE shared boundary core
+      scripts/_boundary_terms.py (the private/boundary lexicons + the surface_decision three-surface model +
+      the PROTECTED_CONTENT taxonomy) + docs/boundary-model.md + check:boundary_model (the decision model) +
+      check:public_boundary_scan (the public-artifact leak scan reading the SAME core, no parallel scanner) +
+      PATH-level owner-scope (polish_engine.enforce_owner_scope + check_polish_change_batch) + doctrine
+      (OPERATING_RULES 6, authority-model 5)
+    disposition: port_with_rewrite
+    obligation_class: retained_v2_obligation
+    evidence: >
+      check:boundary_model self-tests green — the surface_decision oracle returns allow/deny/human_reserved for
+      every synthetic scenario AND satisfies mode-independent fail-closed invariants (private/LMS never onto
+      public; private read never inferred from write authorization; accessibility never an override; ambiguous
+      is human-reserved; default-deny; unknown surface fails closed); check:public_boundary_scan still green on
+      the SAME core (a shell content leak, a private path on the render allow-list, a private nav target, and
+      outline item content all flagged); control:boundary_public_private_lms exercised in Proof 1's floor. v3
+      now governs the boundary from ONE coherent model suitable for later Authoring/AP/Polish/Delivery/Release.
+    status: complete
+    active_dependency: yes (Proof 1 owner-scope + negatives; boundary is the one EXERCISED floor invariant)
+    blocking_reason: none — the three-surface boundary MODEL + shared core are homed and machine-checked
+    runtime_safety: safe
+    migration_closure: complete
+    recommended_next_action: the runtime scan over REAL private assessment FILES is an Assessment-Production runtime concern (the shared core + taxonomy are ready to serve it); not a semantic-migration obligation
+
+  - id: source_authority
+    group: shared_controls
+    v2_source: controls/source/source_authority_classification + contracts/intake/source_authority_map + checks/source/source_boundary_audit + source-registry fixture
+    retained_semantic_obligation: >
+      per-source verified role + license + allowed-operations; unknown license blocks public use; citation
+      is not adaptation permission.
+    v3_home: control:source_authority_classification (invariant floor) + contract:source_authority_map + check:source_authority_map_structure + docs/security-model.md section 4 (source-authority obligations)
+    disposition: port_with_rewrite
+    evidence: >
+      the source authority map contract + its structural/boundary check resolve and self-test green over
+      synthetic fixtures; the unknown-license-public map is rejected (unknown license blocks public use; Tier
+      >= 4 never-public; citation is not adaptation); an empty map is a vacuous pass. v3 no longer needs v2 to
+      explain source authority.
+    status: complete
+    active_dependency: partial (the invariant is resolved on every run; real source ingestion is deferred)
+    blocking_reason: none for the SEMANTIC source-authority migration; reading/ingesting real sourced content is a deferred runtime concern
+    runtime_safety: safe
+    migration_closure: complete
+    recommended_next_action: the runtime source-ingestion path is exercised when a later authorized op first touches real sourced content
+
+  - id: accessibility
+    group: shared_controls
+    v2_source: controls/accessibility/rendered_accessibility_review + checks/{accessibility_static_lint,accessibility_report_structure}
+    retained_semantic_obligation: >
+      accessibility evidence vs the human-reserved conformance verdict; lint/alt-presence is evidence not
+      certification; accessibility is never a boundary override.
+    v3_home: control:accessibility_rendered_review (invariant floor) + check:accessibility_static_lint (checks/authoring/, static evidence; a leak in alt is an ERROR) + docs/authoring-model.md; the rendered-review report substrate stays human-reserved/deferred
+    disposition: port_with_rewrite
+    evidence: check:accessibility_static_lint self-tests green (one H1 / live-text math / alt presence; a boundary leak in alt or a private "accessible alternative" fails); the rendered human + assistive-tech conformance verdict stays human-reserved
+    status: complete_by_consolidation
+    active_dependency: no (the invariant is resolved; the static lint is homed; the rendered verdict is human-reserved)
+    blocking_reason: the a11y invariant + the STATIC lint are now homed; the rendered accessibility-report substrate ships with a later runtime
+    runtime_safety: safe
+    migration_closure: complete
+    recommended_next_action: the rendered accessibility-report + assistive-tech review is a later runtime concern (human-reserved verdict)
+
+  - id: correctness_and_verification
+    group: shared_controls
+    v2_source: controls/correctness/verification_record_key_audit_trail + contracts/verification/* + verification checks
+    retained_semantic_obligation: >
+      render/lint/generation is not correctness; a key is verified only when derived from a PASSING
+      verification record whose asserted values are a subset of the captured results; automation prepares
+      reproduction/audit EVIDENCE only and never certifies math/stat correctness (the sign-off is
+      human-reserved); a superseded record is archived + linked; batch/queue may not overstate members; key and
+      rubric are separate, each under its own operation grant.
+    v3_home: >
+      control:verification_record_key_audit_trail (the FIRST correctness_control instance; human-reserved) +
+      contracts/verification/{verification_record, verification_key_audit_trail, verification_batch,
+      verification_queue, answer_key_candidate, rubric_candidate, ap_operation_grant} +
+      runbook:assessment_production:verify_and_key (active, operator-guided) + check:{verification_record_integrity,
+      ap_operation_grant, rubric_key_separation} (the boundary uses the shared core) + docs/verification-keying-model.md;
+      plus the retained never-certify invariant (control-model, polish-model)
+    disposition: port_with_rewrite
+    obligation_class: retained_v2_obligation
+    evidence: >
+      the correctness control + 7 verification contracts + the active operator-guided verify/key runbook + 3 checks
+      resolve and self-test green over synthetic, private-safe fixtures; the checks reconcile RECORDED evidence
+      and EXECUTE NO computation; negatives fail closed — a correctness_control claiming automated authority, an
+      operation without its named grant, state/records fabricating a grant, a key with no record, a key backed
+      by a failed/held/stale/superseded/incomplete record, a key value absent from captured, reproduction
+      without substantive captured evidence, missing provenance/inputs/environment/faithfulness, a superseded
+      record not archived, a batch/queue overstating members, rubric criteria without a rubric grant, a
+      verification result treated as rubric acceptance, a passed_automated sign-off, an artifact on a public
+      surface, and an incompatible/disabled runbook selection. v3 no longer needs v2 to explain correctness controls,
+      verification records, record-to-key audit integrity, batch/queue semantics, or private key/rubric authority.
+    status: complete
+    active_dependency: yes (the automation-never-certifies invariant is enforced on every recheck; the verify/key runbook is active and operator-guided)
+    blocking_reason: none — the correctness/verification/keying substrate is homed and machine-checked from v3
+    runtime_safety: safe
+    migration_closure: complete
+    recommended_next_action: an autonomous verification/keying EXECUTOR (a real reproduction runner) is a separate, later runtime mission (not a migration-closure blocker); secure/student-final/PDF/delivery remain bounded by their active operator-guided runbooks
+
+  - id: release
+    group: shared_controls
+    v2_source: controls/release/human_release_authority + runbooks/shared/release_review + contracts/shared/{qa_report,release_checklist,accessibility_report} + check:release_gate_status_consistency
+    retained_semantic_obligation: >
+      the single release bar above the stack; release/deploy/publish and LMS publication are human-reserved;
+      release-evidence is prepared, never a release.
+    v3_home: >
+      control:release_human_authority (invariant floor; human_reserved) + the Release Review SEAM —
+      runbook:review:release_review (active, operator-guided) + contract:{qa_report, accessibility_report,
+      release_checklist, release_review_evidence_bundle} + check:{qa_report_structure,
+      accessibility_report_structure, release_checklist_structure, release_gate_status_consistency,
+      release_review_evidence_bundle} reusing the run-report / check-result-trace / human-decision-trace spine +
+      docs/release-review-model.md; doctrine (OPERATING_RULES 8, authority-model 3)
+    disposition: port_with_rewrite
+    obligation_class: retained_v2_obligation
+    evidence: >
+      control:release_human_authority resolved in Proof 1's floor; the Release Review seam is homed — the four
+      report contracts + the active operator-guided review runbook + 5 checks resolve and self-test green over synthetic,
+      non-production fixtures; a clean automated suite yields only ready_for_human_review (never passed_by_human);
+      the release decision rides a human_decision_trace (decision_maker + scope + date) automation cannot
+      fabricate; negatives fail closed (see release_review_seam). v3 no longer needs v2 to explain the single
+      release bar or the Release Review seam.
+    status: complete
+    active_dependency: yes (the review runbook is active and operator-guided; it remains structurally incapable of release)
+    blocking_reason: none — the release-authority invariant AND the Release Review seam are homed and machine-checked from v3
+    runtime_safety: safe
+    migration_closure: complete
+    recommended_next_action: none for migration closure; an autonomous Release Review executor remains separately deferred
+
+  # ============================ F. INTAKE & AUTHORING ============================
+  - id: intake
+    group: intake_and_authoring
+    v2_source: contracts/intake/* + runbooks/intake/intake_diagnose + intake checks + docs/intake-user-guide.md
+    retained_semantic_obligation: >
+      diagnose-only front door (brief -> charter/derived-model/strategy/source-map); a syllabus-like artifact
+      is required; sparse info becomes explicit unknowns/questions; authorization is human-supplied never
+      inferred; the narrative charter governs derived records; production is blocked until human confirmation.
+    v3_home: contract:course_brief + contract:course_charter + contract:derived_course_model + contract:production_strategy + contract:source_authority_map + runbook:intake:intake_diagnose (active; bounded executor in scripts/authoring_cli.py) + check:course_brief_structure + check:derived_model_charter_consistency + docs/intake-model.md
+    disposition: port_with_rewrite
+    evidence: >
+      the 5 intake contracts + the active diagnose runbook + the brief-structure and charter/model
+      reconciliation checks resolve and self-test green over synthetic fixtures; negatives reject a missing
+      syllabus, invented authorization, and a charter/model contradiction; v3 no longer needs v2 to explain Intake.
+    status: complete
+    active_dependency: yes (the diagnose runbook is active and has a bounded executor classification)
+    blocking_reason: none for the SEMANTIC migration; the bounded diagnosis executor remains limited to its declared draft/private outputs
+    runtime_safety: safe
+    migration_closure: complete
+    recommended_next_action: validate the bounded executor synthetically; broader intake automation remains separately authorized work
+
+  - id: authoring_week_page_visual_core
+    group: intake_and_authoring
+    v2_source: contracts/authoring/{week_plan,visual_plan,public_course_page} + pedagogy controls + author_week_slice runbook + week/visual/page checks
+    retained_semantic_obligation: >
+      the CORE week-plan -> visual-plan -> public-page chain: plan before drafting; sources mapped by role/
+      location not mined; each planned visual carries a teaching purpose, provenance posture, artifact
+      relationship, and accessibility strategy; not_needed is valid only with a rationale; required/recommended
+      visuals link consistently; public pages carry the required anatomy, source basis, live-text math/code,
+      boundary, and a nonvisual equivalent for a meaning-bearing visual; structural completeness may gate the
+      artifact while visual quality/reconciliation stay advisory.
+    v3_home: contract:week_plan + contract:visual_plan + contract:public_course_page (reusing template_profile:page_anatomy_public_course_page) + control:worked_examples_cognitive_load + control:multiple_representations_visual_reasoning + runbook:authoring:author_week_slice (active; bounded executor in scripts/authoring_cli.py) + check:week_plan_structure + check:visual_plan_structure + check:public_page_structure (blocking) + check:week_visual_links (warn-only) + docs/authoring-week-visual-model.md
+    disposition: port_with_rewrite
+    evidence: >
+      the 3 contracts + 2 pedagogy controls + the active author_week_slice runbook + 4 checks resolve and
+      self-test green over synthetic fixtures; the reused page-anatomy profile is not duplicated; negatives
+      reject malformed week planning, not_needed-without-rationale, a required visual with no plan ref, missing
+      anatomy/source-basis/nonvisual-alt, image-only math, a page boundary leak, and selection of the runbook;
+      v3 no longer needs v2 to explain the core chain.
+
+      CORRECTED 2026-07-29 (repair tranche). This entry previously read "week<->visual<->page drift +
+      source_without_output are surfaced WARN-ONLY (never a gate)". The DETECTOR was ported; its INPUT was
+      not. scripts/check_week_visual_links.py reconciles three id lists off a record, and on the runtime
+      path scripts/_authoring_runtime.py derives `visual_plan_ids` and `page_visual_ids` from the SAME
+      request field and hardcodes `"page_source_only": []` — so the reconciliation cannot observe drift it
+      did not itself encode, and source_without_output has no producer anywhere in the tree and can never
+      fire. v2's scripts/check_page_visual_evidence.py read the authored .qmd to obtain those facts.
+      The honest status of the PAGE-OBSERVATION half is therefore NOT complete; it is recorded as an open
+      migration regression in migration/v2-v3-enforcement-comparison.2026-07-29.yml, with a narrow
+      restoration path (v3 already owns a read-only page observer, scripts/polish_page_anatomy.py).
+      Everything else in this entry was re-verified during that tranche and holds.
+
+      RESTAGED 2026-07-29 (repair-closure addendum). The previous tranche left this entry's status alone
+      and said so, because downgrading it looked like it would flip an authorization state. That was
+      re-examined: the proof gate is read from `migration_gates.new_operational_proof_gate` in this file
+      and does NOT depend on any coverage status (scripts/check_semantic_coverage.py check_proof_gate), and
+      `CLOSURE_SUMMARY["closed"]` is only PRINTED, never asserted. So the honest move is available without
+      touching an authorization: this entry keeps `complete` for the chain that genuinely migrated, and the
+      part that did NOT — page-observed evidence — is carried as its own entry,
+      `authoring_page_observed_evidence`, at `deferred_nonblocking` / `migration_closure: required`.
+      Splitting rather than downgrading avoids the opposite error of overstating the loss: the plan chain,
+      the anatomy conformance and the boundary/accessibility checks in this entry are real.
+    status: complete
+    active_dependency: yes (author_week_slice is active and has a bounded executor classification)
+    blocking_reason: none for the SEMANTIC migration of the core chain; advanced visual sufficiency remains advisory
+    runtime_safety: safe
+    migration_closure: complete
+    recommended_next_action: see authoring_page_observed_evidence for the split-out deferred obligation; the executor is a separate runtime concern
+
+  # ---------------------------------------------------------------------------------------------------
+  # SPLIT OUT 2026-07-29 (repair-closure addendum). The page-OBSERVED half of the week/visual/page chain.
+  # It is recorded separately, and openly NOT migrated, because the previous entry claimed it was surfaced
+  # when no runtime producer can populate it. This is the entry that makes the printed closure summary read
+  # "OPEN (partial migration)" instead of "CLOSED" — which is the truthful statement.
+  # ---------------------------------------------------------------------------------------------------
+  - id: authoring_page_observed_evidence
+    group: intake_and_authoring
+    v2_source: scripts/check_page_visual_evidence.py (FIG_DIV_RE, CHUNK_LABEL_RE, PLOT_CALL_RE, EVAL_FALSE_RE, INTERPRETATION_CUES) + the page-side half of check:week_visual_links
+    retained_semantic_obligation: >
+      Evidence OBSERVED FROM THE AUTHORED PAGE rather than declared about it: that a visual the week plan
+      promised actually appears on the published page; that a shown-but-not-run code chunk
+      (`source_without_output`) is not reported to the student as the example's rendered visual evidence;
+      and that a figure carries interpretation prose telling the student what to notice. v2 obtained all
+      three by parsing the authored `.qmd`.
+    v3_home: >
+      CARRIED AND OPERATIONAL ON THE ORDINARY PATH as of 2026-07-30. One shared read-only observer
+      (scripts/_artifact_observation.py, contract:page_instructional_observation) extends the existing
+      structural observer rather than duplicating it and derives every measure from the artifact's own bytes.
+      Two checks consume it with per-property dispositions on the canonical ladder
+      (check:page_observed_anatomy, check:page_observed_visual_evidence), both DECLARED by
+      runbook:authoring:author_week_slice, resolver-pinned into its run plan, and invoked by
+      scripts/_authoring_runtime.py over the page it has just written.
+    disposition: carried_with_documented_substitution
+    substitution_note: >
+      One of the three parts is carried by a DIFFERENT mechanism than v2 used, deliberately. v2 scored page
+      prose against a fixed list of English cue phrases; v3 observes whether an explanatory CARRIER sits beside
+      the visual, what kind it is, how far away it is, and how long it is. The substitution is strictly MORE
+      conservative than the original: v2's keyword list implicitly rendered the prose-quality verdict that
+      control:multiple_representations_visual_reasoning reserves to a reviewer, and the structural-adjacency
+      mechanism refuses to render it. The doctrine question the earlier record flagged is therefore answered in
+      the conservative direction rather than left open, and it is named here so a reviewer can revisit it.
+    closure_conditions_assessed_2026_07_30:
+      - condition: the relevant runbooks declare the checks
+        met: true
+        evidence: >
+          runbook:authoring:author_week_slice declares both in `checks:` and in the author.week.page and
+          capture.week.executable_claims steps. The two other Authoring operations carry an explicit
+          `observed_evidence_applicability: {applicable: false}` determination with its reason and a
+          `re_evaluate_if` trigger, so their absence is a recorded decision rather than an oversight: they
+          produce site-layout and assessment-layout artifacts, not weekly lesson pages, and the retained v2
+          obligation is itself scoped to the week page chain.
+      - condition: normal Authoring runs invoke and discharge them
+        met: true
+        evidence: >
+          validate_v3_page_observation case G1 executes the bounded CLI over the rich fixture and asserts the
+          resolver pinned both checks, the receipt carries both with a per-property block, every property row
+          carries an evidence reference, and the declared-versus-discharged reconciliation is clean over the
+          REAL plan and receipt. The runtime writes the page FIRST and observes it second.
+      - condition: missing discharge fails closure
+        met: true
+        evidence: >
+          case G2 removes each observed check's record from a real receipt in turn and asserts
+          `_check_accounting.reconcile` produces `evidence_missing` and marks the ledger row accordingly, and
+          that check:authoring_runtime additionally refuses the tampered receipt.
+      - condition: observed evidence is independent of request declarations
+        met: true
+        evidence: >
+          cases D1-D4 and G3. D4 asserts the observation of a hollowed artifact mentions no declared visual id
+          or outcome string; G3 damages a PRODUCED page with its declaration untouched and asserts the verdict
+          flips and a structural error appears.
+      - condition: source_without_output is populated where observable
+        met: true
+        evidence: >
+          The observer produces it and the Authoring reconciliation record carries it with
+          `page_evidence_basis: observed_artifact`. Demonstrated on real material: 1 correctly PAIRED chunk on
+          statistical-inference week 08 (not a finding) and 9 genuine findings across math-software. On
+          generated drafts it is `not_applicable` with its reason, because the runtime emits no plotting chunk.
+      - condition: the two claim-integrity guards are operational
+        met: true
+        evidence: >
+          `claim_not_on_page` and the blanket-anchor refusal are implemented against the artifact's own numeric
+          line index, plus v2's orphan-anchor case. Three benchmark cases isolate the three states, and case G6
+          proves an ORDINARY run is refused end-to-end when a record cites an unattributable anchor, with the
+          specific state named in the refusal.
+      - condition: all remaining exclusions are outside the retained obligation's claim ceiling
+        met: true
+        evidence: >
+          Four exclusions remain and each is outside this obligation. (1) Rendered HTML/PDF inspection: v2's
+          own reconciler was source-text only by explicit declaration, so the obligation never covered it.
+          (2) Code execution: v2 executed nothing; the obligation is about parsing. (3) `tolerance_too_wide`
+          and `recorded_mismatch`: record-SHAPE rules belonging to check:executable_claims_evidence and to the
+          `authoring_advanced_visual_and_reports` family, not to page observation. (4) A run that selects only
+          control_profile:base_invariant: the composition supplies no expectations, so every property is
+          recorded `not_started` WITH its reason — a visible, governed choice, not a silent gap.
+    evidence: >
+      Ordinary-path trace, receipt, and negatives: scripts/validate_v3_page_observation.py cases G1-G6 (24/24
+      pass). Observer, profile composition, benchmark discrimination and anti-tautology proofs: cases A1-F1.
+      Reconstructed product-property matrix: migration/v2-course-quality-model.2026-07-29.yml. Enforcement
+      comparison against the frozen v2 baseline: migration/v2-v3-enforcement-comparison.2026-07-29.yml.
+      Architecture: docs/authoring-observed-evidence-model.md.
+    status: complete
+    active_dependency: yes (author_week_slice is active and declares both checks)
+    blocking_reason: none — the retained obligation is carried, exercised on the governed path, and fails closed
+    runtime_safety: safe
+    obligation_class: retained_v2_obligation
+    migration_closure: complete
+    closure_scope_limit: >
+      READ THIS BEFORE QUOTING THE CLOSURE. Closing this family closes SEMANTIC COVERAGE for this obligation
+      and nothing else.
+
+      It is NOT a claim that the v2-to-v3 migration is complete. That determination needs the separate final
+      migration-completeness audit, which is not a semantic-coverage family and has not been re-run here.
+
+      It does NOT authorize a new operational proof. `migration_gates.new_operational_proof_gate` is `unlocked`
+      (unlocked by Matt on 2026-07-16), so the honest statement is not that a gate blocks this but that
+      `authorized_proofs` is frozen at the three-name ceiling enforced in code by
+      scripts/check_semantic_coverage.py. Closing this family adds no proof and moves that ceiling by nothing.
+
+      It is NOT a claim about any course. Every check involved is evidence that prepares a human decision
+      (OPERATING_RULES.md section 9); pedagogical, mathematical, accessibility, source-rights and release
+      verdicts remain human-reserved.
+    human_reviewable_after_closure:
+      - id: interpretation_mechanism_substitution
+        detail: >
+          The structural-adjacency substitution for v2's INTERPRETATION_CUES keyword list is the one place this
+          family is carried by a different mechanism. It is more conservative than v2, but a reviewer who
+          concluded that the obligation specifically required lexical cue detection would be entitled to reopen
+          the entry on that basis.
+      - id: base_invariant_composition_yields_not_started
+        detail: >
+          A run may select control_profile:base_invariant, in which case both checks discharge as `not_started`
+          for every property. That is truthful and visible, but it means the ordinary path does not FORCE a
+          composition that makes the checks evaluable. Requiring a course-family composition for every
+          week-slice run would close that, and is a governance choice rather than a defect.
+    recommended_next_action: >
+      Nothing is required for this family. The two record-shape guards named in the exclusions
+      (`tolerance_too_wide`, `recorded_mismatch`) belong to `authoring_advanced_visual_and_reports` and can be
+      sequenced there whenever that family is next touched.
+
+  - id: authoring_advanced_visual_and_reports
+    group: intake_and_authoring
+    v2_source: check:visual_argument_plan + visual_decision_summary_completeness + executable_claims_evidence + full-course visual summary + stats visual-intensive page standards
+    retained_semantic_obligation: >
+      the ADVANCED statistics-family visual-argument standard (density/role/counted-artifact rules), the
+      executable-claim (numeric/output) evidence reconciled against captured execution records, and the
+      full-course visual-decision-summary report projection. The structural RECORD + evidence-integrity gate
+      the artifact; the density/count TARGETS and non-required-mode coverage stay warn-only; NONE is a release
+      gate and NONE certifies correctness/quality/accessibility.
+    v3_home: >
+      control:statistics_visual_argument_standard (the canonical stats visual standard, read by the check) +
+      the conditional visual_argument_plan block inside contract:visual_plan +
+      contract:executable_claims_evidence (PRIVATE captured evidence) + the visual_decision_summary /
+      visual-argument projections inside contract:run_report + check:visual_argument_plan +
+      check:executable_claims_evidence + check:visual_decision_summary; all wired into the active
+      runbook:authoring:author_week_slice
+    disposition: port_with_rewrite
+    evidence: >
+      the stats visual standard + the executable-claims contract + 3 checks resolve and self-test green over
+      synthetic fixtures; check:visual_argument_plan READS the standard's stems/categories/floors/roles (no
+      duplication) and rejects a missing block without a substantive exemption, a required role carried only by
+      a decorative/scaffold/off-profile-notation/contrast-less artifact, and a worked example with neither a
+      visual nor a rationale, while a below-target density WARNS; check:executable_claims_evidence reconciles
+      recorded evidence WITHOUT executing anything and rejects a matching-marked mismatch, computed_and_reproduced
+      theater, an automated correctness sign-off, an intentionally_unverified posture with a weak rationale, a
+      private-record public leak, and a required-mode uncovered claim, while optional-mode / stale evidence
+      WARNS; check:visual_decision_summary rejects a full-course run report missing the summary, a dropped
+      week/decision/rationale, and an eval:false source counted as rendered; author_week_slice is active with
+      a bounded executor classification. v3 no longer needs v2 to explain the stats visual-argument, executable-claims-evidence, or
+      full-course visual-summary semantics.
+    status: complete
+    active_dependency: yes (the week-slice runbook is active; visual density targets remain advisory)
+    blocking_reason: none for the SEMANTIC migration of the advanced visual + report layer; correctness and visual sufficiency remain human-reserved
+    runtime_safety: safe
+    migration_closure: complete
+    recommended_next_action: the bounded draft-only Authoring executor now covers synthetic shell/page generation; general unattended production remains a separate runtime concern
+
+  - id: authoring_and_intake_executors
+    group: intake_and_authoring
+    v2_source: a future Authoring executor (shell/page/batch generation engine + Quarto renderer + live-state workflow) + a future Intake diagnosis engine
+    retained_semantic_obligation: >
+      bounded runtime executors for intake and draft-only Authoring operations. These are RUNTIME
+      implementations, not semantic-migration records.
+    v3_home: scripts/authoring_cli.py + scripts/_authoring_runtime.py provide the bounded intake/shell/outline/week executor; no general publishing, deployment, LMS, or release engine exists
+    disposition: port_with_rewrite
+    evidence: >
+      intake_diagnose + all Authoring runbooks are active; scripts/authoring_cli.py dispatches only the
+      approved bounded operations and local draft render; validate_v3_authoring_runtime.py proves successful
+      synthetic shell/week/page generation, boundary/escape/invented-authority refusals, and repeatable
+      code-disabled Quarto output.
+    status: complete
+    active_dependency: yes (the bounded executor is tied to active Intake and Authoring runbooks)
+    blocking_reason: none — an executor is a runtime concern, NOT required for SEMANTIC migration closure
+    runtime_safety: safe
+    migration_closure: not_required
+    recommended_next_action: retain the bounded draft-only executor; general unattended production and release remain out of scope
+
+  - id: authoring_page_anatomy_contract
+    group: intake_and_authoring
+    v2_source: docs/contracts.md public_course_page + page_standard concept
+    retained_semantic_obligation: a public page carries an H1 title + required sections at expected levels; the contract a Polish repair aligns to
+    v3_home: contracts/authoring/course_page_anatomy.yml + check:template_conformance
+    disposition: port_with_rewrite
+    evidence: Proof 1 aligns a heading to this contract; recheck conformant
+    status: complete
+    active_dependency: yes (Proof 1)
+    blocking_reason: none
+    runtime_safety: safe
+    migration_closure: complete
+    recommended_next_action: none
+
+  - id: authoring_shell_and_outline
+    group: intake_and_authoring
+    v2_source: contracts/authoring/{course_site_shell,course_navigation,public_syllabus_stub,assessment_plan_public_outline} + controls/{profile/course_site_family_profile,assessment/assessment_before_lessons} + runbooks/authoring/{author_course_shell,assessment_plan_public_outline} + shell/nav/boundary/a11y checks + site/assessment layout template profiles
+    retained_semantic_obligation: >
+      the public-course STRUCTURAL foundation — the site shell (structure/layout only, render allow-list
+      excludes private), navigation, the public syllabus summary (never self-seals), and the public assessment
+      outline (shape/cadence/boundaries/purpose/prep only, Authoring-owned, a later AP planning input);
+      assessment structure precedes broad lessons without authorizing AP; template profiles grant no authority.
+    v3_home: contract:course_site_shell + contract:course_navigation + contract:public_syllabus_stub + contract:assessment_plan_public_outline + control:course_site_family_profile + control:assessment_before_lessons + runbook:authoring:{author_course_shell,author_public_assessment_outline} (active; bounded executor in scripts/authoring_cli.py) + check:course_shell_structure + check:public_boundary_scan + check:public_assessment_outline_structure + check:accessibility_static_lint + template_profile:{site_layout_quarto_public_course,assessment_layout_continuous_practice_exams} + docs/authoring-model.md
+    disposition: port_with_rewrite
+    evidence: >
+      the shell/nav/syllabus/outline contracts + 2 controls + 2 active runbooks + 4 checks + 2 template
+      profiles resolve and self-test green over synthetic fixtures; negatives reject private/LMS content in the
+      public shell, a private path on the render allow-list, missing nav/shell structure, a syllabus claiming
+      sealed/release-authorized, item/key/point/date content in the outline, a template claiming authority, an
+      assessment-layout profile carrying private item content, selection of an incompatible or disabled Authoring
+      runbook, and a public-outline record claiming AP ownership; v3 no longer needs v2 to explain them.
+    status: complete
+    active_dependency: yes (both Authoring runbooks are active and have bounded executor classifications)
+    blocking_reason: none for the SEMANTIC migration of the structural slice; human-reserved review remains outside the executor
+    runtime_safety: safe
+    migration_closure: complete
+    recommended_next_action: validate bounded shell/outline generation and retain draft-only limits
+
+  # ============================ G. ASSESSMENT PRODUCTION ============================
+  - id: assessment_production_module
+    group: assessment_production
+    v2_source: contracts/assessment/* + runbooks/assessment/assessment_production_private + package-accounting + private-boundary checks + disposition manifest
+    retained_semantic_obligation: >
+      the AP CORE: AP is explicitly invoked (produce_private) + private by construction; the public assessment
+      outline is an AUTHORING-owned INPUT (AP consumes, never owns); a named private-content access GRANT (read
+      distinct from write); the production plan / cards / key-free student draft / private package; PRODUCE/HOLD
+      reason-coded accounting with NO silent gap; item-bank referenced by path/role/status, never copied; the
+      whole tree off every public render/export surface; every unverified numeric/model answer held with a
+      reason; checks establish structure/accounting/boundary/status honesty only. (Keys, correct answers,
+      rubrics, secure variants, verification, delivery, PDF/pagination, student-final, and LMS are NOT the core
+      — Tranche 5C.)
+    v3_home: >
+      contracts/assessment_production/{ap_production_plan, private_content_access_grant,
+      assessment_production_card, ap_student_draft, ap_package_manifest, ap_package_review_checklist,
+      ap_private_package} + runbook:assessment_production:produce_private_package (active, operator-guided) +
+      runbook:assessment_production:produce_private_drafts_core (active, bounded autonomous executor) +
+      check:{ap_package_structure, ap_private_boundary, ap_access_grant} (ap_private_boundary + ap_access_grant
+      REUSE the shared boundary core — no AP-only competing taxonomy) + check:ap_private_draft_runtime +
+      scripts/assessment_production_cli.py + docs/assessment-production-model.md
+    disposition: port_with_rewrite
+    obligation_class: retained_v2_obligation
+    evidence: >
+      the 7 AP contracts + the active operator-guided AP runbook + 3 checks resolve and self-test green over synthetic,
+      key-free fixtures; negatives fail closed — AP without produce_private, private read inferred from write,
+      a grant naming wrong material/purpose, AP content outside the grant, public-outline ownership reassigned
+      to AP, a key/answer/rubric/point/date/LMS field in a student draft, an AP artifact on a public/render/
+      export path, an unverified answer emitted rather than held, a produced item missing from inventory, a
+      planned item neither produced nor reason-coded held, bank content copied not referenced, state
+      authorizing AP/private access, and selection of an incompatible/disabled AP runbook; the boundary + access checks
+      reuse the shared core. validate_v3_assessment_runtime.py additionally proves key-free private-draft
+      generation, conditional named grants, public/_site/LMS target rejection, inventory corruption detection,
+      repeatability, and staging cleanup using marked synthetic fixtures only. v3 no longer needs v2 to explain
+      AP core ownership, authorization, planning, accounting, package shape, or private boundary.
+    status: complete
+    active_dependency: yes (the core executor is active; the broader AP package runbook remains operator-guided)
+    blocking_reason: none for the AP CORE — the bounded private-drafts executor exists; verification/security/delivery engines remain separate runtime concerns
+    runtime_safety: safe
+    migration_closure: complete
+    recommended_next_action: retain the bounded core's named-grant/private-boundary limits; verification/security/delivery remain separately gated or operator-guided
+
+  - id: ap_polish_repair_substrate
+    group: assessment_production
+    v2_source: contracts/assessment/* + checks/shared/{assessment_private_package,assessment_package_manifest} + pagination(showcase-only in v2) + a private-content grant concept
+    retained_semantic_obligation: >
+      Polish PROOF 2 — a future v3 operational DEMONSTRATION that a bounded Polish repair of an existing
+      private assessment artifact runs fail-closed under a named private-content grant. This entry is the
+      PROOF (a runtime demonstration), NOT a v2 semantic obligation: the genuine AP SEMANTICS it would exercise
+      (the AP artifact contract, the named private-content grant, keys-never-public, the pagination/layout
+      check) are retained obligations tracked under assessment_production_module, and the private-content
+      boundary SCAN it needs is the completed three-surface boundary model (boundary_control_and_scan).
+    v3_home: >
+      runbooks/polish/polish_repair_assessment — now ACTIVE as the ap_polish_proof_2 proof-gated PILOT
+      (runnable + proof_pilot; resolver-gated to proof_id ap_polish_proof_2) governed_by policy:polish_change_envelope;
+      it reuses the shared polish_workbench runtime + engine + the shared boundary core + check:boundary_model +
+      the AP access-grant + private-boundary checks + the assessment PDF-style + pagination infrastructure; the
+      AP artifact SEMANTICS remain homed under assessment_production_module. Proof 2 is a RUNTIME demonstration,
+      NOT a v2 semantic obligation.
+    disposition: reference_only
+    obligation_class: runtime_proof_or_executor
+    evidence: >
+      ap_polish_proof_2 authorized 2026-07-16 (migration/proof-2-authorization.md + migration_gates); the pilot
+      runbook resolves ONLY under proof_id ap_polish_proof_2 (resolver proof-gating); the AP-owned Polish repair
+      is demonstrated over a synthetic, key-free private assessment-review fixture through the shared workbench
+      (private-content grant verified read!=write; owner-scoped private write; rendered pagination recheck;
+      durable history; exact rollback rehearsal). It exercises no AP production/verification/rendering/delivery/
+      Release-Review executor. See examples/polish_proofs/ap_polish_proof_2/.
+    status: complete
+    active_dependency: yes (the ap_polish_proof_2 pilot resolves + runs the AP-owned Polish repair)
+    blocking_reason: none for SEMANTIC migration — Proof 2 is a v3 operational demonstration (runtime_proof_or_executor), not a retained v2 semantic obligation; the genuine AP semantics live in assessment_production_module
+    runtime_safety: safe
+    migration_closure: not_required
+    recommended_next_action: none for migration closure — Proof 2 is demonstrated; the AP production/verification/rendering/delivery executors remain separately deferred + human-reserved
+
+  - id: verification_keying_rubrics
+    group: assessment_production
+    v2_source: contracts/verification/* + the per-member rubric (retired P59) + the named-but-unbuilt "Assessment Polish & Delivery"
+    retained_semantic_obligation: keys/verification are separately authorized and held; rubrics/scoring are AP-owned
+    v3_home: the verification/key/rubric SEMANTICS are homed under correctness_and_verification (Tranche 5C1 — the correctness control + verification/key/rubric contracts + the operation-grant model + 3 checks); the "Assessment Polish & Delivery" module NAME stays retired, its scope merged into AP + the verification substrate
+    disposition: merge (into correctness_and_verification) + retire (the module name)
+    evidence: run-model 3b; vocabulary retired-terms table; the homed 5C1 verification/keying substrate (see correctness_and_verification)
+    status: retired_with_reason
+    obligation_class: retained_v2_obligation
+    active_dependency: yes (the semantics are homed under correctness_and_verification; the verify/key runbook is active and operator-guided)
+    blocking_reason: none — the retired NAME; the genuine verification/key/rubric semantics are homed (correctness_and_verification is complete)
+    recommended_next_action: none — the verification/key/rubric semantics are homed; secure/student-final/delivery is Tranche 5C2
+
+  - id: secure_studentfinal_delivery_semantics
+    group: assessment_production
+    v2_source: secure variants + student-final + instructor companion + assessment_delivery contract
+    retained_semantic_obligation: >
+      the retained secure-assessment + private-delivery artifact lifecycle: secure variants are PRIVATE and
+      security-sensitive (lineage/status/holds/unresolved decisions private; no secure metadata/mapping on a
+      public/export surface; an unresolved security decision is never silently completed); a student-final
+      candidate holds student-facing content ONLY (no key/solution/rubric-internal/verification-evidence/
+      instructor-note/secure-metadata/draft marking; visible scoring only when authorized + rubric/scoring-backed;
+      no inferred due-date/submission/gradebook/LMS content; single ownership; no omitted artifact); the
+      instructor companion is separately inventoried and never merged into the student package; Delivery
+      Preparation may stage/inventory/label/validate a private package within a declared private staging root and
+      does NOT write to the LMS / publish / release / claim lms_ready / claim human acceptance; each operation
+      runs under its own named grant under the produce_private ceiling (no new ladder); private read is distinct
+      from write; LMS publication and final release stay human-reserved.
+    v3_home: >
+      contract:secure_variant_plan + contract:student_final_candidate + contract:instructor_companion_package +
+      contract:delivery_preparation_plan + contract:delivery_package_manifest + the four active operator-guided runbooks
+      (runbook:assessment_production:{prepare_secure_variants,prepare_student_final,assemble_instructor_companion}
+      + runbook:assessment_production:prepare_delivery) + check:{secure_variant_boundary, student_final_boundary,
+      instructor_companion_separation, delivery_preparation} + the EXTENDED check:ap_operation_grant (four new
+      named operations, same ceiling) + the 5C1 reproduced-as-acceptance lock fixture + docs/secure-delivery-model.md;
+      the checks reuse the shared boundary core and the one operation-grant model (no AP-only taxonomy, no new ladder)
+    disposition: port_with_rewrite
+    obligation_class: retained_v2_obligation
+    evidence: >
+      the 5 contracts + 4 active operator-guided runbooks + 4 checks (+ the extended operation-grant check + the 5C1 lock
+      fixture) resolve and self-test green over synthetic, private-safe fixtures; negatives fail closed — secure
+      work without its named security-sensitive grant, secure metadata/mappings on a public/export surface, an
+      unresolved security decision marked complete, a key/solution/rubric-internal/verification-evidence/
+      instructor-note/secure-metadata/draft marking in the student package, visible scoring without an authorized
+      rubric/scoring basis, inferred due-date/submission/gradebook/LMS content, mixed student+instructor ownership,
+      a produced artifact omitted from a student-final/delivery manifest, the companion merged into or listed
+      inside the student package, delivery output outside the declared private staging root, a delivery claim of
+      LMS publication / release / lms_ready / human acceptance, a private read inferred from a secure/student-final/
+      delivery write grant, a fabricated grant, a reproduced verification record treated as human acceptance, and
+      selection of any incompatible or explicitly disabled runbook (resolver-rejected). v3 no longer needs v2 to explain
+      secure-variant, student-final, instructor-companion, or Delivery Preparation semantics.
+    status: complete
+    active_dependency: yes (the four runbooks are active, resolver-selectable, and operator-guided)
+    blocking_reason: none for the SEMANTIC migration — autonomous secure/student-final/companion/delivery executors + PDF-style/pagination remain separate concerns
+    runtime_safety: safe
+    migration_closure: complete
+    recommended_next_action: retain the active named-grant/private-boundary paths; autonomous secure/student-final/companion/delivery executors remain later runtime missions (not migration-closure blockers)
+
+  - id: assessment_pdf_styles_and_pagination
+    group: assessment_production
+    v2_source: assessment_pdf_style showcase + pagination/layout check + private-draft boundary (showcase-only in v2)
+    retained_semantic_obligation: >
+      the assessment PDF-STYLE family (department standard, compact exam, guided worksheet/lab, analytic brief)
+      as PRIVATE page-design template profiles distinct from the assessment_layout ECOLOGY; each style is
+      resolver-selectable and authority-safe (grants no production/correctness/security/accessibility/LMS/release
+      authority); recommended style/layout pairings stay advisory, never defaults or gates; and rendered
+      PAGINATION/LAYOUT evidence grounded in ACTUAL rendered page evidence (prompt heading retained with its
+      content, response label retained with its response area, code/table blocks not split, a private-review
+      draft marking present) — with the private-review draft kept distinct from the key-free student-final candidate.
+    v3_home: >
+      the template-profile model extended with the assessment_pdf_style kind (contract:template_profile) + four
+      canonical template_profile:assessment_pdf_style_{department_standard,compact_exam,guided_worksheet_lab,
+      analytic_brief} profiles (private, authority-safe, resolver-selectable via resolve_template_selection) + one
+      constant synthetic key-free body (examples/assessment_pdf_fixtures/body.tex) rendered through each style +
+      contract:assessment_pdf_layout_evidence + check:pdf_pagination_layout (inspects ACTUAL rendered page-level
+      evidence via scripts/_pdf_render.py over pdftotext; source macros / page counts insufficient) +
+       docs/assessment-pdf-style-model.md; the render is fixture-only + isolated-temp; AP/delivery production
+       runbooks are active, resolver-selectable, and operator-guided (no autonomous renderer)
+    disposition: port_with_rewrite
+    obligation_class: retained_v2_obligation
+    evidence: >
+      the 4 style profiles validate authority-safe + resolve through the SAME template-selection chain (resolver
+      self-test: 4 styles resolve; unresolvable, kind mismatch, private-surface mismatch, surface != op, duplicate,
+      and authority-claiming styles fail closed); the one constant body renders byte-identically through all four
+      styles (shared body_hash; no drift) with actual page-level evidence (layout sentinels co-located, heading
+      above content, blocks intact, draft present); check:pdf_pagination_layout self-tests green over the rendered
+      evidence + a live render smoke, and fails closed on a missing/unreadable/malformed render, an orphaned
+      heading, a separated response label/area, a split code/table block, a missing private-review draft marking,
+      body-content hash drift, and a source-macro/page-count-only claim. v3 no longer needs v2 to explain
+      assessment-PDF-style selection, application, or pagination evidence.
+    status: complete
+    active_dependency: no (the render is a fixture path; active operator-guided production runbooks do not depend on a general PDF renderer)
+    blocking_reason: none — the PDF-style + rendered pagination/layout semantics are homed and machine-checked from v3 over actual renders
+    runtime_safety: safe
+    migration_closure: complete
+    recommended_next_action: none for the PDF-style family; the AP/render/delivery EXECUTORS are separate runtime missions; Release Review is the last migration-required family + AP core + verification/keying substrate
+
+  - id: assessment_doctrine_controls_and_plans
+    group: assessment_production
+    v2_source: >
+      controls/assessment/{assessment_ecology, assessment_deep_practice_intensity, assessment_slice_freshness,
+      assessment_validity} + contracts/assessment/{assessment_ecology_plan, assessment_deep_practice_intensity_plan,
+      assessment_slice_policy, assessment_stimulus_semantics, assessment_coverage_ledger, assessment_artifact_spec,
+      rendered_semantic_review, assessment_delivery (pre-authoring declaration), assessment_blueprint (item_sufficiency)}
+      + checks/shared/{ap_assessment_ecology, ap_deep_practice_intensity, ap_assessment_validity,
+      ap_internal_slice_reuse, ap_public_crib_overlap, ap_answer_leakage_over_scaffold}
+    retained_semantic_obligation: >
+      the AP assessment-DOCTRINE / quality / validity layer over the PRIVATE draft flow (the family the prior final
+      audit found silently omitted, F1): ecology + cadence are PLANNED, not inferred from generated drafts; claimed
+      deep-practice intensity has observable machine backing; slice freshness / internal reuse is declared and
+      checked; stimulus and delivery semantics are coherent with the declared assessment form; validity-mode
+      governance fails closed; every produced package member is bound to an artifact spec + coverage entry (no
+      silent member/coverage gap); rendered-semantic review is evidence about the rendered assessment's MEANING and
+      COMPLETENESS, not pagination/correctness/accessibility/LMS/release; crib-overlap and answer-leakage keep their
+      canonical advisory/enforcement posture and NEVER become release gates by accident. SHAPE + DECLARED-FACT
+      reconciliation only — certifies no pedagogy/difficulty/correctness/release.
+    v3_home: >
+      four canonical controls (control:{assessment_ecology, assessment_deep_practice_intensity,
+      assessment_slice_freshness, assessment_validity}) + the doctrine sections CONSOLIDATED into
+      contract:ap_production_plan (assessment_ecology / deep_practice_intensity / assessment_slice_policy /
+      assessment_delivery / assessment_validity), contract:assessment_production_card (artifact_spec /
+      item_sufficiency / deep_practice_intensity / stimulus_semantics / slice_inventory / slice_reuse /
+      public_prep_slice_separation / delivery), and contract:ap_package_manifest (member_binding + coverage_ledger),
+      plus the ONE honest standalone contract:rendered_semantic_review, and six checks (check:{ap_assessment_ecology,
+      ap_deep_practice_intensity, ap_assessment_validity, ap_slice_policy, ap_content_leakage, ap_coverage_binding})
+      reusing the shared control model / boundary core / operation grants / AP package records; wired into
+       runbook:assessment_production:produce_private_package (active, operator-guided) +
+      docs/assessment-production-model.md. The consolidation map is recorded in migration/retained-obligation-inventory.v2.yml.
+    disposition: port_with_rewrite (4 controls + the standalone rendered-review contract) + merge (the plan/card/manifest obligations consolidated into existing AP contracts)
+    obligation_class: retained_v2_obligation
+    evidence: >
+      the 4 controls conform to the shared control model (check:control_model green); the 6 checks self-test green
+      preserving the exact v2 severity boundary — ecology / intensity / validity blocking (full_course / required)
+      with integrity ERROR in every mode; slice advisory with an enforce-mode declare-or-relabel gate; content
+      leakage NEVER a release gate; coverage-binding blocking with no silent member/coverage gap; validity-mode
+      governance fails closed on a missing/placeholder rationale. Bootstrap holds 1:1:1 at the enlarged check set;
+       the AP runbook stays active, resolver-selectable, and operator-guided. check:semantic_coverage's retained-inventory
+      reconciliation verifies this family is homed + backed and mapped exactly once.
+    status: complete
+    active_dependency: yes (the AP runbook is active, resolver-selectable, and operator-guided)
+    blocking_reason: none — the assessment-doctrine SEMANTICS are homed + machine-checked from v3; the bounded AP drafts core exists while later AP verticals remain separate runtime concerns
+    runtime_safety: safe
+    migration_closure: complete
+    recommended_next_action: none for doctrine semantics; retain the bounded AP-core boundary and the separately gated later verticals, and treat the passing follow-up audit as the formal semantic-migration verdict
+
+  # ============================ H. POLISH TOOLKIT ============================
+  - id: polish_public_path
+    group: polish_toolkit
+    v2_source: controls/policy/refinement_* + contracts/refinement/refinement_review_report + runbooks/refinement/refinement_review (all consolidated)
+    retained_semantic_obligation: >
+      inspect -> selective disposition -> preview -> authorized owner-scoped write -> recheck -> report ->
+      exact bounded rollback; workflow enums distinct from gate_status; interactive, writing-capable.
+    v3_home: controls/policy/polish_* + contracts/polish/* + runbooks/polish/{inspect,repair_authoring} + 4 checks + polish_engine + Proof 1
+    disposition: port_with_rewrite
+    evidence: Proof 1 executes the full cycle; byte-for-byte rollback; 6 negatives fail closed
+    status: complete
+    active_dependency: yes (this IS the operating capability)
+    blocking_reason: none (for the public/Authoring path)
+    recommended_next_action: none for Proof 1; note it emits an ungoverned run report (see run_report_contract)
+
+  - id: polish_discovery_resumption
+    group: polish_toolkit
+    v2_source: refinement route-back queues + no-change ledger + course_polish_plan (as the persistent workspace)
+    retained_semantic_obligation: >
+      the discovery/deferral SEMANTIC — discovery-led inspection + deferral WITHOUT LOSS + a persistent Polish
+      workspace — which is genuinely retained AND is homed (see v3_home). Cross-session RESUMPTION is Polish
+      PROOF 3, a future v3 operational DEMONSTRATION, NOT a v2 semantic obligation.
+    v3_home: >
+      the genuine SEMANTIC is homed — contract:polish_workspace (the persistent workspace, graduated from
+      course_polish_plan) + check:polish_findings_ledger (deferral-without-loss, enforced) + docs/state-model.md
+      (the durable _state/polish location decision, tracked complete in durable_state) + Proof 1's deferred-yet-
+      resumable F2. The cross-session RESUMPTION run (Proof 3) is NOW DEMONSTRATED (2026-07-16, gate unlocked
+      narrowly) by scripts/validate_v3_proof3.py — four separate processes reading _state/polish from disk.
+    disposition: port_with_rewrite
+    obligation_class: runtime_proof_or_executor
+    evidence: >
+      Proof 1 defers F2 without loss and remains resumable; check_polish_findings_ledger self-tests the no-loss
+      invariant; contract:polish_workspace + docs/state-model.md home the persistent workspace + its location.
+      Proof 3 (scripts/proof3_polish_resumption.py + validate_v3_proof3.py, examples/polish_proofs/
+      polish_discovery_resumption/) now DEMONSTRATES cross-session resumption end-to-end (discover -> stop for a
+      real human answer -> resume in a separate process from disk -> bounded owner-scoped repair -> durable result;
+      15 fail-closed negatives), authorized narrowly under migration/proof-3-authorization.md.
+    status: complete
+    active_dependency: no (the discovery/deferral semantic is homed; Proof 3 now demonstrates the resumption run)
+    blocking_reason: none for SEMANTIC migration — the workspace/no-loss/discovery semantic was already homed; Proof 3 is the (now demonstrated) runtime demonstration, still obligation_class runtime_proof_or_executor / migration_closure not_required
+    runtime_safety: safe
+    migration_closure: not_required
+    recommended_next_action: Proof 3 (cross-session resumption) is a deferred, gated runtime demonstration — not a migration blocker
+
+  # ============================ I. PROFILES ============================
+  - id: control_profiles
+    group: profiles
+    v2_source: templates/control_profiles/* + check:control_profile_structure + check:profile_injection_structure
+    retained_semantic_obligation: reusable selection templates expanded into a selected control set, authority-safe
+    v3_home: contract:control_profile (contracts/shared/) + control_profiles/base_invariant.yml + check:control_profile_structure + docs/control-floor.md + resolver expansion (check:run_resolution expand_profile)
+    disposition: port_with_rewrite (base profile + shape + checker); reference_only (the full v2 profile catalogue)
+    evidence: >
+      Proof 1 resolves control_profile:base_invariant into the pinned invariant floor; check:control_profile_structure
+      passes on the base profile; the resolver enforces add/tighten-only inheritance and rejects removal/weakening/override/lowering
+    status: complete
+    active_dependency: yes (the base invariant profile is resolved on every applicable run)
+    blocking_reason: none (Tranche 3 homed the minimum control-profile record, base profile, checker, registry, and resolver support)
+    runtime_safety: safe
+    migration_closure: complete
+    recommended_next_action: add child/course-family/pedagogy profiles by obligation (do not port the full v2 catalogue)
+
+  - id: template_profiles_and_conformance
+    group: profiles
+    v2_source: templates/template_profiles/* + check:template_profile_{structure,selection,preview}
+    retained_semantic_obligation: >
+      declared, selectable, authority-safe template profiles; SELECTION -> RESOLUTION -> APPLICATION ->
+      CONFORMANCE evidence (the v2 gap the v3 chain was meant to close).
+    v3_home: three canonical profile kinds — template_profile:page_anatomy_public_course_page (Tranche 2) + template_profile:site_layout_quarto_public_course + template_profile:assessment_layout_continuous_practice_exams (Tranche 4B1); contract:template_profile + contract:template_profile_selection + check:template_profile_structure (now also rejects a template claiming authority + an assessment-layout carrying private item content) + resolver selection; check:template_conformance for the conformance hop
+    disposition: port_with_rewrite
+    evidence: Proof 1's page anatomy is resolver-selected + conformant; check:template_profile_structure self-tests green over all three profile kinds and rejects the overrides_controls-true and assessment-layout-private-content bad fixtures; check:run_resolution passes
+    status: complete
+    active_dependency: yes (Proof 1 resolves and conforms to the governed template profile)
+    blocking_reason: none (Tranche 2 homed template-profile selection + resolution + the authority-safe shape)
+    recommended_next_action: none
+
+  # ============================ J. PROTECTION COVERAGE ============================
+  - id: checker_identity_invariant
+    group: protection_coverage
+    v2_source: the 51-check catalogue + validate_v2_integrity.py + the 1:1:1 identity (N executable == N record == N registry, 0 descriptive_only)
+    retained_semantic_obligation: >
+      the INVARIANT (one executable <-> one canonical record <-> one registry entry, obligation-driven,
+      never count-driven), NOT the 51 checks themselves.
+    v3_home: scripts/validate_v3_bootstrap.py enforces 1:1:1 over the v3 check set; growth is obligation-driven (the count is an outcome, never a target)
+    disposition: port_with_rewrite (invariant) + reference_only (the 51 checks, by obligation)
+    evidence: bootstrap enforces N registry check entries == N check records == N distinct executables (0 descriptive_only); every tranche adds checks only by obligation (Tranche 4B2b added 3 advanced-Authoring checks)
+    status: complete
+    active_dependency: yes (bootstrap)
+    blocking_reason: none
+    recommended_next_action: none; keep growth obligation-driven
+
+  - id: generator_protection
+    group: protection_coverage
+    v2_source: scripts/ap_generate_drafts.py + check:ap_draft_generator_safety
+    retained_semantic_obligation: a file-writing generator that refuses public/_site/LMS and never emits keys
+    v3_home: >
+      Polish uses polish_engine (a bounded owner-scoped write engine), not a production generator. The useful
+      v2 generator behavior is rewritten in scripts/_assessment_runtime.py and
+      scripts/assessment_production_cli.py as the bounded private key-free-drafts core; it has no v2 runtime
+      import or input dependency.
+    disposition: retire (for Polish) + port_with_rewrite (bounded AP private-drafts core) + reference_only (frozen behavioral evidence)
+    evidence: >
+      polish_engine.enforce_owner_scope; validate_v3_assessment_runtime.py exercises deterministic synthetic
+      private-draft generation, key-leak refusal, root confinement, named-grant enforcement, accounting, and cleanup.
+    status: retired_with_reason
+    status_scope: literal_frozen_v2_generator_only
+    operational_successor_status: v3_native_private_drafts_core_ported
+    active_dependency: no (the literal frozen v2 generator is not active; its useful bounded behavior is rewritten in the v3-native core)
+    blocking_reason: none
+    recommended_next_action: retain the v3-native core; later verification/keying, secure, student-final, delivery, LMS, and release verticals require their own authorization and implementation
+
+  - id: template_and_fixture_families
+    group: protection_coverage
+    v2_source: templates/* (state/authoring/assessment_production/verification/control_profiles/template_profiles/source_governance/run_reports) + examples/* (481 fixtures)
+    retained_semantic_obligation: >
+      the INVARIANTS templates/fixtures protect (structure, fail-closed negatives, no-wholesale-copy), NOT
+      the corpora themselves.
+    v3_home: no wholesale copy (correct); Proof 1 has its own synthetic fixture; the state/run-report/trace templates are the deferred/ blocking reporting-spine items above
+    disposition: reference_only / fixture_only (by obligation)
+    evidence: v2-to-v3-disposition.yml no_wholesale_tree_copy; Proof 1 synthetic fixture only
+    status: complete_by_consolidation
+    active_dependency: no (M4 fix 2026-07-16 — the reporting/trace/state spine is homed via durable_state + run_report_contract + trace_reporting_and_traces, all complete; no template family remains an active blocker)
+    blocking_reason: none — no-wholesale-copy respected; the specific reporting/state shapes the spine needed are homed (run_report / check_result_trace / human_decision_trace + docs/state-model.md)
+    recommended_next_action: none; port additional state/report shapes only on obligation with the Proof-3 live-state model
+
+  # ============================ K. REHEARSAL & RELEASE REVIEW ============================
+  - id: fail_closed_rehearsal
+    group: rehearsal_and_release
+    v2_source: checks/shared/{synthetic_rehearsal_manifest,synthetic_rehearsal_fail_closed} + the negative/poison fixture corpus
+    retained_semantic_obligation: the harness must FAIL CLOSED on unsafe/poison inputs, demonstrated on synthetic negatives
+    v3_home: the Proof 1 runner's SIX fail-closed negatives (stale hash, no auth, target-outside-manifest, private-on-authoring, cross-owner, un-restorable rollback)
+    disposition: port_with_rewrite (consolidated into the proof)
+    evidence: validate_v3_proofs.py negatives all fail closed
+    status: complete_by_consolidation
+    active_dependency: yes (the Polish write path is fail-closed-proven)
+    blocking_reason: none for the Polish write path; a broader cross-checker rehearsal is deferred with the modules it would cover
+    recommended_next_action: extend negatives per new proof; no separate rehearsal harness needed yet
+
+  - id: release_review_seam
+    group: rehearsal_and_release
+    v2_source: runbooks/shared/release_review + qa/checklist/accessibility reports + release_gate_status_consistency + human-decision/run-report obligations
+    retained_semantic_obligation: >
+      gather + reconcile existing evidence into a QA report, accessibility report, release checklist,
+      human-decision traces, and an honest run report over the SINGLE release bar; make NO release; a clean
+      automated suite reaches only ready_for_human_review; the final release decision requires a valid
+      human-decision trace; reconcile gate-status with no drift; automated evidence, reviewer findings, and
+      human-reserved decisions stay distinct.
+    v3_home: >
+      runbook:review:release_review (purpose review, lane-less, authorization draft, target private,
+      active, operator-guided) + contract:{release_review_evidence_bundle, qa_report,
+      accessibility_report, release_checklist} + check:{release_review_evidence_bundle, qa_report_structure,
+      accessibility_report_structure, release_checklist_structure, release_gate_status_consistency} REUSING
+      contract:{run_report, check_result_trace, human_decision_trace} + check:{run_report_structure,
+      trace_evidence_structure, accessibility_static_lint, public_boundary_scan} + docs/release-review-model.md
+    disposition: port_with_rewrite
+    obligation_class: retained_v2_obligation
+    evidence: >
+      the 4 report contracts + the active operator-guided review runbook + 5 checks resolve and self-test green over
+      synthetic, non-production fixtures; the canonical clean Release Review remains ready_for_human_review with
+      no fabricated human decision; negatives fail closed — a required evidence family omitted; a human-reserved
+      gate passed_automated; source legality from citation/availability/unknown-license; correctness from
+      render/lint/generation/reproduction; verification treated as pedagogical acceptance; accessibility
+      conformance from lint/render/PDF/alt or without a human + assistive-technology review; a checklist hiding
+      an unresolved blocker; a final release decision set by automation or passed_by_human without a
+      human-decision trace (decision_maker + scope + date); cross-source drift; a SYNTHETIC passed_by_human
+      lacking a non-production designation; an AP/private artifact referenced as public / on a public surface /
+      inspected / treated as LMS publication; a claimed production lane or artifact ownership; and selection of
+      an incompatible or disabled review runbook. v3 no longer needs v2 to explain the Release Review seam.
+    status: complete
+    active_dependency: yes (the review runbook is active and operator-guided)
+    blocking_reason: none — the Release Review seam is homed and machine-checked from v3; the review executor is a separate runtime concern
+    runtime_safety: safe
+    migration_closure: complete
+    recommended_next_action: none for migration closure; an autonomous Release Review executor remains separately deferred
+
+  # ============================ RETIREMENTS ============================
+  - id: retired_tokens
+    group: retirements
+    v2_source: purpose refine + lane refinement + the flat runbook id + "Assessment Polish & Delivery" module name
+    retained_semantic_obligation: none (these are the words v3 removes by replacing)
+    v3_home: replaced by purpose polish + the two-owner lane enum + Polish Toolkit + AP ownership
+    disposition: retire
+    evidence: vocabulary.md retired-terms table; bootstrap grammar check rejects active refine/refinement
+    status: retired_with_reason
+    active_dependency: no
+    blocking_reason: none
+    recommended_next_action: none

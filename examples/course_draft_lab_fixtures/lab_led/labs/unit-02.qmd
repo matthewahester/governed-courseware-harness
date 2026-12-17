@@ -1,0 +1,101 @@
+# Lab 2: Typesetting a proof by induction
+
+## What this lab is for
+
+Mathematics is written, not only computed. In this lab you write a short proof by induction and typeset it
+with LaTeX, the tool mathematicians use to set formulas, theorems, and proofs. The theorem is the familiar
+formula for the sum of the first n positive integers, so that your attention can go to structure and
+notation rather than to a new idea.
+
+By the end of the lab you will be able to:
+
+- compile a LaTeX source file into a PDF and read the compiler's messages when something goes wrong;
+- state a theorem, write a proof by induction with a clearly marked base case and inductive step, and
+  refer to the theorem by label;
+- compile a bibliography from a separate reference file and cite it in the text.
+
+## Before you start: setup and tools
+
+You need a LaTeX distribution that provides `pdflatex` and `bibtex`. The studio computers have one. On your
+own machine, check from a terminal that both commands exist:
+
+```text
+pdflatex --version
+bibtex --version
+```
+
+If either is missing, follow the installation notes in [the open LaTeX guide](https://example.org/synthetic-latex-guide)
+before the session. As in Lab 1, make one new, empty folder for this lab and keep both files for the lab
+inside it; the compiler looks for the reference file next to the source file.
+
+## Files you need for this lab
+
+Download both files into your lab folder:
+
+- [induction-proof.tex](../downloads/unit-02/induction-proof.tex) is the template. The theorem is already
+  stated; the proof has a marked place for the base case and one for the inductive step.
+- [sources.bib](../downloads/unit-02/sources.bib) holds two reference entries in BibTeX form. The template
+  cites both, so compiling the bibliography is part of the task.
+
+Open the template in a text editor and find the theorem, the proof environment, and the two citation keys
+before you compile anything.
+
+## Watch it once: a worked demonstration
+
+Here is the shape of an induction proof on a smaller claim: every sum of the first n odd numbers equals the
+square of n. In LaTeX the proof environment marks the argument, and emphasized labels mark its two parts:
+
+```latex
+\begin{proof}
+\emph{Base case.} For $n = 1$ the sum is $1$, which equals $1^2$.
+
+\emph{Inductive step.} Suppose $1 + 3 + \dots + (2n - 1) = n^2$. Adding the next odd
+number gives $n^2 + (2n + 1) = (n + 1)^2$, so the claim holds for $n + 1$.
+\end{proof}
+```
+
+Read the demonstration twice. The first part checks the smallest case directly. The second part assumes
+the claim for one value of n and shows, by algebra alone, that it then holds for the next value. Your proof
+of the sum formula follows the same two moves: compute the case n equal to one, then split the last term off
+the sum for n plus one and use the assumption.
+
+## Your task, step by step
+
+1. Put both downloaded files together in your empty lab folder.
+2. Compile the untouched template once with `pdflatex induction-proof.tex` and open the PDF.
+3. Run `bibtex induction-proof` and then `pdflatex induction-proof.tex` twice more.
+4. Replace the base-case placeholder with a computation of both sides when n equals one.
+5. Replace the inductive-step placeholder with the algebra that reaches the formula for n plus one.
+6. Compile again and read every warning the compiler prints before you open the PDF.
+7. Compare your proof with the worked demonstration and tighten any sentence that skips a step.
+
+### Checkpoint 1: the template compiles
+
+After step 3 the PDF shows the title, the theorem numbered as Theorem 1, a proof ending with a small box, and
+a short reference list with two entries. If the reference list is missing, the bibliography step was skipped
+or run before the first compilation.
+
+### Checkpoint 2: your proof compiles cleanly
+
+After step 6 the compiler's last message names the PDF it wrote, with no undefined references and no
+missing citations. If a formula prints in plain text, look for a dollar sign that opened math mode and never
+closed it.
+
+## What the typesetting teaches you
+
+Look at your finished proof as a reader would. Is it clear where the base case ends and the inductive step
+begins? Does the inductive step say what it assumes before it uses the assumption? Write two sentences on
+what LaTeX's structure made easier, such as numbered theorems you can refer to by label, and one sentence on
+what it did not help with at all: the mathematics still had to be right, and no compiler checks that.
+
+## What you will have at the end
+
+You leave the lab with a folder holding your edited source file, the reference file, and a compiled PDF that
+states the theorem, proves it by induction in two marked parts, and cites both references. Keep the source
+file; later work in the course reuses its structure.
+
+## Where to go next
+
+[Lab 1](unit-01.qmd) built the computing habit this lab applies to writing. The [schedule](../schedule.qmd)
+shows where the labs fall in the term, and [the open LaTeX guide](https://example.org/synthetic-latex-guide)
+covers theorem environments and bibliographies in more depth.

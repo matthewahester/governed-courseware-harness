@@ -1,0 +1,39 @@
+assessment_slice_policy:
+  final_default: fresh_variant_required
+  mode: enforce
+expect_clean_silent: true
+members:
+- assessment_role: homework_problem_set
+  card_ref: hw1
+  is_cumulative_final: false
+  is_graded: true
+  slice_inventory:
+  - family: G
+    slice_id: S1
+    source_role: prompt_data
+    variant_id: S1_v
+  slice_reuse:
+    variant: fresh_required
+- assessment_role: homework_problem_set
+  card_ref: hw2
+  is_cumulative_final: false
+  is_graded: true
+  slice_inventory:
+  - family: G
+    slice_id: S2
+    source_role: prompt_data
+    variant_id: S2_v
+  slice_reuse:
+    variant: fresh_required
+- assessment_role: exam
+  card_ref: final
+  is_cumulative_final: true
+  is_graded: true
+  slice_inventory:
+  - family: G
+    slice_id: S3
+    source_role: prompt_data
+    variant_id: S3_v
+  slice_reuse:
+    variant: fresh_required
+schema_type: ap_slice

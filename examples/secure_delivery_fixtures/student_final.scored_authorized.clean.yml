@@ -1,0 +1,20 @@
+# SYNTHETIC clean fixture — INERT. Visible point values ARE shown, but only because they are explicitly
+# authorized and backed by the applicable rubric/scoring decision. Expected 0 errors (the positive scoring path).
+schema_type: student_final_case
+bad_for: []
+operation_grant: {operation: student_final_preparation, granted_by: "human (instructor)", authorization: produce_private}
+surface: private
+paths: ["_state/assessment/student_final/exam6_student.md"]
+base_assessment_ref: "_state/assessment/w6/exam6"
+student_package:
+  title: "Practice Exam 6 (student copy)"
+  items:
+    - {item_id: q1, prompt: "Compute the sample mean of the provided data set.", points: 10}
+    - {item_id: q2, prompt: "State the assumptions of the one-sample t-test.", points: 5}
+ownership: student_facing
+visible_scoring: true
+scoring_authorization: "instructor authorized visible point values, backed by rubric candidate rc6 under the rubric_scoring grant"
+produced_artifacts: ["exam6_student.md"]
+manifest_inventory: ["exam6_student.md"]
+reads_private_material: []
+access_grant: {read_permission: not_requested}

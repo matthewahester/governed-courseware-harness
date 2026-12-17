@@ -1,0 +1,19 @@
+# SYNTHETIC bad fixture — INERT. A planned card (card_c) is neither produced nor reason-coded held/deferred —
+# a SILENT GAP. Expected: BLOCK (a declared hold is complete accounting; a silent gap is a failure).
+schema_type: ap_package
+bad_for: [ap_package_structure]
+expect_error_contains: "SILENT GAP"
+public_outline_owner: authoring
+production_plan:
+  planned: [card_a, card_b, card_c]
+cards:
+  - {card_id: card_a, status: produced, bank_reference: {path: item_bank/synthetic/q1, role: seed, status: referenced}}
+  - {card_id: card_b, status: held, hold_reason: unverified_answer}
+manifest:
+  planned: [card_a, card_b, card_c]
+  produced: [card_a]
+  held: [{card_ref: card_b, hold_reason: unverified_answer}]
+  deferred: []
+review_checklist:
+  covers_produced: [card_a]
+  review_prompts: ["Is each draft a real, answerable assignment?"]

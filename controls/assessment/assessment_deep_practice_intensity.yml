@@ -1,0 +1,44 @@
+# v3 canonical control — an assessment_control: per-artifact deep-practice INTENSITY. Composes with ecology.
+id: control:assessment_deep_practice_intensity
+kind: assessment_control
+version: 0.1.0
+title: Deep-practice intensity
+owner: assessment_production           # the assessment-DOCTRINE owner (a PRIVATE AP draft-flow control)
+default_control_level: strict_completeness   # in full_course, every counted deep-practice artifact must carry a floor-meeting, honest intensity record before the package is accepted
+decision_authority: reviewer           # a reviewer confirms the intensity is adequate; whether a declared mode/count/floor is apt, and any release, stay human-reserved (authority-model 3)
+provenance:
+  v2_source: curriculum-agent-v2/controls/assessment/assessment_deep_practice_intensity.yml
+  disposition: port_with_rewrite
+summary: >
+  Where control:assessment_ecology asks "do we have ENOUGH produced deep practice?" (a course-level COUNT), this
+  asks "does each artifact counted as deep practice carry enough task INTENSITY to deserve the label?" (a
+  per-artifact demand floor). For each artifact the ecology layer counts as produced deep practice, the run makes
+  the per-artifact intensity explicit — the kind of student production demanded (production_mode), how many
+  distinct substantive production tasks it carries (substantive_task_count + refs), and the role-generic evidence
+  signals present — reconciled against a small course-agnostic by-role floor and the machine-recomputed authored
+  question / code-task counts, so CLAIMED practice intensity has observable backing. SHAPE + accounting only; it
+  certifies NO pedagogy/difficulty/validity/correctness/accessibility/release, produces no keys/points/rubrics,
+  and changes no ecology count or floor. The intensity_review flag is EVIDENCE, never the pass condition.
+applies_when: >
+  A private AP run that declares a deep_practice_intensity.mode (full_course — floors ENFORCED; unit — advisory)
+  AND carries at least one artifact the ecology layer counts as deep practice. Each such artifact carries a
+  per-member deep_practice_intensity record (production_mode, substantive_task_count, substantive_task_refs,
+  required_role_signals, intensity_review, intensity_review_notes) on contract:assessment_production_card, with
+  the machine-recomputed authored_question_count / authored_code_task_count on contract:ap_production_plan.
+does_not_apply_when: >
+  A run with mode: intentionally_light (the by-role floor / missing-record checks do not apply — but a PRESENT
+  record's HONESTY is still reconciled), or a legacy run declaring no intensity mode (back-compat; skipped). It
+  never authorizes producing any graded artifact, and a spec-only / held artifact is never intensity-counted.
+required_trace: >
+  a per-artifact deep_practice_intensity record on each counted contract:assessment_production_card + a plan-level
+  deep_practice_intensity section on contract:ap_production_plan (mode + intensity_waivers + the machine-recomputed
+  authored_question_count / authored_code_task_count), reconciled by check:ap_deep_practice_intensity, and a
+  run-report "deep_practice_intensity" line stating the mode + the count of deep-practice artifacts at/above their
+  by-role floor. (docs/trace-reporting.md.)
+limitations: >
+  A per-artifact INTENSITY floor + record-honesty gate over a PRIVATE draft package, composed on top of the
+  ecology COUNT. The production modes, task counts, role signals, and floors are AUTHOR DECLARATIONS it reconciles
+  honestly against the machine-recomputed counts; whether a declared mode / count / floor is APT, and whether a
+  `checked` intensity review was performed correctly, are human-reserved. The intensity_review flag is EVIDENCE,
+  never a pass condition. It is NOT human release authority, does NOT authorize private item/key/rubric/package
+  generation, and certifies nothing about assessment validity, difficulty, or correctness.

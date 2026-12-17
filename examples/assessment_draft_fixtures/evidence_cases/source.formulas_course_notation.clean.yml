@@ -1,0 +1,74 @@
+# SYNTHETIC Assessment Draft fixture — wholly invented, key-free, no real course content.
+# CURR-ASSESSMENT-FORMULAS-WORDING-V01-001: under the problem-set v0.5 record's parameters the course
+# notation, the formula table and a callout formula all validate, and the prose is inside the
+# wording caps. The anatomy below is the v0.5 record's.
+schema_type: assessment_draft_source_case
+anatomy_params:
+  document_family: problem_set
+  name_date_line: true
+  directions_placement: after_title
+  section_headings: false
+  part_labels: alpha_paren
+  item_spacing: compact
+  item_break_policy: keep_parts_together
+  response_space_policy: declared_only
+  default_response_height_cm: 4.0
+  default_response_style: blank_space
+  callouts_permitted: [note, data]
+  figures_permitted: true
+  code_permitted: true
+  response_location: separate_paper
+  separate_paper_instruction_text: Complete your work neatly on separate paper.
+  directions_paragraph_limit: 1
+  directions_visible_char_limit: 240
+  math_vocabulary: course_notation
+  formulas_permitted: true
+  question_paragraph_indent: all
+  callout_math: true
+  wording:
+    budgets:
+      setup_paragraph_words: 60
+      part_words: 35
+      sentence_words: 30
+      part_task_verbs: 2
+    caps:
+      setup_words: 120
+      part_words: 70
+    task_verbs: [compute, explain, compare, find, use]
+    watch_phrases: [tail area, null claim]
+    arithmetic_patterns: [multiply ... and add, square each]
+document:
+  directions:
+  - Show your work.
+  sections:
+  - items:
+    - id: item-1
+      intro:
+      - kind: text
+        text: Two hypothetical clinics report how many patients came back.
+      - kind: callout
+        callout_kind: note
+        title: From the notes
+        body:
+        - kind: text
+          runs:
+          - text: 'The pooled proportion is '
+          - math: phat_(text(pool)) = frac(x_(1) + x_(2), n_(1) + n_(2))
+          - text: .
+      - kind: formulas
+        rows:
+        - name: Number needed to treat
+          notation: NNT = frac(1, text(risk difference))
+        - name: Expected count
+          text: row total times column total, divided by the grand total
+        caption: Formulas from the notes.
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          runs:
+          - text: 'Compute '
+          - math: RR
+          - text: ' and '
+          - math: OR
+          - text: .

@@ -1,0 +1,161 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (AW-1: the human `draft` grant).
+id: contract:weekly_authoring_draft_grant
+kind: artifact_contract
+version: 0.1.0
+title: Weekly Authoring `draft` grant (human-issued, single-use, preview-bound)
+owner: authoring
+target_surface: public
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  closes: >
+    the dead end RP-1 left behind. RP-1 records that a future weekly Authoring run would need `draft`
+    authorization and has no path that grants it, which was correct and also meant no resolved plan could
+    ever become runnable. This is the ONLY door through that wall, and it is a door a human opens.
+summary: >
+  ONE human-issued authorization for ONE bounded weekly-Authoring candidate-preparation run: one RP-1 plan,
+  one course target, one resolved composition, one staging root outside the accepted course, one use. It
+  carries the `draft` authorization that already exists in the run grammar and may never raise it.
+what_it_does_not_do: >
+  It is not an authorization service and adds no ladder, role model, scope language, delegation, or expiry
+  engine. It permits no write to the accepted course, no apply, no promotion, no publication, no
+  deployment, no release, no LMS write, no render, no page-code execution, and no read of private
+  assessment material. Holding one lets exactly one preview run happen.
+
+# --- the one rule the record shape exists to enforce ---------------------------------------------------
+the_harness_may_never_author_a_grant: >
+  `scripts/authoring_draft_grant.py` exposes NO function that mints, issues, forges, upgrades or self-signs
+  a grant: it LOADS one, MEASURES it, and REFUSES. `authorized_by` must pass the same single human-authorizer
+  gate the Polish write path uses (`check_polish_external_operation_structure.non_human_authorizer`), so a
+  harness, a model, a runtime, a state file, a report, or the operation itself is refused however it is
+  phrased. `recorded_by` may name the interface that WROTE the file and may never equal `authorized_by`:
+  the writer of a record and the maker of a decision are different roles, and collapsing them is how a
+  machine-written file acquires human provenance. scripts/validate_v3_authoring_preview.py discharges the
+  absence of a minting path by source inspection rather than by assertion.
+
+# --- binding, not naming ------------------------------------------------------------------------------
+binding_is_by_digest: >
+  A grant that named its plan by id or path would still authorize a plan whose content had been edited
+  afterwards. Every binding here is by DIGEST over authorization-bearing content: `plan_digest` over the
+  plan's own selection, resolution, target, bound evidence and planned operation; `target_page_digest` over
+  the artifact as the human saw it. Change any of them and the grant stops matching. There is no
+  "close enough": a mismatch is a refusal, and a stale grant is never silently re-pointed at what the world
+  has become — that would transfer a human's decision onto material they never saw.
+
+required_fields:
+  - grant_id
+  - authorized_by                    # the human who decided (never a machine/model/state/report/the operation)
+  - decision_source                  # explicit_grant_file | direct_human_approval
+  - issued_on
+  - plan_ref                         # the RP-1 plan record this authorizes
+  - plan_digest                      # its immutable authorization-bearing digest
+  - course_root                      # the accepted course the target lives in
+  - target_page                      # the one artifact
+  - target_page_digest               # observed when the grant was issued
+  - page_construction                # the human's RP-1 selection, restated so a mismatch is visible
+  - production_stage
+  - resolved_composition             # the canonically resolved composition identity
+  - purpose                          # author
+  - lane                             # authoring
+  - target_surface                   # public
+  - authorization                    # draft — never raised, never absent
+  - staging_root                     # the EXACT directory output is permitted in
+  - single_use                       # true
+optional_fields:
+  - decision_maker                   # the human, restated; must agree with authorized_by
+  - recorded_by                      # the interface that wrote the file; may never equal authorized_by
+  - basis                            # what the human read before deciding
+  - emphasis                         # must equal the plan's selected emphasis (default: none)
+  - staging_parent                   # a bounded parent the staging root must sit inside
+  - revoked / revocation             # revoked_by · revoked_on · reason
+  - boundary_statement
+
+# --- the staging boundary -------------------------------------------------------------------------------
+staging_boundary: >
+  `staging_root` is resolved and then MEASURED, not trusted. It is refused when it contains a traversal
+  segment, when it falls outside a declared `staging_parent`, when any existing ancestor is a symlink or
+  Windows junction that redirects it, when its real path differs from its lexical path, when it OVERLAPS
+  the accepted course in either direction, when it names a publication / render-output / LMS / private-
+  production segment (the bounded Authoring runtime's own unsafe-target vocabulary, reused rather than
+  restated), or when it sits inside a public course/site tree. A preview that writes inside the course it
+  previews against is not a preview.
+
+# --- single use ------------------------------------------------------------------------------------------
+single_use_is_recorded_elsewhere: >
+  The human's grant record is NEVER edited to say it was used. Rewriting the record of a decision to carry
+  the consequence of that decision destroys the ability to tell what was AUTHORIZED from what HAPPENED. Use
+  is recorded in a separate append-only ledger under `_state/authoring_preview/grant_exercises/<grant_id>.yml`
+  (schema_type `weekly_authoring_draft_grant_exercise`), whose entries carry `reserved` -> `exercised` or
+  `released`.
+exercise_states:
+  unused: >
+    no entry exists. The grant may be exercised once.
+  reserved: >
+    a run opened its single use immediately BEFORE attempting the authorized write and never settled. It is
+    read as USED and fails closed: a run that began its write and cannot say whether it finished must not be
+    handed the grant again.
+  exercised: >
+    the staging root was measurably touched. The grant is spent, whether or not the candidate is adequate.
+  released: >
+    the run stopped before changing anything in the staging root. The grant remains unused, and the record
+    says so explicitly rather than leaving it to be inferred from whether the run looks finished.
+
+# --- what runnable means --------------------------------------------------------------------------------
+runnable_requires_all_of:
+  - the plan is RESOLVED and consumable under RP-1 (`authoring_run_plan.consume`, re-observed and re-resolved)
+  - the target artifact still matches the digest the grant was issued against
+  - the plan's own digest still equals the grant's `plan_digest`
+  - a valid human grant exists, is well formed, and names a genuine human
+  - the grant matches the plan's target, composition, emphasis, stage, purpose, lane, surface and authorization
+  - the grant is not revoked and its single use is not spent or dangling
+  - the authorized staging root resolves and is outside the accepted course
+  - no gate on the plan is `blocked` or `evidence_missing`
+runnable_never_mutates: >
+  Runnability is a joint property of a plan, a grant, and the world — never a field on the plan. Nothing
+  writes `authorization_status: granted` into a plan record: that would make an authorized plan
+  indistinguishable from a self-authorized one, and, because the grant binds the plan's own digest, the
+  write would break the binding it claimed to record. Evaluating runnability performs no write and does not
+  spend the grant.
+selection_alone_is_insufficient: >
+  A resolved plan is a recorded human decision about which construction governs. It is not permission to
+  write, and a plan that CLAIMS its authorization was granted is still not runnable: a claim is a field in a
+  record, and a grant is a human act recorded in a separate one.
+a_grant_alone_is_insufficient: >
+  A grant without a consumable, unselected-free, undrifted plan authorizes nothing.
+
+checked_by: >
+  scripts/authoring_draft_grant.py (shape + match + staging boundary + exercise state), exercised through
+  scripts/validate_v3_authoring_preview.py.
+executable: scripts/authoring_draft_grant.py
+validator: scripts/validate_v3_authoring_preview.py
+reuses: >
+  scripts/polish_workbench.canonical_digest (the SINGLE canonical-digest primitive, shared with the
+  preview-bound Polish write authorization) and
+  scripts/check_polish_external_operation_structure.non_human_authorizer (the SINGLE human-authorizer gate).
+  No second digest implementation and no second authorizer gate is introduced.
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+# --- the claim ceiling on AUTHORSHIP (stated because both directions are easy to get wrong) -------------
+grant_authorship_is_attributed_not_authenticated: >
+  `authorized_by` is POLICY-ATTRIBUTED. It is checked against the repository's known automation and
+  fabrication markers — the union of `check_polish_external_operation_structure.non_human_authorizer`,
+  `_authoring_runtime.AUTOMATION_MARKERS`, and `check_ap_operation_grant.FABRICATION_SOURCES` — so a
+  harness, a model, a runtime, a resolver, a state file, a report, or the operation itself is refused
+  wherever the shared word rule (`scripts/_name_screen.py`) finds its marker in the name: as a word, a
+  derived form, or a run-together of machine words, within that rule's stated limits (a marker joined to an
+  ordinary word, such as "authoringharness", passes).
+  That is a POLICY GATE and nothing more. It is NOT cryptographic identity
+  authentication: nothing verifies that the person named wrote the file, and anyone able to write the grant
+  file can write any name into it. The same limitation is already recorded for the Polish write
+  authorization (docs/polish-change-authorization-model.md, "No cryptographic user identity"), and AW-1
+  neither improves on it nor pretends to.
+
+human_reserved: >
+  issuing and revoking this grant; whether the resulting candidate is any good; whether it should ever be
+  applied to a course; release, publication, deployment, and LMS action.
+limitations: >
+  EVIDENCE + AUTHORIZATION substrate. A valid grant is evidence that a named human authorized ONE bounded
+  preparation run outside the accepted course. It certifies no pedagogy, no mathematical or statistical
+  correctness, no accessibility conformance, no source rights, and no readiness, and it produces nothing.

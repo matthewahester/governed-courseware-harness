@@ -1,0 +1,18 @@
+# SYNTHETIC accessibility report — INERT, non-production. Static lint / render / PDF / alt are EVIDENCE; the
+# conformance verdict is human-reserved (human + assistive-technology). All pending. Expected 0 errors.
+schema_type: accessibility_report
+bad_for: []
+static_lint_evidence: {status: passed_automated, note: "one H1; live-text math; alt present — EVIDENCE only"}
+rendered_review_evidence: {status: pending, note: "rendered artifacts reviewed by a human — pending"}
+pdf_layout_evidence_ref: "examples/assessment_pdf_fixtures/rendered/department_standard.layout_evidence.yml"
+general_area_results:
+  - {area: alt_text, result: pass, evidence: "alt present (presence is evidence, never adequacy)"}
+  - {area: headings, result: pass, evidence: "single H1"}
+statistics_specific_area_results:
+  - {area: notation, result: pending}
+  - {area: plots_with_data_table_fallback, result: pending}
+blocking_failures: []
+human_review_status: ready_for_human_review
+assistive_tech_review_status: ready_for_human_review
+status_ladder_rung: rendered_review_pending
+clean_lint_is_not_certification: "static lint, successful rendering, PDF pagination evidence, and alt-text presence are EVIDENCE only; the conformance verdict requires a human review AND an assistive-technology review"

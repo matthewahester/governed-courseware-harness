@@ -1,0 +1,137 @@
+# v3 record — Assessment Draft PDF appearance (compact-header candidate,
+# CURR-INTRO-STATS-MATERIALS-POLISH-V01-002, 2026-09-12).
+#
+# SUCCESSOR, NOT AN EDIT. The tagged v0.2 record (course_handout_standard_tagged_v2) is UNTOUCHED
+# and remains the STANDING appearance the 2026-09-07 epoch selects, and the resolution authority
+# for every plan that already bound it. This is a separate record with its own id: nothing here
+# reaches back into any approved plan, and no historical package is re-described.
+#
+# WHAT CHANGES, AND ONLY THIS. Two additive course-handout parameters, both kernel-closed:
+#   title_layout: compact_inline  — ONE bold title line with the course label and term at its
+#     right (or on the line below when the engine measures that the two will not share a line),
+#     the Name and Date line close beneath it, the directions heading run in bold at the head of
+#     the first directions paragraph instead of on a line of its own, and the vertical spacing
+#     between those pieces tightened. Measured on the Fall 2026 exit tickets, the header block
+#     shortens by about 2.6 cm (from about 7.5 cm to about 4.8 cm of the first page).
+#   table_overflow: wrap_columns  — a table whose columns' natural widths would exceed the text
+#     width has its widest columns set as paragraph columns so their cells wrap, and the rendered
+#     table's right edge is checked against the margin; a table that fits composes exactly as
+#     under the standing record.
+# Type sizes, margins, line spacing, the typeface, the footer, the draft note, the mathematics,
+# the semantic renderer, and its pinned toolchain are byte-for-byte the tagged v0.2 record's.
+#
+# DORMANT BY CONSTRUCTION. No epoch pairs this profile, the current-default selector is
+# unchanged, and there is no owner activation record. It is reachable only when a plan names it
+# explicitly as a `plan_override` pdf_appearance selection, which requires a newly resolved plan
+# and a fresh direct human approval. It was composed for the 2026-09-12 corrective's exit-ticket
+# and quiz candidates; whether it is ever selected as standing is a separate owner decision.
+#
+# SELECTED BY DATA, NOT BY NAME. The kernel renders the compact header because this record's
+# title_layout says so and wraps tables because its table_overflow says so, whatever the record
+# is called; it renders tagged because the record carries a VALID semantic_renderer block.
+id: template_profile:assessment_pdf_style_course_handout_compact_header_tagged_v1
+kind: template_profile
+template_kind: assessment_pdf_style
+version: 0.1.0
+title: Assessment PDF appearance — course handout, compact header, semantically tagged (v0.1)
+surface: private
+lifecycle: active
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-INTRO-STATS-MATERIALS-POLISH-V01-002: the Fall 2026 exit tickets and quizzes
+    rendered under the standing tagged v0.2 record spend about 7.5 cm of every first page on a
+    three-line centered title, the Name and Date line, and a directions heading on its own line,
+    and one ticket's four-column table ran about 0.67 in into the right margin. This candidate
+    keeps the same type, margins, and identifying information and rearranges only the header,
+    and wraps only a table that would otherwise leave the text width. Whether the shorter header
+    is wanted, and whether it becomes standing, remain owner decisions.
+overrides_controls: false
+does_not_override: [boundary, release, correctness, source, security]
+handout_params:
+  typeface_request: times_new_roman
+  fontsize_pt: 12
+  margin_in: 1.0
+  line_spacing: 1.0
+  # title_treatment is a required key of the closed grammar with one admitted value, which
+  # predates title_layout; the title block's ARRANGEMENT is governed by title_layout below
+  title_treatment: centered_large
+  name_date_rule: full_width
+  directions_heading_text: Instructions
+  monochrome: true
+  question_numbering: arabic_period
+  footer_page_number: centered
+  draft_note_text: "Draft — instructor review only."
+  response_rule_spacing_pt: 22.0
+  table_rules: booktabs
+  code_presentation: plain_indent
+  callout_presentation: outline_box
+  list_marker: bullet
+  overflow_guard: true
+  title_layout: compact_inline
+  table_overflow: wrap_columns
+# The closed renderer block, byte-for-byte the tagged v0.2 record's: the same engine, the same
+# observation contract (0.2.0, per-formula text alternatives owed and checked), the same
+# document language and math setup, and the same pinned toolchain identity, executables,
+# inventory, and packages. See that record for what each pin is for.
+semantic_renderer:
+  engine: lualatex_tagged
+  contract_version: 0.2.0
+  document_language: en-US
+  math_setup: mathml_se
+  math_alt: source_transcription
+  toolchain:
+    identity: texlive-2026-assessment-tagging-v01
+    executables:
+      - role: engine
+        relative_path: bin/windows/lualatex.exe
+        sha256: cc944a1db010b47fcf5ccb5d1b184cba208fe7fea9f18bec414940e6fd3e24a6
+      - role: resolver
+        relative_path: bin/windows/kpsewhich.exe
+        sha256: 90e5bd3477fb1af7f9d1f8c858de31137aab4df57b29928ba82b7d00b2dd85db
+    inventory:
+      relative_path: tlpkg/texlive.tlpdb
+      sha256: 60dc45b3cd3a82cc399b55c32d1a1521fea9612f6e7af581a8529954ba96eecf
+    packages:
+      - kpse_name: tagpdf.sty
+        relative_path: texmf-dist/tex/latex/tagpdf/tagpdf.sty
+        sha256: 6392301f5ef785e468eef9ea5285f8cc2fc1602145690d79e56d5dde65b53b83
+      - kpse_name: pdfmanagement-init.sty
+        relative_path: texmf-dist/tex/latex/pdfmanagement/pdfmanagement-init.sty
+        sha256: e1a020a39f90384abd8aaa32abf0be862cd279117b46d97347ae92513ffb6928
+      - kpse_name: documentmetadata-support.ltx
+        relative_path: texmf-dist/tex/latex/latex-lab/documentmetadata-support.ltx
+        sha256: 14ae7fe0fb63e05bf57313be3eaadadd75e774aa7e83ee8d0b5e972c85ff27e3
+      - kpse_name: latex-lab-math.ltx
+        relative_path: texmf-dist/tex/latex/latex-lab/latex-lab-math.ltx
+        sha256: c4f42e2dd9a404a8452442ceaef4ee1a33c5fde319c30923c348dfe4524cef07
+      - kpse_name: luamml.sty
+        relative_path: texmf-dist/tex/lualatex/luamml/luamml.sty
+        sha256: 8159bf3b1ef55f814defa767f11e4254313f7a8f4ac37a3cb7f8106e7772971c
+      - kpse_name: tikz.sty
+        relative_path: texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+        sha256: 6e39ff4fdf9f126aff28880a7dd59fccc0e6735409d92ca455cdd2a4f2b4db53
+      - kpse_name: hyperref.sty
+        relative_path: texmf-dist/tex/latex/hyperref/hyperref.sty
+        sha256: da65dca8a44a4946284e6344ed731c9c1c6629bf7bd636b176a0cb2ea50af0cb
+intake:
+  # What the handout LOOKS like under this record, stated so a plan summary lifted from it
+  # describes the page a reviewer will actually see.
+  appearance_summary: >
+    a restrained black-and-white course handout: twelve-point Times type on US Letter
+    paper with one-inch margins, a compact header (one bold title line with the course
+    and term at its right, a Name and Date line, a bold run-in Instructions heading),
+    plainly numbered questions, tables that wrap rather than run past the margin, a
+    centered page number, and document structure for reading software
+note: >
+  The shared visual identity of every Assessment Draft family: page geometry, type, restraint,
+  and chrome only — never item content and never answer material. This record adds MECHANICAL
+  document structure to the rendered PDF and a MECHANICALLY GENERATED transcription of each
+  formula's notation, exactly as the tagged v0.2 record does. It makes no accessibility claim of
+  any kind: it does not establish PDF/UA conformance, accessibility conformance or certification,
+  any Blackboard Ally outcome, screen-reader or keyboard usability, human reading-order quality,
+  mathematical accessibility for any particular assistive-technology stack, or readiness of any
+  sort. A shorter header changes how many pages a piece takes only as far as its content allows;
+  this record promises no page count.

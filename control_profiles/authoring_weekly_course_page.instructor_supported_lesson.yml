@@ -1,0 +1,204 @@
+# v3 canonical control profile — the INSTRUCTOR-SUPPORTED WEEKLY LESSON adaptation.
+#
+# NAMED AND ACTIVATED on the owner's ratified decisions of 2026-07-30
+# (decisions/authoring/weekly_course_profile_ratification.yml): `taught_lesson_family_exists` = A, accept the
+# family and select intro-stats onto it, renamed to `instructor_supported`; and
+# `taught_lesson_independent_practice_gap` = D, practice REQUIRED with companion delivery PERMITTED.
+#
+# The rename is not cosmetic. "Taught" implied the other eight published courses are not taught, which the
+# evidence does not support. What distinguishes this family is that its pages are read ALONGSIDE A CLASS
+# MEETING an instructor runs — which is why its exposition is topic-named rather than beat-named, and why its
+# required practice is delivered by instructor-run companions. That property is what makes `companion_routed`
+# delivery coherent here and nowhere else, so the name and the practice model settle together.
+#
+# WHY IT IS A CHILD AND NOT A SIBLING. The taught construction differs from the assembled default in its
+# ANATOMY, not in what a weekly page owes a student. It still opens by motivating the week, develops the
+# material, works an example through, names the characteristic errors, states the capabilities, routes the
+# graded work, and discloses its sources. So it inherits the whole weekly-page default — every structural
+# expectation included — and changes only the anatomy profile it is measured against plus four ADVISORY
+# values that the assembled corpus set and the taught corpus does not meet for legitimate reasons.
+#
+# WHAT IT DELIBERATELY DOES NOT DO, AND COULD NOT. It does not relax `practice.independent_practice_required`,
+# and the resolver would refuse it if it tried (scripts/_observed_expectations.py). The taught courses carry
+# NO on-page ungraded practice set — 0/15 in intro-stats, 0/16 in math-software — while all eight assembled
+# published courses carry one on every page. That is a real, reported disagreement between this family and
+# the portfolio, and it is left standing as a finding rather than legislated away. Whether it is a gap to
+# close or a deliberate delivery choice is recorded as an open decision on the anatomy profile
+# (`taught_lesson_independent_practice_gap`) and belongs to the owner.
+#
+# WHAT THE PRACTICE DECISION DID AND DID NOT CHANGE. Before ratification this profile deliberately reported a
+# finding on all 15 intro-stats pages: it declared an on-page ungraded practice role the family satisfies
+# 0/15 times. That was the right thing to do with an open question and the wrong thing to leave standing once
+# it was answered. Option D did not relax the requirement — `independent_practice_required` is inherited
+# untouched and the resolver would refuse a child that lowered it. It changed which DELIVERY of that
+# requirement counts, and it moved the permission to the PARENT so every family can see it.
+id: control_profile:authoring_weekly_course_page_instructor_supported_lesson
+kind: control_profile
+version: 0.1.0
+title: Instructor-supported weekly lesson (topic-headed body inside a recurring frame)
+owner: authoring
+profile_kind: child
+lifecycle: active
+provenance:
+  v3_native: >
+    Derived in this tranche from read-only observation of the published taught courses under D:/Github. It
+    has no v2 source: every v2 page standard and week contract describes the assembled spine, and no v2
+    mechanism ever measured a topic-headed taught page.
+  artifact_evidence: migration/live-course-profile-calibration.2026-07-30.yml
+summary: >
+  The adaptation for a course Matt is actively TEACHING, whose weekly pages carry topic-named exposition
+  sections inside a recurring five-beat frame. It selects the taught-lesson anatomy profile and adjusts four
+  advisory values to that family's observed practice, inheriting every structural expectation from the weekly
+  page default unchanged — including one the family does not currently satisfy.
+lifecycle_note: >
+  ACTIVE since 2026-07-30, on the owner's ratified decision `taught_lesson_family_exists` (option A: accept
+  the family and select intro-stats onto it), recorded in
+  decisions/authoring/weekly_course_profile_ratification.yml. The two pedagogy calls this profile was waiting
+  on are both answered — practice delivery (option D) and the house default (option C) — so it no longer
+  answers a pedagogy question by shipping. Its role-derived findings are now BLOCKING for a page selected
+  onto this family; before activation they were demoted to advisory with the reason recorded on each row.
+selection_decision_ref: decisions/authoring/weekly_course_profile_ratification.yml
+activated_by_decision: taught_lesson_family_exists
+activated_option: A_accept_and_select
+activated_on: "2026-07-30"
+inherits:
+  - control_profile:authoring_weekly_course_page
+# A child must answer to a control of its own rather than existing purely as a settings override. This one
+# re-affirms the BOUNDARY control under a family-scoped role, which is a tightening rather than a restatement:
+# this family expresses the public/LMS boundary per graded ITEM rather than as a standing page disclaimer, and
+# recording that here is what stops "no `Public vs. graded` section" from reading as "no boundary statement".
+selected_controls:
+  - ref: control:boundary_public_private_lms@0.1.0
+    required: true
+    invariant: true
+    profile_role: >
+      per-item public/LMS boundary marking, standing in place of the assembled family's single standing
+      boundary section
+    applies_to: public_weekly_page
+    reason_selected: >
+      The assembled family carries one "Public vs. graded" beat per page. This family instead marks each
+      graded item inside its assignments beat with a lock glyph and an explicit routing sentence ("posted and
+      submitted through Blackboard ... the quiz prompt is not posted here"), observed on 14/15 intro-stats
+      pages. The boundary property is present and arguably more legible per item; only its EXPRESSION differs.
+      Selecting the control here makes that explicit, so a missing section label is never mistaken for a
+      missing boundary.
+    trace_required: true
+resolution_rules:
+  cannot_remove_invariants: true
+  cannot_lower_human_reserved: true
+  cannot_weaken_boundary: true
+  profile_settings_do_not_override_controls: true
+  versions_must_be_pinned: true
+
+settings:
+  page_anatomy:
+    anatomy_profile: template_profile:course_family_page_anatomy_instructor_supported_weekly_lesson
+    posture: structural
+    evidence: >
+      The taught family's own shape: a five-beat frame (motivation / misconception / outcomes / assignments
+      and boundary / reading and sources) around topic-named exposition the profile deliberately declares no
+      role for. Selecting a different anatomy profile is a family choice rather than a relaxation — the
+      resolver exempts `anatomy_profile` from the structural no-relax rule and names the exemption explicitly.
+    product_failure_prevented: >
+      Measuring a taught page against the assembled spine. Done once as evidence: intro-stats Week 5 binds 1
+      of 14 roles under the default and reports eight required roles absent, including "0 worked examples"
+      on a page whose fifth section is titled "A worked example: meat consumption and life expectancy". Eight
+      false findings on a published, taught, human-reviewed page is not a strict standard; it is the wrong
+      instrument, and it would train a reader to ignore the report.
+
+  instructional_extent:
+    minimum_prose_words: 2000
+    target_prose_words: [2000, 4100]
+    posture: advisory
+    evidence: >
+      RELAXES the parent's 2400, permitted because extent is advisory in both, so this changes what is
+      REPORTED and nothing that is enforced. Observed taught-family prose extent is 2078-4035 across 15
+      intro-stats weeks.
+    product_failure_prevented: >
+      A "weekly page" that is a pointer rather than material — a syllabus entry, a link list, a heading with
+      two sentences under it. 2000 is set below every observed taught week and far above anything that could
+      be a stub. It is NOT set at the observed minimum and is NOT a claim that a 2100-word week is adequate:
+      a word count cannot judge teaching, which is why this stays advisory in every profile in the family.
+    not_a_quality_claim: >
+      The taught pages run shorter than the assembled ones (2078-4035 against 2478-5259) and that is not a
+      deficiency. A taught page is read alongside a class meeting and two exit tickets; an assembled page is
+      the whole of what a reader gets.
+
+  worked_example_cadence:
+    expected_instances: 1
+    transfer_example_expected: false
+    posture: advisory
+    evidence: >
+      6/15 intro-stats weeks carry a heading-labelled worked example (weeks 1-6). From week 7 the examples
+      move inside the topic sections and carry no heading of their own. The parent's STRUCTURAL
+      `worked_examples` presence expectation is inherited unchanged and is NOT touched here.
+    product_failure_prevented: >
+      Reporting a cadence shortfall on 9 weeks because a heading observer cannot see an example embedded in
+      prose. Lowering the advisory target to 1 keeps the honest reading: the observation reaches labelled
+      examples, and whether an unlabelled one teaches as well is a reviewer's call.
+    honest_note: >
+      This value is bounded by the INSTRUMENT, not by the family's practice. It should be revisited if a
+      future observation can see an in-prose worked example, and it is recorded here so that revisit is a
+      decision rather than a discovery.
+
+  visual_frequency:
+    expectation: recommended
+    minimum_counted_visuals: 1
+    target_counted_visuals: [2, 5]
+    posture: advisory
+    evidence: >
+      TIGHTENS the parent's floor of 0, which the parent set because the portfolio as a whole could not
+      support one. This family can: observed counted visuals are 2-5 in 13/15 intro-stats weeks, 1 in the
+      midterm-synthesis week, and 0 only in the closing review page. All resolve to real local assets under
+      `assets/figures/`, each with a caption and a `fig-alt`.
+    product_failure_prevented: >
+      A statistics lesson that shows the student no picture at all. The floor of 1 is deliberately not set to
+      the family's typical 3: it is set where a reviewer should LOOK, not where the course usually sits.
+      Advisory in agreement with v2, whose own standard said visual sufficiency never gates promotion.
+    honest_note: >
+      This floor reports the closing review page (0 visuals) on the live course today. That is intended: a
+      final-review week with no figure in a course whose every other week has three is worth one look. It is a
+      warning carried to a reviewer, not a defect claim.
+
+  practice:
+    delivery_mode: companion_routed
+    posture: structural
+    evidence: >
+      SELECTED, not declared. `companion_routed` is one of the two modes
+      control_profile:authoring_weekly_course_page blesses in `permitted_delivery`, and `delivery_mode` is a
+      resolver selector key so choosing it is a family choice rather than a relaxation. A mode outside the
+      permitted set is refused by check:page_observed_anatomy.
+    product_failure_prevented: >
+      Reporting a permanent defect against a course that delivers real practice. intro-stats runs two timed
+      in-class checks a week with linked student sheets; under on-page enumeration that reads as 0/15 pages
+      with practice. What is NOT prevented, and must not be: a page carrying no practice beat at all is still
+      a structural finding here, because `independent_practice_required` is inherited untouched.
+    honest_limit: >
+      Nothing in v3 opens the linked sheet or the LMS item. Under this mode the harness observes that the page
+      ROUTES to practice and marks stakes — never that the companion exists, is ungraded, or is adequate. The
+      check states that on the row and reports item volume `not_counted` rather than implying a count.
+
+  interpretation:
+    required_near_visual: true
+    maximum_carrier_distance_lines: 8
+    minimum_carrier_words: 20
+    carrier_quality: human_reserved
+    posture: advisory
+    evidence: >
+      Inherited values, restated for legibility. This family carries interpretation as running prose
+      immediately after each figure rather than in a callout div, and the observed carriers meet the parent's
+      20-word floor on 13 of 15 weeks. No tightening is proposed: the assembled family's 30-word stats floor
+      is tuned to a callout convention this family does not use.
+
+trace_obligations:
+  profile_id_must_appear_in_selected_set: true
+  selected_controls_must_appear_in_run_report: true
+  settings_must_appear_in_observed_evidence_records: true
+
+limitations: >
+  A family adaptation of authoring expectations, STAGED and unratified. It grants no authorization and
+  certifies nothing. It relaxes one advisory value, tightens another, and relaxes no structural expectation —
+  the resolver refuses that outright. It does not assert that the taught courses meet the weekly page
+  standard: on current evidence they do not meet the independent-practice expectation, and this profile
+  reports that rather than excusing it. Pedagogical adequacy, mathematical correctness, accessibility
+  conformance, source rights, and release readiness remain human-reserved.

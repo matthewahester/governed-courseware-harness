@@ -1,0 +1,114 @@
+case_id: lesson-render-unsettled
+contract: "contract:courseware_product_view"
+units:
+  - unit_id: unit-01
+    title: Sampling variability
+    sequence: 1
+    source: plan
+  - unit_id: unit-02
+    title: Interval estimates
+    sequence: 2
+    source: plan
+products:
+  - key: lesson/unit-01
+    family: lesson
+    title: Sampling variability
+    title_source: receipt
+    location: course
+    binding:
+      kind: kernel-recorded
+      course_title_agreement: not-applicable
+    unit_id: unit-01
+    sequence: 1
+    availability: unsettled
+    knowledge_source: course-draft-receipt
+    metadata_verification: parsed
+    preferred_representation: source-page
+    representations:
+      - key: rendered-page
+        kind: rendered-page
+        media_type: text/html
+        relpath: _site/notes/unit-01.html
+        state: unsettled
+        verification: none
+      - key: source-page
+        kind: source-page
+        media_type: text/x-quarto
+        relpath: notes/unit-01.qmd
+        state: present
+        verification: stat-observed
+    issue_codes:
+      - product.lifecycle-unsettled
+  - key: lesson/unit-02
+    family: lesson
+    title: Interval estimates
+    title_source: receipt
+    location: course
+    binding:
+      kind: kernel-recorded
+      course_title_agreement: not-applicable
+    unit_id: unit-02
+    sequence: 2
+    availability: unsettled
+    knowledge_source: course-draft-receipt
+    metadata_verification: parsed
+    preferred_representation: source-page
+    representations:
+      - key: rendered-page
+        kind: rendered-page
+        media_type: text/html
+        relpath: _site/notes/unit-02.html
+        state: unsettled
+        verification: none
+      - key: source-page
+        kind: source-page
+        media_type: text/x-quarto
+        relpath: notes/unit-02.qmd
+        state: present
+        verification: stat-observed
+    issue_codes:
+      - product.lifecycle-unsettled
+  - key: syllabus/syllabus.synthetic.md
+    family: syllabus
+    title: syllabus.synthetic.md
+    title_source: declaration
+    location: course
+    binding:
+      kind: kernel-recorded
+      course_title_agreement: not-applicable
+    unit_id: null
+    sequence: null
+    availability: declared
+    knowledge_source: course-draft-plan
+    metadata_verification: parsed
+    preferred_representation: source-document
+    representations:
+      - key: source-document
+        kind: source-document
+        media_type: text/markdown
+        relpath: syllabus.synthetic.md
+        state: present
+        verification: stat-observed
+    issue_codes: []
+locations:
+  - id: course
+    kind: course-root
+    recognized_as: course-draft
+    status: read
+    product_count: 3
+issues:
+  - code: product.lifecycle-unsettled
+    scope: product
+    relevance: actionable
+    severity: warning
+    products:
+      - lesson/unit-01
+      - lesson/unit-02
+    location: course
+counts:
+  products: 3
+  by_availability:
+    declared: 1
+    unsettled: 2
+scope:
+  complete: true

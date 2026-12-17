@@ -1,0 +1,14 @@
+# SYNTHETIC drift — AUDIT LOCK (5D review): a human-reserved gate (correctness) is marked passed_by_human in the
+# QA report + checklist with NO corroborating human_decision_trace decision to back it. Expected: >=1 drift.
+schema_type: reconcile_set
+fixture_kind: drift
+expect_error_contains: "NO corroborating human_decision_trace"
+qa:
+  human_reserved_gate_status: [{gate: correctness, status: passed_by_human}]
+  release_recommendation: {is_release: false}
+checklist:
+  required_gates: [{gate: correctness, automated_status: not_applicable, human_reserved_status: passed_by_human}]
+  human_reserved_decision_status: [{gate: correctness, status: passed_by_human}]
+  final_release_decision: {status: ready_for_human_review, set_by: human_reserved}
+human_decision_trace:
+  decisions: []

@@ -1,0 +1,165 @@
+# v3 foundation record — policy control. NON-EXECUTABLE specification (shape + doctrine).
+# The doctrine of the Accessibility Readiness Polish TOOL FAMILY: a read-only, source-level accessibility
+# inspection of existing PUBLIC Markdown/Quarto course pages that prepares EVIDENCE and routes what it cannot
+# settle to a human. It certifies nothing. A SIBLING of policy:polish_format_consistency, not a scope of it.
+id: policy:accessibility_readiness
+kind: policy_control
+version: 0.2.0
+title: Accessibility Readiness (Polish tool family)
+owner: polish
+default_control_level: advisory        # readiness is evidence toward a WCAG target, never a release/conformance gate
+decision_authority: reviewer           # a reviewer weighs readiness evidence; conformance/legal/release stay human-reserved
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Governs the Accessibility Readiness Polish tool family: a read-only analyzer that observes an existing
+  PUBLIC Markdown/Quarto course page at SOURCE LEVEL and evaluates it against a selected, active artifact
+  accessibility profile (template_kind: artifact_accessibility_profile) for a named WCAG technical target,
+  turning the differences into durable Polish findings and targeted questions. It prepares EVIDENCE only. It
+  renders nothing, runs no assistive technology, measures no pixels, and reaches no conformance verdict — the
+  accessibility conformance sign-off stays exactly where it lives, the human-reserved
+  control:accessibility_rendered_review, which this family only ever PREPARES.
+the_four_layers: >
+  artifact extraction -> structural + accessibility observation -> profile evaluation (posture + evidence
+  class + satisfied_by) -> Polish findings/questions. The layers are separate on purpose: an observation
+  records what the source expresses and judges nothing; an evaluation compares an observation with the
+  selected profile and produces a typed outcome carrying its non-claim and satisfied_by ceiling; only some
+  outcomes become findings; and a finding is not a repair.
+sibling_not_a_scope: >
+  Accessibility Readiness is its OWN read-only Polish tool family, a SIBLING of Format and Course Consistency
+  rather than a third scope of it. FC's doctrine is structural page/format anatomy against a course's own
+  conventions; accessibility conditions against a WCAG target are a different concern, with a different
+  profile kind (artifact_accessibility_profile, not course_family_page_anatomy), different typed outcomes, and
+  different non-claims. Keeping them siblings lets accessibility REUSE the FC machinery (page extraction, the
+  findings ledger, the report spine, the boundary core, the posture-grounding machinery) without forking its
+  doctrine. A selection for one kind structurally cannot resolve the other, so the two never authorize each
+  other.
+reuse_not_fork:
+  - page extraction reuses scripts/polish_page_anatomy.py (contract:polish_structural_observation); a second
+    extractor would fork the observation of what a page is
+  - the static source-level conditions reuse the predicates already implemented in
+    check:accessibility_static_lint (one-H1 / no-skipped-levels, live-text math, alt on meaning-bearing
+    figures, and the alt / accessible-alternative boundary-leak ERROR); re-coding them would create a second,
+    divergent lint
+  - boundary safety reuses the single shared core scripts/_boundary_terms.py; it never runs a parallel leak
+    scanner and never consults an accessibility need to relax a boundary deny
+  - findings, questions, exceptions, and negative evidence ride the ordinary polish_findings_ledger
+    (an inspection-mode ledger) and the six-section run report; there is no rival accessibility report object
+  - the merged evidence taxonomy (alt / figures / tables / code / math / navigation / headings / contrast /
+    keyboard / captions) is the existing release-side contract:accessibility_report; readiness evidence is
+    ROUTED toward it, never a rival copy
+three_evidence_classes: >
+  Every observation falls in exactly one class and the classes never collapse. AUTOMATED evidence: a narrow,
+  objectively observable source condition a checker decides reliably. ASSISTED human review: automation
+  collects evidence or points a reviewer at a spot but CANNOT decide the result (whether an alt text is a
+  meaningful equivalent, whether a link's purpose is clear in context, whether captions are accurate) — it is
+  recorded as a targeted question / routed finding, satisfied_by human. HUMAN-RESERVED conformance: the
+  accessibility verdict, legal applicability, exception analysis, and the adequacy of an equivalent-access
+  alternative — reserved to control:accessibility_rendered_review, which requires BOTH a human review AND an
+  assistive-technology review.
+the_claim_ceiling: >
+  A passing automated check may LATER close a narrow selected mechanical finding (a heading skip repaired, a
+  lang declared, an equation image replaced with live-text math) through the ordinary owner-scoped Polish
+  apply->recheck under an Authoring owner. It may NEVER close, satisfy, or advance the accessibility
+  CONFORMANCE decision. An Accessibility Readiness operation caps at ready_for_human_review and records
+  control:accessibility_rendered_review as prepared / not_applicable, exactly as the existing Polish proofs
+  do. No output says "accessible", "WCAG/ADA compliant", or "screen-reader certified".
+the_closed_check_set: >
+  The source-level check set is CLOSED at eight (model §6): page_title_present, document_language_declared,
+  heading_structure, image_text_alternative_present, math_live_text, boundary_safety (an ERROR, not advisory),
+  link_text_discernible (assisted), media_review_routing (assisted). A ninth check is not a feature but a
+  WIDER claim, and it belongs in this control before it belongs in a profile or in code. Deliberately
+  EXCLUDED from source level and routed to the rendered human review: color-contrast ratios (1.4.3 / 1.4.11),
+  use of color (1.4.1), and data-table header SEMANTICS beyond syntactic presence. Their exclusion is
+  recorded, never silent.
+technology_aware_source_semantics: >
+  A profile is keyed by artifact type + TECHNOLOGY + surface + target, so an observation must read the source
+  AS THE NAMED TECHNOLOGY DEFINES IT (model §6a). Reading Quarto source as though it were plain Markdown
+  reports defects the rendered artifact does not have. Honouring the technology ADDS NO CHECK, posture,
+  evidence class, satisfied_by, severity, or claim — the set stays CLOSED at eight and every non-claim stands;
+  it changes only what the source is observed to EXPRESS, and an observation still judges nothing.
+  For technology markdown_quarto: (1) a front-matter `title` RENDERS the document H1, so it contributes the
+  EFFECTIVE H1 that heading_structure counts — otherwise the title source that SATISFIES page_title_present
+  makes heading_structure report "found 0" on a well-formed page, two checks contradicting each other on the
+  same front matter; a page carrying a front-matter title AND its own markdown H1 still has two effective H1s
+  and is still reported, so the false positive is removed without suppressing the genuine defect. (2) A
+  document language resolves page front matter -> project configuration -> the technology's implicit
+  render-time default; the first two are EXPLICIT declarations and conform, while falling through to the
+  implicit default is ONE PROJECT-LEVEL question (is that default the right language, and should it be
+  declared explicitly?) recorded ONCE, scoped to the inspected corpus and naming the affected pages, never one
+  defect per page; a technology supplying no implicit default leaves the condition a genuine per-page defect.
+  (3) Code the technology renders as a LITERAL EXAMPLE is not page content: fenced blocks and inline code
+  spans alike are excluded from image / link / media / math observation, because a course site that TEACHES
+  the markup shows that markup in prose. An UNMODELLED technology gets NO implicit semantics — nothing is
+  synthesized, nothing is assumed supplied at render, and the source is read literally.
+  These semantics belong to the TECHNOLOGY and are universal across every course whose pages match it, so they
+  live in this control and the model, and the analyzer honours the technology the pinned profile ALREADY
+  NAMES. The profile record's decision-bearing content is untouched by them, so they neither move a profile
+  version nor invalidate the recorded human technical-target selection that activates it.
+posture_is_derived: >
+  Whether a check is `required` or `advisory` is DERIVED, never hand-set per course (model §3), and the
+  recorded human TECHNICAL-TARGET selection that activated the profile is what GROUNDS the profile's required
+  checks. A check the profile marks `required` for the selected target evaluates as REQUIRED — the human
+  selection of the target IS the grounding. This holds for a required AUTOMATED condition and a required
+  ASSISTED review alike: posture (whether the review must happen) is INDEPENDENT of satisfied_by (who may
+  satisfy it), so an assisted review may be `required` while remaining satisfied ONLY by a human. A criterion
+  belonging only to an unselected forward target is advisory at most; a condition the source cannot express,
+  or with nothing to evaluate, is `not_applicable`, never a failure. Institutional policy (whether the
+  institution ADOPTS the target as binding) and legal applicability are SEPARATE and do NOT gate the required
+  posture — they remain unresolved and human-reserved. The boundary_safety check is grounded instead by the
+  EXERCISED boundary invariant, and is always a required ERROR.
+activation_is_an_external_human_selection: >
+  A profile is treated as ACTIVE by this family ONLY under a resolvable activation_decision_ref that binds a
+  recorded human TECHNICAL-TARGET selection (contract:artifact_accessibility_activation_decision) to the
+  pinned profile id + version; a proposed profile can never be silently treated as active. That selection
+  GROUNDS the profile's required-check posture. It is distinct from institutional policy (whether the
+  institution ADOPTS the target as binding), which is distinct from legal applicability (human/legal, never
+  automated), which is distinct from the conformance verdict (control:accessibility_rendered_review). This
+  family decides none of the latter three; they remain separate and unresolved.
+boundary_safety_is_never_overridden: >
+  The boundary_safety check is a BOUNDARY claim, not an accessibility one. An alt text or accessible
+  alternative that names or points to private/graded/LMS content is a LEAK and a stop-and-flag ERROR, detected
+  only through the shared boundary core (scripts/_boundary_terms.py) and traced to
+  control:boundary_public_private_lms. No accessibility posture, profile, or forward target can weaken it, and
+  nothing moves private/LMS material to a public surface "for accessibility".
+rules:
+  - the operation is GENUINELY LANE-LESS (lane none) — it carries no owner lane, no owner-scoped writer, no
+    writable scope, and no write-authorization path (run-model §§2,5), so preview / approve / apply fail closed;
+    repairing anything it finds is a SEPARATE, separately-authorized OWNER-SCOPED Polish repair (under the
+    authoring lane), preview-bound and rechecked through the closure protocol
+  - each finding carries its check's evidence_class, its declared and effective posture (with a downgrade
+    reason only if a required check is genuinely ungrounded), its satisfied_by, its claim ceiling, and its
+    non_claim; automation never satisfies an assisted check, whatever its posture
+  - a required AUTOMATED condition is narrowly machine-evaluated; a required ASSISTED review (link_text_discernible,
+    media_review_routing) remains REQUIRED but is satisfied only by a human — recorded as a targeted question /
+    routed finding awaiting human satisfaction; automation only prepares evidence for it, and neither closes
+    the accessibility conformance decision
+  - the boundary_safety finding is an ERROR routed to control:boundary_public_private_lms, never advisory and
+    never weakened by an accessibility need
+  - the deliberately-excluded source-level conditions are recorded as NOT evaluated at source level and
+    belonging to the human-reserved rendered review, never as silent omissions
+  - the operation caps at ready_for_human_review and records control:accessibility_rendered_review as prepared;
+    it never emits a conformance, legal-coverage, or release claim
+an_operation_may_not: >
+  write anything, in any lane; open a repair, a preview, or a change batch; read private assessment, key,
+  rubric, secure, or LMS material; render the page, run assistive technology, or measure resolved colors;
+  assert a rendered or assistive-technology result from source; decide legal applicability, coverage, a
+  population tier, a compliance date, or an exception; certify accessibility conformance, correctness, source
+  legality, or release readiness; add a ninth source-level check; or treat a profile posture as a certification
+  or a release gate.
+a_profile_may_not: >
+  authorize a write; certify correctness, accessibility conformance, source legality, or release readiness;
+  self-activate or self-select; override a control, the public/private/LMS boundary, or any human-reserved
+  decision; claim automation SATISFIES an assisted check; or lower the selected baseline below what the target
+  requires.
+distinct_from: >
+  policy:polish_format_consistency inspects structural page/format anatomy against a course's OWN conventions;
+  this family inspects SOURCE-LEVEL accessibility conditions against a selected WCAG TARGET. Neither certifies
+  anything, and neither's profile kind can resolve the other's.
+limitations: >
+  Structural, SOURCE-LEVEL accessibility readiness only. Evidence, not certification. A clean inspection
+  prepares a human decision; it never certifies one. The rendered human + assistive-technology conformance
+  review, legal applicability, and release readiness are all outside this control and stay where they are
+  (control:accessibility_rendered_review; docs/authority-model.md §3).

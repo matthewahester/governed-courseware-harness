@@ -1,0 +1,88 @@
+# SYNTHETIC Weekly Teaching Guide plan request for SYN-PHYS-1410 (Introductory Physics I: Mechanics), Spring 2027,
+# offering 01, week 6 (written by Claude Code, Opus 5.5, on 2026-12-14). No real course, person or student. Input
+# root: D:/gcs-exemplars/intro-mechanics/inputs. It binds the syllabus, the synthetic lecture schedule, the Unit 2
+# notes page and the instructor-input record by SHA-256. It names no profile pins, so the plan inherits the current
+# default epoch (Weekly Teaching Guide 0.2.0, calm layout). The teaching format leaves graded work out of the guide,
+# so the assessment projection is declared not applicable. The private package folder and the clean-PDF target sit
+# outside every repository.
+schema_type: weekly_instructor_guide_plan
+plan_id: wigp-syn-phys-1410-s2027-01-week06
+kernel_version: 0.14.0
+course:
+  label: SYN-PHYS-1410
+  title: 'Introductory Physics I: Mechanics'
+  term: Spring 2027
+  version: spring-2027
+  offering: '01'
+week:
+  number: 6
+  start_date: '2027-02-22'
+  end_date: '2027-02-26'
+  theme: Forces, free-body diagrams and friction
+sources:
+  official_syllabus:
+    path: syllabus.md
+    sha256: c81da52e31082fdcca34341032ac129be40fc0885bcb19abc210b0ba569b6be9
+    identity:
+      course_label: SYN-PHYS-1410
+      title: 'Introductory Physics I: Mechanics'
+      term: Spring 2027
+      evidence: 'SYN-PHYS-1410 — Introductory Physics I: Mechanics'
+    facts:
+    - fact_id: grading-homework
+      kind: assessment_inventory
+      family: homework
+      statement: Graded homework sets are part of the graded work.
+      evidence: Graded homework sets count for 20% of the course grade.
+    - fact_id: grading-quizzes
+      kind: assessment_inventory
+      family: quiz
+      statement: Weekly short in-class quizzes are part of the graded work.
+      evidence: Weekly short in-class quizzes count for 15%
+    - fact_id: grading-midterms
+      kind: assessment_inventory
+      family: exam
+      statement: Two midterm exams are part of the graded work.
+      evidence: Two midterm exams are 15% each (30% total)
+    - fact_id: grading-final
+      kind: assessment_inventory
+      family: final
+      statement: A comprehensive final exam is part of the graded work.
+      evidence: the comprehensive final exam is 20%
+    - fact_id: outcome-forces
+      kind: learning_outcome
+      statement: Draw clean free-body diagrams and apply Newton's three laws to blocks, ramps, pulleys, and
+        friction problems.
+      evidence: Draw clean free-body diagrams and apply Newton's three laws to blocks, ramps, pulleys, and friction
+        problems.
+    - fact_id: materials-open
+      kind: commitment
+      statement: Everything students need to study is on the free public course site.
+      evidence: Everything students need to study is posted on the free public course site (zero textbook cost).
+  schedule_calendar:
+    path: weekly-guide/schedule.yml
+    sha256: c584a14086808467ce03567aa8c54ae302be8b99f5e76f18b538a8ba2bb1246d
+  public_course:
+    members:
+    - path: course-draft-bundle/content/notes/unit-02.qmd
+      sha256: 12f87f26a9b9881aec4bfb9fb244296c91eb1da92dde8068c163ac919b2347de
+      role: week_page
+  assessment_projection:
+    status: not_applicable
+    reason: the teaching format leaves graded work out of the guide
+  instructor_input:
+    path: weekly-guide/instructor-input.yml
+    sha256: d2b70ab85996ed7e11c578e26be8456b825908c56f7801ac489ef48c95f4a9a5
+extra_problem_reserve:
+  min_per_meeting: 2
+target_root: D:/gcs-exemplars-private/intro-mechanics/weekly-guide-week06
+delivery:
+  clean_pdf_path: D:/gcs-exemplars-private/intro-mechanics/teacher-pdfs/weekly-guide-week06.pdf
+ceiling:
+  private_only: true
+  draft_only: true
+  no_publication: true
+  no_lms: true
+  no_release: true
+unresolved_blockers: []
+declared_known_conflicts: []

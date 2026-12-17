@@ -1,0 +1,27 @@
+# v3 canonical control — a cross-lane assessment_control: settle assessment architecture before lessons.
+id: control:assessment_before_lessons
+kind: assessment_control
+version: 0.1.0
+title: Assessment before lessons
+owner: assessment_production           # the assessment-DOCTRINE owner (cross-lane); the public OUTLINE it governs is Authoring-owned
+default_control_level: strict_completeness   # the public outline must be complete + outcome-aligned before broad lessons
+decision_authority: reviewer           # a reviewer confirms alignment; public promotion + any AP authorization stay human-reserved
+provenance:
+  v2_source: curriculum-agent-v2/controls/assessment/assessment_before_lessons.yml
+  disposition: port_with_rewrite
+summary: >
+  The assessment ARCHITECTURE must be settled before broad lesson production. Every outcome should have
+  assessment evidence; the PUBLIC outline describes categories / cadence / outcome alignment (shape only).
+  Private item content, keys, rubrics, and secure packages require EXPLICIT Assessment Production
+  authorization and are NOT produced under this control. Owning the doctrine is not a claim the outline is
+  produced in AP — the outline is Authoring-owned.
+applies_when: any production run that will generate broad lessons — the assessment outline must exist and align to outcomes first.
+does_not_apply_when: a pure diagnostic/review run that produces no broad lessons; it governs sequencing + alignment, never AP authorization.
+required_trace: >
+  a public assessment outline (contract:assessment_plan_public_outline) covering every outcome with a
+  category/cadence, the outcome-to-assessment alignment recorded, and a run-report line stating
+  "assessments-before-lessons satisfied" (or naming the gap).
+limitations: >
+  A sequencing + alignment completeness gate over the PUBLIC outline — NOT human release authority and NOT
+  authorization to generate any private item/key/rubric/package (that is a separate, explicit Assessment
+  Production authorization). It certifies nothing about assessment validity, difficulty, or correctness.

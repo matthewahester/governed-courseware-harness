@@ -1,0 +1,31 @@
+id: check:ap_private_boundary
+kind: check
+version: 0.1.0
+title: AP private boundary (tree off public/render/export; student draft key-free)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/assessment_production/ap_private_boundary.yml
+executable: scripts/check_ap_private_boundary.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/shared/assessment_private_package.yml + checks/authoring/public_private_boundary_scan.yml
+  disposition: port_with_rewrite
+reuses_shared_core: scripts/_boundary_terms.py   # the ONE boundary core — NO AP-only competing taxonomy
+summary: >
+  Read-only private-boundary check over AP artifacts, REUSING the ONE shared boundary core (the same lexicons +
+  surface_decision the public leak scan uses — no AP-only competing taxonomy): the AP tree stays off every
+  public/render/export surface; a student draft is KEY-FREE (no answer key, correct answer, solution, rubric,
+  point value, due date, secure variant, or LMS mechanic); and an unverified answer is HELD with a reason,
+  never emitted into the draft. It inspects no real private content (synthetic fixtures only).
+severity_model:
+  block:                                # ERROR — gates the artifact
+    - an AP (private) artifact on a public/render/export path or a non-private surface; a package not render_excluded
+    - a key/answer/correct-answer/solution/rubric/point/date/secure/LMS field or phrase in a student draft
+    - an unverified answer EMITTED into a student draft rather than held with a reason
+    - a held answer carrying no reason
+  never_automated:
+    - correctness, quality, difficulty, accessibility conformance, security, release
+limitations: >
+  Boundary evidence, not authority. A leak is stop-and-flag; the genuinely ambiguous boundary call stays
+  human-reserved. It reuses the shared core (no drift); it certifies no correctness/security/release.

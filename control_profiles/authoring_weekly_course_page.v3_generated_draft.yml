@@ -1,0 +1,139 @@
+# v3 canonical control profile — the BOUNDED-RUNTIME GENERATED DRAFT adaptation.
+#
+# WHY THIS EXISTS. Without it, the ordinary Authoring path had two bad options: measure a generated draft
+# candidate against the established live-course weekly default and report a dozen absences that are absent by
+# design, or select no composition at all and have every observed property report `not_started` — available
+# machinery that nothing routinely exercises. This child is the third option: it selects the anatomy profile
+# that describes what the runtime actually emits, and scales the ADVISORY targets to a bounded draft while
+# inheriting every STRUCTURAL expectation untouched.
+#
+# WHAT IT MAY AND MAY NOT DO, ENFORCED RATHER THAN PROMISED. It relaxes only advisory values (extent, visual
+# frequency, practice and outcome volumes). It cannot relax a structural one: scripts/_observed_expectations.py
+# refuses a child that lowers a structural minimum or turns a structural flag off, so this profile could not
+# quietly waive "a worked example must exist", "independent practice must exist", "declared outcomes must appear
+# on the page", "a declared visual must be observed", or "unrendered plotting source must be reported" even if
+# someone tried. Those are the properties that make the check worth running, and a generated draft satisfies
+# them for real.
+#
+# WHAT IT DOES NOT CLAIM. A generated draft candidate is not a weekly course note. This profile does not
+# inherit the live-course extent expectation and does not pretend the runtime produces publishable material.
+id: control_profile:authoring_weekly_course_page_v3_generated_draft
+kind: control_profile
+version: 0.1.0
+title: Bounded-runtime generated draft candidate
+owner: authoring
+profile_kind: child
+lifecycle: active
+provenance:
+  v2_source: >
+    curriculum-agent-v2/templates/authoring/page_standards/page_standard.yml — its `course_role` axis carried
+    the same distinction this profile draws (`diagnostic_chunk` / `public_shell` versus
+    `complete_course_material`), and v2's own week-plan checker exempted draft/diagnostic weeks from the visual
+    expectations for exactly this reason.
+  disposition: port_with_rewrite
+  artifact_evidence: migration/v2-course-quality-model.2026-07-29.yml
+summary: >
+  The composition an ordinary bounded Authoring run selects for its generated week drafts. It selects the
+  generated-notes anatomy profile, keeps every structural observed-evidence expectation inherited from the
+  weekly default, and scales the advisory volume and frequency targets to what a bounded draft candidate
+  legitimately carries.
+inherits:
+  - control_profile:authoring_weekly_course_page
+# A child must answer to a control of its own rather than existing purely as a settings override. This one
+# re-affirms the accessibility control under a draft-scoped role: the generated page's visual beat carries a
+# NONVISUAL EQUIVALENT and no rendered artifact, and that is the property worth naming for a draft.
+selected_controls:
+  - ref: control:accessibility_rendered_review@0.1.0
+    required: true
+    invariant: true
+    profile_role: >
+      draft-scoped accessibility posture — the generated visual beat carries a planned caption and its
+      nonvisual equivalent, and the rendered-accessibility verdict stays human-reserved
+    applies_to: public_weekly_page
+    reason_selected: >
+      The runtime deliberately writes a nonvisual equivalent instead of fabricating a rendered artifact.
+      Selecting this control here records that the generated draft's accessibility posture is a PREPARED
+      equivalent rather than a conformance claim, which is the one accessibility statement a draft may make.
+    trace_required: true
+resolution_rules:
+  cannot_remove_invariants: true
+  cannot_lower_human_reserved: true
+  cannot_weaken_boundary: true
+  profile_settings_do_not_override_controls: true
+  versions_must_be_pinned: true
+
+settings:
+  page_anatomy:
+    anatomy_profile: template_profile:course_family_page_anatomy_v3_generated_notes
+    posture: structural
+    evidence: >
+      The profile that describes what the bounded runtime emits, covering both shipped flat anatomies. Selecting
+      a different anatomy profile is a family choice rather than a relaxation — the resolver exempts
+      `anatomy_profile` from the structural no-relax rule for exactly this reason, and names the exemption
+      explicitly rather than inferring it.
+
+  instructional_extent:
+    minimum_prose_words: 120
+    target_prose_words: [120, 600]
+    posture: advisory
+    evidence: >
+      RELAXES the parent's 2400, which is permitted because extent is advisory in the parent so this changes
+      what is REPORTED and nothing that is enforced. A generated draft candidate carries the request's supplied
+      week content and nothing more — it is a structural candidate, not a taught page. 120 words separates a
+      candidate that carries its supplied content from one that carries nothing.
+    honest_note: >
+      This number is NOT evidence about course quality and must never be read as one. It is a floor for a
+      GENERATED DRAFT. The live-course expectation is the parent's 2400, measured from 120 produced pages.
+
+  learning_outcomes_volume:
+    minimum_items: 2
+    expected_items: [2, 6]
+    posture: advisory
+    evidence: >
+      The runtime emits the outcome beat as an enumerated list built from the request's `learning_focus`; the
+      shipped rich fixture supplies two. Advisory, and the STRUCTURAL learning-outcome expectations — present on
+      the page, and declared outcomes reconciled against observed ones — are inherited unchanged.
+
+  practice_volume:
+    guided_practice_expected: false
+    minimum_independent_items: 0
+    expected_independent_items: [0, 6]
+    posture: advisory
+    evidence: >
+      The runtime writes the supplied practice content as prose rather than as an enumerated list, so an item
+      count is not observable for a generated draft and a nonzero floor would report a shortfall that is an
+      artifact of the generator's formatting rather than of the content. The STRUCTURAL practice expectations —
+      independent practice present, and marked ungraded — are inherited unchanged.
+
+  visual_frequency:
+    expectation: optional
+    minimum_counted_visuals: 0
+    target_counted_visuals: null
+    posture: advisory
+    evidence: >
+      A generated draft carries a rendered visual ONLY where a checked manifest supplies an inert local asset;
+      otherwise the runtime writes the planned caption and nonvisual equivalent and fabricates nothing. A
+      frequency floor would therefore penalise the runtime for its own correct refusal. The STRUCTURAL
+      visual-EVIDENCE expectations are inherited unchanged: a declared visual must still be OBSERVED in the
+      artifact, and unrendered plotting source must still be REPORTED.
+
+  interpretation:
+    required_near_visual: true
+    maximum_carrier_distance_lines: 8
+    minimum_carrier_words: 5
+    posture: advisory
+    evidence: >
+      RELAXES the parent's 20-word carrier floor. The runtime's visual beat places the caption and the nonvisual
+      equivalent adjacent to the planned visual, and those are short by construction. Advisory in both profiles;
+      the structural-adjacency mechanism is unchanged.
+
+trace_obligations:
+  profile_id_must_appear_in_selected_set: true
+  selected_controls_must_appear_in_run_report: true
+  settings_must_appear_in_observed_evidence_records: true
+
+limitations: >
+  A draft-scoped adaptation of authoring expectations. It grants no authorization and certifies nothing. Its
+  relaxed values apply to GENERATED DRAFT CANDIDATES and are not statements about course quality; the
+  live-course expectations remain the parent's. Every structural observed-evidence expectation is inherited
+  unchanged and could not be relaxed here even deliberately — the settings resolver refuses it.

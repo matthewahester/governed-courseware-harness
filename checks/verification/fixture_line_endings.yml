@@ -1,0 +1,67 @@
+id: check:fixture_line_endings
+kind: check
+version: 0.2.0
+title: Byte-exact fixture line-ending policy (checkout portability of recorded hashes)
+check_type: structural
+automated_or_reviewer: automated
+blocking: false
+descriptive_only: false
+canonical_path: checks/verification/fixture_line_endings.yml
+executable: scripts/check_fixture_line_endings.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  discharges: >
+    the checkpoint-portability defect found verifying commit 38098a4: the committed blobs were byte-perfect
+    and the canonical suite still failed from a fresh Windows clone, because four fixtures carrying a
+    recorded SHA-256 over their LF bytes were rewritten to CRLF by `core.autocrlf=true` on checkout.
+summary: >
+  Read-only guard over ONE invariant: a file whose RAW SHA-256 is recorded somewhere in the repository must
+  carry an EXPLICIT portable policy, so the recorded hash stays reproducible across checkouts. There are
+  exactly two such policies and either is sufficient — `text` with `eol=lf` for textual material, or `text`
+  UNSET (`binary`) for an actual binary, which git never newline-converts at all. `text=unspecified` is
+  neither and is refused. The byte-exact inventory is DERIVED, not declared — every file in the commit
+  candidate is scanned for 64-hex tokens and matched against the raw digest of every other, so a byte-exact
+  fixture added later is discovered rather than remembered. Files recorded only by a consumer that
+  normalizes line endings before hashing are excluded, and that exclusion is itself verified against the
+  consumer's source on every run.
+inventory_scope: >
+  The COMMIT CANDIDATE, not only history: `git ls-files --cached --others --exclude-standard`, deduplicated
+  — everything committed or staged, plus every nonignored untracked file. Enumerating committed files alone
+  meant a byte-exact asset that had not been added yet was invisible, so the suite ran clean, the files were
+  committed unchanged, and the same check then failed; the input universe had moved though no file had.
+  Staging may not change this check's answer, and a throwaway-repository regression proves the same verdict
+  at the untracked, staged, and committed states while ignored scratch stays out of the inventory entirely.
+what_it_does_not_do: >
+  It is not a line-ending framework and takes no view on the line endings of anything that is not
+  byte-exact. It does not decide whether a check SHOULD compare raw bytes: a check that compares
+  newline-normalized text is correct and is deliberately left alone — page-observation case A3 depends on
+  exactly that behaviour and this check must never push it toward raw bytes. It certifies nothing about any
+  course and asserts nothing about content correctness.
+severity_model:
+  error: >
+    NO POLICY — a byte-exact file with no explicit text or binary decision (the defect that shipped in
+    38098a4); CRLF-DEPENDENT — a byte-exact fixture pinned `eol=crlf`, which would make its recorded hash a
+    Windows-only fact; TEXT WITHOUT LF — declared text but with no `eol` pin, so git still materializes
+    native line endings; AMBIGUOUS POLICY — attribute output that is not exactly one of the two policies,
+    including the contradictory `-text` plus an `eol` pin; SILENT RAW REUSE — a consumer declared
+    newline-insensitive that has stopped normalizing, which silently converts its sources into byte-exact
+    files with no policy.
+canonical_representation: >
+  LF. Recorded hashes are never rewritten to CRLF values to make a checkout pass; the attribute is fixed
+  instead, so the fixture identity stays one value on every platform.
+binary_safety: >
+  The rules this check enforces are extension-scoped on purpose. `examples/authoring_rich_course_fixture/assets/`
+  and `examples/assessment_pdf_fixtures/rendered/` are binary-capable, and a blanket `text` rule over either
+  would corrupt a future PNG or PDF on checkout. Declared binary forms are pinned `binary` so a broader rule
+  can never sweep them into text normalization. Version 0.2.0 makes the CHECK agree with that doctrine: it
+  previously demanded `eol=lf` of every byte-exact file including images, a demand satisfiable only by
+  declaring a PNG or WebP to be text — the exact corruption the `binary` pins exist to prevent. A declared
+  binary (`text` unset) now passes on its own terms, because git performs no newline conversion on it at
+  all. Recognition is narrow: only an explicit UNSET counts, so `text=unspecified` can never be mistaken
+  for a binary declaration, and a regression proves that specific confusion is refused.
+governed_surface: .gitattributes
+limitations: >
+  Evidence, not certification. A clean result means every recorded raw-byte baseline has a stable
+  line-ending policy. It is not evidence that any hash is correct, only that it is reproducible.

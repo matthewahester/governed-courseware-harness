@@ -1,0 +1,70 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (shape + obligations).
+# CANDIDATE record of the Weekly Instructor Guide kernel v0.1 (corrective mission
+# CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-002). Nothing here is ratified or activated.
+id: contract:weekly_instructor_guide_schedule
+kind: artifact_contract
+version: 0.2.0
+title: Weekly Instructor Guide schedule/calendar record (the meeting authority)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Corrective mission CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-002: the schedule grammar the
+    kernel previously validated locally becomes a canonical contract with its own registered
+    executable checker. The schedule is the ONLY authority for dates, meeting instances, breaks
+    and no-class days, week boundaries, and meeting order.
+summary: >
+  The closed grammar of the schedule/calendar source a Weekly Instructor Guide plan binds: exact
+  course and term identity, weeks with exact boundaries, meetings and no-class entries in exact
+  date forms whose declared weekday must agree with the calendar date, dates inside the declared
+  week, deterministic date order, unique meeting identities, and refusal of duplicates and of
+  meeting/no-class collisions. The kernel derives a plan's meeting instances from this record's
+  own selected-week row and from nothing else.
+what_it_does_not_do: >
+  It declares no obligation, no assessment, no teaching content, and no instructor decision; a
+  schedule that tried to carry any of those would be exceeding its authority, and no other source
+  can add or remove a meeting.
+field_list_corrected_v01_006: >
+  The list below omitted the two fields V01-004 added to make the canonical schedule the OFFERING
+  authority: `course_version`, which must equal the plan's exactly, and `offering`, the STRUCTURED
+  offering identity read from its own field and never parsed out of a display label. A sibling
+  offering's calendar refuses by name.
+required_fields:
+  - schema_type              # course_schedule
+  - course_label             # must equal the plan's course label exactly
+  - term                     # must equal the plan's term exactly
+  - weeks                    # non-empty list of week rows
+week_row_fields:
+  - week                     # distinct positive integer
+  - start_date               # YYYY-MM-DD
+  - end_date                 # YYYY-MM-DD; not before start_date
+  - meetings                 # list of {label, weekday, date} in strict date order, each
+                             #   optionally carrying the offering's own {slot, time} exactly as
+                             #   the canonical schedule declares them (an H:MM-H:MM AM/PM span);
+                             #   where the schedule declares none, nothing invents one
+  - no_class                 # OPTIONAL list of {weekday, date, reason}
+rules: >
+  Every date parses as a real calendar date and lies inside its own week's boundaries; every
+  declared weekday equals the actual weekday of its date (an internally inconsistent schedule
+  binds nothing); meetings are in strictly increasing date order; meeting labels slugify to unique
+  scope identities within a week and no two meetings share a date (one meeting per day in this
+  grammar); a no-class date never collides with a meeting date and never repeats; a no-class entry
+  states its reason; week numbers are distinct integers. The grammar is closed: an unknown key at
+  any level refuses by name.
+checked_by: check:weekly_instructor_guide_schedule
+executable: scripts/_weekly_instructor_guide.py
+validator: scripts/validate_v3_weekly_instructor_guide.py
+reuses: >
+  Nothing beyond the standard library's own calendar arithmetic; the byte binding into the plan is
+  the plan contract's, and byte binding establishes immutability of what was bound, never source
+  authority.
+control_traces:
+  - control:boundary_public_private_lms
+human_reserved: >
+  Every real course's actual calendar; this candidate reads wholly synthetic schedules only.
+limitations: >
+  A grammar over one declared calendar record. It proves internal consistency, never that any real
+  course meets as declared.

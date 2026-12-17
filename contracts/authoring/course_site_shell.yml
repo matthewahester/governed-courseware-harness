@@ -1,0 +1,38 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (public shell; structure/layout only).
+id: contract:course_site_shell
+kind: artifact_contract
+version: 0.1.0
+title: Course Site Shell
+owner: authoring
+target_surface: public
+provenance:
+  v2_source: curriculum-agent-v2/contracts/authoring/course_site_shell.yml
+  disposition: port_with_rewrite
+summary: >
+  The PUBLIC Quarto course-package shell — structure, layout, and navigation ONLY, never lessons,
+  assignments, labs, or assessments. A public CANDIDATE (public-safe, drafted private, promoted only on a
+  human decision). The render allow-list EXCLUDES every private sibling; a private path on it is a
+  stop-and-flag leak. The shell is the scaffold a later, separately authorized week-authoring run fills.
+required_fields:
+  - quarto_project_config          # _quarto.yml — project type website; navbar + sidebar + theme + footer
+  - house_style_stylesheet         # styles.css — course-family palette (defers to control:course_site_family_profile)
+  - landing_page                   # index.qmd — public landing shell
+  - section_directories            # notes/ resources/ (+ optional labs/ examples/) aligned to the production strategy
+  - navigation_structure           # see contract:course_navigation (navbar + floating sidebar + per-page TOC)
+  - render_allow_list              # allow-list that EXCLUDES _state/, run_reports/, assessment_production/, every private sibling
+  - site_role_declared             # public_shell | public_course_companion | diagnostic_chunk | public_notes | complete_course_material (declared, never inferred)
+structural_rule: >
+  Structure/layout only: no lesson, assignment, lab, or assessment content (that is a later week-authoring or
+  Assessment Production run). The rendered _site/ is generated output, never source authority.
+checked_by: check:course_shell_structure
+also_checked_by:
+  - check:public_boundary_scan
+  - check:accessibility_static_lint
+private_public_boundary: >
+  PUBLIC surface, STRUCTURE ONLY. No graded prompts, answer keys, private rubrics, point values, due dates,
+  submission contracts, secure variants, private item banks, LMS-only operational content, or student data.
+  The render allow-list excludes every private sibling; a private path on it is a stop-and-flag leak.
+human_reserved: course title/year + the section-menu decision; the ambiguous boundary call; the diagnostic-grade vs course-grade promotion call; public release.
+limitations: >
+  Shell = structure/layout/navigation only, NOT lesson production. Structural template fidelity is evidence,
+  never course-quality or pedagogical certification; depth is advisory. A public candidate is not a release.

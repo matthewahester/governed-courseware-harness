@@ -1,0 +1,11 @@
+# SYNTHETIC reconciliation drift — the page claims a rendered visual but only NON-EXECUTED source code exists
+# (eval:false plotting code, no rendered output). MUST be surfaced as an advisory WARNING at the correct
+# severity: source-only is NOT rendered visual evidence, but it is warn-only and NEVER a release gate.
+schema_type: week_slice_reconciliation
+fixture_kind: bad
+bad_for: [week_visual_links]
+week: 3
+week_visuals: [{visual_id: VP_week3_dist, decision: required}]
+visual_plan_ids: [VP_week3_dist]
+page_visual_ids: [VP_week3_dist]
+page_source_only: [VP_week3_dist]       # source code present, no rendered output -> source_without_output

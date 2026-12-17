@@ -1,0 +1,34 @@
+# v3 record — Authoring-intake artifact contract. NON-EXECUTABLE specification (derived coherence model).
+id: contract:derived_course_model
+kind: artifact_contract
+version: 0.1.0
+title: Derived Course Model
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/contracts/intake/derived_course_model.yml
+  disposition: port_with_rewrite
+summary: >
+  A machine-checkable compression of the charter/syllabus for coherence checks — never a human-authored
+  front door, always regenerable. The NARRATIVE CHARTER WINS over this model: a contradiction is the
+  DERIVED artifact's error, corrected by recompiling the model — never by editing the charter.
+required_fields:
+  - subordinate_to_charter              # must be true — the model is subordinate to the narrative
+  - outcomes                            # observable outcomes, as available
+  - grading_categories_and_weights      # weights sum to 100 where weights_complete; else flagged unknown
+  - outcome_assessment_alignment        # every outcome maps to >=1 assessment family, where available
+  - boundary_explicit                   # public / private / lms split stated, not inferred
+  - explicit_unknowns                   # gaps recorded as unknown + open_decisions (blocker-flagged)
+  - contradiction_resolution            # on a charter contradiction: recompile_derived_model (NEVER edit_charter)
+  - production_gate                      # blocked while the charter is provisional
+reconciliation_rule: >
+  On any charter <-> model disagreement the narrative wins: the derived model is recompiled to match the
+  charter; the charter is never edited to fit the model. A blocking open decision keeps production blocked.
+checked_by: check:derived_model_charter_consistency
+private_public_boundary: >
+  PRIVATE derived artifact — off the render allow-list, never under _site/. Carries no graded content or
+  student data. It records authority; it does not create it.
+human_reserved: none unique to this model; its inputs' human-reserved decisions live on the charter.
+limitations: >
+  Derived and regenerable; never load-bearing over the charter; never authored by hand; never the front
+  door. Coherence is not correctness or quality; unknowns stay unknown.

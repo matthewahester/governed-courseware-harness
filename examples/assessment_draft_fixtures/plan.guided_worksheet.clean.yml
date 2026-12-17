@@ -1,0 +1,67 @@
+# SYNTHETIC Assessment Draft fixture — wholly invented, key-free, no real course content.
+schema_type: assessment_draft_plan
+plan_id: adp-synthetic-groups-worksheet
+kernel_version: 0.1.0
+course:
+  title: Introductory Statistics (synthetic)
+  label: STAT 20100
+  term: Fall 2026
+public_sources:
+- source_id: syllabus
+  title: Synthetic course outline
+  role: coverage_basis
+  access: local_file
+  path: course_sources/syllabus.md
+  sha256: b0a9749492cd5a21357cd49d3616b026f704dd41d0a495874732eb11aa8da67c
+- source_id: unit-notes
+  title: Synthetic public unit notes
+  role: outcome_basis
+  access: local_manifest
+  manifest_path: course_sources/unit-notes.manifest.yml
+  manifest_sha256: 6d6ade542c40d1b17bf34af805f16d92dce453cc96a53d4fde84aa1e55eaf2a3
+- source_id: department-page
+  title: Synthetic department course page
+  role: topic_reference
+  access: public_url_reference
+  url: https://example.edu/synthetic/stat-20100
+assessment:
+  family: guided_worksheet
+  title: Comparing Groups Worksheet
+  purpose: A guided in-class synthetic activity comparing two groups.
+coverage:
+  units:
+  - Unit 3
+  topics:
+  - Comparing distributions
+  - Boxplots
+  outcomes:
+  - Compare two groups from side-by-side displays.
+  - Record observations in ordered steps.
+expectations:
+  student_time_minutes: 40
+  item_count: 4
+  item_types:
+  - guided_steps
+  - multi_part
+balance:
+  interpretation: heavy
+  computation: moderate
+  visual_reasoning: heavy
+  explanation: moderate
+  transfer: none
+allowed_resources:
+- Calculator
+- Course formula page
+response:
+  medium: on_paper
+  response_space_policy: inherit
+adjustments: []
+target_root: D:/synthetic-assessment-draft-home/guided_worksheet
+ceiling:
+  draft_only: true
+  no_publication: true
+  no_lms: true
+  no_release: true
+  no_answer_material: true
+unresolved_assumptions: []
+unresolved_blockers: []

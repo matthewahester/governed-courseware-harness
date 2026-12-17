@@ -1,0 +1,283 @@
+# v3 record - SHARED artifact contract. The PROPOSED kit of the technical review of a change: what an independent
+# reviewer receives, pinned, and its manifest KIT.yml. CANDIDATE prepared under mission CURR-TECHNICAL-REVIEW-V01-001
+# revision 1 (2026-11-13), on Matt Hester's recorded line "Technical review mission: TR1–TR7 as recommended, go,
+# subagent approved". It is indexed so the foundation can see it; indexing is not acceptance, integration, selection,
+# or activation. No runbook selects it and no consumer reads it; no existing record, kernel, command, profile, epoch,
+# selector or fixture changes because it exists. Revised before its merge by the corrective CURR-TECHNICAL-REVIEW-
+# V01-002 revision 1 (2026-11-13, Matt Hester's line "Technical review corrective: CR1–CR6 as recommended, go,
+# subagent (opus 5.5) approved"): strict reading, the paths of a set, the invisible difference and the write
+# failure; the version stayed 0.1.0. Version 0.2.0 under mission CURR-TECHNICAL-REVIEW-V02-001 revision 4
+# (2026-11-16, Matt Hester's line "Review structure mission 2: RS1–RS7 as recommended, go, subagent approved"): the
+# reviewer's mission file written from one template (RS2), the reference records (RS8), the list of pointers into a
+# file that lost text (RS9), the writer's number check (RS10), and the corrective review's points R2 and R3.
+# Version 0.3.0 under mission CURR-TECHNICAL-REVIEW-V03-001 revision 1 (2026-11-17, Matt Hester's line "Review structure mission 3: RT1–RT9 as recommended, go, subagent approved"): KIT.yml's finding sets and the
+# carried/ folder (R5), the lines that link to a removed file among the pointers (R3), and a case for each widened
+# rule (R4). Still a proposed candidate that nothing selects.
+id: contract:technical_review_kit
+kind: artifact_contract
+version: 0.3.0
+title: Technical review kit (two pinned sets, the computed edit list, the items and the coding list, the requests and the forms)
+owner: shared
+target_surface: private
+lifecycle: proposed
+status: candidate
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-TECHNICAL-REVIEW-V01-001 revision 1, sections 3.2 to 3.4 and 3.6, and decisions TR1 to TR3 and
+    TR5, generalizing the two kit builders written by hand on 2026-11-12 (make_review_kit.py and
+    make_review_kit_2.py) and leaving out their seven known defects.
+
+summary: >
+  The kit is built from a brief (contract:technical_review_brief) and two pinned SETS of files, the earlier and the
+  later, each read from a Course Draft bundle record (contract:course_draft_bundle; files taken at each entry's
+  `source` and placed at its `dest`) or from a digest list (lines of `<sha256> *<relative path>`; files keep their
+  paths). The EDIT list between the sets is computed from the files, never taken from the writer of the change, and
+  is proven to be the whole difference before anything is written. For the units the brief names, the worked
+  examples, transfer examples and practice questions are found from the bundle record's own role_evidence and paired
+  earlier to later; a coding list that hides the version is made when the brief asks for a coding. The kit is
+  written under an output folder that must not exist, with a separate withheld folder; the same inputs and seed give
+  the same kit, byte for byte.
+
+what_it_is_not: >
+  Not a review: it holds no finding and judges nothing. Not a change set and not an apply path. Not sent anywhere by
+  any tool: sending a kit to a reviewer is the human's act under the data-class rules. Hiding the version in the
+  coding list is an order of work the reviewer's mission file asks for, not a barrier, because the paired item list
+  is in the same kit. The pairs are a mechanical aid.
+
+sets:
+  bundle_record: >
+    a Course Draft bundle record with its input root (by default the record's own folder). The set's root is
+    `<input root>/<bundle_root>`. Pages and assets are read; a record that carries labs or downloads refuses (version
+    0.1 reads a Course Draft's pages and figures). Each entry needs a unit_id, a 64-hex sha256, a source under the
+    bundle root and a relative dest.
+  digest_list: a UTF-8 file of lines `<sha256> *<relative path>`, with its root folder given separately
+  refused: >
+    a listed file that is missing or cannot be read, a path longer than the system allows included (R3)
+    (SET_FILE_MISSING), or that does not match its digest
+    (SET_DIGEST_MISMATCH); a file in the set's root the record or list does not name (SET_FILE_UNLISTED); a path that
+    is absolute, carries a drive, a backslash, an empty, traversal or `_state` segment, holds a character or a name a
+    Windows file system cannot write (such as `:`, `CON` or a name ending in a space or a dot), or leaves the root
+    (SET_PATH_ESCAPES); two entries at one kit path or from one source, and two paths of one set that differ only in
+    case or of which one is a folder of the other (SET_DUPLICATE_PATH); a symbolic link, junction or other reparse
+    point in the root or below it (SET_LINK); a root that is not a folder, or a folder under it that cannot be
+    listed (SET_ROOT_INVALID); a record or list that cannot be read strictly in its form (SET_RECORD_INVALID).
+  read_strictly: >
+    a bundle record is UTF-8 YAML in which no mapping holds one key twice, at any depth, nested at most 32 deep, with
+    no string that holds a surrogate code point (SET_RECORD_INVALID). The paths of a set are compared for collisions
+    after Unicode case folding, before anything is written, on every platform, because a kit has to be writable on
+    Windows, where case is not told apart and one path cannot be a file and a folder at once.
+  text_and_binary: a file is text when it is valid UTF-8 with no NUL byte; anything else is binary and is never diffed
+
+edit_list:
+  rule: >
+    Lines keep their own line endings and are split on LF only. difflib.SequenceMatcher matches lines with blank
+    lines as junk (never anchors) and autojunk off. A run of changed lines between two unchanged non-blank lines is
+    one run, unchanged blank lines inside it included. A run is split by paragraph: from the front, then from the
+    back, an earlier paragraph and its later counterpart that are alike (a ratio of 0.6 or more after whitespace is
+    normalized) become an edit of their own when the blank lines before them (from the front) or after them (from
+    the back) are the same in both files; a byte-identical pair gives no edit. What is left in the middle is one
+    edit, without the blank lines both files share at its two ends. The rule is recorded in KIT.yml.
+  kinds: [text replaced, text inserted, text removed, file added, file removed, binary file replaced]
+  fields: [edit_id, path, kind, unit, earlier_file, earlier_line, earlier_lines, earlier_heading, later_file, later_line,
+           later_lines, later_heading, removed, added, words_removed, words_added, earlier_sha256, later_sha256,
+           invisible_difference, invisible_characters]
+  invisible_difference: >
+    null, or for a text edit whose two texts are equal once line endings are made the same, trailing spaces and tabs
+    are removed from each line, a byte-order mark is removed where a text starts its file, blank lines are removed,
+    and a line ending is given to a text that ends without one: the list of those kinds (`line endings`, `trailing
+    spaces or tabs`, `a byte-order mark`, `the last line ending`, `blank lines`) that make up the whole difference;
+    an insertion or a removal whose text is only blank lines is `blank lines`. The last two came with review point
+    R2 (mission CURR-TECHNICAL-REVIEW-V02-001). EDITS.md says the same in one line before the edit's texts. It is
+    not part of the edit rule and changes no edit.
+  invisible_characters: >
+    null, or the list of every character of the edit's two texts that a reader cannot see (a space other than
+    U+0020, a line or paragraph separator, a format character such as a zero-width space, a soft hyphen or a
+    byte-order mark, a combining mark, and a control character other than tab, LF and CR), each as {text: removed |
+    added, line, column (1-based within that text, in characters), code_point (U+XXXX), name (its Unicode name)}.
+    EDITS.md shows the same beside each text, by code point (review point R2). It changes no edit.
+  ids: "e001, e002 and so on, in order of path and position; the same two sets give the same ids"
+  lines: >
+    1-based; for a side with no lines (an insertion's earlier side, a deletion's later side) the line is where the
+    text would stand. The heading of a side is the nearest markdown heading at or above its first line, for .qmd
+    and .md files. Prose words are the Course Draft kernel's own count (_course_draft.prose_word_count), for .qmd
+    pages only. A binary file replaced carries both digests and no text.
+  proofs_before_writing:
+    - "applying a file's edits in order to its earlier bytes gives its later bytes, byte for byte, LF, CRLF and a missing final newline included (EDIT_ROUND_TRIP)"
+    - "no two edits overlap (EDIT_OVERLAP)"
+    - "the files that differ are exactly the files that carry an edit (EDIT_COVERAGE)"
+    - "each edit's stated lines hold its two texts (EDIT_PLACE)"
+  no_writer_text: no label, note or reason from the writer of the change appears in the edit list
+
+items_and_coding:
+  found_from: >
+    the bundle record's role_evidence: each heading under worked_examples, the heading under transfer_example, and
+    the numbered questions (`<n>. ` at the start of a line) under low_stakes_practice. A role heading that is not
+    exactly one heading of its page stops the build (ITEM_ROLE_HEADING). Units need bundle-record sets
+    (ITEM_NEEDS_BUNDLE) and a page in at least one set (ITEM_UNIT_UNKNOWN).
+  extent: an item runs from its heading to the next heading of the same or a higher level; a question runs to the next question
+  line: the line where the item's text starts (the hand-built defect D1 gave the heading's line, one or two lines early)
+  pairing: >
+    equal after whitespace is normalized is `same`; alike at a ratio of 0.6 or more, in order, is `changed` (worked
+    and transfer examples must also keep their heading); otherwise `new` or `dropped`. Recorded in KIT.yml.
+  coded: every item whose status is not `same`, and every practice question of the later set
+  sections: every heading of levels 1 to 3 outside fenced blocks, with its text, prose words and status; for information
+  coding_list: >
+    coding_items.json {schema_type: technical_review_coding_list, scale, entries: [{coding_id, kind, unit, text}]},
+    ordered by coding id, with nothing that tells the version. A coding id is `c` and at least ten hex digits of
+    HMAC-SHA256(seed, item id); the seed is given to the build command and stands in no kit file.
+  places_proven: each item's line and each section's heading line are found again by reading the kit (ITEM_PLACE)
+
+layout:
+  output_folder: "<out>, which must not exist"
+  kit: >
+    kit/after/ (the whole later set), kit/before/ (the earlier copy of each file that differs or was removed, and no
+    other), kit/REQUESTS.md, kit/edits.json, kit/EDITS.md, kit/forms.json, kit/FORMS.md, and when the brief names
+    units kit/items.json, kit/sections.json and kit/ITEMS.md, kit/coding_items.json when it asks for a coding,
+    kit/earlier-findings.json when it carries findings, kit/references/<file name> for each reference record the
+    brief names (0.2.0), kit/pointers.json (0.2.0), kit/MISSION.md (0.2.0), kit/carried/<set id>/<path> for each file
+    that a carried finding which names the set it was found in names, as that file stands in that set (0.3.0, R5),
+    kit/KIT.yml, and kit/PINS.sha256 (every kit file but itself, paths relative to kit/ with forward slashes)
+  return_folder: "<out>/return, empty: the reviewer's only writable place"
+  withheld_folder: >
+    a second output that must not exist and must not be nested with the first: BUILD_REPORT.json (what the build
+    proved, the counts, and the digest of PINS.sha256), and with a coding coding_key.json (coding id to item,
+    version, unit, kind, status and counterpart) and seed.txt
+  refused: >
+    an output or withheld folder that exists (KIT_OUTPUT_EXISTS), that sits inside this repository
+    (KIT_OUTPUT_IN_REPOSITORY), inside either set's root (KIT_OUTPUT_IN_SET) or under a `_state` folder
+    (KIT_OUTPUT_IN_STATE), or the two nested (KIT_OUTPUTS_NESTED); a coding without a seed, a seed without a coding,
+    or a seed UTF-8 cannot hold (KIT_SEED). Paths are compared resolved and case-normalized.
+  write_failure: >
+    a file or folder the operating system refuses while the kit is written ends the build under KIT_WRITE_FAILED,
+    which names the path and says the output and withheld folders are incomplete. What was written stays; nothing is
+    removed.
+  check_only: the build command's --check computes and proves everything, prints the build report, and writes nothing
+  determinism: >
+    the same inputs and seed give the same kit, byte for byte; no time and no machine path stands in any file the
+    build writes. The files the build copies (the two sets under after/ and before/, and the reference records under
+    references/) are byte copies of the inputs and say what their inputs say.
+
+mission_file:
+  file: kit/MISSION.md, pinned like the kit's other files
+  template: scripts/technical_review_mission_template.md, the function's one template; KIT.yml records its SHA-256 over its text with LF line endings
+  filled_from: >
+    the brief and the kit only (RS2): the review id and revision, the brief id and subject, what the reviewer
+    receives (the kit's files, from the kit), the facts of the material (the files that changed, were added or
+    removed, from the edit list), what the build proved, the writer's number check (RS10), what is withheld, the
+    reference records (RS8), the parts in the brief's order (part `coding` first, before any file that tells what
+    the change was meant to do), the ids of the requests, rules, protected content and course facts, the carried
+    findings, the units and the scale, the rules of reading (read only kit/, write only in return/, open nothing
+    else, the stop conditions), the forms of the return and where they go, and the report's headings. Nothing in it
+    comes from the writer's own account of the change; the writer's labels for the edits stay out, as they stay out
+    of the kit. It holds no machine path: the pins file's own digest is given to the reviewer separately, by the
+    person who sends the kit, because the mission file is pinned in the pins file.
+  grammar: >
+    a line that begins `{{!` is a comment; `{{name}}` is a placeholder the table FILLERS of
+    scripts/_technical_review.py fills; `{{#if name}}` and `{{/if}}` keep the lines between them only when the
+    condition holds (earlier_findings, items, coding, reference_records, pointers, and since 0.3.0 carried_by_set,
+    carried_unset_only and removed_pointers); `{{#part name}}` and `{{/part}}`
+    hold one part's text; the line `{{parts}}` places the brief's parts there, in the brief's order.
+  checked_against_the_brief: >
+    a template the grammar does not admit (MISSION_TEMPLATE_INVALID); a placeholder the template renders whose brief
+    field this brief does not give (MISSION_FIELD_MISSING); and a content field the brief gives (every field but
+    schema_type and grammar_version), or a part it names, that nothing the template renders places
+    (MISSION_FIELD_UNPLACED). Every existing brief, of grammar 0.1.0, is placed in full by the function's template.
+  number_check: >
+    RS10, in the words Matt Hester approved on 2026-11-16: "the writer's own number check recomputes from the data,
+    never from the figures a page displays." The mission file prints the rule; the brief's statement
+    (recomputed_from_data, recomputed_from_displayed_figures, not_checked), or that the writer made no statement; and
+    the one fixed sentence "A number checked only against displayed figures has not been checked against the data."
+  carried_by_set: >
+    (0.3.0, R5) when a carried finding names the set it was found in, part `corrections` names, for each such finding,
+    that set (its id, form, number of files and digest) and where the file its quote stands in is in the kit, under
+    carried/, beside the same path of the later set under after/; the coding part asks the reviewer not to open
+    carried/ before the coding. A kit whose carried findings name no set reads as at 0.2.0.
+
+pointers:
+  file: kit/pointers.json, pinned like the kit's other files, always written (an empty list when there is none)
+  rule: >
+    RS9: for every edit of kind `text replaced` or `text removed` in a file of the later set, each line of every OTHER
+    text file of the later set that links to that file, with the file, the line and the line's text; one row per
+    linking line and file that lost text, naming every edit that removed text from that file. R3 (0.3.0, mission
+    CURR-TECHNICAL-REVIEW-V03-001): then, for every file of the earlier set that the change removed (an edit of kind
+    `file removed`), each line of every text file of the later set that links to it, by the same link forms, with
+    `links_to` the removed file as it stood in the earlier set (its copy under before/) and `edit_ids` the edit that
+    removed it. These rows follow the others and are numbered on from them, so a kit with no removed file lists what
+    0.2.0 listed, and its rows keep their ids. The mission file tells the reviewer, when there are such rows, that each
+    points at a file that is gone and is to be read against what was removed.
+  matches: >
+    a Markdown link or image, `[text](target)` or `![alt](target)`, with or without a title or angle brackets; a
+    reference definition, `[label]: target`; an HTML or SVG `href` or `src` attribute. The target is read relative
+    to the linking file's folder after a `#` fragment or a `?` query is taken off; a link to `name.html` also counts
+    as a link to `name.qmd` or `name.md` in that folder; a target with a scheme, one that starts with `/`, and one
+    that leaves the set are not followed.
+  cannot_see: >
+    a reference in words with no link, such as "as unit 13 shows"; a cross-reference a site resolves by a label; a
+    file pulled in by an include; and a link split across two lines. The mission file says so. Since 0.3.0 a link to
+    a file that was removed is listed (R3); a removed file that a page names only in words is not.
+  fields: [pointer_id, file, line, text, target, links_to, edit_ids]
+
+kit_manifest:
+  file: kit/KIT.yml
+  fields: [schema_type, grammar_version, tool_version, brief, review, sets, parts, units, counts, edit_rule, pairing_rule, proofs,
+           mission_file, reference_records, finding_sets]
+  grammar_version: "0.3.0 since mission CURR-TECHNICAL-REVIEW-V03-001 (KIT.yml gained finding_sets); the check reads a kit of the current grammar, and a kit built by an earlier version is built again"
+  mission_file: "{file: MISSION.md, template: scripts/technical_review_mission_template.md, template_sha256}"
+  reference_records: "[{record_id, file (its kit path), sha256}] in the brief's order; empty when the brief names none"
+  finding_sets: "(0.3.0, R5) [{set_id, form, bundle_id, sha256 (of its record or list), files, folder (carried/<set id>), findings (the carried findings found in it)}] in the brief's order, as the build read each set; empty when the brief names none. A later ledger-recheck reads it to see that the kit checked each carried finding against the set it was found in (contract:technical_review_ledger, R1)"
+  brief: "{brief_id, sha256 of the brief's raw bytes}"
+  sets: "earlier and later, each {form: bundle_record | digest_list, bundle_id (or null), sha256 of the record's or list's raw bytes, files}"
+  counts: "files_in_after, files_in_before, files_that_differ, edits, edits_by_kind, items, items_to_code, coding_entries, sections, earlier_findings, pointers, reference_records (null where not built)"
+  refused_when_malformed: >
+    KIT_RECORD_INVALID, by the check's kit mode, once the pins hold: KIT.yml (its finding_sets included, since
+    0.3.0), forms.json (in full), edits.json, items.json, coding_items.json and pointers.json are each read strictly
+    and checked before anything uses them, and MISSION.md must be UTF-8 text; a kit without pointers.json or
+    MISSION.md is refused
+
+rule_codes:
+  SET_RECORD_INVALID: "the bundle record or the digest list cannot be read strictly in its form (a key twice in one mapping, nesting too deep, a surrogate code point), or names a part version 0.1 does not read (labs, downloads)"
+  SET_ROOT_INVALID: "the set's root is not a folder, or a folder under it cannot be listed"
+  SET_PATH_ESCAPES: "a listed path is absolute, carries a drive, a backslash, an empty or traversal segment or a `_state` segment, holds a character or a name a Windows file system cannot write, or leaves the set's root"
+  SET_DUPLICATE_PATH: "two entries give the same place in the kit or the same source, or two paths of one set differ only in case or one is a folder of the other"
+  SET_FILE_MISSING: "a listed file is not in the set's folder, or cannot be read"
+  SET_DIGEST_MISMATCH: "a listed file does not match its digest"
+  SET_FILE_UNLISTED: "a file in the set's folder that the record or list does not name"
+  SET_LINK: "a symbolic link, junction or other reparse point in the set's root or below it"
+  EDIT_COVERAGE: "the files that differ are not exactly the files that carry an edit"
+  EDIT_OVERLAP: "two edits of one file overlap, or stand out of order"
+  EDIT_PLACE: "an edit's stated lines do not hold its text"
+  EDIT_ROUND_TRIP: "applying a file's edits in order to its earlier bytes does not give its later bytes"
+  ITEM_NEEDS_BUNDLE: "the brief names units, and a set is not a bundle record"
+  ITEM_UNIT_UNKNOWN: "a unit the brief names has a page in neither set"
+  ITEM_ROLE_HEADING: "a role heading of the bundle record is not exactly one heading of its page"
+  ITEM_PLACE: "an item's or a section's stated line does not hold its text"
+  KIT_OUTPUT_EXISTS: "the output folder or the withheld folder already exists"
+  KIT_OUTPUT_IN_REPOSITORY: "the output folder or the withheld folder sits inside this repository"
+  KIT_OUTPUT_IN_SET: "the output folder or the withheld folder sits inside a set's root"
+  KIT_OUTPUT_IN_STATE: "the output folder or the withheld folder has a `_state` folder in its path"
+  KIT_OUTPUTS_NESTED: "the withheld folder and the output folder are nested, one in the other"
+  KIT_SEED: "a coding is asked for and no seed is given, a seed is given and no coding is asked for, or the seed holds a surrogate code point"
+  KIT_RECORD_INVALID: "a record of the kit that the checks read (KIT.yml, forms.json, edits.json, items.json, coding_items.json, pointers.json, MISSION.md) is missing, cannot be read strictly or does not follow its contract"
+  KIT_WRITE_FAILED: "the operating system refused a file or a folder while the kit was written; the output and withheld folders are incomplete"
+  MISSION_TEMPLATE_INVALID: "the template of the reviewer's mission file cannot be read as UTF-8, or holds a placeholder, a condition, a part or a mark the build does not know, or a block that does not close"
+  MISSION_FIELD_MISSING: "the template fills a placeholder from a field of the brief that this brief does not give"
+  MISSION_FIELD_UNPLACED: "the brief gives a content field, or names a part, that nothing the template renders places"
+
+checked_by: check:technical_review_records
+rules: scripts/_technical_review.py
+command: scripts/technical_review_cli.py
+validator: scripts/validate_v3_technical_review.py
+fixtures: examples/technical_review_fixtures/
+reuses: >
+  read-only: _course_draft.prose_word_count (the kernel's prose word counter) and check_course_draft_bundle.strip_fences
+  (the CommonMark fence scanner). Nothing is copied from either and neither is changed.
+human_reserved: >
+  sending a kit to a reviewer, under the data-class rules; which reviewer; what the review is for; giving the reviewer
+  the pins file's digest. The kit, and its mission file, decide none of them.
+limitations: >
+  The proofs say the edit list is the whole difference and that every stated place holds its text. They say nothing
+  about whether a change is right. The pairing of items is a mechanical aid, and hiding the version is an order of
+  work, not a barrier.

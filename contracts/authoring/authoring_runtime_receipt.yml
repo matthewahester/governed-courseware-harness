@@ -1,0 +1,76 @@
+# v3-native runtime evidence, never a certification.
+id: contract:authoring_runtime_receipt
+kind: artifact_contract
+version: 0.1.0
+title: Authoring Runtime Receipt and Local Render Evidence
+owner: authoring
+target_surface: private
+provenance:
+  v3_native: true
+  disposition: v3_native
+summary: >
+  The private receipt written by the bounded Authoring runtime, plus optional local Quarto render evidence.
+  It records an intake-only diagnose execution or a draft-authoring execution, resolved runbooks and their
+  persisted control/plan/profile-application/report evidence, automated structural checks, source/output
+  digests, and explicit code-execution posture. Before the separate local render, the runtime recomputes the
+  source digest and accepts only its generated hook/filter-free Quarto configuration. It is evidence only and never a
+  correctness, accessibility, source, publication, deployment, LMS, or release verdict.
+required_fields:
+  - request_id
+  - execution_classification       # autonomous_executor for this bounded command only
+  - authorization                  # diagnose for intake-only; draft for any authoring artifact set
+  - charter_authority_status
+  - course_root
+  - operations
+  - artifact_mode                 # draft_course_candidate | structured_records_only
+  - render_eligible               # true only for a bounded generated course candidate
+  - resolved_runbooks
+  - operation_evidence            # each selected operation -> selected_control_set, resolved_run_plan, profile_application, run_report paths
+  - checks
+  - source_digest
+  - source_files
+  - state_evidence_digest       # exact generated private records, excluding self-referential receipt/local render evidence
+  - state_evidence_files
+  - limitations
+profile_application_evidence_shape:
+  location: _state/authoring/profile_applications/<operation>.yml
+  target_surface: private
+  required_fields:
+    - schema_type                 # template_profile_application
+    - operation
+    - runbook_ref
+    - resolved_plan_ref           # bounded candidate-relative ref to this operation's persisted resolved_run_plan
+    - template_profiles           # [] only when the resolved plan selected no template profile
+  required_fields_per_template_profile:
+    - ref
+    - resolved_version
+    - canonical_path
+    - template_kind
+    - surface
+    - profile_sha256
+    - consumed_fields             # profile fields the executor actually consumed
+    - output_paths                # bounded candidate-relative generated paths materially shaped by those fields
+  binding_rule: >
+    operation_evidence[operation].profile_application points to this record. Its entries must exactly match
+    the selected template profiles pinned in the referenced resolved plan; no selected profile may be omitted
+    or reported as applied without named consumed fields and generated output paths. The record is private
+    traceability evidence, not a correctness, accessibility, rights, or release claim.
+local_render_evidence_fields:
+  - schema_type                    # authoring_local_render_evidence
+  - source_root                    # exactly . relative to the generated candidate
+  - quarto_version
+  - quarto_executable             # discovered fixed local system Quarto only; no caller executable override
+  - quarto_executable_sha256      # records the exact local toolchain binary used for this evidence
+  - command                         # staged local no-execute invocation profile
+  - output_promotion                # atomic staged local output replacement into _site
+  - code_execution                 # disabled only in this bounded executor; enabled execution is deferred
+  - source_digest
+  - output_digest
+  - output_root                    # exactly _site, separate from generated source
+  - posture                        # local_render_evidence_only
+checked_by: check:authoring_runtime
+limitations: >
+  A passing structural/runtime check shows bounded execution and reproducibility evidence only. Human review
+  remains required for content correctness, rendered accessibility, source rights, and every release decision.
+  The local receipt is not a signature or an independent human-authorization record. Code execution remains
+  refused in this renderer until a separately governed sandboxed execution-evidence workflow exists.

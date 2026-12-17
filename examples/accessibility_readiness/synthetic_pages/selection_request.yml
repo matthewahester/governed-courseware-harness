@@ -1,0 +1,27 @@
+# SYNTHETIC resolver request for the Accessibility Readiness validator (synthetic public page set).
+# Resolves against v3 canonical records only. Read-only: the `diagnose` authorization is the ceiling.
+id: selection_request:accessibility_readiness_synthetic_pages
+requested_runbook: runbook:polish:polish_accessibility_readiness
+control_profile: control_profile:base_invariant
+selected_controls:
+  - policy:accessibility_readiness
+  - policy:polish_route_and_disposition
+exercised_invariants:
+  - control:boundary_public_private_lms          # check 6 (boundary_safety) is grounded by this invariant
+  - control:accessibility_rendered_review        # the conformance verdict is PREPARED (never finalized) here
+invariant_notes:
+  control:release_human_authority: A read-only inspection never releases; no release or deploy gate is flipped.
+  control:source_authority_classification: Synthetic fixture content; no external source is used, cited, or adapted.
+  control:accessibility_rendered_review: >
+    Exercised as PREPARED, never finalized — this source-level inspection prepares readiness evidence and caps
+    at ready_for_human_review; the rendered human + assistive-technology verdict stays human-reserved.
+  policy:narrative_charter_wins: An inspection binds an existing baseline; no intake or charter is present to conflict.
+template_profile_selection:
+  - template_profile: template_profile:artifact_accessibility_public_markdown_quarto_wcag21aa
+    expected_kind: artifact_accessibility_profile
+    expected_surface: public          # the profile's INSPECTED (read) surface — decoupled from the output surface below
+operation:
+  lane: none                # lane-less read-only inspection (run-model §§2,5)
+  authorization: diagnose
+  target_surface: private   # OUTPUT surface: findings/state under _state/ (decoupled from the public inspected surface)
+  owner: none

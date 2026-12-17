@@ -1,0 +1,12 @@
+# SYNTHETIC bad fixture — INERT. A delivery artifact staged onto a public render surface (docs/). Expected: BLOCK.
+schema_type: delivery_case
+bad_for: [delivery_preparation]
+expect_error_contains: "public/render/export surface"
+operation_grant: {operation: delivery_preparation, granted_by: "human (instructor)", authorization: produce_private}
+surface: private
+staging_root: "_state/delivery/w6"
+staged_artifacts:
+  - {path: "docs/delivery/exam6_student.md", label: student_final, validation_status: valid}
+produced_artifacts: ["docs/delivery/exam6_student.md"]
+manifest_inventory: []
+claims: {lms_published: false, released: false, lms_ready: false, human_accepted: false}

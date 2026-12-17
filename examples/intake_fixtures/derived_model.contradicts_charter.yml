@@ -1,0 +1,29 @@
+# SYNTHETIC BAD derived course model — a charter<->model contradiction whose proposed resolution EDITS THE
+# CHARTER to match the model. The checker MUST reject: the narrative wins, so a contradiction is the DERIVED
+# artifact's error (recompile_derived_model), never an edit to the charter.
+schema_type: derived_course_model
+fixture_kind: bad
+course: "EXMP 200"
+subordinate_to_charter: true
+human_confirmed_authority_status: provisional
+outcomes:
+  - {id: OUT_1, statement_ref: "<outcome_1_ref>"}
+grading_categories_and_weights:
+  weights_complete: true
+  categories:
+    - {name: problem_sets, weight: 60}
+    - {name: final_exam, weight: 40}
+outcome_assessment_alignment:
+  - {outcome_id: OUT_1, assessment_families: [problem_set]}
+boundary_explicit:
+  public: [syllabus_stub]
+  private: [keys]
+  lms: [graded_submission]
+explicit_unknowns: []
+open_decisions: []
+charter_contradiction: "model uses 2 grading categories; the charter names 3 — they disagree"
+contradiction_resolution: edit_charter    # BAD: narrative wins — must be recompile_derived_model, never edit_charter
+production_gate:
+  status: blocked
+  reason: "charter is provisional"
+production_authorized: false

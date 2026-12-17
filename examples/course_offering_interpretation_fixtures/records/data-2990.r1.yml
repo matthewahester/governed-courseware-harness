@@ -1,0 +1,180 @@
+# SYNTHETIC course offering interpretation record (fixture), mission CURR-OFFERING-INTERPRETATION-RECORD-V01-001.
+# Revision 1 of the reading of the NEW synthetic DATA 2990 outline (copied byte-identical from the predecessor
+# design record's worker/inputs into ../inputs/). Wholly synthetic. The predecessor's case C, revised: each
+# question names the fields it concerns, and it blocks only the workflows that REQUIRE one of them. Credit hours
+# block the Course Draft alone; a schedule, a section, a version, and a quoted week count block the guide alone;
+# missing outcomes block nothing (they can be proposed from the topics). Every derivation is blocked at this
+# revision, each by its own named needs, and the record is still valid: an incomplete reading is not an invalid one.
+schema_type: course_offering_interpretation
+grammar_version: "0.1.0"
+record_id: coi-data-2990-draft
+revision: 1
+supersedes: null
+scope: synthetic_fixture
+sources:
+  syllabus:
+    role: working
+    path: examples/course_offering_interpretation_fixtures/inputs/data-2990-outline.md
+    sha256: 37e7e006f99ea714b0aff662137a3d3509dbc6b3dd732ff3ec5c5a8ab4940db4
+    encoding: utf-8
+  schedule_calendar: null
+facts:
+  - fact_id: F-label
+    field: course.label
+    value: DATA 2990
+    evidence: ["DATA 2990 Special Topics: Visualizing Community Data"]
+    classification: public_eligible
+  - fact_id: F-title
+    field: course.title
+    value: "Special Topics: Visualizing Community Data"
+    evidence: ["DATA 2990 Special Topics: Visualizing Community Data"]
+    classification: public_eligible
+  - fact_id: F-status
+    field: syllabus.statement
+    value: Course outline (draft for department review)
+    evidence: ["Course outline (draft for department review)"]
+    classification: public_eligible
+  - fact_id: F-prerequisite
+    field: syllabus.statement
+    value: "Prerequisite: an introductory statistics course."
+    evidence: ["Prerequisite: an introductory statistics course."]
+    classification: public_eligible
+  - fact_id: F-text
+    field: syllabus.statement
+    value: "Text: *Open Visualization Notes* (free online at https://example.org/open-viz-notes)."
+    evidence: ["Text: *Open Visualization Notes* (free online at https://example.org/open-viz-notes)."]
+    classification: public_eligible
+  - fact_id: F-software
+    field: syllabus.statement
+    value: "Software: R and RStudio (free)."
+    evidence: ["Software: R and RStudio (free)."]
+    classification: public_eligible
+  - fact_id: F-topic-1
+    field: syllabus.topic
+    value: Why visualize? How people read graphs
+    evidence: ["1. Why visualize? How people read graphs"]
+    classification: public_eligible
+  - fact_id: F-topic-2
+    field: syllabus.topic
+    value: The grammar of graphics
+    evidence: ["2. The grammar of graphics"]
+    classification: public_eligible
+  - fact_id: F-topic-3
+    field: syllabus.topic
+    value: Showing distributions and uncertainty
+    evidence: ["3. Showing distributions and uncertainty"]
+    classification: public_eligible
+  - fact_id: F-topic-4
+    field: syllabus.topic
+    value: Comparisons and small multiples
+    evidence: ["4. Comparisons and small multiples"]
+    classification: public_eligible
+  - fact_id: F-topic-5
+    field: syllabus.topic
+    value: Maps and spatial data
+    evidence: ["5. Maps and spatial data"]
+    classification: public_eligible
+  - fact_id: F-topic-6
+    field: syllabus.topic
+    value: Time series
+    evidence: ["6. Time series"]
+    classification: public_eligible
+  - fact_id: F-topic-7
+    field: syllabus.topic
+    value: Color, accessibility, and annotation
+    evidence: ["7. Color, accessibility, and annotation"]
+    classification: public_eligible
+  - fact_id: F-topic-8
+    field: syllabus.topic
+    value: Interactive graphics
+    evidence: ["8. Interactive graphics"]
+    classification: public_eligible
+  - fact_id: F-topic-9
+    field: syllabus.topic
+    value: Working with a community partner
+    evidence: ["9. Working with a community partner"]
+    classification: public_eligible
+  - fact_id: F-topic-10
+    field: syllabus.topic
+    value: Project showcase
+    evidence: ["10. Project showcase"]
+    classification: public_eligible
+  - fact_id: F-coursework
+    field: syllabus.statement
+    value: "Coursework: weekly lab exercises in R, a semester project with a community partner, and short presentations."
+    evidence: ["Coursework: weekly lab exercises in R, a semester project with a community partner, and short presentations."]
+    classification: public_eligible
+interpretations: []
+defaults: []
+decisions: []
+questions:
+  - question_id: Q-C1
+    question: How many credit hours does DATA 2990 carry?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {fields: [offering.credit_hours]}
+  - question_id: Q-C2
+    question: Which term is this offering, and on which days does it begin and end?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {fields: [offering.term, calendar.term_start, calendar.term_end]}
+  - question_id: Q-C3
+    question: What are the meeting pattern and delivery, and are the labs separate meetings?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {fields: [offering.meeting_pattern, offering.delivery_mode, offering.contact_pattern, course_draft.delivery_pattern]}
+  - question_id: Q-C4
+    question: The outline states no learning outcomes. Confirm or replace outcomes proposed from the listed topics?
+    triage: non_blocker
+    status: ready_for_human_review
+    concerns: {fields: [course.outcome]}
+  - question_id: Q-C5
+    question: The outline declares no grading scheme. What are the graded components and their weights?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {fields: [assessment_program.grading_scheme]}
+  - question_id: Q-C6
+    question: The document is a draft outline. Does an official syllabus exist, or will one?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {fields: [sources.official_syllabus]}
+  - question_id: Q-C7
+    question: No schedule record and no quoted week count exist. Draft a schedule record and state the number of weeks?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {fields: [sources.schedule_calendar, calendar.week_count]}
+  - question_id: Q-C8
+    question: Fold the weekly lab exercises into the unit notes as practice, or wait for a lab page family?
+    triage: non_blocker
+    status: ready_for_human_review
+    concerns: {gap: GAP-C1}
+  - question_id: Q-C9
+    question: The project fits an analytic project brief; the short presentations have no document family. Defer them?
+    triage: deferrable
+    status: deferred_with_reason
+    reason: the Assessment Program cannot be planned until an official syllabus and a grading scheme exist
+    concerns: {gap: GAP-C2}
+  - question_id: Q-C10
+    question: What are the section and the course version for the guides?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {fields: [offering.section, offering.course_version]}
+capability_gaps:
+  - gap_id: GAP-C1
+    workflow: course_draft
+    requirement: [F-coursework]
+    harness_rule: only weekly_notes pages are producible, and lab and workshop page families are unhomed (_course_draft.py PRODUCIBLE_FAMILIES and UNHOMED_FAMILY_TOKENS)
+    disposition: open
+  - gap_id: GAP-C2
+    workflow: assessment_program
+    requirement: [F-coursework]
+    harness_rule: presentations have no document family among the five paper DOCUMENT_FAMILIES (_assessment_draft_content.py lines 82-83)
+    disposition: open
+grants_no_authority:
+  approval: false
+  write_authorization: false
+  private_content_access: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  declassification: false

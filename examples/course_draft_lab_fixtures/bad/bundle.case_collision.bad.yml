@@ -1,0 +1,85 @@
+# SYNTHETIC bad lab bundle: a lab destination that collides case-insensitively and leaves its closed route. Derived from bundle.lab_led.clean.yml; it must be refused.
+schema_type: course_draft_bundle
+bundle_id: cdb-synthetic-syn-1250-lab-led
+plan_ref: plan.lab_led.resolved.000000000000.yml
+plan_digest: '0000000000000000000000000000000000000000000000000000000000000000'
+bundle_root: lab_led
+pages: []
+assets: []
+labs:
+- unit_id: unit-01
+  dest: labs/unit-01.qmd
+  source: lab_led/labs/unit-01.qmd
+  sha256: 2a1601dd1202f12eb320464ab8d67d1fd7f12861b9d2652021df31fee0b40e29
+  bytes: 5638
+  title: 'Lab 1: A reproducible summary with R and Quarto'
+  role: primary
+  purpose: 'Practice a reproducible workflow: read a small data file, compute group summaries with a script, and
+    report them in a rendered Quarto document whose numbers come from code.'
+  obligation_evidence:
+    purpose_outcomes: '## What this lab is for'
+    prerequisites_setup: '## Before you start: setup and tools'
+    required_inputs: '## Files you need for this lab'
+    worked_demonstration: '## Watch it once: a worked demonstration'
+    task_sequence: '## Your task, step by step'
+    learning_artifact: '## What you will have at the end'
+    checkpoints:
+    - '### Checkpoint 1: the script runs'
+    - '### Checkpoint 2: the report renders'
+    interpretation_reflection: '## What the numbers tell you'
+- unit_id: unit-02
+  dest: labs/UNIT-01.qmd
+  source: lab_led/labs/unit-02.qmd
+  sha256: dd4693f9e332f13993cb7e056806688923025ed0ad87ed24d38f2be051c71f90
+  bytes: 5089
+  title: 'Lab 2: Typesetting a proof by induction'
+  role: primary
+  purpose: Write and typeset a short proof by induction with standard notation, and compile it with a bibliography
+    into a clean PDF.
+  obligation_evidence:
+    purpose_outcomes: '## What this lab is for'
+    prerequisites_setup: '## Before you start: setup and tools'
+    required_inputs: '## Files you need for this lab'
+    worked_demonstration: '## Watch it once: a worked demonstration'
+    task_sequence: '## Your task, step by step'
+    learning_artifact: '## What you will have at the end'
+    checkpoints:
+    - '### Checkpoint 1: the template compiles'
+    - '### Checkpoint 2: your proof compiles cleanly'
+    interpretation_reflection: '## What the typesetting teaches you'
+downloads:
+- unit_id: unit-01
+  dest: downloads/unit-01/reaction-times.csv
+  source: lab_led/downloads/unit-01/reaction-times.csv
+  sha256: 237804f2e679e3ad778827a8e72cf55c918a76e88b65fc4f9f160f7e4b50631e
+  bytes: 198
+  role: dataset
+  purpose: Twelve synthetic reaction times in two conditions, the data every task uses.
+- unit_id: unit-01
+  dest: downloads/unit-01/summarize.R
+  source: lab_led/downloads/unit-01/summarize.R
+  sha256: 0bc2163f96f748f3bfcc8a8006ab9d4e34194bb9c76af4d8c8eb8517545906d5
+  bytes: 516
+  role: starter_code
+  purpose: A short script that prints the mean and standard deviation for each condition.
+- unit_id: unit-01
+  dest: downloads/unit-01/lab01-report.qmd
+  source: lab_led/downloads/unit-01/lab01-report.qmd
+  sha256: b6ecf69a1c8218dece59598cb2791937bf65f8a223eda698a7a6676bfdd9b67d
+  bytes: 868
+  role: template
+  purpose: A Quarto report template students render once the script runs.
+- unit_id: unit-02
+  dest: downloads/unit-02/induction-proof.tex
+  source: lab_led/downloads/unit-02/induction-proof.tex
+  sha256: d0d707e17896f046dcef618c39d997ef8642ba1ebdd0cf7738d2a3ee225a1738
+  bytes: 1100
+  role: template
+  purpose: A LaTeX template with the theorem stated and the proof left for students to complete.
+- unit_id: unit-02
+  dest: downloads/unit-02/sources.bib
+  source: lab_led/downloads/unit-02/sources.bib
+  sha256: 9d46e2e18689891035cda5b8712d7d833c9b3119ee16d6aeee4bb6beff0fc0e3
+  bytes: 374
+  role: reference
+  purpose: Two reference entries the template cites, so students compile a bibliography.

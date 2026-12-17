@@ -1,0 +1,37 @@
+case_id: legacy-quarto-declared
+base: course-no-links
+remove:
+  - course/.gitignore
+  - course/__site__/notes/index.html
+  - course/__site__/notes/unit-01.html
+  - course/__site__/notes/unit-02.html
+  - course/__site__/schedule.html
+  - course/__site__/site_libs/quarto-html/quarto.js
+  - course/__site__/styles/course.css
+  - course/__site__/syllabus.html
+  - course/__state__/course_draft/approval_record.yml
+  - course/__state__/course_draft/approved_plan.yml
+  - course/__state__/course_draft/local_render_evidence.yml
+  - course/__state__/course_draft/page_observations.yml
+  - course/__state__/course_draft/production_receipt.yml
+  - course/__state__/course_draft/receipts/production_receipt.0001.yml
+  - course/__state__/course_draft/units/unit-01.yml
+  - course/__state__/course_draft/units/unit-02.yml
+  - course/instructor/answer-key-notes.qmd
+  - course/notes/assets/fig-unit-01-a.svg
+  - course/notes/assets/fig-unit-01-b.svg
+  - course/notes/assets/fig-unit-02-a.svg
+  - course/notes/unit-01.qmd
+  - course/notes/unit-02.qmd
+  - course/styles/course.css
+  - course/syllabus.synthetic.md
+replace:
+  - course/__site__/index.html
+  - course/_quarto.yml
+  - course/syllabus.qmd
+add:
+  - course/__site__/notes/week-01.html
+  - course/__site__/notes/week-02.html
+  - course/notes/week-01.qmd
+  - course/notes/week-02.qmd
+materialized_sha256: 53730202ad8da23e9c891b3dd573b87441da3bdcc59c9a543603b5b5f4d46768

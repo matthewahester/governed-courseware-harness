@@ -1,0 +1,69 @@
+id: check:assessment_draft_plan_structure
+kind: check
+version: 0.3.0
+# 0.3.0 (CURR-ASSESSMENT-DRAFT-EXISTING-SOURCE-ORIGIN-V01-002): the closed grammar admits ONE
+# optional `content_origin` block (the PROPOSED, DORMANT existing-governed-source successor): its
+# closed field set, the forbidden authority fields refused BY NAME (authorized_by, authorized_on,
+# granted_by, read_permission, purpose, prior_draft_root), any absolute path refused, the closed
+# permitted_changes vocabulary with plan_binding required, and the derived origin_description that
+# must equal its re-derivation. This module also owns existing_source_authority_problems — the
+# shared corroboration of the proposal and the separate owner activation the kernel and the package
+# check both call — and its self-test rejects every forbidden field and every widened vocabulary.
+title: Assessment Draft plan structure (closed grammar, pins, standing-default machinery)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/assessment_production/assessment_draft_plan_structure.yml
+executable: scripts/check_assessment_draft_plan_structure.py
+contract: contract:assessment_draft_plan
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-DRAFT-KERNEL-V01-001 (authorized by Matt Hester, 2026-08-10): the first
+    normal Assessment Draft workflow — one plain-language intake, one human approval, one private
+    key-free XeLaTeX/Times PDF preview, additive beside the existing Assessment Production paths.
+also_owns: >
+  decisions/assessment_production/assessment_draft_default_epoch.2026-08-10.yml (schema_type
+  assessment_draft_owner_decision) and decisions/assessment_production/
+  assessment_draft_current_default.yml (schema_type assessment_draft_default_selector) — the
+  standing-default machinery this plan resolver consumes. This check owns their shape: the epoch's
+  named human decider (distinct from its recorder), its all-false grants_no_authority block, its
+  complete family pairings, and its immutability-by-digest through the selector; the selector's
+  exactly-one-current rule; and the reverse guard that an on-disk epoch carrying standing defaults
+  must be listed (an unlisted epoch is a default nobody can audit).
+summary: >
+  Read-only structural check of one contract:assessment_draft_plan record: a CLOSED top-level
+  grammar (unknown fields refuse; fields naming private banks, keys, rubrics, or prior assessments
+  earn the specific not-implemented-here refusal); closed vocabularies for family, source roles and
+  access, balance levels, response medium, response-space policy, response location (on_handout or
+  separate_paper — WHERE the student writes, distinct from the physical medium), and ceiling;
+  per-access public-source field
+  sets with safe relative paths and 64-hex digests, the closed multi-file source-manifest grammar,
+  a required byte-bound alignment source, and a refusal of any unverified reference that claims a
+  coverage or outcome role; student-visible strings (course
+  label, assessment title) screened through the full student-text gates; profile pins carrying
+  exact id, exact version, resolution provenance, and — once resolved — the 64-hex record digest;
+  and the resolution block binding the exact immutable standing-default epoch by path and SHA-256.
+  A resolved plan must carry location and location_resolution, and a separate-paper plan must
+  resolve response_space_policy declared_only (working space on a page whose work happens elsewhere
+  is a contradiction) — with ONE recorded exception: a plan whose resolution block binds a
+  pre-v0.2 epoch by its EXACT recorded path-and-digest pair (the closed PRE_LOCATION_EPOCHS list,
+  currently the 2026-08-10 epoch alone; the old digest under a different path, or the old path
+  with a different digest, gains nothing) legitimately carries NO location fields, because that
+  epoch's vocabulary predates
+  them and writing them in would change the plan digest and void its recorded approval; both fields
+  must be absent together, the effective location of such a plan is derived as on_handout at
+  composition time and never written back, and a plan from any later epoch that lacks the fields
+  still refuses. The same module supplies the package check's filesystem corroboration of the
+  claim (the nominated record must resolve safely beneath decisions/assessment_production, hash to
+  the plan's recorded digest, and be the admitted pair).
+  Its --self-test validates the recorded selector and epoch and rejects ten structured mutations.
+limitations: >
+  Structure only, never quality: it verifies no coverage adequacy, computes no difficulty, reads no
+  filesystem target lineage, does not itself open or hash any declared source file (the kernel
+  re-derives those bytes at plan time and again under the approval lock), and certifies no pedagogy,
+  correctness, or readiness — those live in
+  scripts/_assessment_draft.py and with the humans this path reserves them for.

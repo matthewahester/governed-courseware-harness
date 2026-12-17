@@ -1,0 +1,24 @@
+id: check:public_boundary_scan
+kind: check
+version: 0.1.0
+title: Public/private/LMS boundary scan
+check_type: boundary
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/public_boundary_scan.yml
+executable: scripts/check_public_boundary_scan.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/authoring/public_private_boundary_scan.yml + boundary_render_allowlist.yml
+  disposition: port_with_rewrite
+summary: >
+  Read-only boundary scan over a public-facing artifact (shell / navigation / syllabus stub / assessment
+  outline): a private item-content FIELD (answer key, item text, points, due date, rubric detail, bank item,
+  secure variant), a private PATH (/lms/, assessment_production/, _state/, run_reports/, bank/, *_key.*,
+  /keys), or graded-content text in a non-prose field is a classified LEAK that BLOCKS public promotion. Prose
+  fields (notes, boundary, summary, prep, rule) may NAME private content to prohibit it and are not flagged as
+  content leaks. Its --self-test runs over examples/authoring_fixtures/ (clean -> 0; shell content leak,
+  private-in-allowlist, private-nav-target, outline item content -> flagged).
+limitations: >
+  A heuristic leak gate — boundary EVIDENCE, never human release authority. The genuinely ambiguous
+  public/private/LMS boundary call stays human-reserved.

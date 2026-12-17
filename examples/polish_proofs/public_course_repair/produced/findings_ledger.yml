@@ -1,0 +1,45 @@
+findings:
+- artifact_ref: working/week01_synthetic.qmd
+  baseline_ref: 2c04e5c80e88bbeae3ccbb4fb5bd268527f587434ce2a696e9396f22f737c234
+  change_batch_refs:
+  - B1
+  decision_authority: automated
+  disposition: deferred
+  disposition_reason: mechanical repair demonstrated end-to-end (applied, rechecked conformant, then reversed byte-for-byte to prove exact rollback); re-selectable
+  evidence: heading 'Worked Example' at level 3; page anatomy expects level 2
+  finding_class: mechanical
+  finding_id: F1
+  human_answers: []
+  priority: medium
+  recheck_history:
+  - batch_ref: B1
+    check_id: check:template_conformance
+    date: 2026-07-12 (synthetic)
+    gate_status: passed_automated
+  tool_family: T1_structure_and_navigation
+- active_question_ref: Q1
+  artifact_ref: working/week01_synthetic.qmd
+  baseline_ref: 2c04e5c80e88bbeae3ccbb4fb5bd268527f587434ce2a696e9396f22f737c234
+  change_batch_refs: []
+  decision_authority: reviewer
+  disposition: awaiting_human
+  evidence: the Overview section states no explicit learning objective
+  finding_class: interpretive
+  finding_id: F2
+  human_answers: []
+  priority: low
+  recheck_history: []
+  tool_family: T1_structure_and_navigation
+inspected_artifact_set:
+- artifact_ref: working/week01_synthetic.qmd
+  baseline_ref: 2c04e5c80e88bbeae3ccbb4fb5bd268527f587434ce2a696e9396f22f737c234
+ledger_id: L1
+linked_change_groups: []
+no_change_ledger:
+- artifact_ref: working/week01_synthetic.qmd
+  what_was_not_changed: section text/content
+  why: meaning-preserving heading-level repair only
+original_finding_ids:
+- F1
+- F2
+workspace_ref: W1

@@ -1,0 +1,173 @@
+schema_type: course_draft_plan
+plan_id: cdp-syn-chem-1402-spring-2027-r2
+kernel_version: 0.2.0
+course:
+  title: General Chemistry I
+  course_id: SYN-CHEM-1402
+  credits: 3
+  contact_pattern: two 75-minute lecture meetings per week (Tuesday and Thursday,
+    9:30-10:45 AM)
+  delivery_mode: in_person
+syllabus:
+  path: syllabus.md
+  sha256: 87412a31a0ad85ca986fe3762c9e238165d0489e08fa62fecf6991f0a5a37ae4
+  status: syllabus
+syllabus_facts:
+  credit_hours: 3
+  delivery_pattern: standard_three_credit
+  meeting_pattern: Tuesday & Thursday, 9:30 AM
+  term: Spring 2027
+  calendar:
+    start_date: '2027-01-19'
+    end_date: '2027-04-30'
+    unit_count: 5
+course_intent: Emphasis is on stoichiometric reasoning, particle-level mental models,
+  gas-law relationships, thermochemical energy accounting, and predicting how chemical
+  equilibria respond to disturbances.
+audience: first-semester chemistry students in biology, environmental science, pre-health
+  and engineering, with College Algebra or placement as the prerequisite
+outcomes:
+- id: OUT_01
+  outcome: Convert cleanly between mass, moles, particles, and solution concentration,
+    and identify limiting reactants and percent yield in balanced chemical equations.
+- id: OUT_02
+  outcome: Predict pressure, volume, temperature, and molar relationships using the
+    ideal gas law and Dalton's law of partial pressures.
+- id: OUT_03
+  outcome: Calculate heat transfer and reaction enthalpy changes using calorimetry
+    (q = m c delta-T) and Hess's law, distinguishing endothermic from exothermic processes.
+- id: OUT_04
+  outcome: Write equilibrium expressions and trace how changes in concentration, temperature,
+    or pressure shift an equilibrium system (Le Chatelier's principle) while separating
+    real shifts from kinetic rate effects.
+constraints: 'Zero student cost: the required text, OpenStax Chemistry 2e, is open-licensed,
+  and the course notes and study materials are public. Graded work and all its details
+  stay in the institutional LMS and never appear on the site. This is a synthetic
+  demonstration course: no real institution, offering, instructor or student stands
+  behind it.'
+units:
+- unit_id: unit-01
+  title: Matter, Moles and Stoichiometry
+  topics:
+  - significant figures
+  - dimensional analysis
+  - molar mass
+  - balancing equations
+  - limiting reactant
+  - percent yield
+  - molarity
+  families:
+  - weekly_notes
+  exception: null
+- unit_id: unit-02
+  title: Gases and Kinetic Theory
+  topics:
+  - pressure units
+  - Boyle's, Charles's and Avogadro's laws
+  - the ideal gas law (PV = nRT)
+  - gas mixtures and partial pressures
+  - gas stoichiometry
+  families:
+  - weekly_notes
+  exception: null
+- unit_id: unit-03
+  title: Thermochemistry and Enthalpy
+  topics:
+  - system and surroundings
+  - specific heat
+  - coffee-cup calorimetry
+  - enthalpy of reaction
+  - Hess's law
+  - bond-energy estimates
+  families:
+  - weekly_notes
+  exception: null
+- unit_id: unit-04
+  title: Chemical Equilibrium
+  topics:
+  - dynamic equilibrium
+  - the equilibrium constant K
+  - the reaction quotient Q
+  - Le Chatelier perturbations
+  - separating equilibrium shift from reaction speed
+  families:
+  - weekly_notes
+  exception: null
+- unit_id: unit-05
+  title: Review and Synthesis
+  topics:
+  - cross-unit quantitative problem solving
+  families:
+  - weekly_notes
+  exception:
+    kind: review
+    reason: The closing teaching week goes to cross-unit review and synthesis rather
+      than new content.
+artifact_families:
+- family_id: weekly_notes
+  basis: The saved reading of the syllabus plans 5 of its 5 units as lecture notes,
+    under the chosen starting configuration (lecture notes for every unit, no labs).
+site_presentation:
+  profile: template_profile:site_layout_course_family_offering_v2
+  version: 0.8.0
+  resolution: plan_override
+instructional_baseline:
+  profile: control_profile:course_draft_baseline
+  version: 0.2.0
+  resolution: plan_override
+  modifiers:
+  - modifier_id: stats_visual_intensive
+    reason: 'Quantitative course taught through data displays and graphs: mole-ratio
+      and limiting-reactant tables, pressure-volume and volume-temperature gas-law
+      plots, calorimetry temperature-time curves and enthalpy diagrams, and concentration-time
+      graphs of an equilibrium before and after a disturbance'
+production_scope:
+  default:
+    prose_words: &id001
+    - 2400
+    - 4800
+    meaning_bearing_visuals: &id002
+    - 3
+    - 8
+    worked_examples_floor: 1
+    worked_examples_target: 2
+    transfer_example_expected: true
+  per_unit_exceptions:
+    unit-05:
+      prose_words: *id001
+      meaning_bearing_visuals: *id002
+      worked_examples_floor: 1
+      worked_examples_target: 2
+      transfer_example_expected: true
+source_posture:
+  student_cost: zero_cost_required
+  primary_source_of_truth: course_site
+  open_sources:
+  - source_id: openstax-chemistry-2e
+    title: Chemistry 2e
+    author_or_org: OpenStax
+    role: required_text
+    access_status: open_unverified
+    url: https://openstax.org/books/chemistry-2e/pages/1-introduction
+    license:
+      label: CC BY 4.0
+      status: declared
+  supplements_note: Course notes and study materials are hosted publicly at zero student
+    cost.
+target_root: D:/gcs-exemplars/general-chemistry/course-draft
+local_preview:
+  intent: true
+  mode: disabled_execution_quarto
+ceiling:
+  draft_only: true
+  no_publish: true
+  no_lms: true
+  no_release: true
+unresolved_blockers: []
+offering_binding:
+  record:
+    path: offering-reading.r2.yml
+    sha256: 497677020270820dec4842c333431826b96a0e97e7e9256adbead1637e50fd3f
+  configuration:
+    path: starting_configurations/course_draft_p1_lecture_without_labs.0.3.0.yml
+    sha256: 8bcefa861dedbe44fe781dc18a2e6a66e357b50bf38fd665c560b9cedf89b91f

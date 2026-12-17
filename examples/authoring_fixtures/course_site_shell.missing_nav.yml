@@ -1,0 +1,14 @@
+# SYNTHETIC BAD shell — no navbar/sidebar (missing required shell/navigation structure). MUST be rejected.
+schema_type: course_site_shell
+fixture_kind: bad
+bad_for: [course_shell_structure]
+course: "EXMP 201"
+quarto_project_config:
+  project_type: website
+house_style_stylesheet: styles.css
+landing_page: index.qmd
+section_directories: [notes]
+content_spine_pages: [notes/index.qmd]
+navigation_structure: missing
+render_allow_list: [index.qmd, notes]
+site_role_declared: public_shell

@@ -1,0 +1,50 @@
+id: check:course_draft_runtime_records
+kind: check
+version: 0.2.0
+title: Course Draft runtime-emitted records (kernel v0.2; receipt, render evidence, unit records, observations, attempt history, rerender transaction)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/course_draft_runtime_records.yml
+executable: scripts/check_course_draft_runtime_records.py
+contract: contract:course_draft_runtime_records
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Course Draft corrective mission 002 (2026-08-06): the kernel's five runtime-emitted record types
+    were string literals in code with no governed owner. This check is that owner — the kernel
+    validates its receipt, render evidence, unit records, and observations against these functions
+    BEFORE writing them (on the production path and the rerender path alike), so a malformed record
+    refuses rather than persisting; the attempt history is enforced by the kernel's own chained
+    verifier on every load and append, and this check states the identical rules independently.
+summary: >
+  Read-only structural governance of the six Course Draft runtime record types:
+  course_draft_production_receipt (kernel_version pinned exactly, runbook_ref pinned, the plan/approval
+  bindings with safe approval-id vocabulary, the revision lineage block — a revised receipt names its
+  predecessor by digest, an unrevised one names none — the CANONICAL AUTHORITY SOURCE block a later
+  rerender must resolve to exactly, digest-bound profile pins, the all-true
+  draft-only ceiling, and the honest limitations list); course_draft_render_transaction (the owned
+  rerender marker: pinned kernel version, safe approval id, plan and expected-output digests, and
+  draft-private relative staged/displaced paths that cannot escape _state/course_draft/); course_draft_render_evidence
+  (local_draft_preview surface, code_execution literally disabled, --no-execute recorded in the
+  command, output digest); course_draft_unit_record (nonnegative integer measurements, a MEASURED
+  within_approved_scope boolean, the honest model_drafted_under_approved_plan provenance);
+  course_draft_observations (every not_started observed property carries its recorded reason, never
+  dropped); and course_draft_approval_exercise (ledger_version pinned exactly and never silently
+  normalized, the event vocabulary with lifecycle modes, contiguous sequence, the hash chain over the
+  0.4.0 seed, chain-head truncation detection, per-run ordering, at most one initial production,
+  the rerender-attempt grammar (a rerendered terminal exactly inside a rerender-mode attempt,
+  never a production), the produced/rerendered output bindings (evidence and _site digests), and
+  recorded revision lineage). Its --self-test runs the clean shapes and adversarial degradations
+  in-memory; the Course Draft validator drives the same functions over produced trees.
+candidate_lab_extension: >
+  Only for a plan declaring the instructional-lab family: the receipt's optional instructional_labs
+  block and the course_draft_lab_record shape are validated here before the kernel writes them. Kernel 0.2.0
+  and ledger 0.4.0 are unchanged. Active for ordinary plans since 2026-09-26 (Matt Hester's owner record).
+limitations: >
+  Structure only: it verifies record shape and internal consistency, not that any measurement is
+  pedagogically meaningful; correctness, accessibility conformance, source rights, and release stay
+  human-reserved, and a valid record is evidence, never acceptance.

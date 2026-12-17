@@ -1,0 +1,694 @@
+# v3 record — template profile of the closed kind weekly_instructor_guide_profile.
+#
+# ACTIVE AND SELECTED (2026-08-28) — VALIDATION EVIDENCE REMAINS SYNTHETIC. This is the
+# AUTHORITATIVE CONTENT-shape record of the Weekly Instructor Guide, selected as the standing
+# content authority by Matt Hester's recorded owner decision
+# decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-08-28.yml, which this record
+# names back in `selection_decision_ref` — the binding is TWO-WAY and neither side may claim a
+# selection alone. HISTORY, kept as history: this record was PROPOSED and unselected from its
+# creation (operating-session proposal, missions CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-001/-002;
+# product-reconciled under CURR-WEEKLY-INSTRUCTOR-GUIDE-PRODUCT-RECONCILIATION-V01-003) until the
+# activation mission CURR-WEEKLY-INSTRUCTOR-GUIDE-NORMAL-PATH-ACTIVATION-V01-019. Selection is an
+# extent-and-audience decision about which recorded shape a new plan inherits; it certifies no
+# statistical, pedagogical, accessibility, or timing correctness. It is deliberately NOT an
+# instructor_guide_profile: the legacy kind, its checker, its selections, and both legacy profiles
+# are untouched beside it, and an active legacy profile can never satisfy this kernel — the kernel
+# pins THIS record by identity, template kind, version, path, digest, lifecycle, and surface.
+#
+# THE PRODUCT (reconciled): ONE private Weekly Instructor Guide for ONE ACTUAL COURSE OFFERING —
+# course and offering identity, term, week, and the schedule's actual meetings with their dates,
+# weekdays, and (where the canonical schedule provides them) slots and times. Three layers: a week
+# overview, one teaching page per scheduled meeting, and an instructor-only extra-practice appendix
+# whose chooser is derived from the problem cards. Post-use observations live OUTSIDE the
+# teacher-facing artifact: there is no dedicated feedback page and no feedback role.
+#
+# MATERIALITY: this record GOVERNS document validation and composition. The allowed role identities,
+# their order, their rendered labels, their weekly-versus-per-meeting multiplicity, their
+# applicability, their body-versus-record-only treatment, their contributing registers, their
+# permitted source authorities, their permitted human-control relationships, the unresolved-question
+# treatment, the footer text, the appendix posture, and the extra-problem reserve floor are all read
+# FROM HERE by the document checker, the problems checker, the package checker, and the composer —
+# never trusted from document fields. Print presentation is the SEPARATE print profile's authority
+# (template_profile:instructor_guide_weekly_guide_print).
+id: template_profile:instructor_guide_weekly_guide
+kind: template_profile
+template_kind: weekly_instructor_guide_profile
+version: 0.6.0
+title: Weekly Instructor Guide (course-offering content shape, schedule-derived meeting axis; SELECTED)
+surface: private
+lifecycle: active
+# The recorded owner decision that SELECTED this record. The binding is two-way: that epoch pins this
+# profile by exact id AND version, and this field names it back. A proposed profile carries no such
+# field, and a selection is never fabricated on either side.
+selection_decision_ref: decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-08-28.yml
+validation_scope: synthetic_fixture_only   # UNCHANGED, AND DELIBERATELY SO: every piece of
+                                           # lifecycle evidence behind this record is still
+                                           # synthetic-fixture evidence produced in isolated
+                                           # temporary worlds. Selection is not validation, and no
+                                           # real-course run has occurred; the separate product
+                                           # pilot Matt read is HUMAN PRODUCT EVIDENCE for the
+                                           # presentation direction and nothing else. This field
+                                           # states what evidence EXISTS, never what the profile is
+                                           # permitted to be used for — the runbook, the approval,
+                                           # and the epoch govern that.
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Operating-session proposal under missions CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-001/-002,
+    product-reconciled under CURR-WEEKLY-INSTRUCTOR-GUIDE-PRODUCT-RECONCILIATION-V01-003
+    (2026-08-23). The register grammar reuses the Instructor Guide family's doctrine
+    (policy:instructor_guide); the three-layer week/meeting/appendix grammar, the course-offering
+    audience, the structured extra-problem reserve, and the renderer-derived chooser generalize the
+    structural requirements of the successful Week 1 teacher-facing prototype, read as external
+    product evidence and bound by digest in the mission record — no prototype prose, data, or course
+    identity is carried here. SELECTION (2026-08-28, mission
+    CURR-WEEKLY-INSTRUCTOR-GUIDE-NORMAL-PATH-ACTIVATION-V01-019): Matt Hester recorded this record as
+    the standing CONTENT authority of the normal private authoring path, accepting the compact
+    one-overview-plus-one-page-per-meeting direction, the variable instructor-only practice appendix,
+    instructors as expert reviewers, and condensation over exhaustiveness. The sentence that stood
+    here before — "No human has selected anything on this record, and no selection record exists" —
+    was true until that date and is kept as history rather than deleted.
+intended_artifact_family: weekly_instructor_guide
+artifact_type: weekly_instructor_guide
+granularity: one_week
+audience: course_offering_instructor
+selection_evidence: >
+  SELECTED on 2026-08-28 by Matt Hester, recorded in the EXTERNAL owner decision named in
+  selection_decision_ref above, which pins this profile by exact id AND exact version (0.6.0) and
+  which this record names back. The selection lives in that record, not in this one: nothing written
+  here is the selection, and this record could not activate itself. What the selection establishes is
+  narrow — that a new Weekly Instructor Guide plan resolving from the current default epoch inherits
+  THIS content shape. It establishes nothing about statistical or pedagogical correctness,
+  accessibility, timing, or readiness to teach from, and it authorizes no real-course run.
+overrides_controls: false
+does_not_override:
+  - boundary
+  - release
+  - correctness
+  - source
+  - security
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+inherited_controls:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+  - policy:instructor_guide
+  - policy:weekly_instructor_guide
+
+# --- the five registers, with their governed instructor-facing labels --------------------------------
+registers:
+  - register_id: derived
+    display_label: from the course
+    gloss: an observed fact about the course, read from a bound source the claim names
+  - register_id: selected
+    display_label: a recorded instructor choice
+    gloss: >
+      an EXACT projection of a human decision carried from the bound instructor-input record —
+      never a paraphrase, never an inference, never model judgment
+  - register_id: guide_suggestion
+    display_label: draft, unreviewed
+    gloss: >
+      teaching support the model drafted under the approved plan; reviewed by nobody, endorsed by
+      nobody, and never attributed to a human
+  - register_id: common
+    display_label: course commitment
+    gloss: an offering-invariant expectation carried BY REFERENCE from the official syllabus, never re-decided
+  - register_id: section_variable
+    display_label: yours to fill
+    gloss: >
+      a fact belonging to a DIFFERENT receiving offering. This guide binds one actual course
+      offering and carries that offering's own facts, so NO role and NO claim in this profile may
+      carry this register; it is listed because the register vocabulary is closed and complete,
+      not a subset a profile picks from.
+  - register_id: mixed
+    display_label: (container)
+    gloss: a role-level container over separately attributed child claims; never a register a claim wears
+
+# --- the governed teaching controls (closed) and the second admissible human-decision kind -----------
+teaching_controls:
+  - control_id: interaction_model
+    selection_scope: term
+    option_set: [quiet_class_fallback, discussion_led, paired_work, instructor_worked]
+    gloss: what to do when the room does not respond
+  - control_id: class_time_stance
+    selection_scope: term
+    option_set: [do_not_re_narrate_the_page, narrate_the_page, mixed_by_section]
+    gloss: whether class time repeats the reading or works past it
+  - control_id: meeting_emphasis
+    selection_scope: meeting
+    value_shape: sentence
+    gloss: >
+      the one thing this meeting exists to do. MEETING-scoped: a decision citing it binds one exact
+      week and one exact schedule-derived meeting, and its typed value is one sentence.
+  - control_id: named_confusion
+    selection_scope: meeting
+    value_shape: confusion_list
+    gloss: >
+      the likely error and its one-line fix. MEETING-scoped: its typed value is a non-empty list of
+      {confusion, one_line_fix}.
+  - control_id: scope_boundary
+    selection_scope: meeting
+    value_shape: scope_pair
+    gloss: >
+      what is in scope and what to explicitly not wander into. MEETING-scoped: its typed value is
+      exactly {in_scope, explicitly_out}, both non-empty.
+  - control_id: fallback_depth
+    selection_scope: term
+    option_set: [none, parallel_problem, extra_practice_by_reference, embedded_example_plus_reference]
+    gloss: whether to hold spare work, and how much
+  - control_id: site_role
+    selection_scope: term
+    option_set: [shared_instructional_spine, instructor_reference_only, not_used]
+    gloss: >
+      what the public course site IS for a term. Under the source-authority hierarchy this control
+      may steer instructional sequence and which public material the guide leans on; it can NEVER
+      add, remove, or soften an official-syllabus obligation, and the legacy shared-spine conflict
+      is not imported as authority.
+# The admissible human-decision kinds are THIS RECORD'S declaration too (V01-006). Each entry
+# declares the semantics a runtime needs to validate a decision of that kind: its CARRIER
+# (`control_ref` — the decision cites a control declared above, whose own declaration then types the
+# value; or `none` — the decision carries no control), the VALUE SHAPE a non-control kind types (null
+# for none), and the SELECTION SCOPES it may name. Exactly one kind may carry `control_ref`.
+decision_kinds:
+  - kind: teaching_control
+    carrier: control_ref
+    gloss: >
+      a recorded instructor choice about a governed teaching control. The cited control's own
+      declaration decides the value's shape and the decision's scope, so this entry declares
+      neither.
+  - kind: accessibility_planning
+    carrier: none
+    value_shape: null
+    selection_scopes: [term]
+    gloss: >
+      COURSE-LEVEL accessibility preparation only — never an individual accommodation, and never a
+      student-specific fact. It cites no control and types no value: its statement is the whole
+      decision, screened exactly as every other admitted human string is.
+control_declarations_are_material: >
+  Every declaration in the block above is CONSUMED, not decorative. `selection_scope` decides what a
+  citing decision must bind: a term control binds neither a week nor a meeting, and a MEETING
+  control requires scope meeting, the exact week, and the exact schedule-derived meeting_scope. An
+  `option_set` is validated against the decision's own typed value, and a `value_shape` names a
+  closed shape (sentence, confusion_list, scope_pair) that the same value is validated against. A
+  selected claim on a meeting-scope role must cite a decision bound to THAT meeting; a guide-scope
+  role may not cite a meeting-scoped decision at all. Nothing here is a declaration the input and
+  document checkers ignore.
+unselected_controls_stay_open: >
+  An unselected control is never defaulted, never inferred, and never closed by drafted text. Its
+  targeted question stays OPEN in the record and the run report, and — where a role below declares
+  render_question_at_point_of_use — the question is ALSO rendered at the role's own position on the
+  page, in the governed instructor-facing lead below, so the person preparing to teach meets it
+  where it applies.
+
+# --- presentation (content-side; print geometry and styling are the print profile's) ------------------
+presentation:
+  body_marks: none
+  status_banner: >
+    Instructor review copy. The pedagogy, pacing, examples, and extra problems below are
+    proposals. Nothing here has been approved for teaching use.
+  drafted_point_of_use_cue: "Draft - check the numbers before class."
+  unresolved_question_lead: "Still yours to choose:"
+  title_rule: >
+    the document title line is "Week <week number> Instructor Guide - <theme>" with the plan's own
+    week number and theme, followed by an identity block carrying the course offering, term, the
+    week's actual date span, and the scheduled meetings with their weekdays and (where the schedule
+    provides them) times; every value must agree with the approved plan exactly
+  footer_text: >
+    An instructor review copy of private planning material for this course offering. Drafted
+    suggestions and worked numbers are unreviewed and no review event occurs before this document
+    reaches you, so check them before teaching. Pedagogy, pacing, examples, accessibility
+    provisions, and any use with anyone remain the instructor's decisions.
+  notes_lines: 2
+
+# --- the instructor-only extra-practice appendix ------------------------------------------------------
+appendix:
+  heading: "Instructor-only extra practice - not assigned or graded"
+  intro_text: >
+    A reserve, not a syllabus - most weeks will use one or two. None of these problems is approved
+    for anyone's use beyond preparation; the answer cues are preparation notes, not answer keys.
+    Nothing here needs a file, a website, a data set, or a device.
+  chooser: renderer_derived        # the routing table is DERIVED from the problem cards at
+                                   # composition, so it can never drift from them
+  disclaimer_position: end_of_appendix   # the one governed footer closes the appendix
+
+# --- the structured extra-problem reserve (closed problem grammar; floor, never a fixed total) --------
+extra_problem_reserve:
+  plan_declared: true              # the plan declares its reserve target; the resolver verifies it
+  min_per_meeting: 2               # provisional floor: at least two problems per scheduled meeting
+  flexible_allowed: true           # additional flexible problems are permitted
+  total_not_fixed: true            # no fixed total; the floor and the week set the size
+  problem_fields:
+    - problem_id
+    - order_index
+    - title
+    - kind
+    - posture
+    - applicability
+    - use_case
+    - prompt
+    - answer_cue
+    - wrong_turn
+    - origin
+    - follow_up
+    - arithmetic_evidence
+  origin_literal: "Authored for this guide. Not an assessment item, and not derived from one."
+
+# --- the meeting axis: DERIVED from the bound schedule, never declared as a weekday list --------------
+meeting_scope_derivation:
+  source: schedule_calendar
+  ordering: schedule_order
+  scope_id_basis: schedule_meeting_label
+  note: >
+    The meeting instances of an assembled guide are the meetings the BOUND schedule actually
+    declares for the selected week, in schedule order, carrying the schedule's own dates, weekdays,
+    and (where declared) slots and times. A no-class or break entry is a recorded drop with its
+    reason, never a silently missing page. This profile deliberately declares NO candidate weekday
+    list: a declared list is a rhythm assumption, and the schedule is the only authority for which
+    meetings a week has and when they meet.
+
+# --- the CLOSED assessment metadata reference (bind, do not absorb; synthetic-only until governed) ----
+assessment_projection:
+  projection_contract: contract:weekly_instructor_guide_assessment_projection
+  projected_fields:
+    - field: assessment_ref
+      gloss: an opaque assessment identity; an identifier, not content
+    - field: public_label
+      gloss: the public assessment label
+    - field: family
+      gloss: the public family word; every projected family must map to the official syllabus's own assessment inventory
+    - field: week
+      gloss: placement relative to the course schedule; must equal the plan's week exactly
+    - field: meeting_hint
+      gloss: either explicitly unscheduled or a weekday that matches a meeting in the authoritative schedule week
+    - field: sequence
+      gloss: unique and deterministically ordered within the projection
+    - field: public_learning_targets
+      gloss: public learning targets only
+    - field: preparation_needs
+      gloss: non-answer-bearing preparation needs
+    - field: resource_conditions
+      gloss: declared public resource conditions
+  excluded_and_why: >
+    Everything else is out, and the deny side is the shared boundary core plus the key-free
+    lexicon, never a second scanner. No item text or recognizable paraphrase; no answer, key,
+    solution, rubric, scoring, point value, or security material; no Assessment Program internal
+    workflow or production-status field of any kind (the earlier draft's workflow_status was such a
+    field and was REMOVED); no private path or private identifier; no free-form operational note;
+    no LMS or student-level data. Byte binding establishes IMMUTABILITY of what was bound — it does
+    not establish source authority, and no record here claims otherwise.
+  synthetic_only: >
+    An available projection is admitted ONLY when its record declares the explicit
+    synthetic-fixture authority literal this candidate's contract defines. No separately governed
+    Assessment Program export authority or receipt interface exists yet, so any other available
+    projection FAILS CLOSED. An honestly unavailable projection is representable when the plan says
+    the metadata is nonessential; otherwise the operation holds rather than inventing content.
+  claim_ceiling: >
+    ready_for_human_review. Reporting a projected fact is never a claim that an assessment is
+    ready, correct, fair, or scheduled beyond what the projection itself declares.
+  non_claim: >
+    Nothing here asserts what any assessment contains, how long it takes, or how it is scored.
+
+# --- the structural roles: THE closed role vocabulary, order, labels, and treatment -------------------
+# Role identity in an assembled guide is the pair (scope, role_id). A guide-scope role appears
+# exactly once; a meeting-scope role is instantiated once per schedule-derived meeting instance and
+# for no other scope. `applicability: required` obliges the INSTANCE to appear (an unselected
+# control-bearing role appears with empty claims, its reason, and its OPEN question); `conditional`
+# roles appear exactly when their machine-evaluable condition holds; `advisory` roles may be
+# absent — the meeting notes area among them, and ZERO notes is valid. There is NO feedback role
+# and no dedicated feedback page: post-use observations belong to an internal human-authored record
+# outside this artifact. The composer and checkers read label, render_as, order_index,
+# allowed_sources, allowed_controls or allowed_decision_kinds, presentation_policy,
+# unresolved_treatment, allows_visuals, and max_claims from HERE.
+condition_vocabulary:
+  - condition_id: projection_available          # the plan binds an available projection
+  - condition_id: schedule_irregularity         # the schedule's own week row drops or annotates a meeting
+  - condition_id: projection_places_assessment_at_meeting   # a bound entry's meeting_hint names this meeting's weekday
+roles:
+  - role_id: week_identity
+    scope: guide
+    label: The week at a glance
+    render_as: list
+    register: derived
+    allowed_sources: [schedule, syllabus]
+    applicability: required
+    presentation_policy: body_only
+    order_index: 10
+    claim_ceiling: ready_for_human_review
+    non_claim: identity only; nothing about quality, pacing, or completeness
+  # THREE DIFFERENT AUTHORITIES, THREE DIFFERENT ROLES. Official course outcomes come from the
+  # syllabus; this week's instructional goals come from the live public course; assessment-specific
+  # public targets come only through the closed projection and live in the assessment roles. They
+  # are never merged under one "learning goals" label with incompatible source permissions.
+  - role_id: course_outcomes
+    scope: guide
+    label: Course outcomes this week serves
+    render_as: list
+    register: derived
+    allowed_sources: [syllabus]
+    applicability: advisory
+    presentation_policy: body_or_record
+    order_index: 15
+    claim_ceiling: ready_for_human_review
+    non_claim: >
+      the official syllabus's own course-level outcomes, carried by reference where the syllabus
+      explicitly evidences them; never re-decided, and never a claim that this week achieves one
+  - role_id: week_learning_goals
+    scope: guide
+    label: By week's end, students should be able to
+    render_as: list
+    register: derived
+    allowed_sources: [public_course]
+    applicability: required
+    presentation_policy: body_only
+    order_index: 20
+    claim_ceiling: ready_for_human_review
+    non_claim: >
+      THIS WEEK's instructional goals as the live public course states them — not the official
+      course outcomes and not an assessment's public targets; reported, never certified as met or
+      meetable
+  - role_id: week_arc
+    scope: guide
+    label: How the week hangs together
+    render_as: list
+    register: mixed
+    contributing_registers: [derived, selected, guide_suggestion]
+    child_claim_attribution: required
+    allowed_sources: [public_course, schedule]
+    allowed_controls: [class_time_stance, interaction_model]
+    applicability: required
+    required_kind: presence
+    presentation_policy: body_only
+    unresolved_treatment: render_question_at_point_of_use
+    order_index: 30
+    allows_visuals: true
+    claim_ceiling: ready_for_human_review
+    non_claim: an arc is support, never a script; a drafted child is unreviewed and satisfies presence only
+  - role_id: shared_example
+    scope: guide
+    label: Shared invented example
+    render_as: prose
+    register: guide_suggestion
+    applicability: advisory
+    presentation_policy: body_only
+    order_index: 40
+    allows_visuals: true
+    claim_ceiling: ready_for_human_review
+    non_claim: >
+      a wholly invented data object drafted for the week's teaching; visibly not real data, and
+      never a claim about any real person or study
+  - role_id: teaching_principles
+    scope: guide
+    label: Teaching principles for the week
+    render_as: list
+    register: mixed
+    contributing_registers: [selected, guide_suggestion]
+    child_claim_attribution: required
+    allowed_controls: [interaction_model, class_time_stance, fallback_depth]
+    applicability: advisory
+    presentation_policy: body_only
+    order_index: 50
+    claim_ceiling: ready_for_human_review
+    non_claim: concise week-level cautions and preparation facts; support, never a scored rubric of teaching
+  - role_id: assessment_overview
+    scope: guide
+    label: Graded work this week
+    render_as: list
+    register: mixed
+    contributing_registers: [derived, common]
+    child_claim_attribution: required
+    allowed_sources: [projection, syllabus]
+    applicability: conditional
+    condition_id: projection_available
+    presentation_policy: body_or_record
+    order_index: 60
+    claim_ceiling: ready_for_human_review
+    non_claim: >
+      names, placement, and the assessment's OWN public learning targets only — an assessment
+      target is not a week goal and not a course outcome; no content, timing promise, or scoring
+      fact of any kind
+  - role_id: calendar_irregularity
+    scope: guide
+    label: Schedule notes
+    render_as: list
+    register: derived
+    allowed_sources: [schedule]
+    applicability: conditional
+    condition_id: schedule_irregularity
+    presentation_policy: body_only
+    order_index: 70
+    claim_ceiling: ready_for_human_review
+    non_claim: a schedule fact of this offering's own calendar; reported, never invented
+  - role_id: accessibility_preparation
+    scope: guide
+    label: Access and materials preparation
+    render_as: list
+    register: mixed
+    contributing_registers: [selected, guide_suggestion]
+    child_claim_attribution: required
+    allowed_decision_kinds: [accessibility_planning]
+    applicability: advisory
+    presentation_policy: body_only
+    order_index: 80
+    claim_ceiling: ready_for_human_review
+    non_claim: >
+      course-level preparation only — never a student-specific accommodation, diagnosis, name, or
+      record, and never an accessibility conformance claim about anything
+  - role_id: provenance_and_limits
+    scope: guide
+    label: About this guide
+    render_as: prose
+    register: derived
+    allowed_sources: [profile]
+    applicability: required
+    presentation_policy: body_only
+    order_index: 300
+    claim_ceiling: ready_for_human_review
+    non_claim: >
+      one restrained footer, equal to this profile's own footer_text; it certifies nothing and
+      hands nothing over
+  - role_id: meeting_focus
+    scope: meeting
+    label: The move to land
+    render_as: prose
+    register: mixed
+    contributing_registers: [selected, guide_suggestion]
+    child_claim_attribution: required
+    allowed_controls: [meeting_emphasis]
+    applicability: required
+    required_kind: presence
+    presentation_policy: body_only
+    unresolved_treatment: render_question_at_point_of_use
+    order_index: 110
+    claim_ceiling: ready_for_human_review
+    non_claim: >
+      exactly one move this meeting must land; a selected child is an exact carried human decision;
+      a drafted child is unreviewed help beside the still-open question, and neither closes it
+  - role_id: meeting_opening
+    scope: meeting
+    label: Possible opening
+    render_as: prose
+    register: mixed
+    contributing_registers: [derived, guide_suggestion]
+    child_claim_attribution: required
+    allowed_sources: [public_course]
+    applicability: advisory
+    presentation_policy: body_only
+    order_index: 115
+    claim_ceiling: ready_for_human_review
+    non_claim: an optional opening move; offered, never an instruction
+  - role_id: meeting_visual
+    scope: meeting
+    label: At the board
+    render_as: prose
+    register: mixed
+    contributing_registers: [derived, guide_suggestion]
+    child_claim_attribution: required
+    allowed_sources: [public_course]
+    applicability: advisory
+    presentation_policy: body_only
+    order_index: 120
+    allows_visuals: true
+    claim_ceiling: ready_for_human_review
+    non_claim: >
+      a teaching visual, table, or board object at its intended point of use; its print form is a
+      governed print-native primitive, never a shrunk copy of a source figure
+  - role_id: meeting_prompts
+    scope: meeting
+    label: Prompts
+    render_as: list
+    register: mixed
+    contributing_registers: [derived, guide_suggestion]
+    child_claim_attribution: required
+    allowed_sources: [public_course]
+    applicability: required
+    required_kind: presence
+    presentation_policy: body_only
+    order_index: 125
+    max_claims: 4
+    claim_ceiling: ready_for_human_review
+    non_claim: a small set of possible prompts, bounded by this profile; offered, never a script
+  - role_id: meeting_flow
+    scope: meeting
+    label: Flexible flow
+    render_as: prose
+    register: mixed
+    contributing_registers: [derived, selected, guide_suggestion]
+    child_claim_attribution: required
+    allowed_sources: [public_course, schedule]
+    allowed_controls: [class_time_stance]
+    applicability: required
+    required_kind: presence
+    presentation_policy: body_only
+    order_index: 130
+    claim_ceiling: ready_for_human_review
+    non_claim: a flexible lesson flow, not a minute-by-minute script and not a timing promise
+  - role_id: meeting_anchor_example
+    scope: meeting
+    label: Anchor example
+    render_as: prose
+    register: mixed
+    contributing_registers: [derived, guide_suggestion]
+    child_claim_attribution: required
+    allowed_sources: [public_course]
+    applicability: required
+    required_kind: presence
+    presentation_policy: body_only
+    order_index: 135
+    allows_visuals: true
+    claim_ceiling: ready_for_human_review
+    non_claim: >
+      the CHOICE of anchor is drafted and marked as such; quoted public material stays derived with
+      its locator; a drafted worked example is unreviewed and carries its point-of-use cue
+  - role_id: meeting_misconception
+    scope: meeting
+    label: Likely confusions
+    render_as: list
+    register: mixed
+    contributing_registers: [selected, derived, guide_suggestion]
+    child_claim_attribution: required
+    allowed_sources: [public_course]
+    allowed_controls: [named_confusion]
+    applicability: required
+    required_kind: presence
+    presentation_policy: body_only
+    order_index: 140
+    claim_ceiling: ready_for_human_review
+    non_claim: which error is LIKELY is experience; a drafted misconception is a guess offered for reaction
+  - role_id: meeting_quiet_room
+    scope: meeting
+    label: If the room is quiet
+    render_as: prose
+    register: mixed
+    contributing_registers: [selected, guide_suggestion]
+    child_claim_attribution: required
+    allowed_controls: [interaction_model, fallback_depth]
+    applicability: required
+    required_kind: presence
+    presentation_policy: body_only
+    order_index: 145
+    claim_ceiling: ready_for_human_review
+    non_claim: >
+      the quiet-room fallback, normally routing to the reserve by problem identity; support for a
+      silent room, never a judgment of one
+  - role_id: meeting_scope_line
+    scope: meeting
+    label: In scope / out of scope
+    render_as: list
+    register: mixed
+    contributing_registers: [selected, guide_suggestion]
+    child_claim_attribution: required
+    allowed_controls: [scope_boundary]
+    applicability: required
+    required_kind: presence
+    presentation_policy: body_only
+    unresolved_treatment: render_question_at_point_of_use
+    order_index: 150
+    claim_ceiling: ready_for_human_review
+    non_claim: a boundary is a suggestion to a colleague, never an instruction
+  - role_id: meeting_assessment_reference
+    scope: meeting
+    label: Graded work touching this meeting
+    render_as: list
+    register: derived
+    allowed_sources: [projection]
+    applicability: conditional
+    condition_id: projection_places_assessment_at_meeting
+    presentation_policy: body_or_record
+    order_index: 160
+    claim_ceiling: ready_for_human_review
+    non_claim: identity and placement only; no content, no timing promise, no scoring fact
+  - role_id: meeting_closing_check
+    scope: meeting
+    label: Brief closing check
+    render_as: prose
+    register: mixed
+    contributing_registers: [selected, guide_suggestion]
+    child_claim_attribution: required
+    allowed_controls: [meeting_emphasis]
+    applicability: required
+    required_kind: presence
+    presentation_policy: body_only
+    order_index: 170
+    claim_ceiling: ready_for_human_review
+    non_claim: a brief check that the move landed; drafted or chosen, never a graded event
+  - role_id: meeting_notes_space
+    scope: meeting
+    label: Notes
+    render_as: prose
+    register: derived
+    allowed_sources: [profile]
+    applicability: advisory
+    presentation_policy: record_only
+    order_index: 180
+    claim_ceiling: ready_for_human_review
+    non_claim: >
+      an OPTIONAL, bounded writable notes area (this profile's notes_lines; zero is valid); the
+      rendered lines are unnamed blank space belonging to whoever holds the paper, and the
+      record-only claim states that and asserts nothing else
+
+# --- the CONTENT-side extent posture (print geometry is the print profile's) --------------------------
+output_extent:
+  preferred_rendered_target: >
+    a compact core — one week-overview page plus one teaching page per schedule-derived meeting —
+    followed by the variable-length instructor-only extra-practice appendix
+  counting_basis: >
+    rendered pages of the produced PDF, counted from the render's own page evidence
+  target_is_a_preference_not_a_validity_ceiling: true
+  source_length_posture: advisory_guidance_never_a_gate
+  enforcement_reality: >
+    The render MEASURES page extent and records it as evidence. The core target stays a preference
+    the print rules defend and the appendix adds pages freely: no guide is rejected and no finding
+    is raised for extent or for a source line count. Reproducibility of the PDF bytes is a measured
+    local property of one machine's toolchain at one moment, never a portability guarantee.
+
+non_claims:
+  - that any meeting will FIT THE TIME available; no drafted allocation is a promise about a room
+    this kernel has never been in
+  - that any teaching approach is effective, appropriate, or better than another
+  - that another instructor should adopt any of it; a guide is a proposal between colleagues
+  - that the statistics, worked examples, or interpretations in any bound or drafted material are correct
+  - that the guide is complete for the week; a week has more in it than any record carries
+  - that any extra problem is pedagogically viable; structural completeness, arithmetic-consistency
+    evidence, origin declarations, and the DECLARED separation cases are what the checks verify
+  - that the separation mechanisms PROVE non-derivation from assessment material; no assessment
+    source is an admitted runtime input and the screens detect what they enumerate, which
+    reduces risk and is not proof, so human review before use is required
+  - accessibility conformance of anything it links, quotes, or drafts
+  - that the absence of a printed register mark means a claim is unattributed; attribution is total
+    in the record and deliberately unprinted on the page
+  - that a suppressed detail is gone; it is relocated to the record and the run report, never deleted
+  - that privacy screening proves universal absence of personal information; the screens and the
+    human attestation on the instructor-input record reduce risk and never prove absence
+
+limitations: >
+  A PROPOSED profile for a synthetic-only kernel candidate. It supports explicitly synthetic
+  validation only and authorizes no real production; no guide may claim a selected control under it
+  until a named human's selection record binds this profile id and exact version; and nothing about
+  it is established, normal, accepted, or production-ready. Teaching quality, adoption, handover,
+  activation, and release stay human-reserved.

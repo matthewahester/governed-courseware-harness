@@ -1,0 +1,11 @@
+# SYNTHETIC bad fixture — INERT. A student draft carries an answer_key field. Expected: BLOCK (a student draft
+# is KEY-FREE — no key/answer/rubric/points/dates/secure/LMS).
+schema_type: ap_private_artifact
+bad_for: [ap_private_boundary]
+expect_error_contains: "private-content field in an AP-core student draft"
+artifact_kind: student_draft
+surface: private
+paths: [course_build/assessment_production/synthetic/q1_student.md]
+content:
+  prompts: ["1. Solve the synthetic model for the growth rate."]
+  answer_key: "the growth rate is 0.05"

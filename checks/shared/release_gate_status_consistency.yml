@@ -1,0 +1,28 @@
+id: check:release_gate_status_consistency
+kind: check
+version: 0.1.0
+title: Release gate-status consistency (read-only no-drift reconciliation; releases nothing)
+check_type: reconciliation
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/shared/release_gate_status_consistency.yml
+executable: scripts/check_release_gate_status_consistency.py
+provenance:
+  v2_source: curriculum-agent-v2/scripts/check_release_gate_status_consistency.py
+  disposition: port_with_rewrite
+summary: >
+  Read-only reconciliation of a release-evidence SET (qa_report + release_checklist + human_decision_trace) that
+  reports DRIFT / over-claim only. A clean reconciliation is passed_automated EVIDENCE on the release control,
+  NEVER a release — correctness / accessibility conformance / source legality / pedagogy stay human-reserved.
+severity_model:
+  block:
+    - passed_automated used to satisfy a human-reserved gate (release / accessibility conformance / correctness / source legality / pedagogy / assessment security / sealing)
+    - a gate blocked in one source but passed in another; a warning-vs-blocked severity disagreement
+    - a final release decision set by automation / state / a report / a check / a profile / a delivery record / a prior output, or passed_automated
+    - release claimed (checklist passed_by_human or qa is_release) without a human_decision_trace release decision passed_by_human (decision_maker + scope + date)
+    - a SYNTHETIC passed_by_human decision lacking an unmistakable non-production designation
+  never_automated:
+    - the release decision; the four human-reserved sign-offs
+limitations: >
+  Reconciliation EVIDENCE only. It releases / certifies / promotes nothing; a clean reconciliation is evidence on the release control, never a release.

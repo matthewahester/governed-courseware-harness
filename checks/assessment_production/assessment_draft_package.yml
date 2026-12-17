@@ -1,0 +1,123 @@
+id: check:assessment_draft_package
+kind: check
+version: 0.3.0
+title: Assessment Draft package (produced tree, recomposition, rendered-evidence reconciliation)
+check_type: structural_and_rendered_layout_and_semantics
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/assessment_production/assessment_draft_package.yml
+executable: scripts/check_assessment_draft_package.py
+contract: contract:assessment_draft_runtime_records
+additional_contracts:
+  - contract:assessment_draft_semantic_pdf_evidence
+semantic_successor_v0_2_0: >
+  When — and only when — the pinned PDF appearance carries a semantic_renderer block, this
+  check additionally REQUIRES the private semantic PDF evidence record, verifies that its
+  IMMUTABLE PORTION hashes to the digest the receipt bound (the run-local block, which an
+  ordinary toolchain relocation changes, is deliberately outside that digest), requires the
+  run-local observation to be present, requires the toolchain IDENTITY to match the receipt even
+  though the absolute root may move, requires the receipt to carry recoverable production
+  evidence, and RE-DERIVES every structural claim from the standing
+  preview's own bytes with the repository's bounded object-level reader
+  (scripts/_pdf_semantics.py): marked and structure-tree state, catalog language, title and
+  display-title posture, role inventory, list nesting, table header cells and their scope,
+  informative figures and their alternative text, links and URIs, formulas, font embedding
+  and subsetting, and real-space evidence. A declaration without matching rendered evidence
+  FAILS. It additionally refuses an untagged preview under a semantic appearance, a font that
+  is not embedded, a count of figures carrying alternative text that disagrees with the
+  number of INFORMATIVE figures the source declares, and any preview that asserts PDF/UA or
+  PDF/A conformance. A draft produced under any historical appearance binds no semantic
+  evidence, does not carry the record, and is validated with exactly its original inventory
+  and its original assertions.
+formula_alternatives_renderer_contract_0_2_0: >
+  The OBSERVATION SHAPE follows the pinned appearance's own validated renderer contract, and a
+  package cannot choose it. Under renderer contract 0.2.0 the reader is additionally asked for
+  each Formula element's alternative text, and this check refuses unless the alternatives read
+  back out of the rendered PDF are exactly the transcriptions recomputed from the FROZEN SOURCE,
+  in the same order, one non-blank alternative per Formula element, with the Formula count equal
+  to the number of expressions the source emits. It refuses a missing alternative, a
+  whitespace-only alternative, a reworded one, and one attached to the WRONG formula — a swap
+  leaves both the count and the multiset intact and changes only the order, which is why the
+  comparison is positional rather than a count or a set. The evidence record must carry the same
+  transcriptions under `source_order.math_alternatives`, with its `note`, `count` and
+  `transcriptions` fields and nothing else, so a package cannot escape the obligation by dropping
+  the field or claiming the historical observation shape.
+
+  Under renderer contract 0.1.0 the alternatives are NOT read and NOT required, and a 0.1.0
+  record that carries the new fields is refused. Historical packages continue receiving exactly
+  the checks their recorded contract promised; nothing is retroactively declared to carry
+  alternatives it does not have, and an unrecognized contract version refuses rather than
+  inheriting the weaker 0.1.0 floor.
+semantic_claim_ceiling: >
+  The semantic assertions establish MECHANICAL STRUCTURE ONLY. They are not a PDF/UA
+  validation, an accessibility conformance check or certification, a Blackboard Ally result,
+  or evidence of screen-reader, keyboard, or other assistive-technology usability, and they
+  make no human judgement about reading-order quality or alternative-text adequacy. For formula
+  alternatives specifically, that a transcription is present and matches the source is
+  mechanical; whether it reads correctly and helpfully AS MATHEMATICS is a human review that
+  this check does not perform and does not stand in for.
+existing_source_successor_v0_3_0: >
+  When — and only when — the frozen plan carries a `content_origin` block (the PROPOSED, DORMANT
+  existing-governed-source successor), this check requires the receipt's provenance label to be
+  existing_governed_source_rerendered_under_approved_plan (every other tree must still carry
+  model_drafted_under_approved_plan exactly), requires the receipt's content_origin echo to equal the
+  frozen plan's block, re-corroborates the block's proposal and activation pins under the governed
+  root, requires the receipt's closed access_grant binding, requires the ONE extra member
+  _state/assessment_draft/access_grant_record.yml to hash to the digest the frozen plan bound and
+  the binding records, validates that frozen copy through the strict 0.2.0 grant-record entry point
+  with every prior record inside its named material, and requires the run-local
+  prior_root_observation to cover exactly the prior records at the digests the frozen plan binds.
+  A tree whose plan carries no block must carry none of these. STRUCTURAL EVIDENCE ONLY: a frozen
+  in-package grant copy proves what a production honored; it creates and authenticates no
+  authority, and this standalone check never claims to have re-read the live external grant or the
+  prior root — the governed caller does that before every operation that depends on them.
+  BOUNDARIES, STATED EXACTLY (V01-004): this check loads the frozen grant copy with the ORDINARY
+  YAML loader, validates the resulting closed mapping, and checks its digest against the frozen
+  plan and the receipt; it does not independently prove that the external grant parsed free of
+  duplicate or unhashable keys — the governed producer's strict loader did that before freezing
+  the bytes. prior_root_observation proves the recorded inventory and the four plan-bound record
+  digests; its observed absolute root and private_root_fingerprint are run-local typed
+  observations and are not re-authenticated against any root here. The governed caller, not this
+  check, revalidates the live grant and the run-supplied prior root before every operation and
+  re-establishes the activation at each resolution; what this check re-corroborates is the frozen
+  plan's proposal and activation pins under the governed root.
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-DRAFT-KERNEL-V01-001 (authorized by Matt Hester, 2026-08-10): the first
+    normal Assessment Draft workflow — one plain-language intake, one human approval, one private
+    key-free XeLaTeX/Times PDF preview, additive beside the existing Assessment Production paths.
+summary: >
+  Read-only check of one produced Assessment Draft tree: a CLOSED member inventory (no unexpected
+  file, no member whose name resembles answer material, nothing link-backed); the frozen plan,
+  approval, and source revalidating and agreeing on one canonical plan digest; both profile pins
+  re-resolving against the canonical records with digest equality (an edited profile refuses as
+  drift); the composed TeX recomposing BYTE-FOR-BYTE from the frozen source; the governed digest
+  re-deriving exactly; the layout evidence reconciling against a mark inventory recomputed from the
+  source (split blocks, orphaned headings, bottom-margin crowding, page-count agreement, overfull
+  vertical boxes) with keep-together families proven whole-page and NO page printing nothing but
+  the running footer; the reproducibility records validated STATE-SENSITIVELY — every recorded
+  PDF digest lowercase 64-hex and every observation a real boolean; IN STAGING the receipt,
+  layout evidence, and candidate preview describing ONE render result (digests equal and
+  observations agreeing, when the observation is true and when it is false alike, so no
+  fabricated or malformed digest can promote); ON A STANDING tree the preview's bytes hashing to
+  the layout evidence ALWAYS and to the receipt exactly when the receipt records a
+  byte-reproducible production (the one claim the rerender lifecycle itself pins), the two
+  records being equal at production and legitimately divergent after a governed rerender under a
+  non-reproducible production, with a coerced value refused and an honest false accepted
+  unchanged; a
+  receipt recording ZERO retained compile working directories, because each compile owns its own
+  cleanup and refuses rather than promoting a draft whose working files are unaccounted for;
+  the text extracted from the rendered PDF re-screening clean with the approver and recorder names
+  forbidden; check accounting closing over exactly the declared checks; and the receipt's
+  authority-source binding, honest limitations, and run-report sections present. Its --self-test
+  runs the evidence-case fixture battery (mathematics, text, source, figure, and layout cases) with
+  no rendering toolchain required.
+limitations: >
+  Evidence, never certification: a clean tree proves the bounded path did what its records say —
+  not that the assessment is correct, well-calibrated, fair, accessible, or ready for any student.
+  Path mode requires pdftotext for the rendered-text screening and reports its absence as a
+  finding rather than passing silently.

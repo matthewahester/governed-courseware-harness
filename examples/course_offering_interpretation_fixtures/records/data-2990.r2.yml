@@ -1,0 +1,291 @@
+# SYNTHETIC course offering interpretation record (fixture), mission CURR-OFFERING-INTERPRETATION-RECORD-V01-001.
+# Revision 2 of the DATA 2990 reading. It supersedes revision 1 by path and canonical digest. SYNTHETIC decisions
+# ("Casey Human Owner" is the harness's synthetic decider; no real person decided anything) answer ONLY what the
+# Course Draft needs - credit hours, term and dates, meetings and delivery - and fold the labs into the notes.
+# Outcomes are PROPOSED from the listed topics and marked as proposals, never as syllabus facts. The Course Draft
+# derivation completes while the Assessment Program and guide questions stay open and block only those workflows.
+schema_type: course_offering_interpretation
+grammar_version: "0.1.0"
+record_id: coi-data-2990-draft
+revision: 2
+supersedes:
+  record_id: coi-data-2990-draft
+  revision: 1
+  path: examples/course_offering_interpretation_fixtures/records/data-2990.r1.yml
+  record_digest: 34a5e157790555991735599e0ba84208f9900980b503e9cb9c1cf3594acb733b
+scope: synthetic_fixture
+sources:
+  syllabus:
+    role: working
+    path: examples/course_offering_interpretation_fixtures/inputs/data-2990-outline.md
+    sha256: 37e7e006f99ea714b0aff662137a3d3509dbc6b3dd732ff3ec5c5a8ab4940db4
+    encoding: utf-8
+  schedule_calendar: null
+facts:
+  - fact_id: F-label
+    field: course.label
+    value: DATA 2990
+    evidence: ["DATA 2990 Special Topics: Visualizing Community Data"]
+    classification: public_eligible
+  - fact_id: F-title
+    field: course.title
+    value: "Special Topics: Visualizing Community Data"
+    evidence: ["DATA 2990 Special Topics: Visualizing Community Data"]
+    classification: public_eligible
+  - fact_id: F-status
+    field: syllabus.statement
+    value: Course outline (draft for department review)
+    evidence: ["Course outline (draft for department review)"]
+    classification: public_eligible
+  - fact_id: F-prerequisite
+    field: syllabus.statement
+    value: "Prerequisite: an introductory statistics course."
+    evidence: ["Prerequisite: an introductory statistics course."]
+    classification: public_eligible
+  - fact_id: F-text
+    field: syllabus.statement
+    value: "Text: *Open Visualization Notes* (free online at https://example.org/open-viz-notes)."
+    evidence: ["Text: *Open Visualization Notes* (free online at https://example.org/open-viz-notes)."]
+    classification: public_eligible
+  - fact_id: F-software
+    field: syllabus.statement
+    value: "Software: R and RStudio (free)."
+    evidence: ["Software: R and RStudio (free)."]
+    classification: public_eligible
+  - fact_id: F-topic-1
+    field: syllabus.topic
+    value: Why visualize? How people read graphs
+    evidence: ["1. Why visualize? How people read graphs"]
+    classification: public_eligible
+  - fact_id: F-topic-2
+    field: syllabus.topic
+    value: The grammar of graphics
+    evidence: ["2. The grammar of graphics"]
+    classification: public_eligible
+  - fact_id: F-topic-3
+    field: syllabus.topic
+    value: Showing distributions and uncertainty
+    evidence: ["3. Showing distributions and uncertainty"]
+    classification: public_eligible
+  - fact_id: F-topic-4
+    field: syllabus.topic
+    value: Comparisons and small multiples
+    evidence: ["4. Comparisons and small multiples"]
+    classification: public_eligible
+  - fact_id: F-topic-5
+    field: syllabus.topic
+    value: Maps and spatial data
+    evidence: ["5. Maps and spatial data"]
+    classification: public_eligible
+  - fact_id: F-topic-6
+    field: syllabus.topic
+    value: Time series
+    evidence: ["6. Time series"]
+    classification: public_eligible
+  - fact_id: F-topic-7
+    field: syllabus.topic
+    value: Color, accessibility, and annotation
+    evidence: ["7. Color, accessibility, and annotation"]
+    classification: public_eligible
+  - fact_id: F-topic-8
+    field: syllabus.topic
+    value: Interactive graphics
+    evidence: ["8. Interactive graphics"]
+    classification: public_eligible
+  - fact_id: F-topic-9
+    field: syllabus.topic
+    value: Working with a community partner
+    evidence: ["9. Working with a community partner"]
+    classification: public_eligible
+  - fact_id: F-topic-10
+    field: syllabus.topic
+    value: Project showcase
+    evidence: ["10. Project showcase"]
+    classification: public_eligible
+  - fact_id: F-coursework
+    field: syllabus.statement
+    value: "Coursework: weekly lab exercises in R, a semester project with a community partner, and short presentations."
+    evidence: ["Coursework: weekly lab exercises in R, a semester project with a community partner, and short presentations."]
+    classification: public_eligible
+interpretations:
+  - interpretation_id: I-proposed-outcome-1
+    field: course.outcome
+    value: Choose a graphic that shows a distribution and its uncertainty honestly.
+    basis: [F-topic-3]
+    mode: proposal
+    classification: public_eligible
+  - interpretation_id: I-proposed-outcome-2
+    field: course.outcome
+    value: Compare groups, places, and times with small multiples, maps, and time series.
+    basis: [F-topic-4, F-topic-5, F-topic-6]
+    mode: proposal
+    classification: public_eligible
+  - interpretation_id: I-proposed-outcome-3
+    field: course.outcome
+    value: Build an accessible, annotated visualization with a community partner.
+    basis: [F-topic-7, F-topic-9]
+    mode: proposal
+    classification: public_eligible
+defaults: []
+decisions:
+  - decision_id: M-credits
+    field: offering.credit_hours
+    value: 3
+    answers: [Q-C1]
+    statement: DATA 2990 carries three credit hours.
+    words: DATA 2990 carries 3 credit hours.
+    decided_by: Casey Human Owner
+    decided_on: "2099-06-15"
+    status: passed_by_human
+    classification: public_eligible
+  - decision_id: M-term
+    field: offering.term
+    value: Fall 2099
+    answers: [Q-C2]
+    statement: The offering runs in Fall 2099.
+    words: Offer DATA 2990 in Fall 2099.
+    decided_by: Casey Human Owner
+    decided_on: "2099-06-15"
+    status: passed_by_human
+    classification: public_eligible
+  - decision_id: M-term-start
+    field: calendar.term_start
+    value: "2099-08-24"
+    answers: [Q-C2]
+    statement: Classes begin on 2099-08-24.
+    words: Classes begin 2099-08-24.
+    decided_by: Casey Human Owner
+    decided_on: "2099-06-15"
+    status: passed_by_human
+    classification: public_eligible
+  - decision_id: M-term-end
+    field: calendar.term_end
+    value: "2099-12-11"
+    answers: [Q-C2]
+    statement: Classes end on 2099-12-11.
+    words: Classes end 2099-12-11.
+    decided_by: Casey Human Owner
+    decided_on: "2099-06-15"
+    status: passed_by_human
+    classification: public_eligible
+  - decision_id: M-meetings
+    field: offering.meeting_pattern
+    value: Tuesday/Thursday, 75 minutes
+    answers: [Q-C3]
+    statement: The course meets Tuesday and Thursday for 75 minutes.
+    words: Meet Tuesday/Thursday, 75 minutes, in person; the labs happen inside those meetings.
+    decided_by: Casey Human Owner
+    decided_on: "2099-06-15"
+    status: passed_by_human
+    classification: public_eligible
+  - decision_id: M-delivery
+    field: offering.delivery_mode
+    value: in_person
+    answers: [Q-C3]
+    statement: The course is taught in person.
+    words: Teach it in person.
+    decided_by: Casey Human Owner
+    decided_on: "2099-06-15"
+    status: passed_by_human
+    classification: public_eligible
+  - decision_id: M-contact
+    field: offering.contact_pattern
+    value: two 75-minute class meetings per week
+    answers: [Q-C3]
+    statement: Two 75-minute class meetings per week.
+    words: Two 75-minute class meetings a week, labs included.
+    decided_by: Casey Human Owner
+    decided_on: "2099-06-15"
+    status: passed_by_human
+    classification: public_eligible
+  - decision_id: M-cd-pattern
+    field: course_draft.delivery_pattern
+    value: standard_three_credit
+    answers: [Q-C3]
+    statement: Plan it as a standard three-credit course.
+    words: Treat it as the standard three-credit pattern.
+    decided_by: Casey Human Owner
+    decided_on: "2099-06-15"
+    status: passed_by_human
+    classification: public_eligible
+  - decision_id: M-labs
+    disposes: [GAP-C1]
+    answers: [Q-C8]
+    statement: Fold the weekly lab exercises into the unit notes as practice; no separate lab pages.
+    words: Put the weekly R lab exercises in the unit notes as practice. We do not need separate lab pages.
+    decided_by: Casey Human Owner
+    decided_on: "2099-06-15"
+    status: passed_by_human
+    classification: public_eligible
+questions:
+  - question_id: Q-C1
+    question: How many credit hours does DATA 2990 carry?
+    triage: blocker
+    status: passed_by_human
+    concerns: {fields: [offering.credit_hours]}
+  - question_id: Q-C2
+    question: Which term is this offering, and on which days does it begin and end?
+    triage: blocker
+    status: passed_by_human
+    concerns: {fields: [offering.term, calendar.term_start, calendar.term_end]}
+  - question_id: Q-C3
+    question: What are the meeting pattern and delivery, and are the labs separate meetings?
+    triage: blocker
+    status: passed_by_human
+    concerns: {fields: [offering.meeting_pattern, offering.delivery_mode, offering.contact_pattern, course_draft.delivery_pattern]}
+  - question_id: Q-C4
+    question: The outline states no learning outcomes. Confirm or replace outcomes proposed from the listed topics?
+    triage: non_blocker
+    status: ready_for_human_review
+    concerns: {fields: [course.outcome]}
+  - question_id: Q-C5
+    question: The outline declares no grading scheme. What are the graded components and their weights?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {fields: [assessment_program.grading_scheme]}
+  - question_id: Q-C6
+    question: The document is a draft outline. Does an official syllabus exist, or will one?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {fields: [sources.official_syllabus]}
+  - question_id: Q-C7
+    question: No schedule record and no quoted week count exist. Draft a schedule record and state the number of weeks?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {fields: [sources.schedule_calendar, calendar.week_count]}
+  - question_id: Q-C8
+    question: Fold the weekly lab exercises into the unit notes as practice, or wait for a lab page family?
+    triage: non_blocker
+    status: passed_by_human
+    concerns: {gap: GAP-C1}
+  - question_id: Q-C9
+    question: The project fits an analytic project brief; the short presentations have no document family. Defer them?
+    triage: deferrable
+    status: deferred_with_reason
+    reason: the Assessment Program cannot be planned until an official syllabus and a grading scheme exist
+    concerns: {gap: GAP-C2}
+  - question_id: Q-C10
+    question: What are the section and the course version for the guides?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {fields: [offering.section, offering.course_version]}
+capability_gaps:
+  - gap_id: GAP-C1
+    workflow: course_draft
+    requirement: [F-coursework]
+    harness_rule: only weekly_notes pages are producible, and lab and workshop page families are unhomed (_course_draft.py PRODUCIBLE_FAMILIES and UNHOMED_FAMILY_TOKENS)
+    disposition: proceed_without
+    decision: M-labs
+  - gap_id: GAP-C2
+    workflow: assessment_program
+    requirement: [F-coursework]
+    harness_rule: presentations have no document family among the five paper DOCUMENT_FAMILIES (_assessment_draft_content.py lines 82-83)
+    disposition: open
+grants_no_authority:
+  approval: false
+  write_authorization: false
+  private_content_access: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  declassification: false

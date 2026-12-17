@@ -1,0 +1,697 @@
+# v3 migration record — the RECONSTRUCTED v2 COURSE-QUALITY MODEL.
+#
+# WHY THIS EXISTS. migration/v2-v3-enforcement-comparison.2026-07-29.yml answered "does v3 still ENFORCE
+# what a v2 CHECK enforced?". That is still a question about checkers. It does not answer the prior
+# question: WHAT PRODUCT PROPERTIES made the live v2 courses good, and which of them are invariant quality,
+# which are the house style, which are a family choice, and which were only an implementation detail of how
+# v2 happened to be built. A checker inventory cannot answer that, because several of the strongest
+# properties were never enforced by any v2 checker at all — they were carried by the page standards, the
+# generator's habits, and the author's own practice, and they show up only in the ARTIFACTS.
+#
+# METHOD. Two independent evidence streams, read-only:
+#   (1) v2 MECHANISMS — the page-standard templates, the week contract, and the four checkers that touched
+#       page substance, visual argument, week planning, and executable claims.
+#   (2) REAL PRODUCED COURSE WEEKS — the actual public lesson notes under
+#       <withheld>/courses/*/notes/week-*.qmd, measured directly. These are the artifacts
+#       the model is supposed to explain, and where a declared threshold and observed practice disagree,
+#       the ARTIFACTS win: the artifacts are what students got.
+#
+# The single most important finding is that (1) and (2) DISAGREE about numbers, and (2) is the evidence.
+# v2's declared density floor was `chunk_test_minimum_words: 900`, warn-only. Every mature produced week
+# ran 2.2x-6.4x that. A tranche that "ported the v2 threshold" would have imported a floor no real page has
+# been near since the courses were built, and would have called a 950-word page compliant. The floor was
+# not the property. The property was substantial, self-sufficient instructional extent, and 900 was a
+# placeholder nobody ever revisited.
+#
+# WHAT THIS RECORD IS NOT. It changes no gate and grants no authority. Classification `invariant` here
+# means "this property should hold for every applicable public weekly page and its absence is a real
+# defect" — it does NOT mean "a checker may now decide it". Every pedagogical judgment named below stays
+# reviewer-owned under OPERATING_RULES.md sections 8-9; what the harness gains is the ability to OBSERVE
+# and REPORT, which it previously could not do at all.
+id: migration_record:v2_course_quality_model_2026_07_29
+kind: migration_analysis
+version: 0.1.0
+generated: 2026-07-29
+v2_baseline: curriculum-agent-v2 @ v2-frozen-baseline (8036db0), read-only
+artifact_baseline: >
+  <withheld>/courses — read-only. No file under courses/ was opened for write, renamed,
+  rendered, or moved by this tranche.
+
+# ---------------------------------------------------------------------------------------------------
+# 0. The evidence base
+# ---------------------------------------------------------------------------------------------------
+v2_mechanism_sources:
+  - path: curriculum-agent-v2/templates/authoring/page_standards/page_standard.yml
+    carries: >
+      The family-AGNOSTIC public-page standard: required_sections (the only expectation permitted to
+      hard-gate), expected_depth.chunk_test_minimum_words (advisory), source_basis_required,
+      visual_expectation, worked_example_expectation, activity_or_lab_expectation,
+      assessment_outline_link_rule, accessibility_requirements, boundary_forbidden_content, and the
+      explicit gating / advisory / release_blockers split.
+  - path: curriculum-agent-v2/templates/authoring/page_standards/week_contract.yml
+    carries: >
+      The concrete weekly anatomy instantiating that standard: week_question, learning_goals,
+      concept_development, worked_example, common_mistake, low_stakes_checks, public_private_boundary,
+      next_week_bridge. This is the closest thing v2 had to a written statement of the weekly page shape.
+  - path: curriculum-agent-v2/templates/authoring/page_standards/stats_visual_intensive_page_standard.yml
+    carries: >
+      The Patch-51 stats-family escalation: honest visual_artifact_categories (strong / conditional /
+      never_count), visual_intensity_targets_by_page_profile with per-profile floors, the
+      worked_example_visual_rule, and the course_family_binding stems. It also records the DIAGNOSIS that
+      produced it (Statistical Inference wk8, 2026-07-01, satisfied every check with one markdown table
+      and one eval:false scaffold, while Intro Stats wk4 coupled load-bearing displays to a worked example
+      with adjacent interpretation prose).
+  - path: curriculum-agent-v2/scripts/check_page_visual_evidence.py
+    carries: >
+      The only v2 mechanism that read the AUTHORED PAGE: planned-artifact presence by id / caption
+      fragment / placement signal, INTERPRETATION_CUES proximity, unplanned labeled visuals, and
+      source_without_output (eval:false or unlabeled plotting chunks). Warn-only, never gated.
+  - path: curriculum-agent-v2/scripts/check_visual_argument_plan.py
+    carries: >
+      The visual-ARGUMENT record guard: category honesty, code-scaffold pairing, required-role
+      satisfaction by COUNTED artifacts only, per-worked-example coverage-or-rationale, and the
+      page-marker reconciliation. Structural errors gate the plan artifact; density targets warn.
+  - path: curriculum-agent-v2/scripts/check_week_plan_structure.py
+    carries: >
+      The plan-before-draft obligation, including `learning_outcomes` as a REQUIRED planning section with
+      content (not merely a present key).
+  - path: curriculum-agent-v2/scripts/check_executable_claims_evidence.py
+    carries: >
+      detect_claims_qmd (the C1-C4 claim grammar over page text, executing nothing), page_digest /
+      stale_digest, claim_not_on_page, AMBIGUOUS_ANCHOR_LINES, and the human-reserved sign-off vocabulary.
+
+# Measured directly from the produced artifacts BY THE RESTORED OBSERVER
+# (scripts/_artifact_observation.py observe_corpus, read-only, asset-existence probing on).
+#
+# A NOTE ON HOW THESE NUMBERS WERE OBTAINED, because it is itself evidence. The first pass at this table
+# was produced with a grep for `assets/figures/`, and it was WRONG for three of the eight courses: it
+# reported zero figures for integral-transforms (which carries 4-5 per unit as `::: {#fig-...}` divs
+# wrapping images under `../figures/week-NN/`) and for resampling-nonparametric (4-5 per week), and it
+# missed that math-software shows plotting code with no rendered output nine times. A path-shaped grep
+# encodes one course's asset convention and silently under-reports every course that chose another. The
+# observer reads the CONSTRUCTS, so it does not care where a course keeps its files. The corrected figures
+# are below; the wrong ones are named here rather than quietly replaced.
+#
+# Legend. `h2_counts` is the set of level-2 section counts across the 15 weeks. `l2_agreement` is the
+# fraction of weeks sharing the modal count. `prose_words` excludes code fences, table rows, and div
+# markers. `visuals` counts DE-DUPLICATED visual constructs (an image inside a figure div is one visual).
+# `swo` counts chunks that draw something with neither execution nor an adjacent rendered visual.
+# `no_interp` counts visuals with no explanatory carrier within 8 lines. `rendered_absent` counts local
+# asset references that resolve to no file.
+observed_course_corpus:
+  - course: statistical-inference-build-2026-07-01
+    h2_counts: [12]
+    l2_agreement: 1.00
+    prose_words: [2579, 4038]
+    visuals: [3, 8]
+    swo: 1
+    swo_detail: "the single row is `paired_with_rendered_visual`, not a finding"
+    no_interp: 0
+    rendered_absent: 0
+    rendered_not_evaluated: 0
+    note: >
+      The course whose week 08 v2 diagnosed as thin, and now the strongest build in the portfolio on every
+      observable measure: the only one with perfect anatomy agreement AND high visual density AND zero
+      visuals lacking interpretation AND zero unresolved asset references. Week 08 carries 8 figures (all 8
+      resolving to real files), 2 worked examples, a numeric companion table, three interpretation
+      callouts, and an `eval: false` simulation chunk that explicitly names the separately-produced figure
+      it pairs with. It is the reference artifact for this tranche's benchmark.
+  - course: applied-statistical-methods-build-2026-07-07
+    h2_counts: [10, 13]
+    l2_agreement: 0.93
+    prose_words: [4254, 5259]
+    visuals: [3, 5]
+    swo: 5
+    no_interp: 0
+    rendered_absent: 0
+    note: >
+      The longest pages in the portfolio. Carries an additional verification beat, hence 13 rather than 12;
+      the single 10-beat week is the project workshop. Its five source-without-output rows are a real
+      observation the harness could not previously make.
+  - course: statistical-design-build-2026-07-06
+    h2_counts: [9, 12]
+    l2_agreement: 0.93
+    prose_words: [3057, 4542]
+    visuals: [3, 5]
+    swo: 1
+    no_interp: 2
+    rendered_absent: 0
+    note: "The 9-beat week is the design-memo workshop. Two visuals carry no adjacent interpretation carrier."
+  - course: intro-probability-build-2026-06-26
+    h2_counts: [9, 11, 12]
+    l2_agreement: 0.67
+    prose_words: [3008, 4471]
+    visuals: [4, 7]
+    swo: 0
+    no_interp: 0
+    rendered_absent: 0
+    note: "Highest visual density in the portfolio; looser anatomy agreement than the design/inference builds."
+  - course: integral-transforms-build-2026-07-10
+    h2_counts: [10, 11]
+    l2_agreement: 0.93
+    prose_words: [1932, 2821]
+    visuals: [4, 5]
+    swo: 0
+    no_interp: 0
+    rendered_absent: 0
+    rendered_not_evaluated: 0
+    note: >
+      A NON-STATS family with its own deliberate ten-beat anatomy and anchored headings
+      ({#learning_goals} etc.), already homed in v3 as
+      template_profile:course_family_page_anatomy_reading_guide_unit_note. It is VISUALLY STRONG
+      (4-5 resolving figures per unit) — the earlier "zero figures" reading was a grep artifact. Its single
+      divergent week is week 01, whose only missing beat is the convention warning, which is exactly the
+      `orientation_unit` permitted exception that profile already documents. The observer rediscovered that
+      exception independently, from the artifacts, without being told it existed.
+  - course: intro-stats-build-2026-06-22
+    h2_counts: [12]
+    l2_agreement: 1.00
+    prose_words: [1970, 3124]
+    visuals: [0, 1]
+    swo: 0
+    no_interp: 0
+    note: >
+      An EARLIER generation, and the one course where the low visual count is REAL. Perfect anatomy
+      consistency; its visual moves are in-page ASCII diagrams with legends plus markdown comparison
+      tables, which the observer records as unidentified `fenced_block_candidate` constructs and refuses to
+      count as rendered output. Evidence that anatomy consistency and visual posture are INDEPENDENT
+      properties: a course can be exemplary on one and dated on the other.
+  - course: math-software-build-2026-06-22
+    h2_counts: [10, 12]
+    l2_agreement: 0.67
+    prose_words: [1554, 2203]
+    visuals: [0, 1]
+    swo: 9
+    no_interp: 0
+    note: >
+      A software/workflow course whose instructional work is code and portfolio tasks. NINE
+      source-without-output rows — the most in the portfolio, and unsurprising in a course that teaches
+      ggplot2 by having students run the code. Whether that is correct pedagogy here is a reviewer's call;
+      the point is that v2's doctrine said such a chunk must be RECORDED and this build recorded none,
+      because the only mechanism that could have seen it was a warn-only reconciler nobody ran over it.
+  - course: resampling-nonparametric-robust-methods-build-2026-07-09
+    h2_counts: [8, 9, 10, 11, 12]
+    l2_agreement: 0.33
+    prose_words: [1837, 2466]
+    visuals: [4, 5]
+    swo: 0
+    no_interp: 0
+    note: >
+      The corpus's own example of superficially complete but STRUCTURALLY thin material, and the correction
+      that matters most to this record. It is NOT visually thin — it carries 4-5 resolving figures per week,
+      which the first grep-based pass got wrong. Its weakness is anatomy: five different beat counts across
+      fifteen weeks and the worst agreement in the portfolio (0.33), in a stats-family course built late.
+      Nothing in v2 stopped it, because v2's anatomy expectation lived in a per-course page-standard record
+      that this build simply never asserted, and its visual standard lived in a per-week PLAN record that
+      was never written either. That is the precise gap an evidence-backed DEFAULT closes: the shape stops
+      depending on whether someone remembered to declare it.
+
+# ---------------------------------------------------------------------------------------------------
+# 1. The reconstructed quality-property matrix
+# ---------------------------------------------------------------------------------------------------
+# classification vocabulary
+classification_meaning:
+  invariant: >
+    A quality requirement for every applicable public weekly page. Its absence is a defect regardless of
+    course, family, or instructor preference. It may be OBSERVED and REPORTED; the pedagogical verdict on
+    a borderline case is still reviewer-owned.
+  established_default: >
+    The house style of the strong live courses. It is what a page gets unless a profile says otherwise, and
+    a departure must be an EXPLICIT profile choice or a governed applicability decision — not silence.
+  profile_selectable: >
+    A genuine construction choice with more than one defensible answer. It belongs in a control profile
+    setting where a reader can see which answer this course picked.
+  course_family_specific: >
+    Bound to a discipline family (the stats stems, a derivation family, a software family). It should not be
+    imposed on a family it was not designed for.
+  artifact_specific: >
+    Bound to an artifact class (a normal week vs a workshop/synthesis week vs a lab), not to a course.
+  obsolete_implementation_detail: >
+    A v2 mechanism that should NOT be preserved: it encoded how v2 happened to be built, not a product
+    property.
+
+properties:
+
+  # ---- anatomy -------------------------------------------------------------------------------------
+  - id: weekly_anatomy_role_spine
+    property: >
+      A weekly page carries a complete teaching spine: it opens by naming the week's question, states what
+      the student will be able to do, develops the concepts, works at least one example through, names the
+      characteristic error, offers ungraded practice, discloses its sources, states the public/graded
+      boundary, and points forward.
+    classification: invariant
+    evidence: >
+      Present in 15/15 weeks of every one of the eight courses measured, across three different label
+      dialects and two different beat counts. It is the one property no produced course omits. v2 named it
+      twice, in page_standard.required_sections and week_contract.required_sections, and made it the ONLY
+      expectation permitted to hard-gate.
+    v3_disposition: >
+      Restored as an OBSERVED property. The spine is expressed as instructional FUNCTIONS
+      (fn_* vocabulary) so it is label-independent; a course-family anatomy profile maps its own labels
+      onto those functions.
+
+  - id: anatomy_label_vocabulary
+    property: The display labels the spine's beats carry.
+    classification: course_family_specific
+    evidence: >
+      Three distinct dialects for the same spine. Mature stats: "The week question" / "Learning goals" /
+      "Concept development" / "Worked examples" / "Low-stakes self-checks (ungraded)". Intro Stats:
+      "This week's question" / "What you'll be able to do" / "Key ideas" / "Read it in context" / "Check
+      yourself". Integral Transforms: "Learning goals" / "The idea" / "Worked example - <topic>" / "Check
+      your understanding (ungraded)". All three are good pages. A single mandated label set would
+      manufacture roughly 45 false findings on the Integral Transforms family alone, which v3 already
+      recorded as the reason that family profile exists.
+    v3_disposition: >
+      Stays in the course-family anatomy profile's preferred_label / accepted_labels / accepted_anchors,
+      which v3 already models. No label literal enters any checker.
+
+  - id: anatomy_beat_count
+    property: The number of level-2 beats a weekly page carries.
+    classification: profile_selectable
+    evidence: >
+      12 (statistical-inference, intro-probability, statistical-design, intro-stats), 13
+      (applied-statistical-methods, which adds an evidence-and-verification beat), 10 (integral-transforms,
+      math-software). Each is internally consistent; none is wrong.
+    v3_disposition: A profile setting, not a constant.
+
+  - id: anatomy_consistency_across_weeks
+    property: >
+      Every week of one course has the SAME shape. This is what makes a course navigable: a student learns
+      the page once and then knows where to look for the rest of the term.
+    classification: invariant
+    evidence: >
+      Held exactly in intro-stats (12/12/... x15), statistical-inference (12 x15), and integral-transforms
+      (10 x14 + one documented orientation variant). Held with one documented exception in
+      statistical-design and applied-statistical-methods (the week-14 workshop). VIOLATED in
+      resampling-nonparametric (8-12, drifting) — the same build that has no figures. The correlation
+      between anatomy drift and thinness in this corpus is the evidence that consistency is a quality
+      property and not a cosmetic one.
+    v3_disposition: >
+      Observable only over a CORPUS, not over one page. Recorded as a corpus-scoped property; a single-page
+      observation reports it `not_applicable` with that reason rather than implying a pass.
+
+  - id: lab_workshop_page_is_a_separate_family
+    property: >
+      A lab / report-workshop page is a DIFFERENT public artifact family, not a weekly note with beats
+      removed.
+    classification: artifact_specific
+    evidence: >
+      CORRECTED BY OBSERVATION. The first reading of the beat counts (statistical-design week-14 at 9 vs 12,
+      applied-statistical-methods week-14 at 10 vs 13) suggested a "workshop week relaxes the spine" rule,
+      and a relaxing profile variant selected by the path pattern `notes/*workshop*.qmd` was drafted for it.
+      Reading the three produced workshop weeks refuted that on two independent grounds:
+        (1) statistical-inference week-14, named `inference-project-workshop`, carries the FULL 12-beat
+            weekly-note spine with two worked examples and five self-check items. A `*workshop*` selector
+            would have applied the RELAXING variant to a page that needs no relaxation — the exact escape
+            hatch the variant-selection rules exist to prevent.
+        (2) The other two are not relaxed weekly notes at all. Their spine is Concept note / Setup and
+            practice sequence / Reproducible-file convention / Debugging / AI Use Note / Portfolio
+            connection, sharing only the frame beats (source pointer, public-vs-graded, see also). They
+            agree with EACH OTHER almost exactly and differ from the weekly note structurally rather than
+            by degree, which is what separates a family from a variant.
+    v3_disposition: >
+      NO variant and NO exception was created. The weekly-note profile declares a single default variant and
+      an empty `permitted_exceptions`, and records the unhomed lab family as an open decision
+      (`lab_workshop_page_family_is_unhomed`, recommended option: give it its own family profile — recorded,
+      not built). Applying the weekly-note profile to a lab page reports it as divergent with its unmatched
+      headings listed, so the mismatch surfaces as a profile-SELECTION question rather than as a defective
+      weekly note. Selection is a human decision and a profile may not answer it by loosening itself.
+
+  # ---- instructional extent ------------------------------------------------------------------------
+  - id: instructional_extent
+    property: >
+      A weekly page carries enough substantive instruction to be studied from on its own — it is course
+      MATERIAL, not a syllabus entry or a link list.
+    classification: invariant
+    evidence: >
+      Observer-derived PROSE words (code fences, table rows, and div markers excluded) run 1554-5259 across
+      the whole eight-course corpus, and 2579-5259 across the four mature figure-bearing builds. The lowest
+      floor anywhere in the portfolio is 1554, in the software-workflow course whose instructional work is
+      deliberately in code rather than prose. The property is not in dispute anywhere in the corpus.
+    v3_disposition: >
+      Restored as an OBSERVED, REPORTED measure with a profile-selected expectation. Its posture stays
+      ADVISORY by v2 doctrine and by v3's own recorded reasoning (see the `minimum_instructional_extent_not_carried`
+      row of the enforcement comparison): a word count may inform a reviewer and may never accept or reject
+      a page's pedagogy.
+
+  - id: instructional_extent_threshold_value
+    property: The specific numeric extent floor.
+    classification: profile_selectable
+    evidence: >
+      v2 DECLARED 900 words (`chunk_test_minimum_words`, identical in the generic standard and the stats
+      escalation) and PRODUCED 1554-5259 prose words. The declared number sits 1.7x-5.8x below observed
+      practice in every course, so adopting it would have certified a page several times thinner than
+      anything the courses contain. The observed per-course ranges differ materially and legitimately:
+      1554-2203 (math-software), 1837-2466 (resampling-nonparametric), 1932-2821 (integral-transforms),
+      1970-3124 (intro-stats), 2579-4038 (statistical-inference), 3008-4471 (intro-probability),
+      3057-4542 (statistical-design), 4254-5259 (applied-statistical-methods).
+    v3_disposition: >
+      A per-profile setting seeded from OBSERVED practice, never from the v2 literal. The v2 value 900 is
+      classified `obsolete_implementation_detail` in its own right below.
+
+  - id: v2_declared_900_word_floor
+    property: "The literal `chunk_test_minimum_words: 900`."
+    classification: obsolete_implementation_detail
+    evidence: >
+      Warn-only, never gated, never revisited after it was written, and contradicted by every produced
+      page. It is a placeholder, not a standard.
+    v3_disposition: NOT carried. Recorded here so its absence is a decision rather than an omission.
+
+  # ---- worked examples and practice ----------------------------------------------------------------
+  - id: worked_example_present
+    property: >
+      A weekly page works at least one example all the way through, in context, at a level a novice can
+      study from.
+    classification: invariant
+    evidence: >
+      Present in every week of every course measured. v2 stated it in page_standard
+      (`worked_example_expectation: lead with >=1 for novices`) and made the worked-example beat part of
+      the gating anatomy. v3 already preserves the PLAN-side assertion
+      (check:public_page_structure worked_or_example_case).
+    v3_disposition: Restored as an OBSERVED property on the page, not only a plan field.
+
+  - id: worked_example_cadence
+    property: How many worked examples a week carries, and whether a transfer example is expected.
+    classification: profile_selectable
+    evidence: >
+      The mature stats build carries TWO per week — a primary example in a recurring real context and a
+      second explicitly labelled transfer example (statistical-inference wk08: "the MAC Study" then "is
+      this coin fair? (transfer example; synthetic)"). Integral Transforms carries exactly ONE per unit,
+      with the topic in the heading suffix. The v2 stats standard names "family target 2".
+    v3_disposition: A profile setting. Default 2 for the stats-family profile, 1 for the derivation profile.
+
+  - id: guided_then_independent_practice
+    property: >
+      A page offers BOTH guided practice (worked with the student, inside the exposition) and independent
+      ungraded practice (enumerated items the student attempts alone), and the independent set is
+      explicitly marked ungraded so the public/LMS boundary stays legible.
+    classification: invariant
+    evidence: >
+      Every course carries the independent beat, and every one of them marks it ungraded in the heading or
+      the first line: "Low-stakes self-checks (ungraded)", "Check your understanding (ungraded)", "Check
+      yourself / Ungraded - for your own practice, no submission." Guided practice appears as the worked
+      example's step-by-step reading plus, in the mature build, in-line prediction prompts.
+    v3_disposition: >
+      Both observed. The ungraded MARKING is treated as part of the boundary property, which is already an
+      invariant control.
+
+  - id: independent_practice_item_count
+    property: How many independent practice items a week offers.
+    classification: profile_selectable
+    evidence: "intro-stats wk04 carries 5 enumerated items; the mature builds carry 4-6."
+    v3_disposition: A profile setting, observed and reported.
+
+  # ---- learning outcomes ---------------------------------------------------------------------------
+  - id: learning_outcomes_stated_as_capabilities
+    property: >
+      The page states what the student will be able to DO, as an enumerated list of capabilities, before
+      the exposition starts.
+    classification: invariant
+    evidence: >
+      Present in every week of every course. intro-stats wk04 is the clean specimen: "By the end of this
+      week you should be able to:" followed by five bulleted capability statements each opening with a
+      verb (Identify / Read / State / Explain). v2 required `learning_outcomes` as a planning section WITH
+      CONTENT; v3 weakened that to key-presence, which the enforcement comparison already recorded as
+      WEAKENED.
+    v3_disposition: >
+      Restored as an OBSERVED property: the outcome items must be observable ON THE PAGE, and the count is
+      reported. Whether a given outcome is well-written stays reviewer-owned — the observation counts
+      enumerated items in the bound outcomes section and does not grade their wording.
+
+  - id: declared_outcomes_appear_on_page
+    property: >
+      The outcomes the week PLAN declared are the outcomes the PAGE states. A plan may not promise
+      capabilities the page never mentions.
+    classification: invariant
+    evidence: >
+      Implicit in v2's plan-before-draft doctrine but never checked: v2 required outcomes in the plan and
+      separately expected them on the page, and nothing reconciled the two.
+    v3_disposition: >
+      NEW capability, restored as a declared-vs-observed reconciliation. This is one of the properties v3
+      can enforce that v2 could not.
+
+  # ---- visual posture ------------------------------------------------------------------------------
+  - id: visual_argument_not_visual_presence
+    property: >
+      A page carries a visual ARGUMENT — several load-bearing displays that do reasoning work — not one
+      token visual-ish artifact that satisfies a counter.
+    classification: invariant
+    evidence: >
+      This is the entire Patch-51 diagnosis, stated in the v2 standard's own header, and the produced
+      corpus bears it out: the mature build runs 3-8 rendered figures per week with the figures carrying
+      distinct roles (pipeline, null distribution, shaded tail, CI/test duality, alpha boundary, simulated
+      null, discrete null, the p-value-is-not-P(H0) contrast).
+    v3_disposition: >
+      The RECORD-side guard is already migrated (check:visual_argument_plan, restored in the previous
+      tranche to error on an undeclared course_family). The PAGE-side observation is restored here.
+
+  - id: visual_frequency
+    property: How many counted visuals a weekly page carries.
+    classification: profile_selectable
+    evidence: >
+      v2 declared per-page-profile targets and floors: standard_note 4-8 (floor 4), derivation_heavy 3-6
+      (floor 3), lab 4-8 (floor 4), synthesis_review 3-6 (floor 3), notation_focused 2-4 (floor 2).
+      OBSERVED, de-duplicated: statistical-inference 3-8, intro-probability 4-7, statistical-design 3-5,
+      applied-statistical-methods 3-5, integral-transforms 4-5, resampling-nonparametric 4-5, intro-stats
+      0-1, math-software 0-1. Six of the eight courses sit inside or above the v2 standard_note band, and
+      the two that do not are the earliest generation and the software course. The declared floors are the
+      one place v2's numerics survive contact with the artifacts, so unlike the word floor they ARE carried
+      forward — as authoring targets, never gates.
+    v3_disposition: >
+      Profile setting, seeded from the v2 targets where the corpus corroborates them and from the corpus
+      where it does not.
+
+  - id: visual_posture_by_family
+    property: Whether a rendered-figure expectation applies to this course at all.
+    classification: course_family_specific
+    evidence: >
+      v2 bound the visual-intensive standard by course_family stem (statistic / probability / inference /
+      data_science / biostat / regression / bayes / stochastic), and the binding is what kept the standard
+      from misfiring on the non-stats families. The corpus complicates the picture in a way worth recording:
+      integral-transforms, a NON-stats family the standard never reached, nonetheless carries 4-5 resolving
+      figures per unit — it met a standard that did not apply to it. Conversely intro-stats, squarely inside
+      the stats stems, carries 0-1. Family binding therefore predicts what may be DEMANDED, not what a
+      course actually does, and it must not be read as a prediction of quality.
+    v3_disposition: >
+      Preserved as the family binding it already is. v3's restored page observation reports what it sees;
+      the EXPECTATION comes from the selected profile, so a derivation family is never measured against a
+      stats floor — and a derivation family that exceeds it is credited for what it has.
+
+  - id: rendered_output_actually_exists
+    property: >
+      A figure the page shows is a real rendered artifact the student can see, not a reference to something
+      that was never produced.
+    classification: invariant
+    evidence: >
+      Across all eight courses and 120 weekly pages, the observer found ZERO local asset references that
+      resolve to no file — the produced courses honour this property completely. v2 could not check it at
+      all: check_page_visual_evidence was explicitly SOURCE-TEXT ONLY and said so in its own header ("does
+      NOT inspect rendered HTML/PDF"), so the fact that the corpus is clean here was, until now, unverified
+      rather than verified.
+    v3_disposition: >
+      NEW capability. v3 observes whether a locally-referenced visual asset EXISTS on disk. This is a
+      strictly stronger observation than v2 ever had, and its limit is stated honestly: existence is not
+      correctness, quality, or accessibility, and a non-local reference is reported `not_evaluated`.
+
+  - id: source_without_output
+    property: >
+      A student shown plotting code either sees the resulting figure or is told plainly that the chunk is
+      theirs to run — shown-but-not-run code is never presented as the rendered evidence.
+    classification: invariant
+    evidence: >
+      v2 detected eval:false and unlabeled plotting chunks. The mature build shows the property being
+      honoured deliberately rather than accidentally: statistical-inference wk08's simulation chunk is
+      `eval: false` AND the prose immediately states "This chunk is shown but not executed on this page
+      (`eval: false`) - running it yourself is the point... The figure below was produced by running exactly
+      this simulation separately (same seed, same n_sim)", and the paired figure follows. That is the
+      property in its finished form: a scaffold PAIRED with real output, which is exactly what v2's
+      `paired_output_artifact_id` / `code_scaffolds_count: paired_only` doctrine encoded.
+    v3_disposition: >
+      Restored as an OBSERVED property, including the pairing: a plotting chunk with no rendered figure
+      nearby is reported; a plotting chunk paired with an existing adjacent figure asset is not.
+
+  - id: interpretation_near_the_visual
+    property: >
+      A figure is taught, not pasted: prose beside it tells the student what to notice.
+    classification: invariant
+    evidence: >
+      v2 scanned for INTERPRETATION_CUES proximity and warned "may be pasted, not taught". The mature build
+      institutionalises it: every figure cluster on statistical-inference wk08 is followed by a
+      `::: {.callout-note appearance="minimal"}` block headed "What the figures show (non-visual
+      equivalent)", which serves as interpretation AND as the accessibility equivalent. The Integral
+      Transforms family does the same with a `.notice` callout after each of its 61 figures.
+    classification_note: >
+      The PROPERTY is invariant. The MECHANISM by which v2 tested it — a fixed keyword list scored against
+      page prose — is not, and v3 already recorded (interpretation_cues_lost) that porting the keyword list
+      would convert a prose-quality judgment into machine authority.
+    v3_disposition: >
+      Restored as a STRUCTURAL adjacency observation: is there an interpretation CARRIER (a callout div, or
+      prose within a profile-declared line distance) adjacent to each observed visual, and how long is it.
+      The observation reports the carrier and its size; whether the interpretation is GOOD stays
+      reviewer-owned. No keyword list is ported.
+  - id: interpretation_cue_keyword_list
+    property: v2's INTERPRETATION_CUES literal word list.
+    classification: obsolete_implementation_detail
+    evidence: >
+      Ten English phrases ("what to notice", "tells us", "the takeaway", ...) scored by substring presence.
+      It cannot distinguish real interpretation from a page that happens to contain the word "notice", and
+      it fails any page that teaches the same move in different words.
+    v3_disposition: NOT ported. Superseded by structural adjacency, per the row above.
+
+  # ---- executable claims ---------------------------------------------------------------------------
+  - id: numeric_claims_are_evidenced
+    property: >
+      A student never reads a concrete promised number on a page that nobody has checked.
+    classification: invariant
+    evidence: >
+      v2's obligation was ALWAYS-ON: detect_claims_qmd scanned every page with an R block and the harness
+      then demanded an evidence record. v3 made the claim list author-supplied, which the enforcement
+      comparison classified TAUTOLOGICAL.
+    finding_on_the_produced_corpus: >
+      THIS IS THE ONE PROPERTY THE PRODUCED CORPUS DOES NOT SATISFY, and the restored observer found it on the
+      strongest build in the portfolio. statistical-inference week 08 states four concrete numbers the reader
+      is meant to rely on ($n = 36$, $\bar{x} = 49.8$, $z = 1.92$, and a two-sided $p \approx 0.0548$), and
+      the course carries NO execution-evidence records anywhere — it has no `_state/execution_evidence/`
+      directory at all. The obligation v2 declared always-on was therefore never discharged for this course,
+      and nothing could report that until the claim lines were derived from the page instead of declared about
+      it. Recorded here as a finding about the corpus, not as a defect in the check: the check is behaving
+      exactly as v2's doctrine specified. It is carried as an assertion in
+      scripts/validate_v3_page_observation.py case E1, so if the course later gains execution evidence the
+      stale expectation fails loudly rather than passing by accident.
+      Whether these particular lines are promised OUTPUTS or merely the synthetic INPUTS of a worked example
+      is a reviewer's call, and v2 had the mechanism for recording that answer — a `non_claims` entry with a
+      substantive reason. That mechanism is part of the deferred claim-integrity work below, not something
+      this tranche decides.
+    v3_disposition: >
+      Claim DETECTION restored observationally (the C1-C4 grammar ported as pure text analysis that
+      executes nothing). The evidence STATUS is reported on the canonical ladder — observed / absent /
+      stale / not_evaluated — and never silently passes.
+
+  - id: evidence_tracks_the_page_it_evidences
+    property: Editing a page invalidates a stale execution record.
+    classification: invariant
+    evidence: "v2 page_digest / stale_digest over the live page text; v3 had a self-declared `stale` flag."
+    v3_disposition: >
+      Restored: the observation carries a newline-normalised source digest computed from the artifact, so a
+      record's declared digest can be compared against the page rather than trusted.
+
+  - id: claim_evidence_integrity_guards
+    property: >
+      Evidence cannot be self-referential or blanket-anchored: a record may not evidence a number the page
+      does not promise, and one generic anchor may not discharge a whole page of numbers.
+    classification: invariant
+    evidence: "v2 claim_not_on_page and AMBIGUOUS_ANCHOR_LINES = 3."
+    v3_disposition: >
+      Sequenced AFTER detection, exactly as the enforcement comparison recorded. Detection is restored in
+      this tranche; the two integrity guards are recorded as the next narrow step and are NOT implemented
+      here. See `deferred_to_a_later_tranche` below.
+
+  # ---- provenance and boundary ---------------------------------------------------------------------
+  - id: source_disclosure_on_the_page
+    property: >
+      The page says what it is grounded in, states that it is the course's own synthesis rather than a
+      copy, and names the licence position.
+    classification: invariant
+    evidence: >
+      Every course carries the beat ("Reading and source pointer" / "Reading guide"). intro-stats wk04 is
+      explicit: "These notes are the course's own synthesis, grounded in but not copied from the sources...
+      both are free and licensed CC BY-SA 3.0."
+    v3_disposition: >
+      Already an invariant control (control:source_authority_classification) and already plan-checked. The
+      page-side OBSERVATION of the beat is restored with the rest of the spine. The licence/rights VERDICT
+      stays human-reserved.
+
+  - id: public_graded_boundary_beat
+    property: >
+      Every public page states on its own face that it is ungraded study material and that the LMS is
+      authoritative for graded specifics.
+    classification: invariant
+    evidence: >
+      Present in every week of every course, in near-identical wording ("Public vs. graded" / "Assessment
+      (descriptive only)"), and already carried in v3 by control:boundary_public_private_lms.
+    v3_disposition: Unchanged. Observed as part of the spine; the control remains the authority.
+
+  - id: synthetic_data_labelled
+    property: >
+      Illustrative teaching numbers are labelled as such, so a student never mistakes a made-up figure for
+      a real result.
+    classification: established_default
+    evidence: >
+      Pervasive in the mature build: "(synthetic)" in figure captions, "Synthetic data; numbers are
+      illustrative" in interpretation callouts, and a whole `Evidence and verification status` beat in
+      intro-stats and applied-statistical-methods stating "the worked-example numbers... are illustrative,
+      synthetic teaching values... must not be cited as factual results."
+    v3_disposition: >
+      Recorded as the established default. It is observable only as the presence of a verification/evidence
+      beat or a declared marker; judging whether every number is correctly labelled is reviewer work. Not
+      converted into a gate.
+
+  - id: forward_and_lateral_navigation
+    property: >
+      A week closes by naming the next week's move, and links laterally to the prior week and to shared
+      resources — this is what makes a 15-week site readable as a course rather than 15 pages.
+    classification: established_default
+    evidence: >
+      "Looking ahead" in 15/15 of every course. "See also" with previous week / next week / glossary /
+      reading-output resource in the mature builds; the Integral Transforms family instead links a shared
+      convention-and-verification reference from 15/15 pages.
+    v3_disposition: >
+      Observed as part of the spine (forward link invariant, lateral link set profile-selectable).
+
+  # ---- things not to preserve ----------------------------------------------------------------------
+  - id: v2_page_role_and_family_enums
+    property: >
+      v2's page_role / course_role / review_state / family enumerations
+      (normal_week | math_derivation_week | software_lab_week | compressed_week | overview_review_week |
+      diagnostic_draft, etc.).
+    classification: obsolete_implementation_detail
+    evidence: >
+      Four overlapping classification axes, several values unused by any produced course, and the real
+      distinctions they were reaching for (normal week vs workshop week; stats family vs derivation family)
+      are carried better by v3's existing profile VARIANT and course-family mechanisms.
+    v3_disposition: NOT ported as enums. The two live distinctions become a variant and a family profile.
+
+  - id: v2_warn_only_exit_code_2
+    property: v2's three-way exit convention (0 clean / 1 error / 2 warnings-only, plus --strict escalation).
+    classification: obsolete_implementation_detail
+    evidence: >
+      v3 already carries a richer and better-governed vocabulary — the canonical gate_status ladder plus
+      the declared-vs-discharged accounting — which distinguishes six dispositions rather than three exit
+      codes.
+    v3_disposition: NOT ported. Findings map onto the existing ladder.
+
+# ---------------------------------------------------------------------------------------------------
+# 2. What this tranche deliberately did not do
+# ---------------------------------------------------------------------------------------------------
+deferred_to_a_later_tranche:
+  - id: claim_evidence_integrity_guards
+    reason: >
+      claim_not_on_page and the blanket-anchor refusal become meaningful only once claim lines are DERIVED,
+      which this tranche does. They are the natural next narrow step and were left out to keep this tranche
+      auditable against the v2 behaviour it replaces.
+  - id: corpus_scoped_week_consistency_gate
+    reason: >
+      Cross-week consistency is observable and is reported, but turning it into a course-level obligation
+      requires deciding how much a workshop week may differ — a profile/pedagogy decision for a human.
+  - id: assessment_production_page_design
+    implication_recorded_only: >
+      The mature build's assessment beat is DESCRIPTIVE on the public page and points at the LMS. Any future
+      Assessment Production template must not inherit the weekly-note anatomy: its spine is different and
+      its surface is private. No AP template was created or finalised here.
+  - id: instructor_guide_profile
+    implication_recorded_only: >
+      The weekly packet the Instructor Guide vertical produces is a PRIVATE artifact whose spine is the
+      meeting, not the teaching week. The observed weekly anatomy is evidence about PUBLIC pages and must
+      not be pushed onto the guide profile. No Instructor Guide template was created or finalised here.
+  - id: rendered_html_inspection
+    reason: >
+      v3 now observes whether a referenced local asset EXISTS. It still does not inspect rendered HTML/PDF,
+      does not execute code, and therefore cannot certify that a figure renders correctly or is accessible.
+      That remains a separate capability decision and a human-reserved verdict.
+
+limitations: >
+  This record is analysis. It changes no gate, grants no authority, and certifies nothing. Every
+  classification above is a reading of the evidence cited beside it and is revisable by a human who reads
+  the same artifacts. Where it says `invariant`, it means the property matters everywhere — not that a
+  checker may decide it. The pedagogical, mathematical, accessibility, source-rights, and release verdicts
+  named throughout stay human-reserved under OPERATING_RULES.md sections 8 and 9.

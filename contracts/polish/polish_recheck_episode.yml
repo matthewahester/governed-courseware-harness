@@ -1,0 +1,76 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape). v3-native.
+id: contract:polish_recheck_episode
+kind: artifact_contract
+version: 0.2.0
+title: Polish recheck episode (append-only ledger entry)
+owner: polish
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+version_note: >
+  `version` is the CANONICAL RECORD (shape) version of this contract, reconciled to 0.2.0 with the closure
+  protocol. It is a DIFFERENT thing from the `protocol_version` field an instance carries, which is the
+  RUNTIME closure-protocol version it was produced under (polish_closure.PROTOCOL_VERSION, currently 0.2.0).
+  They are aligned at 0.2.0 today and move together, but a record-shape change and a protocol change are
+  distinct events. Structural validation and runtime re-derivation accept only the current protocol_version;
+  a record at a historical version (e.g. 0.1.0) is preserved as history and does not re-derive a current
+  verified_closed until a real operation re-records it.
+summary: >
+  ONE dispatch of a repair's required checks, at one point in time, against one stated BASIS. Episodes
+  accumulate in an APPEND-ONLY ledger: a later episode supersedes an earlier one by sequence, and no
+  episode is ever edited or removed. Closure reads exactly one of them — the latest that still applies —
+  and reports the rest as superseded, with reasons.
+why_it_exists: >
+  A recheck is REPEATABLE by design, but the durable evidence was a single slot that each recheck
+  overwrote. That destroyed precisely the history closure has to reason about: a repair that FAILED once
+  and then held, and a repair that HELD once and then broke, both collapsed to "the last thing written",
+  and afterwards nothing on disk could tell them apart. An append-only ledger keeps both stories, and the
+  basis is what lets a reader see which one is current.
+the_basis: >
+  The basis records what the checks in this episode actually ran against: the handoff, the applied batch,
+  the pinned profile and its version, the live target, and the live postimage hash. It is the field that
+  makes an episode falsifiable. An episode whose basis no longer matches current reality is STALE — it is
+  retained as history and REFUSED as current evidence, because a check that passed against bytes that are
+  no longer on disk proves nothing about the bytes that are.
+required_fields:
+  - schema_type                 # polish_recheck_episode
+  - protocol_version
+  - episode_seq                 # non-negative integer; strictly increasing within a ledger
+  - prev_episode_digest         # the previous episode's digest; null only for the first
+  - source_finding_ref
+  - artifact_root_id
+  - required_checks             # what this dispatch was obliged to cover
+  - basis                       # handoff_digest · repair_batch_ref · profile_ref · profile_version ·
+                                # live_target · live_postimage_sha256
+  - receipts                    # one contract:polish_recheck_receipt per dispatched check; never empty
+  - episode_digest              # recomputed on load
+optional_fields:
+  - repair_operation_id
+  - date
+  - limitations
+append_only_rule: >
+  An episode may be APPENDED to a ledger and never otherwise altered. Appending fails closed when: any
+  existing episode no longer verifies structurally (the history was edited, and appending to it would
+  launder that edit); the new sequence does not advance past the last one (a ledger may not rewind); the
+  new episode does not chain to the last episode's digest (the history it was recorded against is not the
+  history on disk); or the first episode in a ledger claims a predecessor it cannot have.
+ordering_rules: >
+  WITHIN one episode the WORST receipt for a check governs — a passing duplicate may not mask a failing
+  run of the same check in the same dispatch. ACROSS episodes the LATEST APPLICABLE episode governs — a
+  stale pass may not mask a current failure, and a stale failure may not veto a current pass. Neither rule
+  ever deletes an episode; only the CURRENT reading moves.
+recorded_on_failure_too: >
+  An episode is recorded when the recheck FAILS as well as when it passes. The rollback that follows a
+  failed recheck reverts the artifact, not the fact that the attempt happened — deleting the evidence of a
+  failed verification is how a repeated failure becomes invisible.
+honest_limit: >
+  An episode is auditable and re-derived, NOT cryptographically unforgeable. The chain digest catches a
+  rewritten history and the basis catches a stale one. The substantive defence is unchanged: closure
+  re-checks every claim against the live artifact, the applied batch, and the pinned profile.
+checked_by: check:polish_repair_closure
+governed_by: policy:polish_recheck_and_closure
+limitations: >
+  Evidence of one recheck dispatch. It certifies no correctness, accessibility, source legality, or
+  release readiness, and an episode is never itself a closure.

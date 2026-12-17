@@ -1,0 +1,13 @@
+# SYNTHETIC drift set — the checklist marks release passed_by_human but there is NO human_decision_trace release
+# decision to back it. Expected: >=1 drift.
+schema_type: reconcile_set
+fixture_kind: drift
+expect_error_contains: "WITHOUT a human_decision_trace release decision"
+qa:
+  human_reserved_gate_status: [{gate: release, status: passed_by_human}]
+  release_recommendation: {is_release: false}
+checklist:
+  required_gates: [{gate: release, automated_status: not_applicable, human_reserved_status: passed_by_human}]
+  final_release_decision: {status: passed_by_human, set_by: human_reserved, human_decision_trace_ref: "human_decision_trace#missing"}
+human_decision_trace:
+  decisions: []

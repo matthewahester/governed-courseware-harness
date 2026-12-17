@@ -1,0 +1,61 @@
+id: contract:control_profile
+kind: artifact_contract
+version: 0.1.0
+title: Control profile (reusable selection template)
+owner: shared
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/docs/control-profiles.md
+  disposition: port_with_rewrite
+summary: >
+  A control profile is a reusable, named selection TEMPLATE for controls (plus optional swappable settings)
+  that the bounded resolver expands into a per-operation selected_control_set. It is a pre-resolution INPUT,
+  never the run authority and never a registry. It records selection and echoes each control's
+  decision_authority; it can never grant, raise, or lower authority. No authority is inferred from a profile.
+record_shape:
+  id: must start with control_profile
+  profile_kind: base or child
+  inherits: >
+    bare control_profile ids (no version pin); transitive; a child inherits its parents' selections and
+    doc-rules.
+  selected_controls: >
+    a list of entries, each pinning a control by ref (type slug at a version) with required, profile_role,
+    applies_to, reason_selected, trace_required, and OPTIONAL control_level_override /
+    decision_authority_override that may only TIGHTEN, never weaken.
+  requires_doc_rule: >
+    for a base profile, the document-level invariants cited by rule, doc_path, section, and gloss — cited,
+    NOT minted as fake control ids.
+  resolution_rules: >
+    the safety booleans (cannot_remove_invariants, cannot_lower_human_reserved, cannot_weaken_boundary,
+    profile_settings_do_not_override_controls, versions_must_be_pinned) — all true.
+  settings: >
+    an OPTIONAL mapping of swappable defaults, grouped. It may never name or override a canonical control.
+    Each group carries a `posture` (structural or advisory — there is deliberately no third value that could
+    promote a pedagogical judgment into an automated acceptance) and MAY carry `invariant_layer: true`.
+  settings_layers: >
+    TWO layers, distinguished because they answer different questions. PAGE-CONSTRUCTION groups describe how
+    an artifact is BUILT (anatomy, extent, examples, practice, outcomes, visual frequency, interpretation) and
+    are the swappable course-style choices. An INVARIANT EVIDENCE-POLICY LAYER (`invariant_layer: true`)
+    describes how EVIDENCE IS JUDGED — claim tolerance, minimum anchor length, blanket-anchor limits,
+    stale-digest behaviour, and what the observer does and does not inspect. A layered group may NOT be
+    re-declared by any descendant profile, in EITHER direction. The `structural` posture alone is
+    insufficient for these: the no-weakening guard recognises a lowered number, and several evidence-policy
+    thresholds are CEILINGS whose weakening reads to that guard as a tightening.
+  evidence_policy_vocabulary: >
+    An evidence-policy layer states what the observation layer proves, in terms that do not overstate it:
+    `source_declaration_observed`, `local_output_asset_probe`, `render_time_output_disposition`,
+    `final_rendering_inspected`, `code_execution_performed`, `interpretation_evidence_observed`, and
+    `interpretation_quality`. A setting name may not imply a stronger observation than the harness performs —
+    the last two of those are, respectively, structural adjacency only and human-reserved.
+authority_safety:
+  - a child may ADD or TIGHTEN selections
+  - a child may NOT remove any inherited selection, weaken a boundary, override a canonical control, or lower a human-reserved authority
+  - a child may NOT re-declare a settings group its ancestor marked `invariant_layer: true`, in either direction
+  - the base invariant profile must select every canonical invariant control and cite the four document-level invariants
+  - the resolver enforces floor-coverage and no-weakening against the canonical control records
+  - a composition supplying NO page-construction group cannot govern an ordinary weekly artifact; that is reported as a blocking human-reserved SELECTION decision and never resolved by installing a default
+checked_by: check:control_profile_structure
+expanded_by: check:run_resolution
+limitations: >
+  Evidence and packaging, not authority. A profile does not replace selected_control_set (the resolved
+  output) and does not replace the resolver; it introduces no status ladder.

@@ -1,0 +1,17 @@
+# SYNTHETIC BAD assessment-layout template profile — carries PRIVATE item content (an answer key, per-item
+# points). MUST be rejected: a template names cadence/shape only; item content/keys/points are AP/LMS-private.
+id: template_profile:bad_private_content
+kind: template_profile
+template_kind: assessment_layout
+version: 0.1.0
+title: "(bad fixture) assessment layout carrying private item content"
+surface: public
+lifecycle: active
+overrides_controls: false
+does_not_override: [boundary, release, correctness, source, security]
+assessment_components:
+  - kind: homework
+    cadence: biweekly
+    weight_bucket: large
+    points: 25                      # BAD: per-item points
+    answer_key: "item 1 = 42"       # BAD: an answer key inside a template profile

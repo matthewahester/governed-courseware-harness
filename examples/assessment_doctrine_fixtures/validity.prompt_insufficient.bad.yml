@@ -1,0 +1,25 @@
+assessment_validity:
+  mode: required
+bad_for:
+- ap_assessment_validity
+expect_error_contains: transformed_relation
+members:
+- card_ref: hw1
+  delivery:
+    delivery_mode: take_home
+    response_medium: typed_prose
+  item_sufficiency:
+  - domain: whole_line
+    item: 1
+    requested_outputs:
+    - transformed_relation
+    supplied_data_parameters:
+    - a
+rendered_semantic_review:
+  covers_produced:
+  - hw1
+  review_id: rr1
+  reviews:
+  - artifact_ref: hw1
+    evidence_note: Inspected rendered prompt+figure; consistent.
+schema_type: ap_validity

@@ -1,0 +1,23 @@
+id: check:semantic_coverage
+kind: check
+version: 0.1.0
+title: Semantic-coverage migration governance
+check_type: reference_resolution
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/migration/semantic_coverage.yml
+executable: scripts/check_semantic_coverage.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only migration-governance check. Rejects: (1) an active/pilot runbook with an unresolved
+  contract/check/trace reference; (2) an active operation governed only by a v2 record (a reference that
+  resolves to no v3 canonical record); (3) a coverage entry that is incomplete_blocking with an active
+  runtime dependency; (4) an unprovenanced migration-control file; and (5) any operational proof beyond the
+  authorized pilot while the bounded resolver (Tranche 2) is unbuilt. It also asserts the active
+  Assessment-Production runbooks retain their resolver-visible lifecycle and bounded private grants. Evidence,
+  not certification.
+limitations: reference resolution + migration governance only; certifies no correctness/quality/release

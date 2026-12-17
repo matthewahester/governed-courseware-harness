@@ -1,0 +1,123 @@
+schema_type: course_draft_plan
+plan_id: cdp-syn-biol-1400-fall-2027
+kernel_version: 0.2.0
+course:
+  title: Introductory Quantitative Biology
+  course_id: SYN-BIOL-1400
+  credits: 3
+  contact_pattern: three 50-minute lectures per week
+  delivery_mode: in_person
+syllabus:
+  path: syllabus.md
+  sha256: 4f3036e256c391bbd8a4489e7f3478d4bd2cf4c335ed3fd58670a73f4f938009
+  status: syllabus
+syllabus_facts:
+  credit_hours: 3
+  delivery_pattern: standard_three_credit
+  meeting_pattern: Monday, Wednesday and Friday, 50 minutes
+  term: Fall 2027
+  calendar:
+    start_date: '2027-08-23'
+    end_date: '2027-12-10'
+    unit_count: 3
+course_intent: 'Students learn to read biological processes through numbers and graphs:
+  reaction rates that level off, inheritance described by probabilities, and populations
+  that grow until their resources limit them.'
+audience: first-year life-science and pre-health undergraduates; college algebra is
+  the only prerequisite
+outcomes:
+- id: OUT_01
+  outcome: Interpret enzyme-catalyzed reaction rates using Michaelis-Menten saturation
+    curves and distinguish competitive from noncompetitive inhibition graphically.
+- id: OUT_02
+  outcome: Predict genotype and phenotype probabilities in single- and two-locus Mendelian
+    crosses and interpret pedigree inheritance patterns.
+- id: OUT_03
+  outcome: Compare exponential and logistic population growth models and interpret
+    carrying capacity from ecological time-series plots.
+constraints: Zero student cost; the public course site is the primary source of truth;
+  graded work stays in the LMS, which remains authoritative for section logistics
+  and graded details.
+units:
+- unit_id: unit-01
+  title: Cellular energetics and enzyme kinetics
+  topics:
+  - ATP coupling
+  - activation energy
+  - the Michaelis-Menten saturation curve
+  - how inhibitors shift the curve
+  families:
+  - weekly_notes
+  exception: null
+- unit_id: unit-02
+  title: Quantitative genetics and inheritance
+  topics:
+  - segregation
+  - independent assortment
+  - probability rules in dihybrid crosses
+  - autosomal and X-linked pedigrees
+  families:
+  - weekly_notes
+  exception: null
+- unit_id: unit-03
+  title: Population growth and ecological modeling
+  topics:
+  - discrete and continuous exponential growth
+  - carrying capacity
+  - the logistic growth curve and its inflection point
+  - density-dependent limiting factors
+  families:
+  - weekly_notes
+  exception: null
+artifact_families:
+- family_id: weekly_notes
+  basis: The saved reading of the syllabus plans 3 of its 3 units as lecture notes,
+    under the chosen starting configuration (lecture notes for every unit, no labs).
+site_presentation:
+  profile: template_profile:site_layout_course_family_offering
+  version: 0.7.0
+  resolution: plan_override
+instructional_baseline:
+  profile: control_profile:course_draft_baseline
+  version: 0.2.0
+  resolution: plan_override
+  modifiers:
+  - modifier_id: stats_visual_intensive
+    reason: 'Quantitative course taught through data displays and graphs: enzyme-kinetics
+      reaction curves, Mendelian inheritance ratios, and exponential versus logistic
+      population growth plots'
+production_scope:
+  default:
+    prose_words:
+    - 2400
+    - 4800
+    meaning_bearing_visuals:
+    - 3
+    - 8
+    worked_examples_floor: 1
+    worked_examples_target: 2
+    transfer_example_expected: true
+  per_unit_exceptions: {}
+source_posture:
+  student_cost: zero_cost_required
+  primary_source_of_truth: course_site
+  open_sources: []
+  supplements_note: The course notes are the course text; students never have to buy
+    materials.
+target_root: D:/gcs-exemplars/intro-biology/course-draft
+local_preview:
+  intent: true
+  mode: disabled_execution_quarto
+ceiling:
+  draft_only: true
+  no_publish: true
+  no_lms: true
+  no_release: true
+unresolved_blockers: []
+offering_binding:
+  record:
+    path: offering-reading.r1.yml
+    sha256: b4a74a1ab823e5dc6af34a472c8453752274f21e52e60475d9794bbbc84374d4
+  configuration:
+    path: starting_configurations/course_draft_p1_lecture_without_labs.0.2.0.yml
+    sha256: a87a67b5436dda267abdf0fb9198789ef32ea2d3d638e987d2a7bee40a9a30f8

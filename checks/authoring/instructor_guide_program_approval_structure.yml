@@ -1,0 +1,36 @@
+# v3 record — check declaration. CANDIDATE record of the Instructor Guide Program kernel
+# v0.1 (operating-session proposal, mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-001).
+id: check:instructor_guide_program_approval_structure
+kind: check
+version: 0.2.0
+title: Instructor Guide Program approval structure
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/instructor_guide_program_approval_structure.yml
+executable: scripts/check_instructor_guide_program_approval_structure.py
+contract: contract:instructor_guide_program_approval
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Operating-session proposal, mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-001
+    (2026-08-28); contract:instructor_guide_program_approval.
+summary: >
+  Validates one recorded Instructor Guide Program approval: the closed field set; the exact
+  program question, affirmative response, scope, and covers list; the digest-scoped plan and
+  summary bindings; the igpa- id vocabulary; the named-human approver through the
+  repository's union human-authorship gate; the recorder distinct from the approver;
+  template and placeholder refusals; and the complete all-false twelve-key
+  grants_no_authority block including real_course_execution, with no extra truthy key. Its
+  --self-test validates the clean in-memory record and refuses a focused mutation matrix
+  (machine approver, recorder equals approver, wrong question, drifted digest scopes,
+  truthy denial key, unknown field, projection source on a program approval).
+limitations: >
+  Structure only. Whether the bound plan and summary still verify against the world is the
+  program kernel's seam; and no check can prove a named human actually decided —
+  attribution is policy-screened, not authenticated.
+repaired_at_v01_002: >
+  Mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-002 (2026-08-29): the genuinely closed grants_no_authority (an unknown key refuses even when false-valued).

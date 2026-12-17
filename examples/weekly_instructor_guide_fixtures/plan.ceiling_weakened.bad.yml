@@ -1,0 +1,102 @@
+# BAD synthetic plan fixture (structural placeholder digests; world binding is the
+# kernel's own seam).
+expect_error_contains: "must be exactly true"
+schema_type: weekly_instructor_guide_plan
+plan_id: wigp-stat20100-f2099-week05
+kernel_version: 0.1.0
+course:
+  label: STAT 20100
+  title: Foundations of Statistical Reasoning
+  term: Fall 2099
+  version: course-version-2099
+week:
+  number: 5
+  start_date: '2099-09-21'
+  end_date: '2099-09-25'
+  theme: Comparing two groups
+sources:
+  official_syllabus:
+    path: course_sources/syllabus.md
+    sha256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    facts:
+    - fact_id: grading-quizzes
+      kind: assessment_inventory
+      statement: Short quizzes are part of the graded work in most weeks.
+      evidence: Graded work includes short quizzes in most weeks.
+      family: quiz
+    - fact_id: exit-tickets
+      kind: assessment_inventory
+      family: exit_ticket
+      statement: Brief exit tickets close many workshop meetings.
+      evidence: Brief exit tickets close many workshop meetings and are read for participation.
+    - fact_id: weights-quizzes
+      kind: assessment_inventory
+      statement: Quizzes together carry twenty percent of the course grade.
+      evidence: Quizzes together count for twenty percent of the course grade.
+      family: quiz
+    - fact_id: materials-open
+      kind: commitment
+      statement: All course materials are provided at no cost.
+      evidence: All course materials are provided on the public course site at no
+        cost.
+  schedule_calendar:
+    path: course_sources/schedule.yml
+    sha256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  public_course:
+    members:
+    - path: public_course/week05-comparing-groups.md
+      sha256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+      role: week_page
+    - path: public_course/index.md
+      sha256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+      role: index
+  assessment_projection:
+    status: available
+    path: projections/projection.week05.clean.yml
+    sha256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  instructor_input:
+    path: instructor_input/teaching_decisions.yml
+    sha256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+profile:
+  ref: template_profile:instructor_guide_weekly_guide
+  template_kind: weekly_instructor_guide_profile
+  version: 0.2.0
+  record_path: template_profiles/instructor_guide.weekly_guide.yml
+  record_sha256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+target_root: D:/synthetic-wig-home/week05-guide
+ceiling:
+  private_only: true
+  draft_only: true
+  no_publication: true
+  no_lms: true
+  no_release: false
+unresolved_blockers: []
+meeting_instances:
+- scope_id: workshop-a
+  weekday: tuesday
+  date: '2099-09-22'
+  order_index: 1
+  label: Workshop A
+- scope_id: workshop-b
+  weekday: thursday
+  date: '2099-09-24'
+  order_index: 2
+  label: Workshop B
+dropped_meetings:
+- weekday: friday
+  date: '2099-09-25'
+  reason: reading day - no class
+instructor_decisions:
+- decision_id: term-interaction
+  kind: teaching_control
+  scope: term
+  control_ref: interaction_model
+  decided_by: Casey Quill
+  statement: Plan for a quiet room; structure tasks around individual work first.
+conflicts: []
+omissions: []
+resolution:
+  resolved: true
+  profile_lifecycle: proposed
+  activation: none_recorded
+  kernel: synthetic_validation_only

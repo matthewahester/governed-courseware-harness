@@ -1,0 +1,105 @@
+id: check:course_offering_interpretation
+kind: check
+version: 0.4.0
+title: Course offering interpretation - closed grammar, byte identity, bounded typed corroboration, classification through dependencies, workflow-specific questions, section-free identity, immutable revisions
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/shared/course_offering_interpretation.yml
+executable: scripts/check_course_offering_interpretation.py
+contract: contract:course_offering_interpretation
+lifecycle: active
+status: active
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-OFFERING-INTERPRETATION-RECORD-V01-001 revision 1 (2026-09-24): the amended, synthetic-only
+    record-and-derivation tranche Matt Hester approved after Codex's review of the syllabus-configuration design;
+    corrected by CURR-OFFERING-INTERPRETATION-RECORD-V01-002 revision 1 (2026-09-24), the bounded corrective he approved
+    after Codex's review of that candidate, and by CURR-OFFERING-INTERPRETATION-RECORD-V01-003 revision 1 (2026-09-25),
+    the second corrective he approved with typed checking of decision-attached syllabus quotes; extended to grammar
+    0.2.0 by CURR-SYLLABUS-TO-PLAN-V01-001 revision 1 (2026-09-26), step 2 of the order Matt Hester adopted (the ordinary
+    Course Draft path from a saved syllabus reading), still proposed and inactive then. Matt Hester accepted that chain
+    on 2026-09-27 and activated the route the same day by his owner record
+    decisions/authoring/course_draft_offering_route_activation.yml (mission
+    CURR-SYLLABUS-TO-PLAN-INTEGRATION-ACTIVATION-V01-001), when this check moved from proposed to active at 0.2.0.
+    Extended to grammar 0.3.0 at version 0.3.0 by CURR-STUDIO-SYLLABUS-START-V01-001 (2026-10-25), under Matt Hester's
+    rulings CF3 and CF5 of 2026-10-24 and his "Syllabus start v3 mission: S1–S5 as recommended, go, subagent approved".
+    Version 0.4.0 by CURR-STUDIO-THREE-STEPS-V01-001 (2026-10-28), under his "Three steps v3 mission: T1–T5 as
+    recommended, go, subagent approved" (T1): the conversion block's one optional entry, the PDF stand-ins.
+summary: >
+  The checker of contract:course_offering_interpretation. The rules live in scripts/_course_offering_interpretation.py
+  and this executable applies them. --path <record> --input-root <root> returns every finding for one record with a
+  named code: the closed grammar at every level; byte identity of every bound file; the EXISTING quote-occurrence
+  rule (the weekly kernel's whitespace-collapsing, case-preserving normalizer, reused); bounded TYPED corroboration
+  per field type (a complete identifier with no suffix stripped, a section after its keyword, a count next to its own
+  label, a percentage BOUND to its own component in a two-column row or at the head of its clause, a complete date
+  with its role cue and an agreeing weekday, verbatim text) and the one declared conversion; one percentage binding one
+  component (WEIGHT_EVIDENCE_REUSED); schedule-field facts equal to the bound schedule; decision values stated by the
+  decider's own words and a human decider; defaults re-measured against their governed source; references that
+  resolve to admitted kinds with no cycle; classification that is inherent for grading material, propagated through
+  every dependency, and attached to quoted text spans; the mechanical precedence and conflict rules over named fields;
+  questions that block exactly the workflows requiring what they concern; gap dispositions recorded by decisions; the
+  section-free label rule (new behaviour of this record), refused only on explicit evidence of combination - a section
+  keyword, or another recorded catalog label with the section as a separate component, whatever punctuation separates
+  them - and never on a matching ending alone; and immutable revision identities. A decision's attached quotes must
+  occur in the syllabus; whether one passes the typed rule for the decision's own value is recorded for the
+  derivations (V01-003), and one that does not stays context without refusing the record.
+
+  --self-test: every committed positive record under examples/course_offering_interpretation_fixtures/records/
+  validates clean, one record id and revision carry one content, and every committed case under cases/ produces
+  EXACTLY its declared set of finding codes (one negative case per rule code; positive variants validate).
+  Since grammar 0.2.0 (CURR-SYLLABUS-TO-PLAN-V01-001) the check also applies the edition rule (a record declares the
+  edition it needs), the ordinary scope, the Course Draft plan fields and their structured shapes, the explicit PDF
+  refusal (SOURCE_NOT_TEXT), and the re-measured starting-configuration choice and adjustments (CONFIGURATION_CHOICE,
+  CONFIGURATION_ADJUSTMENT); and its self-test also runs the ordinary route's fixture records, validates the route
+  proposal and the synthetic evaluation source, asserts that the owner activation stands in the committed repository,
+  validates against the committed proposal and is what the gate's own read returns (Matt Hester's record of
+  2026-09-27), asserts that no synthetic evaluation authority stands there, and refuses degraded authorities,
+  degraded copies of the actual owner activation among them. The record check admits an ordinary record with no
+  authority: checking is not feeding.
+  Since grammar 0.3.0 (CURR-STUDIO-SYLLABUS-START-V01-001), for a record that declares it only: the closed conversion
+  block of a converted syllabus (CONVERSION_FORM), its original's byte copy present at its digest and size
+  (CONVERSION_ORIGINAL_MISSING, CONVERSION_ORIGINAL_DIGEST), its output equal to the bound text (CONVERSION_OUTPUT_DIGEST),
+  a Word file bound directly refused like a PDF (SOURCE_NOT_TEXT), and no U+FFFD in the bound text
+  (SOURCE_REPLACEMENT_CHARACTER); the proposal entry (PROPOSAL_BASIS, PROPOSAL_WORDS_DO_NOT_STATE_VALUE, and the shared
+  field, value, quote and reference codes) and each decision's disposition of one (PROPOSAL_UNKNOWN,
+  PROPOSAL_DISPOSITION, PROPOSAL_DISPOSED_TWICE); a proposed starting configuration re-measured like a chosen one
+  (CONFIGURATION_CHOICE); and the reading block with its consent record present at its digest (READING_PROVENANCE,
+  READING_CONSENT_MISSING, READING_CONSENT_DIGEST). A record declaring an earlier edition is read with that edition's
+  closed keys, exactly as before. The self-test also runs the committed third-edition records under third_edition/records/
+  and the OT cases.
+  Since version 0.4.0 (CURR-STUDIO-THREE-STEPS-V01-001, T1), in the same third edition: the conversion block's one
+  optional entry, pdf_stand_ins {u0088_read_as_u2022, u200b_removed}, each a nonnegative integer, admitted for a PDF
+  original only, a malformed entry or one beside another format refused CONVERSION_FORM; a block without it reads
+  exactly as before, and no finding code is added. The self-test also runs the committed record under
+  pdf_stand_ins/records/, which carries the entry, and the OS cases (the entry valid, absent and malformed, on a Word
+  original, and an earlier edition unchanged).
+inputs:
+  - examples/course_offering_interpretation_fixtures/records/   # the positive records
+  - examples/course_offering_interpretation_fixtures/cases/     # in-memory negative cases and positive variants
+  - examples/course_offering_interpretation_fixtures/inputs/    # the synthetic HIST 3190, DATA 2990, and MATH 101 inputs
+  - examples/course_offering_interpretation_fixtures/route/     # the ordinary route's records, inputs, run choices, synthetic source
+  - examples/course_offering_interpretation_fixtures/third_edition/   # grammar 0.3.0: converted syllabi, originals, a consent, records
+  - examples/course_offering_interpretation_fixtures/pdf_stand_ins/   # contract 0.4.0: a PDF original, its text with the stand-ins, a record
+  - decisions/authoring/course_draft_offering_route_v01_proposal.yml   # the route proposal, validated, never ratified here
+  - decisions/authoring/course_draft_offering_route_activation.yml     # the owner activation (2026-09-27), validated, never written here
+  - starting_configurations/                                  # re-measured when a record chooses one
+  - examples/course_draft_lab_fixtures/syllabus.lab_led_studio.md      # referenced by two route records, never rewritten
+  - examples/course_draft_lab_fixtures/syllabus.mixed_bayes.md        # referenced by two route records, never rewritten
+  - examples/course_draft_fixtures/syllabus.standard_three_credit.md         # referenced, never rewritten
+  - examples/instructor_guide_program_fixtures/course_sources/                # referenced, never rewritten
+  - examples/assessment_program_fixtures/syllabus.synthetic_full_term.md     # referenced, never rewritten
+  - template_profiles/instructor_guide.weekly_guide.yml        # the one governed default source, read by digest
+writes: >
+  Nothing. Case mutations and source patches are applied in memory, and a patched source is rebound to its patched
+  digest in memory. The executable sets sys.dont_write_bytecode before any repository-local import.
+limitations: >
+  Structural and bounded-mechanical evidence over synthetic records. A clean record is a reading whose quotes occur
+  in its syllabus, whose typed values those quotes state under the named rules, and whose classes, dependencies, and
+  identity obey the admitted rules; it is not a certification that the reading is correct, it discovers no free-text
+  semantic conflict and no private meaning the classifications do not admit, and it is not acceptance, integration,
+  selection, or activation.

@@ -1,0 +1,297 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (AW-2: the human course-production grant).
+id: contract:course_production_grant
+kind: artifact_contract
+version: 0.1.0
+title: Course Production grant (human-issued, single-use, charter-and-composition-bound)
+owner: authoring
+target_surface: public
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    AW-2 was decided by Matt Hester in-session on 2026-08-04 (decision_source:
+    explicit_decision_in_session): authorization-bound Course Production is the THIRD bounded production
+    path, after the Instructor Guide PREPARE operation and AW-1's weekly candidate preparation. Like both,
+    it is a Prepare-only path: the four verbs stop at Prepare, and nothing here revisits that ceiling.
+summary: >
+  ONE human-issued authorization for ONE bounded Course Production run: one human-confirmed course charter,
+  the course's artifact families as its class structure actually has them, one pinned composition selection
+  per family, one enumerated week/unit list, one staging root disjoint from every accepted or public tree,
+  one use. The run it authorizes carries `purpose: author`, `lane: authoring`, `authorization: draft`,
+  `target_surface: public` — the authorization that already exists in the run grammar, never raised. What
+  it produces are DRAFT CANDIDATES, and only draft candidates.
+what_it_does_not_do: >
+  It is not an authorization service and adds no ladder, role model, scope language, delegation, or expiry
+  engine. It permits no write to any accepted course, no apply, no promotion, no publication, no
+  deployment, no release, no LMS write, and no read of private assessment material. It certifies no
+  pedagogy, no mathematical or statistical correctness, and no accessibility conformance, and a candidate
+  it produced is never reported release-ready. Holding one lets exactly one production run happen.
+
+# --- the one rule the record shape exists to enforce ---------------------------------------------------
+the_harness_may_never_author_a_grant: >
+  `scripts/course_production_grant.py` exposes NO function that mints, issues, forges, upgrades or
+  self-signs a grant: it LOADS one, MEASURES it, and REFUSES. `authorized_by` must pass the same single
+  human-authorizer gate the Polish write path and AW-1 use
+  (`check_polish_external_operation_structure.non_human_authorizer`), so a harness, a model, a runtime, a
+  state file, a report, or the operation itself is refused wherever the shared word rule
+  (`scripts/_name_screen.py`) finds its marker in the name: as a word, a derived form ("scripted"), a
+  run-together of machine words ("claudebot"), or a several-word marker run together ("selfgrant"). The
+  rule's stated limits stand: a marker joined to an ordinary word ("authoringharness") passes, and a
+  person whose name is itself a marker word ("Claude") is refused. `recorded_by` may name
+  the interface that WROTE the file and may never equal `authorized_by`: the writer of a record and the
+  maker of a decision are different roles, and collapsing them is how a machine-written file acquires
+  human provenance. scripts/validate_v3_course_production.py discharges the absence of a minting path by
+  source inspection rather than by assertion.
+
+# --- binding, not naming ------------------------------------------------------------------------------
+binding_is_by_digest_or_pinned_version: >
+  A grant that named its charter by id or path would still authorize a charter whose content had been
+  edited afterwards. Where the referent is a FILE the binding is by DIGEST over its content
+  (`charter_digest`, via the single canonical-digest primitive); where the referent is a PROFILE the
+  binding is by EXACT id AND exact version, the same two-way pinning the ratification record uses
+  (decisions/authoring/weekly_course_profile_ratification.yml). Change any of them and the grant stops
+  matching. There is no "close enough": a mismatch is a refusal, and a stale grant is never silently
+  re-pointed at what the world has become — that would transfer a human's decision onto material they
+  never saw.
+
+required_fields:
+  - schema_type                      # course_production_grant
+  - grant_id
+  - authorized_by                    # the human who decided (never a machine/model/state/report/the operation)
+  - decision_source                  # explicit_grant_file | direct_human_approval
+  - issued_on
+  - course                           # the course identity the charter confirms
+  - charter_ref                      # the ONE human-confirmed course charter record this grant binds
+  - charter_digest                   # canonical digest over the charter as the human saw it
+  - charter_confirmation             # {value: human_confirmed, confirmed_by: <named human>,
+                                     #  confirmation_ref, source, scope} — `value` matches the runtime's
+                                     #  charter vocabulary (_authoring_runtime._charter_confirmation);
+                                     #  this grant RESTS on that confirmation, never substitutes for it
+                                     # OPTIONAL beside these three: charter_revision_ref — when the
+                                     #  charter evolved before issuance through an explicit, bounded,
+                                     #  human-confirmed revision (contract:course_charter_revision), the
+                                     #  grant names that record; its effective digest must equal
+                                     #  charter_digest, and its recorded base digest is verified whenever
+                                     #  the base record is still on disk. No interactive intake, no
+                                     #  automatic confirmation, no post-grant override lives anywhere here.
+  - artifact_families                # the course's families, from CLASS STRUCTURE; each pins a composition (below)
+  - units                            # the enumerated week/unit list; an unlisted unit is out of scope
+  - target_root                      # the ONE staging root all output is confined to
+  - prose_authority                  # the model-drafted-under-grant claim (below)
+  - visual_production                # the session-rendered / executor-verified visual scope (below)
+  - purpose                          # author
+  - lane                             # authoring
+  - target_surface                   # public
+  - authorization                    # draft — never raised, never absent
+  - single_use                       # true
+  - grants_no_authority              # the explicit negative-authority block (below)
+optional_fields:
+  - decision_maker                   # the human, restated; must agree with authorized_by
+  - recorded_by                      # the interface that wrote the file; may never equal authorized_by
+  - basis                            # what the human read before deciding
+  - staging_parent                   # a bounded parent the target root must sit inside
+  - revoked / revocation             # revoked_by · revoked_on · reason
+  - boundary_statement
+
+# --- artifact families come from class structure; there is no default family ---------------------------
+family_selection_is_explicit: >
+  Page composition is determined by CLASS STRUCTURE, not by a house assumption. The grant NAMES the
+  course's artifact families — weekly notes for every course that has them, labs only if the course has
+  labs — and a family the grant does not name is a family the run may not produce. There is NO default
+  family, by ratified decision: the owner answered `house_default_for_a_new_weekly_page` with option C
+  (no default; every course records a selection) on 2026-07-30, and confirmed on 2026-08-04 that AW-2
+  carries the same rule at the family level. A grant with an empty `artifact_families` list authorizes
+  nothing, and an omission is a refusal, never an inference.
+family_entry_fields:
+  - family_id                        # e.g. weekly_notes, labs — the grant's own stable key
+  - class_structure_basis            # why the course's structure has this family (a statement, not a guess)
+  - composition                      # the pinned selection, all three slots, exact ids AND versions:
+  #     anatomy_profile:  {profile: template_profile:<id>, version: "<exact>"}
+  #     control_profile:  {profile: control_profile:<id>,  version: "<exact>"}
+  #     site_layout:      {profile: template_profile:<id>, version: "<exact>"}
+composition_is_pinned_not_hardcoded: >
+  Layout and theme are SWAPPABLE via template profiles and never hardcoded: the grant supplies the profile
+  ids and exact versions, the resolver resolves them, and the runtime does not hard-code a profile id or
+  treat a profile as authority (the same rule contract:authoring_execution_request states for its
+  template-profile binding). A composition slot naming a profile that does not resolve at that exact
+  version, or a family entry missing any of the three slots, is a refusal.
+unit_entry_fields:
+  - unit_id                          # e.g. week-01 — every unit the run may produce, enumerated
+  - families                         # the family_ids produced for this unit; REQUIRED, a subset of the declared families
+units_are_enumerated: >
+  Every week or unit the run may touch is listed, and each unit names its families explicitly rather than
+  inheriting "all of them" silently — explicit over convenient, for the same reason there is no default
+  family. A unit absent from the list is out of scope however plausible it looks, and a family named on a
+  unit but absent from `artifact_families` is a refusal.
+
+# --- the staging boundary -------------------------------------------------------------------------------
+staging_boundary: >
+  `target_root` carries the SAME staging semantics as the bounded execution request's target
+  (contract:authoring_execution_request): one new root, disjoint from every input root, lineage-checked,
+  resolved and then MEASURED, not trusted. It is refused when it contains a traversal segment, when it
+  falls outside a declared `staging_parent`, when any existing ancestor is a symlink or Windows junction
+  that redirects it, when its real path differs from its lexical path, when it OVERLAPS any accepted
+  course in either direction, when it names a publication / render-output / LMS / private-production
+  segment (the bounded Authoring runtime's own unsafe-target vocabulary, reused rather than restated), or
+  when it sits inside a public course/site tree. A production run that writes inside an accepted or
+  public tree is not producing draft candidates; it is applying, and this grant grants no apply.
+
+# --- prose authority: model-drafted, honestly labelled --------------------------------------------------
+prose_is_model_drafted_under_grant: >
+  This is where AW-2 deliberately differs from AW-1, and the difference is stated rather than discovered:
+  under this grant the operating assistant IS authorized to draft substantive pedagogical prose. The
+  `prose_authority` block says so explicitly ({model_drafted_under_grant: true, human_review_reserved:
+  true}), and every produced page's provenance records `model_drafted_under_grant` — honestly, never
+  laundered into human authorship and never omitted. The permission is exactly as wide as the grant and
+  no wider: mathematical and statistical correctness, pedagogical adequacy, accessibility conformance,
+  and release remain human-reserved, and no run report, receipt, or observer verdict may describe a
+  model-drafted candidate as release-ready. Decided by Matt Hester in-session 2026-08-04
+  (decision_source: explicit_decision_in_session).
+
+# --- visual production: rendered in-session, verified by the executor -----------------------------------
+visual_production_scope: >
+  Visual production is IN SCOPE and split along the harness boundary: figures are RENDERED in the
+  authoring session (matplotlib or similar, OUTSIDE the harness — the stdlib-only rule is not bent), and
+  the stdlib-only executor VERIFIES and STAGES them. The `visual_production` block declares that split
+  ({mode: session_rendered, executor_role: verify_and_stage}). At the write boundary every `visual_id` in
+  the run's visual plan (contract:visual_plan) must map to a staged asset file under `target_root`, and
+  the page must reference that asset with a `fig-alt` text — a missing mapping, an unreferenced staged
+  asset claimed by a visual_id, or a figure reference without fig-alt is a STRUCTURAL finding, not an
+  advisory one. The executor renders nothing and trusts no session claim it cannot measure: an asset is
+  staged because it exists and hashes, not because the session says it was made.
+
+# --- advisory posture is preserved, and shortfalls are surfaced -----------------------------------------
+advisory_posture_preserved: >
+  Nothing here re-litigates the ratified measurement doctrine. Density, instructional extent, and visual
+  sufficiency NEVER gate — they stay warn-only, per the preserved v2 doctrine and the signed ratification
+  record. Anatomy findings are structural exactly per the ratified, SELECTED profile pinned in the
+  family's composition, and per that profile only. What this grant adds is a reporting obligation, not a
+  gate: EVERY advisory shortfall the run observes MUST surface in the run report, none silently absorbed
+  — a draft produced under model-drafted prose authority is reviewed by a human who needs the whole
+  advisory picture, not the part that survived summarization.
+
+# --- single use ------------------------------------------------------------------------------------------
+single_use_is_recorded_elsewhere: >
+  The human's grant record is NEVER edited to say it was used. Rewriting the record of a decision to
+  carry the consequence of that decision destroys the ability to tell what was AUTHORIZED from what
+  HAPPENED. Use is recorded in a separate hash-chained event ledger at
+  `<state_root>/_state/authoring_production/grant_exercises/<grant_id>.yml` (schema_type
+  `course_production_grant_exercise`, schema version 0.1.0) — the AW-1 ledger idiom, carried whole,
+  written by atomic whole-file replacement and serialized by an exclusive per-grant local lock held
+  across the check/reserve/write/settle lifecycle. THE CLAIM CEILING, STATED: this is a LOCAL,
+  SINGLE-OPERATOR guarantee. The chain detects edits of a surviving ledger; a local boundary witness
+  (a PER-GRANT `<grant>.witness.yml` beside its ledger, so concurrent distinct grants never race on
+  a shared record) detects deletion of an INDIVIDUAL exercised ledger; the lock
+  serializes ordinary concurrent invocations on one machine. None of it is cryptographic identity,
+  tamper-proof storage, or a defense against deleting ALL local state — a guarantee past that ceiling
+  would need an external trusted anchor, which is a human decision this contract does not invent.
+ledger_chain: >
+  Each ledger event's `chain_sha256` covers every one of its own fields and the previous link; the first
+  link chains from the seed string `course_production_grant_exercise/0.1.0`. A deleted, reordered,
+  duplicated, or rewritten event breaks the chain and is reported rather than obeyed. The event
+  vocabulary is AW-1's: `reserved` (the single use is claimed; nothing written), `write_started` (the
+  boundary), `exercised_successfully`, `exercised_failed`, and `released` (stopped BEFORE the boundary;
+  the grant is still unused). `write_started` is the spending boundary and spending is PERMANENT: once
+  that event is recorded the grant is spent, and no exception, cleanup, or byte-for-byte rollback returns
+  it. A `released` recorded after `write_started` is rollback laundering and is refused.
+exercise_states:
+  unused: >
+    no entry exists, or the run reserved and then released before the boundary. The grant may be
+    exercised once.
+  reserved_unsettled: >
+    a run claimed the single use immediately BEFORE attempting the authorized write and never settled. It
+    is read as USED and fails closed: a run that began its write and cannot say whether it finished must
+    not be handed the grant again.
+  exercised: >
+    the write boundary was crossed (`write_started` recorded), whether or not the run completed and
+    whether or not the candidates are adequate. The grant is spent.
+
+# --- what runnable means --------------------------------------------------------------------------------
+runnable_requires_all_of:
+  - a valid human grant exists, is well formed, and names a genuine human
+  - the charter still matches `charter_digest` and its confirmation is explicit human_confirmed
+  - every family's composition resolves at the EXACT pinned id and version, all three slots
+  - the unit list is non-empty and every unit's families are declared families
+  - the grant's purpose, lane, surface and authorization are exactly author / authoring / public / draft
+  - the grant is not revoked and its single use is not spent or dangling
+  - the authorized target root resolves, is lineage-clean, and is disjoint from every accepted or public tree
+runnable_never_mutates: >
+  Runnability is a joint property of a grant and the world — never a field on any record. Nothing writes
+  an authorization status into a plan, a charter, or the grant itself: evaluating runnability performs no
+  write and does not spend the grant. A record that CLAIMS its authorization was granted is still not
+  runnable; a claim is a field in a record, and a grant is a human act recorded in a separate one.
+
+checked_by: >
+  scripts/course_production_grant.py (shape + charter digest + composition pinning + unit enumeration +
+  staging boundary + exercise state), exercised through scripts/validate_v3_course_production.py.
+executable: scripts/course_production_grant.py
+validator: scripts/validate_v3_course_production.py
+reuses: >
+  scripts/polish_workbench.canonical_digest (the SINGLE canonical-digest primitive, shared with the
+  preview-bound Polish write authorization and AW-1) and
+  scripts/check_polish_external_operation_structure.non_human_authorizer (the SINGLE human-authorizer
+  gate). No second digest implementation and no second authorizer gate is introduced.
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+
+# --- the claim ceiling on AUTHORSHIP (stated because both directions are easy to get wrong) -------------
+grant_authorship_is_attributed_not_authenticated: >
+  `authorized_by` is POLICY-ATTRIBUTED. It is checked against the repository's known automation and
+  fabrication markers — the union of `check_polish_external_operation_structure.non_human_authorizer`,
+  `_authoring_runtime.AUTOMATION_MARKERS`, and `check_ap_operation_grant.FABRICATION_SOURCES` — so a
+  harness, a model, a runtime, a resolver, a state file, a report, or the operation itself is refused
+  wherever the shared word rule (`scripts/_name_screen.py`) finds its marker in the name: as a word, a
+  derived form, or a run-together of machine words, within that rule's stated limits (a marker joined to an
+  ordinary word, such as "authoringharness", passes).
+  That is a POLICY GATE and nothing more. It is NOT cryptographic identity
+  authentication: nothing verifies that the person named wrote the file, and anyone able to write the
+  grant file can write any name into it. The same limitation is recorded for the Polish write
+  authorization and for AW-1, and AW-2 neither improves on it nor pretends to.
+
+# --- negative authority, stated as fields so a checker can refuse their absence -------------------------
+grants_no_authority:
+  apply_to_accepted_course: false
+  promotion: false
+  publication: false
+  deployment: false
+  release_authority: false
+  lms_write: false
+  private_assessment_access: false
+grants_no_authority_note: >
+  Required ON the grant record itself, values exactly as above, so the negative space is part of what the
+  human signed rather than an inference from silence. A grant asserting any of these true, or omitting
+  the block, is malformed and refused — there is no path from this record to any of them, and the four
+  verbs stop at Prepare.
+
+human_reserved: >
+  issuing and revoking this grant; confirming the charter; whether the resulting candidates are any good;
+  mathematical and statistical correctness; pedagogical adequacy; accessibility conformance; whether any
+  candidate should ever be applied to a course; release, promotion, publication, deployment, and LMS
+  action.
+limitations: >
+  EVIDENCE + AUTHORIZATION substrate. A valid grant is evidence that a named human authorized ONE bounded
+  course-production run confined to one staging root, with model-drafted prose honestly labelled and
+  session-rendered visuals verified rather than trusted. It certifies no pedagogy, no mathematical or
+  statistical correctness, no accessibility conformance, no source rights, and no readiness; it produces
+  nothing; and nothing produced under it is release-ready until a human, outside this path, says so.
+
+# --- the request's side of the charter bond --------------------------------------------------------------
+request_charter_binding: >
+  A production request identifies the EFFECTIVE charter it was drafted against — `charter_binding`
+  carrying the charter_ref and its canonical charter_digest — and the executor matches both to this
+  grant's binding, then equality-validates the staged charter-bearing records' governed content
+  (course, course_intent, audience, constraints, and outcomes where the charter records them) against
+  the bound charter itself. A request that keeps the title and the confirmation but changes
+  charter-governed content is a different course wearing the confirmed one's name, and it refuses
+  BEFORE any reservation or write. Request week fields remain draft inputs under the grant; the charter
+  governs scope facts, not pedagogical prose.
+
+# --- the Labs chrome, stated once ------------------------------------------------------------------------
+labs_chrome_is_not_a_family: >
+  A pinned site_layout that selects a Labs navigation section is chrome owned by the profile the human
+  pinned. With NO lab family granted, the run stages only the shared runtime's honest non-production
+  Labs stub ("no lab drafts are included in this bounded request") — it implies no lab production and
+  silently adds no family. A grant that NAMES a lab/workshop family still refuses as unhomed
+  (needs_owner_decision_unhomed_artifact_family, lab_workshop_page_family_is_unhomed) before any write.

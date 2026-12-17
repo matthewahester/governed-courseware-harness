@@ -1,0 +1,43 @@
+% SYNTHETIC DELIBERATELY-BAD body (Tranche 5C2b). Forces layout FAULTS the pagination check must catch:
+%  (1) an ORPHANED prompt heading  -> \newpage between SENTPHEAD and SENTPBODY;
+%  (2) a SPLIT code block          -> \newpage between SENTCODEA and SENTCODEB (no minipage protection).
+% Same sentinel vocabulary as body.tex; key-free. Used only to prove the check FAILS closed on bad renders.
+\section*{Question 1: Sampling distribution SENTPHEAD}
+\newpage
+SENTPBODY A random sample of size n equals 30 is drawn from a population with an unknown mean. In your own
+words, describe how the sampling distribution of the sample mean behaves as the sample size grows.
+
+\medskip
+\begin{minipage}{\linewidth}
+\noindent Your written response \textbf{SENTRLABEL}:\par\smallskip
+\responsearea{SENTRAREA (write your explanation in this space)}
+\end{minipage}
+
+\medskip
+\noindent Reference code (synthetic; no result is shown):
+
+\begin{verbatim}
+SENTCODEA
+set.seed(1)
+x <- rnorm(30)      # synthetic sample; no answer shown
+\end{verbatim}
+\newpage
+\begin{verbatim}
+m <- mean(x)        # value intentionally not displayed
+SENTCODEB
+\end{verbatim}
+
+\medskip
+\noindent Reference table (synthetic):
+
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Symbol & Meaning SENTTBLA \\
+\hline
+n & sample size \\
+xbar & sample mean \\
+sigma & population standard deviation SENTTBLB \\
+\hline
+\end{tabular}
+\end{center}

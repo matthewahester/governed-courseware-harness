@@ -1,0 +1,92 @@
+# curriculum-agent-v3 — RECORDED owner decision: Assessment Draft default epoch, 2026-08-14.
+#
+# WHAT THIS IS. The THIRD immutable epoch of the Assessment Draft standing defaults. It succeeds
+# the 2026-08-13 epoch, which is UNTOUCHED, stays on disk, and stays the resolution authority for
+# every plan that recorded it — including one real approved draft.
+#
+# WHY A NEW EPOCH RATHER THAN AN EDIT. A resolved plan binds the decision record it resolved from by
+# SHA-256 and the kernel re-measures THAT record at production, revision, rendering, and recovery.
+# Editing the 2026-08-13 record in place would invalidate every approval that resolved from it.
+#
+# IMMUTABILITY. Once recorded, this file's bytes do not change.
+schema_type: assessment_draft_owner_decision
+decision_id: assessment_draft_default_epoch_2026_08_14
+decision_maker: Matt Hester
+decision_source: authorized_mission_directive
+decided_on: "2026-08-14"
+recorded_by: operating assistant session (CURR-ASSESSMENT-DRAFT-DRIVE-REVISION-AND-DIRECTIONS-007)
+status: recorded
+
+decision: >
+  One correction to the standing Assessment Draft arrangement, additive and visible in the intake
+  before approval: the ordinary problem-set and practice-review page opens concisely.
+
+  The separate-paper arrangement recorded on 2026-08-13 stands, but the page now says it in one
+  short compiler-owned sentence — "Complete this review neatly on separate paper." — and the
+  authored instructions are held to one concise paragraph, so a practice review's front matter
+  stops crowding the first questions down the page. The problem-set family's standing anatomy
+  therefore moves to the concise-directions successor record. Everything else is unchanged from
+  the 2026-08-13 epoch: the term-bearing course-handout appearance, compact question spacing, no
+  working areas on a separate-paper page, and the 2026-08-10 on-handout arrangements for the quiz
+  or exam, guided worksheet, and analytic or project brief families.
+
+  Nothing here changes an existing approval: a plan that resolved from the 2026-08-13 or
+  2026-08-10 epoch keeps resolving, recomposing, revising, and rerendering exactly as it did, with
+  its historical instructions and directions limits.
+
+standing_defaults:
+  pdf_appearance:
+    profile: template_profile:assessment_pdf_style_course_handout_standard_v2
+    version: "0.2.0"
+  family_pairings:
+    problem_set:
+      profile: template_profile:assessment_document_anatomy_problem_set_v3
+      version: "0.3.0"
+    quiz_exam:
+      profile: template_profile:assessment_document_anatomy_quiz_exam
+      version: "0.1.0"
+    guided_worksheet:
+      profile: template_profile:assessment_document_anatomy_guided_worksheet
+      version: "0.1.0"
+    analytic_project_brief:
+      profile: template_profile:assessment_document_anatomy_analytic_project_brief
+      version: "0.1.0"
+
+human_reserved:
+  - approving each Assessment Draft plan (one plan, one approval)
+  - reviewing any produced draft; nothing produced under this decision is student-ready
+  - keys, solutions, scoring, verification, secure variants, student-final promotion, delivery,
+    LMS writes, publication, and release (all outside the Assessment Draft path entirely)
+  - ratifying or revising this standing arrangement, opening a new default epoch, and repointing
+    the current-default selector at one
+  - deciding whether any other family should also move to concise directions; the three
+    on-handout families were left on their recorded arrangements rather than changed without
+    instruction
+  - correctness acceptance, accessibility sign-off, and rights determinations
+
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+  profile_activation: false
+
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-DRAFT-DRIVE-REVISION-AND-DIRECTIONS-007 directed a concise successor
+    problem-set arrangement for the next real assessment, additive over the 2026-08-13 epoch and
+    preserving every recorded approval's bytes. Recorded as a successor epoch beside the earlier
+    two following the established structure, so the change is additive and never an edit. This
+    record is a working default recorded under that mission; its ratification for real-course use
+    remains with Matt.
+
+limitations: >
+  A recorded decision, not an authorization. Consuming it lets the Assessment Draft plan resolver
+  fill the standing appearance and the family pairing for plans resolved from this epoch; every plan
+  still requires its own named-human approval, and every authority listed under human_reserved stays
+  where it is. It certifies no pedagogy, no correctness, no accessibility conformance, and no
+  readiness of any kind.

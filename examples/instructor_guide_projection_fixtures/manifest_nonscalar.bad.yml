@@ -1,0 +1,19 @@
+# BAD fixture — a single intended defect: a PROJECTED field carries a NON-SCALAR value.
+#
+# `assessment_type` is a projected field, and here it is a list rather than a declared scalar role. The reader
+# must REFUSE it rather than flatten, join, or take the first element. That refusal is what stops a nested
+# block from arriving through a projected field name if a source map were ever widened by accident.
+#
+# expect_error_contains: would carry a non-scalar
+assessment_id: synthetic_nonscalar_exit_ticket
+assessment_type:
+  - exit_ticket
+  - SYNTHETIC-POISON-M
+exit_ticket_slot: wednesday_application
+title: "Synthetic non-scalar"
+week: 4
+course_id: synthetic_course_v1
+seed: 9002
+include_key: false
+output_formats: [tex, pdf]
+notes: SYNTHETIC free text, excluded as CONTENT.

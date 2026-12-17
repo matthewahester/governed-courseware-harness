@@ -1,0 +1,109 @@
+# v3 record — Assessment Production artifact contract. NON-EXECUTABLE specification (Assessment Draft
+# kernel v0.1: the structured assessment source).
+id: contract:assessment_draft_source
+kind: artifact_contract
+version: 0.4.0
+title: Assessment Draft source (nested, closed, key-free structured assessment content)
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-DRAFT-KERNEL-V01-001 (authorized by Matt Hester, 2026-08-10), porting
+    and reconciling the safe nested content approach of the uncommitted student-document candidate
+    (branch claude/curr-ap-student-documents-001): assessment writing is never reduced to flat
+    one-field-per-heading slots, and no caller-authored raw TeX, HTML, remote embed, or arbitrary
+    file inclusion is admitted.
+summary: >
+  The complete model-authored, KEY-FREE content of one Assessment Draft, bound to the approved plan
+  by filename and canonical digest. Nested questions and parts carry a CLOSED block grammar — prose
+  with inline constrained mathematics, display mathematics, lists, tables, code, callouts, response
+  areas, and figures. Mathematics uses a closed token vocabulary translated by the kernel (unknown
+  tokens refuse by name; runs of bare letters that could spell a word refuse). Figures are
+  hash-bound, local, session-input-root-owned PNG, JPEG, or admitted-subset SVG files with a REQUIRED
+  student-facing description; SVG is admitted only inside a closed subset (no scripts, styles,
+  entities, links, images, or external references) and is translated deterministically to a static
+  figure by the kernel; staged figure destinations are kernel-generated names, never
+  caller-controlled paths. Raw PDF is NOT an admissible caller figure format and never was
+  at runtime: the only .pdf ever staged is the kernel's own deterministic conversion of an
+  admitted SVG, and this record's earlier wording that listed PDF among caller formats was
+  stale and is corrected here without any runtime change. Under a plan that declares the
+  visual-stimulus successor (contract version 0.2.0, operable only under a corroborated
+  owner activation), every figure names the planned stimulus it realizes via stimulus_id
+  and must match its approved digest, format, description, width, and question placement
+  exactly; see docs/assessment-visual-stimulus-model.md. Every student-visible string passes the key-free lexicon, the
+  machine-vocabulary screen, the raw-markup and TeX-directive refusals, and the closed printable
+  character set — and the same screens run AGAIN over the text extracted from the rendered PDF.
+successor_v0_3_0: >
+  ADDITIVE and reachable ONLY under a PDF appearance that carries a semantic_renderer block.
+  Every historical source stays valid and unchanged, and a source written for a historical
+  appearance is composed and rendered exactly as before.
+
+  Under the successor the document declares `document_language` (closed; `en-US` today), which
+  reaches the rendered PDF's catalog rather than being assumed. A figure additionally
+  distinguishes two ideas the v0.2 grammar could not tell apart: `description` is the VISIBLE
+  caption a sighted reader sees printed, and `alt_text` is the alternative text that reaches the
+  PDF and is never printed. An informative figure MUST state `alt_text`, and alternative text
+  that merely repeats the visible caption refuses. A decorative figure instead declares
+  `decorative: true` and carries no `alt_text`: its GRAPHIC is emitted as artifact ink and
+  contributes no Figure structure element and no alternative text, while its authored
+  `description` is required, is still printed, and still reaches the structure tree as Caption
+  content — so the source block as a whole is NOT absent from the structure. A decorative figure
+  can never discharge a visual-stimulus obligation. Decorative state is DECLARED, never
+  inferred from a missing field, and no alt text, caption, heading, or table-header scope is ever
+  generated heuristically from the page. A table's existing `columns` row is treated as genuine
+  column headers and is rendered with column scope.
+
+  One new block kind, `link`, exists only under the successor: closed to exactly descriptive
+  visible text plus one absolute https URL. Bare-word or URL-shaped link text refuses, because
+  link text is read out of context. The file, data, javascript, vbscript, mailto, ftp, http, tel,
+  blob, and about schemes refuse, as do credential-bearing authorities and malformed URLs. The
+  URL is bound into the document and is NEVER fetched, resolved, or previewed. Raw TeX, HTML,
+  arbitrary embeds, and open URL markup remain refused exactly as before.
+
+  COMPATIBILITY IS EXPLICIT IN BOTH DIRECTIONS. A successor-only field or block under a historical
+  appearance is REFUSED BY NAME rather than silently ignored, so an author cannot believe
+  accessibility information was recorded when it would have been dropped; and a historical
+  appearance neither requires nor accepts those fields.
+
+  Alternative text and link text are accessibility-visible strings and pass the SAME key-free,
+  machine-vocabulary, printable-character, raw-markup, and TeX-directive screens as printed
+  student text.
+
+  CURRENT CROSS-CONTRACT LIMITATION, RECORDED HONESTLY. The standing ratified visual-stimulus
+  arrangement requires every realized figure block to bind a planned `stimulus_id`, and this
+  grammar forbids a decorative figure from carrying one. The two rules are jointly unsatisfiable,
+  so a decorative source figure is currently UNAUTHORABLE through a newly governed plan. The
+  collision is between "every realized figure is approved" and "decorative figures carry no
+  stimulus_id" — it is NOT the visual contract forbidding decoration by name; what that contract
+  refuses by name is a planned stimulus whose declared ROLE is decorative, which is a different
+  record. Whether to permit decorative source figures under a future visual-contract successor or
+  to remove the feature is an OPEN OWNER DECISION, and neither route is taken here.
+
+what_it_does_not_do: >
+  It carries no answers, solutions, keys, rubrics, scores, point values, due dates, submission
+  directions, LMS logistics, secure variants, or instructor-only notes — the lexicons refuse them
+  at validation and again on the rendered bytes. It includes no remote content and traverses no
+  path: figure sources resolve strictly under the session input root with symlinks refused.
+existing_source_verification_v0_4_0: >
+  DOCUMENTATION ONLY — the source grammar is unchanged. Under a plan that carries the PROPOSED,
+  DORMANT `content_origin` block (contract:assessment_draft_plan 0.5.0), the source is a
+  CARRIED-OVER copy of the prior draft's frozen source (_state/assessment_draft/assessment_source.yml
+  inside the produced prior tree), and the kernel compares the two as parsed structures at every
+  production and revision: `plan_ref` and `plan_digest` rebind to the new plan (plan_binding, always
+  permitted); `document_language` may be added or changed only when the plan permits
+  document_language; `alt_text` may be added or changed on a figure block only when the plan permits
+  figure_alt_text; and EVERYTHING ELSE — every directions paragraph, section, item, part, block,
+  table, list, formula, callout, figure source, digest, description, width, stimulus id,
+  `figures_root`, and `source_id` — must be equal, with no block added, removed, or reordered. A
+  difference outside that closed set refuses by path, and a permitted kind the plan did not permit
+  refuses by name. The historical grammar rules still apply first and unchanged: alt_text and
+  document_language remain refused by name under a historical appearance, and every string still
+  passes the key-free, machine-vocabulary, printable-character, raw-markup, and TeX-directive
+  screens. The prior frozen source is read only after the human access grant, the run-supplied
+  prior root, and the grant's named material reconcile; nothing here copies, infers, or defaults it.
+limitations: >
+  A validating source proves closed structure and clean vocabulary — never statistical correctness,
+  difficulty, fairness, or pedagogical quality; reading the assessment stays with the human.

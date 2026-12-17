@@ -1,0 +1,22 @@
+id: check:control_profile_structure
+kind: check
+version: 0.1.0
+title: Control-profile structure (structural)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/shared/control_profile_structure.yml
+executable: scripts/check_control_profile_structure.py
+provenance:
+  v2_source: curriculum-agent-v2 check:control_profile_structure (docs/control-profiles.md section 6)
+  disposition: port_with_rewrite
+summary: >
+  Read-only STRUCTURAL check of control-profile records: the id starts with control_profile; kind is
+  control_profile; profile_kind is base or child; selected_controls pin refs as type-slug-at-version with
+  required + trace_required, and an invariant selection is required and traced; inherits uses bare ids; no
+  override lowers a decision authority to automated; settings never name a control; resolution_rules carries
+  the safety booleans, all true; a base profile cites the four document-level invariants (rule, doc_path,
+  section, gloss). Structural evidence only — the resolver (check:run_resolution) enforces the canonical
+  floor-coverage and the no-weakening rule against the control records.
+limitations: structure only; certifies no authority, correctness, or completeness of the floor.

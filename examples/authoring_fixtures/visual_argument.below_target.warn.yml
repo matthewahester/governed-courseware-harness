@@ -1,0 +1,34 @@
+# SYNTHETIC warn fixture — INERT. A structurally complete stats-family plan whose counted artifacts fall
+# BELOW the declared minimum. Expected: 0 ERROR, >=1 WARN (unmet_visual_standard is advisory, never a gate).
+# SELECTION IS THE DISCRIMINATOR (rebound 2026-07-30; owner-ratified decision
+# `family_binding_by_discipline_name` = option B). This fixture's composition SELECTED
+# control:statistics_visual_argument_standard, which is why the standard binds here. `course_family`
+# below is metadata only and is NOT what activates it — the same fixture with any other course name
+# would still be bound, and a statistics-named course that did not select would not be.
+schema_type: visual_argument_plan
+bad_for: []
+warn_for: [visual_argument_plan]
+visual_argument_standard_selection: selected
+course_family: statistical_inference
+visual_need_decision: required
+visual_argument_plan:
+  visual_intensity: medium
+  page_profile: standard_note
+  minimum_visible_artifacts: 4
+  minimum_example_visuals: 2
+  required_visual_roles: [anchor, example_support]
+  code_scaffolds_count: paired_only
+  worked_examples:
+    - example_id: e1
+      visual_artifact_ids: [null_density, tail_shade]
+visual_artifacts:
+  - id: null_density
+    evidence_category: distribution_plot
+    visual_role: anchor
+    public_or_private: public
+    caption: "The null sampling distribution (synthetic)."
+  - id: tail_shade
+    evidence_category: shaded_region_plot
+    visual_role: example_support
+    public_or_private: public
+    caption: "The shaded tail beyond the observed statistic (synthetic)."

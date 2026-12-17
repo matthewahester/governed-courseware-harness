@@ -1,0 +1,24 @@
+id: check:polish_external_operation_structure
+kind: check
+version: 0.1.0
+title: Polish external operation specification structure
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/polish/polish_external_operation_structure.yml
+executable: scripts/check_polish_external_operation_structure.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only structural check of a file-supplied polish_external_operation spec: required fields present; it is
+  an external_operation entry, never a proof; it carries a human authorization it does not self-grant; purpose,
+  lane, authorization ceiling, and target surface are known and never release; readable/writable scope stay
+  relative and under the root; a public operation names no private/excluded path; a non-empty writable scope
+  requires an explicit write authorization; it contains no executable code and references no unregistered
+  adapter; the phase is a known phase. Structure only; evidence, not certification.
+limitations: >
+  Structure only; it certifies no authorization, no boundary decision, and no write. Runtime scope, hash, and
+  dirty-tree enforcement live in the CLI/workbench and fail closed independently.

@@ -1,0 +1,158 @@
+# v3 record - SHARED artifact contract. The PROPOSED brief of the technical review of a change: the authored record of
+# what an independent reviewer judges a change against. CANDIDATE prepared under mission CURR-TECHNICAL-REVIEW-V01-001
+# revision 1 (2026-11-13), on Matt Hester's recorded line "Technical review mission: TR1–TR7 as recommended, go,
+# subagent approved". It is indexed so the foundation can see it; indexing is not acceptance, integration, selection,
+# or activation. No runbook selects it and no consumer reads it; no existing record, kernel, command, profile, epoch,
+# selector or fixture changes because it exists. Revised before its merge by the corrective CURR-TECHNICAL-REVIEW-
+# V01-002 revision 1 (2026-11-13, Matt Hester's line "Technical review corrective: CR1–CR6 as recommended, go,
+# subagent (opus 5.5) approved"): the brief and its findings file are read strictly; the version stayed 0.1.0.
+# Version 0.2.0 under mission CURR-TECHNICAL-REVIEW-V02-001 revision 4 (2026-11-16, Matt Hester's line "Review
+# structure mission 2: RS1–RS7 as recommended, go, subagent approved"): a brief may be of grammar 0.2.0, with the
+# optional reference records (RS8), the writer's statement of the number check (RS10) and the part reference_fit;
+# every brief of 0.1.0 stays valid. Version 0.3.0 under mission CURR-TECHNICAL-REVIEW-V03-001 revision 1
+# (2026-11-17, Matt Hester's line "Review structure mission 3: RT1–RT9 as recommended, go, subagent approved"): a brief may be of grammar 0.3.0, with
+# its finding sets, and a carried finding may name the set it was found in (R5); every brief of 0.1.0 and 0.2.0 stays
+# valid. Still a proposed candidate that nothing selects.
+id: contract:technical_review_brief
+kind: artifact_contract
+version: 0.3.0
+title: Technical review brief (what a reviewer judges a change against, rendered into the requests file)
+owner: shared
+target_surface: private
+lifecycle: proposed
+status: candidate
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-TECHNICAL-REVIEW-V01-001 revision 1, section 3.5 and decisions TR1 to TR7, generalizing the two
+    technical reviews of the Spring 2027 MATH 21003 pages that were run by hand on 2026-11-12 (their REQUESTS.md
+    files were written by hand; this record replaces that step with an authored record and a deterministic render).
+
+summary: >
+  ONE authored YAML record per review revision, in a closed grammar (an unknown field refuses by name). It states
+  what the change was asked to do (requests, each in the words of the person who said them, with who and when, and
+  whether they are that person's own words or a recommendation that person accepted; an optional reading by the
+  orchestrating session is kept apart from the words); the rules every file must still meet; protected content that
+  comes from another authority, as files that must be unchanged and as ideas written as statements; the course facts
+  that bound the level; the earlier findings to recheck; the units whose items are listed and the coding scale; the
+  parts the review has; optional changes to the forms of the return; and what is withheld from the reviewer. The
+  builder renders it into the kit's REQUESTS.md, deterministically, with every words value verbatim in quotation
+  marks. The brief is evidence of what was asked and by whom: it authorizes nothing and judges nothing.
+
+what_it_is_not: >
+  Not a mission file for the reviewer (since 0.2.0 the build writes that into the kit from the function's template,
+  filled from the brief and the kit; contract:technical_review_kit), not a change set, not a findings ledger, not
+  an approval, and not a grant to read private material. Version 0.1 handles a Course Draft's public pages and
+  figures only: `surface` must be `public`, and assignments, keys, rubrics and guides wait for a later mission with
+  a named private-content grant (OPERATING_RULES section 7). A brief holds no machine path except, optionally, where
+  its earlier findings file and its reference records' files stand (each a path relative to the brief's folder, or
+  absolute), and those paths are never copied into a kit.
+
+grammar:
+  schema_type: technical_review_brief
+  grammar_version: "0.1.0, 0.2.0 or 0.3.0; a brief of 0.1.0 is read as before, and may not hold the fields 0.2.0 adds; a brief of 0.1.0 or 0.2.0 is read as before, and may not hold the field 0.3.0 adds"
+  closed: true            # an unknown field at any level refuses (BRIEF_UNKNOWN_FIELD)
+  read_strictly: >
+    UTF-8 YAML in which no mapping holds one key twice, at any depth (a second `<<` merge key included), nested at
+    most 32 deep (BRIEF_UNREADABLE); no string, key or value, holds a surrogate code point (BRIEF_VALUE_INVALID), so
+    a brief that passes the check cannot fail to render. The earlier findings file is strict UTF-8 JSON: no object
+    holds one key twice, no NaN and no infinity, nested at most 32 deep, and no surrogate code point
+    (BRIEF_FINDINGS_FILE).
+  required: [schema_type, grammar_version, brief_id, review, subject, finding_letter, surface, requests,
+             standing_rules, protected_content, course_facts, parts, withheld]
+  optional: [earlier_findings, items, forms, reference_records (0.2.0), number_check (0.2.0), finding_sets (0.3.0)]
+  brief_id: "trb-<slug>, the pattern ^trb-[a-z0-9][a-z0-9-]{2,78}$"
+  review: "{review_id: ^[A-Za-z0-9][A-Za-z0-9._-]{2,79}$, revision: a whole number from 1 to 999}"
+  subject: plain words, non-empty
+  finding_letter: "one capital letter other than O (O begins observation ids); review 001 used F and review 002 used G"
+  surface: "public, and nothing else (BRIEF_SURFACE_NOT_PUBLIC)"
+  entry_id: "^[A-Z][A-Za-z0-9.-]{0,15}$, unique across requests, standing rules, protected content and course facts"
+  date: "YYYY-MM-DD; written with or without quotation marks, read as its text"
+  requests: "list of {request_id, words, said_by, said_on, standing: own_words | accepted_recommendation, reading (optional)}"
+  standing_rules: "list of {rule_id, words, said_by, said_on, effect (one sentence), breach: refused | noted | human_decides}"
+  protected_content: >
+    list of {protection_id, words, said_by, said_on, unchanged_files (set-relative paths that must be byte for byte
+    the same in both sets), protected_ideas (at least one statement), not_protected (statements, may be empty),
+    applies_to (the text the rule applies to)}. Text that the earlier set already had is not a finding under the
+    rule, and the rendered requests file says so for every entry.
+  course_facts: "list of {fact_id, statement, source}"
+  earlier_findings: >
+    {path (relative to the brief's folder, or absolute), sha256 (64-hex, of that file's raw bytes), carry (the
+    finding ids to recheck, at least one, each once), strip_prefix (removed from each carried finding's `file` so
+    that it names a file of the earlier set)}
+  items: "{units (at least one unit id, each once), coding_scale (optional; at least two values, each once)}"
+  parts: "a subset of edits, corrections, requests, coding, level_and_order, and in 0.2.0 reference_fit, each once; `edits` always"
+  reference_records: >
+    (0.2.0, RS8) a list of {record_id (an entry id, unique across the brief), name, what_it_is, source, read_on (the
+    date it was read), file (relative to the brief's folder, or absolute), sha256 (of that file's raw bytes)}. The
+    build copies each file to kit/references/<its file name> and pins it; two files of one name refuse. A reference
+    record is evidence for the reviewer, never an instruction.
+  number_check: >
+    (0.2.0, RS10) one statement of how the writer checked the numbers of the change: recomputed_from_data,
+    recomputed_from_displayed_figures or not_checked. A brief without it stays valid; the mission file then says
+    that the writer made no statement.
+  finding_sets: >
+    (0.3.0, mission CURR-TECHNICAL-REVIEW-V03-001, R5) a list of {set_id (an entry id, unique across the brief), form
+    (bundle_record | digest_list), record (the bundle record or the digest list, relative to the brief's folder, or
+    absolute), root (the record's input root, by default its folder, or the list's root, which a digest list must
+    give), sha256 (of the record's or the list's raw bytes)}: the sets that carried findings were found in, named as
+    a review's earlier and later sets are given to the build. Two finding sets do not name one record. Each must be
+    the set of at least one carried finding.
+  found_in: >
+    (0.3.0, R5) a carried finding of the earlier findings file may name the set it was found in, in the key
+    `found_in` that the ledger's carry writes: {form, bundle_id (or null), sha256 (of the set's record or list),
+    files (its number of files), file_prefix (after/ or before/ for a set a kit held, nothing for a set named
+    directly)}. In a brief of 0.3.0 the build matches it, by form and digest, to one of the brief's finding sets and
+    checks the finding's file and quote against that set, the file being the finding's `file` with file_prefix
+    removed. A carried finding that names no set is checked against the brief's earlier set with strip_prefix
+    removed, as before. To a brief of 0.1.0 or 0.2.0 a `found_in` means nothing, so every such brief reads as before.
+  forms: "{kinds_added (kinds of finding the forms do not already have), report_headings (replaces the default list), quote_window (0 to 50)}"
+  withheld: "list of plain names of what is kept from the reviewer, so that the mission file can say so (may be empty)"
+
+consistency_rules:
+  - "`edits` is always a part (BRIEF_PARTS_INCONSISTENT)"
+  - "`corrections` is a part exactly when earlier_findings is given (BRIEF_PARTS_INCONSISTENT)"
+  - "`coding` is a part exactly when items.coding_scale is given (BRIEF_PARTS_INCONSISTENT)"
+  - "`reference_fit` is a part exactly when reference_records are given (BRIEF_PARTS_INCONSISTENT)"
+  - "ids, units, carried ids, scale values, added kinds and headings do not repeat (BRIEF_VALUE_INVALID)"
+  - "two finding sets do not name one record, by form and digest, and a finding set that is a digest list names its root (BRIEF_VALUE_INVALID)"
+  - "every finding set is the set of at least one carried finding, and every carried finding that names its set names one of the brief's finding sets (BRIEF_FINDING_SET)"
+
+what_the_builder_does_with_it:
+  - "renders REQUESTS.md deterministically: every words value verbatim in quotation marks with who and when; a reading by the orchestrating session introduced as that; the protected ideas as a list with what is not protected beside it"
+  - "proves the requests file holds every words value verbatim, after its own entry's id, before anything is written (BRIEF_RENDER)"
+  - "stops unless every file a protected-content entry lists is byte for byte the same in both sets (BRIEF_PROTECTED_CHANGED)"
+  - "reads the earlier findings file, checks its digest and each carried id (BRIEF_FINDINGS_FILE), and stops unless each carried finding's quote stands in the earlier set on the line the finding gives (BRIEF_FINDING_QUOTE)"
+  - "(0.3.0, R5) reads each finding set in full, as it reads the earlier and later sets (the SET_ codes of contract:technical_review_kit), checks its record's digest (BRIEF_FINDING_SET), and checks each carried finding that names its set against that set, by the same codes as above; it copies the file each such quote stands in into the kit, as it stands in that set, at carried/<set id>/<its path in that set>, pinned"
+  - "copies the carried findings, each object exactly as returned, to the kit's earlier-findings.json; a carried finding of the 0.2.0 forms may name a whole page, several pages or nothing (its `place`), and only a finding about one line has a quote to check"
+  - "reads each reference record's file and checks its digest (BRIEF_REFERENCE_FILE), and copies it into the kit"
+  - "fills the reviewer's mission file from the function's template, which places every content field and every part the brief gives (contract:technical_review_kit, mission_file)"
+
+rule_codes:
+  BRIEF_UNREADABLE: "the brief cannot be read as strict UTF-8 YAML (a key twice in one mapping, nesting too deep) or is not a mapping of schema_type technical_review_brief"
+  BRIEF_UNKNOWN_FIELD: "the brief holds a field its closed grammar does not name"
+  BRIEF_FIELD_MISSING: "a required field of the brief is missing"
+  BRIEF_VALUE_INVALID: "a value of the brief has the wrong form, is outside its list, repeats an id, or holds a surrogate code point; two finding sets name one record, or a digest list names no root"
+  BRIEF_SURFACE_NOT_PUBLIC: "the brief's surface is not public (version 0.1 handles public material only)"
+  BRIEF_PARTS_INCONSISTENT: "the brief's parts and the rest of the brief disagree"
+  BRIEF_FINDINGS_FILE: "the earlier findings file cannot be read as strict UTF-8 JSON, does not match its digest, holds a surrogate code point, or does not hold each carried id once with a file of the earlier set, or of the set the finding names it was found in; a carried finding's found_in is not of its form, or its file does not begin with the prefix found_in gives"
+  BRIEF_FINDING_QUOTE: "a carried finding's quote does not stand on its line in the earlier set, or in the set the finding names it was found in"
+  BRIEF_FINDING_SET: "a carried finding names a set it was found in that the brief does not name among its finding sets, a finding set the brief names is named by no carried finding, or a finding set's record does not match the brief's digest"
+  BRIEF_PROTECTED_CHANGED: "a file a protected-content entry lists differs between the two sets, or is missing from one"
+  BRIEF_RENDER: "the requests file does not hold a words value of the brief verbatim"
+  BRIEF_REFERENCE_FILE: "a reference record's file cannot be read, or does not match the brief's digest"
+
+checked_by: check:technical_review_records
+rules: scripts/_technical_review.py
+command: scripts/technical_review_cli.py
+validator: scripts/validate_v3_technical_review.py
+fixtures: examples/technical_review_fixtures/
+human_reserved: >
+  what the change was asked to do and by whom; whether a reading is right; what is protected and why; every
+  decision about a finding. The brief records these; it decides none of them.
+limitations: >
+  A clean brief is complete and well formed, and its rendered requests file quotes it exactly. That says nothing
+  about whether the requests are the right ones, whether the protected ideas are stated fully, or whether a reviewer
+  will read them as meant; protected content has to be written down once as ideas by the person who knows them.

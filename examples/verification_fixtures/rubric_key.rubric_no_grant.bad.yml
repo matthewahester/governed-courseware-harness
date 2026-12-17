@@ -1,0 +1,12 @@
+# SYNTHETIC bad fixture — INERT. Rubric criteria/scoring authored without the rubric_scoring operation grant.
+# Expected: BLOCK.
+schema_type: rubric_key_case
+bad_for: [rubric_key_separation]
+expect_error_contains: "rubric_scoring operation grant"
+artifact_kind: rubric_candidate
+criteria:
+  - {criterion: "correct model setup", descriptor: "identifies the governing relationship"}
+scoring: {points: 10}
+operation_grant: {operation: keying, grant_id: g1}
+acceptance_status: ready_for_human_review
+surface: private

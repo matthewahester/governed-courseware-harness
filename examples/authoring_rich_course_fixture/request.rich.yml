@@ -1,0 +1,317 @@
+# Wholly synthetic representative rich-course parity fixture. It is public-safe
+# test input only; no real course, private assessment, LMS, or release material
+# is named or read.
+schema_type: authoring_execution_request
+request_id: authoring-rich-course-synthetic-001
+authority:
+  authorization: draft
+  granted_by: "Synthetic Course Owner"
+  source: direct_human_request
+  scope: "Create one local wholly synthetic rich-course draft candidate for structural parity testing only."
+intake_brief:
+  schema_type: course_brief
+  syllabus_present: true
+  syllabus_status: syllabus_like
+  intended_run_purpose: author
+  requested_authorization: draft
+  materials_inventory:
+    - ref: request:synthetic-rich-course-brief
+      role: wholly synthetic public course-fixture input
+  source_access_limits: "Only the explicit wholly synthetic fixture files may be read; no external or private source is mined."
+  context_constraints_unknowns: "Correctness, accessibility conformance, rights confirmation, delivery, LMS, and release remain human decisions."
+  embedded_imperatives: []
+  production_authorized: false
+charter_confirmation:
+  value: human_confirmed
+  confirmation_ref: human_decision:synthetic-rich-course-charter-001
+  confirmed_by: "Synthetic Course Owner"
+  source: direct_human_request
+  scope: "Confirm bounded draft-only Authoring of the wholly synthetic rich-course fixture."
+operations:
+  - intake_diagnose
+  - author_course_shell
+  - author_public_assessment_outline
+  - author_week_slice
+resolver_requests:
+  intake_diagnose:
+    id: selection_request:synthetic_rich_intake
+    requested_runbook: runbook:intake:intake_diagnose
+    control_profile: control_profile:base_invariant
+    selected_controls: []
+    exercised_invariants: [control:boundary_public_private_lms]
+    invariant_notes:
+      control:release_human_authority: "No release action exists in this wholly synthetic intake."
+    template_profile_selection: []
+    operation: {lane: authoring, owner: authoring, authorization: diagnose, target_surface: private}
+  author_course_shell:
+    id: selection_request:synthetic_rich_shell
+    requested_runbook: runbook:authoring:author_course_shell
+    control_profile: control_profile:base_invariant
+    selected_controls:
+      - control:course_site_family_profile
+    exercised_invariants: [control:boundary_public_private_lms]
+    invariant_notes:
+      control:release_human_authority: "No release action exists in this wholly synthetic shell."
+    template_profile_selection:
+      - template_profile: template_profile:site_layout_quarto_public_course
+        expected_kind: site_layout
+        expected_surface: public
+    operation: {lane: authoring, owner: authoring, authorization: draft, target_surface: public}
+  author_public_assessment_outline:
+    id: selection_request:synthetic_rich_outline
+    requested_runbook: runbook:authoring:author_public_assessment_outline
+    control_profile: control_profile:base_invariant
+    selected_controls:
+      - control:assessment_before_lessons
+    exercised_invariants: [control:boundary_public_private_lms]
+    invariant_notes:
+      control:release_human_authority: "No release action exists in this wholly synthetic outline."
+    template_profile_selection:
+      - template_profile: template_profile:assessment_layout_continuous_practice_exams
+        expected_kind: assessment_layout
+        expected_surface: public
+    operation: {lane: authoring, owner: authoring, authorization: draft, target_surface: public}
+  author_week_slice:
+    id: selection_request:synthetic_rich_weeks
+    requested_runbook: runbook:authoring:author_week_slice
+    # The GENERATED-DRAFT composition, not the bare invariant floor. Selecting it is what makes the two
+    # observed-evidence checks evaluable on the ordinary path: the composition names the anatomy profile that
+    # describes what this runtime emits, and every structural observed expectation is inherited from the
+    # weekly default unchanged (the settings resolver refuses a child that would relax one).
+    control_profile: control_profile:authoring_weekly_course_page_v3_generated_draft
+    selected_controls:
+      - control:multiple_representations_visual_reasoning
+      - control:statistics_visual_argument_standard
+      - control:worked_examples_cognitive_load
+    exercised_invariants:
+      - control:boundary_public_private_lms
+      - control:accessibility_rendered_review
+    invariant_notes:
+      control:release_human_authority: "No release action exists in these wholly synthetic week drafts."
+    template_profile_selection:
+      - template_profile: template_profile:page_anatomy_rich_course_notes_labs
+        expected_kind: page_anatomy
+        expected_surface: public
+    operation: {lane: authoring, owner: authoring, authorization: draft, target_surface: public}
+course:
+  course_id: synthetic-evidence-and-interpretation
+  title: "Synthetic Evidence and Interpretation"
+  # REQUIRED. This fixture declares a NON-statistics family, so
+  # control:statistics_visual_argument_standard does not bind and the runtime records the check
+  # `not_applicable` WITH a reason — the honest counterpart to the stats-family fixture in
+  # examples/authoring_runtime_fixtures/request.clean.yml. Between them the two runtime fixtures cover
+  # both branches; an UNDECLARED family is now an error and is covered by
+  # examples/authoring_fixtures/visual_argument.undeclared_family.bad.yml.
+  course_family: research_methods
+  site_role: complete_course_material
+  outcomes:
+    - id: OUT_01
+      label: "Describe a synthetic pattern using a stated assumption."
+      assessment_category: checkpoint
+    - id: OUT_02
+      label: "Compare two synthetic representations before making an interpretation."
+      assessment_category: lab
+    - id: OUT_03
+      label: "Communicate a bounded interpretation and its limitation."
+      assessment_category: project
+rich_course_manifest:
+  schema_type: synthetic_rich_course_manifest
+  fixture_class: wholly_synthetic
+  code_execution: disabled
+  source_authority_map:
+    schema_type: source_authority_map
+    sources:
+      - source_id: source:synthetic_course_brief
+        source_role: sequence
+        license_status: "verified synthetic-fixture authorization for bounded test use only; not a rights certification"
+        allowed_operations: [adapt_with_attribution]
+        public_private_status: public
+        source_tier: 1
+        assessment_use_rule: "Public assessment shape only; no item, key, score, date, or delivery detail."
+        unresolved_license_questions: "Human rights confirmation remains reserved; this structural fixture makes no production or release rights determination."
+      - source_id: source:synthetic_relationship_map
+        source_role: example_ecology
+        license_status: "verified synthetic-fixture authorization for bounded test use only; not a rights certification"
+        allowed_operations: [adapt_with_attribution]
+        public_private_status: public
+        source_tier: 1
+        assessment_use_rule: "Public illustration only; no assessment content."
+        unresolved_license_questions: "Human rights confirmation remains reserved; this structural fixture makes no production or release rights determination."
+      - source_id: source:synthetic_comparison_grid
+        source_role: terminology
+        license_status: "verified synthetic-fixture authorization for bounded test use only; not a rights certification"
+        allowed_operations: [adapt_with_attribution]
+        public_private_status: public
+        source_tier: 1
+        assessment_use_rule: "Public illustration only; no assessment content."
+        unresolved_license_questions: "Human rights confirmation remains reserved; this structural fixture makes no production or release rights determination."
+      - source_id: source:synthetic_lab_activity
+        source_role: references
+        license_status: "verified synthetic-fixture authorization for bounded test use only; not a rights certification"
+        allowed_operations: [adapt_with_attribution]
+        public_private_status: public
+        source_tier: 1
+        assessment_use_rule: "Public practice description only; no grading or delivery detail."
+        unresolved_license_questions: "Human rights confirmation remains reserved; this structural fixture makes no production or release rights determination."
+  assets:
+    - asset_id: asset:relationship_map
+      source_id: source:synthetic_relationship_map
+      source_path: assets/relationship-map.svg
+      target_path: assets/relationship-map.svg
+      sha256: 900d22675507ac29f8cd149caa1d9ca5942dd211e2dc311a4cd0c9ce8c419f89
+      media_type: image/svg+xml
+      alt_text: "Synthetic prompt, pattern, and interpretation relationship map."
+    - asset_id: asset:comparison_grid
+      source_id: source:synthetic_comparison_grid
+      source_path: assets/comparison-grid.svg
+      target_path: assets/comparison-grid.svg
+      sha256: 56bd8a99c8cec155508b28cff08b015894e2c69d233571a4cb7594290a45bba5
+      media_type: image/svg+xml
+      alt_text: "Synthetic grid comparing an initial claim and evidence to inspect."
+  labs:
+    - lab_id: lab:relationship_walkthrough
+      slug: relationship-walkthrough
+      title: "Relationship walkthrough"
+      overview: "Use the synthetic relationship map to separate a prompt, a visible pattern, and a bounded interpretation."
+      activities:
+        - "Name the stated assumption before describing the synthetic pattern."
+        - "Write one interpretation and one limitation in ordinary language."
+      source_ids: [source:synthetic_relationship_map, source:synthetic_lab_activity]
+      asset_ids: [asset:relationship_map]
+      execution: disabled
+    - lab_id: lab:comparison_notebook
+      slug: comparison-notebook
+      title: "Comparison notebook"
+      overview: "Use the synthetic comparison grid to distinguish a concise claim from the evidence needed to support it."
+      activities:
+        - "Place the supplied statement in the initial-claim column."
+        - "List the assumption and pattern required before a conclusion is written."
+      source_ids: [source:synthetic_comparison_grid, source:synthetic_lab_activity]
+      asset_ids: [asset:comparison_grid]
+      execution: disabled
+  resources:
+    - resource_id: resource:synthetic_course_brief
+      title: "Synthetic course brief"
+      description: "A compact wholly synthetic course context used only to anchor the fixture route graph."
+      source_ids: [source:synthetic_course_brief]
+    - resource_id: resource:relationship_map
+      title: "Synthetic relationship map"
+      description: "A local inert SVG used for a visual-reasoning note and a static lab route."
+      source_ids: [source:synthetic_relationship_map]
+    - resource_id: resource:comparison_grid
+      title: "Synthetic comparison grid"
+      description: "A local inert SVG used for comparison practice and a static lab route."
+      source_ids: [source:synthetic_comparison_grid]
+  routes:
+    - {route_id: route:home, kind: home, path: index.qmd, source_ids: [source:synthetic_course_brief], asset_ids: [], links: [route:notes_index, route:labs_index, route:resources, route:assessment_outline]}
+    - {route_id: route:syllabus, kind: syllabus, path: syllabus.qmd, source_ids: [source:synthetic_course_brief], asset_ids: [], links: [route:assessment_outline]}
+    - {route_id: route:schedule, kind: schedule, path: schedule.qmd, source_ids: [source:synthetic_course_brief], asset_ids: [], links: [route:week_one, route:week_two, route:week_three]}
+    - {route_id: route:notes_index, kind: notes_index, path: notes/index.qmd, source_ids: [source:synthetic_course_brief], asset_ids: [], links: [route:week_one, route:week_two, route:week_three]}
+    - {route_id: route:week_one, kind: week_note, path: notes/week-01-framing-an-interpretation.qmd, source_ids: [source:synthetic_course_brief, source:synthetic_relationship_map], asset_ids: [asset:relationship_map], links: [route:lab_relationship, route:resources]}
+    - {route_id: route:week_two, kind: week_note, path: notes/week-02-comparing-claims.qmd, source_ids: [source:synthetic_course_brief, source:synthetic_comparison_grid], asset_ids: [asset:comparison_grid], links: [route:lab_comparison, route:resources]}
+    - {route_id: route:week_three, kind: week_note, path: notes/week-03-writing-a-bounded-conclusion.qmd, source_ids: [source:synthetic_course_brief, source:synthetic_lab_activity], asset_ids: [], links: [route:lab_relationship, route:lab_comparison, route:assessment_outline]}
+    - {route_id: route:labs_index, kind: labs_index, path: labs/index.qmd, source_ids: [source:synthetic_lab_activity], asset_ids: [], links: [route:lab_relationship, route:lab_comparison]}
+    - {route_id: route:lab_relationship, kind: lab, path: labs/relationship-walkthrough.qmd, source_ids: [source:synthetic_relationship_map, source:synthetic_lab_activity], asset_ids: [asset:relationship_map], links: [route:week_one]}
+    - {route_id: route:lab_comparison, kind: lab, path: labs/comparison-notebook.qmd, source_ids: [source:synthetic_comparison_grid, source:synthetic_lab_activity], asset_ids: [asset:comparison_grid], links: [route:week_two]}
+    - {route_id: route:resources, kind: resource_index, path: resources.qmd, source_ids: [source:synthetic_course_brief, source:synthetic_relationship_map, source:synthetic_comparison_grid], asset_ids: [], links: [route:week_one, route:week_two, route:week_three]}
+    - {route_id: route:assessment_outline, kind: assessment_outline, path: assessment-outline.qmd, source_ids: [source:synthetic_course_brief], asset_ids: [], links: [route:week_one, route:week_two, route:week_three]}
+  visual_plans:
+    - {visual_id: visual:relationship_map, asset_id: asset:relationship_map, source_ids: [source:synthetic_relationship_map]}
+    - {visual_id: visual:comparison_grid, asset_id: asset:comparison_grid, source_ids: [source:synthetic_comparison_grid]}
+  assessment_outline_categories: [checkpoint, quiz, homework, lab, exam_midterm, project, exam_final]
+weeks:
+  - week_id: week-01
+    slug: week-01-framing-an-interpretation
+    title: "Week 1: Framing an interpretation"
+    overview: "Start with a synthetic prompt, identify the stated assumption, and separate the observed pattern from the interpretation."
+    learning_focus:
+      - "Identify the assumption that bounds a synthetic interpretation."
+      - "Describe a visible pattern without extending it beyond the supplied evidence."
+    worked_example: "A synthetic prompt states an assumption and reports a pattern. The interpretation names both rather than treating the pattern as a universal conclusion."
+    practice: "Write a two-sentence interpretation that names the assumption and one limitation."
+    misconceptions:
+      - "A visible synthetic pattern does not by itself establish every possible explanation."
+    source_pointers: ["Synthetic course brief", "Synthetic relationship map"]
+    source_ids: [source:synthetic_course_brief, source:synthetic_relationship_map]
+    resource_ids: [resource:synthetic_course_brief, resource:relationship_map]
+    lab_ids: [lab:relationship_walkthrough]
+    next_week_bridge: "Next, compare an initial claim with the evidence needed to support it."
+    visual:
+      decision: recommended
+      rationale: "The local relationship map makes the assumption-to-pattern-to-interpretation sequence explicit."
+      plan:
+        visual_id: visual:relationship_map
+        asset_id: asset:relationship_map
+        visual_role: conceptual_relation
+        meaning_bearing: true
+        teaching_purpose: "Show the synthetic relationship before learners write an interpretation."
+        provenance_posture: synthetic
+        artifact_relationship:
+          linked_example_ids: [week-01]
+          representation_translation: "The adjacent prose names the same sequence."
+          page_placement: "within visual reasoning"
+        accessibility_strategy:
+          essential_message: "A bounded interpretation depends on a stated assumption and visible pattern."
+          short_alt: "Synthetic relationship map."
+          nonvisual_equivalent: "Adjacent text states the prompt, pattern, and interpretation sequence."
+          human_review_note: "Rendered accessibility review remains human-reserved."
+        generation_engine: local_static_svg
+        caption: "Synthetic relationship map for the worked example."
+  - week_id: week-02
+    slug: week-02-comparing-claims
+    title: "Week 2: Comparing claims"
+    overview: "Compare a concise synthetic claim with the evidence and assumptions that must be inspected before it can support an interpretation."
+    learning_focus:
+      - "Separate an initial claim from the evidence used to evaluate it."
+      - "Explain why an assumption belongs beside a pattern in a comparison."
+    worked_example: "A synthetic claim is placed beside a synthetic evidence list. The comparison identifies what the claim does not yet establish."
+    practice: "Revise a short claim so it states the evidence it depends on and a limitation."
+    misconceptions:
+      - "A concise claim is not stronger merely because it omits its assumption."
+    source_pointers: ["Synthetic comparison grid", "Synthetic lab activity"]
+    source_ids: [source:synthetic_course_brief, source:synthetic_comparison_grid]
+    resource_ids: [resource:comparison_grid]
+    lab_ids: [lab:comparison_notebook]
+    next_week_bridge: "Finally, combine the comparison steps into a bounded written conclusion."
+    visual:
+      decision: recommended
+      rationale: "The local comparison grid keeps claim and evidence visually distinct."
+      plan:
+        visual_id: visual:comparison_grid
+        asset_id: asset:comparison_grid
+        visual_role: comparison
+        meaning_bearing: true
+        teaching_purpose: "Separate a claim from the evidence needed to support it."
+        provenance_posture: synthetic
+        artifact_relationship:
+          linked_example_ids: [week-02]
+          representation_translation: "The adjacent prose explains both grid columns."
+          page_placement: "within visual reasoning"
+        accessibility_strategy:
+          essential_message: "An interpretation needs both an initial claim and inspectable evidence."
+          short_alt: "Synthetic comparison grid."
+          nonvisual_equivalent: "Adjacent text contrasts the claim and evidence columns."
+          human_review_note: "Rendered accessibility review remains human-reserved."
+        generation_engine: local_static_svg
+        caption: "Synthetic comparison grid for the worked example."
+  - week_id: week-03
+    slug: week-03-writing-a-bounded-conclusion
+    title: "Week 3: Writing a bounded conclusion"
+    overview: "Assemble a synthetic conclusion that names the claim, the evidence pattern, the assumption, and a limitation."
+    learning_focus:
+      - "Compose a short conclusion that remains within supplied synthetic evidence."
+      - "State one limitation rather than implying an unbounded conclusion."
+    worked_example: "A synthetic conclusion is revised to name the evidence pattern, the assumption, and the condition under which the interpretation should not be extended."
+    practice: "Draft a bounded conclusion using the checklist from the two static lab routes."
+    misconceptions:
+      - "A limitation is part of a careful conclusion, not an afterthought."
+    source_pointers: ["Synthetic course brief", "Synthetic lab activity"]
+    source_ids: [source:synthetic_course_brief, source:synthetic_lab_activity]
+    resource_ids: [resource:synthetic_course_brief]
+    lab_ids: [lab:relationship_walkthrough, lab:comparison_notebook]
+    next_week_bridge: "A human author chooses any subsequent topic after reviewing this synthetic fixture."
+    visual:
+      decision: not_needed
+      rationale: "The two previously linked local static visuals are referenced by the lab routes; this writing-focused page needs no additional visual."
+output:
+  course_root: generated-synthetic-rich-course

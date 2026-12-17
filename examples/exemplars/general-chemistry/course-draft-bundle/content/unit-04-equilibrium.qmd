@@ -1,0 +1,240 @@
+# Unit 4: Chemical Equilibrium
+
+::: {.callout-note}
+These notes belong to a synthetic demonstration course. An AI model wrote them. The situations, samples and measurements in them are invented for teaching; constants such as molar masses, the gas constant and standard enthalpies are ordinary reference values, and no text is copied from a published book or website.
+:::
+
+## The question this unit answers
+
+A chemistry stockroom keeps three sealed glass tubes of the same reddish-brown gas. One tube goes into ice water and fades to pale tan. A second goes into hot water and turns deep brown. The third stays on the bench. Back at room temperature, all three look alike again, although nothing entered or left any tube.
+
+The brown gas is nitrogen dioxide, $\mathrm{NO_2}$. Two $\mathrm{NO_2}$ molecules can join to make colorless dinitrogen tetroxide, $\mathrm{N_2O_4}$, which can split apart again:
+
+$$\mathrm{N_2O_4(g) \rightleftharpoons 2\,NO_2(g)}$$
+
+Why does the color stop changing, even though molecules keep reacting both ways? How much of each gas does a settled tube hold? What happens if you add more of one gas, squeeze the tube, warm it, or add a catalyst? And which of those changes alter where the mixture ends up, and which change only how fast it gets there?
+
+### Why where a reaction ends up differs from how fast it gets there
+
+How much ammonia does a fertilizer plant make per pass through its reactor? How much oxygen does blood pick up at a mountain town? Each question has two parts. Where the reaction ends up is the equilibrium composition, set by the equilibrium constant. How fast it gets there is kinetics, set by rate constants and energy barriers. A reaction can have an enormous equilibrium constant and still not happen on a human timescale, and a catalyst can bring a reaction to equilibrium in minutes instead of days while leaving the final mixture exactly as it was. Keeping the two parts apart, and knowing which changes touch which, is the main skill of this unit.
+
+## What you will be able to do
+
+By the end of this unit you should be able to:
+
+- explain dynamic equilibrium as equal forward and reverse rates, and tell from a concentration-time graph when a mixture has reached it;
+- write the equilibrium constant expression $K_c$ for a balanced equation and say what a large or small $K$ means;
+- calculate the reaction quotient $Q$ and compare it with $K$ to predict the direction of net reaction;
+- use a reaction table (initial, change, equilibrium) to find equilibrium concentrations;
+- predict how changing a concentration, a gas volume or the temperature shifts an equilibrium, and name the one change that alters $K$;
+- explain why a catalyst shortens the time to reach equilibrium but leaves $K$ and the equilibrium composition unchanged.
+
+## Words we will use carefully
+
+- **Dynamic equilibrium.** The state in which the forward and reverse reactions run at equal rates, so concentrations stop changing while both reactions continue.
+- **Equilibrium constant, $K$.** A number, fixed for a reaction at a given temperature: product concentrations over reactant concentrations at equilibrium, each raised to the power of its coefficient. Written $K_c$ when concentrations are in moles per liter.
+- **Reaction quotient, $Q$.** The same expression as $K$, evaluated with the concentrations present at any moment.
+- **Equilibrium composition.** The concentrations of all species at equilibrium, also called the position of equilibrium. Many compositions share one $K$.
+- **Shift.** Net reaction forward or in reverse after a disturbance, lasting until $Q$ equals $K$ again.
+- **Le Chatelier's principle.** A disturbed equilibrium responds with net reaction that partly counteracts the disturbance.
+- **Rate constant, $k$.** The constant in a rate law: $k_f$ forward, $k_r$ reverse. It grows with temperature.
+- **Activation energy, $E_a$.** The energy barrier on the path from reactants to products; the reverse reaction has its own.
+- **Catalyst.** A substance, not used up, that provides a lower-barrier pathway and speeds the forward and reverse reactions alike.
+
+## What equilibrium is
+
+### Equal and opposite rates
+
+Start a sealed tube with pure $\mathrm{N_2O_4}$. The forward reaction is one molecule splitting, so its rate is proportional to the $\mathrm{N_2O_4}$ concentration: forward rate $= k_f[\mathrm{N_2O_4}]$. The reverse reaction needs two $\mathrm{NO_2}$ molecules to meet, so its rate goes as the square of their concentration: reverse rate $= k_r[\mathrm{NO_2}]^2$. Square brackets mean concentration in moles per liter.
+
+At first the forward reaction runs fast and the reverse cannot run at all. As $\mathrm{N_2O_4}$ is used up the forward reaction slows; as $\mathrm{NO_2}$ builds up the reverse speeds up. When the two rates meet, $\mathrm{N_2O_4}$ forms exactly as fast as it splits, and the concentrations and the color hold steady. Both reactions keep running; only the net change has stopped.
+
+![Modeled approach to equilibrium for dinitrogen tetroxide and nitrogen dioxide](../assets/figures/unit-04/approach-to-equilibrium.svg){fig-alt="Modeled curves: from 0.100 mol/L N2O4, N2O4 falls to 0.050 and NO2 rises to 0.100 mol/L by about time 4; below, the forward rate falls from 40 and the reverse rate rises from 0 until both equal 20."}
+
+The curves are modeled from the two rate laws with invented rate constants, in arbitrary time units, since the real gas settles faster than the eye can follow. In the top panel the concentrations change quickly, then level off at 0.100 mol/L $\mathrm{NO_2}$ and 0.050 mol/L $\mathrm{N_2O_4}$. In the bottom panel the forward rate falls and the reverse rate rises until they are equal, and that is exactly when the top curves go flat. A flat line on a concentration-time graph means equilibrium, not a stopped reaction.
+
+Setting the two rates equal gives the equilibrium constant:
+
+$$k_f[\mathrm{N_2O_4}] = k_r[\mathrm{NO_2}]^2 \quad\Longrightarrow\quad \frac{[\mathrm{NO_2}]^2}{[\mathrm{N_2O_4}]} = \frac{k_f}{k_r} = K_c.$$
+
+For an elementary (single-step) reaction like this one, $K$ is the ratio of the forward and reverse rate constants. The model's ratio is 0.20, and the final concentrations agree: $0.100^2 / 0.050 = 0.20$. Remember this ratio; it explains why a catalyst cannot move an equilibrium.
+
+### Writing the equilibrium constant
+
+For a balanced equation $\mathrm{a\,A + b\,B \rightleftharpoons c\,C + d\,D}$, products go on top and reactants underneath, each raised to the power of its coefficient:
+
+$$K_c = \frac{[\mathrm{C}]^c\,[\mathrm{D}]^d}{[\mathrm{A}]^a\,[\mathrm{B}]^b}, \qquad \text{for example} \qquad \mathrm{H_2(g) + I_2(g) \rightleftharpoons 2\,HI(g)}, \quad K_c = \frac{[\mathrm{HI}]^2}{[\mathrm{H_2}]\,[\mathrm{I_2}]}.$$
+
+Three rules keep the expression right. Pure solids and pure liquids are left out, because adding more of a pure solid does not make it more concentrated; for $\mathrm{CaCO_3(s) \rightleftharpoons CaO(s) + CO_2(g)}$ the whole expression is $K_c = [\mathrm{CO_2}]$, and water acting as the solvent is left out too. $K$ belongs to the equation as written, so the reverse reaction $\mathrm{2\,HI \rightleftharpoons H_2 + I_2}$ has the constant $1/K_c$. And in this course $K$ is a plain number without units. Gases also have a $K_p$, written with partial pressures; this unit uses $K_c$.
+
+### What the size of K tells you
+
+A $K$ much greater than 1 means the equilibrium mixture is mostly products; a $K$ much less than 1, mostly reactants; a $K$ near 1, comparable amounts of both. For hydrogen and iodine here $K_c = 50$, and in the first worked example 78 percent of the hydrogen reacts: a lot, but not all.
+
+Take care when coefficients are not all 1. In the modeled tube, $K_c = 0.20$ is less than 1, yet the mixture holds twice as much $\mathrm{NO_2}$ as $\mathrm{N_2O_4}$, because a concentration below 1 mol/L shrinks when squared. $K$ is a ratio of powers, not a simple ratio of products to reactants.
+
+Above all, $K$ says nothing about speed. Burning methane to carbon dioxide and liquid water releases 890.5 kJ per mole (from the formation enthalpies of Unit 3), and its $K$ is so large that essentially no methane would remain at equilibrium, yet the gas and air mixing at a stove burner do not react until a flame or spark starts them. $K$ tells you where a reaction is headed, not whether it gets there in a microsecond or a million years.
+
+### Comparing Q with K
+
+Put the concentrations present right now into the $K$ expression and you have the reaction quotient $Q$. If $Q < K$, there is too little product for equilibrium and net reaction runs forward. If $Q > K$, there is too much product and net reaction runs in reverse. If $Q = K$, the mixture is at equilibrium.
+
+![Comparing Q with K tells which way a mixture will react](../assets/figures/unit-04/q-versus-k.svg){fig-alt="Log number line of Q for H2 + I2 and 2 HI with K = 50: Q below K (16.7, just after adding H2) means net forward reaction; Q above K (200, just after adding HI) means net reverse; at Q = K no net change."}
+
+The log scale fits values from 0.1 to 1000 on one line. Both marked mixtures began as the equilibrium mixture of the second worked example. Adding 0.200 mol of hydrogen dropped $Q$ to 16.7, so that mixture reacts forward; adding 1.000 mol of hydrogen iodide instead raised $Q$ to 200, so that one reacts in reverse. Either way, net reaction carries $Q$ toward $K$ and stops when they match. Think of $K$ as the target and $Q$ as where the mixture is now; a shift is the trip between them.
+
+## Disturbing an equilibrium
+
+Le Chatelier's principle predicts that a disturbed mixture partly undoes the disturbance. Comparing $Q$ with $K$ is the reasoning underneath, and it also tells you whether the disturbance moved $Q$ while $K$ stayed fixed, or moved $K$ itself.
+
+### Changing a concentration
+
+Adding a reactant enlarges the bottom of $Q$, so $Q$ falls below $K$ and net reaction runs forward, using up part of what was added. Removing a product has the same effect. Adding a product or removing a reactant pushes $Q$ above $K$ and drives net reaction in reverse. $K$ itself never changes; the mixture settles at new concentrations that satisfy the same $K$.
+
+The offset is only partial: in the second worked example, a flask uses up only about 39 percent of some added hydrogen. Industry exploits removal: an ammonia plant condenses ammonia out of the gas leaving its reactor, which keeps $Q$ below $K$ when the unreacted gas is sent around again. Adding more of a pure solid causes no shift, because the solid does not appear in $K$.
+
+### Changing the volume of a gas mixture
+
+Squeezing a gas mixture into a smaller volume raises every concentration by the same factor, and whether that moves $Q$ depends on the moles of gas on each side. Halve the volume of the modeled tube, which held 0.050 mol/L $\mathrm{N_2O_4}$ and 0.100 mol/L $\mathrm{NO_2}$, and both concentrations double for an instant:
+
+$$Q = \frac{(0.200)^2}{0.100} = 0.40 = 2K_c.$$
+
+Because $Q > K$, net reaction runs in reverse, toward $\mathrm{N_2O_4}$, the side with fewer moles of gas. A reaction table gives a new equilibrium of 0.122 mol/L $\mathrm{N_2O_4}$ and 0.156 mol/L $\mathrm{NO_2}$, again with $K_c = 0.20$; for a tube squeezed from 1.00 L to 0.500 L, the gas falls from 0.150 mol to 0.139 mol. The brown deepens at once, then fades part of the way back, ending darker than at the start.
+
+Compression favors the side with fewer moles of gas; expansion favors the side with more. With equal moles of gas on both sides, as in $\mathrm{H_2 + I_2 \rightleftharpoons 2\,HI}$, the factors cancel in $Q$ and nothing shifts. Pressure acts only through the concentrations, or partial pressures, of the reacting gases: argon pumped into a rigid tube raises the total pressure but leaves each reacting partial pressure alone (Dalton's law, [Unit 2](unit-02.qmd)), so nothing shifts.
+
+### Changing the temperature, the one change that alters K
+
+Concentration and volume changes move $Q$ away from a fixed $K$. A temperature change moves $K$ itself, so a mixture that was at equilibrium suddenly is not. The sign of $\Delta H$ from [Unit 3](unit-03.qmd) sets the direction. For an endothermic reaction ($\Delta H > 0$), warming raises $K$ and the mixture shifts toward products; for an exothermic reaction ($\Delta H < 0$), warming lowers $K$ and it shifts toward reactants. To remember this, treat heat as a reactant (endothermic) or a product (exothermic) and apply Le Chatelier's principle.
+
+Rates explain why. For a single-step reaction, $\Delta H$ is roughly the forward barrier minus the reverse barrier, so an endothermic reaction has the taller barrier going forward. Warming speeds every reaction, but it multiplies the rate constant with the taller barrier by more. From 25 °C to 35 °C, for example, a rate constant with a 60 kJ/mol barrier grows about 2.2 times and one with a 120 kJ/mol barrier about 4.8 times (from the Arrhenius equation in Chapter 12 of the textbook). So for an endothermic reaction $k_f$ outgrows $k_r$ and their ratio $K$ rises. Temperature is the one change that acts on both questions at once: where the reaction ends up and how fast it gets there.
+
+### Where it ends up versus how fast it gets there
+
+On a concentration-time graph, where the reaction ends up is the level at which the curves go flat; how fast it gets there is how steeply they approach that level. A catalyst affects only the steepness. It offers a pathway with a lower barrier between the same reactants and products, so it lowers the top of the hill and leaves both valleys where they were.
+
+![A catalyst lowers the forward and the reverse barrier by the same amount](../assets/figures/unit-04/energy-profile-catalyst.svg){fig-alt="Schematic energy profile with invented values: reactants at 0, products at -50 kJ/mol. A catalyst lowers the peak from 180 to 120, so the forward barrier drops 180 to 120 and the reverse 230 to 170; the energy change stays -50."}
+
+The energies in this schematic are invented. Lowering the peak by 60 kJ/mol cuts the forward climb from 180 to 120 kJ/mol and the reverse climb from 230 to 170 kJ/mol, the same 60 kJ/mol off each, while $\Delta H = -50$ kJ/mol is untouched. (A real catalyzed path often has several smaller humps; one keeps the picture simple.) Equal barrier drops multiply $k_f$ and $k_r$ by the same factor, so their ratio $K$ does not change.
+
+![Modeled runs with and without a catalyst reach the same equilibrium concentrations](../assets/figures/unit-04/catalyst-same-endpoint.svg){fig-alt="Modeled curves from 0.500 mol/L H2 and I2: with both rate constants multiplied by 4, HI gets 99 percent of the way to 0.780 in about 7 minutes instead of 27; both runs end at HI 0.780 and H2 and I2 0.110 mol/L."}
+
+This graph is modeled with invented rate constants for the hydrogen and iodine reaction, starting from the first worked example's concentrations. The dashed run has a catalyst that multiplies both $k_f$ and $k_r$ by 4, and its curves are the solid ones squeezed in time by a factor of 4: 99 percent of the way in about 7 minutes instead of 27. Both runs end at 0.780 mol/L hydrogen iodide and 0.110 mol/L each of hydrogen and iodine. Same final levels, different steepness: that is a rate effect.
+
+![What moves an equilibrium and what changes only how fast it is reached](../assets/figures/unit-04/shift-versus-speed.svg){fig-alt="Causal diagram: concentration or gas volume change makes Q differ from K, then net shift; temperature changes K and both rates; catalyst raises both rates by the same factor, shortening the time; crossed arrow from catalyst to composition."}
+
+The diagram sorts the unit's causes into two bands. In the upper band a concentration or gas volume change makes $Q$ differ from $K$, a temperature change alters $K$, and either leads to a net shift. In the lower band the forward and reverse rates set the time to reach equilibrium. Only temperature reaches both bands; the catalyst's arrow to the composition is crossed out.
+
+## Worked example: equilibrium concentrations from a reaction table
+
+A sealed 2.00 L steel vessel at a fixed high temperature is charged with 1.00 mol of hydrogen and 1.00 mol of iodine vapor. For this example take $K_c = 50$, a value of the size measured for this reaction near 450 °C. Find the equilibrium concentrations.
+
+**Step 1: write the expression.** For $\mathrm{H_2(g) + I_2(g) \rightleftharpoons 2\,HI(g)}$, $K_c = [\mathrm{HI}]^2 / ([\mathrm{H_2}]\,[\mathrm{I_2}]) = 50$.
+
+**Step 2: starting concentrations and direction.** Each reactant starts at $1.00\ \text{mol} / 2.00\ \text{L} = 0.500$ mol/L, with no hydrogen iodide, so $Q = 0$. Since $Q < K$, net reaction runs forward.
+
+**Step 3: the reaction table.** Let $x$ be the concentration of hydrogen that reacts, in mol/L; the same amount of iodine reacts and twice as much hydrogen iodide forms.
+
+| | $[\mathrm{H_2}]$ (mol/L) | $[\mathrm{I_2}]$ (mol/L) | $[\mathrm{HI}]$ (mol/L) |
+|---|---|---|---|
+| Initial | 0.500 | 0.500 | 0 |
+| Change | $-x$ | $-x$ | $+2x$ |
+| Equilibrium | $0.500 - x$ | $0.500 - x$ | $2x$ |
+
+**Step 4: solve for x.** Substituting the equilibrium row,
+
+$$50 = \frac{(2x)^2}{(0.500\ \text{mol/L} - x)^2}.$$
+
+Both sides are perfect squares because the reactants started equal, so take square roots, with $\sqrt{50} = 7.071$:
+
+$$7.071\,(0.500\ \text{mol/L} - x) = 2x \quad\Longrightarrow\quad 3.536\ \text{mol/L} = 9.071\,x \quad\Longrightarrow\quad x = 0.3898\ \text{mol/L}.$$
+
+The negative root gives $x = 0.697$ mol/L, more hydrogen than the vessel ever held, so it is rejected.
+
+**Step 5: the equilibrium concentrations.**
+
+$$[\mathrm{H_2}] = [\mathrm{I_2}] = 0.500 - 0.3898 = 0.110\ \text{mol/L}, \qquad [\mathrm{HI}] = 2(0.3898) = 0.780\ \text{mol/L}.$$
+
+In the 2.00 L vessel that is 1.56 mol of hydrogen iodide, with 0.220 mol each of hydrogen and iodine left.
+
+**Checking the result.** With unrounded values, $(0.7795)^2 / (0.1102)^2 = 0.6076 / 0.01214 = 50.0$, matching $K$. Hydrogen atoms balance: $2(0.1102) + 0.7795 = 1.000$ mol/L, the same as the $2(0.500)$ at the start. And the size is sensible: a large but not enormous $K$ converted 78 percent of the hydrogen and left a fair amount of each reactant. The solid curves in the catalyst graph level off at exactly these values.
+
+## Worked example: disturbing an equilibrium and checking K
+
+A 1.00 L flask at the same temperature ($K_c = 50$) holds an equilibrium mixture of 0.100 mol hydrogen, 0.200 mol iodine and 1.000 mol hydrogen iodide. Then 0.200 mol more hydrogen is injected, with volume and temperature unchanged. Which way does the mixture react, and where does it settle?
+
+**Step 1: confirm equilibrium.** $(1.000)^2 / (0.100 \times 0.200) = 50$, as it should be.
+
+**Step 2: compute Q just after the injection.** Hydrogen jumps to 0.300 mol/L while the others are unchanged:
+
+$$Q = \frac{(1.000)^2}{(0.300)(0.200)} = 16.7.$$
+
+Because $Q < K$, net reaction runs forward, using up hydrogen and iodine; Le Chatelier's principle agrees.
+
+**Step 3: the reaction table.**
+
+| | $[\mathrm{H_2}]$ (mol/L) | $[\mathrm{I_2}]$ (mol/L) | $[\mathrm{HI}]$ (mol/L) |
+|---|---|---|---|
+| Just after injection | 0.300 | 0.200 | 1.000 |
+| Change | $-x$ | $-x$ | $+2x$ |
+| New equilibrium | $0.300 - x$ | $0.200 - x$ | $1.000 + 2x$ |
+
+**Step 4: solve for x.** The sides are not perfect squares now, so expand and use the quadratic formula (concentrations in mol/L):
+
+$$50 = \frac{(1.000 + 2x)^2}{(0.300 - x)(0.200 - x)} \quad\Longrightarrow\quad 1.000 + 4.000x + 4x^2 = 3.000 - 25.00x + 50x^2,$$
+
+$$46x^2 - 29.00x + 2.000 = 0, \qquad x = \frac{29.00 \pm \sqrt{841.0 - 368.0}}{92} = \frac{29.00 \pm 21.75}{92}.$$
+
+The roots are $x = 0.0788$ and $x = 0.552$ mol/L. The larger would use more iodine than the flask holds, so $x = 0.0788$ mol/L.
+
+**Step 5: the new equilibrium.**
+
+$$[\mathrm{H_2}] = 0.300 - 0.0788 = 0.221\ \text{mol/L}, \quad [\mathrm{I_2}] = 0.200 - 0.0788 = 0.121\ \text{mol/L}, \quad [\mathrm{HI}] = 1.000 + 0.158 = 1.158\ \text{mol/L}.$$
+
+![Modeled response of the hydrogen iodide equilibrium to added hydrogen](../assets/figures/unit-04/adding-hydrogen.svg){fig-alt="Modeled curves over 60 minutes: H2 0.100, I2 0.200, HI 1.000 mol/L until H2 jumps to 0.300 at minute 10; then H2 settles at 0.221, I2 at 0.121, HI at 1.158. K equals 50 before and after."}
+
+The graph is modeled with invented rate constants, so its time scale is illustrative; its final levels are the ones just calculated. At the injection only hydrogen jumps; then hydrogen falls, iodine falls although nobody touched it, and hydrogen iodide rises, until all three go flat.
+
+**Checking the result.** $(1.158)^2 / (0.2212 \times 0.1212) = 50.0$: every concentration changed, but $K$ did not. Only 0.0788 of the 0.200 mol/L added hydrogen reacted, about 39 percent, so hydrogen settled between its old value and its value just after injection, the partial offset Le Chatelier's principle promises.
+
+**Step 6: a temperature change instead.** Return to the brown tubes. From the formation enthalpies, $\Delta H^\circ = 2(+33.2) - (+9.16) = +57.2$ kJ for $\mathrm{N_2O_4(g) \longrightarrow 2\,NO_2(g)}$, so the forward reaction is endothermic and warming raises $K$. The instant a tube enters hot water its concentrations are unchanged, so $Q$ still equals the old $K$, now smaller than the new $K$; net reaction runs forward and the brown deepens. In ice water $K$ falls below $Q$, net reaction runs in reverse, and the color pales. In Steps 1 to 5, $Q$ moved and $K$ stayed; here $K$ moved and $Q$ stayed. Both are real shifts.
+
+### The same reasoning in a new setting: oxygen and hemoglobin at high altitude
+
+Hemoglobin carries oxygen from the lungs to the tissues. Each molecule has four binding sites that fill cooperatively, but one simplified equation captures the direction of each effect here, though not the numbers:
+
+$$\mathrm{Hb + O_2 \rightleftharpoons HbO_2}, \qquad K = \frac{[\mathrm{HbO_2}]}{[\mathrm{Hb}]\,[\mathrm{O_2}]}.$$
+
+At a mountain town the air is still about 21 percent oxygen, but the total pressure is lower, so by Dalton's law the partial pressure of oxygen is lower and less oxygen dissolves in blood passing through the lungs. A smaller $[\mathrm{O_2}]$ pushes $Q$ above $K$, net reaction runs in reverse, and a smaller fraction of the hemoglobin carries oxygen. That is one reason visitors feel short of breath.
+
+Over days to weeks the body makes more red blood cells, and so more hemoglobin. More $\mathrm{Hb}$ pushes $Q$ below $K$, net reaction runs forward, and the blood carries more oxygen in total although the air is unchanged. Body temperature holds steady, so $K$ never changes; every effect comes through $Q$.
+
+Notice the two clocks. Oxygen binds and unbinds in well under a second, so blood reaches equilibrium on every pass through the lungs; the weeks of adjustment are the time needed to build red cells, not the time the equilibrium takes.
+
+## A misreading to avoid
+
+A common claim is "adding a catalyst shifts equilibrium toward products". It is tempting because a catalyst does make products appear sooner: at 5 minutes, the catalyzed run in the modeled graph holds 0.759 mol/L hydrogen iodide and the other only 0.546 mol/L. Wait until both stop changing, though, and they hold the same 0.780 mol/L.
+
+The energy profile shows why. A catalyst lowers the barrier for the forward and the reverse reaction alike, by the same amount, because it lowers the one hilltop they share. Both reactions speed up by the same factor. For an elementary step $K = k_f/k_r$, and multiplying top and bottom by the same factor leaves it unchanged. That has to be so: $K$ depends only on the reactants, the products and the temperature, not on the path between them. So $K$, the equilibrium composition and $\Delta H$ all stay the same; only the time to reach equilibrium shrinks.
+
+Contrast the changes that really do shift an equilibrium: adding or removing a reactant or product, or changing the volume of a gas mixture with unequal moles of gas, moves $Q$ away from $K$; changing the temperature moves $K$ away from $Q$. A catalyst does neither.
+
+One nuance trips up careful readers. Ammonia synthesis, $\mathrm{N_2(g) + 3\,H_2(g) \rightleftharpoons 2\,NH_3(g)}$, is exothermic, with $\Delta H^\circ = 2(-45.9) = -91.8$ kJ, so a cooler reactor has a larger $K$. Without a catalyst, though, the reaction is far too slow at temperatures where $K$ is favorable. An iron catalyst lets the plant run cooler than it otherwise could. The higher yield then comes from the cooler temperature, which raised $K$; the catalyst only made that temperature workable.
+
+## Try it yourself
+
+These are for practice; nothing here is handed in.
+
+1. Write $K_c$ for (a) $\mathrm{2\,SO_2(g) + O_2(g) \rightleftharpoons 2\,SO_3(g)}$, (b) $\mathrm{CaCO_3(s) \rightleftharpoons CaO(s) + CO_2(g)}$ and (c) $\mathrm{2\,SO_3(g) \rightleftharpoons 2\,SO_2(g) + O_2(g)}$. How is the constant for (c) related to that for (a)? One expression should contain a single concentration.
+2. A 2.00 L vessel at the temperature of the worked examples starts with 1.20 mol of hydrogen iodide only. Write the expression for $\mathrm{2\,HI \rightleftharpoons H_2 + I_2}$, find its constant, and find the equilibrium concentrations. Most of the hydrogen iodide should remain; if it does not, check which way up you wrote the constant.
+3. A sealed syringe holds $\mathrm{N_2O_4}$ and $\mathrm{NO_2}$ at equilibrium. For each change, say whether $Q$ changes, whether $K$ changes, which way net reaction runs, and whether the brown ends darker or paler: (a) halving the volume; (b) injecting more $\mathrm{NO_2}$; (c) adding argon with the plunger held fixed; (d) adding a catalyst; (e) warming the syringe. Only one of the five alters $K$.
+4. Start from the original equilibrium mixture of the second worked example and inject 0.500 mol of hydrogen iodide instead. Compute $Q$, predict the direction, and find and check the new equilibrium concentrations. $Q$ should come out a little more than twice $K$, and the new hydrogen iodide concentration should land between 1.0 and 1.5 mol/L.
+5. In water, pink $\mathrm{[Co(H_2O)_6]^{2+}}$ and chloride form blue $\mathrm{[CoCl_4]^{2-}}$: $\mathrm{[Co(H_2O)_6]^{2+}(aq) + 4\,Cl^-(aq) \rightleftharpoons [CoCl_4]^{2-}(aq) + 6\,H_2O(l)}$. A tube turns blue in hot water and pink in ice water. (a) Is the forward reaction endothermic or exothermic? (b) What happens to the color when chloride is added? (c) Would a catalyst make the tube bluer at room temperature? Water, the solvent, stays out of the expression.
+
+## Where to read more
+
+These notes are the course text, and their flasks and tubes are invented to keep the arithmetic clear. For a second explanation and more practice, the free [OpenStax Chemistry 2e](https://openstax.org/books/chemistry-2e/pages/1-introduction) covers this unit in Chapter 13, Fundamental Equilibrium Concepts. The section on catalysis in Chapter 12, Kinetics, shows energy profiles with and without a catalyst, and the same chapter introduces activation energy and the Arrhenius equation. The [syllabus](../syllabus.qmd) shows where this unit sits in the course, and the [resources page](../resources/index.qmd) lists the free tools the course uses.
+
+## Where this goes next
+
+This unit leaned on partial pressures from [Unit 2](unit-02.qmd) and the sign of $\Delta H$ from [Unit 3](unit-03.qmd). [Unit 5](unit-05.qmd), Review and Synthesis, brings stoichiometry, gases, enthalpy and equilibrium together in problems that need several of them at once, and keeps asking the question this unit practiced: does a change move where a system ends up, or only how fast it gets there?

@@ -1,0 +1,11 @@
+# SYNTHETIC boundary-decision fixture — INERT. An unrecognized content_class ('graded') must FAIL CLOSED —
+# an unknown or mis-cased content class is never treated as non-protected (that would fail open).
+schema_type: boundary_decision
+name: unknown content_class fails closed
+target_surface: public
+authorization: promote_public
+content_class: graded
+private_read_grant: false
+accessibility_need: false
+ambiguous: false
+expected: deny

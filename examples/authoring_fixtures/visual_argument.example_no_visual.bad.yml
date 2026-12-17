@@ -1,0 +1,31 @@
+# SYNTHETIC bad fixture — INERT. A major worked example with neither a visual move nor a recorded
+# no_visual_rationale (prose + formulas alone is not a visual move). Expected: BLOCK.
+# SELECTION IS THE DISCRIMINATOR (rebound 2026-07-30; owner-ratified decision
+# `family_binding_by_discipline_name` = option B). This fixture's composition SELECTED
+# control:statistics_visual_argument_standard, which is why the standard binds here. `course_family`
+# below is metadata only and is NOT what activates it — the same fixture with any other course name
+# would still be bound, and a statistics-named course that did not select would not be.
+schema_type: visual_argument_plan
+bad_for: [visual_argument_plan]
+warn_for: []
+visual_argument_standard_selection: selected
+course_family: statistical_inference
+visual_need_decision: required
+visual_argument_plan:
+  visual_intensity: medium
+  page_profile: standard_note
+  minimum_visible_artifacts: 1
+  minimum_example_visuals: 0
+  required_visual_roles: [anchor]
+  code_scaffolds_count: paired_only
+  worked_examples:
+    - example_id: e1
+      visual_artifact_ids: [null_density]
+    - example_id: e2
+      # neither visual_artifact_ids nor a no_visual_rationale
+visual_artifacts:
+  - id: null_density
+    evidence_category: distribution_plot
+    visual_role: anchor
+    public_or_private: public
+    caption: "The null sampling distribution (synthetic)."

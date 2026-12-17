@@ -1,0 +1,13 @@
+# SYNTHETIC bad fixture — INERT. A rubric treats a verification result as rubric/pedagogical acceptance.
+# Expected: BLOCK (verification evidence does not establish rubric quality or acceptance; human-reserved).
+schema_type: rubric_key_case
+bad_for: [rubric_key_separation]
+expect_error_contains: "treated as rubric acceptance"
+artifact_kind: rubric_candidate
+criteria:
+  - {criterion: "correct model setup", descriptor: "identifies the governing relationship"}
+scoring: {points: 10}
+operation_grant: {operation: rubric_scoring, grant_id: g2}
+verification_establishes_acceptance: true
+acceptance_status: ready_for_human_review
+surface: private

@@ -1,0 +1,28 @@
+id: check:artifact_accessibility_profile
+kind: check
+version: 0.1.0
+title: Artifact accessibility profile governance (structural + authority-safety)
+check_type: structural
+automated_or_reviewer: automated
+blocking: false
+descriptive_only: false
+canonical_path: checks/polish/artifact_accessibility_profile.yml
+executable: scripts/check_artifact_accessibility_profile.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only STRUCTURAL + AUTHORITY-SAFETY check of an artifact accessibility profile
+  (template_kind: artifact_accessibility_profile), per docs/accessibility-readiness-model.md. It REUSES
+  polish_profile_eval.profile_authority_escalations (the runtime authority-safety guard) so the static and
+  runtime halves cannot drift, and reuses polish_page_anatomy.is_private_path for boundary safety. It
+  validates the CLOSED eight-check source-level set, the posture rules (an `assisted` check may never be a
+  blocking `required` automated pass), the four-way distinction (technical target vs institutional policy
+  vs legal applicability vs human-reserved conformance), the human-reserved conformance block, and the
+  OFFLINE source-register pin (a path, never a live URL). Evidence, not certification. Exit 0 = clean;
+  writes nothing. `--self-test` validates every canonical artifact-accessibility profile plus the bad
+  fixtures under examples/artifact_accessibility_profile_fixtures/.
+limitations: >
+  Governs the profile RECORD's shape and authority-safety only. It certifies no accessibility conformance
+  and grants nothing; the rendered human + assistive-technology verdict stays human-reserved.

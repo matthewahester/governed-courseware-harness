@@ -1,0 +1,18 @@
+# SYNTHETIC run choices for the route fixture syn-3350: the plan id, a placeholder target (the validator
+# sets a world's own), and each lab's per-run fields. Not record content.
+schema_type: course_draft_offering_run_choices
+plan_id: cdp-syn-3350-f2099
+target_root: out/syn-3350-draft
+labs:
+  unit-02:
+    title: 'Lab: Approximating a posterior on a grid'
+    purpose: See which posterior summaries a grid approximation recovers easily and which need a much finer grid,
+      by comparing grid results with the exact Beta posterior for seven successes in twenty trials.
+    workload: about 60 minutes, in class or at home
+    setup:
+    - r
+    demonstration: expected
+    downloads:
+    - name: grid-posterior.R
+      role: starter_code
+      purpose: A script that prints the exact posterior summaries and their grid approximations on three grids.

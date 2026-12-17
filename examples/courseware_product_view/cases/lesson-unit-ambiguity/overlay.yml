@@ -1,0 +1,16 @@
+case_id: lesson-unit-ambiguity
+base: course-no-links
+remove:
+  - course/__site__/schedule.html
+  - course/__site__/site_libs/quarto-html/quarto.js
+  - course/__site__/styles/course.css
+  - course/__site__/syllabus.html
+replace:
+  - course/__state__/course_draft/local_render_evidence.yml
+  - course/__state__/course_draft/production_receipt.yml
+add:
+  - course/__site__/notes/unit-01-extra.html
+  - course/__site__/notes/unit-09.html
+  - course/notes/unit-01-extra.qmd
+  - course/notes/unit-09.qmd
+materialized_sha256: 454802c45b9104219ba71e240251a91b3fd27e300e1094b5b307c15a649c550b

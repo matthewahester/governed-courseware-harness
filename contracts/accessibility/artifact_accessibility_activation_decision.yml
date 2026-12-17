@@ -1,0 +1,81 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape). v3-native.
+# It introduces NO parallel authorization system: this is a HUMAN DECISION record, recorded in the shape of
+# the existing contract:human_decision_trace and bound to a profile id + VERSION. It confers no write,
+# correctness, accessibility, release, or operating authority, and it is not a route to one. It is the
+# activation twin of contract:polish_course_family_profile_decision, for the accessibility profile family.
+id: contract:artifact_accessibility_activation_decision
+kind: artifact_contract
+version: 0.1.0
+title: Artifact accessibility activation decision (technical-target selection)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+governing_model: docs/accessibility-readiness-model.md
+summary: >
+  The recorded human TECHNICAL-TARGET selection that ACTIVATES an artifact accessibility profile
+  (docs/accessibility-readiness-model.md §§3-4, §12). A profile at lifecycle:active is treated as active by
+  the runnable Accessibility Readiness operation ONLY under a resolvable activation_decision_ref pointing at a
+  record of this shape; a proposed profile carries none. The decision selects the required technical target (a
+  governed WCAG version+level) and, optionally, an advisory forward target. It is recorded in the shape of
+  contract:human_decision_trace and binds to the profile id + VERSION, so a stale-version or unbound record
+  activates nothing.
+why_the_profile_cannot_carry_this: >
+  contract:artifact_accessibility_profile forbids self-activation (activated, is_active,
+  institutional_selection, confirmed_target, target_selection, selected_for_institution), and `lifecycle` is
+  descriptive metadata that grounds nothing. Only a verified, externally-recorded human selection of this
+  shape activates a profile; nothing else substitutes — not an operation spec, a report, durable state, a
+  fixture, an observation record, or analyzer output.
+schema_type: artifact_accessibility_activation_decision
+required_top_fields:
+  - schema_type                 # artifact_accessibility_activation_decision
+  - decisions                   # a human_decision_trace entry list; each entry as below
+required_fields_per_decision:
+  - decision_id
+  - decision_type               # accessibility_technical_target_selection (NEVER accessibility_conformance — that is the human-reserved VERDICT)
+  - decision_maker              # a named HUMAN; a model-authored decider is refused
+  - decision_source             # direct_human_response | explicit_decision_file
+  - date
+  - status                      # passed_by_human for a made selection; else ready_for_human_review | blocked | deferred_with_reason
+  - prepared_evidence
+  - profile_ref                 # the profile id this selection activates
+  - profile_version             # the profile VERSION it was made against; a stale version binds nothing
+  - selection                   # {selected: bool, selected_technical_target, required_within_profile, forward_target?{target, posture: advisory}}
+optional_fields:
+  - scope_statement
+  - rationale
+  - grants_no_authority         # the five explicit false declarations, if present, mirror the profile's
+  - limitations
+governed_vocabularies:
+  decision_type: [accessibility_technical_target_selection]
+  decision_source: [direct_human_response, explicit_decision_file]
+  selected_technical_target: [wcag_2_1_A, wcag_2_1_AA, wcag_2_2_A, wcag_2_2_AA]
+  forward_target_posture: [advisory]
+binding_rule: >
+  A selection ACTIVATES a profile only when EVERY binding holds: schema_type, a governed decision_type, a
+  governed decision_source, a human decision_maker, a date, status passed_by_human WITH that decision_maker,
+  profile_ref == the pinned profile id, profile_version == the pinned profile version, selection.selected ==
+  true, a governed selection.selected_technical_target, and selected_technical_target == the profile's own
+  selected_technical_target. Any failure is fail-closed AND DISCLOSED — a record that does not bind is
+  reported with its reasons and the profile is treated as NOT active. A forward_target, if named, is advisory
+  only and is never substituted for the required target.
+selection_vs_posture_grounding: >
+  This record is the TARGET selection (§12 required-before-build). It does NOT by itself ground the
+  required-vs-advisory POSTURE of any check as institutionally binding — that is a separate institutional
+  policy decision (model §3, point 2). Absent that separate grounding, a target-derived `required` check is
+  evaluated at ADVISORY posture and the downgrade is recorded, exactly as the Format-and-Course-Consistency
+  evaluator downgrades an ungrounded required expectation.
+what_a_decision_may_not_do:
+  - confer write authorization, name a writable scope, or carry an authorized preview id
+  - certify accessibility conformance, correctness, source legality, or release readiness
+  - decide legal applicability, institutional coverage, a population tier, a compliance date, or an exception
+  - set a gate status, or advance the accessibility conformance decision (control:accessibility_rendered_review)
+  - ground a check as institutionally binding (that is a separate institutional policy decision)
+persisted_in: contract:human_decision_trace
+checked_by: check:trace_evidence_structure
+consumed_by: runbook:polish:polish_accessibility_readiness
+limitations: >
+  Binds a profile's technical-target ACTIVATION only. Evidence for a human decision about REVIEW SHAPE; it
+  certifies no accessibility conformance and grants no operating or write authority of any kind.

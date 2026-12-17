@@ -1,0 +1,165 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (AW-1: the preview receipt).
+id: contract:weekly_authoring_preview_receipt
+kind: artifact_contract
+version: 0.1.0
+title: Weekly Authoring preview receipt (one staged candidate, independently observed)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  closes: >
+    the gap between "a candidate was produced" and "we know what it is". A writer that reported its own
+    output would be the tautological check this repository exists to remove: the verdict on a candidate has
+    to come from somewhere the writer does not control.
+summary: >
+  The durable record of ONE authorization-bound preview run: which plan and composition, which grant and
+  whether it validated, exactly what course context was read, exactly what was written into the staging
+  root, how the candidate differs from its source, what the INDEPENDENT observer found, the checks and
+  gates, the unresolved warnings, the human-reserved decisions, whether the grant was spent, and the
+  measured proof that the accepted course did not change.
+what_it_does_not_do: >
+  It never calls the candidate approved, accepted, promoted, publishable, deployable, or release-ready, and
+  it carries no field a later step could read as any of those.
+
+# --- the one rule the record shape exists to enforce ---------------------------------------------------
+the_writer_does_not_grade_its_own_work: >
+  `independent_observation` is produced by `check:page_observed_anatomy` and
+  `check:page_observed_visual_evidence` run over the STAGED BYTES — the same checks that judge a produced
+  course page, unmodified, with no privileged path for an artifact this operation wrote. The writer's
+  `composition` record describes what it DID; it is never an input to what the candidate IS. A receipt whose
+  disposition disagreed with its properties would be the failure this separation exists to prevent, so the
+  disposition is DERIVED from the properties rather than asserted beside them.
+
+required_fields:
+  - schema_type                      # weekly_authoring_preview_receipt
+  - run_id
+  - prepared_on
+  - requested_by
+  - mode                             # preview_only
+  - candidate_disposition            # a LIFECYCLE (process position), not a gate_status
+  - candidate_disposition_reason
+  - plan                             # plan identity, digest, target, selected composition, anatomy profile
+  - grant                            # grant identity, issuer, validation result, authorized staging root
+  - grant_exercise                   # state · ledger · whether the single use was spent
+  - course_context_read              # every file read, with digests; and what was NOT read
+  - staging_writes                   # every file written, with digests; refused assets; any write error
+  - difference                       # source-to-candidate difference + the generic counterfactual
+  - independent_observation          # the observer's per-property dispositions and provenance
+  - checks
+  - gates                            # canonical gate_status values only
+  - unresolved_warnings
+  - human_reserved_decisions
+  - accepted_course_unchanged        # MEASURED byte-identity of the course
+  - ready_for_human_review
+  - not_approved
+  - no_application_path              # every capability key exactly false
+  - limitations
+
+candidate_disposition_values:
+  staged_ready_for_human_review: >
+    every observed obligation the resolved composition evaluates is met. This is material for a human to
+    read; it is not an acceptance and not a claim that the page is good.
+  staged_with_advisory_findings: >
+    every REQUIRED obligation is met and at least one advisory expectation is not. A human decides whether
+    that matters; the harness may not convert a pedagogical judgement into an automated rejection, and may
+    not convert it into a pass either.
+  staged_with_failed_evidence: >
+    at least one required obligation is unmet, or the observation records did not reconcile. The candidate
+    remains staged and is NOT ready for review.
+  staged_partially_written: >
+    the authorized write did not complete. The candidate is not observed, is not reported successful, and
+    the grant is reported spent because the staging root was measurably touched.
+  not_staged_refused: >
+    the operation refused before any authorized write.
+disposition_is_a_lifecycle_not_a_gate: >
+  docs/vocabulary.md keeps `lifecycle` (process position) and `gate_status` (readiness of a check) apart,
+  and RP-1 set the precedent with `plan_state`. This record adds no third ladder: readiness lives in
+  `gates` and in the observer's per-property statuses, in the canonical words.
+
+gate_vocabulary:
+  plan_consumable: passed_automated | blocked
+  draft_authorization: passed_by_human | blocked
+  staging_boundary: passed_automated | blocked
+  accepted_course_unchanged: passed_automated | blocked
+  candidate_written: passed_automated | blocked
+  observed_evidence: the OBSERVER's aggregate, carried through unchanged
+  human_review: not_started
+  application: not_applicable
+gate_note: >
+  `draft_authorization` is `passed_by_human` because a person issued the grant, and nothing in this
+  operation can close it automatically. `human_review` is ALWAYS `not_started`: a run may not record a human
+  verdict (OPERATING_RULES.md sections 8-9), and `_check_accounting.RUNTIME_ASSIGNABLE` excludes
+  `passed_by_human` and `ready_for_human_review` from what a runtime may assign to itself. `application` is
+  `not_applicable` because AW-1 HAS no application path — not because one was skipped.
+
+course_context_read_is_a_record_not_a_description: >
+  Every file the run opened is listed with its observed digest and its raw byte hash, and the enumeration is
+  bounded to the target's own directory: the target plus its public sibling weeks. The shared observer
+  refuses a private-marked path outright, so a private sibling cannot be read even by accident. `not_read`
+  states the classes deliberately excluded, so a reader can tell a boundary that held from a boundary
+  nobody tested.
+
+difference_carries_its_own_control: >
+  `difference.course_context_influence` records the SAME human supplement composed against an EMPTY starting
+  state with the profile's default labels, and its digest. If the candidate equalled that counterfactual,
+  the course contributed nothing and the operation would be producing a standalone template regardless of
+  what its prose claimed. The claim is therefore measurable rather than asserted.
+
+no_application_path: >
+  Every key in this block is exactly `false`: may_write_the_accepted_course, may_overwrite_the_target_page,
+  may_open_a_polish_repair, may_promote_the_candidate, may_change_a_release_gate, may_deploy_or_publish,
+  may_write_lms, may_render, may_execute_page_code, may_read_private_assessment_content. It is a statement
+  about the code, and `scripts/validate_v3_authoring_preview.py` discharges it two ways: by source
+  inspection of the modules, and by running a full successful preview with every write into the accepted
+  course intercepted and made to raise.
+
+checked_by: >
+  scripts/authoring_preview.py builds it and scripts/validate_v3_authoring_preview.py asserts its shape,
+  its reconciliation through scripts/_check_accounting.py, and its run report's six required sections
+  (contract:run_report).
+executable: scripts/authoring_preview.py
+validator: scripts/validate_v3_authoring_preview.py
+reuses: >
+  scripts/_artifact_observation.py (the observer), scripts/check_page_observed_anatomy.py and
+  scripts/check_page_observed_visual_evidence.py (the two observed-evidence checks, unmodified),
+  scripts/_observed_expectations.py (the canonical resolver), scripts/_check_accounting.py (the
+  declared-vs-discharged and per-property accounting), scripts/authoring_run_plan.py (RP-1's own
+  fail-closed consumption seam), and scripts/_authoring_runtime.py (the shared page-assembly seam and the
+  target/private/boundary guards). No parallel observer, resolver, renderer, profile system, or writer is
+  introduced.
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+  - control:source_authority_classification
+# --- the claim ceiling, carried ON the record as `claim_ceiling` -----------------------------------------
+claim_ceiling: >
+  Every receipt carries a `claim_ceiling` block, from
+  `scripts/authoring_preview.claim_ceiling()`, stating four things that are easy to get wrong in either
+  direction:
+
+    * GRANT AUTHORSHIP is policy-attributed, checked against known automation and fabrication markers. It is
+      NOT cryptographic identity authentication; nothing verifies that the person named wrote the file.
+    * THE OPERATION is authorization-bound STAGED REVISION ASSEMBLY: a bounded read of an existing course, a
+      human's requested change applied to one existing page using the human's own text, laid out under the
+      resolved anatomy in the course's own vocabulary, staged outside the course, then independently
+      observed.
+    * SUBSTANTIVE PEDAGOGICAL PROSE is HUMAN SUPPLIED under this operation. The harness carries no canned
+      section prose and no default that could occupy an anatomy role, and refuses placeholder or
+      sub-threshold text rather than writing it.
+    * WHAT THE HARNESS CONTRIBUTES is structure, course context, staging, and independent evaluation.
+      AW-1 does NOT demonstrate autonomous pedagogical authorship, application, or pedagogical suitability;
+      a clean observation means the artifact carries what the composition expects to be able to SEE.
+
+  Understating this would hide a real write path behind modest prose. Overstating it would let "a governed
+  harness produced a weekly page" be read as "the harness can write a course", which is not close to true.
+
+private_public_boundary: >
+  A PRIVATE record. It names staged paths under `_state`-class scratch and carries observer prose; it is
+  never placed on a public render allow-list and never reaches a published site.
+limitations: >
+  Evidence, not certification. A clean observation means the artifact carries what the resolved composition
+  expects to be able to see. It certifies no mathematical or statistical correctness, no pedagogical
+  adequacy, no interpretation quality, no accessibility conformance, no source rights, and no release
+  readiness. Presence is not quality.

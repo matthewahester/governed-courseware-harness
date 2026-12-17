@@ -1,0 +1,35 @@
+# Resolver request for the REAL read-only Format and Course Consistency inspection of the Integral
+# Transforms public lesson notes. Resolves against v3 canonical records only.
+#
+# It is READ-ONLY by construction: `authorization: diagnose` is the ceiling, and the operation entry type
+# it drives has no writable scope and no write-authorization path. The `authoring` lane binds the OWNER and
+# SURFACE the inspected pages belong to (public course material); it does not make this run a writer.
+id: selection_request:format_consistency_integral_transforms_notes
+requested_runbook: runbook:polish:polish_format_consistency
+control_profile: control_profile:base_invariant
+selected_controls:
+  - policy:polish_format_consistency
+  - policy:polish_route_and_disposition
+  - control:course_site_family_profile
+exercised_invariants:
+  - control:boundary_public_private_lms
+invariant_notes:
+  control:release_human_authority: >
+    A read-only inspection never releases; no release, deploy, or publication gate is flipped or claimed.
+  control:source_authority_classification: >
+    The inspection reads page STRUCTURE only. It makes no source-legality claim, and the notes' own
+    source_authorization field is observed as metadata, never adjudicated.
+  control:accessibility_rendered_review: >
+    The profile records the STRUCTURAL presence of an accessibility-notes section. Accessibility
+    conformance is a human-reserved sign-off this run neither performs nor prepares.
+  policy:narrative_charter_wins: >
+    An inspection binds an existing accepted artifact set; no intake or charter is present to conflict.
+template_profile_selection:
+  - template_profile: template_profile:course_family_page_anatomy_reading_guide_unit_note
+    expected_kind: course_family_page_anatomy
+    expected_surface: public
+operation:
+  lane: authoring
+  authorization: diagnose
+  target_surface: public
+  owner: authoring

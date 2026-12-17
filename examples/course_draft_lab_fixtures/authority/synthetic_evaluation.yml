@@ -1,0 +1,42 @@
+# SYNTHETIC EVALUATION AUTHORITY — committed SOURCE only (the candidate instructional-lab family).
+#
+# The Course Draft kernel never reads this file. It reads a lab authority only from its fixed governed path,
+# decisions/authoring/course_draft_instructional_lab_synthetic_evaluation.yml, which the committed repository
+# does not contain. The lab validator copies this file there inside its own disposable repository mirror, and
+# nowhere else, so the lab lifecycle can be exercised end to end on the two synthetic syllabi below.
+#
+# It claims NO human decision (human_decision: none), carries no decision maker, and admits ONLY the exact
+# (syllabus digest, synthetic course id) pairs listed: a real course's syllabus has a different digest, so a
+# real course can never run under it, even if this record were copied somewhere it should not be. It is not an
+# activation; the owner's activation is a different record in a different grammar, described in the proposal.
+schema_type: course_draft_instructional_lab_authority
+authority_id: cdl-synthetic-evaluation-v01
+authority_kind: synthetic_evaluation
+status: synthetic_evaluation_only
+recorded_by: >-
+  the CURR-COURSE-DRAFT-LAB-PRODUCTION-V01-001 validation fixtures (operating session); no human decided anything
+  recorded here
+human_decision: none
+capability:
+  record: decisions/authoring/course_draft_instructional_lab_v01_proposal.yml
+  sha256: 09d3346edb7162a8c1b3a6489f4d0e04135b60c46e8b75d3c95b76afa1e70108
+admits:
+  - syllabus: examples/course_draft_lab_fixtures/syllabus.lab_led_studio.md
+    syllabus_sha256: 57caac95b23d693b6b7106b960d022fcbd4e2f1b2a19b0a9a985f52375d5cd4d
+    course_id: SYN-1250
+  - syllabus: examples/course_draft_lab_fixtures/syllabus.mixed_bayes.md
+    syllabus_sha256: 69c21aaea32de67b47eb9709f73e53037908f31706e734cb84e0d4dffd0019e4
+    course_id: SYN-3350
+grants_no_authority:
+  standing_default_epoch: false
+  selector_repoint: false
+  real_course_run: false
+  course_plan_approval: false
+  publication: false
+  release: false
+  correctness_certification: false
+  accessibility_certification: false
+meaning: >
+  Synthetic evaluation authority for the proposed instructional-lab path: it lets the validator resolve,
+  approve, produce, revise, recover and rerender the two synthetic lab courses named above in a disposable
+  world, so that the candidate can be reviewed on evidence. It authorizes nothing about any real course.

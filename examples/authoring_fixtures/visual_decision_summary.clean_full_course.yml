@@ -1,0 +1,31 @@
+# SYNTHETIC clean fixture — INERT. A full_course authoring run report carrying a complete embedded
+# visual_decision_summary: one decision per scheduled week (1..4), every row with a rationale,
+# required/recommended rows referencing an asset, and the tally reconciling. Expected 0/0.
+schema_type: authoring_run_report
+bad_for: []
+warn_for: []
+authoring_run_scope: full_course
+course: "SYN 202 — Synthetic Full Course (fixture)"
+visual_decision_summary:
+  scheduled_weeks: 4
+  totals: {required: 1, recommended: 1, optional: 1, not_needed: 1}
+  weeks:
+    - week_id: week-01
+      visual_need_decision: required
+      rationale: "the load-bearing convergence idea was text-only and needs to be seen"
+      proposed_visual_artifact_id: syn01_convergence
+      planned_status: rendered_and_inserted
+    - week_id: week-02
+      visual_need_decision: recommended
+      rationale: "a sample-space grid clarifies the disjoint partition; planned for this week"
+      proposed_visual_artifact_id: syn02_sample_grid
+      planned_status: planned_not_rendered
+    - week_id: week-03
+      visual_need_decision: optional
+      rationale: "the worked table already carries the counting; a tree is elegant not essential"
+      proposed_visual_artifact_id: syn03_tree
+      planned_status: deferred_with_reason
+    - week_id: week-04
+      visual_need_decision: not_needed
+      rationale: "the review week synthesizes via prose and the anchor-numbers table; a map would be decorative"
+      planned_status: not_needed_with_rationale

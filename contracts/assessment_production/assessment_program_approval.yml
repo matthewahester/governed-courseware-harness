@@ -1,0 +1,58 @@
+# v3 record — Assessment Production artifact contract. NON-EXECUTABLE specification (Assessment
+# Program kernel v0.1: the one program approval).
+id: contract:assessment_program_approval
+kind: artifact_contract
+version: 0.1.0
+title: Assessment Program approval (plan-bound, human-decided, interface-recorded)
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-PROGRAM-PRODUCTION-V01-001 (authorized by Matt Hester, 2026-08-16):
+    the instructor answers exactly one question — "Approve this Assessment program plan and
+    create the private draft assessments?" — and the recording interface may never decide, infer,
+    default, or auto-confirm that answer.
+summary: >
+  ONE human approval for ONE resolved Assessment Program plan: it binds the exact plan by
+  canonical digest AND by artifact filename, the exact plain-language program summary the human
+  read by name AND byte digest, the one private target root, and the
+  private_assessment_program_drafts scope — and it distinguishes the human APPROVER from the
+  interface that RECORDED the decision. The one approval covers binding every child plan by
+  digest, recording the derived per-document child approvals, composing and compiling every
+  approved child draft, repairing defects found during production, the standing child lifecycle
+  every derived approval necessarily carries — same-plan revision, same-plan rerender, and exact
+  reconstruction of a lost child draft — and the program's own manifest reconciliation, receipt,
+  and report. A negative, unclear, or missing response writes no approval; an unfilled template
+  is refused as an approval; a material program change resolves to a new digest and takes a fresh
+  decision.
+the_projection_invariant: >
+  This approval authorizes the recording of per-document child approvals as PROJECTIONS of the
+  one decision it records — and a derived child approval may authorize NOTHING that was not
+  already fixed by canonical digest inside the approved program plan at the moment the human
+  decided. Every child resolved plan is bound there by digest; the projection carries the
+  decision, never makes one; and a missing, drifted, or revoked program approval refuses further
+  projection. Revoking this approval halts further child recording and production but does not
+  revoke an already-recorded child approval, which remains individually revocable — that
+  asymmetry is stated here rather than hidden.
+what_it_does_not_do: >
+  It permits no key, solution, rubric, scoring, or secure-variant creation, no student-final
+  promotion, no delivery, no LMS write, no publication, no release, no private-content access, no
+  correctness acceptance, and no accessibility sign-off — its grants_no_authority block signs
+  every one of those false, explicitly. It covers no program-level revision or rerender: a
+  material change to the program is a NEW plan and a fresh approval, producing a held or deferred
+  item later is a NEW plan and a fresh approval, and a rerun after full success is idempotent
+  recognition, never a new authority.
+the_harness_may_never_decide_an_approval: >
+  scripts/_assessment_program.py exposes NO function that decides, forges, upgrades, or
+  self-signs an approval: program-approve serializes a response a named human already gave,
+  validates it against this contract, and refuses anything but the exact affirmative — writing
+  NOTHING on refusal. approved_by must pass the repository's union human-authorship gate,
+  recorded_by must differ from approved_by, and the recorded question must be exactly the one
+  program approval question.
+limitations: >
+  Approval attribution is a policy gate, not cryptographic identity authentication. An approval
+  is a production authorization for one bounded set of private drafts — never a review verdict, a
+  correctness claim, or a readiness claim.

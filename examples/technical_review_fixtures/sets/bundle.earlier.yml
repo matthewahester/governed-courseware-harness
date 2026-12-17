@@ -1,0 +1,79 @@
+# Synthetic Course Draft bundle record (contract:course_draft_bundle) for the technical review
+# fixture: the earlier set of a made-up course, SYN 1010. No text of a real course.
+schema_type: course_draft_bundle
+bundle_id: cdb-syn-1010-earlier
+plan_ref: cdp-syn-1010.resolved.fixture.yml
+plan_digest: 08c484a397f15a33466ea3f5c3c8b539e0330879ef166eb2709ab000dc18795a
+bundle_root: earlier
+pages:
+- unit_id: unit-01
+  dest: notes/unit-01.qmd
+  source: earlier/notes/unit-01.qmd
+  sha256: 3428256847e1787957310b45a7bfff2f74aa683f44117116c0b1a1c4a9daae4d
+  title: 'Unit 1: Reading a data table'
+  role_evidence:
+    orientation: '## Warm-up: what does one row of a table describe?'
+    motivation: '## Why reading a table carefully matters'
+    outcomes: '## What you will be able to do'
+    vocabulary: '## Words to know this week'
+    conceptual_exposition: '## Rows, columns, and what they record'
+    worked_examples:
+    - '## Worked example 1: a garden survey'
+    - '## Worked example 2: a library log'
+    transfer_example: '## Transfer: the same reading for a bus timetable'
+    misconception_treatment: '## Common misreadings to avoid'
+    low_stakes_practice: '## Practice questions (ungraded)'
+    source_guidance: '## Where to read more'
+    course_navigation: '## Where this goes next'
+- unit_id: unit-02
+  dest: notes/unit-02.qmd
+  source: earlier/notes/unit-02.qmd
+  sha256: 64546dc8526ef2fff1130b3ea6b137912d00f9a3dbf65e01fac324c561aeb505
+  title: 'Unit 2: Counting and comparing groups'
+  role_evidence:
+    orientation: '## Warm-up: which group is larger?'
+    motivation: '## Why fair comparisons matter'
+    outcomes: '## What you will be able to do'
+    vocabulary: '## Words to know this week'
+    conceptual_exposition: '## Counts, proportions, and the whole they come from'
+    worked_examples:
+    - '## Worked example 1: two clubs of different sizes'
+    - '## Worked example 2: two shifts at a bakery'
+    transfer_example: '## Transfer: comparing two reading groups'
+    misconception_treatment: '## A common misreading: the larger count wins'
+    low_stakes_practice: '## Practice questions (ungraded)'
+    source_guidance: '## Where to read more'
+    course_navigation: '## Where this goes next'
+- unit_id: unit-03
+  dest: notes/unit-03.qmd
+  source: earlier/notes/unit-03.qmd
+  sha256: 43d6fe78d2f4953b1cf663ddbc4f4f5e7bb3a5f2753007a2fe9e4e79fd82f8ee
+  title: 'Unit 3: Summaries of one variable'
+  role_evidence:
+    orientation: '## Warm-up: what is a typical value?'
+    motivation: '## Why a summary needs care'
+    outcomes: '## What you will be able to do'
+    vocabulary: '## Words to know this week'
+    conceptual_exposition: '## The mean, the median, and an extreme value'
+    worked_examples:
+    - '## Worked example 1: five walking times'
+    transfer_example: '## Transfer: five shop prices'
+    misconception_treatment: '## A common misreading: the mean is always typical'
+    low_stakes_practice: '## Practice questions (ungraded)'
+    source_guidance: '## Where to read more'
+    course_navigation: '## Where this goes next'
+assets:
+- unit_id: unit-01
+  dest: assets/figures/unit-01/flow-diagram.svg
+  source: earlier/assets/unit-01/flow-diagram.svg
+  sha256: 6c9a5c52ea5283c2da6b61f22363d3f678f453b1f934f849cc1c1d5daa3d03f0
+  alt_text: Three boxes in a row joined by arrows.
+  caption: One row of a table, one cell for each variable
+  purpose: Shows that one row holds one value for each variable.
+- unit_id: unit-02
+  dest: assets/figures/unit-02/bar-chart.svg
+  source: earlier/assets/unit-02/bar-chart.svg
+  sha256: befd52b4db3acf1364226908b4c8f155d52e4ecc035b43b601d344bb93f16f8d
+  alt_text: Two bars, one for club A and one for club B.
+  caption: Two bars of different heights
+  purpose: Shows two counts that need their wholes before they compare.

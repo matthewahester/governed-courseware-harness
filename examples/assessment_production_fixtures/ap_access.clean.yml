@@ -1,0 +1,14 @@
+# SYNTHETIC clean fixture — INERT. An AP run explicitly authorized (produce_private) reading private material
+# under a named grant (read explicitly granted); AP content within the named material. Expected 0 errors.
+schema_type: ap_access_grant_case
+bad_for: []
+run:
+  authorization: produce_private
+  state_claim: {}
+grant:
+  named_material:
+    - {path: item_bank/synthetic, role: seed_bank, status: referenced}
+  purpose: "produce a synthetic key-free practice-set draft for a synthetic MATH course unit"
+  read_permission: granted
+  granted_by: "human (instructor)"
+ap_content_refs: [item_bank/synthetic/q1, item_bank/synthetic/q2]

@@ -1,0 +1,180 @@
+# Unit 3: Work, Energy and Momentum
+
+::: {.callout-note}
+These notes belong to a synthetic demonstration course. An AI model wrote them, and every number and example in them is made up for teaching. No text is copied from a published book or website.
+:::
+
+## Where this unit starts
+
+In Unit 2 we predicted motion one instant at a time: find the net force, divide by the mass, and follow the acceleration forward with the equations of Unit 1. That method always works in principle, but it can be slow. A sled sliding down a curved, bumpy hill has a different slope, and so a different acceleration, at every point. Two carts that bang together push on each other with a force that rises and falls in a few thousandths of a second. Following the force step by step in such cases is hard. This unit introduces two quantities, energy and momentum, that let us skip the details in between and connect the start of a process directly to its end.
+
+### Why energy and momentum are worth learning alongside forces
+
+Energy and momentum are bookkeeping tools. Each is a number you can compute for an object or a system at any moment, and each changes only in specific, countable ways. Energy changes when forces do work. Momentum changes when forces act over time. When nothing outside the system does work, or when nothing outside it pushes, the totals stay fixed, and those two conservation laws let you solve problems that would be painful with forces alone. They also apply far beyond mechanics: the same energy accounting runs through chemistry, biology and engineering.
+
+## What you will be able to do
+
+By the end of this unit you should be able to:
+
+- compute the work done by a constant force, including a force at an angle to the motion, and the power delivered;
+- use the work-energy theorem to relate the net work on an object to its change in kinetic energy;
+- compute gravitational and spring potential energy, and use conservation of energy, including the energy turned to heat by friction;
+- compute momentum and impulse, and relate the average force in a short collision to the change in momentum;
+- use conservation of momentum for one-dimensional collisions, and tell an elastic collision from an inelastic one by its kinetic energy.
+
+## Words we will use carefully
+
+- The **work** done by a constant force $F$ on an object that moves a displacement $d$ is $W = F d \cos\theta$, where $\theta$ is the angle between the force and the displacement. Work is measured in joules: 1 J = 1 N·m.
+- **Kinetic energy** is the energy of motion, $K = \tfrac12 m v^2$.
+- **Gravitational potential energy** near Earth's surface is $U_g = m g h$, measured from a height you choose as zero.
+- **Spring potential energy** is $U_s = \tfrac12 k x^2$, where $k$ is the spring constant and $x$ is the stretch or compression from the spring's natural length.
+- **Mechanical energy** is the sum of kinetic and potential energy. **Thermal energy** is the energy that friction turns into warmth of the surfaces.
+- **Power** is the rate of doing work, $P = W / t$, measured in watts: 1 W = 1 J/s.
+- **Momentum** is $\vec p = m \vec v$, a vector, in kg·m/s. **Impulse** is the product of an average force and the time it acts, $\vec J = \vec F_{\text{avg}}\,\Delta t$, with the same unit.
+
+## Work and kinetic energy
+
+### Work by a constant force
+
+A force does work on an object when the object moves with some part of its motion along the force. Pull a suitcase 10 m along a level floor with a 50 N force along the handle at 30° above the floor, and you do $50 \times 10 \times \cos 30^\circ = 433$ J of work. Only the part of the force along the motion counts. A force perpendicular to the motion, such as the normal force on the suitcase or gravity on a puck sliding across level ice, does no work. A force opposite to the motion, such as kinetic friction, does negative work: it takes energy away from the object's motion.
+
+### Power
+
+Two people can do the same work at very different rates. Lifting a 50 kg crate 3.0 m onto a loading dock takes $50 \times 9.8 \times 3.0 = 1470$ J of work against gravity however it is done. Doing it in 4.0 s takes an average power of $1470/4.0 = 368$ W. Doing it in 12 s takes about 123 W. Machines are rated by power because the rate, not the total, is what limits how fast a job gets done.
+
+### The work-energy theorem
+
+When several forces act on an object, the total work they do equals the change in the object's kinetic energy:
+
+$$
+W_{\text{net}} = \Delta K = \tfrac12 m v_f^2 - \tfrac12 m v_i^2 .
+$$
+
+This follows from Newton's second law and the constant-acceleration equations, but its value is that it holds whatever path the object takes. Positive net work speeds an object up; negative net work slows it down.
+
+### The work done by a spring
+
+A spring does not push with a constant force. Hooke's law says the force needed to hold an ideal spring stretched by $x$ is $F = kx$, which grows steadily with the stretch. To find the work, use the same idea as the area under a velocity-time graph in Unit 1: the work is the area under the force-stretch graph.
+
+![The force needed to stretch a 160 N/m spring, with the work shaded](../assets/figures/unit-03/spring-work-area.svg){fig-alt="Force against stretch for a 160 N/m spring, a straight line through the origin to 40 N at 0.25 m, with the triangle under it shaded and labelled 5.0 J."}
+
+The shaded triangle has area $\tfrac12 (0.25)(40) = 5.0$ J, and in general the work to stretch a spring from its natural length to $x$ is $\tfrac12 k x^2$. That work is stored in the spring as potential energy, ready to be returned.
+
+## Potential energy and conservation of energy
+
+### Energy stored by position
+
+When you lift a box, you do work against gravity, and that work is not lost: let the box fall and it comes back as kinetic energy. We say it was stored as gravitational potential energy, $mgh$. Only changes in potential energy matter, so you may put $h = 0$ wherever is convenient, often at the lowest point of the motion. Likewise, a compressed or stretched spring stores $\tfrac12 kx^2$.
+
+### Conservation of mechanical energy, and what friction does
+
+If only gravity and springs do work on a system, its mechanical energy stays constant:
+
+$$
+K_i + U_i = K_f + U_f .
+$$
+
+When kinetic friction also acts, the surfaces get warmer, and the mechanical energy falls by exactly the energy turned to heat. Writing $E_{\text{th}}$ for that thermal energy,
+
+$$
+K_i + U_i = K_f + U_f + E_{\text{th}} ,
+$$
+
+and for a constant friction force $f_k$ acting over a sliding distance $d$, $E_{\text{th}} = f_k d$. The total energy is still conserved. It has only moved into a form that does not help the object move.
+
+![Energy bars for a 30 kg sled at the top and the bottom of a hill](../assets/figures/unit-03/sled-energy-bars.svg){fig-alt="Energy bars for a 30 kg sled: 2352 J of gravitational energy at the top; 1815 J kinetic and 537 J thermal at the bottom; the total is 2352 J both times."}
+
+## Momentum and collisions
+
+### Momentum and impulse
+
+Newton's second law can be written in terms of momentum: the net force on an object equals the rate at which its momentum changes. Over a short time, the impulse of the net force equals the change in momentum:
+
+$$
+\vec F_{\text{avg}}\,\Delta t = \Delta \vec p = m\vec v_f - m\vec v_i .
+$$
+
+This is the right tool when a force is large, brief and complicated, as in a bounce or a crash. A 0.50 kg ball hits a wall at 6.0 m/s and rebounds at 4.0 m/s. Taking the rebound direction as positive, its momentum changes from $-3.0$ to $+2.0$ kg·m/s, a change of 5.0 kg·m/s. If the contact lasts 0.020 s, the wall's average force on the ball is $5.0/0.020 = 250$ N. A softer wall that stretched the contact to 0.050 s would deliver the same impulse with an average force of only 100 N, which is the idea behind airbags and padded helmets.
+
+### Conservation of momentum
+
+When two objects collide, each pushes on the other with equal and opposite forces for the same time, by Newton's third law. Their impulses are equal and opposite, so whatever momentum one gains, the other loses. If no outside force has a significant effect during the collision, the total momentum of the pair is the same before and after:
+
+$$
+m_1 v_{1i} + m_2 v_{2i} = m_1 v_{1f} + m_2 v_{2f} .
+$$
+
+Momentum is conserved in every collision of this kind. Kinetic energy is a different matter. In an **elastic** collision the total kinetic energy is also unchanged; hard steel balls and carts with magnetic bumpers come close. In an **inelastic** collision some kinetic energy becomes heat, sound or permanent deformation. When the objects stick together, the collision is **perfectly inelastic**, and the loss of kinetic energy is as large as momentum conservation allows.
+
+![Two carts before and after a collision, if they stick and if the collision is elastic](../assets/figures/unit-03/cart-collision-outcomes.svg){fig-alt="A 1.5 kg cart at 2.0 m/s approaches a 0.5 kg cart at rest; if they stick both move at 1.5 m/s with 2.25 J; if elastic the carts move at 1.0 m/s and 3.0 m/s with 3.0 J."}
+
+### Choosing between forces, energy and momentum
+
+With three tools in hand, the hardest step in a problem is often deciding which to use. A few questions sort most problems quickly.
+
+Does the problem ask about a moment, such as an acceleration or a tension at one instant? Then use forces and Newton's second law, as in Unit 2. Energy and momentum tell you about the start and the end of a process, not about what happens at one point in the middle.
+
+Does it connect speeds to heights, stretches or distances, with no mention of time? Then try energy. Energy is a single number, not a vector, so there are no components to split, and the path between the start and the end does not matter. Remember to include a thermal term whenever something slides with friction.
+
+Does it involve a collision, an explosion, or two objects pushing each other apart, especially one where the forces are large and brief? Then use momentum, which is conserved even when kinetic energy is not. Use the impulse form when the question asks about the force or the contact time.
+
+Many real problems use two tools in sequence. A block that slides down a ramp and then hits another block calls for energy on the ramp and momentum in the collision, and then perhaps energy again for what happens afterward. The skill is to split the story into stages and to ask, for each stage, which quantity is conserved there. In a collision, kinetic energy is usually not conserved, so energy cannot carry you across the moment of impact; momentum can.
+
+## Worked example 1: a sled on a hill with friction
+
+A 30 kg sled starts from rest at the top of a snowy hill and slides to the bottom, 8.0 m lower, along a slope 20 m long. At the bottom it is moving at 11.0 m/s. How much energy did friction turn into heat, and what was the average friction force along the slope?
+
+**Choose zero height** at the bottom of the hill.
+
+**Energy at the top.** $K_i = 0$ and $U_i = mgh = 30 \times 9.8 \times 8.0 = 2352$ J.
+
+**Energy at the bottom.** $U_f = 0$ and $K_f = \tfrac12 (30)(11.0)^2 = 1815$ J.
+
+**Thermal energy.** $E_{\text{th}} = 2352 - 1815 = 537$ J. The energy bars above show this accounting: the total is 2352 J at both ends of the run.
+
+**Average friction force.** The friction acts over the 20 m of slope, so $f_k = 537/20 = 26.9$ N on average.
+
+**Check.** Without friction the sled would reach $\sqrt{2gh} = \sqrt{2 \times 9.8 \times 8.0} = 12.5$ m/s. The measured 11.0 m/s is a little less, as it should be. Notice what we did not need: the shape of the hill. Energy accounting cared only about the drop in height and the sliding distance.
+
+## Worked example 2: two carts collide on a track
+
+A 1.5 kg cart moving at 2.0 m/s runs into a 0.5 kg cart at rest on a level, low-friction track. Find the velocities after the collision if the carts stick together, and if instead the collision is elastic, and compare the kinetic energies.
+
+**Momentum before.** $1.5 \times 2.0 + 0.5 \times 0 = 3.0$ kg·m/s. The kinetic energy before is $\tfrac12(1.5)(2.0)^2 = 3.0$ J.
+
+**If they stick.** The 2.0 kg pair moves at $3.0/2.0 = 1.5$ m/s. Its kinetic energy is $\tfrac12(2.0)(1.5)^2 = 2.25$ J, so 0.75 J, a quarter of the original, became heat and sound.
+
+**If elastic.** Two unknowns need two equations: momentum, $1.5 v_1 + 0.5 v_2 = 3.0$, and kinetic energy, $\tfrac12(1.5)v_1^2 + \tfrac12(0.5)v_2^2 = 3.0$. For a one-dimensional elastic collision these together give the standard results $v_1 = \frac{m_1 - m_2}{m_1 + m_2} v_{1i} = 1.0$ m/s and $v_2 = \frac{2 m_1}{m_1 + m_2} v_{1i} = 3.0$ m/s.
+
+**Check.** Momentum: $1.5(1.0) + 0.5(3.0) = 3.0$ kg·m/s. Kinetic energy: $0.75 + 2.25 = 3.0$ J. Both are conserved, as the figure shows. The light cart leaves faster than the heavy cart arrived, which surprises people the first time; it is the same effect that lets a golf club send a ball off faster than the club head moves.
+
+### The same reasoning in a new setting: a block launched by a spring
+
+A spring of constant 160 N/m is compressed 0.25 m and used to launch a 0.40 kg block along a level, frictionless surface. The block then slides up a frictionless ramp. How fast does it leave the spring, and how high up the ramp does it rise?
+
+The spring stores $\tfrac12 (160)(0.25)^2 = 5.0$ J, the area in the spring figure above. With no friction, all of it becomes kinetic energy: $\tfrac12 (0.40) v^2 = 5.0$, so $v = 5.0$ m/s. On the ramp the kinetic energy turns into gravitational potential energy, and the block stops rising when $mgh = 5.0$ J, at $h = 5.0/(0.40 \times 9.8) = 1.28$ m.
+
+What carried over from the sled is the habit of listing the energy at the start and at the end and setting the totals equal. What changed is the form the energy starts in, a spring rather than a height, and the absence of friction, so no thermal term appears. The ramp's angle never entered the calculation.
+
+## The misreading to avoid
+
+A common misreading is that momentum and kinetic energy are two names for the same thing, so that if one is conserved, the other must be. They are different quantities. Momentum is a vector and can cancel: two equal carts moving toward each other at equal speeds have zero total momentum but plenty of kinetic energy. When they stick and stop, momentum is still conserved at zero while every joule of kinetic energy has gone into heat and sound. In collisions, check momentum first; it is conserved whenever outside forces are small. Then check kinetic energy to learn what kind of collision it was.
+
+A second misreading is that friction destroys energy. It turns mechanical energy into thermal energy, and the total stays the same. When an energy calculation does not balance, look for the friction term before deciding the numbers are wrong.
+
+## Try it yourself
+
+1. You push a box 4.0 m across a floor with a horizontal force of 25 N. How much work do you do on the box?
+2. A 2.0 kg rock is dropped from a height of 5.0 m. Using energy, find its speed just before it lands.
+3. A 1200 kg car moving at 2.0 m/s bumps into a 900 kg car at rest, and their bumpers lock. Find their common speed just after the collision.
+4. How much energy is stored in a spring of constant 300 N/m compressed by 0.10 m?
+
+To check your work: you do 100 J of work; the rock lands at about 9.9 m/s; the cars move off together at about 1.14 m/s; and the spring stores 1.5 J.
+
+## Where to read more
+
+This course has no required textbook: these notes are the reading. The free-body diagrams and friction rules in the [Unit 2 notes](unit-02.qmd) supply the forces whose work this unit counts, and the area idea behind the spring figure first appeared with the velocity-time graph in the [Unit 1 notes](unit-01.qmd). Rework each worked example on this page with energy bars drawn by hand before you check them against the figures.
+
+## Where this goes next
+
+The companion lab, [Lab 2: Spring Stretch and Energy Conservation](../labs/unit-03.qmd), asks you to find a spring's constant from synthetic force and stretch readings and then follow the kinetic, spring potential and total energy of a cart oscillating on that spring, including the small loss that friction causes. [Unit 4](unit-04.qmd) takes that oscillation as its subject: why a mass on a spring, or a pendulum, swings back and forth with a steady period, and how energy passes between its forms in every cycle. The [course home](../index.qmd) lists every unit and lab.

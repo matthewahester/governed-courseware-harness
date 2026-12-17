@@ -1,0 +1,64 @@
+id: check:skip_inventory
+kind: check
+version: 0.1.0
+title: Expected-skip inventory reconciliation (case-level skip governance)
+check_type: structural
+automated_or_reviewer: automated
+blocking: false
+descriptive_only: false
+canonical_path: checks/verification/skip_inventory.yml
+executable: scripts/check_skip_inventory.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  discharges: >
+    the case-level half of the "an inability to execute is not a pass" doctrine. The canonical suite already
+    enforced it at TOOL granularity, through exit codes and ENVIRONMENTAL_NON_APPLICABILITY. Below that line
+    a validator could exit 0 while skipping cases internally and be reported as plain `OK`.
+summary: >
+  Read-only reconciliation of the cases a validation run did NOT execute against
+  registries/expected_skips.v3.yml. Every skip is emitted in the governed shape `SKIPPED[<case_id>]:
+  <reason>`, and this check matches the observed set against the declared one. It errors on an UNDECLARED
+  SKIP (a case stopped running and nobody said so), a STALE INVENTORY ENTRY (a declared skip whose case has
+  started executing again, so the entry now licenses a skip that is not happening and would absorb a future
+  regression of that exact case), and SKIP-REASON DRIFT (the case still skips, but for a cause other than the
+  one governed). It also holds the inventory itself to a contract, so an entry cannot be a shrug: each names
+  a stable case id, the validator and suite key that own it, what the case proves, a governed classification,
+  the plain reason, the condition under which it would execute again, the restoration path, whether it
+  carries required evidence, and whether the suite may still report a clean verdict while it is skipped.
+what_it_does_not_do: >
+  It never converts an inability to execute into a pass, and it never decides that a skip is ACCEPTABLE —
+  `permits_clean_verdict` is declared by a human in the inventory and is only read here. It asserts nothing
+  about whether a skipped case would pass if it ran, and nothing about any course. A clean result means the
+  run's skips are declared, classified, attributed, counted, and unchanged. That is all it means.
+severity_model:
+  error: >
+    an undeclared skip; a stale entry whose case now executes; a reason that no longer matches any governed
+    cause; a malformed or incomplete inventory entry; an entry declaring `unexpectedly_not_executed` as an
+    accepted state; a waiver naming no governing decision; or an entry claiming both `is_required_evidence`
+    and `permits_clean_verdict`, which would let a suite report OK while its required evidence did not run.
+  degraded_verdict: >
+    NOT an error of this check, but its consequence in the canonical suite: an observed skip whose entry sets
+    `permits_clean_verdict: false` makes validate_v3_suite.py report VERDICT: DEGRADED and exit 2 rather than
+    reporting OK. Nothing failed; a claim simply was not exercised, and the run says so.
+classification_vocabulary:
+  - not_applicable
+  - prerequisite_unavailable
+  - temporarily_unavailable
+  - waived_or_deferred
+  - obsolete_pending_retirement
+  - unexpectedly_not_executed   # ALWAYS an error; may never be entered as an accepted state
+inventory_sections:
+  expected_skips: >
+    Skips expected in EVERY run of the repository as it stands. A case here observed EXECUTING is stale and
+    the entry must be retired.
+  environment_conditional_skips: >
+    Skips that fire only where a machine-dependent input is absent — a real course checkout, a durable
+    gitignored `_state/` workspace, an OS privilege. Their absence is never stale, because executing is the
+    better outcome; their presence is still declared, classified, drift-checked, counted, and still carries
+    `permits_clean_verdict`.
+governed_surface: registries/expected_skips.v3.yml
+limitations: >
+  Evidence, not certification. This check governs which validator cases are not executing and what that
+  costs. A declared skip is never evidence that the skipped case would pass.

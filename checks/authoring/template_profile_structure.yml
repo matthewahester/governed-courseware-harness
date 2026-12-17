@@ -1,0 +1,21 @@
+id: check:template_profile_structure
+kind: check
+version: 0.1.0
+title: Template-profile structure and authority safety
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/template_profile_structure.yml
+executable: scripts/check_template_profile_structure.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only structural and authority-safety check of template-profile records and a template-profile
+  selection: each profile carries template_kind, version, surface, and lifecycle and is authority-safe
+  (overrides_controls false; does_not_override lists boundary, release, correctness, source, security); a
+  selection carries template_profile + expected_kind + expected_surface with no duplicate kind. Evidence,
+  not certification.
+limitations: structure and authority-safety only; certifies no pedagogy/accessibility/release

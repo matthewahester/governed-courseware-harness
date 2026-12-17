@@ -1,0 +1,33 @@
+id: check:assessment_program_approval_structure
+kind: check
+version: 0.1.0
+title: Assessment Program approval structure (one plan, one summary, one human decision)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/assessment_production/assessment_program_approval_structure.yml
+executable: scripts/check_assessment_program_approval_structure.py
+contract: contract:assessment_program_approval
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-PROGRAM-PRODUCTION-V01-001 (authorized by Matt Hester, 2026-08-16):
+    one plain-language program summary, one question, one recorded human decision covering the
+    complete course assessment program.
+summary: >
+  Read-only structural check of one Assessment Program approval record: the closed required
+  fields; the digest-scoped plan and summary bindings that must agree with the plan digest; the
+  named-human approver distinguished from the recording interface; the exact program approval
+  question and the exact affirmative response; the one scope; the closed covers set including the
+  standing child lifecycle the projection necessarily carries; the all-false grants_no_authority
+  block with hidden truthy keys refused; forbidden readiness claims refused; and the revocation
+  shape. It also owns the projection vocabulary the 0.2.0 child approval checker consumes — the
+  program question, the program_approval_projection decision source, and the closed
+  program_authority block — so the two checkers cannot drift. Its --self-test runs a clean
+  record and a mutation battery with no toolchain required.
+limitations: >
+  Structure, not identity: approval attribution is a policy gate, not cryptographic identity
+  authentication, and a validating record is a recordable decision, never a review verdict.

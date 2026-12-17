@@ -1,0 +1,148 @@
+# BAD fixture — ONE intended defect: open question closed
+#
+# an open question marked answered while its control is still unselected
+# A drafted claim beside a question never closes, answers, or suppresses it.
+#
+# Mutated from guide_minimal.clean.yml by exactly one change, so the difference between
+# accepted and rejected is legible. `expect_error_contains` makes the fixture prove WHICH
+# defect it exists for: a fixture rejected for some OTHER reason means the checker drifted,
+# and without that assertion the self-test would stay green straight through the drift.
+assessment_manifest_refs: []
+control_selection_ref: decisions/instructor_guide/instructor_guide_control_selection.yml
+disclosures: []
+expect_error_contains: is not open
+guide_id: instructor_meeting_guide:fixture_clean
+meeting:
+  course_ref: course:synthetic
+  course_title: SYNTH 10001, Synthetic Methods
+  date: '2026-09-16'
+  driving_question: How do outcomes differ across groups?
+  section: '01'
+  slot: wednesday_application
+  term: Synthetic Term
+  week: 4
+  week_dates: Sep 14 - 18
+  week_theme: Synthetic comparisons
+  weekday: wednesday
+  weekday_label: Week 4, Wednesday
+non_claims:
+- that the meeting will fit the time available
+open_questions:
+- control_ref: meeting_emphasis
+  question: What is the ONE move this meeting must land?
+  question_id: q.meeting_emphasis
+  status: answered
+operation_ref: fixture_clean
+profile_ref: template_profile:instructor_guide_compact_meeting_notes
+profile_version: 0.3.0
+provenance_and_limits:
+- It certifies nothing about teaching, correctness, pacing, or completeness.
+- It CONTAINS MACHINE-DRAFTED, UNREVIEWED CONTENT marked draft.
+- NO REVIEW EVENT WILL OCCUR INSIDE THE HARNESS.
+register_legend:
+- compact_label: course
+  display_label: from the course
+  gloss: an observed fact about the completed course
+  register_id: derived
+- compact_label: chosen
+  display_label: Matt's choice
+  gloss: a teaching or presentation choice a named human recorded
+  register_id: selected
+- compact_label: draft
+  display_label: draft, unreviewed
+  gloss: teaching support the harness itself drafted; endorsed by nobody
+  register_id: guide_suggestion
+- compact_label: commitment
+  display_label: course commitment
+  gloss: a section-invariant commitment carried by reference from the sealed syllabus
+  register_id: common
+- compact_label: yours
+  display_label: yours to fill
+  gloss: a fact belonging to the receiving instructor
+  register_id: section_variable
+roles:
+- applicability: required
+  claims:
+  - claim_id: identity.1
+    register: derived
+    source_ref: syllabus/synthetic_syllabus.tex
+    text: SYNTH 10001, section 01. Synthetic Term. Week 4 runs Sep 14 - 18.
+  order_index: 10
+  preferred_label: Meeting
+  register: derived
+  role_id: meeting_identity
+  scope_kind: guide
+  status: satisfied
+- applicability: required
+  order_index: 20
+  preferred_label: Your section (fill in)
+  register: section_variable
+  role_id: section_variables
+  scope_kind: guide
+  slots:
+  - label: Section number
+    slot_id: section_number
+    value: ''
+  - label: Meeting room
+    slot_id: meeting_room
+    value: ''
+  status: satisfied
+- applicability: required
+  claims: []
+  control_ref: meeting_emphasis
+  order_index: 30
+  preferred_label: The one thing
+  register: selected
+  role_id: meeting_objective
+  scope_kind: guide
+  status: unsatisfied_unselected
+  status_reason: The teaching control meeting_emphasis is UNSELECTED and is never defaulted.
+- applicability: required
+  child_claim_attribution: required
+  claims:
+  - claim_id: flow.1
+    register: derived
+    source_ref: syllabus/synthetic_content_calendar.md
+    text: The calendar records this week's assessed work as M+W exit tickets.
+  - claim_id: flow.2
+    control_ref: class_time_stance
+    register: selected
+    text: 'Class-time stance selected for the term: do_not_re_narrate_the_page.'
+  contributing_registers:
+  - derived
+  - selected
+  order_index: 50
+  preferred_label: How the meeting goes
+  register: mixed
+  role_id: class_flow
+  scope_kind: guide
+  status: satisfied
+- applicability: advisory
+  claims:
+  - claim_id: draft.1
+    register: guide_suggestion
+    stands_beside_question: q.meeting_emphasis
+    text: Misconception the harness expects, offered for you to accept or discard.
+  order_index: 115
+  preferred_label: Drafted for you to react to (unreviewed)
+  register: guide_suggestion
+  role_id: guide_suggestion_support
+  scope_kind: guide
+  status: satisfied
+- applicability: required
+  claims: []
+  order_index: 130
+  preferred_label: How to read this
+  register: derived
+  role_id: register_legend
+  scope_kind: guide
+  status: satisfied
+- applicability: required
+  claims: []
+  order_index: 140
+  preferred_label: What this is, and is not
+  register: derived
+  role_id: provenance_and_limits
+  scope_kind: guide
+  status: satisfied
+schema_type: instructor_meeting_guide

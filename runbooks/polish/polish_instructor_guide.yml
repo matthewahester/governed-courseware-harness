@@ -1,0 +1,228 @@
+# v3 foundation record — runbook. NON-EXECUTABLE specification (procedure).
+# The Instructor Guide PREPARE operation: assemble ONE compact PRIVATE instructor guide — for ONE
+# INSTRUCTIONAL WEEK (the ordinary output since 2026-07-28) or for ONE MEETING — of a course that already
+# exists, and render a PRIVATE REVIEW PDF of it. Proof-neutral: it carries no
+# proof_pilot, it is not a scenario, and it adds NO operational proof — the ceiling stays frozen at three.
+#
+# THIS IS THE FIRST OWNER-SCOPED RUNBOOK IN THE INSTRUCTOR GUIDE FAMILY. The family's read-only shaping and
+# inspection remain lane-less; this one is `lane: authoring` on a PRIVATE surface, which is the owner lane Matt
+# Hester resolved on 2026-07-27 (template_profile:instructor_guide_compact_meeting_notes v0.3.0,
+# unresolved_decisions.written_guide_owner_lane) and which docs/run-model.md section 5 already tabulates as
+# "private authoring-support repair". It writes ONLY into its own run directory under _state/.
+id: runbook:polish:polish_instructor_guide
+kind: runbook
+version: 0.3.0
+title: Polish — Instructor Guide Prepare (assemble one private guide + review render)
+owner: polish
+runnable: true
+run_attributes:
+  purpose: polish
+  lane: authoring           # OWNER-SCOPED: Authoring owns course material, and a teaching guide is course
+                            # material that happens not to be student-facing (docs/run-model.md §3)
+  authorization: produce_private   # DELIBERATE, and the sole authorization ceiling the resolver enforces for
+                            # this runbook. produce_private is exactly "may produce a private artifact": one
+                            # rung above diagnose, one rung BELOW promote_public. It authorizes no apply, no
+                            # commit, no publication, no deployment, and no LMS action.
+  target_surface: private   # the assembled guide + records + review PDF, all under _state/
+required_template_profiles:
+  # The resolver request is the sole profile selector.  This runbook requires the SHAPE it can consume,
+  # never a particular profile id: an operator may select any canonical, active private Instructor Guide
+  # profile, while the operation spec merely asserts that the resolver pin is the expected id.
+  - template_kind: instructor_guide_profile
+    surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+granularity_note: >
+  AT v0.3.0 THIS RUNBOOK SERVES BOTH GRANULARITIES, and the run attributes above are unchanged by that. The
+  ORDINARY output profile is now the section-neutral WEEKLY PACKET
+  (template_profile:instructor_guide_weekly_packet): ONE instructional week, one teaching page per SCHEDULED
+  meeting, attribution retained in the record and not printed on the page, and unresolved control detail
+  reported rather than narrated. The one-meeting profile
+  (template_profile:instructor_guide_compact_meeting_notes) is RETAINED, still active under its own signed
+  selection, and still resolvable. Which document is assembled is dispatched on the PINNED PROFILE's
+  `granularity` and never on the spec, so a spec edit cannot change the shape of the produced document without
+  a profile and a signature moving. Every step below applies to both; the clauses that differ say so.
+summary: >
+  A bounded, owner-scoped PREPARE operation that assembles ONE compact PRIVATE instructor guide — for ONE
+  instructional week, or for ONE meeting — of a completed course. It derives observations from the course's own
+  public page, sealed syllabus, and
+  term calendar; carries a named human's recorded teaching and presentation selections and no others; reads
+  private assessment metadata ONLY through the trusted closed selective reader; attributes every atomic claim to
+  exactly one of the five registers; evaluates the assembled guide against the pinned ACTIVE
+  instructor_guide_profile; renders a PRIVATE REVIEW PDF; and proves both source repositories byte-unchanged. It
+  writes no course artifact, assembles no change batch, and stops at Prepare. It caps at
+  ready_for_human_review and prepares — never advances — control:release_human_authority.
+lane_note: >
+  OWNER-SCOPED, NOT LANE-LESS, and the distinction is deliberate. The read-only Instructor Guide shaping and
+  inspection are lane-less; PRODUCING a durable guide is a write and therefore has exactly one owner. That owner
+  is AUTHORING on a PRIVATE surface: owner and surface are orthogonal, a lane declares a SET of permitted
+  surfaces, and `authoring` may target `public` or `private`
+  (_boundary_terms.LANE_PERMITTED_SURFACES; docs/run-model.md §3a). What keeps Authoring apart from Assessment
+  Production on the now-shared private surface is PATH, GRANT, and the AUTHORIZATION FLOOR — never the surface
+  map alone: an Authoring batch may never write a private ASSESSMENT path, and the named private-content grant
+  stays keyed to the AP lane. This operation holds no such grant and needs none, because the only private
+  assessment artifact it touches is read key-selectively by the trusted selective reader.
+  THE WRITE SET IS THE RUN DIRECTORY AND NOTHING ELSE. No course repository path is ever a target, so no change
+  batch forms, no preview digest over a course path is computed, and no write-authorization grant exists to be
+  matched — apply has nothing to apply and no grant to apply it under. `lms` is permitted to no lane at all.
+assembled_from:
+  - meeting_identity            # the ONE meeting, named in the spec and confirmed against the derived basis
+  - derivation_sources          # the public page, the sealed syllabus, and the term calendar, read read-only
+  - assessment_projection       # the CLOSED nine-field metadata projection, via the trusted selective reader
+  - control_selection           # the SIGNED human teaching/presentation selection bound to profile id + version
+  - selected_instructor_guide_profile   # exactly one ACTIVE instructor_guide_profile, pinned by the resolver
+  - inherited_controls          # the invariant control floor plus the operation's selected controls
+  - render_target               # the private review render (PDF into the run directory), never a public path
+governed_by:
+  - policy:instructor_guide
+  - policy:polish_route_and_disposition
+produces:
+  - contract:polish_workspace
+  - contract:polish_findings_ledger
+  - contract:instructor_meeting_guide
+  - contract:instructor_guide_assessment_projection
+  - contract:run_report
+  - contract:check_result_trace
+  - contract:human_decision_trace
+  - contract:template_profile_application
+checks:
+  - check:instructor_guide_profile
+  - check:instructor_guide_control_selection
+  - check:instructor_guide_projection
+  - check:instructor_guide_output
+  - check:polish_workspace_structure
+  - check:polish_findings_ledger
+  - check:run_report_structure
+  - check:template_profile_application
+steps:
+  - id: ig.scope
+    description: >
+      bind BOTH artifact roots and the bounded derivation source set from the operation spec; refuse any path
+      that escapes its root or matches an excluded/private path; hash every declared root BEFORE the first read
+      (the private course workspace is NOT version-controlled, so the hash map is the only safety net there) and
+      record the public root's git HEAD read-only
+  - id: ig.activation
+    description: >
+      verify the TWO-WAY profile activation from both ends before anything is derived — the pinned profile is
+      lifecycle:active, its selection_decision_ref resolves, the signed selection names this profile id AND its
+      EXACT version, the profile points back, and the selection is genuinely signed by a named human. A
+      stale-version signature binds nothing and a proposed profile is refused, so an unselected teaching control
+      can never be treated as chosen
+  - id: ig.derive
+    description: >
+      observe the week's own public page read-only through the shared page extraction (never a second
+      extractor); read the sealed syllabus for COMMON course commitments BY REFERENCE with their locators; read
+      the term calendar for placement and for any irregularity affecting THIS week or meeting. AT ONE_WEEK the
+      derivation additionally reads the page's own end-of-week goals, its stated common mistakes, its section
+      spine and figures, and the calendar's DECLARED weekly rhythm, and it observes WHICH MEETINGS THE WEEK
+      ACTUALLY HAS from that week's own row through declared negative probes. Meeting coverage is OBSERVED PER
+      WEEK and never a template filled in from the modal week; a derived element names the artifact it was read
+      from; a quotation is taken from CONTIGUOUS prose so no sentence is stitched from two sides of a list; and
+      an absent source is reported ABSENT and never estimated
+  - id: ig.project
+    description: >
+      obtain assessment metadata for THIS meeting ONLY through the trusted selective reader — a constructive,
+      scalar-only, nine-field projection whose output structurally cannot carry a tenth field. A manifest's
+      free-text notes are CONTENT and may never reach a guide, a finding, a question, or a log line; a projected
+      field the source does not declare STRUCTURALLY is reported ABSENT with its reason and never parsed out of
+      prose
+  - id: ig.attribute
+    description: >
+      assign every ATOMIC CLAIM exactly one register (derived · selected · guide_suggestion · common ·
+      section_variable); carry a selected control ONLY where the signed selection covers it and OMIT it
+      otherwise; declare a role whose material spans registers `mixed`, name its contributing registers, and
+      expose separately attributed child claims. At audience co_instructor, name each section-variable slot and
+      leave it EMPTY; at audience course_version_instructor there is NO such slot, and the run instead SCANS
+      every claim it would PRINT against the section-logistics lexicon and the declared person tokens and FAILS
+      CLOSED on a hit. Mark every claim `body` or `record_only`: a detail kept off the instructor-facing page is
+      RELOCATED to the record and the run report, never deleted
+  - id: ig.question
+    description: >
+      raise ONE targeted question per unselected meeting-scope control PER MEETING and per latent human
+      decision, and leave it OPEN. A `guide_suggestion` draft may be placed BESIDE a question, naming the
+      unselected control it stands next to; it never stands in place of the question, never suppresses it, and
+      never becomes selected by being used. At the weekly packet the question is NOT narrated on the page — the
+      packet drafts teaching support instead of printing an empty slot — and the run report is then obliged to
+      carry every open question, because a question suppressed from the page and absent from the report has been
+      answered by silence. Disclose BOTH positions wherever a recorded direction conflicts with the sealed
+      syllabus, and resolve neither; a disclosure may be held to the record ONLY while the page carries no claim
+      it is about
+  - id: ig.evaluate
+    description: >
+      evaluate the assembled guide against the pinned profile — role presence, applicability, register
+      conformance, attribution totality and exclusivity, mandatory-empty slots, the closed projection — deriving
+      each role's effective posture and recording any downgrade. A required role whose control is UNSELECTED is
+      reported UNSATISFIED with its reason, never quietly filled and never satisfied by a draft. NO finding is
+      raised for a source line count
+  - id: ig.render
+    description: >
+      render the checked guide record to Markdown and then to a PRIVATE REVIEW PDF inside the run directory,
+      through the shared isolated compile + page-evidence path, in the presentation mode the PINNED PROFILE
+      declares — marks and legend printed, or neither printed with an ordinary-language point-of-use cue on every
+      drafted mathematical claim instead. Report the measured page extent as EVIDENCE against the profile's
+      preferred rendered target; the target is a PREFERENCE and never a gate, so no guide is rejected and no
+      finding is raised for exceeding it
+  - id: ig.prove
+    description: >
+      re-hash every declared artifact root and re-check the public root's git HEAD; a changed or vanished file
+      FAILS THE RUN CLOSED. "We intended not to write" and "we did not write" are separate claims and only the
+      second is evidence
+  - id: ig.report
+    description: >
+      invoke every permitted check and trace its REAL verdict (path existence is not checker execution);
+      assemble the honest six-section run report from the same durable state; report that no course file was
+      changed and that nothing was applied, committed, published, deployed, or sent to an LMS; cap at
+      ready_for_human_review and record control:release_human_authority as PREPARED
+stop_conditions:
+  - the pinned profile is not an ACTIVE instructor_guide_profile, or the two-way binding to the signed control
+    selection fails from either end (wrong id, wrong version, missing back-pointer, unsigned, non-human signer)
+  - the operation spec carries a writable_scope, a write_authorization_ref, write_authorized, a
+    private_content_grants field, or a proof_id
+  - an artifact path escapes its declared artifact root or matches an excluded/private path
+  - the trusted selective reader would return a non-projected field, a non-scalar value, or a value failing the
+    shared boundary core's private-field scan
+  - any declared artifact root changed during the run, or the public root's git HEAD moved
+  - a boundary leak in the assembled guide — an ERROR and a stop-and-flag, never an advisory finding and never
+    weakened for a teaching or compactness need
+  - the meeting or week named in the spec is not confirmed by the derived basis
+  - a SECTION-NEUTRAL packet would PRINT a section number, an instructor of record, a person's name, a room, a
+    clock time, office hours, an LMS shell, a due date, or an ISO date; this is a stop-and-flag exactly like a
+    boundary leak, because a section fact in a document written for every section is specific, plausible, and
+    wrong for most of its readers
+  - a one_week record carries a meeting-level date, weekday, or slot — a week packet derives no meeting date,
+    so a value there is the removed derivation arriving by another route
+  - a disclosure is held to the record while the page carries a claim naming the control it is about; not
+    owing a disclosure and suppressing one the guide owes are different acts and only the first is permitted
+  - the week's own calendar row excludes every candidate meeting, so there is no week to describe
+human_reserved:
+  - whether to teach this way; every selected control is a professional judgment and no check may score it
+  - whether a colleague adopts any of it; a guide is a proposal between colleagues
+  - whether to hand a guide over, and to whom — outward-facing, under control:release_human_authority
+  - the correctness of any statistical content on a linked page, and of any assessment named
+  - reconciling a recorded direction with a sealed syllabus that says otherwise; the run discloses both and
+    resolves neither
+  - the boundary call on anything genuinely ambiguous; a leak is stop-and-flag, not fix-in-passing
+forbidden_actions:
+  - any write outside the operation's own run directory under _state/ — no course repository, no public
+    surface, no LMS
+  - assembling, previewing, approving, or applying a change batch; materializing a write-authorization grant
+  - committing, publishing, deploying, staging, exporting, or any LMS action — all beyond Prepare
+  - opening a private assessment artifact IN FULL, or reading item content, scenarios, keys, rubrics, secure
+    variants, or LMS/student material; the closed projection is not such a read
+  - creating, absorbing, inventorying, or duplicating an instructor companion package
+  - defaulting an unselected teaching control, carrying one forward from a sibling meeting or week, or letting
+    a `guide_suggestion` draft satisfy, close, or suppress anything
+  - filling a section-variable slot from the producing instructor's section, or omitting the slot
+  - naming a section, a person, or any section-specific logistic in a packet whose audience is section-neutral
+  - printing a register mark, a display label, or a legend at body_marks `none`, or rendering a drafted
+    mathematical claim there without its ordinary-language point-of-use cue
+  - >-
+    DELETING a detail the ordinary output omits — a suppressed detail is relocated to the record and the run
+    report, and a report that omits an unresolved control detail the page also omits has answered it by silence
+  - emitting a teaching page for a meeting the week's own calendar row does not carry
+  - asserting that a meeting fits its time, or presenting a drafted allocation as a declared band
+  - adding a tenth projected field or widening the teaching-control set without amending policy:instructor_guide
+  - emitting a pedagogy, correctness, accessibility, completeness, publication, or release claim
+  - adding a fourth operational proof, or carrying a proof_pilot

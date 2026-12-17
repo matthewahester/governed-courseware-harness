@@ -1,0 +1,129 @@
+# v3 canonical control — pedagogy pattern (advisory). The STATISTICS-FAMILY visual-ARGUMENT standard.
+# The canonical v3 home for the stats visual-intensive page standard. It COMPOSES with the existing
+# page-anatomy profile (template_profile:page_anatomy_public_course_page) and the visual-plan model
+# (contract:visual_plan's conditional visual_argument_plan block): it restates NEITHER the base page
+# anatomy NOR the four-pillar visual plan, and it is NOT a new authority layer — advisory/reviewer,
+# invariant: false, never a release gate. check:visual_argument_plan READS this record's vocabulary
+# (family stems, evidence categories, page-profile targets, required-role set) as the single source of
+# truth, exactly as check:public_page_structure reads the page-anatomy profile.
+id: control:statistics_visual_argument_standard
+kind: pedagogy_pattern
+version: 0.1.0
+title: Statistics-family visual-argument standard
+owner: authoring
+default_control_level: advisory        # authoring TARGETS; density/count is never a release gate
+decision_authority: reviewer           # a reviewer judges visual sufficiency; rendered a11y stays human-reserved
+invariant: false                       # NOT an invariant-floor control; it adds no authority
+provenance:
+  v2_source: curriculum-agent-v2/templates/authoring/page_standards/stats_visual_intensive_page_standard.yml + controls/pedagogy/multiple_representations_visual_reasoning.yml (stats escalation)
+  disposition: port_with_rewrite
+summary: >
+  A statistics-family week (statistics / probability / inference / data-science and kin) is planned as a
+  visual ARGUMENT, not merely as a page that contains a visual-ish artifact. The failure this closes: one
+  markdown table plus one unexecuted code scaffold satisfying a whole statistics page while its worked
+  examples carry no visual at all. This standard escalates the generic visual expectation into a per-week
+  visual_argument_plan (the conditional block inside contract:visual_plan) carrying honest evidence
+  CATEGORIES, page-profile counted-artifact TARGETS, required visual ROLES, and one visual-move-or-rationale
+  per major worked example. It SPECIALIZES control:multiple_representations_visual_reasoning for stats-family
+  courses; it never mandates any single visual (a recorded rationale is first-class).
+applies_when: >
+  a public student-facing weekly artifact whose run EXPLICITLY SELECTED a control-profile composition that
+  pins this control. Selection is the binding; the course's discipline or name is not.
+does_not_apply_when: >
+  the run's composition did not select this control (skipped untouched, whatever the course is called), and a
+  proof-heavy/discussion-heavy selected week that records a substantive exemption
+  (visual_argument_exempt_rationale) or a not_needed visual decision with a substantive rationale — those
+  stay first-class.
+
+# --- applicability: EXPLICIT SELECTION, not discipline name -------------------------------------------
+# REBOUND 2026-07-30 on the owner's ratified decision `family_binding_by_discipline_name` = option B
+# (decisions/authoring/weekly_course_profile_ratification.yml).
+#
+# WHAT WAS WRONG WITH STEM BINDING. It fired on a course's TITLE, which the published portfolio shows does
+# not predict the construction: modern-sas matches `statistic` and carries ZERO visuals across all 15 weeks,
+# legitimately, because SAS output is tabular; nonparametrics matches the stems and its pages fit the
+# reading-guide family; integral-transforms matches NO stem yet carries 4-5 resolving figures per unit,
+# meeting a standard that never applied to it. A stem list is a second, invisible selector sitting behind the
+# visible one, and it decided applicability by a string nobody chose for that purpose.
+selection_binding:
+  rule: >
+    This standard binds when — and only when — a run's control-profile composition EXPLICITLY SELECTS it.
+    The plan record declares that selection in `visual_argument_standard_selection`. A composition that does
+    not select it leaves the week on the generic visual expectation, whatever the course is called.
+  binds_by: explicit_profile_selection
+  declared_in: visual_argument_standard_selection
+  undeclared_is_an_error: true
+  undeclared_reasoning: >
+    An ABSENT selection and a DECLARED non-selection are different facts and may not collapse into one clean
+    skip. This is the same guard the stem era carried on `course_family`, moved to the new discriminator:
+    without it a week escapes the standard by omitting one optional field while the receipt still reads
+    passed_automated.
+course_family_is_advisory_only:
+  role: >
+    `course_family` remains REQUIRED metadata on a plan record and is still worth stating — but it may only
+    SUPPORT A RECOMMENDATION. It cannot activate this control, and nothing reads it to decide applicability.
+  recommendation_stems_not_binding: [statistic, probability, inference, data_science, biostat, regression, bayes, stochastic]
+  what_the_stems_are_now: >
+    The v2 stems, retained as a RECOMMENDATION hint for a human choosing a composition, and explicitly NOT a
+    selector. check:visual_argument_plan does not read them. They are kept rather than deleted so the
+    rebinding is legible and so a reader can see exactly which list stopped being authoritative.
+
+# --- honest artifact evidence CATEGORIES (per-artifact evidence_category vocabulary) ---
+visual_artifact_categories:
+  strong:                              # count fully toward the visible-reasoning target
+    - rendered_figure                  # executed chunk / inserted static image, figure-bearing
+    - static_diagram                   # hand-built diagram (SVG / ASCII-with-legend / static image)
+    - distribution_plot                # a drawn distribution (density / pmf / sampling distribution)
+    - shaded_region_plot               # distribution with a shaded tail / region / alpha boundary
+    - flow_diagram                     # decision / process flow
+  conditional:
+    - comparison_table                 # counts ONLY with a recorded conceptual_contrast it supports
+    - notation_table                   # counts ONLY on a notation_focused page_profile
+  never_count:
+    - code_scaffold                    # shown code; counts 0 — must pair with a rendered/static output
+                                       #   via paired_output_artifact_id; NEVER satisfies a required role alone
+    - decorative_image                 # never counts; never carries a required role
+
+# --- page-profile counted-artifact TARGETS (authoring targets, warn-only; floors are DEFAULTS) ---
+visual_intensity_targets_by_page_profile:
+  standard_note:      {target: "4-8", floor: 4}
+  derivation_heavy:   {target: "3-6", floor: 3}
+  lab:                {target: "4-8", floor: 4, note: "counted artifacts or code+output visual pairs"}
+  synthesis_review:   {target: "3-6", floor: 3, note: "comparison/flow artifacts carry the load here"}
+  notation_focused:   {target: "2-4", floor: 2, note: "the one profile where a notation_table counts"}
+
+# --- required visual ROLES vocabulary (a required role must be carried by a COUNTED artifact) ---
+required_visual_roles_vocabulary: [anchor, example_support, comparison, misconception, practice, workflow, exemplar]
+
+# --- one visual-move-or-rationale per major worked example ---
+worked_example_visual_rule: >
+  Each major worked example on a stats-family page carries >=1 counted visual move of its own (its null
+  distribution + shaded tail, its decision boundary, its CI/test-equivalence picture) — a shared page-level
+  artifact does not cover every example by default. The exemption is PER example and must be recorded in
+  visual_argument_plan.worked_examples[].no_visual_rationale (a substantive reason, not a shrug).
+
+exemption_rule: >
+  A stats-family week may omit the visual_argument_plan only with a recorded, SUBSTANTIVE exemption
+  (visual_argument_exempt_rationale) or a not_needed visual decision carrying a substantive no_visual_rationale.
+  A blank or one-word exemption is not an exemption.
+
+# --- the per-page visual-argument projection the governed run report carries ---
+run_report_obligations: >
+  A stats-family page reports one visual-argument row PER PAGE — page, visual_intensity, required roles,
+  planned artifact ids, actual page evidence by category, worked examples with/without visuals, and any
+  below-target (unmet_visual_standard) warning. The gating outcome + advisory diagnostics; NEVER a release
+  claim, and a code_scaffold / notation_table / decorative_image is never reported as counted visual evidence.
+
+checked_by: check:visual_argument_plan
+composes_with:
+  - template_profile:page_anatomy_public_course_page   # base anatomy — NOT restated here
+  - contract:visual_plan                                # the visual_argument_plan block lives here
+control_traces:
+  - control:multiple_representations_visual_reasoning   # this specializes that pedagogy pattern for stats
+human_reserved: >
+  visual sufficiency / instructional fitness judgement; rendered + assistive-technology accessibility review;
+  mathematical/statistical correctness; source-license confirmation; public promotion; release.
+limitations: >
+  STRUCTURE + honest counting only. Density/count targets are AUTHORING TARGETS, never correctness,
+  accessibility, quality, or release claims; floors are defaults, not proof of sufficiency. This control
+  mandates no single visual and is never a release gate.

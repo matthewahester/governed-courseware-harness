@@ -1,0 +1,89 @@
+# v3 record — active runbook (the Authoring public assessment-outline procedure).
+id: runbook:authoring:author_public_assessment_outline
+kind: runbook
+version: 0.1.0
+title: Prepare or review a public-safe assessment outline
+owner: authoring
+runnable: true
+lifecycle: active
+execution_classification: autonomous_executor
+executor_script: scripts/authoring_cli.py
+run_attributes:
+  purpose: assess                 # public-safe assessment PLANNING/review (NOT private AP); Authoring writes it
+  lane: authoring
+  authorization: draft            # public promotion is a separate human decision; this run promotes nothing
+  target_surface: public          # the outline is a public candidate, drafted private, then human-promoted
+provenance:
+  v2_source: curriculum-agent-v2/runbooks/authoring/assessment_plan_public_outline.yml
+  disposition: port_with_rewrite
+summary: >
+  Prepare OR review the public-safe assessment outline — every outcome to a category with cadence/weighting
+  SHAPE, a public prep path, and the "LMS is authoritative" boundary note. SHAPE ONLY: no item stems, keys,
+  rubrics, points, dates, submission contracts, or bank-item references. Assessment structure precedes broad
+  lesson production without authorizing Assessment Production.
+entry_conditions:
+  - the outcomes + grading categories exist (charter / derived course model), OR a review target exists
+required_inputs:
+  - the outcomes + categories + cadence (no item content)
+required_template_profiles:
+  # The request selects the canonical profile; this runbook binds only the required artifact-shape slot.
+  - template_kind: assessment_layout
+    surface: public
+governed_by:
+  - control:assessment_before_lessons
+  - control:boundary_public_private_lms
+produces:
+  - contract:assessment_plan_public_outline
+  - contract:template_profile_application
+  - contract:selected_control_set
+  - contract:run_report
+observed_evidence_applicability:
+  applicable: false
+  determination: >
+    check:page_observed_anatomy and check:page_observed_visual_evidence are NOT declared by this runbook, and
+    that is a recorded determination rather than an omission. Both derive their applicability from the resolved
+    control-profile composition selecting a `course_family_page_anatomy` profile, which describes the
+    instructional anatomy of a weekly LESSON page. This operation produces neither: its artifacts are governed
+    by a assessment_layout profile, they carry no week plan, no visual plan, and no worked-example/practice/outcome spine, so
+    there is nothing for an instructional-anatomy or visual-evidence reconciliation to compare. The retained v2
+    obligation these checks discharge (`authoring_page_observed_evidence`) is likewise scoped to the week page
+    chain: v2's own page reconciler ran over week notes.
+  re_evaluate_if: >
+    this operation ever produces an artifact for which a course-family page-anatomy profile is selected, or
+    ever emits a declared visual or an executable-claims record.
+checks:
+  - check:public_assessment_outline_structure
+  - check:public_boundary_scan
+  - check:template_profile_application
+  - check:run_resolution
+  - check:run_report_structure
+steps:
+  - id: plan.assessment.outline
+    description: prepare/review the public-safe outline (every outcome -> a category with cadence SHAPE, a public prep path, the LMS-authoritative note); no item stems/keys/rubrics/points/dates/submission contracts/bank-item content.
+    produces: [contract:assessment_plan_public_outline]
+    output_path: assessment-outline.qmd
+    checks: [check:public_assessment_outline_structure, check:public_boundary_scan]
+    stop_conditions:
+      - any item stem / key / rubric / points / dates / submission contract / bank-item content on the outline (boundary STOP)
+      - a request to GENERATE private items/keys/rubrics/packages (that is Assessment Production — separate, explicit authorization)
+      - a record that claims Assessment Production ownership (the outline is Authoring-owned)
+  - id: resolve.controls
+    produces: [contract:selected_control_set]
+    output_path: _state/resolution/author_public_assessment_outline/selected_control_set.yml
+    description: resolve the selected controls/contracts/checks against the registries + canonical records via the bounded resolver.
+    checks: [check:run_resolution]
+  - id: report.run
+    description: write the honest run report (assessments-before-lessons satisfied or the gap, boundary status, what is held for AP, human-reserved decisions prepared-not-finalized).
+    produces: [contract:run_report]
+    output_path: _state/run_reports/author_public_assessment_outline.md
+    checks: [check:run_report_structure]
+stop_conditions:
+  - any item/key/rubric/points/dates/submission-contract/bank content on the public outline (boundary STOP)
+  - a request to generate private assessment artifacts (that is Assessment Production)
+  - a record claiming Assessment Production ownership of the public outline
+human_reserved:
+  - what is exposed publicly vs reserved for the private package/LMS; public promotion; any Assessment Production authorization
+forbidden_actions:
+  - generating any private item / key / rubric / scoring detail / secure package (that is Assessment Production)
+  - rendering to _site/ as part of this source-authoring operation, exporting, deploying, staging, or committing. The separate bounded authoring_cli render command is the only local-render exception: it accepts a generated draft candidate, writes only that candidate's _site/, requires disabled code execution, and never deploys or publishes.
+  - self-escalating the run's authorization; claiming passed_automated for any human-reserved gate

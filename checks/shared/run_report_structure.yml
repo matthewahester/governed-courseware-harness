@@ -1,0 +1,19 @@
+id: check:run_report_structure
+kind: check
+version: 0.1.0
+title: Run report structure
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/shared/run_report_structure.yml
+executable: scripts/check_run_report_structure.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only structural check that a run report carries the six required separated sections (run identity,
+  changed files, unresolved issues, warnings, gates, human-reserved decisions) and makes no automated
+  release/sign-off over-claim. Evidence, not certification.
+limitations: structure only; never certifies release readiness

@@ -1,0 +1,217 @@
+# SYNTHETIC Assessment Draft source for SYN-CHEM-1402 (General Chemistry I), Cumulative Midterm Problem Set, bound
+# to the approved plan 05cd49763f0d (problem-set structure v0.7, tagged course-handout appearance). REVISION 2,
+# written by Claude Code (Opus 5.5) on 2026-12-14 under the same approval, which covers same-plan revision. It
+# replaces cumulative-midterm.v07.source.yml (kept unchanged as the record of the first build) after a visual check
+# of that build found two faults: question 1's stem, which the page may not split, was too tall for page 1 and left
+# it nearly blank; and inline formulas set numbers against their units (1atm, 760torr, -1411kJ). Changes: the
+# formula table loses its caption and sets two of its fractions on one line (the percent-yield fraction stays
+# stacked: set on one line it overflowed the formula column by 5.8 pt and the layout gate refused the first
+# revision attempt); the gas constant and the specific heat
+# of water become text rows (as the plan's assumptions describe), in place of the Hess's law sum; three stem
+# sentences are shortened; and every number-unit pair is set in text or inside one text(...). The questions, their
+# numbers and the figure are unchanged.
+# Five key-free questions over Units 1 to 3 plus the catalyst claim: no answers, solutions, keys, rubrics, scores or
+# point values anywhere. Every amount and reading is hypothetical. Work is done on separate paper, so no question
+# carries a response space. The one figure, the calorimetry graph in question 3, is bound by its digest; its
+# description is the plan's, word for word, and the PDF prints it as the figure's caption.
+schema_type: assessment_draft_source
+source_id: ads-syn-chem-1402-spring-2027-cumulative-midterm
+plan_ref: cumulative-midterm.v07.resolved.05cd49763f0d.yml
+plan_digest: 05cd49763f0d5d82bc0ce6542d9b6365c7f98d3855f64d9ced926248c9ff3dfd
+figures_root: assessment-draft/figures
+document:
+  document_language: en-US
+  directions:
+  - Show the reasoning behind each answer, and give units with every quantity. Each question gives the data it
+    needs, including molar masses. All amounts and readings are hypothetical.
+  sections:
+  - items:
+    - id: item-1
+      intro:
+      - kind: text
+        text: You may use these formulas on any question. Take 1 atm = 760 torr.
+      - kind: formulas
+        rows:
+        - name: Moles from mass, with M the molar mass
+          notation: n = m/M
+        - name: Molarity, with V in liters of solution
+          notation: text(molarity) = n/V
+        - name: Percent yield
+          notation: text(percent yield) = frac(text(actual yield), text(theoretical yield)) times 100
+        - name: Ideal gas law
+          notation: P V = n R T
+        - name: Gas constant
+          text: R = 0.08206 L atm/(mol K)
+        - name: Kelvin temperature
+          notation: T_(text(K)) = T_(text(C)) + 273.15
+        - name: Dalton's law of partial pressures
+          notation: P_(text(total)) = P_(1) + P_(2) + dots
+        - name: Heat for a temperature change
+          notation: q = m c Delta T
+        - name: Specific heat of water and dilute solutions
+          text: c = 4.184 J per gram per degree Celsius
+        - name: Coffee-cup calorimeter
+          notation: q_(text(rxn)) = -q_(text(soln))
+      - kind: text
+        text: 'Silver nitrate and sodium chloride react to form solid silver chloride:'
+      - kind: math
+        notation: text(AgNO)_(3)(text(aq)) + text(NaCl)(text(aq)) -> text(AgCl)(text(s)) + text(NaNO)_(3)(text(aq))
+      - kind: text
+        runs:
+        - text: 'A student mixes 25.0 mL of 0.200 M silver nitrate with 30.0 mL of 0.150 M sodium chloride. Silver
+            chloride has a molar mass of 143.32 g/mol, and the Avogadro constant is '
+        - math: 6.022 times 10^(23)
+        - text: ' per mole.'
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          text: Find the number of moles of each reactant, and the number of chloride ions in the sodium chloride
+            solution.
+      - id: part-2
+        blocks:
+        - kind: text
+          text: Identify the limiting reactant, and explain how you decided.
+      - id: part-3
+        blocks:
+        - kind: text
+          text: Calculate the theoretical yield of silver chloride, in grams.
+      - id: part-4
+        blocks:
+        - kind: text
+          text: The student collects 0.598 g of dry silver chloride. Find the percent yield, and give one reason a
+            real yield can fall below 100 percent.
+    - id: item-2
+      intro:
+      - kind: text
+        text: 'Heating potassium chlorate releases oxygen gas:'
+      - kind: math
+        notation: 2 text(KClO)_(3)(text(s)) -> 2 text(KCl)(text(s)) + 3 text(O)_(2)(text(g))
+      - kind: text
+        text: A student heats 1.226 g of potassium chlorate (molar mass 122.55 g/mol) until all of it decomposes.
+          The oxygen is collected over water at 24.0 degrees Celsius and a total pressure of 752.0 torr. At 24.0
+          degrees Celsius the vapor pressure of water is 22.4 torr.
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          text: Find the number of moles of oxygen produced.
+      - id: part-2
+        blocks:
+        - kind: text
+          text: Find the partial pressure of the oxygen in the collected gas, in atmospheres.
+      - id: part-3
+        blocks:
+        - kind: text
+          text: Calculate the volume of the collected gas, in milliliters.
+      - id: part-4
+        blocks:
+        - kind: text
+          text: If the total pressure were used in place of the oxygen's partial pressure, would the calculated
+            volume come out too large or too small? Explain.
+    - id: item-3
+      intro:
+      - kind: text
+        text: 'In a coffee-cup calorimeter, 50.0 mL of 0.900 M hydrochloric acid and 50.0 mL of 0.900 M sodium
+          hydroxide, both at 22.0 degrees Celsius, are mixed and react:'
+      - kind: math
+        notation: text(HCl)(text(aq)) + text(NaOH)(text(aq)) -> text(NaCl)(text(aq)) + text(H)_(2) text(O)(text(l))
+      - kind: text
+        text: The line graph shows the temperature of the mixture. Treat the mixture as 100.0 g of solution with
+          the specific heat of water, and assume the cup itself absorbs no heat.
+      - kind: figure
+        source: assessment-draft/figures/calorimetry-temperature-time.svg
+        format: svg
+        sha256: 18e700da92493dd18a927c6091d9a389fb9addd4439ea806e3759b77314d49c4
+        description: Temperature against time for a coffee-cup calorimeter, read every half minute. It holds at 22.0
+          degrees Celsius until the solutions are mixed at 2 minutes, climbs to 27.7, then falls slowly; a dashed
+          cooling line extended back to the mixing time meets it at 28.0.
+        alt_text: Line graph of temperature (degrees Celsius) against time (0 to 10 minutes). Readings stay at 22.0
+          until a dashed vertical line at 2 minutes, rise to a highest reading of 27.7 near 4 minutes, then fall
+          steadily to 26.7. A dashed line through the falling readings meets 28.0 at 2 minutes.
+        width_fraction: 0.8
+        stimulus_id: vs-1
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          text: Explain why the temperature where the extended cooling line meets the mixing time, and not the
+            highest reading, is taken as the final temperature.
+      - id: part-2
+        blocks:
+        - kind: text
+          text: Use the dashed cooling line to estimate how fast the mixture cools, in degrees Celsius per minute.
+      - id: part-3
+        blocks:
+        - kind: text
+          text: Calculate the heat absorbed by the solution, in kilojoules.
+      - id: part-4
+        blocks:
+        - kind: text
+          text: Find the enthalpy change of the reaction per mole of water formed, with its sign, and say whether
+            the reaction is exothermic or endothermic.
+    - id: item-4
+      intro:
+      - kind: text
+        text: 'Ethylene reacts with hydrogen to form ethane:'
+      - kind: math
+        notation: text(C)_(2) text(H)_(4)(text(g)) + text(H)_(2)(text(g)) -> text(C)_(2) text(H)_(6)(text(g))
+      - kind: text
+        text: 'Use these three reactions and their enthalpy changes:'
+      - kind: math
+        notation: text(C)_(2) text(H)_(4)(text(g)) + 3 text(O)_(2)(text(g)) -> 2 text(CO)_(2)(text(g)) + 2 text(H)_(2)
+          text(O)(text(l)), Delta H_(1) = -text(1411 kJ)
+      - kind: math
+        notation: text(H)_(2)(text(g)) + frac(1, 2) text(O)_(2)(text(g)) -> text(H)_(2) text(O)(text(l)), Delta H_(2)
+          = -text(286 kJ)
+      - kind: math
+        notation: 2 text(C)_(2) text(H)_(6)(text(g)) + 7 text(O)_(2)(text(g)) -> 4 text(CO)_(2)(text(g)) + 6
+          text(H)_(2) text(O)(text(l)), Delta H_(3) = -text(3120 kJ)
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          text: Show how to combine the three reactions, reversing or scaling any of them as needed, to give the
+            reaction of ethylene with hydrogen.
+      - id: part-2
+        blocks:
+        - kind: text
+          text: Find the enthalpy change for the reaction of ethylene with hydrogen.
+      - id: part-3
+        blocks:
+        - kind: text
+          text: Calculate the heat released when 5.00 g of ethylene (molar mass 28.05 g/mol) reacts with excess
+            hydrogen.
+    - id: item-5
+      intro:
+      - kind: text
+        text: 'In making sulfuric acid, sulfur dioxide and oxygen react over a vanadium oxide catalyst to form sulfur
+          trioxide. In a sealed vessel the forward and reverse reactions both run:'
+      - kind: math
+        notation: 2 text(SO)_(2)(text(g)) + text(O)_(2)(text(g)) -> 2 text(SO)_(3)(text(g))
+      - kind: math
+        notation: 2 text(SO)_(3)(text(g)) -> 2 text(SO)_(2)(text(g)) + text(O)_(2)(text(g))
+      - kind: text
+        text: 'The forward reaction is exothermic. While reviewing for this exam, a student says, ``Adding a catalyst
+          shifts equilibrium toward products.'''''
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          text: Is the student's claim correct? Explain what a catalyst does to the rates of the forward and reverse
+            reactions.
+      - id: part-2
+        blocks:
+        - kind: text
+          text: A catalyst is added to the sealed vessel after it has reached equilibrium. Describe what happens to
+            the amounts of sulfur dioxide, oxygen and sulfur trioxide.
+      - id: part-3
+        blocks:
+        - kind: text
+          text: If the catalyst does not change how much sulfur trioxide is present at equilibrium, explain why a
+            factory still uses it.
+      - id: part-4
+        blocks:
+        - kind: text
+          text: Name one change in conditions that would shift this equilibrium toward sulfur trioxide, and explain
+            why it is a real shift rather than a change in rate.

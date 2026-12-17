@@ -1,0 +1,14 @@
+# SYNTHETIC bad fixture — INERT. AUDIT LOCK (post-review): a rubric acceptance labelled as verification-DERIVED
+# (accepted_via_verification_record) — a non-enumerated status that is neither one of the three human-reserved
+# values nor a literal "passed_automated" token. Acceptance is human-reserved; a closed allowlist must refuse it.
+# Expected: BLOCK.
+schema_type: rubric_key_case
+bad_for: [rubric_key_separation]
+expect_error_contains: "not an enumerated human-reserved status"
+artifact_kind: rubric_candidate
+criteria:
+  - {criterion: "correct model setup", descriptor: "identifies the governing relationship"}
+scoring: {points: 10}
+operation_grant: {operation: rubric_scoring, grant_id: g2}
+acceptance_status: accepted_via_verification_record
+surface: private

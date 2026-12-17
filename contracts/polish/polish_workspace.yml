@@ -1,0 +1,50 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape).
+id: contract:polish_workspace
+kind: artifact_contract
+version: 0.1.0
+title: Polish workspace (persistent, resumable workbench)
+owner: polish
+target_surface: private
+provenance:
+  v2_source: course_polish_plan concept (a refinement_review_report input; no v2 template existed)
+  disposition: port_with_rewrite
+summary: >
+  The persistent, resumable Polish workbench for a course. Graduates the v2 course_polish_plan concept
+  from a static scoping input into a durable record under _state/polish/. Read first on resumption; it
+  never restarts intake.
+record_fields:
+  - workspace_id
+  - course_ref             # bound by path/role/status; bind, do not absorb
+  - target_artifacts       # each: artifact_ref, role, surface, owner (authoring|assessment_production), baseline_ref
+  - selected_tools
+  - preferences
+  - allowed_scope
+  - no_change_boundaries
+  - non_goals
+  - authorization          # value (never release), granted_by, date, scope
+  - private_content_grants # NAMED grants; NOT inherited from authorization
+  - active_questions       # question_id, artifact_ref, finding_ref, question, status, answer
+  - current_focus
+  - findings_ledger_ref
+  - run_report_refs
+  - session_log_ref        # OPTIONAL — a governed companion of THIS workspace (not a parallel object): the
+                           # append-only cross-process log recording each process invocation that resumed the
+                           # workspace from disk (see session_log below)
+session_log:
+  summary: >
+    The append-only cross-process session log — the durable evidence that a SEPARATE process resumed this
+    workspace from disk (proving resumption depends on durable state, not process memory). It is a governed
+    companion of the workspace, referenced by session_log_ref; it is NOT a second/parallel session or history
+    object. When present it lives beside the workspace (its sibling in _state/polish/ and in a produced/ snapshot).
+  entry_fields:
+    - session              # monotonic 1..n; contiguous (append-only — never renumbered or rewritten)
+    - phase                # the process phase that appended it (e.g. discover / resume / repair / reinspect)
+    - pid                  # the OS process id of that invocation (distinct pids across phases evidence separate processes)
+    - date                 # the (synthetic) date of the invocation
+    - note                 # a short account of what the invocation did
+  invariants: >
+    Append-only and monotonic: session numbers are contiguous 1..n and an earlier entry is never renumbered
+    or overwritten. Checked structurally by check:polish_workspace_structure when session_log_ref is present.
+lifecycle: >
+  Created on the first Polish run over a course; persists under _state/polish/; a resumed operation reads
+  it first. It is not a new primary object; a Polish operation is a bounded run referencing it.

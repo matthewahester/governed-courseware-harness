@@ -1,0 +1,262 @@
+# v3 canonical template-profile record: the neutral v1.0 SUCCESSOR of the offering presentation, with student wording
+# for a course taught in a real term.
+#
+# WHAT THIS IS. template_profile:site_layout_course_family_offering @ 0.7.0, adopted unchanged except in presentation
+# wording: the family label, in the title and in style_reference.label, reads "Governed Courseware live course-site
+# family"; the fixed sentence that tells a student where their own section's meeting days and times are
+# (student_wording.section_meetings, which the landing, the schedule and the syllabus summary show) reads "Your
+# section's meeting days and times are in its syllabus and in your course's learning management system."; and the
+# stylesheet pin moves to template_profiles/style_assets/course_family_sections_quiet_math_v2.css, which carries the
+# original stylesheet's rules byte for byte under a neutral header comment. Every other declaration (the shell, the
+# page options with toc_expand, the delivery modes, the dates, course_runs, schedule_lead, and the source-status
+# wording) is 0.7.0's.
+#
+# HOW IT IS SELECTED. Never by a standing default: no epoch pins it as one and it names no epoch back. A plan reaches
+# it by an explicit site_presentation override recorded as plan_override, normally through a starting configuration a
+# saved syllabus reading chooses (the 0.3.0 successors of P1 to P3). Matt Hester accepted it on 2026-12-12 in
+# decisions/authoring/course_draft_default_epoch.2026-12-12.yml (mission CURR-HARNESS-V1-AUDIT-FIX-001, decision D1).
+#
+# WHY A NEW RECORD. Add, never edit: 0.7.0 stays ACTIVE and byte-unchanged, every plan that pinned it composes exactly
+# the bytes it always did, and its header keeps the history of this presentation's wording. A lesson page's browser
+# tab title still comes from its file name, as that header explains.
+#
+# ITS SIBLING. template_profile:site_layout_course_family_reference_v2 @ 0.8.0 is the same successor for a course
+# published as a maintained reference.
+id: template_profile:site_layout_course_family_offering_v2
+kind: template_profile
+template_kind: site_layout
+version: 0.8.0
+title: Governed Courseware live course-site family, sectioned navigation, quiet inline mathematics, offering wording
+surface: public
+lifecycle: active
+validation_scope: synthetic_fixture_only
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    The neutral v1.0 successor of template_profile:site_layout_course_family_offering 0.7.0, with presentation wording
+    changed only: the family label reads "Governed Courseware live course-site family", the sentence pointing students
+    to their own section's meeting days and times names the course's learning management system, and the pinned
+    stylesheet is course_family_sections_quiet_math_v2.css, whose rules are the original's byte for byte under a
+    neutral header comment. Matt Hester accepted it on 2026-12-12
+    (decisions/authoring/course_draft_default_epoch.2026-12-12.yml, mission CURR-HARNESS-V1-AUDIT-FIX-001, decision
+    D1); like its predecessor it is never a standing default, and the predecessor's provenance, kept in its own
+    record, is the history of this presentation.
+succeeds:
+  profile: template_profile:site_layout_course_family_offering
+  version: "0.7.0"
+  record: template_profiles/site_layout.course_family_offering.yml
+  sha256: 536041a8fe1f3326b2f394cd3a372270285c6a0f102b5727b08f2defd5d0af9d
+  note: >
+    A successor, not a supersession. 0.7.0 stays ACTIVE and byte-unchanged, and every plan that pinned it resolves it
+    and stages exactly the bytes it always did. This record differs from it in its identity, version, header,
+    provenance, succession note, title and style_reference label (the family label), presentation_version, stylesheet
+    pin (the v2 stylesheet, whose rules are the original's), and meeting-pointer sentence
+    (student_wording.section_meetings); every other declaration is the same.
+# authority-safe: a template SHAPES artifacts; it may not override any control/boundary/release/correctness/source/security
+overrides_controls: false
+does_not_override:
+  - boundary
+  - release
+  - correctness
+  - source
+  - security
+defers_layout_to: control:course_site_family_profile
+
+# --- AW-0 compatibility projection (the closed site_chrome shape the shared runtime validates) -----------
+site_chrome:
+  navbar:
+    background: dark
+    pinned: true
+    sections: [Home, Syllabus, Schedule]
+  sidebar:
+    style: floating
+    sections: [Notes, Resources]
+  theme: cosmo
+  footer_note: "draft course site; the LMS is authoritative for graded work, due dates, and grades"
+  math_rendering: mathml_live_text
+
+# --- the kernel presentation (authoritative for Course Draft output) -------------------------------------
+site_presentation:
+  presentation_version: "0.8.0"
+
+  intake:
+    describe_navigation: true
+
+  style_reference:
+    label: Governed Courseware live course-site family
+    palette_summary: warm stone paper, near-black headings, one iron-orange accent, muted crystal-blue quote rule
+    typography_summary: Inter and system sans for text, JetBrains Mono for code, relaxed 1.65 line height
+    description: >
+      The same shell as the published course sites in this family: a dark pinned top bar carrying the
+      course mark, a floating left sidebar of units, a wide illustrated banner on the front page with
+      the course name and a one-line description under it, a contents rail on lesson pages, and a
+      three-part footer.
+
+  css_asset:
+    # The v2 stylesheet: the stylesheet the standing 0.6.0 record pins, with a neutral header comment and
+    # every rule byte for byte unchanged (the original stays byte-unchanged for the records that pin it).
+    path: template_profiles/style_assets/course_family_sections_quiet_math_v2.css
+    staged_as: styles/course_family_sections.css
+    sha256: 43fccc5cf3884196e71b10f0d67ac3f27f245b6e0b31d2cf539565c73e905eaf
+
+  typography:
+    body_family: inter_system_sans
+    heading_family: inter_system_sans
+    mono_family: jetbrains_mono_system
+    line_height: "1.65"
+  fonts:
+    main: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    mono: "JetBrains Mono, Consolas, Menlo, monospace"
+    size: 1.05em
+
+  theme_base: cosmo
+  math_rendering: mathml_live_text
+  document_language: en
+
+  page_options:
+    toc: true
+    toc_location: right
+    # asks Quarto's page script to hold a lesson page's contents rail open two levels deep (the unit heading and its
+    # sections) at load; the heading structure is unchanged. Measured on synthetic lesson pages (corrective 001), it
+    # changes nothing a reader sees: served, the script already opens the sections under the active unit heading at
+    # load, and a page opened from disk runs no page script, so its rail shows the unit heading alone either way.
+    toc_expand: 2
+    anchor_sections: true
+    smooth_scroll: true
+    link_external_newwindow: true
+
+  navbar:
+    background: dark
+    pinned: true
+    show_identity_logo: true
+    sections:
+      - {section: home, label: Home}
+      - {section: syllabus, label: Syllabus}
+      - {section: schedule, label: Schedule}
+
+  sidebar:
+    style: floating
+    collapse_level: 2
+    sections:
+      - {section: notes, label: Notes, grouped: true, overview_label: Overview,
+         expand_units: true, number_units: true}
+      - {section: labs, label: Labs, grouped: true, overview_label: Overview,
+         expand_pages: true, conditional_on_family: labs}
+      - {section: resources, label: Resources, grouped: true, overview_label: Overview,
+         expand_pages: true}
+
+  landing:
+    metadata:
+      enabled: true
+      pagetitle_from_course_title: true
+      description_source: public_site_then_intent
+      toc: false
+      page_layout: full
+    hero:
+      style: image_hero
+      fallback_style: text_hero
+      image_class: course-hero-img
+      title_class: course-landing-title
+      subtitle_class: course-landing-subtitle
+      subtitle_source: course_intent
+      container_class: course-hero
+      show_title: true
+      tagline_source: course_intent
+      fact_row: [credits, delivery_mode, term]
+    sections:
+      - {section: what_you_will_learn, heading: "What you will learn", source: outcomes}
+      # offering_summary: the student_wording course_runs sentence, then the plan's constraints
+      - {section: how_the_course_runs, heading: "How the course runs", source: offering_summary}
+      - {section: start_here, heading: "Start here", source: first_unit_link}
+      - {section: how_to_use_this_site, heading: "How to use this site", source: site_usage_note}
+
+  schedule_page:
+    enabled: true
+    heading: "Schedule"
+    source: units_and_calendar
+    logistics_note: "The LMS remains authoritative for section logistics and graded details."
+  resources_page:
+    enabled: true
+    heading: "Resources"
+    source: source_posture
+    route: resources/index.qmd
+
+  footer:
+    style: three_part
+    left_template: "© {year} {holder} · {course}"
+    left_template_no_identity: "© {year} {course}"
+    center_source: identity_family_home
+    right_template: "Draft course site · Built with [{builder_label}]({builder_url})"
+    builder_link:
+      label: Quarto
+      url: https://quarto.org
+
+  # THE STUDENT WORDING (new in 0.7.0). A closed grammar the kernel validates before composing anything. Slots in
+  # braces are filled from the approved plan; every other word is fixed here, so changing the wording means a new
+  # profile version, never an edit. Nothing here reads the clock.
+  student_wording:
+    presentation: offering
+    # "August 24 to December 15, 2026"; a range that crosses a year gives both years
+    dates: month_day_year
+    # The delivery modes a saved syllabus reading records (offering.delivery_mode). A plan whose delivery mode is not
+    # listed refuses at resolution: no stored value is ever shown to a student as it is stored. Each sentence names
+    # the mode only, never a section's meeting days or times.
+    delivery_modes:
+      in_person: {label: In person, sentence: "Classes meet in person."}
+      hybrid: {label: Hybrid, sentence: "Classes meet partly in person and partly online."}
+      online_synchronous: {label: "Online, live sessions", sentence: "Classes meet online in live sessions."}
+      online_asynchronous: {label: "Online, self-paced", sentence: "The course runs online at your own pace."}
+    # where a student finds their own section's meeting days and times, since one site can serve several sections;
+    # the landing, the schedule and the syllabus summary all say it
+    section_meetings: "Your section's meeting days and times are in its syllabus and in your course's learning management system."
+    # the front page's "How the course runs"; the plan's constraints follow it
+    course_runs: "{course} runs in {term}, from {dates}. {delivery} {section_meetings} It is organized in {units}."
+    # the schedule page's first line
+    schedule_lead: "{term} runs from {dates}. {section_meetings}"
+    # what each source line says about access and licence, stated separately
+    source_status:
+      access:
+        open_verified: Openly available (access checked)
+        open_unverified: Availability not yet checked
+        local_only: Provided locally with the course
+      licence:
+        verified: "licence {label}, confirmed"
+        declared: "licence stated as {label}, not yet confirmed"
+        unverified: licence not yet confirmed
+
+  open_graph:
+    emit_when_public_url_recorded: true
+    generated_preview_artifacts: [robots.txt, sitemap.xml]
+
+  responsive:
+    mobile_navbar_collapse: true
+    breakpoints: [991px, 767px]
+    tables_scroll_on_small_screens: true
+    hero_full_width: true
+    display_math_scrolls_in_place: true
+    inline_math_cannot_widen_document: true
+    figures_scale_to_reading_column: true
+    navbar_brand_shrinks_and_ellipsizes: true
+    never_hides_document_overflow: true
+    tables_scroll: true
+
+  conditional_sections_rule: >
+    A section or navigation entry marked conditional_on_family appears ONLY when the resolved plan's
+    artifact_families actually carry that family, exactly as in 0.6.0: a course with no lab family gets no Labs
+    navigation entry and no empty Labs scaffold. This shell declares no Activities, Assignments, or Projects
+    sections, because the kernel produces no such families.
+
+checked_by: check:template_profile_structure
+note: >
+  Presentation shape only, materially applied by the Course Draft kernel exactly as 0.6.0 is, plus the student
+  wording above, which shapes the landing fact row and "How the course runs", the schedule page's term line, the
+  syllabus summary's course identity and logistics, and the source-status lines on the syllabus and resources pages,
+  and names no section's meeting days, times, or meetings anywhere; and the contents rail setting. Deterministic: two
+  runs from the same plan and bundle produce identical bytes. It certifies no accessibility conformance and no
+  release.
+limitations: >
+  Validated on synthetic plans only. The narrow-viewport protections are 0.6.0's stylesheet unchanged, measured for
+  0.6.0 and not re-measured here. A lesson page's browser tab title still comes from its file name (see the header).
+  The wording is English only, as document_language states.

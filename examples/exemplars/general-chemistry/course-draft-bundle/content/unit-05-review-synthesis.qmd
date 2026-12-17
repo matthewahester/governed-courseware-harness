@@ -1,0 +1,231 @@
+# Unit 5: Review and Synthesis
+
+::: {.callout-note}
+These notes belong to a synthetic demonstration course. An AI model wrote them. The situations, samples and measurements in them are invented for teaching; constants such as molar masses, the gas constant and standard enthalpies are ordinary reference values, and no text is copied from a published book or website.
+:::
+
+## The question this unit answers
+
+You are packing for a backpacking trip with a propane stove, and the only cooking you intend to do is heating water, a liter at a time. How much fuel should you carry? That is really several questions. How much heat does a liter of water need to reach boiling? How many moles, and grams, of propane release that heat? How much carbon dioxide does the stove release, and how much space does it fill? And why does propane, which meets air at the burner whenever the valve opens, do nothing until you strike a match?
+
+Each question belongs to a different unit: the heat to Unit 3, grams and moles to Unit 1, the gas volume to Unit 2, and the match to the difference between how far a reaction goes and how fast, which Unit 4 kept apart. This unit is about joining the tools: choosing one for each step, linking the steps through moles, and checking a result before trusting it.
+
+### Why one problem needs all four units
+
+Real questions do not arrive sorted by chapter. A brewer predicting how much carbon dioxide a batch of fermenting sugar will release crosses from one kind of quantity to another three or four times in one problem. Each unit practiced its tools on problems where you knew which tool to pick; the skill that remains is choosing and joining them. It can be learned because the tools share a center: almost every quantitative question in general chemistry runs through moles. This unit adds no new equations; it shows how the ones you have fit together.
+
+## What you will be able to do
+
+By the end of this unit you should be able to:
+
+- trace mass, particles, solution volume, gas volume, heat or an equilibrium amount into moles and back, naming each conversion factor;
+- map a multi-step problem before calculating, spotting missing conditions;
+- carry units, with substances named, through a chain of conversions;
+- estimate a result and set bounds on it before calculating;
+- combine calorimetry, enthalpies of formation, stoichiometry and the gas law, choosing the right state for the water formed;
+- combine molar mass, the gas law and an equilibrium constant to find amounts and pressures at equilibrium;
+- explain why the heat a reaction releases and the size of its K say nothing about its speed.
+
+## Words we will use carefully
+
+- **Mole.** The amount of substance containing $6.022 \times 10^{23}$ particles.
+- **Mole ratio.** The ratio of two coefficients in a balanced equation, such as 3 mol of carbon dioxide per mol of propane: the only conversion from one substance to another.
+- **Molar volume.** The volume of one mole of gas at stated conditions: 22.41 L at 0 °C and 1.00 atm, but 24.47 L at 25 °C and 1.00 atm.
+- **Enthalpy of combustion.** The enthalpy change when one mole of a substance burns completely in oxygen; it depends on whether the water formed is liquid or vapor.
+- **Reaction quotient, Q.** The equilibrium expression evaluated with the amounts present at any moment. Comparing Q with K tells you which way a mixture moves.
+- **Equilibrium constant, K.** The value Q reaches at equilibrium at a given temperature. It says how far a reaction goes; only temperature changes it.
+- **Reaction rate.** How fast reactants are used or products form, for example in moles per liter per second. It says how fast, not how far.
+- **Catalyst.** A substance that speeds a reaction, in both directions alike, without being used up. It changes neither K nor ΔH.
+
+## One toolkit for four kinds of question
+
+The four units answered four kinds of question: how much substance, how much gas, how much heat, and how far. Here is where they meet.
+
+### Moles as the hub
+
+Atoms and molecules react in whole-number ratios, and a balanced equation states those ratios in moles. The mole ratio is therefore the only bridge from one substance to another, and every other quantity, a mass on a balance, the pressure in a tank, the heat in a pot of water, must be turned into moles before it crosses that bridge.
+
+![Moles as the hub that joins every tool in the course](../assets/figures/unit-05/moles-hub.svg){fig-alt="Hub diagram: moles at the center, joined by two-way arrows to mass (molar mass), particles (Avogadro constant) and solution volume (molarity) from Unit 1, gas volume (PV = nRT), heat (delta-H per mole) and equilibrium amounts (K)."}
+
+Read the figure as a map of the course: each box is a measurable quantity, each arrow a conversion factor, and the unit number shows where you practiced it. The left arrows come from Unit 1. Each right arrow needs a stated condition: a temperature and pressure for a gas, the states of the products for a heat, a temperature for K.
+
+A long problem is a path through this figure. "How many grams of propane make 12.0 L of carbon dioxide at 25 °C and 1.00 atm?" enters at the gas box, crosses the hub on a mole ratio, and leaves through molar mass. The figure never shows an arrow straight from grams of one substance to grams of another, because grams do not react in simple ratios; moles do.
+
+### Gases: amounts you can read from a gauge
+
+The ideal gas law turns three easy measurements into moles:
+
+$$n = \frac{PV}{RT}.$$
+
+That makes a pressure gauge a mole counter. Inside a longer problem, three habits matter most. Temperature must be in kelvins. The value of $R$ must match the other units: 0.08206 L atm/(mol K) with atmospheres and liters, 8.314 J/(mol K) when the result is an energy. And a molar volume belongs to its conditions; using the 0 °C value at 25 °C moves a result by about 9 percent.
+
+Dalton's law adds one more link. Each gas in a mixture exerts a partial pressure in proportion to its own moles, and the partial pressures add up to the total. At fixed volume and temperature, the total pressure therefore counts the total moles of gas, as the second worked example shows.
+
+### Heat: energy that comes per mole
+
+Calorimetry measures heat with $q = mc\Delta T$, and an enthalpy of reaction turns that heat into moles. A value of ΔH belongs to the balanced equation exactly as written. For propane burning with the water leaving as vapor,
+
+$$\mathrm{C_3H_8(g) + 5\,O_2(g) \longrightarrow 3\,CO_2(g) + 4\,H_2O(g)} \qquad \Delta H^\circ = -2044\ \mathrm{kJ},$$
+
+the 2044 kJ comes with 1 mol of propane, 5 mol of oxygen, 3 mol of carbon dioxide and 4 mol of water vapor, so one ΔH supplies four conversion factors. Hess's law gives the value from standard enthalpies of formation.
+
+One choice changes these numbers more than any rounding: the state of the water. Liquid water lies 44.0 kJ/mol lower in enthalpy than water vapor, so a combustion ending in liquid water releases 44.0 kJ more per mole of water formed. The figure shows the effect per gram for three fuels and a food sugar.
+
+![Energy released per gram by three fuels and a food sugar, computed from enthalpies of formation](../assets/figures/unit-05/fuel-energy-per-gram.svg){fig-alt="Paired bars, computed from formation enthalpies, of kJ released per gram with water formed as liquid or as vapor: methane 55.5 and 50.0, propane 50.3 and 46.4, ethanol 29.7 and 26.8, glucose 15.6 and 14.1."}
+
+Methane releases the most per gram, because most of its atoms are light hydrogen and it carries no oxygen. Ethanol and glucose already contain oxygen, so they are partly oxidized before they burn. Glucose, at 15.6 kJ/g or 3.72 kcal/g, sits close to the 4 Calories (kilocalories) per gram that food labels use for carbohydrate: the body and the flame both turn sugar into carbon dioxide and water.
+
+### Equilibrium: amounts that stop short
+
+Stoichiometry assumes a reaction runs until the limiting reactant is gone. Many reactions stop short, at an equilibrium where the forward and reverse rates are equal. K says where that happens, and Q says which way a mixture will move: toward products when $Q < K$, toward reactants when $Q > K$, nowhere when $Q = K$.
+
+Equilibrium problems lean on every earlier unit. The changes in amounts follow the mole ratio (Unit 1). $K_c$ uses moles per liter, so you need the volume (Unit 1); $K_p$ uses partial pressures, so you need the gas law (Unit 2). And the effect of temperature on K follows the sign of ΔH (Unit 3): warming favors the endothermic direction. The table collects what four common changes do.
+
+![What four common changes do to Q, K, the reaction rate and delta-H](../assets/figures/unit-05/what-changes-what.svg){fig-alt="Table: adding a reactant makes Q less than K; heating leaves Q but moves K and speeds both directions; compressing shifts toward fewer gas moles; a catalyst speeds both directions and changes neither K nor delta-H."}
+
+Read it by columns. K changes in only one row, temperature. Adding a reactant or squeezing a gas mixture changes Q, not K, and the system shifts until Q again matches K. A catalyst changes only the rate. Temperature alone touches both K and the rate, as the transfer example shows.
+
+## A strategy for multi-step problems
+
+A five-step problem is not five times harder than a one-step problem if you do not try to see all five steps at once. Four habits make long problems routine.
+
+### Map the quantities before calculating
+
+Before writing a number, list what you know and what you want, each with its unit and substance: "1.00 L of water", "20.0 °C to 100.0 °C", "? g of C₃H₈", "? L of CO₂ at 25 °C and 1.00 atm". Then trace the path between them on the hub figure and label each arrow with its tool, as the first worked example does.
+
+A map also shows what is missing. A gas volume with no temperature, a heat with no word on the state of the water, a concentration with no volume: each blocks a path. Sometimes you must choose the missing condition and say so, as the first worked example does for the water.
+
+### Carry units on every line
+
+Units are the cheapest error check in chemistry. Write a long conversion as one chain, name the substance with each unit, and cancel as you go:
+
+$$334.7\ \mathrm{kJ} \times \frac{1\ \mathrm{mol\ C_3H_8}}{2044\ \mathrm{kJ}} \times \frac{44.10\ \mathrm{g\ C_3H_8}}{1\ \mathrm{mol\ C_3H_8}} = 7.22\ \mathrm{g\ C_3H_8}.$$
+
+If the units left at the end are not the ones you wanted, a factor is upside down or missing. A bare "mol" will not stop you from treating moles of carbon dioxide as moles of propane, but "mol CO₂" and "mol C₃H₈" refuse to cancel until a mole ratio joins them.
+
+### Estimate the size of the result first
+
+Round each input to one or two figures and work the problem in your head. Water's specific heat is about 4 J/(g °C), so 1000 g warmed by 80 °C needs about 320,000 J, roughly 300 kJ. Propane gives about 2000 kJ per mole, so the stove burns about 0.16 mol, and at about 44 g/mol that is about 7 g. Had the careful calculation given 0.7 g or 72 g, the estimate would have flagged a slipped power of ten.
+
+Estimates can also set bounds: at equilibrium, every amount lies between the "nothing reacted" and "everything reacted" extremes, and the second worked example checks its pressure against those limits.
+
+### Round only at the end
+
+Significant figures describe how well you know a reported result; they are not instructions for every intermediate line. Round each step and feed the rounded value forward, and the errors pile up: rounding the moles of propane to 0.16 mol and the molar mass to 44 g/mol gives 7.0 g, about 2.5 percent low. Carry at least one extra digit and round once, at the end, to the figures your least precise measurement supports, here three, set by 1.00 L and 80.0 °C.
+
+## Worked example: fuel for a camping stove
+
+A backpacker heats 1.00 L of water from 20.0 °C to 100.0 °C on a propane stove. How much heat must the water absorb? How many moles and grams of propane must burn if all that heat reaches the water? What volume of carbon dioxide forms, measured at 25 °C and 1.00 atm? How do the results change for a real stove that wastes heat?
+
+![The camping-stove calculation drawn as a chain of conversions through moles](../assets/figures/unit-05/stove-flow.svg){fig-alt="Flow diagram: 1.00 kg of water warmed 80.0 °C needs 335 kJ; dividing by 2044 kJ per mol gives 0.164 mol propane, or 7.22 g; times 3 gives 0.491 mol CO2, which fills 12.0 L at 25 °C and 1.00 atm."}
+
+The figure is the map: the left column tracks the fuel, the right column the carbon dioxide, and each arrow names its unit.
+
+**Step 1: the heat the water needs (Unit 3).** Taking water's density as 1.00 g/mL, the liter has a mass of $1.00 \times 10^{3}$ g, and
+
+$$q = mc\Delta T = (1.00 \times 10^{3}\ \mathrm{g})\left(4.184\ \frac{\mathrm{J}}{\mathrm{g\ ^\circ C}}\right)(80.0\ \mathrm{^\circ C}) = 3.347 \times 10^{5}\ \mathrm{J} = 334.7\ \mathrm{kJ}.$$
+
+We would report 335 kJ, but carry 334.7 kJ forward.
+
+**Step 2: the right enthalpy of combustion (Unit 3).** With Hess's law and the water formed as vapor,
+
+$$\Delta H^\circ = [3(-393.5) + 4(-241.8)] - [(-103.8) + 5(0)] = -2043.9\ \mathrm{kJ}.$$
+
+With liquid water, −285.8 replaces −241.8 and the result is −2219.9 kJ. In a flame the water leaves as hot vapor, and almost none condenses on the pot to give back its 44.0 kJ per mole, so the vapor value, about −2044 kJ per mole of propane, fits the stove. The liquid-water value, about −2220 kJ/mol, is the standard enthalpy of combustion in tables, because water's standard state at 25 °C is liquid; here it would overstate what the stove supplies.
+
+**Step 3: moles and grams of propane (Units 3 and 1).** Keeping two extra digits,
+
+$$n_{\mathrm{C_3H_8}} = \frac{334.7\ \mathrm{kJ}}{2044\ \mathrm{kJ/mol}} = 0.16375\ \mathrm{mol}.$$
+
+The molar mass is $3(12.011) + 8(1.008) = 44.10$ g/mol, so the mass is $0.16375\ \mathrm{mol} \times 44.10\ \mathrm{g/mol} = 7.22$ g. Oxygen comes from the open air in large excess, so propane is the limiting reactant.
+
+**Step 4: the carbon dioxide (Units 1 and 2).** The mole ratio gives $3 \times 0.16375 = 0.49125$ mol of carbon dioxide. At 298.15 K and 1.00 atm,
+
+$$V = \frac{nRT}{P} = \frac{(0.49125\ \mathrm{mol})(0.08206\ \mathrm{L\,atm\,mol^{-1}\,K^{-1}})(298.15\ \mathrm{K})}{1.00\ \mathrm{atm}} = 12.0\ \mathrm{L},$$
+
+enough to fill six 2-liter bottles.
+
+**Step 5: a real stove.** Much of a flame's heat warms the pot and the air instead of the water. Suppose, for this example, that 40 percent reaches the water; real stoves vary widely. Every amount then scales by $1/0.40$: 0.409 mol, or 18.1 g, of propane and 30.0 L of carbon dioxide. Efficiency changes the fuel needed, not the chemistry.
+
+**Checking the result.** The estimate of about 7 g agrees with 7.22 g. Mass is conserved: 7.22 g of propane plus 0.819 mol, or 26.2 g, of oxygen make 33.4 g, and so do the 21.6 g of carbon dioxide and 11.8 g of water formed. The choice in step 2 matters: the liquid-water value would predict 6.65 g of propane, about 8 percent too little.
+
+## Worked example: dinitrogen tetroxide in a sealed flask
+
+A chemist lets 3.68 g of dinitrogen tetroxide evaporate into an evacuated 1.00 L flask held at 25.0 °C. Some of the colorless N₂O₄ breaks apart into brown nitrogen dioxide:
+
+$$\mathrm{N_2O_4(g) \rightleftharpoons 2\,NO_2(g)}$$
+
+For this example take $K_c = 4.6 \times 10^{-3}$ at 25 °C; Unit 4's modeled tube used a larger, invented K to keep its arithmetic simple. What pressure would the N₂O₄ exert if none dissociated? What are the equilibrium concentrations and the total pressure at equilibrium?
+
+**Step 1: moles and concentration (Unit 1).** The molar mass of N₂O₄ is $2(14.007) + 4(15.999) = 92.01$ g/mol, so
+
+$$n = \frac{3.68\ \mathrm{g}}{92.01\ \mathrm{g/mol}} = 0.0400\ \mathrm{mol}, \qquad [\mathrm{N_2O_4}]_0 = \frac{0.0400\ \mathrm{mol}}{1.00\ \mathrm{L}} = 0.0400\ \mathrm{mol/L}.$$
+
+**Step 2: the starting pressure (Unit 2).** If none dissociated,
+
+$$P = \frac{nRT}{V} = \frac{(0.0400\ \mathrm{mol})(0.08206\ \mathrm{L\,atm\,mol^{-1}\,K^{-1}})(298.15\ \mathrm{K})}{1.00\ \mathrm{L}} = 0.979\ \mathrm{atm}.$$
+
+This is only a bookkeeping value: the reaction is fast, so a gauge would show the equilibrium pressure almost at once.
+
+**Step 3: direction and equilibrium amounts (Unit 4).** With no NO₂ present, $Q = 0$, less than K, so the reaction runs forward. In a reaction table, if $x$ mol/L of N₂O₄ dissociates, the mole ratio says $2x$ mol/L of NO₂ forms:
+
+$$K_c = \frac{[\mathrm{NO_2}]^2}{[\mathrm{N_2O_4}]} = \frac{(2x)^2}{0.0400 - x} = 4.6 \times 10^{-3}.$$
+
+Multiplying out gives $4x^2 + (4.6 \times 10^{-3})x - 1.84 \times 10^{-4} = 0$, whose positive root is $x = 6.23 \times 10^{-3}$ mol/L. At equilibrium there are 0.0338 mol/L of N₂O₄ and 0.0125 mol/L of NO₂; about 16 percent of the N₂O₄ has dissociated, too much to drop $x$ from the denominator, a shortcut that would overstate $x$ by almost 9 percent.
+
+**Step 4: the total pressure (Units 2 and 1).** Each N₂O₄ that dissociates replaces one molecule with two, so the total concentration is $0.0400 + x = 0.0462$ mol/L, and
+
+$$P_{\mathrm{total}} = (0.0462\ \mathrm{mol/L})(0.08206\ \mathrm{L\,atm\,mol^{-1}\,K^{-1}})(298.15\ \mathrm{K}) = 1.13\ \mathrm{atm},$$
+
+made up of 0.826 atm of N₂O₄ and 0.305 atm of NO₂.
+
+![Pressures in the dinitrogen tetroxide flask before dissociation and at equilibrium](../assets/figures/unit-05/flask-pressures.svg){fig-alt="Stacked bars, computed for 3.68 g of N2O4 in 1.00 L at 25 °C: 0.979 atm if none dissociated; at equilibrium 0.826 atm of N2O4 plus 0.305 atm of NO2, a total of 1.13 atm."}
+
+The equilibrium bar holds less N₂O₄ but stands taller, because every mole of N₂O₄ lost becomes two moles of NO₂.
+
+**Checking the result.** The carried values give $(0.01246)^2 / 0.03376 = 4.60 \times 10^{-3}$, matching K. The total, 1.13 atm, lies between the bounds of 0.979 atm (nothing dissociated) and 1.96 atm (everything dissociated). Mass is conserved: 3.11 g of N₂O₄ plus 0.573 g of NO₂ make 3.68 g. And Unit 3 predicts the response to heat: from the formation enthalpies, ΔH for $\mathrm{N_2O_4 \longrightarrow 2\,NO_2}$ is $2(33.2) - 9.16 = +57.2$ kJ, so warming the flask raises K and deepens the brown color.
+
+### The same reasoning in a new setting: why ammonia plants compromise
+
+Most synthetic nitrogen fertilizer starts as ammonia made from nitrogen and hydrogen:
+
+$$\mathrm{N_2(g) + 3\,H_2(g) \rightleftharpoons 2\,NH_3(g)} \qquad \Delta H^\circ = 2(-45.9) = -91.8\ \mathrm{kJ}.$$
+
+Heat first (Unit 3). Tabulated average bond enthalpies agree: breaking one N≡N and three H–H bonds costs $946 + 3(436) = 2254$ kJ, making six N–H bonds returns $6(390) = 2340$ kJ, and the estimate of −86 kJ is close to −91.8 kJ.
+
+Then equilibrium and rate (Unit 4). Because the reaction is exothermic, K falls as temperature rises. At room temperature K is large, yet nitrogen and hydrogen make essentially no ammonia, because the strong triple bond in N₂ makes the reaction extremely slow. Heating speeds it up but shrinks K by many powers of ten. Plants settle on a compromise temperature, commonly quoted as roughly 400 to 500 °C: fast enough, with K still usable.
+
+Then pressure (Units 2 and 4). Four moles of gas become two. Halving the volume doubles every concentration and multiplies Q by
+
+$$\frac{2^2}{2 \times 2^3} = \frac{1}{4},$$
+
+so Q falls below K and the mixture shifts toward ammonia. Plants run at high pressure, often quoted as about 150 to 300 atm. Both sets of conditions are approximate; real plants differ.
+
+Finally, the catalyst. An iron-based catalyst brings the mixture to equilibrium quickly at a temperature where K is still worth having; it changes how soon the ammonia forms, not how much the equilibrium mixture holds. Because only part of the gas converts on each pass, plants condense out the ammonia and recycle the unreacted gases, a direct use of Le Chatelier's principle. Each mole of ammonia also releases 45.9 kJ, which must be carried away, since heat left in the gas would lower K. No single unit explains the plant; all four do.
+
+## A misreading to avoid
+
+A common misreading is that **a reaction that releases a lot of heat, or has a large K, must be fast.** But ΔH and K describe only the starting and ending states: how much energy separates them and how far the reaction goes. Rate depends on the path between them, especially on the activation energy, the barrier molecules must cross to react.
+
+Burning glucose releases 2802.5 kJ per mole, and its K is so enormous that no measurable glucose would remain at equilibrium in air, yet sugar sits in an open bowl for years unchanged. Paper in air is in the same position, and so is propane at a stove's burner until a match supplies the energy to start it. Ammonia synthesis has a large K at room temperature and barely runs. The reverse holds too: the N₂O₄ dissociation in the second worked example is endothermic, with a small K, yet reaches equilibrium almost at once.
+
+The correction is to keep two questions apart. "How far?" is answered by K, which depends on temperature in a direction set by the sign of ΔH. "How fast?" is answered by the rate, which depends on temperature, concentrations and the pathway. A catalyst works only on the second question, speeding both directions by the same factor. Enzymes, the catalysts in your cells, let you oxidize glucose at body temperature, and by Hess's law the overall enthalpy change is the same 15.6 kJ per gram a flame would release.
+
+## Try it yourself
+
+These are for practice; nothing here is handed in. For each, sketch the map on the hub figure and estimate the result before calculating.
+
+1. A gas water heater burns methane to warm 150 L of water from 15.0 °C to 55.0 °C. Assume the flame's water leaves as vapor and 85 percent of the heat reaches the water. How many grams of methane burn, and what volume do they occupy at 25 °C and 1.00 atm? The volume should be a little under one cubic meter.
+2. A 0.250 g strip of magnesium reacts completely with 50.0 mL of 1.00 M hydrochloric acid in a coffee-cup calorimeter: $\mathrm{Mg(s) + 2\,HCl(aq) \longrightarrow MgCl_2(aq) + H_2(g)}$. Which reactant is limiting, and what volume of hydrogen forms at 25 °C and 1.00 atm? In this invented measurement the temperature rises by 22.6 °C; treating the mixture as 50.0 g of water, find ΔH per mole of magnesium. Expect a few hundred kilojoules per mole, negative.
+3. Yeast ferments glucose: $\mathrm{C_6H_{12}O_6(s) \longrightarrow 2\,C_2H_5OH(l) + 2\,CO_2(g)}$. For 100.0 g of glucose, find the largest mass of ethanol that can form, the volume of carbon dioxide at 25 °C and 1.00 atm, and the heat released, from formation enthalpies. If 45.0 g of ethanol is collected, what is the percent yield? The heat should be only a few percent of what burning the glucose would release.
+4. The flask in the second worked example is squeezed to 0.500 L at 25 °C. Find Q just after the squeeze, decide which way the reaction shifts, and find the new total pressure at equilibrium, which should be a little less than twice 1.13 atm. Why is it less? Would a catalyst change the result?
+
+## Where to read more
+
+For a second explanation of each tool, use the free [OpenStax Chemistry 2e](https://openstax.org/books/chemistry-2e/pages/1-introduction) textbook: Chapter 3, Composition of Substances and Solutions, for molar mass and molarity; Chapter 4, Stoichiometry of Chemical Reactions, for mole ratios and limiting reactants; Chapter 5, Thermochemistry; Chapter 9, Gases; Chapter 12, Kinetics, for rates and catalysts; and Chapter 13, Fundamental Equilibrium Concepts, for K, Q and Le Chatelier's principle. The [syllabus](../syllabus.qmd) shows how the units fit together, and the [resources page](../resources/index.qmd) lists the course's free tools and tables.
+
+## Where this goes next
+
+This unit closes the course, but the hub keeps growing: a second-semester general chemistry course adds new arrows into the same center. Kinetics in depth gives rate its own equations and explains how a catalyst lowers the activation energy, the full story behind the stove's match. Acid-base equilibria apply K and Q to ions in water. Entropy and free energy explain why K has the value it does. Electrochemistry counts moles of electrons, making an electric current one more route into moles.
+
+For review, return to the unit that owns each tool: [Unit 1](unit-01.qmd) for moles and molarity, [Unit 2](unit-02.qmd) for the gas laws, [Unit 3](unit-03.qmd) for calorimetry and Hess's law, and [Unit 4](unit-04.qmd) for K, Q and Le Chatelier's principle.

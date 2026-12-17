@@ -1,0 +1,102 @@
+# v3 record — active operator-guided runbook (prepare a student-facing final assessment candidate).
+id: runbook:assessment_production:prepare_student_final
+kind: runbook
+version: 0.1.0
+title: Prepare a student-facing final assessment candidate
+owner: assessment_production
+runnable: true
+lifecycle: active
+execution_classification: operator_guided
+run_attributes:
+  purpose: assess
+  lane: assessment_production
+  authorization: produce_private   # UNDER the private-production ceiling; student-final work needs its own named grant
+  target_surface: private          # the student candidate is staged PRIVATELY until Delivery Preparation + release
+provenance:
+  v2_source: curriculum-agent-v2/runbooks/assessment/assessment_production_private.yml (student-facing package) + docs/33 surface/artifact-maturity
+  disposition: port_with_rewrite
+summary: >
+  Active, resolver-selectable, operator-guided procedure: the operator creates the listed private records,
+  invokes the listed checks, and records evidence. It does not claim an autonomous student-final executor.
+  Under the produce_private ceiling AND an explicit named student_final_preparation grant, assemble the
+  student-facing candidate: student-facing item stems/prompts only; no key/solution/rubric-internal/
+  verification-evidence/instructor-note/secure-metadata/draft marking; visible scoring only when explicitly
+  authorized and backed by the applicable rubric/scoring decision; no inferred due-date/submission/gradebook/LMS
+  content; every produced student artifact inventoried; single student-facing ownership. All paths SYNTHETIC.
+entry_conditions:
+  - an explicit produce_private authorization for THIS course + scope (human-granted; never self-granted; never raised)
+  - a named student_final_preparation operation grant (contract:ap_operation_grant) — human-granted, never fabricated by state/records/profiles/prior-outputs
+  - a named private-content access grant (contract:private_content_access_grant) ONLY IF this run reads named existing private material (read is distinct from write)
+  - contract:selected_control_set is assembled
+required_inputs:
+  - contract:ap_operation_grant                    # the named student_final_preparation grant (human-supplied)
+  - contract:selected_control_set
+  - contract:private_content_access_grant          # CONDITIONAL — only when reading named existing private material
+governed_by:
+  - control:boundary_public_private_lms
+  - control:verification_record_key_audit_trail
+  - control:source_authority_classification
+  - control:release_human_authority
+  - policy:narrative_charter_wins
+produces:
+  - contract:student_final_candidate
+  - contract:selected_control_set
+  - contract:run_report
+checks:
+  - check:ap_operation_grant
+  - check:student_final_boundary
+  - check:ap_private_boundary
+  - check:ap_access_grant
+  - check:run_resolution
+  - check:run_report_structure
+steps:
+  - id: sf.authorize
+    description: >
+      Confirm the produce_private ceiling + a named student_final_preparation grant; if reading named existing
+      private material, confirm the private-content access grant (read distinct from write). No student-final
+      work proceeds without its grant; state/records/profiles/prior outputs may not create a grant.
+    produces: []
+    checks: [check:ap_operation_grant, check:ap_access_grant]
+    stop_conditions:
+      - student-final work without its named grant; a grant fabricated by state/records/profiles/prior outputs
+      - private-content read inferred from write authorization; authorization raised above the produce_private ceiling
+  - id: sf.assemble
+    description: >
+      Assemble the student-facing candidate — student-facing item stems/prompts only. Exclude every key/
+      solution/rubric-internal/verification-evidence/instructor-note/secure-metadata/draft marking; show visible
+      scoring only when authorized + rubric/scoring-backed; infer no due-date/submission/gradebook/LMS content;
+      keep single student-facing ownership; inventory every produced student artifact.
+    produces: [contract:student_final_candidate]
+    output_path: _state/assessment/student_final/candidate.yml
+    checks: [check:student_final_boundary, check:ap_private_boundary]
+    stop_conditions:
+      - a key/solution/rubric-internal/verification-evidence/instructor-note/secure-metadata/draft marking in the student package
+      - visible scoring without an authorized rubric/scoring basis; inferred due-date/submission/gradebook/LMS content
+      - mixed student-facing and instructor-only ownership; a produced artifact omitted from the manifest
+  - id: sf.resolve
+    description: resolve the selected controls/contracts/checks via the bounded resolver.
+    produces: [contract:selected_control_set]
+    output_path: _state/selected_control_set.yml
+    checks: [check:run_resolution]
+  - id: sf.report
+    description: >
+      Write the honest run report — the student candidate prepared-not-approved, held/excluded instructor-only
+      content noted, human-reserved approval prepared-not-finalized. No validity/accessibility certification; no
+      release claim.
+    produces: [contract:run_report]
+    output_path: _state/run_reports/prepare_student_final.md
+    checks: [check:run_report_structure]
+stop_conditions:
+  - student-final work without its named student_final_preparation grant; a grant fabricated by state/records/profiles/prior outputs
+  - a key/solution/rubric-internal/verification-evidence/instructor-note/secure-metadata/draft-only marking in the student package
+  - visible scoring without the applicable authorized rubric/scoring basis; inferred due-date/submission/gradebook/authoritative-LMS content
+  - mixed student-facing and instructor-only ownership in one artifact; a produced student artifact omitted from the manifest
+  - private-content read inferred from write authorization; self-escalating authorization
+human_reserved:
+  - approving the student-final form; authorizing visible scoring; delivery; release
+forbidden_actions:
+  - automatically generating a student-final or rendering a PDF; this run prepares a private candidate only
+  - emitting a key/solution/rubric internals/verification evidence/instructor notes/secure metadata/draft markings into the student package
+  - inferring due dates / submission mechanics / gradebook settings / authoritative LMS configuration into the student candidate
+  - showing point values / scoring labels without an explicit authorization backed by the applicable rubric/scoring decision
+  - self-escalating authorization; inferring private-content read from write authorization; fabricating an operation grant; placing the candidate on a public/render/export surface

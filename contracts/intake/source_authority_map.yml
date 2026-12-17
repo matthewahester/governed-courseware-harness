@@ -1,0 +1,39 @@
+# v3 record — shared/source-governance artifact contract, produced in Authoring intake. NON-EXECUTABLE.
+id: contract:source_authority_map
+kind: artifact_contract
+version: 0.1.0
+title: Source Authority Map
+owner: shared
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/contracts/intake/source_authority_map.yml
+  disposition: port_with_rewrite
+summary: >
+  Per-source classification + allowed operations. Public access is NOT remix permission; citation is NOT
+  adaptation permission; a verified license + role grants an operation, nothing else does. An UNKNOWN
+  license blocks public adaptation/promotion; a Tier >= 4 (commercial/restricted, bank/LMS) source is
+  never-public by construction. The governing control (control:source_authority_classification) is
+  cross-lane; the map is produced in Authoring intake and copies no source content.
+required_fields:
+  - source_id                           # the join key
+  - source_role                         # sequence | notation | terminology | example_ecology | rigor | assessment_boundary | references
+  - license_status                      # explicit license/access string OR unknown (unknown => blocked for public)
+  - allowed_operations                  # cite_only | consult_only | adapt_with_attribution | adapt_with_sharealike | link_only | private_only | do_not_use
+  - public_private_status               # public | public_with_rules | link_only | private_planning | lms_only | private | student_owned | never_public | unknown
+  - source_tier                         # 1..5; tier >= 4 is never-public by construction
+  - assessment_use_rule                 # cadence/weighting SHAPE only on public surfaces — never item text/keys/rubrics
+  - unresolved_license_questions        # open license/IP/hosting questions + verification status
+safety_rules:
+  - an unknown/unverified license is blocked-for-public — no adapt_* operation, no public class, public_use false
+  - Tier >= 4 sources are never-public — no adapt_* operation, a non-public class
+  - no field value is a raw source file path (.pdf/.html/.docx/.epub) — map, don't mine
+  - an empty map is a valid vacuous pass for a syllabus-only build (the source layer is optional, not a diagnose gate)
+checked_by: check:source_authority_map_structure
+private_public_boundary: >
+  PRIVATE classification record — off the render allow-list, never under _site/. Tier >= 4 is never-public;
+  the map records governance and copies no source content.
+human_reserved: verified-license confirmation for public-bound material; the adaptation/IP judgment; the ambiguous public-safe call.
+limitations: >
+  A classification record, not a license certification — verified-license confirmation for public use is
+  human-reserved. Unknowns stay unknown and block public use; the map is never completed by assuming a
+  permissive license.

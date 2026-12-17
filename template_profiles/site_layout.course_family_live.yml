@@ -1,0 +1,245 @@
+# v3 canonical template-profile record — the Course Draft STANDING SITE PRESENTATION from 2026-08-08.
+#
+# WHAT THIS IS. The reusable visual shell of Matt Hester's live course-site family, stated as a
+# deterministic repository-owned presentation profile. It is the versioned successor to
+# template_profile:site_layout_course_site_standard @ 0.2.0 — a successor, NOT a supersession: the 0.2.0
+# record stays active and unchanged so every plan and receipt that pinned it keeps resolving exactly what
+# it resolved before.
+#
+# WHAT IT DELIBERATELY DOES NOT CARRY. Course-specific identity — the course mark, the hero art, their
+# alt text, the copyright holder, and the family home link — lives in a SEPARATE, explicitly selected
+# template_profile of template_kind presentation_identity. This shell is reusable across courses; it
+# never carries one course's artwork, so selecting it can never make an unrelated course display Intro
+# Statistics branding. A plan that selects no identity gets this same shell with a text hero, no navbar
+# mark, and a two-part footer.
+#
+# PROVENANCE OF THE VISUAL RULES. Composed on 2026-08-08 from a READ-ONLY reading of the live Intro
+# Stats course site at D:/Github/intro-stats, commit 8b221ea7890cd0f1bb4c6deee8af6473edc3daaf — its
+# _quarto.yml (sha256 a9db190ee72dff4c3589dee20a5a625a862a40efd4a6da908a0b3cb89749bf15), styles.css
+# (sha256 77c075d23fa1847d818f664c086f7780110c13c12a09045079f25d7efb90920f), and index.qmd (sha256
+# 45d205936d6209e14391fae89320bd53bbbf9a5c49da1a78518ab85a8f965ad1). Only site layout, navigation,
+# typography, presentation, and landing structure were read; no course prose, examples, data, or
+# assessments were read or carried over. Everything that shapes a run lives in this repository: an
+# ordinary Course Draft run never reads that checkout.
+id: template_profile:site_layout_course_family_live
+kind: template_profile
+template_kind: site_layout
+version: 0.3.0
+title: Matt Hester live course-site family
+surface: public
+lifecycle: active
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-COURSE-DRAFT-LIVE-PRESENTATION-INTAKE-001: the standing Course Draft presentation must
+    reproduce the visual shell of the live course family rather than a generic shell, and the
+    pre-approval intake must show the human-changeable settings it resolves.
+# The two-way binding to the IMMUTABLE EPOCH that pins this profile as a standing default: the epoch
+# names this profile at exact id AND version, and this profile names the epoch back. Verified by
+# check:course_draft_plan_structure, which owns the decision route. Standing defaults are versioned, so
+# this points at the epoch that introduced it, never at whichever epoch is current.
+selection_decision_ref: decisions/authoring/course_draft_default_epoch.2026-08-08.yml
+selected_by_decision: course_draft_default_epoch_2026_08_08
+selected_on: "2026-08-08"
+succeeds:
+  profile: template_profile:site_layout_course_site_standard
+  version: "0.2.0"
+  note: >
+    A successor, not a supersession. The 0.2.0 record stays ACTIVE and byte-unchanged: a plan that pins
+    it resolves it, and a receipt that recorded it still verifies against it. New Course Draft plans
+    resolve THIS profile by standing default.
+# authority-safe: a template SHAPES artifacts; it may not override any control/boundary/release/correctness/source/security
+overrides_controls: false
+does_not_override:
+  - boundary
+  - release
+  - correctness
+  - source
+  - security
+defers_layout_to: control:course_site_family_profile   # the site-family control OWNS house-style authority
+
+# --- AW-0 compatibility projection (the closed site_chrome shape the shared runtime validates) -----------
+site_chrome:
+  navbar:
+    background: dark
+    pinned: true
+    sections: [Home, Syllabus, Schedule]
+  sidebar:
+    style: floating
+    sections: [Notes, Resources]
+  theme: cosmo
+  footer_note: "draft course site; the LMS is authoritative for graded work, due dates, and grades"
+  math_rendering: mathml_live_text
+
+# --- the kernel presentation (authoritative for Course Draft output) -------------------------------------
+site_presentation:
+  presentation_version: "0.3.0"
+
+  # The human-facing name and description of this appearance, shown in the pre-approval intake. No
+  # profile id, version, or digest ever reaches that surface.
+  style_reference:
+    label: Matt Hester live course-site family
+    palette_summary: warm stone paper, near-black headings, one iron-orange accent, muted crystal-blue quote rule
+    typography_summary: Inter and system sans for text, JetBrains Mono for code, relaxed 1.65 line height
+    description: >
+      The same shell as the published course sites in this family: a dark pinned top bar carrying the
+      course mark, a floating left sidebar of units, a wide illustrated banner on the front page with
+      the course name and a one-line description under it, a contents rail on lesson pages, and a
+      three-part footer.
+
+  css_asset:
+    # Repository-owned inert stylesheet, staged into the draft tree and verified by content hash at
+    # staging AND at render preflight. Editing the asset means editing this pin, visibly.
+    # PROVENANCE, stated precisely: this is the live course-site stylesheet's rules adopted unchanged,
+    # PLUS two documented Course Draft additions (the --cs-line-height token the typography block below
+    # pins and body consumes, and a small-screen table-scroll rule). It is NOT byte-identical to the
+    # reference stylesheet and is not claimed to be.
+    path: template_profiles/style_assets/course_family_live.css
+    staged_as: styles/course_family_live.css
+    sha256: dae14e90684b1ee445b06728690a7fdfc5956cc8fbd672396f7eb6d39eb97ee5
+
+  # Only values the stylesheet actually declares are pinned here; base size and the font stacks are
+  # emitted into the Quarto config instead (see `fonts`), so nothing is pinned twice or pinned idly.
+  typography:
+    body_family: inter_system_sans
+    heading_family: inter_system_sans
+    mono_family: jetbrains_mono_system
+    line_height: "1.65"
+  fonts:
+    main: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    mono: "JetBrains Mono, Consolas, Menlo, monospace"
+    size: 1.05em
+
+  theme_base: cosmo
+  math_rendering: mathml_live_text
+  document_language: en
+
+  page_options:
+    toc: true
+    toc_location: right
+    anchor_sections: true
+    smooth_scroll: true
+    link_external_newwindow: true
+
+  navbar:
+    background: dark
+    pinned: true
+    show_identity_logo: true
+    sections:
+      - {section: home, label: Home}
+      - {section: syllabus, label: Syllabus}
+      - {section: schedule, label: Schedule}
+      - {section: labs, label: Labs, conditional_on_family: labs}
+
+  sidebar:
+    style: floating
+    collapse_level: 2
+    sections:
+      - {section: notes, label: Notes, expand_units: true, grouped: true}
+      - {section: resources, label: Resources}
+      - {section: labs, label: Labs, conditional_on_family: labs}
+
+  landing:
+    # THE ONE compiler-owned metadata block, emitted for index.qmd only, over a closed key vocabulary
+    # (pagetitle, description, toc, page-layout). The live family's front page is a full-width banner
+    # page with no contents rail; lesson pages keep the right-hand rail from page_options above.
+    metadata:
+      enabled: true
+      pagetitle_from_course_title: true
+      description_source: public_site_then_intent
+      toc: false
+      page_layout: full
+    hero:
+      style: image_hero
+      # image_hero renders the identity's responsive hero art, then a real selectable H1 and a muted
+      # human-language subtitle beneath it. With no identity selected the shell falls back to text_hero,
+      # which is the 0.2.0 structure — no course's artwork is ever assumed.
+      fallback_style: text_hero
+      image_class: course-hero-img
+      title_class: course-landing-title
+      subtitle_class: course-landing-subtitle
+      subtitle_source: course_intent
+      container_class: course-hero
+      show_title: true
+      tagline_source: course_intent
+      fact_row: [credits, delivery_mode, term]
+    sections:
+      - {section: what_you_will_learn, heading: "What you will learn", source: outcomes}
+      - {section: how_the_course_runs, heading: "How the course runs", source: syllabus_facts}
+      - {section: start_here, heading: "Start here", source: first_unit_link}
+      - {section: how_to_use_this_site, heading: "How to use this site", source: site_usage_note}
+
+  schedule_page:
+    enabled: true
+    heading: "Schedule"
+    source: units_and_calendar
+    logistics_note: "The LMS remains authoritative for section logistics and graded details."
+  resources_page:
+    enabled: true
+    heading: "Resources"
+    source: source_posture
+
+  footer:
+    style: three_part
+    # `{year}` is the calendar start year the plan records, `{holder}` the identity's copyright holder,
+    # `{course}` the course title. With no identity the left part drops the holder and the centre part
+    # is omitted entirely; the footer stays honest rather than inventing an owner.
+    left_template: "© {year} {holder} · {course}"
+    left_template_no_identity: "© {year} {course}"
+    center_source: identity_family_home
+    right_template: "Draft course site · Built with [{builder_label}]({builder_url})"
+    builder_link:
+      label: Quarto
+      url: https://quarto.org
+
+  open_graph:
+    # Open-graph metadata is emitted ONLY when the plan records a real public URL. A draft with no
+    # recorded public address gets no site-url and no open-graph block rather than a fabricated one.
+    emit_when_public_url_recorded: true
+    # DISPOSITION (2026-08-08). When an approved public_site URL is present, Quarto also generates
+    # robots.txt and sitemap.xml into the local preview. They are NONBLOCKING local-preview artifacts:
+    # the rendered-site boundary scan already reads them, because .txt and .xml are admitted scan
+    # suffixes, and nothing about them publishes or deploys anything. One honest consequence: sitemap
+    # lastmod values are wall-clock stamps, so RENDERED _site bytes are NOT deterministic across
+    # separate renders — only the staged source tree and the private governed records are. SEO
+    # behaviour is deliberately not redesigned here.
+    generated_preview_artifacts: [robots.txt, sitemap.xml]
+
+  responsive:
+    mobile_navbar_collapse: true
+    breakpoints: [991px, 767px]
+    tables_scroll_on_small_screens: true
+    hero_full_width: true
+
+  conditional_sections_rule: >
+    A section or navigation entry marked conditional_on_family appears ONLY when the resolved plan's
+    artifact_families actually carry that family. A course with no lab family gets no Labs navigation
+    entry and no empty Labs scaffold, in the emitted _quarto.yml, the staged tree, and the rendered site
+    alike. This shell deliberately declares no Activities, Assignments, or Projects sections: the live
+    reference site has them because that course has those artifact families, and a Course Draft emits
+    navigation only for families the plan actually declares.
+
+checked_by: check:template_profile_structure
+note: >
+  Presentation shape only, materially applied: the Course Draft kernel materializes this record into the
+  emitted _quarto.yml, the staged repository-owned stylesheet, the staged identity assets, the navbar
+  mark, the landing hero and title treatment, the sidebar grouping and collapse behavior, the page
+  contents and navigation options, the footer, and the responsive resources — deterministically, so two
+  runs from the same plan and bundle produce identical bytes. It defers house-style authority to
+  control:course_site_family_profile and the render boundary to control:boundary_public_private_lms; it
+  cannot widen the public render surface, and it certifies no accessibility conformance and no release.
+limitations: >
+  A presentation shell, not a claim about the live site. The landing page DOES reproduce the reference
+  landing's own metadata — pagetitle, description, toc: false, and page-layout: full — through the one
+  compiler-owned block described under landing.metadata above; lesson pages keep the right-hand contents
+  rail. That block is composed by the kernel from the approved plan and this profile over a closed key
+  vocabulary: authored bundle pages still carry no front matter, and nothing a bundle, a model, or a
+  caller supplies can widen or reach it. Structural and visual correspondence to the reference commit was
+  INSPECTED at desktop and narrow viewports, and the narrow-viewport layout was MEASURED (document scroll
+  width never exceeds the viewport, and no element crosses it, from 320 to 1440 CSS pixels). Even so, NO
+  pixel parity with any published site is claimed or demonstrated, no accessibility conformance is
+  certified, and rights in any course artwork stay with their owner. Known deliberate differences from the
+  reference remain: a serif-free Inter body stack, no Part-grouped sidebar, a single resources page, and
+  navigation sections only for the artifact families a plan actually declares.

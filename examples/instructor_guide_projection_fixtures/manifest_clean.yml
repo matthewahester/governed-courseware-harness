@@ -1,0 +1,21 @@
+# SYNTHETIC fixture — a CLEAN assessment manifest in the shape the trusted selective reader projects.
+# Not a real assessment, not derived from one, and carrying no real item content. It exists so the closed
+# nine-field projection can be exercised without opening anything private.
+#
+# It deliberately declares NO structured minutes/band/workflow_status key, because the real corpus declares
+# none either — so the ABSENT path is the one under test, not a synthetic convenience.
+assessment_id: synthetic_wednesday_exit_ticket
+assessment_type: exit_ticket
+exit_ticket_slot: wednesday_application
+title: "Synthetic week — Wednesday exit ticket"
+week: 4
+course_id: synthetic_course_v1
+seed: 9001
+include_key: true          # projects to companion_exists: true — THAT instructor-only material exists
+output_formats: [tex, pdf]
+items:
+  - id: synthetic_item_a
+    prompt: "SYNTHETIC placeholder — never projected."
+notes: >
+  SYNTHETIC free text. The projection excludes a manifest's notes as CONTENT, so nothing here may reach a
+  guide, a finding, a question, or a log line. Aim for roughly ten minutes.

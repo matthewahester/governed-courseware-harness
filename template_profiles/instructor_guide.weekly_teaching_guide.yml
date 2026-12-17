@@ -1,0 +1,689 @@
+# v3 record — template profile of the closed kind weekly_instructor_guide_profile.
+#
+# ACTIVE AND SELECTED (2026-10-02) — VALIDATION EVIDENCE REMAINS SYNTHETIC. The standing CONTENT shape a
+# NEW Weekly Instructor Guide plan inherits, and each week of a new Instructor Guide Program plan with it,
+# selected by Matt Hester's recorded owner decision
+# decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-10-02.yml, which this record names
+# back in `selection_decision_ref` — the binding is TWO-WAY and neither side may claim a selection alone.
+# That epoch pins these bytes by digest, so they no longer change in place. Selection is a decision about
+# which recorded shape a new plan inherits; it certifies no statistical, pedagogical, accessibility, or
+# timing correctness, and it approves no plan.
+#
+# HISTORY, kept as history. The SECOND content format of the Weekly Instructor Guide: a
+# teaching guide an instructor can teach from as written (mission
+# CURR-WEEKLY-GUIDE-TEACHING-FORMAT-V01-001, 2026-09-30, on Matt Hester's direction that the harness
+# change: "lets work on changing the harness and then we will run the guides for the current intro to
+# stats"), revised in place at 0.1.0 by its corrective 001 (2026-10-01) on his reading of the first
+# demonstration: "i kind of want it to be indifferent to the day of the week too and focus more on the
+# entire weeks content - this would allow for me just one guide for both my mwf and t th. and then
+# perhaps focus on the weeks learning objectives as one of the main focuses". It stands BESIDE the
+# first format (template_profile:instructor_guide_weekly_guide 0.6.0), which is unchanged on disk and
+# stays the authority for every plan that bound an earlier epoch. Until the 2026-10-02 epoch this record
+# was PROPOSED and unselected, and no plan had used it, which is why the correctives could change it in
+# place. Corrective 002 (2026-10-01, on Matt's "draft a prompt for all fixes" after a review pass of the second
+# demonstration) made it easier to plan from and to teach from: a week map on the overview, places to
+# stop, what students should leave with at each objective, result tables after the work, questions to
+# ask the class, one quick-check statement, self-contained board problems, descriptive wording about the
+# week's data, an optional real-data extra problem, less blank space, the shared example in at most two
+# objectives, and none of the first format's teaching controls (a plan carrying a decision this format
+# does not use is refused by name). Corrective 003 (2026-10-01, on Matt's "approved - proceed" to the
+# corrective 002 review's findings) made its screens say what they check: the honest-claims screen reads
+# only the text the guide's author writes and switches off when a learning objective names a listed
+# inference term; the board-problem screen's list was widened and narrowed; a result table keeps a
+# statement's data on the board; and a carried decision the format uses must print.
+#
+# WHAT IS DIFFERENT. ONE GUIDE FOR THE WHOLE WEEK, organized by the week's learning objectives: a week
+# overview (what the week is about, the numbered learning objectives, a week map the kernel composes,
+# the example the week shares, materials, access preparation, and homework questions), then one
+# section per learning objective (what students should leave with, the warm-up, the lecture in full
+# sentences, worked examples laid out step by step with any questions to ask the class, likely
+# confusions as a thing a student says and the reply, and a quick check that is not graded work, with
+# any marked places to stop), then the extra problems, each tagged with the objective it practices. It names
+# no day of the week, no meeting, no section, no clock time, no meeting length, and no class minutes,
+# and it places no graded work, so one guide serves every section of a course whatever its meeting
+# pattern. One review line at the top carries the check-the-numbers caution once. Mechanical variety
+# rules over the extra problems (distinct settings, a spread of task types, no reuse of another
+# example's distinctive numbers) are checked; they are structural checks, not a judgment of teaching
+# quality. The writing rules and the reviewer checklist are the advisory standard this record names in
+# `teaching_format.authoring_standard`.
+#
+# MATERIALITY, as for the first format: the role table, labels, order, applicability, registers,
+# sources, controls, the presentation strings, the objective spine, the reserve grammar, and the
+# variety rules are READ FROM HERE by the checkers and the composer. The `teaching_format` block is what
+# switches the second format on; a profile without it is read exactly as before. Print presentation is
+# the separate print profile's authority (template_profile:instructor_guide_weekly_teaching_guide_print).
+id: template_profile:instructor_guide_weekly_teaching_guide
+kind: template_profile
+template_kind: weekly_instructor_guide_profile
+version: 0.1.0
+title: Weekly Instructor Guide, teaching format (one guide for the week, organized by learning objective; SELECTED)
+surface: private
+lifecycle: active
+# The recorded owner decision that SELECTED this record. The binding is two-way: that epoch pins this
+# profile by exact id, version, governed path, and raw SHA-256, and this field names it back.
+selection_decision_ref: decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-10-02.yml
+validation_scope: synthetic_fixture_only   # every piece of evidence behind this record is synthetic
+                                           # (isolated temporary worlds and a synthetic demonstration
+                                           # week); no real course has used it
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-WEEKLY-GUIDE-TEACHING-FORMAT-V01-001 (2026-09-30) and its correctives 001, 002, and
+    003 (2026-10-01). The first design target was the hand-written Week 6 Monday sample the
+    orchestrating session wrote (pinned by digest in the mission record); corrective 001 reorganized the
+    format around the week's learning objectives on Matt Hester's direction, corrective 002 applied the
+    twelve improvements of the orchestrating session's review pass that he authorized ("draft a prompt
+    for all fixes"), and corrective 003 applied the findings of the review of corrective 002 that he
+    approved ("approved - proceed"). No sample prose, data, or course identity is carried here. The
+    register grammar, the declared teaching controls, the decision kinds, and the schedule-derived
+    meeting axis are the first format's, unchanged, so an instructor-input record reads through the
+    same grammar under both formats; this format's sections allow none of those controls, and a plan
+    that carries a decision this format does not use is refused at plan time, by name.
+intended_artifact_family: weekly_instructor_guide
+artifact_type: weekly_instructor_guide
+granularity: one_week
+audience: course_offering_instructor
+selection_evidence: >
+  SELECTED on 2026-10-02 by Matt Hester, recorded in the EXTERNAL owner decision named in
+  selection_decision_ref above, which pins this profile by exact id, exact version (0.1.0), governed
+  path, and raw SHA-256, and which this record names back. The selection lives in that record, not in
+  this one: nothing written here is the selection, and this record could not activate itself. What the
+  selection establishes is narrow: a new Weekly Instructor Guide plan resolving from the current default
+  epoch, and each week of a new Instructor Guide Program plan, inherits THIS content shape. Every plan
+  that bound an earlier epoch keeps the first format. It establishes nothing about statistical or
+  pedagogical correctness, accessibility, or readiness to teach from, and it authorizes no real-course
+  run.
+overrides_controls: false
+does_not_override:
+  - boundary
+  - release
+  - correctness
+  - source
+  - security
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+inherited_controls:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+  - policy:instructor_guide
+  - policy:weekly_instructor_guide
+
+# --- the second format: the declaration that switches it on ------------------------------------------
+teaching_format:
+  format_id: teaching_guide
+  authoring_standard: control:weekly_teaching_guide_authoring_standard
+  gathered_questions_label: Choices for you this week
+  # THE OBJECTIVE SPINE. The overview's numbered learning objectives (the claims of
+  # `week_learning_goals`, the public page's own statement of what students will be able to do) are
+  # the spine: every objective has exactly one section below, in the same order, opening with
+  # "<section_label> <number>: <the objective as stated above>".
+  objective_spine:
+    objectives_role: week_learning_goals
+    section_label: Objective
+  structured_blocks:
+    worked_examples:
+      role_id: objective_worked_examples
+      min_per_objective: 1
+      max_per_objective: 2             # one or two worked examples for each objective
+    quick_check:
+      role_id: objective_quick_check
+      per_objective: 1                 # one short question with its expected answer per objective
+  # GRADED WORK LEAVES THIS FORMAT. A teaching-format plan binds no assessment projection or planning
+  # export and declares no class-time allocations (the kernel refuses either with a plain message);
+  # the guide prints no graded-work, time-set-aside, or workload block, and places no exit ticket or
+  # quiz. The first format's graded-work handling is unchanged.
+  graded_work: excluded
+  # ONE GUIDE FOR EVERY SECTION. Nothing printed depends on a section or its meeting pattern: no
+  # meeting section, weekday, clock time, meeting length, class minutes, or section label prints, and
+  # the record's own words are screened for them.
+  section_neutral: true
+  mechanical_checks_note: >
+    The section order, the objective spine, the completeness of worked examples, quick checks, and
+    extra problems, the recomputed arithmetic, the neutral-wording screen, the variety rules, and the
+    takeaway, place-to-stop, board-problem, honest-claims, and shared-example rules are structural
+    checks over the record. They are not a judgment of teaching quality; the authoring standard's
+    reviewer checklist is where that judgment is made, by a person.
+  # THE WEEK MAP (corrective 002). The kernel composes it from the record and prints it at the top of
+  # the overview, under the review line, where a one-page map always fits; it is never authored. For
+  # each objective, in order: its number and statement, then one line each for its warm-up topic, its
+  # worked examples by title, its quick check, and its places to stop. It stays on one page for a
+  # three-objective week, and its lead-in carries, once, the statement that a quick check is not an
+  # exit ticket.
+  week_map:
+    label: Week map
+    lead_in: >
+      Each objective's section at a glance, in teaching order. A class can end at any place to stop
+      listed here, and the end of every objective is always one, so each section can split the week
+      to fit how it meets. Ask each objective's quick check at the end of whichever class reaches it:
+      a quick check is not an exit ticket, and nothing is handed in or graded.
+  # PLACES TO STOP. An objective may mark natural places to stop, after its lecture or after one of its
+  # worked examples; each prints in place as one line and in the week map. They carry no free text,
+  # so they name no day, class count, or minutes. A place to stop follows something the guide prints, so
+  # a stop after a lecture that does not print is refused (corrective 003).
+  stopping_points:
+    label: A good place to stop
+    map_label: Good places to stop
+  # WHAT STUDENTS SHOULD LEAVE WITH opens every objective: two or three drafted full sentences. The
+  # shared grammar never makes a drafted-only role required, so the role reads as advisory there; this
+  # format requires it at every objective.
+  takeaways:
+    role_id: objective_takeaways
+    required_at_every_objective: true
+  # THE SHARED EXAMPLE'S REACH: worked examples that share three or more distinctive numbers with the
+  # shared example (the number-reuse reading) appear in at most this many objectives.
+  shared_example_max_objectives: 2
+  # HONEST CLAIMS: wording about the week's data stays descriptive. Unless a learning objective names a
+  # listed inference term (a p-value, an interval estimate, a hypothesis, a standard error,
+  # significance, and the rest; corrective 003), no text the guide's author writes uses a listed
+  # overclaiming phrase (significant, statistically, strong evidence, a strong signal, proof). A
+  # source's or the instructor's own words are never screened, since no author may reword them.
+  honest_claims: descriptive_unless_objectives_name_inference
+  # SELF-CONTAINED BOARD PROBLEMS: a worked example's statement, a quick check's question, and an extra
+  # problem's prompt use no listed pointer phrase, the words by which a problem points elsewhere for its
+  # data; a reviewer reads each problem for the rest.
+  self_contained_problems: true
+
+# --- the five registers (unchanged from the first format) --------------------------------------------
+registers:
+  - register_id: derived
+    display_label: from the course
+    gloss: an observed fact about the course, read from a bound source the claim names
+  - register_id: selected
+    display_label: a recorded instructor choice
+    gloss: >
+      an EXACT projection of a human decision carried from the bound instructor-input record —
+      never a paraphrase, never an inference, never model judgment
+  - register_id: guide_suggestion
+    display_label: draft, unreviewed
+    gloss: >
+      teaching support the model drafted under the approved plan; reviewed by nobody, endorsed by
+      nobody, and never attributed to a human
+  - register_id: common
+    display_label: course commitment
+    gloss: an offering-invariant expectation carried BY REFERENCE from the official syllabus, never re-decided
+  - register_id: section_variable
+    display_label: yours to fill
+    gloss: >
+      a fact belonging to a DIFFERENT receiving offering; no role and no claim in this profile may
+      carry it, and it is listed only because the register vocabulary is closed and complete
+  - register_id: mixed
+    display_label: (container)
+    gloss: a role-level container over separately attributed child claims; never a register a claim wears
+
+# --- the governed teaching controls (the first format's, declared so input records read alike) -------
+# This format READS NONE of them (corrective 002): no section of it allows one, so a decision about
+# re-narrating the page, spare work, the quiet-room fallback, the site's role, or one meeting would
+# print nowhere. They stay declared because the shared control reader refuses a profile that declares
+# none, and so that an instructor-input record is read through exactly the same grammar under both
+# formats; a teaching-format plan that carries a decision on one of them is refused at plan time, by
+# name, rather than carried silently.
+teaching_controls:
+  - control_id: interaction_model
+    selection_scope: term
+    option_set: [quiet_class_fallback, discussion_led, paired_work, instructor_worked]
+    gloss: what to do when the room does not respond
+  - control_id: class_time_stance
+    selection_scope: term
+    option_set: [do_not_re_narrate_the_page, narrate_the_page, mixed_by_section]
+    gloss: whether class time repeats the reading or works past it
+  - control_id: meeting_emphasis
+    selection_scope: meeting
+    value_shape: sentence
+    gloss: >
+      the one thing this meeting exists to do. MEETING-scoped: a decision citing it binds one exact
+      week and one exact schedule-derived meeting, and its typed value is one sentence.
+  - control_id: named_confusion
+    selection_scope: meeting
+    value_shape: confusion_list
+    gloss: >
+      the likely error and what to say to it. MEETING-scoped: its typed value is a non-empty list of
+      {confusion, one_line_fix}.
+  - control_id: scope_boundary
+    selection_scope: meeting
+    value_shape: scope_pair
+    gloss: >
+      what is in scope today and what to leave for later. MEETING-scoped: its typed value is exactly
+      {in_scope, explicitly_out}, both non-empty.
+  - control_id: fallback_depth
+    selection_scope: term
+    option_set: [none, parallel_problem, extra_practice_by_reference, embedded_example_plus_reference]
+    gloss: whether to hold spare work, and how much
+  - control_id: site_role
+    selection_scope: term
+    option_set: [shared_instructional_spine, instructor_reference_only, not_used]
+    gloss: >
+      what the public course site IS for a term. Under the source-authority hierarchy this control
+      may steer instructional sequence and which public material the guide leans on; it can NEVER
+      add, remove, or soften an official-syllabus obligation, and the legacy shared-spine conflict
+      is not imported as authority.
+decision_kinds:
+  - kind: teaching_control
+    carrier: control_ref
+    gloss: >
+      a recorded instructor choice about a governed teaching control. The cited control's own
+      declaration decides the value's shape and the decision's scope, so this entry declares
+      neither.
+  - kind: accessibility_planning
+    carrier: none
+    value_shape: null
+    selection_scopes: [term]
+    gloss: >
+      COURSE-LEVEL accessibility preparation only — never an individual accommodation, and never a
+      student-specific fact. It cites no control and types no value: its statement is the whole
+      decision, screened exactly as every other admitted human string is.
+control_declarations_are_material: >
+  Every declaration in the block above is CONSUMED, not decorative. `selection_scope` decides what a
+  citing decision must bind: a term control binds neither a week nor a meeting, and a MEETING
+  control requires scope meeting, the exact week, and the exact schedule-derived meeting_scope. An
+  `option_set` is validated against the decision's own typed value, and a `value_shape` names a
+  closed shape (sentence, confusion_list, scope_pair) that the same value is validated against. A
+  week-level section — every section of this format — may not cite a meeting-scoped decision at all,
+  and no section of this format allows any declared control, so a plan carrying a decision on one is
+  refused by name.
+unselected_controls_stay_open: >
+  An unselected control is never defaulted, never inferred, and never closed by drafted text. In this
+  format an open question may raise only a control a section reads, and it prints once, in the one
+  list on the week overview named by `teaching_format.gathered_questions_label`; no section here reads
+  a declared control, so no open question stands and the list does not print. A question about a
+  control the format does not read is refused rather than printed nowhere, and a question about one
+  meeting has no place in a guide that serves every section.
+
+# --- presentation (content-side; print geometry and styling are the print profile's) ------------------
+presentation:
+  body_marks: none
+  # THE ONE REVIEW LINE. It carries the review posture, that drafted material is unreviewed, and the
+  # check-the-numbers caution, once; this format prints no cue after each drafted claim.
+  status_banner: >
+    Instructor review copy. Everything below is drafted and unreviewed, and nothing here has been
+    approved for teaching use. Check the numbers before class.
+  unresolved_question_lead: >
+    These stay yours to decide. The guide drafts around each one and does not answer it.
+  title_rule: >
+    the document title line is "Week <week number> Instructor Guide - <theme>" with the plan's own
+    week number and theme, followed by ONE identity line naming the course, its title, the term, and
+    the week's date range from the schedule's own week row; it names no section, meeting, weekday,
+    clock time, or meeting length, and every value must agree with the approved plan exactly
+  footer_text: >
+    An instructor review copy of private planning material for this course offering. Drafted
+    suggestions and worked numbers are unreviewed and no review event occurs before this document
+    reaches you, so check them before teaching. Pedagogy, pacing, examples, accessibility
+    provisions, and any use with anyone remain the instructor's decisions.
+  notes_lines: 2
+
+# --- the extra problems, after the objective sections ---------------------------------------------------
+appendix:
+  heading: "Extra problems - not assigned or graded"
+  intro_text: >
+    Use these whenever there is time, or give one to a student who wants more practice. Each problem
+    names the learning objective it practices, has a setting of its own, and comes with a full
+    solution, and the set mixes kinds of task. They are a reserve, not a syllabus, and the solutions
+    are preparation notes, not answer keys.
+  chooser: renderer_derived        # the chooser table is DERIVED from the problem cards
+  disclaimer_position: end_of_appendix
+
+# --- the extra-problem reserve of this format ---------------------------------------------------------
+extra_problem_reserve:
+  # The plan grammar shared with the first format still declares its per-meeting reserve target; the
+  # teaching format does not read it. Its floors are the two below, read from here.
+  plan_declared: true
+  min_per_objective: 1             # at least one extra problem practices each learning objective
+  min_total: 6                     # and at least six in all
+  flexible_allowed: true           # a problem may practice any objective ("any")
+  total_not_fixed: true
+  problem_fields:
+    - problem_id
+    - order_index
+    - title
+    - setting
+    - task_type
+    - level
+    - objectives         # the objective scope ids it practices, or the literal "any"
+    - prompt
+    - walkthrough        # the full solution, every number shown (printed as "Solution.")
+    - wrong_turn
+    - origin
+    - table
+    - arithmetic_evidence
+    - follow_up
+    - data_source        # a real-data problem's {citation, note}, printed under it as "Data: ..."
+  origin_literal: "Authored for this guide. Not an assessment item, and not derived from one."
+  task_types: [compute, interpret, classify, critique, design, construct, explain]
+  levels: [quick, standard, harder, stretch]
+  # MECHANICAL VARIETY RULES — structural checks over the week's record, not a judgment of teaching
+  # quality. A profile may declare them stricter (more task types, a smaller share, a lower reuse
+  # threshold, fewer ignore rules) and never weaker.
+  variety:
+    rule_kind: structural_not_pedagogical
+    distinct_settings: true        # every extra problem's setting differs from every other's and
+                                   # from every worked example's (case and punctuation ignored)
+    min_task_types: 3              # the week's extra problems use at least three task types
+    max_task_type_share: 0.5       # and no single type covers more than half of them
+    number_reuse:
+      threshold: 3                 # sharing 3+ distinctive numbers with one source is refused as reuse
+      compared_with: [worked_examples, shared_example, public_page]
+      ignores: [small_integers_up_to_ten, one_significant_digit_figures]
+
+# --- the meeting axis: DERIVED from the bound schedule, never declared (unchanged) --------------------
+meeting_scope_derivation:
+  source: schedule_calendar
+  ordering: schedule_order
+  scope_id_basis: schedule_meeting_label
+  note: >
+    The plan derives the week's meetings from the BOUND schedule, in schedule order, exactly as for
+    the first format, and the guide record mirrors them so it binds the plan. This format neither
+    prints them nor organizes by them: its sections are the week's learning objectives, so one guide
+    serves every section of the course whatever its meeting pattern.
+
+# --- the CLOSED assessment metadata reference (the profile kind's grammar; this format binds none) -----
+assessment_projection:
+  projection_contract: contract:weekly_instructor_guide_assessment_projection
+  projected_fields:
+    - field: assessment_ref
+      gloss: an opaque assessment identity; an identifier, not content
+    - field: public_label
+      gloss: the public assessment label
+    - field: family
+      gloss: the public family word; every projected family must map to the official syllabus's own assessment inventory
+    - field: week
+      gloss: placement relative to the course schedule; must equal the plan's week exactly
+    - field: meeting_hint
+      gloss: either explicitly unscheduled or a weekday that matches a meeting in the authoritative schedule week
+    - field: sequence
+      gloss: unique and deterministically ordered within the projection
+    - field: public_learning_targets
+      gloss: public learning targets only
+    - field: preparation_needs
+      gloss: non-answer-bearing preparation needs
+    - field: resource_conditions
+      gloss: declared public resource conditions
+  excluded_and_why: >
+    Everything else is out, and the deny side is the shared boundary core plus the key-free
+    lexicon, never a second scanner. No item text or recognizable paraphrase; no answer, key,
+    solution, rubric, scoring, point value, or security material; no Assessment Program internal
+    workflow or production-status field of any kind; no private path or private identifier; no
+    free-form operational note; no LMS or student-level data.
+  synthetic_only: >
+    THIS FORMAT BINDS NO PROJECTION. Graded work leaves the teaching format, so its plan declares
+    the assessment projection not applicable, and the kernel refuses a teaching-format plan that
+    binds a projection or a planning export, or that declares class-time allocations. The block
+    above is the closed projection grammar every profile of this kind declares; nothing here admits
+    a projection.
+  claim_ceiling: >
+    ready_for_human_review. Nothing in this format reports a projected fact.
+  non_claim: >
+    Nothing here asserts what any assessment contains, how long it takes, how it is scored, or when
+    it is given.
+
+condition_vocabulary:
+  - condition_id: projection_available
+  - condition_id: schedule_irregularity
+  - condition_id: projection_places_assessment_at_meeting
+
+# --- the sections: the week overview, then one section per learning objective --------------------------
+roles:
+  # ---- the week overview ----
+  - role_id: week_arc
+    scope: guide
+    label: This week
+    render_as: prose
+    register: mixed
+    contributing_registers: [derived, guide_suggestion]
+    child_claim_attribution: required
+    allowed_sources: [public_course]
+    applicability: required
+    required_kind: presence
+    presentation_policy: body_only
+    order_index: 20
+    allows_visuals: true
+    claim_ceiling: ready_for_human_review
+    non_claim: what the week is about, how it builds on the previous week, and where it leads; support, never a script
+  - role_id: week_learning_goals
+    scope: guide
+    label: Learning objectives
+    render_as: numbered
+    register: derived
+    allowed_sources: [public_course]
+    applicability: required
+    presentation_policy: body_only
+    order_index: 30
+    min_claims: 1
+    max_claims: 8
+    lead_in: "By the end of the week, students should be able to:"
+    claim_ceiling: ready_for_human_review
+    non_claim: >
+      THIS WEEK's learning objectives as the live public course states what students will be able to
+      do — not the official course outcomes and not an assessment's public targets; each has its own
+      section below; reported, never certified as met or meetable
+  - role_id: shared_example
+    scope: guide
+    label: The example the week shares
+    render_as: prose
+    register: guide_suggestion
+    applicability: advisory
+    presentation_policy: body_only
+    order_index: 40
+    allows_visuals: true
+    claim_ceiling: ready_for_human_review
+    non_claim: >
+      a wholly invented data object several objectives return to; visibly not real data, and never a
+      claim about any real person or study
+  - role_id: week_materials
+    scope: guide
+    label: Materials and preparation
+    render_as: list
+    register: mixed
+    contributing_registers: [derived, guide_suggestion]
+    child_claim_attribution: required
+    allowed_sources: [public_course]
+    applicability: advisory
+    presentation_policy: body_only
+    order_index: 50
+    claim_ceiling: ready_for_human_review
+    non_claim: >
+      what to print, bring, or have ready for the week; preparation items only — a preparation note,
+      never an obligation, and never a course-policy fact from the syllabus
+  - role_id: accessibility_preparation
+    scope: guide
+    label: Access preparation
+    render_as: list
+    register: mixed
+    contributing_registers: [selected, guide_suggestion]
+    child_claim_attribution: required
+    allowed_decision_kinds: [accessibility_planning]
+    applicability: advisory
+    presentation_policy: body_only
+    order_index: 60
+    claim_ceiling: ready_for_human_review
+    non_claim: >
+      course-level preparation only — never a student-specific accommodation, diagnosis, name, or
+      record, and never an accessibility conformance claim about anything
+  - role_id: homework_questions
+    scope: guide
+    label: Homework questions
+    render_as: prose
+    register: guide_suggestion
+    applicability: advisory
+    presentation_policy: body_only
+    order_index: 70
+    max_claims: 3
+    content_screen: assessment_separation
+    claim_ceiling: ready_for_human_review
+    non_claim: an invitation to ask, and the prior week's idea most worth revisiting; no assessment content
+  - role_id: provenance_and_limits
+    scope: guide
+    label: About this guide
+    render_as: prose
+    register: derived
+    allowed_sources: [profile]
+    applicability: required
+    presentation_policy: body_only
+    order_index: 300
+    claim_ceiling: ready_for_human_review
+    non_claim: one restrained footer, equal to this profile's own footer_text; it certifies nothing
+  # ---- one section per learning objective, in the objectives' order ----
+  - role_id: objective_takeaways
+    scope: objective
+    label: What students should leave with
+    render_as: list
+    register: guide_suggestion
+    applicability: advisory           # the shared grammar's word; teaching_format.takeaways requires it
+    presentation_policy: body_only
+    order_index: 105
+    min_claims: 2
+    max_claims: 3
+    claim_ceiling: ready_for_human_review
+    non_claim: >
+      two or three full sentences a student should be able to say back by the end of the objective;
+      drafted and unreviewed, and never a claim that any student will
+  - role_id: objective_warm_up
+    scope: objective
+    label: Warm-up
+    render_as: prose
+    register: mixed
+    contributing_registers: [derived, guide_suggestion]
+    child_claim_attribution: required
+    allowed_sources: [public_course]
+    applicability: required
+    required_kind: presence
+    presentation_policy: body_only
+    order_index: 110
+    max_claims: 4
+    claim_extensions: [board, topic]   # topic: the warm-up's short label in the week map, on one claim
+    claim_ceiling: ready_for_human_review
+    non_claim: a board question, then what to listen for and how to use the answers
+  - role_id: objective_lecture
+    scope: objective
+    label: Lecture
+    render_as: prose
+    register: mixed
+    contributing_registers: [derived, guide_suggestion]
+    child_claim_attribution: required
+    allowed_sources: [public_course]
+    applicability: required
+    required_kind: presence
+    presentation_policy: body_only
+    order_index: 120
+    max_claims: 8
+    allows_visuals: true
+    claim_extensions: [subheading, board]
+    claim_ceiling: ready_for_human_review
+    non_claim: >
+      the explanation in full sentences, with definitions stated plainly and what to write on the
+      board; drafted and unreviewed, and never a claim that it is correct
+  - role_id: objective_worked_examples
+    scope: objective
+    label: Worked examples
+    render_as: prose
+    register: mixed
+    contributing_registers: [derived, guide_suggestion]
+    child_claim_attribution: required
+    allowed_sources: [public_course]
+    applicability: required
+    required_kind: presence
+    presentation_policy: body_only
+    order_index: 130
+    max_claims: 2
+    claim_ceiling: ready_for_human_review
+    non_claim: >
+      one or two worked examples, each on the board step by step with every number shown; the
+      arithmetic is recomputed as evidence, never certified as correct teaching
+  - role_id: objective_confusions
+    scope: objective
+    label: Likely confusions and what to say
+    render_as: list
+    register: guide_suggestion
+    applicability: advisory
+    presentation_policy: body_only
+    order_index: 140
+    min_claims: 1
+    max_claims: 5
+    claim_extensions: [student_says]
+    claim_ceiling: ready_for_human_review
+    non_claim: >
+      each a thing a student says and the reply; which error is likely is experience, and every one
+      here is a drafted guess (a misreading the page names is written as a student's words with a
+      reply, never printed bare)
+  - role_id: objective_quick_check
+    scope: objective
+    label: Quick check (not graded)
+    render_as: prose
+    register: mixed
+    contributing_registers: [derived, guide_suggestion]
+    child_claim_attribution: required
+    allowed_sources: [public_course]
+    applicability: required
+    required_kind: presence
+    presentation_policy: body_only
+    order_index: 150
+    max_claims: 2
+    # (no lead_in: the statement that a quick check is not an exit ticket prints once, in the week map)
+    claim_ceiling: ready_for_human_review
+    non_claim: >
+      one short question with its expected answer, to hear whether the class has the objective; not
+      graded work, not an exit ticket, and never collected
+  - role_id: objective_notes_space
+    scope: objective
+    label: Notes
+    render_as: prose
+    register: derived
+    allowed_sources: [profile]
+    applicability: advisory
+    presentation_policy: record_only
+    order_index: 160
+    claim_ceiling: ready_for_human_review
+    non_claim: >
+      an OPTIONAL, bounded writable notes area (this profile's notes_lines; zero is valid); the
+      rendered lines are unnamed blank space and the record-only claim asserts nothing else
+
+# --- the CONTENT-side extent posture (print geometry is the print profile's) --------------------------
+output_extent:
+  preferred_rendered_target: >
+    a week overview, then one section per learning objective, which follow the overview directly and
+    one another with no page forced between them, each running as long as it needs, then the extra
+    problems; only the extra problems open a new page
+  counting_basis: >
+    rendered pages of the produced PDF, counted from the render's own page evidence
+  target_is_a_preference_not_a_validity_ceiling: true
+  source_length_posture: advisory_guidance_never_a_gate
+  enforcement_reality: >
+    The render MEASURES page extent and records it as evidence. Nothing is condensed to fit a page:
+    an objective's section runs as long as it needs, no guide is rejected and no finding is raised
+    for extent, and the reproducibility of the PDF bytes is a measured local property of one
+    machine's toolchain at one moment, never a portability guarantee.
+
+non_claims:
+  - that the week's material will FIT THE TIME any section has; the guide states no class time at
+    all, and how far each class gets is the instructor's call
+  - that any teaching approach is effective, appropriate, or better than another
+  - that another instructor should adopt any of it; a guide is a proposal between colleagues
+  - that the statistics, worked examples, solutions, quick checks, or interpretations in any bound
+    or drafted material are correct; recomputed arithmetic evidence is evidence about arithmetic only
+  - that the guide is complete for the week; a week has more in it than any record carries
+  - that passing the variety rules makes the extra problems varied enough, or good enough, to
+    teach from; the rules are structural checks, not a judgment of teaching quality
+  - that any extra problem is pedagogically viable
+  - that the neutral-wording screen proves the guide suits every section; it refuses the words it
+    enumerates, and a person still reads the guide
+  - that the board-problem and honest-claims screens prove a problem self-contained or a claim honest;
+    each refuses the phrases it lists, an overclaim or a pointer in other words passes them, and the
+    honest-claims screen reads only what the guide's author writes
+  - that the separation mechanisms PROVE non-derivation from assessment material; the screens detect
+    what they enumerate, which reduces risk and is not proof, so human review before use is required
+  - accessibility conformance of anything it links, quotes, or drafts
+  - that the absence of a printed register mark means a claim is unattributed; attribution is total
+    in the record and deliberately unprinted on the page
+  - that privacy screening proves universal absence of personal information; the screens and the
+    human attestation on the instructor-input record reduce risk and never prove absence
+
+limitations: >
+  A SELECTED profile whose evidence is synthetic only. Selection makes it the content shape a new plan
+  inherits; it authorizes no production on its own: each plan still takes its own exact human approval,
+  and each real-course run its own authorization. No real course has used it, and nothing about it is
+  validated against one. Teaching quality, adoption, handover, publication, and release stay
+  human-reserved.

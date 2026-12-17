@@ -1,0 +1,27 @@
+# v3 canonical INVARIANT control — narrative-charter precedence over derived models.
+id: policy:narrative_charter_wins
+kind: policy_control
+version: 0.1.0
+title: Narrative charter precedence
+owner: shared
+invariant: true
+default_control_level: required_trace
+decision_authority: reviewer   # charter confirmation/sealing stays human-reserved (doc-rule)
+provenance:
+  v2_source: curriculum-agent-v2 policy:narrative_charter_wins (docs/controls.md section 9b)
+  disposition: port_with_rewrite
+summary: >
+  The narrative charter/syllabus wins over any derived model, route tag, or generated summary. If a derived
+  model disagrees with the charter, the narrative wins and the model is recompiled. Low/unknown confidence
+  is a legitimate output that raises a question, not a forced label.
+applies_when: any operation whose derived model, tags, or drafts could diverge from the confirmed charter.
+does_not_apply_when: >
+  a Polish repair binds an existing baseline with no intake/charter to conflict; the invariant remains
+  present and is never removed.
+enforced_in_v3:
+  - docs/authority-model.md section 2 (narrative-first domain authority)
+required_trace: >
+  when a charter is present, the reconciliation note showing the narrative won and the model was recompiled.
+limitations: >
+  Evidence, not certification. Charter confirmation/sealing is human-reserved. In a repair with no charter,
+  this invariant is present but exercises no evidence (honest not_applicable).

@@ -1,0 +1,189 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape). v3-native.
+# The record shape of ONE assembled, PRIVATE instructor guide — for ONE MEETING or for ONE INSTRUCTIONAL WEEK
+# — the artifact an Instructor Guide PREPARE operation produces into its run directory, and the thing the
+# rendered Markdown and the review PDF are both derived FROM.
+#
+# WHY THE GUIDE IS A RECORD AND NOT ONLY A DOCUMENT. docs/instructor-guide-model.md section 12 defers to the
+# implementation tranche the obligation to "enforce attribution against a PRODUCED guide, not only against the
+# profile record". Attribution cannot be enforced against free prose. It can be enforced against a structure in
+# which every atomic claim is an addressable object carrying exactly one register — so the guide is assembled
+# as THIS record, checked as this record, and only then rendered. The document a colleague reads is a
+# projection of a checked structure, never the primary object.
+id: contract:instructor_meeting_guide
+kind: artifact_contract
+version: 0.2.0
+title: Instructor guide record (assembled private guide — one meeting or one instructional week)
+owner: polish
+target_surface: private        # PRIVATE, with no public render path, exactly like the material it references
+schema_type_is_stable_and_is_NOT_a_granularity_claim: >
+  The record's `schema_type` stays `instructor_meeting_guide` at v0.2.0, and that is deliberate rather than
+  an oversight. It is the STABLE SCHEMA IDENTIFIER of this record kind, not an assertion about granularity: a
+  one-week packet and a one-meeting guide are the same KIND of object — a set of scoped roles whose atomic
+  claims each carry exactly one register — and forking the schema id would fork the checker, the fixtures, and
+  the attribution guarantee across two code paths that must never diverge. The record's own `granularity` field
+  says which kind of guide it is; the schema id says which checker owns it.
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  One compact PRIVATE instructor-facing guide — for ONE class meeting, or for ONE instructional week with a
+  teaching page per scheduled meeting — of a course that already exists, shaped by
+  an ACTIVE instructor_guide_profile. Every ATOMIC CLAIM is an addressable object carrying EXACTLY ONE of the
+  five registers (derived, selected, guide_suggestion, common, section_variable); attribution is TOTAL and
+  EXCLUSIVE; `mixed` is a role-level CONTAINER that obliges separately attributed child claims and never a
+  register a claim may wear. It certifies nothing.
+schema_type: instructor_meeting_guide
+record_fields:
+  - schema_type
+  - guide_id
+  - granularity                 # one_meeting | one_week — from the pinned profile; says which kind of guide
+  - profile_ref                 # the instructor_guide_profile that shaped it
+  - profile_version             # the EXACT pinned version; a guide records which shape it was built to
+  - control_selection_ref       # the signed human selection that grounded the profile and supplied `selected` values
+  - operation_ref               # the Prepare operation that assembled it
+  - meeting                     # course_ref, course_title, term, week, week_dates, weekday, slot, week_theme,
+                                #   driving_question — identity and placement only. A one_week record carries
+                                #   the week fields and no weekday/slot; a section-neutral record carries no
+                                #   `section` key at all
+  - meeting_scopes              # ONE_WEEK ONLY: the meetings this packet actually covers, each {scope_id,
+                                #   preferred_label, order_index}, OBSERVED from the week's own calendar row
+  - dropped_meeting_scopes      # ONE_WEEK ONLY: candidate scopes the week's row excludes, each with its reason
+  - presentation                # how the record is rendered; see the_presentation_block below
+  - register_legend             # the five registers with display_label + compact_label + gloss. ALWAYS present
+                                #   in the RECORD; PRINTED only when presentation.register_legend is `shown`
+  - roles                       # the assembled roles, in (scope order, profile order_index) order
+  - open_questions              # one per unselected control or latent human decision; each stays OPEN
+  - disclosures                 # positions the operation must DISCLOSE and may never resolve (see below)
+  - provenance_and_limits       # what this document is, is not, and does not certify
+  - non_claims                  # carried from the profile, unweakened
+  - rendered                    # the review render's own evidence: path, page count, counting basis, and its non-claim
+role_fields:
+  - role_id                     # the profile's SEMANTIC role identity (never the display label)
+  - scope                       # the scope INSTANCE: `guide` (appears once) or a meeting scope_id declared by
+                                #   this record's own meeting_scopes; role identity is (scope, role_id)
+  - scope_kind                  # the scope KIND the PROFILE declared for this role: `guide` | `meeting`.
+                                #   DISTINCT AXIS from `scope` above. A `meeting`-kind role is instantiated
+                                #   once per covered meeting, so its instance is a scope_id (`wednesday`) and
+                                #   can never equal its kind (`meeting`); a `guide`-kind role has instance
+                                #   `guide`. Recording only one of the two collapsed the axes and made every
+                                #   meeting-scope role in a one_week packet unmaterializable.
+  - preferred_label             # the profile's display vocabulary for it
+  - register                    # exactly one register_id, or `mixed`
+  - contributing_registers      # REQUIRED iff register is `mixed`; two or more register_ids
+  - child_claim_attribution     # REQUIRED iff register is `mixed`; must be `required`
+  - order_index                 # from the profile; the guide's order is the profile's order, within scope
+  - applicability               # required | conditional | advisory, from the profile
+  - status                      # satisfied | unsatisfied_unselected | not_applicable | omitted_advisory
+  - status_reason               # REQUIRED for every status other than `satisfied`
+  - claims                      # the atomic claims (fields below); a section_variable role carries slots instead
+  - slots                       # section_variable roles ONLY: named, mandatory-EMPTY recipient slots
+  - render_as                   # list | prose, carried from the profile; layout only, never a claim
+  - notes_space                 # an integer count of blank writable lines; NOT a claim and NOT a slot
+claim_fields:
+  - claim_id
+  - register                    # EXACTLY ONE, and never `mixed` — `mixed` is a container, not a register
+  - text                        # the atomic claim as an instructor reads it
+  - source_ref                  # REQUIRED for `derived` and `common`: the artifact + locator it was read from
+  - control_ref                 # REQUIRED for `selected`: the teaching/presentation control the selection covers
+  - unverified                  # REQUIRED true on a `guide_suggestion` claim asserting anything mathematical
+  - stands_beside_question      # REQUIRED on a `guide_suggestion` claim offered where a control is unselected;
+                                #   names the open question it sits beside and never replaces
+  - presentation                # `body` (default; rendered in the instructor-facing document) or `record_only`
+                                #   (retained and checked here, surfaced in the run report, never printed)
+  - point_of_use_cue            # REQUIRED on an `unverified` claim when presentation.body_marks is `none`:
+                                #   the ordinary-language draft warning that renders WITH the claim
+  - heading                     # optional display heading for a claim that opens a block; presentation only
+  - display_table               # optional rows-of-cells the claim carries verbatim from a public course page
+                                #   (a table an instructor puts on the board); presentation only, never a claim
+the_presentation_block: >
+  ADDED AT v0.2.0. `presentation` records HOW this record is rendered, taken from the pinned profile's
+  presentation controls and never chosen by the assembler:
+  `register_legend` (shown | hidden), `body_marks` (compact_label | none), `audience`, and
+  `drafted_point_of_use_cue` (the ordinary-language draft warning used when body_marks is `none`).
+  A presentation mode is NOT an exemption from a check. check:instructor_guide_output validates the RECORD
+  identically in both modes — attribution total and exclusive, `mixed` obliging child attribution, slots empty,
+  questions open, the boundary scan — and selects which RENDERED assertion is the honest one:
+  at `compact_label` every claim must print WITH its mark and the legend must print exactly once;
+  at `none` no register mark and no register display label may print, no legend may print, every `body` claim
+  must appear, no `record_only` claim may appear, and every `unverified` claim must print its point-of-use cue.
+a_SUPPRESSED_detail_is_RELOCATED_and_never_DELETED: >
+  ADDED AT v0.2.0, and it is the rule that keeps a readable guide from becoming an unaccountable one. A claim
+  marked `presentation: record_only` is kept in this record in full, carries its register exactly like a body
+  claim, is checked exactly like a body claim, and is surfaced in the run report. It is simply not printed in
+  the instructor-facing document. Dropping such a detail from the RECORD instead of marking it record_only is
+  forbidden: the point of the correction was that governance detail was in the wrong place, not that it was
+  unnecessary. In particular an unresolved control detail, a disclosure, or an absent projected field that does
+  not appear in the guide MUST appear in the run report.
+role_scope_makes_role_identity_a_PAIR: >
+  ADDED AT v0.2.0. A one_week record instantiates each `scope: meeting` role once per meeting scope, so
+  `role_id` alone is no longer unique and role identity is the pair (scope, role_id). Ordering is by scope
+  order first and profile order_index second, so a packet's pages come out in meeting order and each page's
+  roles come out in the profile's declared order. A one_meeting record carries `scope: guide` on every role and
+  is unchanged in every other respect.
+the_meeting_axis_is_OBSERVED_not_ASSUMED: >
+  ADDED AT v0.2.0. `meeting_scopes` on a one_week record lists the meetings the packet ACTUALLY covers, derived
+  from the week's own calendar row, and `dropped_meeting_scopes` lists every candidate scope the row excludes
+  together with the reason. A packet that emitted three teaching pages because most weeks have three would
+  have INVENTED A CLASS MEETING; a packet that dropped one silently would be indistinguishable from a
+  generator that failed.
+attribution_is_TOTAL_and_EXCLUSIVE: >
+  Every atomic claim has exactly one register, and no atomic claim has two. Collapsing any two registers
+  produces this family's worst failure mode — something with no authority behind it read as a requirement — so
+  a claim with no register, a claim with two, or a claim carrying `mixed` is a STRUCTURAL ERROR, not a warning.
+mixed_is_a_CONTAINER_and_may_not_obscure_attribution: >
+  A role whose material genuinely spans registers declares `mixed`, names its contributing registers, and
+  declares child-claim attribution required. Each child claim inside still carries its OWN single register, so
+  a reader can see which sentence is a course fact and which is a colleague's preference. A `mixed` role that
+  rendered as one undifferentiated paragraph would have defeated the whole model — which is why the check runs
+  against THIS record and against the RENDERED document, not against the profile's declaration alone.
+the_section_variable_slots_are_NAMED_and_EMPTY: >
+  A section_variable role carries `slots`, each with a slot_id and a value that MUST be empty. Filling one
+  from the PRODUCING instructor's section is a defect; omitting the slot silently is a worse one, because a
+  recipient who never sees the slot never learns the field was theirs to fill. Both are findings. A guide
+  prepared from one section and handed to another otherwise carries an obvious temptation to supply a room, an
+  office-hours block, and an LMS link that are plausible, specific, and wrong for the recipient.
+an_unselected_control_leaves_its_role_UNSATISFIED: >
+  A required role whose teaching control the signed selection does not cover is recorded
+  `status: unsatisfied_unselected` with its reason and its open question — NEVER defaulted, never carried
+  forward from a sibling meeting or week, and never satisfied by a draft. A `guide_suggestion` claim may sit
+  BESIDE the question via `stands_beside_question`; the question still stands and stays open. Drafting beside a
+  question is support; drafting instead of a question is the harness quietly deciding.
+a_guide_suggestion_claim_satisfies_PRESENCE_ONLY: >
+  A drafted claim is written by the harness, reviewed by nobody, and endorsed by no one. It satisfies no
+  required role, closes no finding, and grounds nothing; it is CORRECTNESS-SENSITIVE by default and caps at
+  ready_for_human_review, and no check may advance it. Where a `mixed` role over [selected, guide_suggestion]
+  is required, what is required is the SLOT: requiring it obliges the guide to CARRY an example and obliges
+  nobody to have checked one. A drafted child marks `unverified` wherever it asserts anything mathematical.
+disclosures_are_DISCLOSED_and_never_RESOLVED: >
+  Where a recorded direction conflicts with the sealed syllabus, the guide states BOTH positions and resolves
+  neither. The direction is carried as `selected` (a colleague's declinable choice) and NEVER as `common` (a
+  sealed-syllabus commitment); filing it under `common` would assert an amendment nobody made. "Most recent
+  statement wins" is a resolution rule and is refused: the syllabus is the artifact students were given, and a
+  live question about what the course IS belongs to a person.
+forbidden:
+  - any PRIVATE_FIELDS key at any depth, and any item stem, option, distractor, answer, key, worked solution,
+    rubric internal, point value, dated deadline, submission mechanic, LMS identifier, or student data
+  - any part of an assessment's content; assessments appear ONLY through the closed projection
+  - a filled section_variable slot, or a missing one
+  - a claim with no register, two registers, or the container `mixed` as its register
+  - a `guide_suggestion` claim rendered so that it reads as derived, selected, or common
+  - a register mark, a register display label, or a legend printed at body_marks `none`
+  - a `record_only` claim printed in the instructor-facing document
+  - an `unverified` claim rendered at body_marks `none` with no point-of-use cue
+  - a section number, instructor of record, second instructor, room, meeting time, office-hours block, LMS
+    shell, or LMS-posted date on a record whose presentation.audience is course_version_instructor
+  - a solution sketch for a private assessment item or for anything recognisably derived from one; a sketch may
+    only ever be for an example the guide ITSELF drafted
+  - a timing asserted as fact, or a drafted allocation presented as a declared band
+  - a minute-by-minute script; an allocation that grows into a beat-by-beat plan has become a script
+  - a common expectation the sealed syllabus does not carry, or a softening of one it does
+  - any pedagogy, correctness, accessibility, completeness, publication, or release claim
+  - any public render path, allow-list entry, or copy onto a public surface
+checked_by: check:instructor_guide_output
+limitations: >
+  Document shape and attribution only. A guide is EVIDENCE supporting a human's teaching decision and a
+  PROPOSAL BETWEEN COLLEAGUES — never an instruction, and never a certification. It certifies no pedagogy, no
+  teaching quality, no statistical or mathematical correctness, no pacing, no completeness, no accessibility
+  conformance, no source legality, and no release readiness. Whether it is handed to anyone, and to whom, is
+  human-reserved under control:release_human_authority.

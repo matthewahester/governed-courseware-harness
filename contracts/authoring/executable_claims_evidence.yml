@@ -1,0 +1,68 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (PRIVATE captured-execution evidence).
+id: contract:executable_claims_evidence
+kind: artifact_contract
+version: 0.1.0
+title: Executable-claims evidence (private capture)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/checks/shared/executable_claims_evidence.yml + scripts/check_executable_claims_evidence.py (Patch 64A)
+  disposition: port_with_rewrite
+summary: >
+  When a public authoring page makes a concrete EXECUTABLE / NUMERIC claim in its own voice — an R comment
+  promising "-> 0.058 with this seed", a Verify bullet "sd(perm_d) should be about 1.60", a caption "lands
+  near 0.06", a locked count — this PRIVATE record captures whether that number was ever actually produced by
+  the shown code. It reconciles each public claim to captured execution evidence (claimed_value vs
+  captured_value within a tolerance) OR records it a non_claim with a substantive reason. It establishes
+  REPRODUCTION ONLY — that someone ran the code and recorded what came out — and NEVER mathematical or
+  statistical correctness (that sign-off is human-reserved). The record is PRIVATE and must not leak publicly.
+required_fields:
+  - schema_type                          # must be executable_claims_evidence
+  - page_ref                             # the public page whose claims this evidences
+  - runtime                              # e.g. R 4.4.1
+  - seed_policy                          # how randomness was fixed
+  - run_date
+  - runner                               # who ran it (a human, by name/role)
+  - extraction                           # how captured (console_copy / transcript / ...)
+  - computed_evidence_status             # not_run | computed_and_reproduced | computation_failed
+  - correctness_signoff_status           # pending_human_review | human_reviewed (NO automated 'passed' value)
+  - boundary_statement                   # must state the record is PRIVATE, not a solution/key artifact
+claim_fields:                            # each claims[] entry
+  - claim_id
+  - anchor                               # locates the claim on the page (>= 6 chars, pins ONE claim)
+  - claimed_value
+  - captured_value
+  - tolerance                            # non-negative; may not be wide enough to swallow the miss
+  - status                               # matches | mismatch | not_run
+non_claim_fields:                        # each non_claims[] entry
+  - anchor
+  - reason                               # a substantive, specific reason the detected text is not an output promise
+mode_governance: >
+  A course-level executable_claims_mode selects severity: required (missing/uncovered/stale evidence is an
+  ERROR), optional (the same is a WARNING), intentionally_unverified (page coverage is SKIPPED but the
+  deliberate posture demands a SUBSTANTIVE rationale and any present record still has its integrity checked),
+  and legacy/absent (a warn-stamp; coverage shortfalls warn, never silently pass).
+integrity_rules: >
+  Fail-closed in EVERY mode whenever a record exists: a claim marked matching while captured and claimed
+  values disagree beyond tolerance; a standing mismatch; computed_and_reproduced with empty captured evidence
+  or zero claim rows (theater); a matches/mismatch claim on a not_run record or a matches claim on a
+  computation_failed record; a negative/unparseable/laundered-too-wide tolerance; an automated
+  correctness_signoff_status; a weak/generic non_claim reason; a boundary_statement that does not state the
+  record is private. An intentionally_unverified posture may NOT suppress a recorded mismatch or theater error.
+checked_by: check:executable_claims_evidence
+control_traces:
+  - control:boundary_public_private_lms   # the record is PRIVATE; it must not reach a public surface
+  - control:source_authority_classification
+private_public_boundary: >
+  PRIVATE evidence accounting — off the render allow-list, never under _site/, never promoted or referenced
+  from a public page. It is not a solution or key artifact. A record placed on / rendered to a public surface
+  is a boundary leak (check:executable_claims_evidence flags it; check:public_boundary_scan also applies).
+gate_effect: >
+  Recorded-mismatch / evidence-theater / automated-sign-off integrity failures gate the ARTIFACT in every
+  mode; coverage shortfalls gate only when the selected mode is required (else warn-only). It certifies NO
+  correctness.
+human_reserved: the mathematical/statistical correctness sign-off; source-license confirmation; release.
+limitations: >
+  Claim-inventory + record reconciliation only. A passing record means an execution was RECORDED, never that
+  the statistics are right. It certifies no pedagogy, no accessibility, no source legality, no release; it
+  executes NO code and authorizes no production.

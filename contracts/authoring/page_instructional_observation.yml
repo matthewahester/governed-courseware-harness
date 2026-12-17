@@ -1,0 +1,87 @@
+id: contract:page_instructional_observation
+kind: artifact_contract
+version: 0.1.0
+title: Page instructional observation (shared artifact-derived evidence record)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: >
+    No v2 counterpart. v2's page-level mechanisms
+    (scripts/check_page_visual_evidence.py, scripts/check_executable_claims_evidence.py) read the authored
+    page directly inside each checker and emitted no reusable observation record, which is why neither
+    survived migration as an observation layer.
+  disposition: v3_native
+summary: >
+  The record produced by the shared read-only observer (scripts/_artifact_observation.py) from ONE course
+  artifact's own bytes. It is the OBSERVED side of every restored declared-versus-observed reconciliation. It
+  embeds the existing `contract:polish_structural_observation` record whole rather than re-deriving page
+  structure, so Authoring and Polish share one parser, one label normalisation, and one boundary refusal.
+independence_requirement: >
+  THE LOAD-BEARING PROPERTY. Every field in this record must be derivable from the artifact's bytes, plus —
+  for local-asset existence only — a filesystem probe confined to the declared artifact root. No field may be
+  copied from an authoring request, a week plan, a visual plan, or any other runtime input. A record that
+  carried a request field would let a declaration prove itself, which is the failure this contract exists to
+  prevent (migration/v2-v3-enforcement-comparison.2026-07-29.yml). The record states this itself in
+  `provenance.derived_from` and `provenance.independence_statement`.
+record_shape:
+  observation_schema: must be page_instructional_observation
+  structural: >
+    the embedded polish_structural_observation record for the same artifact, unmodified
+  provenance: >
+    artifact_path, source_digest (sha256 over newline-normalised text, so a CRLF checkout cannot fake
+    staleness), digest_algorithm, characters, lines, a front-matter FIELD INVENTORY with each field's kind
+    and length (never its value), derived_from, independence_statement, and — when observed from disk —
+    artifact_root and asset_existence_probed
+  extent: >
+    body_words, prose_words (code fences, table rows, and div markers excluded), body_lines, heading_count,
+    level_2_section_count, list_items, table_rows, code_block_count
+  sections: >
+    one row per heading with its span, two extent measures (words_including_subsections and own_words, which
+    answer different questions and may not be conflated), list_items, table_rows, code_blocks, the visual ids
+    inside it, its callout classes, and its subheading orders
+  visuals: >
+    `declared` (one row per visual construct with kind, span, visual_id, whether it is IDENTIFIED, anchor,
+    target, caption/alt presence and length, and a bounded caption excerpt), the de-duplicated
+    counted_visual_ids, rendered-output status partitioned into observed / absent / not_evaluated,
+    `source_without_output` rows, `interpretation` carrier rows, and construct counts
+  executable: >
+    one row per code block with its language, chunk options, execution posture, and whether it draws
+    anything; the detected claim lines with their category and carrier; and the claim counts
+identity_rules:
+  synthesised_ids_can_never_match_a_declaration: >
+    A visual construct with no anchor or chunk label is given a POSITIONAL identity and marked
+    `identified: false`. A synthesised id may never satisfy a declared visual id — an unlabelled figure is not
+    evidence for a planned one.
+  nested_constructs_are_one_visual: >
+    An image inside a `#fig-` div is that figure. The image is marked `nested_in_figure_div` and excluded from
+    counting, and the div INHERITS the image's rendered-output evidence, so the counted visual neither
+    double-counts nor understates what resolves.
+evidence_status_vocabulary:
+  observed: the property is present in the artifact, and the record says where
+  absent: the observer looked for it and it is not there
+  not_evaluated: >
+    the observer could not look, and says why. This is the load-bearing value: it is NOT on the gate_status
+    ladder, and a consuming check must translate it into `not_started` or `not_applicable` WITH a reason. A
+    consumer that turns it into a pass has re-created the hole this layer closes.
+boundary_rules:
+  - a public-page observation refuses to OPEN a private-marked path at all (bind, do not absorb)
+  - an asset target resolving outside the declared artifact root is reported not_evaluated, never absent
+  - a private-marked asset target is reported not_evaluated and is never opened or stat-ed
+  - the record carries front-matter field NAMES and shapes, never their values
+course_agnosticism: >
+  The observer contains no course id, course name, week number, section label, or role vocabulary. It measures
+  generic constructs; every semantic name lives in a course-family anatomy profile. The guarantee is
+  executable: `family_specific_tokens()` must return empty, asserted by
+  scripts/validate_v3_page_observation.py against both the static course-name list and the identifiers derived
+  from every shipped course-family profile.
+consumed_by:
+  - check:page_observed_anatomy
+  - check:page_observed_visual_evidence
+  - check:week_visual_links
+checked_by: check:page_observed_anatomy
+limitations: >
+  An observation, not an evaluation. Nothing in this record compares the artifact to an expectation, and
+  nothing in it is a verdict, a severity, or a status. It reads authored SOURCE: it does not render, does not
+  execute an observed chunk, and does not inspect rendered HTML or PDF, so it can observe that a referenced
+  local asset exists and can never certify that a figure renders correctly, is correct, is accessible, or is
+  licensed.

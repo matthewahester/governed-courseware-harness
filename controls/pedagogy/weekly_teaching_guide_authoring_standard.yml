@@ -1,0 +1,195 @@
+# v3 canonical control — pedagogy pattern (advisory, reviewer-judged). The authoring standard of the
+# Weekly Instructor Guide's TEACHING FORMAT (mission CURR-WEEKLY-GUIDE-TEACHING-FORMAT-V01-001,
+# 2026-09-30; revised in place at 0.1.0 by its corrective 001, 2026-10-01, when the format became one
+# guide for the whole week, organized by the week's learning objectives, again by its corrective 002,
+# 2026-10-01, which made it easier to plan from and to teach from, and by its corrective 003, the same
+# day, which made the kernel's two writing screens say what they check). The teaching-format content
+# profile (template_profile:instructor_guide_weekly_teaching_guide) names this record in
+# `teaching_format.authoring_standard`. Since Matt Hester's owner epoch of 2026-10-02 that profile is the
+# standing content shape of every NEW Weekly Instructor Guide plan, so this standard is the brief and the
+# checklist for every new weekly guide. It holds the writing rules a guide's author follows and the
+# checklist a reviewer applies. No code reads it to decide anything: like the Course Draft's worked-
+# examples control, it reaches authors through the brief a run hands them and reaches reviewers as
+# their checklist. The kernel's mechanical checks (listed below so the two halves are not confused)
+# are structural; this record is where teaching quality is judged, by a person.
+id: control:weekly_teaching_guide_authoring_standard
+kind: pedagogy_pattern
+version: 0.1.0
+title: Weekly Teaching Guide Authoring Standard
+owner: authoring
+default_control_level: advisory        # never a release gate, never a readiness tier
+decision_authority: reviewer           # a reviewer judges the guide against the checklist below
+provenance:
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Matt Hester, 2026-09-30, on the first format's guides: "it is still hard to use - almost all of
+    the short wording kind of makes it worse - same thing with the short undetailed problems", and
+    on the extra problems: "a lot of them stick really closely to all of the text examples - i would
+    like more varied examples for extra problems." Then, 2026-10-01, on the first teaching-format
+    demonstration: "not sure i like the 'plan' part with specific minutes - we can cut that stuff
+    out. i kind of want it to be indifferent to the day of the week too and focus more on the entire
+    weeks content - this would allow for me just one guide for both my mwf and t th. and then perhaps
+    focus on the weeks learning objectives as one of the main focuses". Then, after the second
+    demonstration: "i want to take another look at the latest guide demo - i remember wanting some
+    changes", "do a review pass and give me improvement suggesstions", and, on the twelve suggestions
+    of that review pass, "draft a prompt for all fixes". Then, on the review of corrective 002, which
+    found the honest-claims screen blind to most inference vocabulary and stopping production on words
+    no author may reword, a false model answer, and answers that claimed more than their data:
+    "approved - proceed".
+summary: >
+  A teaching guide is one guide for the whole week, written so the instructor can plan from it and
+  teach from it as written in any section of the course: full sentences organized by the week's
+  learning objectives, a week map and natural places to stop for splitting the week, what students
+  should leave with at the top of each objective, definitions stated where they are used, worked
+  examples laid out the way they go on the board with their data on the board and their results after
+  the work, likely confusions written as what a student says and the reply, a quick check for each
+  objective, and extra problems that bring new settings, new kinds of task, and, when the topic
+  allows, real data, each with a full solution. Its claims about the week's data stay descriptive. It
+  names no day, meeting, section, clock time, or class minutes, and it carries no graded work.
+applies_when: >
+  authoring or reviewing a Weekly Instructor Guide under the teaching-format content profile; the
+  standard is the author's brief and the reviewer's checklist for that format.
+does_not_apply_when: >
+  the first format (template_profile:instructor_guide_weekly_guide), whose condensed, per-meeting
+  posture stands under its own epoch; and any assessment material, which no guide carries.
+writing_rules:
+  - Write for the instructor in full sentences, as the instructor would say it in class. Do not
+    compress an idea into a fragment the instructor has to expand before teaching.
+  - State definitions and rules plainly where they are used, in the words that go on the board.
+  - Organize the guide by the week's learning objectives. The overview lists them, numbered, as the
+    public page states what students will be able to do; "This week" says what the week is about,
+    how it builds on the previous week, and where it leads. Each objective then has one section, in
+    the same order - what students should leave with, the warm-up (a board question and what to
+    listen for), the lecture, one or two worked examples, the likely confusions, and the quick check -
+    and each part keeps to its own job.
+  - Open each objective with what students should leave with - two or three full sentences a student
+    could say back by the end of it.
+  - Give each objective's warm-up and quick check a short topic for the week map, which the kernel
+    composes from the guide and never takes from an author. Mark the natural places to stop - after
+    the lecture, or after a worked example - so each section can split the week its own way; never
+    attach a day, a class count, or minutes to one, and mark a stop after the lecture only where the
+    lecture prints. The end of every objective is always a place to stop.
+  - Write one guide for every section of the course. Never name a day of the week, a particular
+    meeting ("the first class", "the next class"), a section, a meeting pattern, a clock time, or a
+    meeting length; say "the class that reaches this objective" or "this week" instead, because the
+    same guide serves sections that meet on different days for different lengths.
+  - State no class minutes at all. The guide carries no plan of class time, and class minutes and
+    meeting timing never print. A minute or hour word appears only as a unit of example or problem
+    data - a worked example, a quick check, an extra problem, the shared example, or a visual's drawn
+    content may measure its data in minutes or hours (a commute in minutes, hours of sleep, miles per
+    hour, kilowatt-hours). The lecture, the warm-up, every other claim, and a visual's description
+    carry no minute or hour word at all.
+  - Worked examples show the problem as written on the board, every step and every number, the
+    answer, what to emphasize, and the common error, and the steps use only what the board statement
+    gives. Put results after the work - a table the steps produce is a result table and prints after
+    the steps, before the answer, and only a table of given data prints with the problem; a result
+    table never holds the problem's data, so a statement that gives no numbers of its own keeps its
+    table as data. Where it helps, add one or two questions to ask the class while working the example,
+    each with a short expected answer.
+  - Write every board problem so it stands on its own. A worked example's statement, a quick check's
+    question, and an extra problem's prompt carry every number they need, so the instructor can
+    write them on the board as they stand; never point to the shared example, to something above, to
+    another objective, example, or problem by its number, place, or id, or to earlier work for the
+    data. When a board problem asks for quartiles or a five-number summary, say on the board how the
+    quartiles are taken, since conventions and software differ.
+  - Give counts and their denominators of the same kind - riders out of riders, never late
+    occasions out of riders.
+  - Keep wording about the week's data descriptive in everything you write. Unless the week's own
+    learning objectives cover inference (a p-value, an interval estimate, a hypothesis, a standard
+    error, significance, and the like), never call a difference significant, strong evidence, a
+    strong signal, or proof; say how big the difference is next to the spread inside each group and
+    how much the groups overlap. Let a model answer claim no more than its data show - two clusters
+    are two clusters, not two kinds; two means and two ranges support a sentence about two means and
+    two ranges; and a comparison of recorded values gets descriptive, not causal, wording. A source's
+    or the instructor's own words are quoted as they stand; this rule is for what the guide's author
+    writes.
+  - Let the shared example open worked examples in at most two objectives; give the other
+    objectives' examples data of their own.
+  - Write every likely confusion as a thing a student says and the reply. A misreading the public
+    page names is written the same way, never left as a bare phrase. Give every objective at least
+    one.
+  - Give every objective one quick check - one short question with its expected answer - for the end
+    of whichever class reaches it. It is not graded work, so never write it as an exit ticket or a
+    quiz item, and never say it is collected.
+  - Extra problems use new settings, task types, and levels, and never the week's worked examples,
+    the shared example, or the page's examples. Each names the objective or objectives it practices,
+    or "any"; every objective has at least one, and the week has at least six. Each has a full
+    solution with every number shown.
+  - When the topic allows, give one extra problem each week real data, with its source - a citation
+    and a short note on what the figures are. Print the figures exactly as the source gives them.
+  - Keep materials and preparation to preparation items - what to print, bring, or have ready - and
+    never a course-policy fact such as what the course materials cost.
+  - Homework questions carry no assessment content - an invitation to ask, and at most the prior
+    week's idea most worth revisiting.
+  - Place no graded work. The guide names no exit ticket, quiz, or other graded work for a class,
+    and sets no class time aside for one.
+  - Let the one review line at the top carry the check-the-numbers caution; do not repeat it after
+    individual claims. Say once, in the week map, that a quick check is not an exit ticket and is
+    neither handed in nor graded; do not repeat it at every objective.
+  - The format reads none of the first format's teaching controls - re-narrating the page, spare
+    work, the quiet-room fallback, the site's role, or a decision about one meeting - so do not carry
+    those decisions into a teaching-format plan, where they are refused by name. Print every decision
+    the plan carries that the format does use, in the instructor's exact words, in the section that
+    allows it - the access decision under access preparation - since a carried decision that prints
+    nowhere is refused. Raise as an open question only a choice for the whole week that the format
+    reads; such questions print together under "Choices for you this week", and with none the section
+    does not print.
+reviewer_checklist:
+  - arithmetic - every number in the worked examples, the quick checks, and the extra-problem
+    solutions is right, not only the ones the arithmetic evidence names;
+  - fidelity to the public page - the learning objectives are the page's own, and the lecture, the
+    examples, and the quick checks teach what the week's page teaches, in its terms, and nothing the
+    page does not support;
+  - usable as written - the instructor can teach from the guide without re-deriving anything;
+  - one guide for every section - nothing in it assumes a day, a meeting, a meeting length, or a
+    section, so it reads correctly for a class that meets three times a week and for one that meets
+    twice;
+  - every objective covered - each has its section, opening with two or three takeaways, with at
+    least one likely confusion written as a student's words and a reply, a quick check that is not
+    graded work, and at least one extra problem;
+  - planning - the week map and the places to stop match the sections and let a section that meets
+    three times a week and one that meets twice each split the week sensibly;
+  - board problems stand on their own - every statement and prompt can be written up as it stands,
+    with the numbers it needs, and states how its quartiles are taken where it asks for them;
+  - honest claims - nothing says more than the week's data show; no difference is called significant,
+    strong evidence, a strong signal, or proof unless the week's objectives cover inference; no model
+    answer reads kinds into clusters, a conclusion past the summaries it was given, or a cause into a
+    comparison; and every model answer is true of its own data;
+  - real data - every figure of a problem with a data source matches the source it names;
+  - variety of the extra problems - new settings, a real spread of task types and levels, and data
+    of their own, judged as teaching and not only as the mechanical rules measure it.
+mechanical_checks_are_not_this_standard: >
+  The kernel checks, mechanically and as evidence only: the section order, labels, and presence the
+  profile declares; that every learning objective has exactly one section, in the list's order; that
+  each objective carries one or two worked examples and exactly one quick check, each with its
+  required parts and recomputed arithmetic evidence whose results the text states; that every likely
+  confusion carries a student's words; that no printed text names a day of the week, a meeting
+  pattern, or a clock time, and that no minute or hour figure prints outside a problem's own data;
+  that the plan binds no assessment projection and no time allocations and the guide carries no
+  graded work; that every objective has at least one extra problem and the week at least six; that
+  no extra problem repeats another's setting or a worked example's, that the problems use at least
+  three task types with none over half, and that no problem shares three or more distinctive numbers
+  with a worked example, the shared example, or the bound page. Since corrective 002 it also checks
+  that every objective opens with two or three takeaways written as sentences; that each warm-up and
+  quick check carries its week-map topic and each place to stop names the lecture or one of the
+  objective's own examples, in order; that a worked example's table says whether it is data or a
+  result, and a question for the class names a real step; that no statement, quick-check question,
+  or prompt uses a listed pointer phrase, the words by which a problem points elsewhere for its data;
+  that, unless a learning objective names a listed inference term, no text the guide's author writes
+  uses a listed overclaiming phrase (a source's or the instructor's own words are not screened); that
+  the shared example's numbers appear in the worked examples of at most two objectives; that a data
+  source is a citation and a note; and that the plan carries no instructor decision the format does
+  not use. Since corrective 003 it also checks that a result table stands beside a statement that
+  carries numbers of its own; that a place to stop after the lecture has a lecture that prints; that
+  a malformed question for the class or data source is refused by name; and that every carried
+  decision the format uses prints as a selected claim, so none prints nowhere. Those are structural
+  checks, not a judgment of teaching quality; a guide can pass all of them and still fail this
+  checklist.
+required_trace: >
+  A reviewer's verdict against the checklist is a human record outside the guide. Reviewer-judged;
+  there is no dedicated automated check of this standard (advisory).
+limitations: >
+  Advisory only. Passing the kernel's mechanical checks is not meeting this standard, and meeting
+  this standard certifies nothing about statistical correctness, accessibility, or how a class will
+  go. Never a release gate.

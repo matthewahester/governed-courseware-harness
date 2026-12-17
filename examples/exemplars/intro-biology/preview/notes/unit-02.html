@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>unit-02 – Introductory Quantitative Biology</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-ea57450cf74576ca82fdc8fc810d29ae.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../styles/course_family_sections.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Introductory Quantitative Biology</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../syllabus.html"> 
+<span class="menu-text">Syllabus</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../schedule.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../notes/unit-02.html">2 — Quantitative genetics and inheritance</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../notes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 — Cellular energetics and enzyme kinetics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-02.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">2 — Quantitative genetics and inheritance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 — Population growth and ecological modeling</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Resources</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="2">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#unit-2-quantitative-genetics-and-inheritance" id="toc-unit-2-quantitative-genetics-and-inheritance" class="nav-link active" data-scroll-target="#unit-2-quantitative-genetics-and-inheritance">Unit 2 — Quantitative genetics and inheritance</a>
+  <ul class="collapse">
+  <li><a href="#where-this-unit-starts" id="toc-where-this-unit-starts" class="nav-link" data-scroll-target="#where-this-unit-starts">Where this unit starts</a>
+  <ul class="collapse">
+  <li><a href="#why-probabilities-about-inheritance-matter" id="toc-why-probabilities-about-inheritance-matter" class="nav-link" data-scroll-target="#why-probabilities-about-inheritance-matter">Why probabilities about inheritance matter</a></li>
+  </ul></li>
+  <li><a href="#what-you-will-be-able-to-do" id="toc-what-you-will-be-able-to-do" class="nav-link" data-scroll-target="#what-you-will-be-able-to-do">What you will be able to do</a></li>
+  <li><a href="#words-worth-owning" id="toc-words-worth-owning" class="nav-link" data-scroll-target="#words-worth-owning">Words worth owning</a></li>
+  <li><a href="#segregation-one-gene-at-a-time" id="toc-segregation-one-gene-at-a-time" class="nav-link" data-scroll-target="#segregation-one-gene-at-a-time">Segregation: one gene at a time</a>
+  <ul class="collapse">
+  <li><a href="#alleles-separate-when-sex-cells-form" id="toc-alleles-separate-when-sex-cells-form" class="nav-link" data-scroll-target="#alleles-separate-when-sex-cells-form">Alleles separate when sex cells form</a></li>
+  <li><a href="#the-single-gene-cross-as-probability" id="toc-the-single-gene-cross-as-probability" class="nav-link" data-scroll-target="#the-single-gene-cross-as-probability">The single-gene cross as probability</a></li>
+  <li><a href="#two-rules-for-combining-probabilities" id="toc-two-rules-for-combining-probabilities" class="nav-link" data-scroll-target="#two-rules-for-combining-probabilities">Two rules for combining probabilities</a></li>
+  <li><a href="#conditional-probability-what-you-know-changes-the-odds" id="toc-conditional-probability-what-you-know-changes-the-odds" class="nav-link" data-scroll-target="#conditional-probability-what-you-know-changes-the-odds">Conditional probability: what you know changes the odds</a></li>
+  </ul></li>
+  <li><a href="#independent-assortment-two-genes-at-once" id="toc-independent-assortment-two-genes-at-once" class="nav-link" data-scroll-target="#independent-assortment-two-genes-at-once">Independent assortment: two genes at once</a>
+  <ul class="collapse">
+  <li><a href="#genes-on-different-chromosomes-assort-independently" id="toc-genes-on-different-chromosomes-assort-independently" class="nav-link" data-scroll-target="#genes-on-different-chromosomes-assort-independently">Genes on different chromosomes assort independently</a></li>
+  <li><a href="#the-two-gene-cross-by-the-product-rule" id="toc-the-two-gene-cross-by-the-product-rule" class="nav-link" data-scroll-target="#the-two-gene-cross-by-the-product-rule">The two-gene cross by the product rule</a></li>
+  <li><a href="#expected-counts-and-conditional-questions-with-two-genes" id="toc-expected-counts-and-conditional-questions-with-two-genes" class="nav-link" data-scroll-target="#expected-counts-and-conditional-questions-with-two-genes">Expected counts and conditional questions with two genes</a></li>
+  </ul></li>
+  <li><a href="#reading-pedigrees" id="toc-reading-pedigrees" class="nav-link" data-scroll-target="#reading-pedigrees">Reading pedigrees</a>
+  <ul class="collapse">
+  <li><a href="#symbols-and-conventions" id="toc-symbols-and-conventions" class="nav-link" data-scroll-target="#symbols-and-conventions">Symbols and conventions</a></li>
+  <li><a href="#autosomal-recessive-patterns" id="toc-autosomal-recessive-patterns" class="nav-link" data-scroll-target="#autosomal-recessive-patterns">Autosomal recessive patterns</a></li>
+  <li><a href="#x-linked-recessive-patterns" id="toc-x-linked-recessive-patterns" class="nav-link" data-scroll-target="#x-linked-recessive-patterns">X-linked recessive patterns</a></li>
+  </ul></li>
+  <li><a href="#worked-example-1-a-two-gene-cross-in-a-plant" id="toc-worked-example-1-a-two-gene-cross-in-a-plant" class="nav-link" data-scroll-target="#worked-example-1-a-two-gene-cross-in-a-plant">Worked example 1: a two-gene cross in a plant</a></li>
+  <li><a href="#worked-example-2-a-carrier-risk-from-a-family-history" id="toc-worked-example-2-a-carrier-risk-from-a-family-history" class="nav-link" data-scroll-target="#worked-example-2-a-carrier-risk-from-a-family-history">Worked example 2: a carrier risk from a family history</a></li>
+  <li><a href="#the-misreading-to-avoid" id="toc-the-misreading-to-avoid" class="nav-link" data-scroll-target="#the-misreading-to-avoid">The misreading to avoid</a></li>
+  <li><a href="#try-it-yourself" id="toc-try-it-yourself" class="nav-link" data-scroll-target="#try-it-yourself">Try it yourself</a></li>
+  <li><a href="#where-to-read-more" id="toc-where-to-read-more" class="nav-link" data-scroll-target="#where-to-read-more">Where to read more</a></li>
+  <li><a href="#where-this-goes-next" id="toc-where-this-goes-next" class="nav-link" data-scroll-target="#where-this-goes-next">Where this goes next</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../notes/unit-02.html">2 — Quantitative genetics and inheritance</a></li></ol></nav></header>
+
+
+
+
+<section id="unit-2-quantitative-genetics-and-inheritance" class="level1">
+<h1>Unit 2 — Quantitative genetics and inheritance</h1>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>About these notes.</strong> This is a synthetic example course, built to show how a course site is put together. An AI model (Claude) wrote these notes, and the instructor reviews them for correctness. The plants, animals and families in the examples are invented for teaching; the human conditions named are real, and the facts stated about how they are inherited are standard ones.</p>
+</div>
+</div>
+<section id="where-this-unit-starts" class="level2">
+<h2 class="anchored" data-anchor-id="where-this-unit-starts">Where this unit starts</h2>
+<p>Two parents who are both healthy can have a child with a genetic condition. Two plants with purple flowers can produce some offspring with white flowers. Neither surprise is a mystery once you see that inheritance works by chance at one precise step, and that the chances at that step are simple fractions you can multiply and add.</p>
+<p>This unit turns inheritance into probability. We start with one gene: how its two copies separate when sex cells form, and what that predicts for the offspring of a cross. Then we follow two genes at once and learn the rule that lets us treat them separately and multiply. Then we read family trees, called pedigrees, to decide whether a trait is carried on an ordinary chromosome or on the X chromosome. Along the way you will meet conditional probability: how the chance of an outcome changes once you know something about the individual in front of you.</p>
+<section id="why-probabilities-about-inheritance-matter" class="level3">
+<h3 class="anchored" data-anchor-id="why-probabilities-about-inheritance-matter">Why probabilities about inheritance matter</h3>
+<p>Genetic counselors give families numbers like “a one in four chance with each pregnancy” or “a one in three chance that you carry the allele.” Plant and animal breeders plan crosses using the same arithmetic, and laboratory geneticists use it to test whether a gene behaves as expected. Many of you are heading toward health careers, where you will hear these numbers, explain them to patients, or use them to decide which test to order. Knowing where each fraction comes from is what lets you explain it honestly, including what it does not promise.</p>
+</section>
+</section>
+<section id="what-you-will-be-able-to-do" class="level2">
+<h2 class="anchored" data-anchor-id="what-you-will-be-able-to-do">What you will be able to do</h2>
+<p>By the end of this unit you should be able to:</p>
+<ul>
+<li>predict genotype and phenotype proportions for the offspring of a single-gene cross, and explain them from the separation of alleles;</li>
+<li>use the product rule and the sum rule to find probabilities for two-gene crosses whose genes assort independently;</li>
+<li>compute a conditional probability in a cross, such as the chance that an individual with the dominant phenotype is a carrier;</li>
+<li>read a pedigree and decide whether it fits an autosomal recessive or an X-linked recessive pattern, and compute a carrier risk from it.</li>
+</ul>
+</section>
+<section id="words-worth-owning" class="level2">
+<h2 class="anchored" data-anchor-id="words-worth-owning">Words worth owning</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 82%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>What it means in this unit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Gene</td>
+<td>A stretch of DNA that affects a trait; it sits at one place, its locus, on a chromosome</td>
+</tr>
+<tr class="even">
+<td>Allele</td>
+<td>One version of a gene, written with a letter: A and a are two alleles of one gene</td>
+</tr>
+<tr class="odd">
+<td>Genotype</td>
+<td>The pair of alleles an individual carries, such as AA, Aa or aa</td>
+</tr>
+<tr class="even">
+<td>Phenotype</td>
+<td>The trait that is seen or measured, such as purple or white flowers</td>
+</tr>
+<tr class="odd">
+<td>Homozygous</td>
+<td>Carrying two copies of the same allele (AA or aa)</td>
+</tr>
+<tr class="even">
+<td>Heterozygous</td>
+<td>Carrying two different alleles (Aa)</td>
+</tr>
+<tr class="odd">
+<td>Dominant</td>
+<td>An allele whose trait shows in the heterozygote</td>
+</tr>
+<tr class="even">
+<td>Recessive</td>
+<td>An allele whose trait shows only when no dominant allele is present</td>
+</tr>
+<tr class="odd">
+<td>Carrier</td>
+<td>A heterozygote for a recessive allele: unaffected, but able to pass the allele on</td>
+</tr>
+<tr class="even">
+<td>Autosome</td>
+<td>Any chromosome other than the sex chromosomes X and Y</td>
+</tr>
+<tr class="odd">
+<td>X-linked</td>
+<td>Carried on the X chromosome</td>
+</tr>
+<tr class="even">
+<td>Hemizygous</td>
+<td>Having only one copy of a gene, as males (XY) do for genes on the X</td>
+</tr>
+<tr class="odd">
+<td>Pedigree</td>
+<td>A family tree drawn with standard symbols to track a trait across generations</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="segregation-one-gene-at-a-time" class="level2">
+<h2 class="anchored" data-anchor-id="segregation-one-gene-at-a-time">Segregation: one gene at a time</h2>
+<section id="alleles-separate-when-sex-cells-form" class="level3">
+<h3 class="anchored" data-anchor-id="alleles-separate-when-sex-cells-form">Alleles separate when sex cells form</h3>
+<p>Humans, like most animals and many plants, are diploid: they carry two copies of each ordinary chromosome, one from each parent, and therefore two alleles of each gene on those chromosomes. When an individual makes eggs or sperm in meiosis, the two members of each chromosome pair separate, and each sex cell, or gamete, receives just one of them.</p>
+<p>This separation is Mendel’s <strong>law of segregation</strong>, and it is where chance enters inheritance. A heterozygote, Aa, makes gametes of two kinds in equal numbers: half carry A and half carry a. Which allele any particular gamete carries is, for our purposes, a fair coin toss.</p>
+</section>
+<section id="the-single-gene-cross-as-probability" class="level3">
+<h3 class="anchored" data-anchor-id="the-single-gene-cross-as-probability">The single-gene cross as probability</h3>
+<p>Cross two heterozygotes, Aa × Aa. Each offspring receives one allele from each parent, and the two gametes meet at random. A <strong>Punnett square</strong> lays out every combination: one parent’s gametes across the top, the other’s down the side, and their combinations in the cells.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-02/monohybrid-punnett.svg" class="img-fluid figure-img" alt="A two by two Punnett square: gametes A and a from each parent give cells AA, Aa, Aa and aa; three cells show the dominant phenotype and one, aa, the recessive phenotype."></p>
+<figcaption>Punnett square for a cross of two heterozygous parents, Aa by Aa</figcaption>
+</figure>
+</div>
+<p>Each cell is equally likely, with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">\tfrac12 \times \tfrac12 = \tfrac14</annotation></semantics></math>. Reading the square:</p>
+<ul>
+<li>genotypes: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><annotation encoding="application/x-tex">\tfrac14</annotation></semantics></math> AA, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\tfrac12</annotation></semantics></math> Aa, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><annotation encoding="application/x-tex">\tfrac14</annotation></semantics></math> aa;</li>
+<li>phenotypes: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>3</mn><mn>4</mn></mfrac><annotation encoding="application/x-tex">\tfrac34</annotation></semantics></math> show the dominant trait (AA or Aa) and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><annotation encoding="application/x-tex">\tfrac14</annotation></semantics></math> the recessive trait (aa).</li>
+</ul>
+<p>That is the classic 3 : 1 ratio. It is a statement about probabilities for each offspring, and so about proportions in a large number of offspring. A family of four children will often not split exactly 3 : 1, for the same reason that four coin tosses often do not come up exactly two heads and two tails.</p>
+</section>
+<section id="two-rules-for-combining-probabilities" class="level3">
+<h3 class="anchored" data-anchor-id="two-rules-for-combining-probabilities">Two rules for combining probabilities</h3>
+<p>Everything in this unit uses two rules.</p>
+<p><strong>The product rule.</strong> If two events are independent, the probability that both happen is the product of their probabilities:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">A and B</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">A</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">B</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P(\text{A and B}) = P(\text{A}) \times P(\text{B}).
+</annotation></semantics></math></p>
+<p>The allele an offspring gets from its mother is independent of the allele it gets from its father, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">AA</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">P(\text{AA}) = \tfrac12 \times \tfrac12 = \tfrac14</annotation></semantics></math>.</p>
+<p><strong>The sum rule.</strong> If two events cannot both happen (they are mutually exclusive), the probability that one or the other happens is the sum of their probabilities:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">A or B</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">A</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">B</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P(\text{A or B}) = P(\text{A}) + P(\text{B}).
+</annotation></semantics></math></p>
+<p>A heterozygous offspring can arise in two separate ways: A from the mother and a from the father, or a from the mother and A from the father. Each way has probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><annotation encoding="application/x-tex">\tfrac14</annotation></semantics></math>, and they cannot both happen, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">Aa</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">P(\text{Aa}) = \tfrac14 + \tfrac14 = \tfrac12</annotation></semantics></math>.</p>
+</section>
+<section id="conditional-probability-what-you-know-changes-the-odds" class="level3">
+<h3 class="anchored" data-anchor-id="conditional-probability-what-you-know-changes-the-odds">Conditional probability: what you know changes the odds</h3>
+<p>Sometimes you already know something about an offspring. Suppose an offspring of Aa × Aa shows the dominant phenotype. What is the probability that it is a heterozygote, a carrier of a?</p>
+<p>Knowing the phenotype rules out the aa quarter of the Punnett square. Of the three equally likely cells that remain (AA, Aa, Aa), two are Aa. So</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">Aa</mtext><mo>∣</mo><mtext mathvariant="normal">dominant phenotype</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">Aa</mtext><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">dominant phenotype</mtext><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P(\text{Aa} \mid \text{dominant phenotype}) = \frac{P(\text{Aa})}{P(\text{dominant phenotype})} = \frac{1/2}{3/4} = \frac{2}{3}.
+</annotation></semantics></math></p>
+<p>The vertical bar is read “given.” The recipe is always the same: keep only the outcomes consistent with what you know, then ask what fraction of them has the property you care about. This is why a healthy brother or sister of someone with a recessive condition, whose parents are both healthy carriers, has a two in three chance of being a carrier, not one in two.</p>
+</section>
+</section>
+<section id="independent-assortment-two-genes-at-once" class="level2">
+<h2 class="anchored" data-anchor-id="independent-assortment-two-genes-at-once">Independent assortment: two genes at once</h2>
+<section id="genes-on-different-chromosomes-assort-independently" class="level3">
+<h3 class="anchored" data-anchor-id="genes-on-different-chromosomes-assort-independently">Genes on different chromosomes assort independently</h3>
+<p>Now follow two genes, say gene A and gene B, located on different chromosomes. In meiosis each chromosome pair lines up and separates on its own, so which allele of gene A a gamete receives tells you nothing about which allele of gene B it receives. This is Mendel’s <strong>law of independent assortment</strong>. An AaBb individual makes four kinds of gametes, AB, Ab, aB and ab, each with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><annotation encoding="application/x-tex">\tfrac14</annotation></semantics></math>.</p>
+<p>Independent assortment is what lets us use the product rule across genes. It holds for genes on different chromosomes and, nearly, for genes far apart on the same chromosome. Genes close together on one chromosome tend to be inherited together; they are called linked, and for them the product rule across genes fails. Every two-gene cross in this unit uses genes that assort independently.</p>
+</section>
+<section id="the-two-gene-cross-by-the-product-rule" class="level3">
+<h3 class="anchored" data-anchor-id="the-two-gene-cross-by-the-product-rule">The two-gene cross by the product rule</h3>
+<p>Cross two double heterozygotes, AaBb × AaBb. You could draw a four by four Punnett square with sixteen cells, but there is a faster way: treat each gene as its own single-gene cross, then multiply.</p>
+<ul>
+<li>For gene A, Aa × Aa gives the dominant phenotype (written A_, meaning AA or Aa) with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>3</mn><mn>4</mn></mfrac><annotation encoding="application/x-tex">\tfrac34</annotation></semantics></math> and aa with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><annotation encoding="application/x-tex">\tfrac14</annotation></semantics></math>.</li>
+<li>For gene B, the same: B_ with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>3</mn><mn>4</mn></mfrac><annotation encoding="application/x-tex">\tfrac34</annotation></semantics></math> and bb with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><annotation encoding="application/x-tex">\tfrac14</annotation></semantics></math>.</li>
+</ul>
+<p>A branch diagram shows the product rule at work.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-02/dihybrid-branch-diagram.svg" class="img-fluid figure-img" alt="Branch diagram: gene A splits into A_ (3/4) and aa (1/4); each splits for gene B into B_ (3/4) and bb (1/4). The four paths multiply to 9/16, 3/16, 3/16 and 1/16."></p>
+<figcaption>Branch diagram for a cross of two double heterozygotes, AaBb by AaBb</figcaption>
+</figure>
+</div>
+<p>Multiplying along each path gives the four phenotype classes:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 56%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Phenotype class</th>
+<th>Probability</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A_B_ (both dominant traits)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>3</mn><mn>4</mn></mfrac><mo>×</mo><mfrac displaystyle="false"><mn>3</mn><mn>4</mn></mfrac><mo>=</mo><mfrac displaystyle="false"><mn>9</mn><mn>16</mn></mfrac></mrow><annotation encoding="application/x-tex">\tfrac34 \times \tfrac34 = \tfrac{9}{16}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>A_bb</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>3</mn><mn>4</mn></mfrac><mo>×</mo><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><mo>=</mo><mfrac displaystyle="false"><mn>3</mn><mn>16</mn></mfrac></mrow><annotation encoding="application/x-tex">\tfrac34 \times \tfrac14 = \tfrac{3}{16}</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>aaB_</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><mo>×</mo><mfrac displaystyle="false"><mn>3</mn><mn>4</mn></mfrac><mo>=</mo><mfrac displaystyle="false"><mn>3</mn><mn>16</mn></mfrac></mrow><annotation encoding="application/x-tex">\tfrac14 \times \tfrac34 = \tfrac{3}{16}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>aabb (both recessive traits)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><mo>×</mo><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>16</mn></mfrac></mrow><annotation encoding="application/x-tex">\tfrac14 \times \tfrac14 = \tfrac{1}{16}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>That is Mendel’s 9 : 3 : 3 : 1 ratio, and the four probabilities add to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>16</mn><mn>16</mn></mfrac><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\tfrac{16}{16} = 1</annotation></semantics></math>, as every complete list of outcomes must. The branch method scales to three or more genes without drawing anything larger: the chance that an AaBbCc × AaBbCc offspring is recessive for all three is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>64</mn></mfrac></mrow><annotation encoding="application/x-tex">\left(\tfrac14\right)^3 = \tfrac{1}{64}</annotation></semantics></math>.</p>
+</section>
+<section id="expected-counts-and-conditional-questions-with-two-genes" class="level3">
+<h3 class="anchored" data-anchor-id="expected-counts-and-conditional-questions-with-two-genes">Expected counts and conditional questions with two genes</h3>
+<p>Probabilities turn into <strong>expected counts</strong> by multiplying by the number of offspring. Among 320 offspring of AaBb × AaBb, about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>9</mn><mn>16</mn></mfrac><mo>×</mo><mn>320</mn><mo>=</mo><mn>180</mn></mrow><annotation encoding="application/x-tex">\tfrac{9}{16} \times 320 = 180</annotation></semantics></math> are expected to show both dominant traits. Real counts will scatter around the expected ones by chance; how much scatter to expect is a question for a statistics course.</p>
+<p>Conditional questions work across genes as well. Given that an offspring of AaBb × AaBb shows both dominant traits, what is the probability that it is heterozygous at both genes? Gene by gene, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">Aa</mtext><mo>∣</mo><mtext mathvariant="normal">dominant for A</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="false"><mn>2</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">P(\text{Aa} \mid \text{dominant for A}) = \tfrac23</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">Bb</mtext><mo>∣</mo><mtext mathvariant="normal">dominant for B</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="false"><mn>2</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">P(\text{Bb} \mid \text{dominant for B}) = \tfrac23</annotation></semantics></math>, and because the genes assort independently the conditions combine by the product rule:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">AaBb</mtext><mo>∣</mo><mtext mathvariant="normal">both dominant traits</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>×</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>=</mo><mfrac><mn>4</mn><mn>9</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P(\text{AaBb} \mid \text{both dominant traits}) = \frac23 \times \frac23 = \frac49.
+</annotation></semantics></math></p>
+</section>
+</section>
+<section id="reading-pedigrees" class="level2">
+<h2 class="anchored" data-anchor-id="reading-pedigrees">Reading pedigrees</h2>
+<section id="symbols-and-conventions" class="level3">
+<h3 class="anchored" data-anchor-id="symbols-and-conventions">Symbols and conventions</h3>
+<p>For people we cannot plan crosses, so we read the crosses that families have already made. A <strong>pedigree</strong> is drawn with standard symbols: squares for males, circles for females, filled symbols for affected individuals, and open symbols for unaffected ones. A horizontal line joins two parents, and a vertical line drops from it to a horizontal bar that connects their children, oldest on the left. Generations are numbered with Roman numerals from the top, and individuals within a generation with ordinary numbers from the left, so II-3 is the third person in the second generation. For X-linked traits, a dot inside a circle often marks a known carrier female.</p>
+</section>
+<section id="autosomal-recessive-patterns" class="level3">
+<h3 class="anchored" data-anchor-id="autosomal-recessive-patterns">Autosomal recessive patterns</h3>
+<p>When an allele is recessive and on an autosome, these features usually appear together:</p>
+<ul>
+<li>affected children often have two unaffected parents, both carriers;</li>
+<li>the trait can skip generations, disappearing for a generation or more and then reappearing;</li>
+<li>males and females are affected about equally often;</li>
+<li>an affected daughter can have an unaffected father.</li>
+</ul>
+<p>That last feature is decisive against X-linked recessive inheritance, as the next section explains. Cystic fibrosis and sickle cell disease are human examples of autosomal recessive conditions.</p>
+<p>For contrast, an <strong>autosomal dominant</strong> trait usually shows in every generation, and each affected person usually has an affected parent; Huntington disease is an example. This unit’s pedigrees concentrate on the two recessive patterns, because telling those apart is where the probability work lies.</p>
+</section>
+<section id="x-linked-recessive-patterns" class="level3">
+<h3 class="anchored" data-anchor-id="x-linked-recessive-patterns">X-linked recessive patterns</h3>
+<p>Females have two X chromosomes and males have one X and one Y. A male is therefore <strong>hemizygous</strong> for genes on the X: he has only one copy, and a single recessive allele there produces the trait. That simple fact creates a distinctive pattern:</p>
+<ul>
+<li>many more males than females are affected;</li>
+<li>an affected male passes his X to every daughter, so all his daughters are carriers, and his Y to every son, so none of his sons is affected (there is no father-to-son transmission);</li>
+<li>a carrier mother passes the allele to half of her sons, who are affected, and half of her daughters, who are carriers;</li>
+<li>the trait often appears in males related through their mothers, such as a boy and his mother’s brother.</li>
+</ul>
+<p>Hemophilia A, Duchenne muscular dystrophy and red-green color blindness are human examples of X-linked recessive conditions.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-02/pedigree-patterns.svg" class="img-fluid figure-img" alt="Left: unaffected parents with one affected daughter among four children (autosomal recessive). Right: a carrier mother has an affected son and a carrier daughter, whose own son is affected (X-linked recessive)."></p>
+<figcaption>Two pedigrees: an autosomal recessive pattern and an X-linked recessive pattern</figcaption>
+</figure>
+</div>
+<p>Compare the two pedigrees. On the left, an affected daughter has an unaffected father. For an X-linked recessive trait that is impossible without a new mutation, because a daughter receives her father’s only X, and an unaffected father’s X carries the dominant allele. So the left pedigree points to an autosomal recessive trait. On the right, the trait appears only in males, passes through a carrier daughter, and reappears in her son: the classic X-linked recessive pattern.</p>
+<p>The Punnett square for a carrier mother and an unaffected father shows where the right-hand pattern’s fractions come from. Superscripts on X name the allele it carries: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>X</mi><mi>H</mi></msup><annotation encoding="application/x-tex">X^H</annotation></semantics></math> carries the dominant allele and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>X</mi><mi>h</mi></msup><annotation encoding="application/x-tex">X^h</annotation></semantics></math> the recessive one.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-02/x-linked-punnett.svg" class="img-fluid figure-img" alt="Mother X-H X-h, father X-H Y. Daughters are X-H X-H or X-H X-h (carriers); sons are X-H Y or X-h Y (affected). Half the sons are expected to be affected and no daughters."></p>
+<figcaption>Punnett square for a carrier mother and an unaffected father, X-linked recessive</figcaption>
+</figure>
+</div>
+<p>Each son has a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\tfrac12</annotation></semantics></math> chance of being affected, because his only X comes from his mother. Each daughter has a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\tfrac12</annotation></semantics></math> chance of being a carrier and essentially no chance of being affected, because she always receives her father’s <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>X</mi><mi>H</mi></msup><annotation encoding="application/x-tex">X^H</annotation></semantics></math>.</p>
+</section>
+</section>
+<section id="worked-example-1-a-two-gene-cross-in-a-plant" class="level2">
+<h2 class="anchored" data-anchor-id="worked-example-1-a-two-gene-cross-in-a-plant">Worked example 1: a two-gene cross in a plant</h2>
+<p><strong>Setting.</strong> In a hypothetical flowering plant, purple flowers (P) are dominant to white (p), and round seeds (R) are dominant to wrinkled (r). The two genes are on different chromosomes. A plant heterozygous for both genes, PpRr, is crossed with a plant that is heterozygous for flower color and has wrinkled seeds, Pprr. Find (a) the proportions of the four phenotype classes, (b) the expected counts among 400 offspring, (c) how many different genotypes can appear, and (d) the probability that a purple, round offspring is heterozygous at both genes.</p>
+<p><strong>Step 1: split the cross gene by gene.</strong> Flower color: Pp × Pp gives purple with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>3</mn><mn>4</mn></mfrac><annotation encoding="application/x-tex">\tfrac34</annotation></semantics></math> and white with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><annotation encoding="application/x-tex">\tfrac14</annotation></semantics></math>. Seed shape: Rr × rr gives Rr (round) with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\tfrac12</annotation></semantics></math> and rr (wrinkled) with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\tfrac12</annotation></semantics></math>, because the second parent can only pass on r.</p>
+<p><strong>Step 2: multiply across genes.</strong> The genes assort independently, so</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Phenotype class</th>
+<th>Probability</th>
+<th>Expected among 400</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Purple, round</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>3</mn><mn>4</mn></mfrac><mo>×</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mfrac displaystyle="false"><mn>3</mn><mn>8</mn></mfrac></mrow><annotation encoding="application/x-tex">\tfrac34 \times \tfrac12 = \tfrac38</annotation></semantics></math></td>
+<td>150</td>
+</tr>
+<tr class="even">
+<td>Purple, wrinkled</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>3</mn><mn>4</mn></mfrac><mo>×</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mfrac displaystyle="false"><mn>3</mn><mn>8</mn></mfrac></mrow><annotation encoding="application/x-tex">\tfrac34 \times \tfrac12 = \tfrac38</annotation></semantics></math></td>
+<td>150</td>
+</tr>
+<tr class="odd">
+<td>White, round</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><mo>×</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>8</mn></mfrac></mrow><annotation encoding="application/x-tex">\tfrac14 \times \tfrac12 = \tfrac18</annotation></semantics></math></td>
+<td>50</td>
+</tr>
+<tr class="even">
+<td>White, wrinkled</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><mo>×</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>8</mn></mfrac></mrow><annotation encoding="application/x-tex">\tfrac14 \times \tfrac12 = \tfrac18</annotation></semantics></math></td>
+<td>50</td>
+</tr>
+</tbody>
+</table>
+<p>The probabilities add to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>3</mn><mn>8</mn></mfrac><mo>+</mo><mfrac displaystyle="false"><mn>3</mn><mn>8</mn></mfrac><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>8</mn></mfrac><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>8</mn></mfrac><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\tfrac38 + \tfrac38 + \tfrac18 + \tfrac18 = 1</annotation></semantics></math>, and the counts add to 400. That is the first check.</p>
+<p><strong>Step 3: count the genotypes.</strong> Flower color has three possible genotypes (PP, Pp, pp) and seed shape has two (Rr, rr), so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">3 \times 2 = 6</annotation></semantics></math> genotypes can appear.</p>
+<p><strong>Step 4: the conditional question.</strong> Given purple and round, what is the probability of PpRr? Take each gene separately. Among purple offspring, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">Pp</mtext><mo>∣</mo><mtext mathvariant="normal">purple</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="false"><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac displaystyle="false"><mn>2</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">P(\text{Pp} \mid \text{purple}) = \tfrac{1/2}{3/4} = \tfrac23</annotation></semantics></math>. Among round offspring, every one is Rr, because the wrinkled parent gives r to every offspring; so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">Rr</mtext><mo>∣</mo><mtext mathvariant="normal">round</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">P(\text{Rr} \mid \text{round}) = 1</annotation></semantics></math>. Multiplying,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">PpRr</mtext><mo>∣</mo><mtext mathvariant="normal">purple and round</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>×</mo><mn>1</mn><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P(\text{PpRr} \mid \text{purple and round}) = \frac23 \times 1 = \frac23.
+</annotation></semantics></math></p>
+<p><strong>Step 5: check by counting.</strong> Writing out the 8 equally likely gamete combinations (4 gametes from PpRr, each meeting P r or p r from Pprr with equal chance) gives 3 purple-round combinations, 2 of which are PpRr: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>2</mn><mn>3</mn></mfrac><annotation encoding="application/x-tex">\tfrac23</annotation></semantics></math> again. The result from the product rule and the result from listing every case agree.</p>
+</section>
+<section id="worked-example-2-a-carrier-risk-from-a-family-history" class="level2">
+<h2 class="anchored" data-anchor-id="worked-example-2-a-carrier-risk-from-a-family-history">Worked example 2: a carrier risk from a family history</h2>
+<p>This example transfers the same conditional reasoning from a planned cross to a real family, where the evidence arrives one child at a time.</p>
+<p><strong>Setting.</strong> A woman’s brother has hemophilia A, an X-linked recessive condition. Her parents are both unaffected, and so is she. Her partner is unaffected. Assume no new mutation. Find (a) the probability that she is a carrier, (b) the probability that a son of hers is affected, and (c) how that carrier probability changes after she has one unaffected son.</p>
+<p><strong>Step 1: work out her mother’s genotype.</strong> Her brother’s X came from their mother, because their father gave him a Y. The father is unaffected, and the brother is affected, so the mother must carry <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>X</mi><mi>h</mi></msup><annotation encoding="application/x-tex">X^h</annotation></semantics></math>. She is unaffected, so she is a carrier, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mi>H</mi></msup><msup><mi>X</mi><mi>h</mi></msup></mrow><annotation encoding="application/x-tex">X^H X^h</annotation></semantics></math>.</p>
+<p><strong>Step 2: the woman’s prior carrier probability.</strong> She received her father’s <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>X</mi><mi>H</mi></msup><annotation encoding="application/x-tex">X^H</annotation></semantics></math> and one of her mother’s two X chromosomes, each with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\tfrac12</annotation></semantics></math>. So before we know anything about her children, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">carrier</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">P(\text{carrier}) = \tfrac12</annotation></semantics></math>.</p>
+<p><strong>Step 3: risk to a son.</strong> A son is affected only if she is a carrier and passes on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>X</mi><mi>h</mi></msup><annotation encoding="application/x-tex">X^h</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">son affected</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P(\text{son affected}) = \frac12 \times \frac12 = \frac14.
+</annotation></semantics></math></p>
+<p>A daughter receives her father’s <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>X</mi><mi>H</mi></msup><annotation encoding="application/x-tex">X^H</annotation></semantics></math>, so she is not affected; she is a carrier with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">\tfrac12 \times \tfrac12 = \tfrac14</annotation></semantics></math>.</p>
+<p><strong>Step 4: update after one unaffected son.</strong> Now suppose her first son is unaffected. Lay out the two possibilities side by side:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>She is a carrier</th>
+<th>She is not a carrier</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Probability before the son</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\tfrac12</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\tfrac12</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>Chance of an unaffected son</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\tfrac12</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>Both together</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><annotation encoding="application/x-tex">\tfrac14</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\tfrac12</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>Keep only the outcomes consistent with what was observed, an unaffected son, and ask what fraction of them has her as a carrier:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">carrier</mtext><mo>∣</mo><mtext mathvariant="normal">one unaffected son</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><mrow><mn>1</mn><mi>/</mi><mn>4</mn><mo>+</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P(\text{carrier} \mid \text{one unaffected son}) = \frac{1/4}{1/4 + 1/2} = \frac13.
+</annotation></semantics></math></p>
+<p><strong>Step 5: what it means.</strong> The unaffected son is evidence, and it lowers her carrier probability from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\tfrac12</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>3</mn></mfrac><annotation encoding="application/x-tex">\tfrac13</annotation></semantics></math>. The chance that her next son is affected becomes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="false"><mn>1</mn><mn>3</mn></mfrac><mo>×</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>6</mn></mfrac></mrow><annotation encoding="application/x-tex">\tfrac13 \times \tfrac12 = \tfrac16</annotation></semantics></math>, down from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><annotation encoding="application/x-tex">\tfrac14</annotation></semantics></math>. Genetic counselors use this calculation, along with test results when they are available, to give families their numbers.</p>
+<p><strong>What carried over.</strong> The recipe is the one from the single-gene cross: rule out what the evidence excludes, then take the fraction that remains. There it gave <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>2</mn><mn>3</mn></mfrac><annotation encoding="application/x-tex">\tfrac23</annotation></semantics></math> for a carrier among dominant-phenotype offspring; here it gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>3</mn></mfrac><annotation encoding="application/x-tex">\tfrac13</annotation></semantics></math> for a carrier mother after one unaffected son.</p>
+</section>
+<section id="the-misreading-to-avoid" class="level2">
+<h2 class="anchored" data-anchor-id="the-misreading-to-avoid">The misreading to avoid</h2>
+<p><strong>“A one in four chance means one of every four children will be affected.”</strong> It does not. Each child is a separate, independent event with the same <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac displaystyle="false"><mn>1</mn><mn>4</mn></mfrac><annotation encoding="application/x-tex">\tfrac14</annotation></semantics></math> chance, and earlier children do not change it. A family with four children has a probability of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac displaystyle="false"><mn>3</mn><mn>4</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>4</mn></msup><mo>≈</mo><mn>0.32</mn></mrow><annotation encoding="application/x-tex">\left(\tfrac34\right)^4 \approx 0.32</annotation></semantics></math> that none is affected, and a probability of about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.42</mn><annotation encoding="application/x-tex">0.42</annotation></semantics></math> that exactly one is. The parents’ first three unaffected children do not make the fourth any more likely to be affected; the coin has no memory.</p>
+<p><strong>“Dominant alleles are the common ones.”</strong> Dominance describes how two alleles act together in a heterozygote, not how often an allele turns up in a population. The allele for Huntington disease is dominant and rare. The allele for type O blood is recessive, yet in many populations it is the most common allele of its gene.</p>
+<p><strong>“If a trait shows up mostly in males, it must be on the Y chromosome.”</strong> A trait that passes from mothers to sons and skips daughters is the signature of X-linked recessive inheritance. A Y-linked trait would pass from father to every son, which an X-linked trait never does.</p>
+</section>
+<section id="try-it-yourself" class="level2">
+<h2 class="anchored" data-anchor-id="try-it-yourself">Try it yourself</h2>
+<p>This practice is ungraded. Use it to check your own reasoning, and compare your work with a classmate’s.</p>
+<ol type="1">
+<li>Cross Aa × aa. List the genotype and phenotype proportions, and draw the Punnett square.</li>
+<li>For AaBbCc × AaBbCc, with all three genes assorting independently, find the probability of an offspring that shows all three dominant traits.</li>
+<li>Two unaffected parents have a child with cystic fibrosis, an autosomal recessive condition. What is the probability that their next child is affected? That an unaffected sibling is a carrier?</li>
+<li>A man with red-green color blindness (X-linked recessive) and a woman who is not a carrier have children. What fraction of their daughters are carriers? What fraction of their sons are color-blind?</li>
+<li>Rework the second worked example for a woman who has had two unaffected sons. Make the same two-column table, and say whether her carrier probability rises or falls compared with one son.</li>
+</ol>
+</section>
+<section id="where-to-read-more" class="level2">
+<h2 class="anchored" data-anchor-id="where-to-read-more">Where to read more</h2>
+<p>These notes are the course text, and the <a href="../syllabus.html">syllabus</a> lists everything the course uses; the <a href="../resources/index.html">resources page</a> collects the tools. For more practice with crosses and pedigrees, the genetics chapters of any introductory biology textbook in your library work through the same rules, often with more pedigrees to read. When you read them, look for where the product rule and the sum rule are being used, even when the book does not name them.</p>
+</section>
+<section id="where-this-goes-next" class="level2">
+<h2 class="anchored" data-anchor-id="where-this-goes-next">Where this goes next</h2>
+<p>Unit 3 moves from individuals to whole populations, and from probabilities to rates of change. The product rule returns in a new form: a population that grows by the same factor each generation multiplies, and repeated multiplication is exponential growth. The habit of checking a result two ways, by a rule and by listing cases, carries over as well. Continue to <a href="../notes/unit-03.html">Unit 3</a>, go back to <a href="../notes/unit-01.html">Unit 1</a>, or return to the <a href="../index.html">course home</a>.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2027 Introductory Quantitative Biology</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Draft course site · Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

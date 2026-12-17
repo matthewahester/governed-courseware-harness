@@ -1,0 +1,353 @@
+# v3 record — active runbook (AW-2: grant-bound Course Production; draft candidates only).
+id: runbook:authoring:produce_course_draft
+kind: runbook
+version: 0.1.0
+title: Produce a full course draft under a human Course Production grant
+owner: authoring
+runnable: true
+lifecycle: active
+execution_classification: autonomous_executor
+executor_script: scripts/authoring_cli.py    # the bounded `produce` subcommand; `execute`/`render` remain separate bounded commands
+# --- scoped on the NORMAL path by the Course Draft kernel v0.2 owner decision (2026-08-05) ----------
+# Recorded here, machine-readably, rather than only in prose elsewhere: Matt Hester decided in-session
+# on 2026-08-05 (decisions/authoring/course_draft_kernel_v02.yml) that the NORMAL course-production
+# path is runbook:authoring:course_draft — a syllabus-derived plan, ONE plain-language approval, a
+# model-authored byte-preserved bundle, and an integrated local preview. This runbook stays ACTIVE and
+# unchanged for the SYNTHETIC regression fixtures that exercise the grant machinery, and every grant,
+# receipt, and exercised ledger entry issued under it remains valid, byte-identical history. Nothing
+# about its own authorization discipline is relaxed by that scoping.
+succeeded_on_the_normal_path_by:
+  runbook: runbook:authoring:course_draft
+  version: "0.2.0"
+  decision_record: decisions/authoring/course_draft_kernel_v02.yml
+  decided_on: "2026-08-05"
+  scope_retained: >
+    synthetic regression fixtures and the historical record; the grant-bound path is not withdrawn,
+    re-pointed, or weakened, and its existing ledgers and receipts are never edited.
+# ENFORCED, not just recorded: the resolver refuses ordinary selection of this runbook and names the
+# successor; a synthetic-fixture run must declare legacy_runbook_use: synthetic_fixture_or_history
+# explicitly (scripts/polish_resolver.py), and the CLI's `produce` subcommand requires the matching
+# --legacy-synthetic-fixture acknowledgment so the legacy machinery cannot accidentally originate an
+# ordinary course. The record stays active and runnable for exactly that retained scope. HONEST
+# CEILING: the declaration and the flag are explicit OPERATOR ACKNOWLEDGMENTS protecting ordinary
+# routing — they verify nothing about the supplied request, grant, or content bytes, whose own
+# validation stays exactly where it always was (the grant machinery and its checkers).
+selection_scope: synthetic_fixture_only
+run_attributes:
+  purpose: author
+  lane: authoring
+  authorization: draft            # the grant carries `draft` and may never raise it; this run promotes nothing
+  target_surface: public          # every candidate is a public-surface DRAFT, staged below target_root; render/promotion gated
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    AW-2 was decided by Matt Hester in-session on 2026-08-04 (decision_source:
+    explicit_decision_in_session): authorization-bound Course Production is the THIRD bounded production
+    path, after the Instructor Guide PREPARE operation and AW-1's weekly candidate preparation. Like both,
+    it is Prepare-only: the four verbs stop at Prepare, and nothing in this runbook revisits that ceiling.
+summary: >
+  Produce ONE full course draft — the shell plus every granted unit x family — under ONE human-issued,
+  single-use contract:course_production_grant. The grant, not this runbook, supplies the authority: it
+  binds the human-confirmed charter by digest, names the course's artifact families from CLASS STRUCTURE
+  (no default family, by ratified decision), pins one composition selection per family (anatomy profile +
+  control profile + site_layout, exact ids AND versions), enumerates the units, and confines all output
+  to one staging target_root disjoint from every accepted or public tree. Under it the operating
+  assistant IS authorized to draft substantive pedagogical prose, and every produced page's provenance
+  says so honestly (model_drafted_under_grant). Figures are rendered in the authoring session OUTSIDE the
+  harness; the stdlib-only executor VERIFIES and STAGES them and renders nothing. Everything produced is
+  a DRAFT CANDIDATE: no apply, no promotion, no publication, no deployment, no release, no LMS path, and
+  no run report that calls a candidate release-ready.
+entry_conditions:
+  - a valid, unrevoked, UNSPENT contract:course_production_grant exists, names a genuine human authorizer, and its single use is neither exercised nor dangling (reserved_unsettled fails closed)
+  - the grant's charter still matches charter_digest and its confirmation is explicit human_confirmed
+  - every granted family's composition resolves at the EXACT pinned id and version, all three slots
+  - the grant's unit list is non-empty and every unit's families are declared families
+  - the authorized target_root resolves, is lineage-clean, and is disjoint from every accepted or public tree
+required_inputs:
+  - contract:course_production_grant
+  - contract:course_charter
+  - contract:derived_course_model
+  - contract:production_strategy
+  - contract:source_authority_map
+  - source SECTION TITLES only (map, don't mine)
+  - contract:selected_control_set
+required_template_profiles:
+  # The GRANT pins the exact profile ids and versions per family; this runbook binds only the required
+  # artifact-shape slots. Layout and theme are swappable via template profiles, never hardcoded.
+  - template_kind: site_layout
+    surface: public
+  - template_kind: page_anatomy
+    surface: public
+governed_by:
+  - control:course_site_family_profile
+  - control:multiple_representations_visual_reasoning
+  - control:statistics_visual_argument_standard      # advisory density/role standard; activated by explicit selection only, never by course name
+  - control:worked_examples_cognitive_load
+  - control:source_authority_classification
+  - control:boundary_public_private_lms
+  - control:accessibility_rendered_review
+  - control:release_human_authority
+  - policy:narrative_charter_wins
+produces:
+  - contract:course_site_shell
+  - contract:course_navigation
+  - contract:public_syllabus_stub
+  - contract:week_plan
+  - contract:visual_plan
+  - contract:public_course_page
+  - contract:page_instructional_observation
+  - contract:template_profile_application
+  - contract:selected_control_set
+  - contract:run_report
+checks:
+  - check:course_production_grant_structure           # the grant RECORD's structure only; charter digest/content, profile pins, staging boundary, ledger and witness state are runtime world measurements (course_production_grant.runnable_verdict + the executor's locked preflight), not this checker's
+  - check:run_resolution
+  - check:course_shell_structure
+  - check:week_plan_structure
+  - check:visual_plan_structure
+  - check:visual_argument_plan                        # where the pinned composition SELECTED the standard; declaration is mandatory either way
+  - check:week_visual_links
+  - check:public_page_structure
+  - check:template_conformance
+  - check:public_boundary_scan
+  - check:accessibility_static_lint
+  - check:template_profile_application
+  # --- OBSERVED-ARTIFACT evidence (2026-07-30, preserved whole). These two read the STAGED BYTES rather
+  # than the request, so a declaration can no longer be its own proof. They are declared here — not left
+  # optional — because an undeclared check produces no discharge record, and an absent record is
+  # indistinguishable from a passing one. Applicability is DERIVED from the granted family's pinned
+  # control-profile composition; where the composition selects no anatomy profile, each property is
+  # recorded `not_started` WITH its reason rather than dropped.
+  - check:page_observed_anatomy
+  - check:page_observed_visual_evidence
+  - check:run_report_structure
+  - check:visual_decision_summary                     # a course production run IS a full-course build; the summary obligation binds
+unit_iteration: >
+  Steps plan.unit.* through record.unit.* run FOR EACH unit the grant enumerates, and within a unit for
+  each family the unit names — explicit subsets, never "all of them" inherited silently. A unit absent
+  from the grant's list is out of scope however plausible it looks; a family a unit names but the grant
+  does not declare is a refusal. There is no default family, by ratified decision
+  (house_default_for_a_new_weekly_page = option C, 2026-07-30; carried to the family level for AW-2 by
+  Matt Hester in-session 2026-08-04).
+single_use_discipline: >
+  The grant is spent at the write boundary through the AW-1 ledger idiom, carried whole: a hash-chained
+  event ledger, written by atomic whole-file replacement under an exclusive per-grant local lock held
+  across the check/reserve/write/settle lifecycle (contention fails closed and is never auto-released),
+  with a local boundary witness that detects deletion of an individual exercised ledger at <state_root>/_state/authoring_production/grant_exercises/<grant_id>.yml
+  (schema_type course_production_grant_exercise, schema version 0.1.0; each event's chain_sha256 covers
+  every one of its own fields and the previous link; the first link chains from the seed string
+  'course_production_grant_exercise/0.1.0'). The run records `reserved` immediately before its first
+  write below target_root and `write_started` at the boundary; it settles with `exercised_successfully`
+  or `exercised_failed`, or records `released` only when it stopped BEFORE the boundary. `write_started`
+  is the PERMANENT spending boundary — no exception, cleanup, or byte-for-byte rollback returns the
+  grant, and a `released` after `write_started` is rollback laundering, refused. The human's grant record
+  itself is NEVER edited to say it was used: rewriting the record of a decision to carry the consequence
+  of that decision destroys the ability to tell what was AUTHORIZED from what HAPPENED.
+executable_claims_applicability:
+  applicable: false
+  determination: >
+    the executable-claims capture step (contract:executable_claims_evidence / check:executable_claims_evidence)
+    is NOT part of this runbook at 0.1.0, and that is a recorded determination rather than an omission.
+    contract:course_production_grant names no executable-claims mode, and a model-drafted candidate's
+    numeric claims are reviewed by the human the whole advisory picture is reported to. The observed-page
+    claim-integrity side of check:page_observed_visual_evidence still runs over the written page.
+  re_evaluate_if: >
+    contract:course_production_grant ever carries an executable-claims mode, or a produced page begins
+    claiming captured execution evidence.
+steps:
+  - id: preflight.grant.runnable
+    description: >
+      load the grant through scripts/course_production_grant.py (it LOADS, MEASURES, and REFUSES; it
+      exposes no minting path) and evaluate the runnable verdict WITHOUT writing: grant shape and the
+      grants_no_authority block, the human authorizer through the reused single authorizer gate, the
+      charter against charter_digest via the single canonical-digest primitive, family and unit
+      enumeration, the target_root staging boundary, and the exercise ledger's derived state. Resolve
+      every granted family's pinned composition (anatomy_profile + control_profile + site_layout, exact
+      id AND version) through the bounded resolver and record the selection. Runnability is a joint
+      property of the grant and the world: evaluating it performs no write and does not spend the grant.
+    produces: [contract:selected_control_set]
+    output_path: _state/resolution/produce_course_draft/selected_control_set.yml
+    checks: [check:course_production_grant_structure, check:run_resolution]
+    stop_conditions:
+      - a grant refusal — malformed shape, an absent or asserted-true grants_no_authority key, a non-human authorized_by, recorded_by equal to authorized_by, a charter_digest mismatch, a revoked grant, a spent or reserved_unsettled single use
+      - a composition slot that does not resolve at the exact pinned id and version; a family entry missing any of the three slots; an empty artifact_families list; a unit naming an undeclared family
+      - a refused target_root (a traversal segment, a symlink/junction redirection, a real-vs-lexical path mismatch, overlap with an accepted or public tree, an unsafe-target segment)
+      - an unhomed artifact family (the lab/workshop family) — report needs_owner_decision_unhomed_artifact_family, raise lab_workshop_page_family_is_unhomed as the blocking question, and do NOT route to the closest-fit profile
+  - id: produce.course.shell
+    description: >
+      scaffold the public course shell BELOW target_root per the grant's pinned site_layout profile
+      (project type website, navbar, floating sidebar, theme/footer, section dirs for the granted
+      families only, a render allow-list that EXCLUDES every private sibling), plus the public navigation
+      and the public-safe syllabus stub. The first byte written below target_root is the spending
+      boundary: the ledger records `reserved` and then `write_started` BEFORE this step writes, and from
+      that event the grant is permanently spent. A section for a family the grant does not name is not
+      scaffolded.
+    produces: [contract:course_site_shell, contract:course_navigation, contract:public_syllabus_stub]
+    output_path: <target_root>/_quarto.yml
+    checks: [check:course_shell_structure, check:public_boundary_scan, check:accessibility_static_lint]
+    stop_conditions:
+      - any write outside target_root (boundary STOP)
+      - any private sibling on the render allow-list; any private / LMS-only nav target
+      - a section or nav entry for a family the grant does not name
+      - the syllabus stub claiming to be sealed or release-authorized
+  - id: plan.unit.examples_and_visuals
+    description: >
+      FOR EACH granted unit x family — write the unit plan BEFORE drafting prose (examples,
+      misconceptions, source pointers (titles only), low-stakes practice, the compact
+      visual_need_decision tied to >=1 example/misconception); not_needed requires a rationale. A unit
+      the grant does not enumerate is not planned, however plausible it looks.
+    produces: [contract:week_plan]
+    output_path: <target_root>/_authoring/week_plans/<unit-id>.yml
+    checks: [check:week_plan_structure]
+    stop_conditions:
+      - a structural week_plan violation (a missing planning beat, a not_needed without rationale, a required/recommended decision with no visual_plan_ref)
+      - any graded content or mined source prose in the plan
+  - id: plan.unit.visual_detail
+    description: >
+      where a visual is decided, author the detailed visual plan (role, teaching purpose, provenance
+      posture original/synthetic, artifact relationship, accessibility strategy essential-message ->
+      nonvisual equivalent). The record DECLARES `visual_argument_standard_selection` explicitly:
+      `selected` exactly when the granted family's pinned control-profile composition selected
+      control:statistics_visual_argument_standard, `not_selected` otherwise — an ABSENT declaration is an
+      error, and discipline or course NAME may never activate the standard (2026-07-30 rebound,
+      family_binding_by_discipline_name = option B). Where selected, ALSO author the conditional
+      visual_argument_plan block (visual_intensity, page_profile, counted-artifact + per-example targets,
+      required roles, honest per-artifact evidence_category, one worked_examples row per major worked
+      example — visual ids OR a substantive rationale). Density targets are authoring targets; the RECORD
+      is structural.
+    produces: [contract:visual_plan]
+    output_path: <target_root>/_authoring/visual_plans/<unit-id>.yml
+    checks: [check:visual_plan_structure, check:visual_argument_plan, check:week_visual_links]
+    stop_conditions:
+      - a mined third-party figure; no accessibility strategy for a meaning-bearing visual
+      - a required/recommended visual with no linked visual plan
+      - an absent visual_argument_standard_selection declaration; a selection activated or skipped by discipline/course name rather than by the pinned composition
+  - id: stage.unit.visual_assets
+    description: >
+      VERIFY and STAGE the session-rendered figures. Rendering already happened in the authoring session
+      (matplotlib or similar), OUTSIDE the harness — the stdlib-only executor renders nothing and trusts
+      no session claim it cannot measure. For every visual_id the unit's visual plan declares, the
+      executor requires a real asset file, hashes it, stages it below target_root, and records the
+      visual_id -> staged-asset mapping on the consolidated visual plan. An asset is staged because it
+      exists and hashes, not because the session says it was made.
+    produces: [contract:visual_plan]
+    output_path: <target_root>/assets/figures/<unit-id>/
+    checks: [check:course_production_grant_structure, check:week_visual_links]
+    stop_conditions:
+      - a visual_id with no staged asset file under target_root (STRUCTURAL, per contract:course_production_grant)
+      - a staged or claimed asset no visual_id accounts for; an asset whose recorded hash does not match its bytes
+      - any figure rendered BY the executor (the session renders; the harness verifies)
+  - id: author.unit.page
+    description: >
+      draft the public page to the granted family's pinned page anatomy — lead with a worked example,
+      keep math/code live-text, carry per-component provenance, and describe assessment by shape only
+      (LMS authoritative). Under THIS grant the substantive pedagogical prose is MODEL-DRAFTED, and the
+      page's provenance records exactly `model_drafted_under_grant` — honestly, never laundered into
+      human authorship and never omitted. Every staged figure the page uses is referenced with a caption
+      and a `fig-alt` text. Mathematical and statistical correctness, pedagogical adequacy, and
+      accessibility conformance remain human-reserved; the page never claims to be release-ready.
+    produces: [contract:public_course_page]
+    output_path: <target_root>/notes/<unit-id>.qmd
+    checks: [check:public_page_structure, check:template_conformance, check:public_boundary_scan, check:accessibility_static_lint, check:week_visual_links]
+    stop_conditions:
+      - a public/private boundary leak; any graded or private content on the public surface
+      - a provenance label other than model_drafted_under_grant on model-drafted prose (laundered or omitted)
+      - a staged figure referenced without fig-alt; a page reference to an asset that was not staged
+      - a page or record claiming release-readiness or a passed human-reserved gate
+  - id: observe.unit.staged_page
+    description: >
+      observe the STAGED BYTES — the written page and the staged assets under target_root, never the
+      request and never the session's account of itself. The page is WRITTEN first and then OBSERVED:
+      the observed side of every reconciliation here comes from the artifact that was actually produced.
+      Applicability derives from the granted family's pinned composition; where the composition selects
+      no anatomy profile, each property is recorded not_started WITH its reason rather than dropped.
+      Advisory findings (density, instructional extent, visual sufficiency) stay warn-only and NEVER
+      gate; anatomy findings are structural exactly per the ratified, SELECTED profile, and per that
+      profile only. Every advisory shortfall observed here is carried forward to the run report — none
+      silently absorbed.
+    produces: [contract:page_instructional_observation]
+    output_path: _state/authoring/page_observations/produce_course_draft.<unit-id>.yml
+    checks: [check:page_observed_anatomy, check:page_observed_visual_evidence]
+    stop_conditions:
+      - a role the pinned anatomy profile requires absent from the WRITTEN page
+      - a declared visual that no id/anchor, asset-target, or caption signal locates in the written page
+      - a declared visual whose local asset reference resolves to no staged file
+      - treating a shown-but-not-run (eval:false) source chunk as rendered visual evidence
+  - id: record.unit.production
+    description: >
+      close the unit with its private production records: the per-unit template-profile application
+      evidence (which pinned profiles were applied, which fields were consumed, which output paths they
+      shaped) and the per-unit production entry the course report will summarize — families produced,
+      the visual_need_decision and staged-asset status, every advisory shortfall observed, and the unit's
+      unresolved issues. Evidence, not acceptance.
+    produces: [contract:template_profile_application]
+    output_path: _state/authoring/profile_applications/produce_course_draft.<unit-id>.yml
+    checks: [check:template_profile_application]
+    stop_conditions:
+      - a selected profile omitted, or reported applied without named consumed fields and generated output paths
+      - an advisory shortfall observed for the unit but absent from its production record
+  - id: report.course.run
+    description: >
+      write the honest COURSE run report (the six separated sections) with `authoring_run_scope:
+      full_course` (full_course_express for the express batch): controls resolved, checks run (advisory
+      visual/density findings kept advisory), the grant's ledger disposition (exercised_successfully or
+      exercised_failed — recorded in the ledger, never edited onto the grant record), boundary +
+      accessibility status as evidence, and human-reserved decisions prepared-not-finalized. It carries
+      the per-page visual-argument projection where the standard was selected AND the full-course
+      visual_decision_summary — one row per granted unit: decision + rationale + staged-asset status —
+      and it surfaces EVERY advisory shortfall the run observed (density, instructional extent, visual
+      sufficiency), none absorbed by summarization: a draft produced under model-drafted prose authority
+      is reviewed by a human who needs the whole advisory picture, not the part that survived
+      summarization. No candidate is reported release-ready.
+    produces: [contract:run_report]
+    output_path: _state/run_reports/produce_course_draft.md
+    checks: [check:run_report_structure, check:visual_decision_summary]
+    stop_conditions:
+      - a full-course run report missing the visual_decision_summary or omitting a granted unit/decision/rationale
+      - an advisory shortfall observed during the run and absent from the report
+      - any release-ready, promotion-eligible, or apply-eligible claim about a candidate
+stop_conditions:
+  - a grant refusal at any point (malformed shape, a non-human authorizer, a digest mismatch, an unpinned or unresolvable composition, revoked, a spent or reserved_unsettled single use) — a refusal, never a downgrade
+  - any boundary finding — a write outside target_root, a target_root overlapping an accepted or public tree, a public/private boundary leak, a private path on the render allow-list
+  - an unhomed artifact family (the lab/workshop family) — needs_owner_decision_unhomed_artifact_family; stop and raise lab_workshop_page_family_is_unhomed, do not route to the closest fit
+  - a visual_id with no staged asset file, a claimed staged asset no page references, or a figure reference without fig-alt (STRUCTURAL, per contract:course_production_grant)
+  - a `released` ledger event after `write_started` (rollback laundering), or any attempt to treat a spent grant as unused
+  - a full-course run report missing the visual_decision_summary, omitting a granted unit/decision/rationale, or silently absorbing an observed advisory shortfall
+human_reserved:
+  - issuing or revoking the grant; confirming the charter; whether the candidates are any good; mathematical/statistical correctness; pedagogical adequacy; visual sufficiency; rendered accessibility conformance; source license confirmation; whether any candidate is ever applied to a course; public promotion; release
+forbidden_actions:
+  - minting, issuing, forging, upgrading, or self-signing a grant however phrased (scripts/course_production_grant.py LOADS, MEASURES, and REFUSES; scripts/validate_v3_course_production.py discharges the absence of a minting path by source inspection)
+  - applying anything to an accepted course; promotion; publication; deployment; release; any LMS write; any read of private assessment material (the grants_no_authority block, honored rather than restated)
+  - rendering to _site/ as part of this production operation, exporting, deploying, pushing, git-staging, or committing. The separate bounded authoring_cli render command is the only local-render exception: it accepts a generated draft candidate, writes only that candidate's _site/, requires disabled code execution, and never deploys or publishes.
+  - self-escalating the run's authorization; claiming passed_automated for any human-reserved gate; reporting a model-drafted candidate release-ready
+  - fabricating visual evidence — claiming a staged asset that does not exist or does not hash, rendering a figure inside the stdlib-only executor, or counting a code_scaffold / notation_table / decorative_image toward a required visual role
+  - laundering model-drafted prose into human authorship, or omitting the model_drafted_under_grant provenance label
+  - editing the human's grant record to record use; recording `released` after `write_started`
+  - reclassifying an advisory density / extent / visual-sufficiency finding into a gate — and equally, absorbing one out of the run report
+
+effective_charter_binding: >
+  The production request identifies the effective charter by canonical digest (charter_binding:
+  charter_ref + charter_digest) and must match the grant's binding exactly; the staged charter-bearing
+  intake records are equality-validated, governed field by governed field, against the bound effective
+  charter before any write, and the validation is recorded at _state/intake/charter_binding.yml. A
+  charter may evolve only BEFORE grant issuance, through an explicit human-confirmed revision record
+  (contract:course_charter_revision) the grant then names — and only DEMONSTRABLY before: a strictly
+  earlier calendar day proves precedence at any precision, a same-day pair proves it only with full
+  timestamps and the revision strictly earlier, and equal timestamps or same-day date-only values are
+  an unprovable order and refuse. Request fields never override the effective charter, silently or
+  otherwise.
+
+single_use_claim_ceiling: >
+  The ledger, lock, and witness are LOCAL single-operator records: the chain detects edits of a
+  surviving file, the witness detects deletion of an individual ledger, the lock serializes ordinary
+  concurrent local invocations — and none of it survives deletion of all local state or constitutes a
+  cryptographic or tamper-proof claim. Cleanup after a failed staging removes only a course root this
+  invocation itself demonstrably created; a pre-existing or rival tree is never deleted.
+
+labs_chrome_posture: >
+  A pinned site_layout selecting a Labs navigation section, with no lab family granted, stages only the
+  shared runtime's honest non-production Labs stub — no lab production is implied and no family is
+  silently added. A grant naming a lab/workshop family still refuses as unhomed
+  (needs_owner_decision_unhomed_artifact_family; blocking question lab_workshop_page_family_is_unhomed).

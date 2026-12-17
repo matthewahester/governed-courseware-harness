@@ -1,0 +1,55 @@
+# SYNTHETIC course schedule fixture for the FALL-BREAK mapping case (mission
+# CURR-ASSESSMENT-GUIDE-METADATA-V01-001). Wholly invented; dates in 2099 and calendar-valid.
+# The course's TEACHING calendar skips the fall break (2099-09-14 to 2099-09-18) and numbers the
+# week of 2099-09-21 as teaching week 4, while the assessment program's arithmetic calendar
+# counts that same week as calendar week 5. The planning export must carry the teaching week,
+# resolved from the occurrence DATE against this schedule, never the program's own week number.
+schema_type: course_schedule
+course_label: STAT 20100
+term: Fall 2099
+course_version: course-version-2099
+offering: "02"
+weeks:
+  - week: 1
+    start_date: "2099-08-24"
+    end_date: "2099-08-28"
+    meetings:
+      - {label: Monday, weekday: monday, date: "2099-08-24", slot: morning block, time: "9:05-9:55 AM"}
+      - {label: Wednesday, weekday: wednesday, date: "2099-08-26", slot: morning block, time: "9:05-9:55 AM"}
+      - {label: Friday, weekday: friday, date: "2099-08-28", slot: morning block, time: "9:05-9:55 AM"}
+  - week: 2
+    start_date: "2099-08-31"
+    end_date: "2099-09-04"
+    meetings:
+      - {label: Monday, weekday: monday, date: "2099-08-31", slot: morning block, time: "9:05-9:55 AM"}
+      - {label: Wednesday, weekday: wednesday, date: "2099-09-02", slot: morning block, time: "9:05-9:55 AM"}
+      - {label: Friday, weekday: friday, date: "2099-09-04", slot: morning block, time: "9:05-9:55 AM"}
+  - week: 3
+    start_date: "2099-09-07"
+    end_date: "2099-09-11"
+    meetings:
+      - {label: Monday, weekday: monday, date: "2099-09-07", slot: morning block, time: "9:05-9:55 AM"}
+      - {label: Wednesday, weekday: wednesday, date: "2099-09-09", slot: morning block, time: "9:05-9:55 AM"}
+      - {label: Friday, weekday: friday, date: "2099-09-11", slot: morning block, time: "9:05-9:55 AM"}
+  # 2099-09-14 to 2099-09-18 is the fall break: no teaching week is numbered for it.
+  - week: 4
+    start_date: "2099-09-21"
+    end_date: "2099-09-25"
+    meetings:
+      - {label: Monday, weekday: monday, date: "2099-09-21", slot: morning block, time: "9:05-9:55 AM"}
+      - {label: Wednesday, weekday: wednesday, date: "2099-09-23", slot: morning block, time: "9:05-9:55 AM"}
+      - {label: Friday, weekday: friday, date: "2099-09-25", slot: morning block, time: "9:05-9:55 AM"}
+  - week: 5
+    start_date: "2099-09-28"
+    end_date: "2099-10-02"
+    meetings:
+      - {label: Monday, weekday: monday, date: "2099-09-28", slot: morning block, time: "9:05-9:55 AM"}
+      - {label: Wednesday, weekday: wednesday, date: "2099-09-30", slot: morning block, time: "9:05-9:55 AM"}
+      - {label: Friday, weekday: friday, date: "2099-10-02", slot: morning block, time: "9:05-9:55 AM"}
+  - week: 6
+    start_date: "2099-10-05"
+    end_date: "2099-10-09"
+    meetings:
+      - {label: Monday, weekday: monday, date: "2099-10-05", slot: morning block, time: "9:05-9:55 AM"}
+      - {label: Wednesday, weekday: wednesday, date: "2099-10-07", slot: morning block, time: "9:05-9:55 AM"}
+      - {label: Friday, weekday: friday, date: "2099-10-09", slot: morning block, time: "9:05-9:55 AM"}

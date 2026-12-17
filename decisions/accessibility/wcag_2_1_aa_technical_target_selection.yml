@@ -1,0 +1,51 @@
+# curriculum-agent-v3 — recorded human TECHNICAL-TARGET selection (Accessibility Readiness).
+# The activation human-decision record for the FIRST artifact accessibility profile
+# (template_profile:artifact_accessibility_public_markdown_quarto_wcag21aa). It is a HUMAN decision, recorded
+# in the shape of contract:human_decision_trace and bound to the profile id + VERSION per
+# contract:artifact_accessibility_activation_decision. It confers NO write, correctness, accessibility,
+# release, or operating authority, and it decides NO legal / institutional / coverage / conformance question.
+schema_type: artifact_accessibility_activation_decision
+decisions:
+  - decision_id: a11y_target_selection_public_md_quarto_wcag21aa
+    decision_type: accessibility_technical_target_selection
+    decision_maker: Matt Hester
+    decision_source: explicit_decision_file
+    date: "2026-07-24"
+    status: passed_by_human
+    profile_ref: template_profile:artifact_accessibility_public_markdown_quarto_wcag21aa
+    profile_version: "0.1.0"
+    selection:
+      selected: true
+      selected_technical_target: wcag_2_1_AA
+      required_within_profile: true
+      forward_target:
+        target: wcag_2_2_AA
+        posture: advisory
+    scope_statement: >
+      A TECHNICAL-TARGET selection ONLY. It selects WCAG 2.1 Level AA as the required technical inspection
+      target for this v3 profile, and names WCAG 2.2 Level AA as a separate ADVISORY forward target. It does
+      NOT decide institutional policy, the required-vs-advisory posture grounding of any check, legal
+      applicability, coverage, a population tier, a compliance date, an exception, or accessibility
+      conformance — those remain human/legal decisions recorded elsewhere
+      (control:accessibility_rendered_review; docs/accessibility-readiness-model.md §12).
+    prepared_evidence: >
+      docs/accessibility-readiness-model.md §§3-4 (proposed first-profile target vs confirmed selection) and
+      §12 (required-before-build vs human-reserved decisions); the committed profile's lifecycle_note and
+      selection_evidence; and the OFFLINE accessibility source register
+      (registries/accessibility_source_register.v3.yml), which carries WCAG 2.1 / 2.2 and the DOJ ADA Title II
+      web-rule sources as EVIDENCE, not authority.
+    rationale: >
+      WCAG 2.1 Level AA is the standard the U.S. DOJ ADA Title II web/mobile rule incorporates by reference,
+      so it is selected as the required technical inspection target for this profile. WCAG 2.2 Level AA is a
+      newer W3C Recommendation and not yet the operative legal standard, so it is adopted only as an advisory
+      forward target and is never silently substituted for 2.1 AA.
+    grants_no_authority:
+      write_authorization: false
+      correctness_certification: false
+      accessibility_certification: false
+      release_authority: false
+      operating_authorization: false
+    limitations: >
+      Evidence for REVIEW SHAPE — which technical target this profile is inspected against. It certifies no
+      accessibility conformance, grounds no check as institutionally binding, and grants no operating or
+      write authority.

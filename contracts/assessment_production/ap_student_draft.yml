@@ -1,0 +1,48 @@
+# v3 record — Assessment Production artifact contract. NON-EXECUTABLE (the KEY-FREE student draft assignment).
+id: contract:ap_student_draft
+kind: artifact_contract
+version: 0.1.0
+title: AP Student Draft (key-free)
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/runbooks/assessment/assessment_production_private.yml (ap.generate_draft; student_draft_assignment; key-free)
+  disposition: port_with_rewrite
+summary: >
+  The PRIVATE student-facing DRAFT assignment: real numbered prompts/questions (+ optional copy-paste-safe
+  starter code) — a clean handout an instructor could give to students, NOT a shape-only skeleton. It is
+  KEY-FREE by construction: no answer key, correct answer, worked solution, scored rubric, point value, due
+  date, secure variant, or LMS mechanic appears in a student draft. Every unverified numeric/model answer is
+  HELD with a reason (accounting), never emitted into the draft and never silently omitted.
+required_fields:
+  - draft_id                               # deterministic draft:<opaque-card-id>
+  - card_ref                               # opaque card-<digits> id; never a semantic/answer-bearing label
+  - prompts                                # the real numbered student prompts (no answers)
+  - held_answers                           # [{ref, reason}] — every unverified numeric/model answer, HELD with a reason (not emitted)
+  - boundary_statement                     # private; key-free; off the render allow-list
+key_free_rule: >
+  A student draft carries NO answer key, correct answer, worked solution, rubric detail, point value, due date,
+  secure variant, or LMS mechanic (enforced by check:ap_private_boundary over the shared boundary lexicon). An
+  unverified answer EMITTED into the draft (rather than held with a reason) is a failure; a starter-code block
+  must be copy-paste safe.
+identifier_rule: >
+  Because draft_id/card_ref and held references are student-visible metadata in this bounded core, card ids use
+  card-<digits> and prompt ids use prompt-<digits>. Semantic identifiers are refused so they cannot become a
+  key/solution side channel. A later vertical needs a separately reviewed mapping to introduce meaningful labels.
+checked_by: check:ap_private_boundary
+also_checked_by:
+  - check:ap_package_structure
+  - check:public_boundary_scan
+control_traces:
+  - control:boundary_public_private_lms
+  - control:accessibility_rendered_review
+private_public_boundary: >
+  PRIVATE draft — off every public render/export surface, never under _site/. Key-free by construction; a
+  produced key/solution/rubric belongs to a SEPARATELY authorized module (Tranche 5C), never a student draft.
+gate_effect: >
+  A key/answer/rubric/point/date/secure/LMS leak in a student draft, or an unverified answer emitted rather
+  than held, gates the artifact. It certifies no correctness, difficulty, or accessibility conformance.
+human_reserved: pedagogy/difficulty/quality; rendered accessibility conformance; the AP-private authorization.
+limitations: >
+  EVIDENCE + a key-free draft, not authority. Whether the questions are pedagogically apt or the answers
+  (held, elsewhere) are correct is human-reserved. Verification/keying is Tranche 5C.

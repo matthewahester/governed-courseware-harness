@@ -1,0 +1,47 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (plan-before-draft week planning).
+id: contract:week_plan
+kind: artifact_contract
+version: 0.1.0
+title: Week Plan
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/contracts/authoring/week_plan.yml
+  disposition: port_with_rewrite
+summary: >
+  The compact, PLAN-BEFORE-DRAFT week-planning artifact — examples, misconceptions, source pointers (section
+  titles only; map, don't mine), low-stakes practice, and the compact visual-reasoning plan (a reasoned
+  visual_need_decision tied to >=1 example/misconception). It is authored BEFORE the public page. A private
+  planning artifact carrying no graded content.
+required_fields:
+  - examples_or_cases_to_use
+  - common_misconceptions_or_failure_modes
+  - source_pointers                        # section titles/numbers only (map, don't mine); no copied prose
+  - low_stakes_practice
+  - visual_reasoning_plan                  # {visual_need_decision, rationale, visual_plan_ref}
+  - assessment_outline_target              # seed for contract:assessment_plan_public_outline (shape only)
+  - public_private_boundary_note
+  - known_limitations
+visual_decision_rule: >
+  visual_need_decision is one of required | recommended | optional | not_needed. required/recommended/optional
+  MUST carry a visual_plan_ref to a detailed contract:visual_plan; not_needed is a first-class answer but
+  REQUIRES a recorded rationale.
+checked_by: check:week_plan_structure
+also_checked_by:
+  - check:week_visual_links
+control_traces:
+  - control:multiple_representations_visual_reasoning
+  - control:worked_examples_cognitive_load
+  - control:source_authority_classification
+  - control:course_site_family_profile
+private_public_boundary: >
+  PRIVATE planning artifact — off the render allow-list, never under _site/. No item text/keys/rubrics/
+  points/dates. Source binding is section-titles-only.
+gate_effect: >
+  Structural completeness gates the ARTIFACT (a missing planning beat, a not_needed without rationale, or a
+  required/recommended decision without a visual_plan_ref). Pedagogical depth (which examples/visuals) is a
+  reviewer judgment, never a release gate.
+human_reserved: the pedagogical depth decisions (which examples / visuals / misconceptions) — reviewer-judged.
+limitations: >
+  Structural completeness only — it confirms the planning beats were filled; it certifies no pedagogy,
+  correctness, source legality, or quality, and is never a release gate.

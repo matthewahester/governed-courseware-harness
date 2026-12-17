@@ -1,0 +1,33 @@
+id: check:control_model
+kind: check
+version: 0.1.0
+title: Control-model conformance (types, levels, authority, lifecycle, no automated finalization)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/shared/control_model.yml
+executable: scripts/check_control_model.py
+provenance:
+  v2_source: curriculum-agent-v2/docs/controls.md (typed control model — types, levels, decision authority, trace) + validate_v2_integrity control checks
+  disposition: port_with_rewrite
+reads_model_from: scripts/_control_model.py   # the single canonical source of types/levels/authority (docs/control-model.md)
+summary: >
+  Read-only structural conformance of EVERY canonical control record to the shared v3 control model
+  (scripts/_control_model.py + docs/control-model.md). It runs over the real controls/ tree AND the synthetic
+  examples/control_model_fixtures/ corpus. It introduces no new authority and no new status ladder; it
+  certifies no correctness, quality, or release.
+severity_model:
+  block:                                # ERROR — gates the control record
+    - an unknown control TYPE (kind not among the retained types)
+    - an invalid control LEVEL or a missing/invalid decision AUTHORITY (off the ladder)
+    - an invalid lifecycle; a missing version; missing provenance
+    - a control asserting automated finalization/certification of a human-reserved decision
+    - a human-reserved-by-nature control (release/accessibility) declaring decision_authority: automated
+  never_automated:
+    - correctness, pedagogy, quality, accessibility conformance, release
+limitations: >
+  Structural conformance only — it confirms a control is a well-typed, level/authority-valid, provenanced
+  record that never claims to finalize a human-reserved decision; it judges no control's pedagogy, correctness,
+  or fitness. The RUNTIME fail-closed enforcement (unknown type / invalid level or authority at resolution) is
+  the bounded resolver's job (check:run_resolution), reading the same _control_model.py.

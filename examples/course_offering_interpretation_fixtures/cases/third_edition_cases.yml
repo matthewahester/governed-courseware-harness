@@ -1,0 +1,262 @@
+# Committed cases of grammar 0.3.0 (mission CURR-STUDIO-SYLLABUS-START-V01-001): the converted text as the evidence text
+# (CF5), the reading's proposals and their dispositions (CF3), and the reading's provenance. Each case is an in-memory
+# mutation (and, for OT09, an in-memory source patch) of a committed THIRD-EDITION record under third_edition/records/;
+# nothing is written. Case ids use the prefix OT so the earlier proofs' positive-variant counts are unchanged.
+- schema_type: course_offering_interpretation_case
+  case_id: OT01
+  title: a conversion block names its original's format from the closed vocabulary
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - {op: set, target: record, key: sources.syllabus.conversion.original.format, value: rtf}
+  expect_codes: [CONVERSION_FORM]
+- schema_type: course_offering_interpretation_case
+  case_id: OT02
+  title: a conversion block is closed at every level
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - {op: set, target: record, key: sources.syllabus.conversion.extra, value: "not admitted"}
+  expect_codes: [CONVERSION_FORM]
+- schema_type: course_offering_interpretation_case
+  case_id: OT03
+  title: the original's byte copy must be present under the input root
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - {op: set, target: record, key: sources.syllabus.conversion.original.path, value: examples/course_offering_interpretation_fixtures/third_edition/inputs/absent.docx}
+  expect_codes: [CONVERSION_ORIGINAL_MISSING]
+- schema_type: course_offering_interpretation_case
+  case_id: OT04
+  title: the original's byte copy must hash to the digest the conversion records
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - {op: set, target: record, key: sources.syllabus.conversion.original.sha256, value: "0000000000000000000000000000000000000000000000000000000000000000"}
+  expect_codes: [CONVERSION_ORIGINAL_DIGEST]
+- schema_type: course_offering_interpretation_case
+  case_id: OT05
+  title: the original's byte copy must have the size the conversion records
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - {op: set, target: record, key: sources.syllabus.conversion.original.size, value: 1}
+  expect_codes: [CONVERSION_ORIGINAL_DIGEST]
+- schema_type: course_offering_interpretation_case
+  case_id: OT06
+  title: the conversion's output is the bound text itself, by digest and size
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - {op: set, target: record, key: sources.syllabus.conversion.output.sha256, value: "0000000000000000000000000000000000000000000000000000000000000000"}
+  expect_codes: [CONVERSION_OUTPUT_DIGEST]
+- schema_type: course_offering_interpretation_case
+  case_id: OT07
+  title: a Word file bound directly is never the evidence text; it enters only through its conversion
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - {op: set, target: record, key: sources.syllabus.path, value: examples/course_offering_interpretation_fixtures/third_edition/inputs/syllabus.syn-4301.docx}
+    - {op: set, target: record, key: sources.syllabus.sha256, value: f734d0aac5f24c4859de36a14e099bc887b0b509efa7448e83a3fc8093c80ad2}
+  expect_codes: [SOURCE_NOT_TEXT, CONVERSION_OUTPUT_DIGEST]
+- schema_type: course_offering_interpretation_case
+  case_id: OT08
+  title: a PDF bound directly is still refused in the third edition, conversion or not
+  base: third_edition/records/syn-4302.r1.yml
+  mutations:
+    - {op: set, target: record, key: sources.syllabus.path, value: examples/course_offering_interpretation_fixtures/third_edition/inputs/syllabus.syn-4302.pdf}
+    - {op: set, target: record, key: sources.syllabus.sha256, value: c01acb466e1b47d9b369ef84f3e91b5ba20abeecc10d42ef53d3258505387bd8}
+  expect_codes: [SOURCE_NOT_TEXT, CONVERSION_OUTPUT_DIGEST]
+- schema_type: course_offering_interpretation_case
+  case_id: OT09
+  title: in the third edition the bound text carries no U+FFFD, the mark of a byte its conversion could not read
+  base: third_edition/records/syn-4301.r1.yml
+  source_patches:
+    syllabus:
+      - {find: "Section: 01", replace: "Section: 0�1"}
+  mutations:
+    - {op: delete, target: record, key: sources.syllabus.conversion}
+  expect_codes: [SOURCE_REPLACEMENT_CHARACTER]
+- schema_type: course_offering_interpretation_case
+  case_id: OT10
+  title: a proposal's basis is quotes or the syllabus's silence, stated as absent true
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - {op: set, target: P-001, key: basis, value: {absent: false}}
+  expect_codes: [PROPOSAL_BASIS]
+- schema_type: course_offering_interpretation_case
+  case_id: OT11
+  title: a proposal's basis is exactly one of the two forms
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - {op: set, target: P-002, key: basis, value: {quotes: ["Delivery: in person; three lectures a week with short written work in class"], absent: true}}
+  expect_codes: [PROPOSAL_BASIS]
+- schema_type: course_offering_interpretation_case
+  case_id: OT12
+  title: a proposal's quotes must occur in the converted text, so the card's "from the syllabus" is true
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - {op: set, target: P-002, key: basis, value: {quotes: ["Delivery: online only, with no lectures"]}}
+  expect_codes: [QUOTE_NOT_FOUND]
+- schema_type: course_offering_interpretation_case
+  case_id: OT13
+  title: a typed proposal's words must state its value, so that kept it is valid decision words
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - {op: set, target: P-001, key: words, value: "the usual load for a lecture course"}
+  expect_codes: [PROPOSAL_WORDS_DO_NOT_STATE_VALUE]
+- schema_type: course_offering_interpretation_case
+  case_id: OT14
+  title: a proposal names only a field a decision may set
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - op: append
+      section: proposals
+      entry: {proposal_id: P-009, field: syllabus.topic, value: "Unit 3", words: "Unit 3", basis: {absent: true}, classification: public_eligible}
+  expect_codes: [CLASS_NOT_ADMITTED_FOR_FIELD]
+- schema_type: course_offering_interpretation_case
+  case_id: OT15
+  title: a proposal names a field of the closed vocabulary
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - op: append
+      section: proposals
+      entry: {proposal_id: P-009, field: course.colour, value: "blue", words: "blue", basis: {absent: true}, classification: public_eligible}
+  expect_codes: [UNKNOWN_FIELD]
+- schema_type: course_offering_interpretation_case
+  case_id: OT16
+  title: a typed date proposal whose words state the date in its own role (a positive variant)
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - op: append
+      section: proposals
+      entry: {proposal_id: P-009, field: assessment_program.calendar_end, value: "2098-12-12", words: "through December 12, 2098", basis: {quotes: ["Classes begin August 25, 2098, and the term runs through December 12, 2098."]}, classification: public_eligible}
+  expect_codes: []
+- schema_type: course_offering_interpretation_case
+  case_id: OT17
+  title: a typed date proposal whose words name the date with no role cue states no end
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - op: append
+      section: proposals
+      entry: {proposal_id: P-009, field: assessment_program.calendar_end, value: "2098-12-12", words: "December 12, 2098", basis: {absent: true}, classification: public_eligible}
+  expect_codes: [PROPOSAL_WORDS_DO_NOT_STATE_VALUE]
+- schema_type: course_offering_interpretation_case
+  case_id: OT18
+  title: a decision that disposes of a proposal names one of the record's proposals
+  base: third_edition/records/syn-4301.r2.yml
+  mutations:
+    - {op: set, target: D-001, key: from_proposal, value: P-099}
+  expect_codes: [PROPOSAL_UNKNOWN]
+- schema_type: course_offering_interpretation_case
+  case_id: OT19
+  title: kept as proposed means the proposal's value and words, unchanged
+  base: third_edition/records/syn-4301.r2.yml
+  mutations:
+    - {op: set, target: D-002, key: words, value: "P1, please"}
+  expect_codes: [PROPOSAL_DISPOSITION]
+- schema_type: course_offering_interpretation_case
+  case_id: OT20
+  title: changed by the decider means the value or the words differ from the proposal's
+  base: third_edition/records/syn-4301.r2.yml
+  mutations:
+    - {op: set, target: D-001, key: words, value: "3 credit hours"}
+    - {op: set, target: D-001, key: statement, value: "3 credit hours"}
+  expect_codes: [PROPOSAL_DISPOSITION]
+- schema_type: course_offering_interpretation_case
+  case_id: OT21
+  title: a decision names its proposal together with its disposition
+  base: third_edition/records/syn-4301.r2.yml
+  mutations:
+    - {op: delete, target: D-001, key: proposal_disposition}
+  expect_codes: [PROPOSAL_DISPOSITION]
+- schema_type: course_offering_interpretation_case
+  case_id: OT22
+  title: a disposition is kept_as_proposed or changed_by_decider
+  base: third_edition/records/syn-4301.r2.yml
+  mutations:
+    - {op: set, target: D-002, key: proposal_disposition, value: accepted}
+  expect_codes: [PROPOSAL_DISPOSITION]
+- schema_type: course_offering_interpretation_case
+  case_id: OT23
+  title: a decision that disposes of a proposal sets the proposal's own field
+  base: third_edition/records/syn-4301.r2.yml
+  mutations:
+    - {op: set, target: D-001, key: from_proposal, value: P-002}
+  expect_codes: [PROPOSAL_DISPOSITION, PROPOSAL_DISPOSED_TWICE]
+- schema_type: course_offering_interpretation_case
+  case_id: OT24
+  title: one decision disposes of one proposal
+  base: third_edition/records/syn-4301.r2.yml
+  mutations:
+    - op: append
+      section: decisions
+      entry: {decision_id: D-003, field: offering.credit_hours, value: 3, statement: "3 credit hours", words: "3 credit hours", decided_by: Casey Human Owner, decided_on: "2098-08-03", status: passed_by_human, classification: public_eligible, from_proposal: P-001, proposal_disposition: kept_as_proposed}
+  expect_codes: [PROPOSAL_DISPOSED_TWICE]
+- schema_type: course_offering_interpretation_case
+  case_id: OT25
+  title: a changed answer that still states its own value is recorded (a positive variant)
+  base: third_edition/records/syn-4301.r2.yml
+  mutations:
+    - {op: set, target: D-001, key: value, value: 4}
+    - {op: set, target: D-001, key: words, value: "4 credit hours"}
+    - {op: set, target: D-001, key: statement, value: "4 credit hours"}
+  expect_codes: []
+- schema_type: course_offering_interpretation_case
+  case_id: OT26
+  title: the reading block's attempt is one of the reading's two
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - {op: set, target: record, key: reading.attempt, value: 3}
+  expect_codes: [READING_PROVENANCE]
+- schema_type: course_offering_interpretation_case
+  case_id: OT27
+  title: the reading block is closed
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - {op: set, target: record, key: reading.model, value: "not admitted"}
+  expect_codes: [READING_PROVENANCE]
+- schema_type: course_offering_interpretation_case
+  case_id: OT28
+  title: the reading's consent record must be present under the input root
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - {op: set, target: record, key: reading.consent.path, value: examples/course_offering_interpretation_fixtures/third_edition/inputs/absent-consent.yml}
+  expect_codes: [READING_CONSENT_MISSING]
+- schema_type: course_offering_interpretation_case
+  case_id: OT29
+  title: the reading's consent record must hash to the digest the record binds
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - {op: set, target: record, key: reading.consent.sha256, value: "0000000000000000000000000000000000000000000000000000000000000000"}
+  expect_codes: [READING_CONSENT_DIGEST]
+- schema_type: course_offering_interpretation_case
+  case_id: OT30
+  title: a record declaring the third edition uses something it introduced
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - {op: delete, target: record, key: sources.syllabus.conversion}
+    - {op: delete, target: record, key: reading}
+    - {op: set, target: record, key: proposals, value: []}
+  expect_codes: [GRAMMAR_VERSION]
+- schema_type: course_offering_interpretation_case
+  case_id: OT31
+  title: a record declaring the second edition keeps the second edition's closed keys (no conversion, proposals or reading)
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - {op: set, target: record, key: grammar_version, value: "0.2.0"}
+  expect_codes: [UNKNOWN_KEY]
+- schema_type: course_offering_interpretation_case
+  case_id: OT32
+  title: a proposed starting configuration completes its modifier's reason template, as a chosen one must
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - {op: set, target: P-002, key: value.modifier_reasons.stats_visual_intensive, value: "Graphs matter a great deal in this course, every single week"}
+  expect_codes: [CONFIGURATION_CHOICE]
+- schema_type: course_offering_interpretation_case
+  case_id: OT33
+  title: a proposal that answers a question names one of the record's questions
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - {op: set, target: P-001, key: answers, value: Q-099}
+  expect_codes: [DANGLING_REFERENCE]
+- schema_type: course_offering_interpretation_case
+  case_id: OT34
+  title: a proposal's value has its field's shape
+  base: third_edition/records/syn-4301.r1.yml
+  mutations:
+    - {op: set, target: P-001, key: value, value: "three"}
+  expect_codes: [VALUE_TYPE]

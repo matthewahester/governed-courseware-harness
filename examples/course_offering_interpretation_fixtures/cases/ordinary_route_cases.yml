@@ -1,0 +1,135 @@
+# Committed cases of grammar 0.2.0 (mission CURR-SYLLABUS-TO-PLAN-V01-001): the ordinary scope, the Course Draft plan
+# fields, the explicit PDF refusal, the chosen starting configuration and its adjustments, and the grammar edition
+# rule. Each case is an in-memory mutation (and, for OR01, an in-memory source patch) of a committed ROUTE record;
+# nothing is written. Case ids use the prefix OR so the earlier proofs' positive-variant counts are unchanged.
+- schema_type: course_offering_interpretation_case
+  case_id: OR01
+  title: a bound syllabus whose bytes are a PDF is never the evidence text (default b)
+  base: route/records/syn-4101.r1.yml
+  source_patches:
+    syllabus:
+      - {find: "# SYNTHETIC SYLLABUS", replace: "%PDF-1.7 # SYNTHETIC SYLLABUS"}
+  expect_codes: [SOURCE_NOT_TEXT]
+- schema_type: course_offering_interpretation_case
+  case_id: OR02
+  title: a configuration choice whose digest does not match the configuration file refuses
+  base: route/records/syn-4101.r1.yml
+  mutations:
+    - {op: set, target: D-config, key: value.sha256, value: "0000000000000000000000000000000000000000000000000000000000000000"}
+  expect_codes: [CONFIGURATION_CHOICE]
+- schema_type: course_offering_interpretation_case
+  case_id: OR03
+  title: a configuration choice must complete a reason for every modifier the configuration sets
+  base: route/records/syn-4101.r1.yml
+  mutations:
+    - {op: set, target: D-config, key: value.modifier_reasons, value: {}}
+  expect_codes: [CONFIGURATION_CHOICE]
+- schema_type: course_offering_interpretation_case
+  case_id: OR04
+  title: a completed reason must keep the configuration's reason template and fill only its one slot
+  base: route/records/syn-4101.r1.yml
+  mutations:
+    - {op: set, target: D-config, key: value.modifier_reasons.stats_visual_intensive, value: "Graphs matter a great deal in this course, every single week"}
+  expect_codes: [CONFIGURATION_CHOICE]
+- schema_type: course_offering_interpretation_case
+  case_id: OR05
+  title: an adjustment may not add a modifier the chosen configuration already sets
+  base: route/records/syn-4101.r1.yml
+  mutations:
+    - op: append
+      section: decisions
+      entry: {decision_id: D-add-stats, field: course_draft.configuration_adjustment, value: "add_modifier:stats_visual_intensive", statement: "Add the statistics adjustment for this course.", words: "Add the statistics one.", decided_by: Casey Human Owner, decided_on: "2099-08-02", status: passed_by_human, classification: public_eligible}
+  expect_codes: [CONFIGURATION_ADJUSTMENT]
+- schema_type: course_offering_interpretation_case
+  case_id: OR06
+  title: an adjustment may not remove a modifier the chosen configuration does not set
+  base: route/records/syn-4101.r1.yml
+  mutations:
+    - op: append
+      section: decisions
+      entry: {decision_id: D-remove-hybrid, field: course_draft.configuration_adjustment, value: "remove_modifier:hybrid_studio_supported", statement: "Drop the hybrid adjustment for this course.", words: "Drop the hybrid one.", decided_by: Casey Human Owner, decided_on: "2099-08-02", status: passed_by_human, classification: public_eligible}
+  expect_codes: [CONFIGURATION_ADJUSTMENT]
+- schema_type: course_offering_interpretation_case
+  case_id: OR07
+  title: an adjustment may add only a modifier the configuration's baseline records
+  base: route/records/syn-4101.r1.yml
+  mutations:
+    - op: append
+      section: decisions
+      entry: {decision_id: D-add-unknown, field: course_draft.configuration_adjustment, value: "add_modifier:writing_intensive", statement: "Add a writing-intensive adjustment for this course.", words: "Make it writing intensive.", decided_by: Casey Human Owner, decided_on: "2099-08-02", status: passed_by_human, classification: public_eligible}
+  expect_codes: [CONFIGURATION_ADJUSTMENT]
+- schema_type: course_offering_interpretation_case
+  case_id: OR08
+  title: a record that uses the ordinary scope and second-edition fields cannot declare the first edition
+  base: route/records/syn-4101.r1.yml
+  mutations:
+    - {op: set, target: record, key: grammar_version, value: "0.1.0"}
+  expect_codes: [GRAMMAR_VERSION]
+- schema_type: course_offering_interpretation_case
+  case_id: OR09
+  title: a unit plan is a reading or a decision, never a fact
+  base: route/records/syn-4101.r1.yml
+  mutations:
+    - op: append
+      section: facts
+      entry: {fact_id: F-unit-plan, field: course_draft.unit_plan, value: [{unit_id: unit-01, title: Describing data, topics: [distributions]}], evidence: ["Unit 1 (weeks 1-7): Describing and sampling data - distributions, center, spread, sampling variation."], classification: public_eligible}
+  expect_codes: [FACT_NOT_ADMITTED_FOR_FIELD]
+- schema_type: course_offering_interpretation_case
+  case_id: OR10
+  title: a unit plan interpretation is a proposal, not a reading
+  base: route/records/syn-4101.r1.yml
+  mutations:
+    - {op: set, target: I-units, key: mode, value: reading}
+  expect_codes: [MODE]
+- schema_type: course_offering_interpretation_case
+  case_id: OR11
+  title: a unit plan with a repeated unit id refuses by shape
+  base: route/records/syn-4101.r1.yml
+  mutations:
+    - {op: set, target: I-units, key: value, value: [{unit_id: unit-01, title: Describing data, topics: [distributions]}, {unit_id: unit-01, title: Interval estimates, topics: [confidence intervals]}]}
+  expect_codes: [VALUE_TYPE]
+- schema_type: course_offering_interpretation_case
+  case_id: OR12
+  title: an open source that claims open access must state where it is open
+  base: route/records/syn-4101.r1.yml
+  mutations:
+    - {op: set, target: I-sources, key: value, value: {open_sources: [{source_id: open-text, title: An open text, author_or_org: A collective, role: supplemental_reading, access_status: open_unverified, license: {label: CC BY 4.0, status: unverified}}]}}
+  note: the refused posture leaves course_draft.source_posture unresolved, so the record's non-blocking question about it is understated
+  expect_codes: [VALUE_TYPE, QUESTION_TRIAGE_UNDERSTATED]
+- schema_type: course_offering_interpretation_case
+  case_id: OR13
+  title: two configuration choices with different values conflict
+  base: route/records/syn-4101.r1.yml
+  mutations:
+    - op: append
+      section: decisions
+      entry: {decision_id: D-config-2, field: course_draft.starting_configuration, value: {configuration: starting_configurations/course_draft_p3_two_credit_hybrid_studio.0.1.0.yml, sha256: fad14c45b7d14132c70e84ae74593b8392a46e13e861ecd0420c473bcd5b9e9c, modifier_reasons: {}}, statement: "Use the two-credit studio configuration instead.", words: "Actually P3.", decided_by: Casey Human Owner, decided_on: "2099-08-02", status: passed_by_human, classification: public_eligible}
+  expect_codes: [DECISION_CONFLICT]
+- schema_type: course_offering_interpretation_case
+  case_id: OR14
+  title: a blocker question about the unit plan blocks the Course Draft workflow, and only that one (positive)
+  base: route/records/syn-4101.r1.yml
+  mutations:
+    - op: append
+      section: questions
+      entry: {question_id: Q-units, question: "Should the midterm review be its own unit, or fold into unit 1?", triage: blocker, status: ready_for_human_review, concerns: {fields: [course_draft.unit_plan]}, blocks: [course_draft]}
+  expect_codes: []
+- schema_type: course_offering_interpretation_case
+  case_id: OR15
+  title: a blocker question about the unit plan does not block the Assessment Program
+  base: route/records/syn-4101.r1.yml
+  mutations:
+    - op: append
+      section: questions
+      entry: {question_id: Q-units, question: "Should the midterm review be its own unit, or fold into unit 1?", triage: blocker, status: ready_for_human_review, concerns: {fields: [course_draft.unit_plan]}, blocks: [assessment_program]}
+  expect_codes: [QUESTION_SCOPE_MISMATCH]
+- schema_type: course_offering_interpretation_case
+  case_id: OR16
+  title: a starting configuration is chosen by the owner's decision, never by a default
+  base: route/records/syn-4101.r1.yml
+  mutations:
+    - op: append
+      section: defaults
+      entry: {default_id: DF-config, field: course_draft.starting_configuration, value: {configuration: starting_configurations/course_draft_p1_lecture_without_labs.0.1.0.yml, sha256: 58b33d884bbbc0601734f8266d2a4f5fbe3fc96f5bcac4c67667a5e18dd88e6b, modifier_reasons: {}}, source: {path: starting_configurations/course_draft_p1_lecture_without_labs.0.1.0.yml, sha256: 58b33d884bbbc0601734f8266d2a4f5fbe3fc96f5bcac4c67667a5e18dd88e6b, key: settings}, classification: public_eligible}
+  note: the refused default is not re-measured against its source, so FIELD_NEVER_DEFAULTED is the one finding
+  expect_codes: [FIELD_NEVER_DEFAULTED]

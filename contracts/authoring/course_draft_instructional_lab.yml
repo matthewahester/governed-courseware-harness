@@ -1,0 +1,166 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (the public instructional-lab family for
+# Course Draft: proposed 2026-09-25; ACTIVATED 2026-09-26 for ordinary Course Draft plans by Matt Hester's owner
+# record decisions/authoring/course_draft_instructional_lab_activation.yml; 0.1.0 -> 0.2.0 at activation).
+id: contract:course_draft_instructional_lab
+kind: artifact_contract
+version: 0.2.0
+title: Course Draft instructional labs — plan block, lab pages, student downloads, authority gate
+owner: authoring
+target_surface: private
+status: active
+proposal_ref: decisions/authoring/course_draft_instructional_lab_v01_proposal.yml
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-COURSE-DRAFT-LAB-PRODUCTION-V01-001 (2026-09-25; Matt Hester's instruction recorded verbatim in
+    its DISPOSITION.md) authorized a bounded candidate for public, ungraded instructional labs inside the Course
+    Draft kernel, with synthetic evidence, preserving the lesson-first, model-authored production method and
+    historical notes-only behaviour. Matt Hester accepted the reviewed design on 2026-09-26
+    (curr-course-draft-lab-production-v01-002-disposition) and activated the family the same day by his owner
+    record decisions/authoring/course_draft_instructional_lab_activation.yml, written under mission
+    CURR-OFFERING-LAB-INTEGRATION-ACTIVATION-V01-001. The proposal record itself stays `status: proposed`:
+    ratification is recorded by the separate activation record, never by editing the proposal.
+summary: >
+  The governed shape of the family `instructional_labs`: public, ungraded learning activities,
+  demonstrations, practice and reproducible student work, owned by Authoring. It extends
+  contract:course_draft_plan with an optional `instructional_labs` block and contract:course_draft_bundle with
+  optional `labs` and `downloads` lists, and states the gate that admits the family, the lab obligations, the
+  download allowlist, the routes, and the render boundary. A plan that declares no lab family carries none of
+  this and is resolved, approved, staged, recognized, revised, recovered and rerendered exactly as before.
+what_it_does_not_do: >
+  It admits no graded material (prompts, rubrics, points, deadlines, submission contracts, keys, solutions,
+  secure items — Assessment Production keeps them), homes no other lab/workshop family, executes no student
+  code, renders no download, and grants nothing beyond admission to plan resolution: the owner activation
+  (decisions/authoring/course_draft_instructional_lab_activation.yml, 2026-09-26) admits the family for ordinary
+  Course Draft plans, and each real course that declares labs still takes its own plan and its own one approval.
+
+# --- the gate ----------------------------------------------------------------------------------------------
+authority_gate: >
+  A plan declaring `instructional_labs` resolves only under an ADMITTING AUTHORITY read from one of two FIXED
+  governed paths, one closed schema (course_draft_instructional_lab_authority): the owner's
+  decisions/authoring/course_draft_instructional_lab_activation.yml (authority_kind ordinary_activation; a
+  named human, an explicit in-session decision, status ratified — instantiated on 2026-09-26 as Matt Hester's
+  owner activation, and read first), or decisions/authoring/course_draft_instructional_lab_synthetic_evaluation.yml
+  (authority_kind synthetic_evaluation; claims no human decision and admits only exact committed synthetic
+  syllabus-digest and SYN course-id pairs — present only in disposable validation worlds). Both bind the
+  proposal record by path and SHA-256. The resolved plan binds the admitting record, the proposal, the lab
+  baseline and the site presentation by path and digest, so a changed, withdrawn or swapped one is drift at
+  production, revision and rerender: production and revision re-resolve the plan; a rerender re-reads the
+  authority and proposal and re-resolves the receipt's lab baseline and site presentation pins with the kernel's
+  typed resolution, comparing digest (receipt) and record path (approved plan), and refuses before its attempt
+  begins. There is no CLI flag, parameter, or environment switch that relabels work as synthetic, and no
+  lab/workshop-shaped family id other than the exact `instructional_labs` reaches this gate.
+
+# --- the plan block ----------------------------------------------------------------------------------------
+plan_block:
+  key: instructional_labs
+  present_iff: the plan's artifact_families declare instructional_labs
+  request_fields:
+    - labs                           # [{unit_id, role, title, purpose, basis, basis_note, workload, setup,
+                                     #   demonstration, downloads, demonstration_reason?, adjusted?,
+                                     #   adjustment_reason?}] — CLOSED; one lab per lab-bearing unit
+    - baseline                       # {profile, version} — the lab baseline, always an explicit selection
+  resolver_fields:
+    - baseline                       # + resolution plan_override, display_title, record_path, record_sha256
+    - capability                     # {record: the proposal path, sha256}
+    - authority                      # {kind, record: one of the two fixed paths, sha256}
+    - scope                          # {default: the lab baseline's ranges, per_lab: {unit_id: merged}}
+    - qualifications                 # plain sentences shown in the approval summary
+  unit_families: >
+    A unit's `families` decide its pages: [weekly_notes] a notes page; [weekly_notes, instructional_labs] a
+    notes page plus a COMPANION lab; [instructional_labs] a PRIMARY lab with no notes wrapper (a lab-led unit).
+    weekly_notes stops being a mandatory family only when instructional_labs is declared.
+  lab_fields: >
+    role primary|companion (consistent with the unit's families); title (single line, no table or link
+    characters); purpose (the instructional purpose, 12-400 characters); basis syllabus|curation with a
+    basis_note; workload (plain words); setup (closed: none, browser, r, quarto, latex, spreadsheet);
+    demonstration expected|not_planned (not_planned needs demonstration_reason); downloads — the inventory,
+    [{name, role, purpose}], names in the allowlist below; adjusted (prose_words range, task_steps_floor,
+    checkpoints_floor) only with adjustment_reason. Every string passes the shell-field hygiene, the shared
+    private/graded lexicon and the closed governance vocabulary.
+
+# --- the bundle ------------------------------------------------------------------------------------------
+bundle_entries:
+  labs:                              # CLOSED: unit_id, dest, source, sha256, bytes, title, role, purpose,
+                                     #   obligation_evidence
+    dest: labs/<unit_id>.qmd
+  downloads:                         # CLOSED: unit_id, dest, source, sha256, bytes, role, purpose
+    dest: downloads/<unit_id>/<name>
+  pages: >
+    In a lab-bearing bundle every notes page also declares `bytes`; `pages` may be empty only when the plan
+    has no notes units (a lab-led course).
+  reconciliation: >
+    Three ways, all before the target boundary or before promotion: the plan's lab and download inventory
+    against the manifest (exact set; role, title and purpose equal; a new or missing file is a plan change and
+    takes a fresh approval), the manifest against the supplied files (safe source, digest AND size, bundle-root
+    sweep so an unmanifested file refuses), and the staged tree against the manifest (exactly the manifest's
+    lab pages plus the composed overview, exactly its downloads, notes only for the units that have them).
+    Destinations are refused when traversing, absolute, drive-qualified, UNC, outside their closed route,
+    duplicated, or colliding case-insensitively; sources are refused through symlinks or junctions.
+
+obligations: >
+  Each lab page's `obligation_evidence` anchors, located in PROSE in a section with a substantive body and
+  pairwise distinct: purpose_outcomes, prerequisites_setup, required_inputs, task_sequence, checkpoints (a
+  list), interpretation_reflection, learning_artifact, and worked_demonstration when the plan expects one.
+  Beyond anchors: the task sequence carries at least the floor of ordered steps of three or more words; every
+  download of the lab is linked from its page and at least one from its required-inputs section; every
+  download link resolves to a manifest download; and every internal notes or lab page link, on a lab page or on
+  a notes page of a lab-bearing course, names a page the course produces, of the family whose route it uses
+  (notes/<unit> only for a unit with notes, labs/<unit> only for a unit with a lab, the notes index only when the
+  course has notes) — closed against the manifest by the check and against the approved plan by the kernel,
+  before any attempt begins. The lab baseline's ranges (prose, substantial sections, task
+  steps, checkpoints, demonstration) are measured; below a floor refuses before promotion, above a ceiling is
+  an advisory. The notes baseline and its role evidence govern notes pages, unchanged.
+
+download_allowlist: >
+  Suffixes .R, .csv, .qmd, .tex and .bib only, with a lowercase stem; at most 1 MiB each and 16 MiB per
+  bundle; strict UTF-8 text with no byte-order mark, NUL, other control characters, or bare carriage return;
+  executable, archive and binary-document signatures refused by name; CSV well formed under the standard dialect
+  parsed strictly (malformed quoting refuses; the bytes are never repaired); names carrying a
+  graded-material token (answer, key, solution, rubric, grade, exam, quiz, homework, submission, ...)
+  refused; https the only address scheme, and every address corresponding to the plan's approved sources;
+  the shared private/graded lexicon, the closed governance vocabulary, and the approver's and recorder's
+  names refused.
+
+routes_and_rendering: >
+  labs/index.qmd (the composed overview), labs/<unit>.qmd, and downloads/<unit>/<name>; notes/ only for units
+  with notes. The emitted configuration lists downloads/ as a copied resource and never in the explicit
+  render allow-list; the kernel refuses a configuration whose render list could match a download. The render
+  stays `quarto render --no-execute` under a project config that disables execution. Before a staged preview
+  replaces anything (production and rerender), every lab page must be rendered, every download copied
+  byte-identical, nothing rendered from a download, nothing unmanifested beside one, and every copy clean
+  under the governance scan; and the rendered site must agree with the source-to-output route mapping (every
+  staged notes and lab page rendered, every page it links rendered and reached, no navigation link on those
+  pages reaching nothing). The public-separation tree scan covers the download suffixes, staged and rendered.
+
+runtime_records: >
+  Optional, only for a lab plan: the receipt's `instructional_labs` block (authority, capability, lab baseline,
+  staged lab pages and downloads by digest and size, lab measurements, the no-execution statement) and a
+  course_draft_lab_record per lab under _state/course_draft/labs/. Both are validated by
+  check:course_draft_runtime_records before they are written; kernel, ledger, receipt and transaction versions
+  are unchanged (kernel 0.2.0, ledger 0.4.0).
+
+checked_by: check:course_draft_instructional_lab
+executable: scripts/_course_draft_labs.py
+validator: scripts/validate_v3_course_draft_labs.py
+reuses: >
+  the Course Draft kernel's typed digest-bound profile resolution, shell-field hygiene, word count, source
+  canonicalization and lifecycle; check:course_draft_bundle's v0.2 page grammar and structural primitives;
+  the shared private/graded lexicon; check:course_draft_public_separation's closed vocabulary; and
+  authoring_draft_grant's file digest and human-authorship screen. No second implementation of any of them.
+control_traces:
+  - control:boundary_public_private_lms
+  - control:worked_examples_cognitive_load
+  - control:release_human_authority
+
+human_reserved: >
+  approving any real plan that declares labs, and the real syllabus interpretation behind it; withdrawing or
+  amending the owner activation; whether a lab teaches well and whether its code, data and mathematics are
+  correct and fit for students; publication, LMS work, release, accessibility sign-off, and rights.
+limitations: >
+  Active for ordinary plans since 2026-09-26 on synthetic evidence only: no real course has produced a lab.
+  Mechanical completeness and boundary evidence, never pedagogy or
+  correctness. One lab per unit. The download allowlist is lexical and bounded, and a dataset that trips the
+  shared lexicons is refused rather than judged.

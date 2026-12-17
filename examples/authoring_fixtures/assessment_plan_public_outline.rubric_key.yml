@@ -1,0 +1,18 @@
+# SYNTHETIC BAD outline — private content under SYNONYM field names (rubric, grading_key, secure_exam,
+# point_values, correct_answers) that a naive key list would miss. MUST be rejected on a public artifact.
+schema_type: assessment_plan_public_outline
+fixture_kind: bad
+bad_for: [public_assessment_outline_structure, public_boundary_scan]
+course: "EXMP 210"
+owner: authoring
+outcome_category_cadence_alignment:
+  - {outcome_id: OUT_1, category: exams, cadence: midterm_and_final}
+purpose_and_skill_target_per_category:
+  - {category: exams, purpose: "assess cumulative understanding"}
+public_prep_path: "work the practice problems"
+public_private_boundary_note: "the LMS is authoritative for graded specifics"
+rubric: "Full 10 marks for a complete proof; deduct 2 per algebra error"   # BAD
+grading_key: "Q1 B, Q2 D, Q3 A, Q4 C"                                      # BAD
+point_values: [10, 10, 20, 60]                                            # BAD
+correct_answers: ["42", "3.14"]                                          # BAD
+secure_exam: "final_v2 proctored"                                        # BAD

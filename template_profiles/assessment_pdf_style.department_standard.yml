@@ -1,0 +1,37 @@
+# v3 canonical template-profile record — ASSESSMENT PDF STYLE (private page design). Tranche 5C2b.
+# PAGE DESIGN ONLY: geometry + spacing + chrome. It carries NO item text, keys, points-per-item, rubrics, or
+# due dates, and grants NO production, correctness, security, accessibility, LMS, or release authority.
+id: template_profile:assessment_pdf_style_department_standard
+kind: template_profile
+template_kind: assessment_pdf_style
+version: 0.1.0
+title: Department standard (private review page design)
+surface: private
+lifecycle: active
+provenance:
+  v2_source: curriculum-agent-v2/templates/template_profiles/assessment_pdf_style.department_standard (showcase) + docs/33 page design
+  disposition: port_with_rewrite
+# authority-safe: a style SHAPES rendered pages; it may not override any control/boundary/release/correctness/source/security
+overrides_controls: false
+does_not_override:
+  - boundary
+  - release
+  - correctness
+  - source
+  - security
+# private page-DESIGN parameters read by the fixture renderer (geometry + spacing + chrome only)
+style_params:
+  fontsize_pt: 11
+  margin_in: 1.0
+  line_spacing: 1.15
+  header_label: "Department Standard"
+  footer_shows_page: true
+  draft_marking: "PRIVATE REVIEW DRAFT - not for distribution"
+  response_area_height_cm: 4
+  code_block: framed
+# ADVISORY only — never a default, never a gate; the resolver does not read it
+recommended_layout_pairing: template_profile:assessment_layout_continuous_practice_exams
+note: >
+  PAGE DESIGN only for a PRIVATE review render. Not a grading contract; carries no item content, keys,
+  points-per-item, rubrics, or due dates; authorizes no Assessment Production, delivery, or release. Draft chrome
+  marks it a private review draft; it is NOT a student-final candidate.

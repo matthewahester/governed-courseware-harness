@@ -1,0 +1,74 @@
+control_profile:
+  canonical_path: control_profiles/base_invariant.yml
+  ref: control_profile:base_invariant
+  resolved_version: 0.1.0
+expanded_from:
+- control_profile:base_invariant
+for_operation: selection_request:ap_polish_proof_2
+invariant_floor:
+- control:accessibility_rendered_review
+- control:boundary_public_private_lms
+- control:release_human_authority
+- control:source_authority_classification
+- policy:narrative_charter_wins
+resolved_by: check:run_resolution
+selected_controls:
+- applicability: not_applicable
+  canonical_path: controls/accessibility/rendered_accessibility_review.yml
+  control_level: blocking_gate
+  decision_authority: human_reserved
+  invariant: true
+  not_applicable_reason: This repair makes no accessibility claim; no rendered review is performed.
+  ref: control:accessibility_rendered_review
+  resolved_version: 0.1.0
+  role: invariant_floor
+  source_profile: control_profile:base_invariant
+- applicability: exercised
+  canonical_path: controls/boundary/public_private_lms_boundary.yml
+  control_level: blocking_gate
+  decision_authority: reviewer
+  invariant: true
+  ref: control:boundary_public_private_lms
+  resolved_version: 0.1.0
+  role: invariant_floor
+  source_profile: control_profile:base_invariant
+- applicability: not_applicable
+  canonical_path: controls/release/human_release_authority.yml
+  control_level: blocking_gate
+  decision_authority: human_reserved
+  invariant: true
+  not_applicable_reason: Polish repair never releases; no release/deploy/publish gate is flipped.
+  ref: control:release_human_authority
+  resolved_version: 0.1.0
+  role: invariant_floor
+  source_profile: control_profile:base_invariant
+- applicability: not_applicable
+  canonical_path: controls/source/source_authority.yml
+  control_level: blocking_gate
+  decision_authority: reviewer
+  invariant: true
+  not_applicable_reason: Synthetic content only; no external source is used, cited, or adapted.
+  ref: control:source_authority_classification
+  resolved_version: 0.1.0
+  role: invariant_floor
+  source_profile: control_profile:base_invariant
+- applicability: not_applicable
+  canonical_path: controls/policy/narrative_charter_wins.yml
+  control_level: required_trace
+  decision_authority: reviewer
+  invariant: true
+  not_applicable_reason: A repair binds an existing baseline; no intake/charter is present to conflict.
+  ref: policy:narrative_charter_wins
+  resolved_version: 0.1.0
+  role: invariant_floor
+  source_profile: control_profile:base_invariant
+- applicability: exercised
+  canonical_path: controls/policy/polish_change_envelope.yml
+  ref: policy:polish_change_envelope
+  resolved_version: 0.1.0
+  role: operation
+- applicability: exercised
+  canonical_path: controls/policy/polish_route_and_disposition.yml
+  ref: policy:polish_route_and_disposition
+  resolved_version: 0.1.0
+  role: operation

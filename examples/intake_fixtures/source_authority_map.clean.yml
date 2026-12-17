@@ -1,0 +1,23 @@
+# SYNTHETIC source authority map — INERT, NOT real. Placeholder EXMP 200. One verified public-eligible
+# source + one unknown-license source correctly blocked-for-public.
+schema_type: source_authority_map
+fixture_kind: clean
+course: "EXMP 200"
+sources:
+  - source_id: SRC_oer_intro
+    source_role: example_ecology
+    license_status: "CC BY 4.0 (verified, synthetic)"
+    allowed_operations: [adapt_with_attribution]
+    public_private_status: public
+    source_tier: 2
+    assessment_use_rule: "cadence/weighting shape only on public surfaces; never item text/keys/rubrics"
+    unresolved_license_questions: []
+  - source_id: SRC_unknown_reading
+    source_role: references
+    license_status: unknown
+    allowed_operations: [consult_only]      # no adapt_*; non-public — correctly blocked-for-public
+    public_private_status: private
+    source_tier: 3
+    assessment_use_rule: "not used on any public surface"
+    unresolved_license_questions:
+      - "hosting license unconfirmed; blocked-for-public until a human verifies it"

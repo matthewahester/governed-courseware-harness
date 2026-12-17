@@ -1,0 +1,57 @@
+id: check:course_draft_plan_structure
+kind: check
+version: 0.2.0
+title: Course Draft plan structure (kernel v0.2; syllabus-derived, approval-bound)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/course_draft_plan_structure.yml
+executable: scripts/check_course_draft_plan_structure.py
+contract: contract:course_draft_plan
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Course Draft kernel v0.2 was decided by Matt Hester in-session on 2026-08-05 (decision_source:
+    explicit_decision_in_session; recorded at decisions/authoring/course_draft_kernel_v02.yml).
+also_owns: >
+  decisions/authoring/course_draft_kernel_v02.yml (schema_type course_draft_owner_decision) — the
+  OPERATIVE record the kernel reads to resolve every base-case plan's standing site presentation and
+  instructional baseline. This check owns it because those two slots are the only thing it fills: it
+  validates the record's shape, its named human decider (distinct from its recorder), its all-false
+  grants_no_authority block, its two-sided scoped supersession, and the TWO-WAY binding — each
+  standing default pinned at exact id AND version, resolving to an active profile that names this
+  decision record back in selection_decision_ref. `--decision` checks it directly; the --self-test
+  runs it against the committed record and degrades it six ways.
+summary: >
+  Read-only structural check of one contract:course_draft_plan record: every required field present; the
+  syllabus bound by identity, 64-hex digest, and a closed status vocabulary; syllabus facts with a closed
+  delivery-pattern vocabulary and a complete calendar; slug-form enumerated units, each with title,
+  topics, declared families, and — where it differs from the ordinary ranges — a recognized exception
+  kind WITH its reason; site presentation and instructional baseline selections carrying exact profile id,
+  exact version, and their resolution provenance (standing_default or plan_override); baseline modifiers
+  each carrying a reason; resolved production-scope default ranges; the zero-student-cost /
+  site-as-primary-source posture; the local-preview intent; the explicit draft-only/no-publish/no-LMS/
+  no-release ceiling; and a refusal of the generated-draft control profile and the synthetic
+  rich-course-notes-labs anatomy on any real-course plan. BLOCKING for the run a plan would describe,
+  never for release. Its --self-test runs over examples/course_draft_fixtures/ (clean -> 0; silent
+  relaxation and synthetic-profile selection -> rejected).
+candidate_lab_extension: >
+  A plan that declares the instructional_labs family (or carries its block) is additionally
+  measured by check:course_draft_instructional_lab's closed lab-block grammar, reached through
+  validate_plan; every other plan is measured exactly as before. Active for ordinary plans since
+  2026-09-26 (Matt Hester's owner record).
+offering_binding_extension: >
+  (CURR-SYLLABUS-TO-PLAN-V01-001, candidate; the route stays inactive until its owner activation stands.) A
+  plan that carries the optional offering_binding is additionally checked here for its closed shape
+  (offering_binding_problems): record and configuration each exactly {path, sha256} with a 64-hex digest and a
+  safe relative path, the configuration under starting_configurations/, and the resolver keys' shapes.
+  Whether the saved reading, its configuration and the route's authority support the plan is the kernel's
+  world measurement (plan_binding). Every other plan is measured exactly as before.
+limitations: >
+  Structure only, and never quality: it verifies no syllabus digest against a syllabus file, resolves no
+  profile against the registry, measures no target lineage, computes no production scope, and certifies
+  no pedagogy, correctness, accessibility conformance, or readiness — those live in
+  scripts/_course_draft.py and with the humans this path reserves them for.

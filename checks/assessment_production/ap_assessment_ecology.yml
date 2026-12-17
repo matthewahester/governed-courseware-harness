@@ -1,0 +1,34 @@
+id: check:ap_assessment_ecology
+kind: check
+version: 0.1.0
+title: AP course-level assessment ecology and deep-practice planning
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/assessment_production/ap_assessment_ecology.yml
+executable: scripts/check_ap_assessment_ecology.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/shared/ap_assessment_ecology.yml + scripts/check_ap_assessment_ecology.py
+  disposition: port_with_rewrite
+summary: >
+  Read-only reconciliation of the course-level assessment ecology declared on contract:ap_production_plan
+  (assessment_ecology section) against the produced members: the produced deep-practice floor, homework-equivalent
+  count, longest consecutive-light run, and each major exam's mapping back to prior PRODUCED practice. DECLARED
+  FACTS only — no PDF, no code, no NLP, no real private content. Ecology and cadence are PLANNED, never inferred.
+severity_model:
+  mode_signal: assessment_ecology.mode   # full_course | unit | intentionally_light ; absent = legacy SKIP
+  block:                                 # ERROR
+    - full_course floor / consecutive-light / exam-support shortfall (deep-practice, homework-equivalent, consecutive-light-weeks, exam-unsupported, exam-support-unresolved)
+    - INTEGRITY (any mode): a spec-only/held or non-deep artifact counted as produced deep practice; a stale not-deep record; a generic/empty ecology_waiver rationale; an unknown mode; full_course missing course_length_weeks
+  warn:                                  # unit mode only
+    - the same floor / consecutive-light / exam-support shortfalls, advisory
+  skip:
+    - legacy (no assessment_ecology block); intentionally_light (floor/consecutive/exam checks; integrity still runs)
+  never_automated:
+    - whether a declared floor / depth / role is pedagogically apt; assessment validity, difficulty, correctness, release
+limitations: >
+  A course-level MIX + deep-practice-floor + exam-support completeness gate over a PRIVATE draft package. The
+  floors/depths/roles are AUTHOR DECLARATIONS it reconciles honestly; aptness is human-reserved. It authorizes no
+  production and certifies nothing about validity, difficulty, or correctness. A substantive ecology_waiver
+  suppresses its named shortfall; the exam-support findings are non-waivable.

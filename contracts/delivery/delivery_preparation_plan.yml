@@ -1,0 +1,49 @@
+# v3 record — Delivery artifact contract. NON-EXECUTABLE (private Delivery Preparation plan).
+id: contract:delivery_preparation_plan
+kind: artifact_contract
+version: 0.1.0
+title: Delivery Preparation Plan (private staging; no publication/release)
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2 assessment_delivery contract concept (named-but-unbuilt Assessment Polish & Delivery) + docs/34 delivery preparation
+  disposition: port_with_rewrite
+summary: >
+  A PLAN for the separately authorized Delivery Preparation of a produced private package. Delivery Preparation
+  may STAGE, INVENTORY, LABEL, and VALIDATE a private package within a declared PRIVATE staging root — and
+  nothing more. It does NOT write to the LMS, publish, release, or claim `lms_ready`, and it never claims human
+  acceptance. It runs under an explicit named `delivery_preparation` operation grant. LMS publication and final
+  release remain human-reserved and are explicitly out of scope.
+required_fields:
+  - plan_id                            # synthetic id
+  - source_package_ref                # the produced private package being prepared for delivery (by ref)
+  - operation_grant_ref               # the named delivery_preparation grant this work sits under
+  - staging_root                      # the declared PRIVATE staging root; all staged output stays within it
+  - delivery_steps                    # stage / inventory / label / validate steps only (no publish/release/LMS)
+  - boundary_statement                # private staging; off every public render/export surface
+scope_rule: >
+  Delivery Preparation is limited to STAGE / INVENTORY / LABEL / VALIDATE within the declared private staging
+  root. It MUST NOT write to or simulate an LMS, publish, release, mark `lms_ready`, or claim human acceptance —
+  those are human-reserved and out of scope. Staged output outside the declared private staging root fails
+  closed.
+authorization_rule: >
+  Delivery Preparation requires an explicit named `delivery_preparation` operation grant
+  (contract:ap_operation_grant) under the produce_private ceiling — human-granted, never fabricated, never
+  raising authorization. Reading named existing private material additionally requires a separate private-content
+  access grant (read is distinct from write). It adds no new authorization ladder.
+checked_by: check:delivery_preparation
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+  - control:verification_record_key_audit_trail
+private_public_boundary: >
+  PRIVATE staging only — off every public render/export surface, within the declared staging root. It stages a
+  private package by reference; it publishes nothing and authorizes no release.
+gate_effect: >
+  It scopes Delivery Preparation. Delivery without its named grant, output outside the declared private staging
+  root, or a claim of LMS publication / release / lms_ready / human acceptance fails closed. It certifies no LMS
+  readiness and grants no release.
+human_reserved: LMS publication; final release; whether a package is delivery-accepted; human acceptance.
+limitations: >
+  PRIVATE staging + validation substrate, not delivery or release. It stages/inventories/labels/validates a
+  private package by reference; it publishes nothing, releases nothing, and certifies no LMS readiness.

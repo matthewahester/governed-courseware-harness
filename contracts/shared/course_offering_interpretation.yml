@@ -1,0 +1,746 @@
+# v3 record - SHARED artifact contract. The PROPOSED private course offering interpretation record and its three
+# deterministic request-fragment derivations. CANDIDATE prepared under mission CURR-OFFERING-INTERPRETATION-RECORD-V01-001
+# revision 1 (2026-09-24), after Codex's independent review of CURR-SYLLABUS-CONFIGURATION-DESIGN-V01-001 and Matt
+# Hester's recorded "approved" for an amended, synthetic-only record-and-derivation tranche. It is indexed so the
+# foundation can see it; indexing is not acceptance, integration, selection, or activation. No runbook selects it,
+# no production kernel imports it, no plan grammar binds it (there is no interpretation_ref), and no existing
+# consumer, plan, profile, epoch, selector, or fixture changes because it exists.
+# CORRECTED under mission CURR-OFFERING-INTERPRETATION-RECORD-V01-002 revision 1 (2026-09-24), after Codex's independent
+# review of the first candidate and Matt Hester's recorded "approved" for a bounded corrective: weights bind only
+# their own component and the grading scheme counts one resolved weight per component (R1); a confirming decision
+# keeps the matching facts as source support (R2); catalog and offering identity are judged from explicit components
+# (R3). Still proposed and synthetic-only; the correction is not acceptance, integration, or activation.
+# CORRECTED AGAIN under mission CURR-OFFERING-INTERPRETATION-RECORD-V01-003 revision 1 (2026-09-25), after Codex's
+# independent review of the second candidate and Matt Hester's recorded "approved": source-support privacy is carried
+# transitively (C1), guide calendar rows keep their governors and full support (C2), section_free is affirmative only
+# (C3), and a decision's attached syllabus quotes may evidence its value after the same typed checks a fact's quotes pass
+# (C4, the one approved evidence-policy expansion). Still proposed and synthetic-only; not acceptance or activation.
+# EXTENDED under mission CURR-SYLLABUS-TO-PLAN-V01-001 revision 1 (2026-09-26), step 2 of the order Matt Hester adopted
+# ("2- yes"; the step-2 packet "3 - approved"): grammar 0.2.0 adds the ordinary scope, the Course Draft plan fields the
+# record now holds, the explicit PDF refusal, the chosen starting configuration and its adjustments, the route gate, the
+# complete plan-request derivation, and the plan binding the Course Draft kernel re-derives. Still proposed: the route
+# stays inactive until its owner activation stands, which the candidate does not write.
+# ACTIVATED on 2026-09-27 (mission CURR-SYLLABUS-TO-PLAN-INTEGRATION-ACTIVATION-V01-001) by Matt Hester's owner record
+# decisions/authoring/course_draft_offering_route_activation.yml, which binds the route proposal by path and SHA-256:
+# an ordinary record now feeds the Course Draft route's complete plan-request derivation and a plan's offering_binding.
+# lifecycle proposed -> active and status candidate -> active; the version (0.2.0) and the grammar are unchanged. The
+# partial fragment derivations still have no consumer, a synthetic_fixture record still needs the synthetic
+# evaluation authority of a disposable validation world, and each real course still takes its own reading, its own
+# starting configuration, its own plan and its own one approval.
+# EXTENDED to version 0.3.0 under mission CURR-STUDIO-SYLLABUS-START-V01-001 (2026-10-25), on Matt Hester's "Syllabus
+# start v3 mission: S1–S5 as recommended, go, subagent approved" and his rulings CF3 and CF5 of 2026-10-24: grammar
+# 0.3.0 adds converted text as the evidence text (the conversion block), the reading's proposals and the instructor's
+# dispositions of them, and the reading's provenance. Editions 0.1.0 and 0.2.0 keep their meaning byte for byte, and
+# the route's proposal and its owner activation are unchanged. Lifecycle and status stay active; merged only on Matt
+# Hester's disposition.
+# EXTENDED to version 0.4.0 under mission CURR-STUDIO-THREE-STEPS-V01-001 (2026-10-28), on Matt Hester's "Three steps
+# v3 mission: T1–T5 as recommended, go, subagent approved" (T1): the third edition's conversion block admits ONE
+# OPTIONAL entry, pdf_stand_ins, the PDF stand-ins the Studio Authoring Bridge applied to a PDF's converted text (each
+# U+0088 read as U+2022, each U+200B removed), with both counts, for a PDF original only. The grammar editions are
+# unchanged: a record that uses the entry declares 0.3.0, and every record, case and derivation of every edition keeps
+# its bytes, its meaning and its verdict. Lifecycle and status stay active; merged only on Matt Hester's disposition.
+# AMENDED 2026-12-12 under CURR-HARNESS-V1-AUDIT-FIX-001, on Matt Hester's Phase 2 approval of that date (decision D6):
+# the typed rules for weights and dates admit five more syllabus shapes (typed_rules.percent and typed_rules.dates name
+# them, and those still unsupported). The version, the grammar editions and every finding and blocker code are unchanged;
+# every value an earlier record corroborated, it still corroborates, and every derivation it fed derives the same bytes.
+id: contract:course_offering_interpretation
+kind: artifact_contract
+version: 0.4.0
+title: Course offering interpretation (one private, source-grounded reading of one syllabus for one offering)
+owner: shared
+target_surface: private
+lifecycle: active
+status: active
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    The design candidate CURR-SYLLABUS-CONFIGURATION-DESIGN-V01-001 (DESIGN.md section 6.2, CASES.md, RETURN.md
+    section 8), as AMENDED by the governing packet of CURR-OFFERING-INTERPRETATION-RECORD-V01-001 (CONTROL.md
+    section 3, amendments A to D). Where the two differ, the amendments govern. The corrective packet of
+    CURR-OFFERING-INTERPRETATION-RECORD-V01-002 (CONTROL.md section 2, repairs R1 to R4) governs the rules it corrects,
+    and that of CURR-OFFERING-INTERPRETATION-RECORD-V01-003 (CONTROL.md sections 2 to 5, C1 to C4) the rules it corrects.
+    Matt Hester accepted the second edition (CURR-SYLLABUS-TO-PLAN-V01-001 to -003) on 2026-09-27 and activated its
+    ordinary route the same day by his owner record decisions/authoring/course_draft_offering_route_activation.yml,
+    written under mission CURR-SYLLABUS-TO-PLAN-INTEGRATION-ACTIVATION-V01-001; the route proposal itself stays
+    `status: proposed`, because ratification is recorded by the separate activation record, never by editing it.
+    Grammar 0.3.0 (CURR-STUDIO-SYLLABUS-START-V01-001) records Matt Hester's rulings CF3 and CF5 of 2026-10-24
+    (governed-courseware-studio evidence/course-flow-001-design-disposition), under the reading posture RA1 to RA6
+    (evidence/course-flow-001-reading-posture-disposition).
+
+summary: >
+  ONE private, immutable record per revision holding one reading of one syllabus for one offering. Every value it
+  holds is asserted for a NAMED FIELD (a closed vocabulary below) by one of four kinds of entry - a sourced FACT, an
+  INTERPRETATION with a basis, a proposed DEFAULT naming its governed source record by path and digest, or an
+  approved DECISION in a named human's own words - and what is still open is a QUESTION that names the fields it
+  concerns. CAPABILITY GAPS name syllabus requirements a workflow has no route to produce. Three deterministic,
+  read-only functions (they re-measure the bound sources and write nothing) derive a PARTIAL REQUEST FRAGMENT in the Course Draft, Assessment Program, and Instructor Guide Program request
+  grammars, with private provenance kept beside the fragment. The record is evidence of a reading: it is not an
+  approval, an authorization, a production plan, or an authority over the syllabus.
+
+what_it_is_not: >
+  Not a syllabus parser, a semantic truth checker, a plan, an approval, a starting profile, a carry-forward
+  mechanism, or a real-course record store. It holds no lesson prose, no assessment item, key, rubric, or answer,
+  no student data, no instructor-input decision, and no Assessment Program inventory or export content. A derived
+  fragment is never labelled a complete executable plan; each derivation result states the destination fields its
+  own session must still supply.
+
+# --- the record grammar (closed at every level; an unknown key refuses by name) ---------------------------------
+grammar:
+  schema_type: course_offering_interpretation
+  grammar_version: "0.3.0"
+  grammar_editions: >
+    A record declares the edition it NEEDS: "0.1.0" for a record inside the first edition (every record written before
+    2026-09-26), "0.2.0" for one that uses the ordinary scope or any of second_edition_fields (or asks a question about
+    one), and "0.3.0" for one that uses what third_edition introduces (a conversion block, a proposal, a decision's
+    disposition of one, or the reading block). Declaring another edition refuses (GRAMMAR_VERSION), so every first- and
+    second-edition record, case and derivation keeps its meaning byte for byte, and a record's declared edition always
+    tells a reader which rules it uses. The closed keys are those of the DECLARED edition: a record declaring 0.1.0 or
+    0.2.0 that carries a third-edition key refuses as UNKNOWN_KEY, exactly as before.
+  top_level_required: [schema_type, grammar_version, record_id, revision, supersedes, scope, sources, facts,
+                       interpretations, defaults, decisions, questions, capability_gaps, grants_no_authority]
+  top_level_optional: [notes]
+  record_id: "coi-<slug>, the pattern ^coi-[a-z0-9][a-z0-9-]{2,78}$"
+  scope: >
+    synthetic_fixture (the committed validation fixtures) or ordinary (a real offering's reading; grammar 0.2.0). Any
+    other scope refuses (SCOPE_NOT_ADMITTED). The record check admits both scopes with no authority; an ordinary record
+    FEEDS a derivation or a plan binding only while the route's owner activation stands (route_gate). By convention only,
+    a real offering's records live in a private folder per course and term under Teaching\offering-records\ (for
+    example Teaching\offering-records\MATH-21003\2026-fall\), never a class folder, a course site, this repository or
+    any public output; no code depends on that folder.
+  sources: >
+    syllabus {role: official | working, path, sha256, encoding: utf-8} - the ONE byte-bound UTF-8 text every quote is
+    verified against (working maps to the destinations' syllabus_like; official to syllabus). schedule_calendar:
+    null or {path, sha256} - a canonical course_schedule record, validated by the existing schedule checker
+    (check_weekly_instructor_guide_schedule.validate_record). Paths are forward-slash, relative to the record's input
+    root, never absolute and never traversing. A PDF is never the evidence text: a bound syllabus whose path ends .pdf
+    or whose bytes open %PDF refuses (SOURCE_NOT_TEXT, grammar 0.2.0); when a syllabus exists as both, its .tex is the
+    text every quote is verified against. CONVERTED TEXT AS THE EVIDENCE TEXT (grammar 0.3.0, Matt Hester's ruling CF5
+    of 2026-10-24: "PDF, Word, TeX, Markdown and plain text are converted to text on the instructor's machine. The
+    converter and its output are recorded, and quotes are checked against that text."): an edition-0.3.0 syllabus
+    binding may carry a closed `conversion` block (third_edition.conversion); the bound path and sha256 then name the
+    converted UTF-8 text, and quotes are verified against it as recorded. A PDF or Word file is never itself the
+    evidence text: SOURCE_NOT_TEXT and SOURCE_NOT_UTF8 stand for a bound file (in this edition a bound path ending .docx
+    or bytes opening a ZIP package refuse as SOURCE_NOT_TEXT as well), and a PDF or Word original enters only through
+    a recorded conversion. For an edition-0.3.0 record with a conversion, the evidence text is the converted text the
+    instructor saw and consented to send (RC2), and default (b), ".tex when both exist", does not apply.
+  entries:
+    fact: {required: [fact_id, field, value, classification], optional: [evidence, record_field, about, conversion, note],
+           rule: "exactly one of evidence (1..4 verbatim syllabus quotes) or record_field {source: schedule_calendar, field}"}
+    interpretation: {required: [interpretation_id, field, value, basis, mode, classification], optional: [about, note],
+                     rule: "a non-empty basis of facts, interpretations, or decisions; mode reading, proposal (course.outcome, grounded in at least one syllabus.topic fact, and course_draft.unit_plan), or restatement (guide.fact_statement and course_draft.course_intent)"}
+    default: {required: [default_id, field, value, source, classification], optional: [about, note],
+              rule: "source {path, sha256, key} names a governed record under template_profiles/, control_profiles/, or decisions/; its digest is re-measured and its value at the dotted key must equal the default's value"}
+    decision: {required: [decision_id, statement, words, decided_by, decided_on, status, classification],
+               optional: [field, value, about, departs_from, answers, disposes, basis, quotes],
+               optional_in_0.3.0: [from_proposal, proposal_disposition],
+               rule: "status passed_by_human; decided_by passes the repository's non-human-author gate (authoring_draft_grant.non_human_author); a decision sets a field, answers a question, or disposes of a gap"}
+    proposal: {edition: "0.3.0", required: [proposal_id, field, value, words, basis, classification], optional: [answers],
+               rule: "a reading's proposed answer: not a value, and nothing resolves from it (third_edition.proposals)"}
+    question: {required: [question_id, question, triage, status, concerns], optional: [blocks, reason],
+               rule: "concerns is {fields: [named or pseudo fields]} or {gap: <gap id>}; triage blocker | non_blocker | deferrable (the intake vocabulary); status is a human_decision_trace status"}
+    capability_gap: {required: [gap_id, workflow, requirement, harness_rule, disposition], optional: [decision],
+                     rule: "requirement lists the FACTS the syllabus states (never manufactured); disposition open | proceed_without | deferred, the latter two only by a decision that names the gap in disposes"}
+  grants_no_authority: [approval, write_authorization, private_content_access, correctness_certification,
+                        accessibility_certification, release_authority, declassification]
+  grants_no_authority_rule: every key present and false (AUTHORITY_CLAIM otherwise)
+
+# --- the five provenance classes (amendment B keeps them distinct) -----------------------------------------------
+provenance_classes:
+  fact: a value the syllabus (or the bound schedule record's own field) states, with its evidence; never a basis of its own
+  interpretation: a reading or a proposal, with a basis; never mechanically verified
+  default: a proposed value from a governed record, for a defaultable production choice only; never over anything else
+  decision: an approved decision in a named human's own words; its typed value must be stated by those words
+  question: an open question naming what it concerns; it blocks only the workflows that need its answer
+
+# --- the named-field vocabulary (closed). Generated tables are compared with the module by the validator. ----------
+named_fields:
+  course.label: {type: identity_label, classes: [fact, decision], never_inferred: true}
+  course.title: {type: text, classes: [fact, decision], never_inferred: true}
+  course.description: {type: text, classes: [fact, decision]}
+  course.outcome: {type: text, classes: [fact, interpretation, decision], multi: true}
+  offering.term: {type: term, classes: [fact, decision], never_inferred: true}
+  offering.section: {type: section, classes: [fact, decision], never_inferred: true}
+  offering.course_version: {type: version, classes: [fact, decision], never_inferred: true}
+  offering.instructor: {type: text, classes: [fact, decision], never_inferred: true}
+  offering.credit_hours: {type: credit_hours, classes: [fact, decision]}
+  offering.meeting_pattern: {type: text, classes: [fact, decision]}
+  offering.delivery_mode: {type: enum, classes: [interpretation, decision], values: [in_person, hybrid, online_synchronous, online_asynchronous]}
+  offering.contact_pattern: {type: free_text, classes: [interpretation, decision]}
+  course_draft.delivery_pattern: {type: enum, classes: [interpretation, decision], values: [standard_three_credit, two_hour_hybrid, studio_supported, other]}
+  calendar.term_start: {type: date_start, classes: [fact, decision]}
+  calendar.term_end: {type: date_end, classes: [fact, decision]}
+  calendar.no_class_date: {type: date_no_class, classes: [fact, decision], multi: true}
+  calendar.week_count: {type: week_count, classes: [fact, interpretation, decision]}
+  assessment_program.calendar_end: {type: date_end, classes: [decision]}
+  syllabus.statement: {type: text, classes: [fact], multi: true}
+  syllabus.topic: {type: text, classes: [fact], multi: true}
+  syllabus.commitment: {type: text, classes: [fact], multi: true}
+  syllabus.obligation: {type: text, classes: [fact], multi: true}
+  syllabus.assessment_inventory: {type: text, classes: [fact], multi: true}
+  assessment.component: {type: text, classes: [fact], multi: true, inherent: private_lms}
+  assessment.weight: {type: percent, classes: [fact], about: [assessment.component], inherent: private_lms}
+  assessment.due: {type: text, classes: [fact], multi: true, inherent: private_lms}
+  assessment.grading_policy: {type: text, classes: [fact], multi: true, inherent: private_lms}
+  guide.fact_statement: {type: free_text, classes: [interpretation, decision], about: [course.outcome, syllabus.commitment, syllabus.obligation, syllabus.assessment_inventory, calendar.week_count, calendar.term_start, calendar.term_end]}
+  guide.assessment_family: {type: enum, classes: [interpretation, decision], about: [syllabus.assessment_inventory], values: [exit_ticket, quiz, exam, homework, worksheet, project, review, final]}
+  guide.extra_problem_reserve_min: {type: positive_int, classes: [default, decision]}
+  course_draft.course_intent: {type: long_text, classes: [interpretation, decision]}
+  course_draft.audience: {type: free_text, classes: [interpretation, decision]}
+  course_draft.constraints: {type: long_text, classes: [interpretation, decision]}
+  course_draft.unit_plan: {type: unit_plan, classes: [interpretation, decision]}
+  course_draft.source_posture: {type: source_posture, classes: [interpretation, decision]}
+  course_draft.starting_configuration: {type: configuration_choice, classes: [decision]}
+  course_draft.configuration_adjustment: {type: configuration_adjustment, classes: [decision], multi: true}
+  course_draft.presentation_identity: {type: profile_pin, classes: [decision]}
+  course_draft.public_site: {type: public_site, classes: [decision]}
+second_edition_fields: [course_draft.course_intent, course_draft.audience, course_draft.constraints,
+                        course_draft.unit_plan, course_draft.source_posture, course_draft.starting_configuration,
+                        course_draft.configuration_adjustment, course_draft.presentation_identity,
+                        course_draft.public_site]
+
+# --- grammar 0.3.0: the syllabus start (CURR-STUDIO-SYLLABUS-START-V01-001) -------------------------------------
+# Read ONLY for a record that declares grammar_version "0.3.0"; an earlier record is read with its own closed keys.
+third_edition:
+  top_level_required: [schema_type, grammar_version, record_id, revision, supersedes, scope, sources, facts,
+                       interpretations, defaults, decisions, questions, capability_gaps, grants_no_authority, proposals]
+  top_level_optional: [notes, reading]
+  conversion:
+    keys: [original, converter, output, byte_order_mark_removed]
+    optional_keys: [pdf_stand_ins]
+    original: "{path (the byte copy's path relative to the input root), sha256, size (bytes), format}"
+    formats: [pdf, docx, tex, markdown, plain_text]
+    converter: "{name, version}, each 1..200 characters of normalized text"
+    output: "{sha256, size}: the converted text's digest and size, which equal the bound text's"
+    byte_order_mark_removed: "true when a UTF-8 byte-order mark at the start of the text was removed"
+    pdf_stand_ins:
+      keys: [u0088_read_as_u2022, u200b_removed]
+      rule: >
+        Since version 0.4.0 (CURR-STUDIO-THREE-STEPS-V01-001, T1), optional: the PDF stand-ins the Studio Authoring
+        Bridge's prepare_syllabus applied to a PDF's converted text, right after the conversion and before its bound
+        and screens (each U+0088 read as U+2022, each U+200B removed), as a mapping of exactly these two counts, each a
+        nonnegative integer, zeros included. It is admitted for a PDF original only, and a block without it reads
+        exactly as before. A malformed entry, or one beside another format, is CONVERSION_FORM. The check does not
+        recount: the conversion is recorded where it was made, and quotes are verified against its recorded output.
+    rule: >
+      CF5: sources.syllabus may carry this closed block; its bound path and sha256 then name the converted UTF-8 text.
+      The check verifies the block's closed keys and types (CONVERSION_FORM), the original's byte copy present
+      (CONVERSION_ORIGINAL_MISSING) at its digest and size (CONVERSION_ORIGINAL_DIGEST), the output's digest and size
+      equal to the bound text's as measured (CONVERSION_OUTPUT_DIGEST), and the bound text strict UTF-8
+      (SOURCE_NOT_UTF8) with no U+FFFD (SOURCE_REPLACEMENT_CHARACTER, for every edition-0.3.0 record). The check does
+      not run the converter again: the conversion is recorded where it was made (by the Studio Authoring Bridge's
+      prepare_syllabus, contract:studio_authoring_bridge), and quotes are verified against its recorded output.
+  proposals:
+    entry: "{proposal_id, field, value, words, basis, classification, answers?}"
+    basis: "exactly one of {quotes: [1..4 quotes, each occurring in the bound text]} or {absent: true} (the syllabus does not say)"
+    rule: >
+      A proposal holds a reading's proposed answer for the instructor, and the words a card shows for it. A proposal is
+      NOT A VALUE: nothing resolves from it, no derivation reads it as one, and it evidences nothing. It may name any
+      field that admits a decision and needs no `about` (CLASS_NOT_ADMITTED_FOR_FIELD otherwise); its value has that
+      field's shape; its quotes must occur in the bound text (QUOTE_NOT_FOUND), and their text spans carry its class;
+      and for a TYPED field its words must state the value under the decision-words rule
+      (PROPOSAL_WORDS_DO_NOT_STATE_VALUE), so that a kept proposal yields valid decision words. `answers` names one
+      question of the record. A proposal for course_draft.starting_configuration (CF4) names P1, P2 or P3 by path and
+      SHA-256, with the configuration's modifier reasons, and is re-measured as a chosen configuration is
+      (CONFIGURATION_CHOICE), so that a kept proposal completes the configuration's templates; when the reading cannot
+      tell, the record carries a question and no proposal, and no configuration becomes a default.
+  dispositions:
+    keys: [from_proposal, proposal_disposition]
+    values: [kept_as_proposed, changed_by_decider]
+    rule: >
+      CF3: a decision may name the proposal it disposes of, together with how. kept_as_proposed: its value and its words
+      equal the proposal's; changed_by_decider: its value or its words differ. The decision sets the proposal's field.
+      A pair that is incomplete, a disposition that does not match, or a decision for another field refuses
+      (PROPOSAL_DISPOSITION); a proposal the record does not hold refuses (PROPOSAL_UNKNOWN); two decisions for one
+      proposal refuse (PROPOSAL_DISPOSED_TWICE). EACH PROPOSAL IS DISPOSED OF BY EXACTLY ONE DECISION BEFORE A PLAN
+      REQUEST: one that no decision names blocks the complete derivation (PROPOSAL_UNDISPOSED, plan_request); it is not a
+      finding, because revision 1 of a reading holds only proposals. The name screen on decided_by and the status
+      passed_by_human stand for every decision.
+  reading:
+    keys: [consent, attempt, route, setting]
+    consent: "{path, sha256}: the consent record the reading was sent under, present under the input root at that digest"
+    attempt: "1 or 2: which of the reading's at most two attempts this record is"
+    route_and_setting: "the route's label (A or C) and the setting's label (on route A the saved drafting setting's label, on route C the connection's identity, endpoint:<16 hex>@<12 hex>), each 1..200 characters"
+    rule: >
+      A record made from a reading carries this closed block (READING_PROVENANCE), and its consent record must be
+      present (READING_CONSENT_MISSING) at its digest (READING_CONSENT_DIGEST).
+  classifications: >
+    In a record the Studio Authoring Bridge composes from a reading, each entry's classification is assigned by v3 from
+    the entry's field (its inherent class, else public_eligible) and raised to the classes of what it rests on; it is
+    never taken from the reading. The record's own rules then hold it to them, as for any record.
+  third_edition_finding_codes: [CONVERSION_FORM, CONVERSION_ORIGINAL_MISSING, CONVERSION_ORIGINAL_DIGEST,
+                                CONVERSION_OUTPUT_DIGEST, SOURCE_REPLACEMENT_CHARACTER, PROPOSAL_BASIS,
+                                PROPOSAL_WORDS_DO_NOT_STATE_VALUE, PROPOSAL_UNKNOWN, PROPOSAL_DISPOSITION,
+                                PROPOSAL_DISPOSED_TWICE, READING_PROVENANCE, READING_CONSENT_MISSING,
+                                READING_CONSENT_DIGEST]
+structured_values: >
+  Grammar 0.2.0's values, none of them a fact and none typed-corroborated (they are readings and decisions): long_text
+  is 1..1200 characters of normalized text; unit_plan is 1..40 units {unit_id (slug, unique), title, topics (1..12),
+  exception? {kind (a recognized exception kind), reason, adjusted? (the kernel's exception keys)}, lab? {basis: syllabus
+  | curation, basis_note}}, a unit with `lab` being one that carries a lab; source_posture is {open_sources (the plan
+  grammar's structured source evidence), supplements_note?}, the student-cost and source-of-truth constants being the
+  plan grammar's own; configuration_choice is {configuration (a path directly under starting_configurations/), sha256
+  (its raw digest), modifier_reasons (one completed reason per configuration modifier, each keeping the modifier's
+  reason template and filling its one slot)}, re-measured at the record check like a default's source
+  (CONFIGURATION_CHOICE); configuration_adjustment is add_modifier:<id> (its reason is the decision's statement; the id is
+  one the configuration's baseline records and the configuration does not set) or remove_modifier:<id> (one the
+  configuration sets), checked against the governing choice (CONFIGURATION_ADJUSTMENT); profile_pin is
+  template_profile:<id>@<version>; public_site is {url (https), description?}. A blocker question about one of the
+  complete plan request's required fields blocks the Course Draft workflow.
+pseudo_fields:
+  sources.syllabus: a bound syllabus text (either role)
+  sources.official_syllabus: a bound syllabus whose role is official
+  sources.schedule_calendar: a bound canonical course schedule record
+  assessment_program.grading_scheme: >
+    one resolved weight for every declared graded component (identical assertions about one component coalesce;
+    different ones refuse as FACT_CONFLICT), the resolved weights summing to 100 (corrected V01-002 R1)
+defaultable_fields: [guide.extra_problem_reserve_min]
+never_defaulted_or_inferred: >
+  Identity (label, title, term, section, course version), the instructor, and every syllabus fact are never
+  defaulted; an interpretation may not assert a never_inferred field (FIELD_NEVER_INFERRED); a fact may not assert
+  an enum or free-text reading (FACT_NOT_ADMITTED_FOR_FIELD); only a defaultable field admits a default
+  (FIELD_NEVER_DEFAULTED). The one defaultable field in this tranche is the guide's extra-problem reserve, whose
+  governed source is the selected weekly guide profile's own provisional floor.
+
+# --- evidence: four separate layers (amendment B) ----------------------------------------------------------------
+evidence_layers:
+  byte_identity: >
+    every bound file is re-measured with authoring_draft_grant.file_digest (in-memory bytes, used only by the
+    self-tests, with polish_engine.sha256_bytes); a changed file is a new revision, never re-hashed into agreement.
+  quote_occurrence: >
+    the EXISTING rule, reused and not redefined: the weekly kernel's _normalize_ws (the Instructor Guide Program
+    kernel verifies its quotes with the same function) collapses whitespace runs and keeps case, and the normalized
+    quote must be a substring of the normalized syllabus text. The validator proves the same outcomes as the
+    Assessment Program kernel's _normalize_ws and _verify_quotes on the same text.
+  typed_value_corroboration: >
+    NEW bounded rules in scripts/_course_offering_interpretation.py. A fact's typed value must be STATED by one of
+    its own quotes under the rule for its field type; substring membership is not typed corroboration.
+  semantic_interpretation: >
+    anything needing judgment is an interpretation with a basis (or a decision). It is recorded and shown, never
+    mechanically verified.
+typed_rules:
+  identity_label: >
+    the label occurs in the passage as a COMPLETE identifier: no letter or digit touches it, and no hyphen, period,
+    or slash links it to one. No suffix is stripped (MATH 21003 is not corroborated by MATH 21003-01), no prefix is
+    stripped, and a partial identifier corroborates nothing (STAT 2010 is not STAT 20100). A placeholder (a run of
+    x's in a number, TBD, pending) refuses as PLACEHOLDER_IDENTIFIER.
+  text: the value occurs as a complete word sequence in the passage (a word cut short corroborates nothing).
+  term: "'Season YYYY' as a complete token sequence."
+  section: the value follows a section keyword (Section, section, SECTION, Sec.) as a complete token; a room number or a plural list is no section.
+  version: a complete token.
+  credit_hours: >
+    an integer 1..12 stated next to a credit label, in the forms "<label>: N" or "N <label>" / "N-<label>", where the
+    label is credit, credits, credit hour(s), or credit-hour(s) and N is a complete numeral or its number word. 3 is
+    not corroborated by 13, 3.5, or 1,300, nor by "three lecture hours".
+  week_count: >
+    an integer 1..30 stated as "N weeks" or "N-week", with at most one closed qualifier between (instructional,
+    teaching, class, calendar, academic). A range ("weeks 8-15") states no count. This is a strict subset of the
+    Program checker's own week-count phrase rule, so a record-accepted count is Program-accepted.
+  percent: >
+    an integer 0..100 stated as "N%" or "N percent" (N a complete numeral or a number word) and BOUND to the weight's
+    own component (the fact it is about) in one of two forms (corrected V01-002 R1). TABLE: a two-column row whose
+    FIRST cell opens with the component as complete words, followed by nothing, a parenthetical, or a comma, and whose
+    NEXT and LAST cell holds exactly that percentage; a component labelling two rows of the passage is ambiguous.
+    PROSE: the passage is cut into clauses at a comma or semicolon followed by a space and at a sentence end; a clause
+    binds the component only when it opens with it (after an optional list bullet or "The") followed directly by one
+    connector of weight_association.connectors and the percentage, and carries no other percent sign or "percent".
+    A component bound to two different percentages in one passage, a shared subject ("Quizzes and homework count for
+    20%"), a qualifier between the component and its connector, a third column, and a percentage written before its
+    component are not supported forms and corroborate nothing. So "Quizzes 20%; Homework 80%" corroborates Quizzes =
+    20 and Homework = 80 and refuses the swap, although every word occurs in the passage.
+    Amended 2026-12-12 under CURR-HARNESS-V1-AUDIT-FIX-001, on Matt Hester's Phase 2 approval of that date (decision
+    D6): three shapes are now supported, each still binding one percentage to its own component. (1) A HEADED TABLE:
+    a passage that opens with a header row of three or more non-empty cells, exactly one of which names a weight column
+    (Weight, Weighting, Percent, Percentage, %, Grade weight, Weight (%), % of grade, Percent of final grade and the
+    like), optionally followed by a Markdown delimiter row and laid out as whole rows of the header's cells
+    ("Category | Count | Weight"); the weight is the cell in that column of the one row whose first cell opens with the
+    component. (2) DECIMAL weights with one or two decimal places ("12.5%"), the value a number 0..100 with at most two
+    decimal places; the grading scheme sums them exactly. (3) A PARENTHETICAL of up to 40 characters, with no
+    parenthesis or percent sign inside, between the component and its connector ("Quizzes (drop 2): 15%"). Still
+    unsupported, and still corroborating nothing: a third column with no header naming one weight column ("| X | 15% |
+    20% |"), a header naming two weight columns, a headed table whose rows do not fit its header, a component labelling
+    two rows, a shared subject, a percentage written before its component, a weight with three or more decimal places,
+    and a percentage inside the parenthetical.
+  dates: >
+    an ISO string YYYY-MM-DD, corroborated only by a COMPLETE date the passage names: the ISO form, or "Month D, YYYY"
+    with the full month name (the forms the Assessment Program's own date rule also admits). An abbreviated month, a
+    day range ("March 8-14, 2027"), and a date without a year name no date (as amended below). A
+    weekday written immediately before the date must agree with it (WEEKDAY_DISAGREES). A term start or end must
+    follow a cue of its own role - the nearest cue word before the date in its sentence (start: begin, begins,
+    beginning, start, starts, starting, run, runs, from, opens, first; end: end, ends, ending, through, thru, until,
+    till, to, closes, last). A no-class date needs a no-class cue in its own sentence (no class, does not meet, will
+    not meet, no meeting, cancelled).
+    Amended 2026-12-12 under CURR-HARNESS-V1-AUDIT-FIX-001, on Matt Hester's Phase 2 approval of that date (decision
+    D6): two shapes are now supported. (1) The standard MONTH ABBREVIATIONS, with or without their period, in the
+    "Month D, YYYY" form: Jan, Feb, Mar, Apr, Jun, Jul, Aug, Sep, Sept, Oct, Nov, Dec ("Jan. 19, 2027"). The
+    Assessment Program's own date rule names a month only in full, so its derivation cites only a passage that rule
+    accepts, and a term boundary or no-class date whose every admitted passage abbreviates its month blocks there as
+    AP_CALENDAR_EVIDENCE_MISSING with that reason; the Course Draft derivation is unaffected, and every ISO or
+    full-name date the record admits, that rule admits too. (2) A DAY RANGE within one month, with a hyphen or an en
+    dash ("March 22-26, 2027"), names its two endpoints and only them, with the role, weekday and no-class rules above
+    (a weekday written before the range belongs to its first day). Still unsupported, and naming no date: a day inside
+    a range, a range across months ("March 29-April 2, 2027"), a date without a year ("Sept. 3"), and any other
+    abbreviation or spelling.
+  schedule_field_facts: a record_field fact equals the bound schedule record's own field exactly (course_label, term, course_version, offering).
+  decision_words: >
+    a decision's typed value must be stated by its own verbatim words under the same rule
+    (DECISION_WORDS_DO_NOT_STATE_VALUE); enum and free-text decisions are not mechanically corroborated. The words are
+    the decider's, never syllabus evidence. An answer the instructor sees on the card and keeps counts as the
+    instructor's own words: the decision's words are the words shown, and it is marked kept_as_proposed (Matt Hester's
+    ruling CF3, 2026-10-24). The name screen on decided_by and the status passed_by_human stand.
+  decision_attached_quotes: >
+    (V01-003 C4, approved by Matt Hester; it replaces V01-002's blanket exclusion.) Every attached quote must occur in
+    the bound syllabus (QUOTE_NOT_FOUND), as before. An attached quote of a decision on a TYPED field becomes ELIGIBLE
+    source evidence for that decision's own value only when it also passes the same bounded rule a fact's quote passes
+    on the decision's field, value, and context: a complete date in its own role with an agreeing weekday, a count next
+    to its own label, a complete identifier, a term token, and so on. The decider's words, the approval status,
+    unrelated source text, a quote that merely occurs, and a departed fact's stale passage substitute for none of this.
+    An attached quote that fails remains recorded context (the record stays valid; admission is unchanged), evidences
+    nothing, and is named with its reason where a destination needed evidence and blocks. A decision that governs
+    through an eligible quote still governs as a decision: it never becomes a sourced fact, never enters `support`, and
+    provenance names its evidence as decision_attached_quote.
+  weight_reuse: >
+    one percentage occurrence in the bound syllabus binds ONE component: two weights about different components that
+    rest on the same percentage refuse by name (WEIGHT_EVIDENCE_REUSED); identical quotes repeated in one entry, and
+    identical weights asserted twice about one component, coalesce (V01-002 R1).
+evidence_kinds: [fact_quote, decision_attached_quote]
+evidence_order: >
+  (V01-003 C4) A resolved value's quote evidence is its supporting facts' typed-corroborated quotes first, in record
+  order, then its governing decisions' eligible attached quotes. Where a destination shows ONE passage (the guide
+  identity, a calendar row, an Assessment Program boundary or no-class date), it shows the first within its ceiling;
+  private provenance lists every piece of evidence the value rests on, by kind and entry, and what was shown.
+weight_association:
+  forms: [two_column_table_row, clause_led_by_the_component]
+  connectors: >
+    between the component and its percentage, exactly one of: whitespace alone, a colon, an equals sign, a spaced
+    dash, "is worth" or "are worth", "count for" or "counts for" (optionally after "together"), "is weighted" or "are
+    weighted" (optionally followed by "at"), "account for" or "accounts for", "make up" or "makes up". The module's
+    WEIGHT_CONNECTORS holds the same list as patterns.
+permitted_conversions: [subject_number_separator]
+conversion_rules: >
+  Number words one through twenty (the Program checker's own table, reused) and the ISO and long-form date spellings
+  are the typed forms above. The only DECLARED conversion is subject_number_separator: a fact of course.label may
+  declare it, and then a label SUBJECT<hyphen>NUMBER is corroborated by SUBJECT<space>NUMBER or the reverse, for a
+  subject of 2..6 capitals and a number of 3..5 digits with an optional letter. Undeclared, the hyphenated spelling
+  refuses. Nothing else is converted; every other transformation is an interpretation or a question. These are VALUE
+  conversions, of a value against its quote. Converting a syllabus FILE to its text is another matter, recorded by the
+  syllabus binding's conversion block (grammar 0.3.0, CF5) and never applied by this check.
+
+# --- mechanical precedence and conflicts over NAMED fields (amendment B) -------------------------------------------
+precedence:
+  single_valued: >
+    a decision governs, else a fact, else an interpretation, else a default. Same-class entries must agree
+    (FACT_CONFLICT, INTERPRETATION_CONFLICT, DECISION_CONFLICT, DEFAULT_CONFLICT). An interpretation may not
+    contradict a fact (INTERPRETATION_CONTRADICTS_FACT). A decision that contradicts a fact must name it in
+    departs_from (DECISION_CONFLICTS_WITH_FACT otherwise; DEPARTS_FROM_INVALID for a name that departs from nothing);
+    the departure is then visible in provenance. A decision supersedes a differing interpretation, which is reported.
+    A default governs only an otherwise unasserted field; every default a fact, interpretation, or decision displaces
+    is reported as not applied, deterministically, and never silently replaces what it lost to.
+  source_support: >
+    (V01-002 R2) every resolved value records its SOURCE SUPPORT: the sound facts on the same named field and the same
+    `about` whose value equals the resolved value, in record order (for a multi-valued field, each fact-asserted value
+    supports itself). The governing entry still governs - a decision that confirms an unchanged value governs it - and
+    its supporting facts stay available. Every derivation step that needs the syllabus's words (the guide's identity,
+    its quoted week count and term-boundary rows, and the Assessment Program's term boundaries, program-calendar end,
+    and no-class dates) reads the resolution's quote evidence (evidence_order): the typed-corroborated quotes of that
+    support, then (V01-003 C4) the governing decisions' eligible attached quotes - never the governing class alone. A
+    fact the decision departs from carries another value and is never support; neither is an interpretation, a
+    default, or a decision; a schedule-only fact is support without a quote. Support is part of the provenance and the
+    dependency closure of every emitted value, so a private supporting fact keeps a confirmed value private.
+  multi_valued: >
+    facts, then decisions, in record order; a repeated value refuses (DUPLICATE_VALUE). Proposals apply only where no
+    fact or decision states the field, and are reported as not applied otherwise.
+  boundary: >
+    only named fields and the supported typed forms are compared. Free-text semantic conflicts - a restatement that
+    contradicts its own fact in meaning, two statements that disagree in prose - are NOT discovered; a committed
+    positive variant (OV04) passes on purpose and documents this.
+
+# --- classification and privacy through derivation (amendment C) ----------------------------------------------------
+classifications: [public_eligible, private_lms]
+classification_rules:
+  inherent: >
+    assessment.component, assessment.weight, assessment.due, and assessment.grading_policy are private_lms by kind;
+    a public assertion of one refuses (CLASSIFICATION_INCONSISTENT). Weights are private even where a source authority
+    map would admit a weighting shape: the more restrictive rule wins, and any relaxation is Matt's.
+  propagation: >
+    an entry's effective classification is the most restrictive of its own and of every entry it depends on through
+    basis, about, and departs_from, transitively. An entry may never declare less than that (CLASSIFICATION_DOWNGRADE):
+    a paraphrase, a renamed field, a transform, a default, or a decision with status passed_by_human is not
+    declassification authority.
+  text_spans: >
+    classification attaches to syllabus TEXT: two entries whose quotes overlap in the bound text must share an
+    effective classification (CLASSIFICATION_SPAN_CONFLICT otherwise). Text keeps the classes admitted from explicit
+    dependencies, at admission and in the derivations' passage re-check: a decision whose VALUE is private only through
+    the source-support relation (V01-003 C1) does not make its own attached words private text; the value's privacy is
+    enforced through the closure of every field that carries it.
+  references: >
+    every reference resolves to an entry of an admitted kind (DANGLING_REFERENCE, REFERENCE_CLASS_NOT_ADMITTED), and
+    the value dependencies form no cycle (DEPENDENCY_CYCLE).
+  source_support_relation: >
+    (V01-003 C1) The ADMITTED SOURCE-SUPPORT RELATION is an entry-level dependency: a sound interpretation, default, or
+    decision that asserts a value is supported by every sound fact on the same named field and the same `about` that
+    states the same value (the relation the resolution's `support` records for its governing entries). Every
+    derivation-time closure follows it transitively beside basis, about, and departs_from, so whatever depends on a
+    confirmation depends on the facts supporting it, through any number of intermediate interpretations, decisions, or
+    further confirmations. An approval marker, a public class on a confirmation, a paraphrase, or a further
+    confirmation declassifies nothing. An entry of another field or `about` that merely shares a value or words is not
+    related and taints nothing. A fact supports itself and carries no support edge, so the relation closes no cycle
+    (coalesced identical facts are peers), and the explicit reference and cycle rules above are unchanged.
+  implicit_dependency_refusal: >
+    A restrictive IMPLICIT dependency (one reached only through the source-support relation) refuses at DERIVATION, as
+    PRIVATE_DEPENDENCY naming the entries that declare the restrictive class, in each destination whose ceiling it
+    exceeds - not at record admission. Admission keeps reading the explicit dependencies (CLASSIFICATION_DOWNGRADE and
+    the text-span rule use the declared classes), because the relation is inferred by the module rather than asserted by
+    the author, and record validity never depends on what a destination can use (amendment A): a reading whose
+    confirmation rests on a private fact stays valid, the Assessment Program (ceiling private_lms) can still use it,
+    and the public destinations refuse the affected values by name.
+derivation_privacy: >
+  Each destination field has a classification ceiling: public_eligible for every Course Draft and guide field. A
+  derivation emits a value only when the classification of its governing entries, its supporting facts, and its quote
+  evidence - their whole dependency closure through basis, about, departs_from, and the source-support relation
+  (V01-003 C1) - is within the ceiling (PRIVATE_DEPENDENCY otherwise); private provenance records that closure as the
+  field's origins. A guide calendar row is built from its resolution (V01-003 C2): its governors and full support stay
+  in its provenance, the passage it shows is recorded apart, and a private governor or private matching support in
+  another passage refuses the row by name before a fragment is emitted; an explicitly requested
+  private guide fact refuses
+  (PRIVATE_FACT_EXCLUDED) and the default selection excludes private statements by rule, naming them only in private
+  provenance. A passage a public field carries whole is re-checked against every private quote span
+  (EVIDENCE_PASSAGE_PRIVATE). Assessment Program mappings are limited to the approved synthetic metadata scope - the
+  course block, the syllabus binding, and the calendar - and map no weight, component, or grading policy. Provenance
+  stays in the private derivation result and never enters a fragment.
+privacy_limit: >
+  These checks enforce the ADMITTED classifications, the recorded dependencies, and the quoted text spans. They are
+  not an automatic discovery of every possible private meaning in prose, and they are not a literal output string
+  scan: a public value that happens to share text or a number with a private fact (fifteen weeks beside a 15% weight)
+  derives, because its dependency closure is public.
+
+# --- workflow-specific questions and blockers (amendment A) ----------------------------------------------------------
+destinations:
+  course_draft:
+    required: [course.title, course.label, offering.credit_hours, offering.contact_pattern, offering.delivery_mode, course_draft.delivery_pattern, offering.meeting_pattern, offering.term, calendar.term_start, calendar.term_end, sources.syllabus]
+    optional: [course.description, course.outcome]
+    ceiling: public_eligible
+    output_fields: [course.title, course.course_id, course.credits, course.contact_pattern, course.delivery_mode, syllabus.path, syllabus.sha256, syllabus.status, syllabus_facts.credit_hours, syllabus_facts.delivery_pattern, syllabus_facts.meeting_pattern, syllabus_facts.term, syllabus_facts.calendar.start_date, syllabus_facts.calendar.end_date, course_intent, outcomes, unresolved_blockers]
+    basis: check_course_draft_plan_structure COURSE_FIELDS, SYLLABUS_FIELDS, FACT_FIELDS, and CALENDAR_FIELDS (unit_count is the session's unit plan); outcomes may be an empty list there
+  assessment_program:
+    required: [course.title, course.label, offering.term, calendar.term_start, calendar.term_end, sources.official_syllabus, assessment_program.grading_scheme]
+    optional: [calendar.no_class_date, assessment_program.calendar_end]
+    ceiling: private_lms
+    output_fields: [course.title, course.label, course.term, syllabus.path, syllabus.sha256, syllabus.status, syllabus_declarations.calendar.term_start, syllabus_declarations.calendar.term_end, syllabus_declarations.calendar.term_evidence, syllabus_declarations.calendar.weeks, syllabus_declarations.calendar.no_class_dates, unresolved_blockers]
+    basis: the plan checker's course block and calendar grammar, the ordinary path's official-syllabus requirement, and families whose percentage weights sum to 100
+  instructor_guide_program:
+    required: [course.label, course.title, offering.term, offering.course_version, offering.section, calendar.week_count, sources.official_syllabus, sources.schedule_calendar]
+    optional: [offering.instructor, course.outcome, syllabus.commitment, syllabus.obligation, syllabus.assessment_inventory, guide.fact_statement, guide.assessment_family, guide.extra_problem_reserve_min, calendar.term_start, calendar.term_end]
+    ceiling: public_eligible
+    output_fields: [course.label, course.title, course.term, course.version, course.offering, course.instructor, sources.official_syllabus.path, sources.official_syllabus.sha256, sources.official_syllabus.identity, sources.official_syllabus.facts, sources.schedule_calendar.path, sources.schedule_calendar.sha256, term_calendar.weeks_declared, term_calendar.facts, extra_problem_reserve.min_per_meeting, unresolved_blockers]
+    basis: check_instructor_guide_program_plan_structure COURSE_REQUIRED, the official-syllabus identity chain, the schedule binding, and the quote-evidenced week count; the instructor is optional and never inferred
+question_rules: >
+  An incomplete interpretation is not an invalid record: record validity never depends on an open question or an
+  unresolved field. A question names the fields (or the gap) it concerns. An open BLOCKER question blocks exactly the
+  destinations whose REQUIRED list names one of its fields, or the workflow of its gap, and (grammar 0.2.0) the Course
+  Draft for a field the complete plan request requires or its course intent; the partial Course Draft fragment carries
+  such a question as an unresolved blocker unless its missing-field blocker already names it; a declared blocks list must
+  equal that set (QUESTION_SCOPE_MISMATCH), a blocker question no workflow needs refuses (QUESTION_BLOCKS_NOTHING),
+  and an open non-blocker about a required, unresolved field understates its triage (QUESTION_TRIAGE_UNDERSTATED).
+  An answered question is answered by a decision, its status is passed_by_human, and every field it concerns is then
+  resolved. Credit hours therefore block the Course Draft alone; an unknown schedule blocks the guide alone; an
+  omitted optional instructor blocks nothing; missing outcomes block nothing and may be proposed from topics,
+  labelled as proposals and never carried into the guide as learning outcomes.
+blocking_rules: >
+  A derivation is BLOCKED (named blockers, no fragment) when a required field is unresolved or a destination-specific
+  requirement fails: an official syllabus, a matching schedule identity, syllabus words for the guide identity, a
+  quoted week count for the Program, syllabus passages for the Assessment Program calendar, a calendar of 1..20 weeks,
+  a catalog label whose relation to the section is unresolved (LABEL_OFFERING_AMBIGUOUS, for every destination that
+  requires course.label), or a privacy ceiling. Syllabus words and passages come from the resolved value's quote
+  evidence (precedence.source_support, evidence_order), so a confirming decision keeps its facts, a changing one has
+  none but its own eligible attached quotes, and a blocker lacking evidence names why each attached quote was not
+  admitted. A guide term boundary with NO eligible evidence (a changed boundary) is omitted with its reason and a
+  boundary the record does not state carries no row, as before; one whose evidence or governor is private refuses by
+  name (V01-003 C2; V01-002 omitted it silently). Otherwise it
+  DERIVES. Open blocker questions about resolved fields and every capability gap for
+  the workflow that is open or deferred are CARRIED into the fragment's own unresolved_blockers (by id, never by
+  prose), so each destination's existing rule - a plan with unresolved blockers is never summarized or approved -
+  keeps them from being silently dropped. A gap disposed proceed_without by a named decision is listed as accepted.
+  Nothing requires every workflow to derive for every course.
+blocker_codes: [MISSING_REQUIRED_FIELD, PRIVATE_DEPENDENCY, PRIVATE_FACT_EXCLUDED, NOT_A_GUIDE_FACT, GUIDE_FAMILY_MISSING, GUIDE_IDENTITY_REQUIRES_SYLLABUS_WORDS, SCHEDULE_IDENTITY_CONFLICT, QUOTED_WEEK_COUNT_REQUIRED, AP_CALENDAR_EVIDENCE_MISSING, AP_CALENDAR_OUT_OF_BOUNDS, EVIDENCE_PASSAGE_PRIVATE, TOO_MANY_BLOCKERS, LABEL_OFFERING_AMBIGUOUS]
+
+# --- grammar 0.2.0: the ordinary route (CURR-SYLLABUS-TO-PLAN-V01-001) -----------------------------------------------
+route_gate:
+  proposal: decisions/authoring/course_draft_offering_route_v01_proposal.yml
+  owner_activation: decisions/authoring/course_draft_offering_route_activation.yml
+  synthetic_evaluation: decisions/authoring/course_draft_offering_route_synthetic_evaluation.yml
+  synthetic_source: examples/course_offering_interpretation_fixtures/route/authority/synthetic_evaluation.yml
+  schema: course_draft_offering_route_authority
+  rule: >
+    Following the instructional-lab family's gate exactly. The owner activation (Matt Hester's of 2026-09-27 stands
+    at that path) is read FIRST, always, and an invalid one refuses and never falls through. An ordinary record is
+    admitted only by a valid owner activation. A synthetic_fixture record reaches the complete derivation only under the synthetic
+    evaluation authority, which the committed repository does not contain (its source is the committed fixture, copied
+    only into disposable validation worlds) and which admits exact committed (syllabus digest, SYN course label) pairs.
+    The gate guards the complete derivation, the plan binding, and the partial derivations of an ordinary record; the
+    partial derivations of synthetic_fixture records are unchanged. No flag, parameter, or environment variable
+    relabels anything.
+plan_request:
+  function: derive_course_draft_plan
+  schema: course_offering_interpretation_plan_request
+  inputs: the record file (by path relative to the input root), its chosen starting configuration, and the run choices
+  run_choices: >
+    {schema_type: course_draft_offering_run_choices, plan_id: cdp-<slug>, target_root, labs?: {<unit id>: {title,
+    purpose, workload, setup, demonstration, downloads, demonstration_reason?, adjusted?, adjustment_reason?}}}. Local
+    preview, ceiling and kernel version have one admitted value each and are emitted as those values.
+  requires: >
+    The Course Draft destination's required fields, plus course_draft.audience, course_draft.constraints,
+    course_draft.unit_plan, course_draft.source_posture and course_draft.starting_configuration, and the course's purpose
+    from course_draft.course_intent or course.description. Optional: course.outcome, course_draft.configuration_adjustment,
+    course_draft.presentation_identity, course_draft.public_site.
+  record_backed: >
+    course, syllabus, syllabus_facts (the unit count is the unit plan's), course_intent, audience, outcomes, constraints,
+    units (topics, exceptions, and which units carry labs), artifact_families, source_posture, and the lab block's unit
+    ids, roles (from the configuration's shape) and bases; from the chosen configuration: the site presentation, the
+    instructional baseline, its modifiers with their completed reasons and the owner's adjustments, the family shape,
+    and the lab baseline.
+  run_supplied: >
+    plan_id, target_root, and each lab's title, purpose, workload, setup, demonstration (and its reason), downloads,
+    and adjusted targets with their reason. Content - pages, lab text, downloads - is never in the record.
+  blocker_codes: [OPEN_BLOCKER_QUESTION, CAPABILITY_GAP_UNSETTLED, FAMILY_SHAPE_CONFLICT, LAB_RUN_CHOICE_MISSING, DELIVERY_ADJUSTMENT_REQUIRED, KERNEL_REFUSAL, PROPOSAL_UNDISPOSED]
+  third_edition_blocker: >
+    PROPOSAL_UNDISPOSED (grammar 0.3.0): a proposal no decision has kept as proposed or changed blocks the complete
+    request, named by its proposal id. offering-plan-request's refusal of a blocked derivation carries the blockers as
+    structured codes, {code, where}, in the added key `blockers` of its --json refusal.
+  shares_blocker_codes: [MISSING_REQUIRED_FIELD, PRIVATE_DEPENDENCY, EVIDENCE_PASSAGE_PRIVATE, LABEL_OFFERING_AMBIGUOUS]
+  result: >
+    {schema_type, grammar_version (the record's own), record {record_id, revision, record_digest, scope}, record_file
+    {path, sha256}, status derived | blocked, request (one complete Course Draft plan request carrying offering_binding,
+    or null), blockers, provenance (private, per emitted field), summary_rows (plain-language provenance for the one
+    approval summary: the syllabus with a short verbatim quote, a reading of it, the starting configuration, or the
+    owner's decision), authority, capability, configuration, catalog_identity, open_questions_not_blocking,
+    accepted_capability_gaps, grants_no_authority, limitations}. Production scope is the kernel's own resolution of the
+    request, never restated. Deterministic and read-only; the same inputs give the same bytes. An open blocker question
+    or an unsettled gap for Course Draft blocks the complete request, because a plan with unresolved blockers is never
+    summarized.
+plan_binding: >
+  A Course Draft plan may carry offering_binding: {record: {path relative to the input root, raw sha256}, configuration:
+  {path under starting_configurations/, raw sha256}}; the resolver adds record_identity, authority, capability and
+  provenance. The kernel resolves the field (resolve_plan: draft-plan, and production and revision through its world
+  measurement) and re-measures it at rerender (render_draft). Drift already present when an operation starts is
+  refused before any write (at rerender, by a read-only check before the per-approval lock); the authoritative
+  measurement under the lock refuses a change landing during the operation, after only the lock file's own transient
+  write. Each measurement re-reads the record, the configuration, the route authority and proposal by raw digest and,
+  through the record check, the syllabus;
+  re-derives the request with the plan's own run choices (plan_binding); requires the plan's request-level fields and
+  its recorded resolver block to equal the re-derived ones exactly; and refuses any drift or disagreement with a plain
+  diagnostic. Restoring the exact bytes restores the operation. A plan without the field never loads this module and
+  resolves exactly as before.
+
+# --- identity (amendment D) -------------------------------------------------------------------------------------------
+identity:
+  existing_behaviour: >
+    The weekly guide plan checker refuses offering and section KEYS inside the official syllabus identity object
+    (check_weekly_instructor_guide_plan_structure.py, the check `"offering" in ident or "section" in ident`), and the
+    schedule binds the offering as its own structured field. Neither rejects a section embedded in a label STRING.
+  new_behaviour: >
+    NEW behaviour of this record and its derivations only: the catalog label (course.label) is section-free and the
+    section lives only in offering.section, judged from the RECORDED identity components and their source or decision
+    provenance (V01-002 R3, corrected by V01-003 C3). The failure to match a finite list of joiners is never evidence
+    of anything, and no identifier parser is claimed. In order: COMBINED - refused before any derivation
+    (LABEL_CARRIES_OFFERING, naming the components) - when the label names the section after a section keyword
+    anywhere, or when it contains ANOTHER recorded catalog label (a course.label fact or decision of the record, a
+    departed fact included, or the bound schedule record's own course_label, as recorded or in its declared separator
+    spelling) as a delimited part with the section as a separate alphanumeric component outside it, whatever
+    punctuation separates them ("MATH 101 (101)", "HIST 3190 - 01", the Week 6 shape "HIST 3190-01", where a composed
+    guide line would read "<label>-01-01"). SECTION_FREE only on affirmative evidence: the section occurs nowhere in the
+    label, or the label is exactly a catalog identifier SUBJECT<space or hyphen>NUMBER neither of whose components is the
+    section. CATALOG_NUMBER_COINCIDENCE: that shape with its NUMBER equal to the section (MATH 101 with section 101).
+    CONFIRMED_BY_DECISION: otherwise, a named human decision governing course.label settles a genuine ambiguity; it can
+    never override a combination the record establishes (tried first), and it is disclosed as a human settlement naming
+    its decisions, not as a mechanically proved catalog identity. AMBIGUOUS: otherwise the record stays valid and every
+    derivation that requires course.label blocks with LABEL_OFFERING_AMBIGUOUS, stating the reason and the two ways to
+    settle it (a named decision on course.label, or a separately recorded section-free label). A section glued to
+    another component with no delimiter is not recognized as a combination and is never declared section-free by that
+    rule. No section is ever stripped from or guessed out of a label, nothing is relabelled, and no punctuation mark is
+    itself a refusal reason. Every derivation result discloses the settled relation (catalog_identity).
+  statuses: [not_applicable, section_free, catalog_number_coincidence, confirmed_by_decision, ambiguous, combined]
+  settled_by: [nothing_to_compare, section_keyword, recorded_components, section_absent, catalog_shape, human_decision, unresolved]
+  derivation: >
+    Course Draft course_id, Assessment Program course.label, and the guide's course.label and syllabus identity
+    course_label all carry the one resolved label; the term is the resolved offering term; only the guide carries
+    the offering (the section) and the course version; the weekly kernel composes its printed line as
+    label-offering, which prints the complete catalog identity and the separate offering (MATH 101-101), so a
+    section-free label never doubles it. The guide's syllabus identity rests on the syllabus's own words: its label,
+    title, and term must each have quote evidence stating the resolved value (their supporting facts' quotes, or a
+    governing decision's eligible attached quote, V01-003 C4); a decision may govern a value it confirms, but a spelling
+    decision without such a quote, a schedule-only fact, or an attached quote that merely occurs cannot stand in
+    (GUIDE_IDENTITY_REQUIRES_SYLLABUS_WORDS), and a bound schedule must name the same label, term,
+    version, and offering exactly (SCHEDULE_IDENTITY_CONFLICT). Existing plans are not relabelled; nothing re-derives
+    them.
+  missing_identifiers: >
+    A missing or pending catalog number is an open question on course.label, never a placeholder value.
+
+# --- revisions and identity of a record -----------------------------------------------------------------------------
+revisions: >
+  A record never changes. Its identity is (record_id, revision, record_digest), the digest being the canonical
+  digest of everything it says (polish_workbench.canonical_digest, the same canonicalization plan identities use).
+  Revision 1 supersedes nothing; revision N > 1 names revision N-1 of the same record id by path and record_digest,
+  and a wrong or stale digest refuses (PREDECESSOR_DIGEST), as does an edited predecessor. Across a set of records,
+  one record id and revision may carry one content only (REVISION_IDENTITY_REUSED). Every derivation result pins the
+  record identity it was derived from, and repeated derivation is byte-identical.
+
+# --- the derivation result -------------------------------------------------------------------------------------------
+derivation_result: >
+  {schema_type: course_offering_interpretation_derivation, destination, record: {record_id, revision, record_digest},
+  status: derived | blocked, fragment_kind: partial_request_fragment, executable_plan: false, fragment (null when
+  blocked), blockers, provenance (private, per emitted field: governing entries, class, supporting facts, the quote
+  evidence it rests on by kind and entry, the evidence it shows where it shows a passage, the full origin closure of all
+  of them through the source-support relation as well, and the effective classification), unresolved_blockers_carried,
+  catalog_identity (the settled relation of label and section: status, settled_by, the entries it rests on, and its
+  reason), open_questions_not_blocking, accepted_capability_gaps,
+  defaults_not_applied, interpretations_not_applied, excluded_private_facts, omitted_with_reason,
+  still_required_from_session (the destination fields its own session must supply), grants_no_authority (all
+  false), limitations}. Run choices are closed: syllabus_path (and, for the guide, schedule_path and guide_facts).
+finding_codes: [NOT_A_RECORD, SCHEMA, GRAMMAR_VERSION, UNKNOWN_KEY, MISSING_KEY, RECORD_ID, REVISION, SCOPE_NOT_ADMITTED, AUTHORITY_CLAIM, VALUE_TYPE, ENTRY_ID, DUPLICATE_ID, UNKNOWN_FIELD, CLASS_NOT_ADMITTED_FOR_FIELD, FACT_NOT_ADMITTED_FOR_FIELD, FIELD_NEVER_INFERRED, FIELD_NEVER_DEFAULTED, ABOUT_REQUIRED, ABOUT_NOT_ADMITTED, MODE, BASIS_REQUIRED, FACT_EVIDENCE_FORM, DECISION_VALUE_PAIR, DECISION_STATUS, NON_HUMAN_DECIDER, DECISION_DATE, DECISION_EMPTY, QUESTION_TARGET, QUESTION_REASON_REQUIRED, GAP_WORKFLOW, GAP_REQUIREMENT, SOURCE_PATH, SOURCE_MISSING, SOURCE_DIGEST, SOURCE_NOT_UTF8, SYLLABUS_ROLE, SCHEDULE_INVALID, QUOTE_NOT_FOUND, TYPED_VALUE_NOT_CORROBORATED, WEEKDAY_DISAGREES, RECORD_FIELD_MISMATCH, CONVERSION_NOT_ADMITTED, DECISION_WORDS_DO_NOT_STATE_VALUE, PLACEHOLDER_IDENTIFIER, DEFAULT_SOURCE, WEIGHT_EVIDENCE_REUSED, DANGLING_REFERENCE, REFERENCE_CLASS_NOT_ADMITTED, DEPENDENCY_CYCLE, CLASSIFICATION_INCONSISTENT, CLASSIFICATION_DOWNGRADE, CLASSIFICATION_SPAN_CONFLICT, FACT_CONFLICT, INTERPRETATION_CONFLICT, DECISION_CONFLICT, DEFAULT_CONFLICT, INTERPRETATION_CONTRADICTS_FACT, DECISION_CONFLICTS_WITH_FACT, DEPARTS_FROM_INVALID, DUPLICATE_VALUE, QUESTION_SCOPE_MISMATCH, QUESTION_BLOCKS_NOTHING, QUESTION_TRIAGE_UNDERSTATED, ANSWERED_QUESTION_WITHOUT_DECISION, QUESTION_STATUS_DISAGREES, ANSWERED_QUESTION_LEAVES_FIELD_UNRESOLVED, GAP_DISPOSITION, LABEL_CARRIES_OFFERING, SUPERSEDES_REQUIRED, SUPERSEDES_NOT_ADMITTED, PREDECESSOR_MISSING, PREDECESSOR_IDENTITY, PREDECESSOR_DIGEST, REVISION_IDENTITY_REUSED, SOURCE_NOT_TEXT, CONFIGURATION_CHOICE, CONFIGURATION_ADJUSTMENT, CONVERSION_FORM, CONVERSION_ORIGINAL_MISSING, CONVERSION_ORIGINAL_DIGEST, CONVERSION_OUTPUT_DIGEST, SOURCE_REPLACEMENT_CHARACTER, PROPOSAL_BASIS, PROPOSAL_WORDS_DO_NOT_STATE_VALUE, PROPOSAL_UNKNOWN, PROPOSAL_DISPOSITION, PROPOSAL_DISPOSED_TWICE, READING_PROVENANCE, READING_CONSENT_MISSING, READING_CONSENT_DIGEST]
+
+checked_by: check:course_offering_interpretation
+module: scripts/_course_offering_interpretation.py
+executable: scripts/check_course_offering_interpretation.py
+validator: scripts/validate_v3_course_offering_interpretation.py
+route_validator: scripts/validate_v3_course_draft_offering_route.py
+reuses: >
+  authoring_draft_grant.file_digest and non_human_author; polish_workbench.canonical_digest; polish_engine.sha256_bytes;
+  the weekly kernel's _normalize_ws; the Instructor Guide Program checker's NUMBER_WORDS; the Assessment Program cadence
+  model's MONTHS and WEEKDAYS; the weekly plan checker's ASSESSMENT_FAMILIES; the Course Draft plan checker's
+  DELIVERY_PATTERNS; and the canonical schedule checker. None is redefined; the validator proves the identities.
+control_traces:
+  - control:boundary_public_private_lms
+  - control:source_authority_classification
+  - control:release_human_authority
+
+human_reserved: >
+  Everything that matters: amending or withdrawing the route's owner activation that lets an ordinary record feed a
+  plan (Matt Hester activated it on 2026-09-27; CURR-SYLLABUS-TO-PLAN-INTEGRATION-ACTIVATION-V01-001); whether any other
+  consumer reads a fragment; whether any real-course record is written, and where (the convention is Matt's default
+  (a)); which starting configuration each real course uses, and every adjustment to it; every decision a record contains (a synthetic fixture's decider is synthetic);
+  whether weights stay private (the stricter reading is applied); the evidence policy for a decision's attached quotes
+  (Matt approved typed checking on 2026-09-25, V01-003 C4; any further widening is his); the evidence policy for
+  converted text (Matt Hester's ruling CF5, 2026-10-24: "PDF, Word, TeX, Markdown and plain text are converted to text
+  on the instructor's machine. The converter and its output are recorded, and quotes are checked against that text.";
+  grammar 0.3.0, merged only on his disposition), and any other converter, normalization or format; the ruling that a
+  kept answer counts as the instructor's own words (his CF3 of 2026-10-24); the derivation-time refusal of
+  a restrictive implicit dependency (V01-003 C1); starting profiles, carry-forward, capability-gap commissions, and
+  every later tranche.
+limitations: >
+  Synthetic evidence only, plus the read-only fit probe of three real syllabi reported by CURR-SYLLABUS-TO-PLAN-V01-001,
+  which found that real LaTeX text corroborates less than the synthetic fixtures do. Quote occurrence and typed corroboration are bounded mechanical evidence that the words
+  are in the bound text and state the value under a named rule; they do not certify that a reading is right, and this
+  is not a universal syllabus parser. Conflict checks cover named fields and the supported conversions only; free-text
+  semantic conflicts are not discovered. Privacy enforcement covers the admitted classifications, dependencies, and
+  text spans; it is not a discovery of every private meaning in prose. Identifiers (entry, question, and gap ids) are
+  not screened for meaning. A derivation proves agreement with the receiving grammars it was exercised against on
+  synthetic fixtures, not fitness for any real course. A weight is read only in the association forms
+  typed_rules.percent names; any other way of stating a grading scheme leaves it uncorroborated. A decided
+  program-calendar end or no-class date is quote-evidenced only by an attached quote that passes the typed date rule;
+  a day inside a range (amended 2026-12-12, D6: a range's two endpoints are dates), a partial date, a wrong role, or a
+  disagreeing weekday leaves it unevidenced and the Assessment Program blocks. The catalog shape SUBJECT NUMBER is the
+  one shape that settles, without a decision, a label in which the section's characters occur; a section glued to
+  another component with no delimiter is not recognized as a combination, and any other unfamiliar shape stays
+  unresolved until a named decision settles it. A clean check is evidence prepared for a human, not acceptance.

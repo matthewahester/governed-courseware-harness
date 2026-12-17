@@ -1,0 +1,37 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape).
+id: contract:polish_findings_ledger
+kind: artifact_contract
+version: 0.1.0
+title: Polish findings ledger
+owner: polish
+target_surface: private
+provenance:
+  v2_source: contracts/refinement/refinement_review_report.yml
+  disposition: port_with_rewrite
+summary: >
+  Findings, dispositions, and recheck history for a Polish workspace. Evolves the v2 refinement review
+  report: the safe-polish route now leads to an owner-scoped change batch, and deferred findings are never
+  silently lost.
+record_fields:
+  - ledger_id
+  - ledger_mode                # OPTIONAL: repair (default when absent) | inspection. A read-only inspection
+                               #   declares `inspection`, and is then held to the STRONGER invariant that no
+                               #   finding carries a change batch or reaches `resolved` — resolution requires an
+                               #   applied, rechecked batch from a separate owner-scoped repair operation.
+  - workspace_ref
+  - inspected_artifact_set     # each: artifact_ref, baseline_ref
+  - findings                   # each: finding_id, artifact_ref, baseline_ref, tool_family, evidence,
+                               #   finding_class, decision_authority, priority, disposition (workflow enum),
+                               #   disposition_reason, human_answers, linked_change_group, change_batch_refs,
+                               #   recheck_history, regressions
+  - no_change_ledger
+  - linked_change_groups       # cross-owner links; sequential single-owner batches (never one cross-owner batch)
+finding_class_enum: [mechanical, interpretive, correctness_sensitive, assessment_sensitive, human_reserved]
+finding_disposition_enum: [open, awaiting_human, answered, selected, deferred, suppressed, resolved, rejected, routed]
+# awaiting_human — a RESUMABLE (non-terminal) disposition: an active question is open for this finding and the
+# run stops for a real human answer rather than fabricating one; it becomes answered/selected once the human
+# responds. Distinct from deferred (no question pending) and from gate_status.
+invariants: >
+  Every finding has exactly one disposition; recheck_history is append-only; a finding is resolved only
+  with a rechecked-clean batch; deferred findings are never silently lost. The disposition enum is a
+  workflow position, never conflated with gate_status.

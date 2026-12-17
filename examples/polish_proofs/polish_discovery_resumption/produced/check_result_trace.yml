@@ -1,0 +1,20 @@
+note: focused rechecks ride the check-result trace; gate_status DERIVED from the actual checks.
+trace:
+- check_id: check:template_conformance
+  conformant: false
+  gate_status: warning
+  input_artifacts:
+  - working/artifact.qmd
+  phase: pre_apply
+- check_id: check:template_conformance
+  conformant: true
+  gate_status: passed_automated
+  input_artifacts:
+  - working/artifact.qmd
+  phase: post_apply
+- check_id: check:terminology_consistency(synthetic)
+  consistent: true
+  gate_status: passed_automated
+  input_artifacts:
+  - working/artifact.qmd
+  phase: post_apply

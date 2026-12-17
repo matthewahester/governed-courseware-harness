@@ -1,0 +1,127 @@
+# curriculum-agent-v3 — RECORDED owner decision: Weekly Instructor Guide successor epoch,
+# 2026-08-29. IMMUTABLE ONCE RECORDED.
+#
+# This successor preserves the selected Weekly Instructor Guide profiles and product direction and
+# additionally selects and activates the whole-course Instructor Guide Program. The 2026-08-28
+# epoch remains unchanged and remains authoritative for every plan that bound it.
+schema_type: weekly_instructor_guide_owner_decision
+decision_id: weekly_instructor_guide_default_epoch_2026_08_29
+epoch_version: "0.3.0"
+decision_maker: Matt Hester
+decision_source: explicit_decision_in_session
+decided_on: "2026-08-29"
+recorded_by: operating assistant session (CURR-INSTRUCTOR-GUIDE-PROGRAM-NORMAL-PATH-ACTIVATION-V01-004)
+status: recorded
+
+decision: >
+  Keep the Weekly Instructor Guide as the selected normal private path for one offering-bound
+  week, with the same compact content and print profiles, and SELECT and ACTIVATE the Instructor
+  Guide Program as the explicit private whole-course orchestration path over that weekly kernel.
+  The Program is operator-guided and reachable only through its plan, approve, and produce
+  commands. Activation precedes the first real-course pilot; it is not approval of that pilot and
+  grants no real-course execution on its own.
+
+standing_defaults:
+  content_profile:
+    profile: template_profile:instructor_guide_weekly_guide
+    version: "0.6.0"
+    record: template_profiles/instructor_guide.weekly_guide.yml
+    sha256: 4e0d5b41614c8be2bb15aaa497fb7f6004a42bef164604590066e43811e971c1
+  print_profile:
+    profile: template_profile:instructor_guide_weekly_guide_print
+    version: "0.3.0"
+    record: template_profiles/instructor_guide.weekly_guide_print.yml
+    sha256: 0b6897edfd7d83cf3ddfe47a9f01cd42f884ee8afb0ee07a84f5f172b459334e
+
+program_authority:
+  program_id: instructor_guide_program
+  kernel_version: "0.3.0"
+  validation_scope: synthetic_fixture_only
+  runbook:
+    id: runbook:authoring:instructor_guide_program
+    version: "0.3.0"
+    record: runbooks/authoring/instructor_guide_program.yml
+    sha256: 11d501a2090b2946d8f91291a71107aa01e168d0dc1964b859ea914bb8c22f6f
+  policy:
+    id: policy:instructor_guide_program
+    version: "0.3.0"
+    record: controls/policy/instructor_guide_program.yml
+    sha256: 7ad9ec7198e2e01090a3db7f478749dd456e5bf5dacd6bb017c468c2297d1c6b
+
+product_direction:
+  product: >
+    One private instructor-facing Weekly Instructor Guide per instructional week, with the
+    Instructor Guide Program providing complete term accounting and orchestration without
+    composing, rendering, or rewriting any child guide itself.
+  layers: one_week_overview_then_one_page_per_scheduled_meeting
+  appendix: >
+    A variable instructor-only extra-practice appendix governed by the standing weekly content
+    profile; there is no combined whole-course binder.
+  audience_posture: >
+    Instructors are expert reviewers. The Program organizes private weekly preparation and does
+    not turn it into student-facing material.
+  extent_posture: condensation_over_exhaustiveness
+
+decision_effects:
+  content_profile_selection: true
+  print_profile_selection: true
+  profile_lifecycle_activation: true
+  runbook_activation: true
+  normal_private_authoring_default_selection: true
+  instructor_guide_program_selection: true
+  instructor_guide_program_lifecycle_activation: true
+  instructor_guide_program_runbook_activation: true
+  instructor_guide_program_cli_exposure: true
+
+evidence_posture:
+  synthetic_kernel_evidence: >
+    Weekly and Program lifecycle evidence remains synthetic-fixture evidence. Activation is a
+    human authority decision and does not relabel that evidence as real-course validation.
+  human_product_evidence: >
+    The prior private Week 1-3 Intro Statistics pilot remains human product evidence for the
+    compact presentation direction; it is not validation evidence for either kernel or Program.
+  no_real_course_run: >
+    No real-course run through the Weekly Instructor Guide kernel or Instructor Guide Program has
+    occurred under this decision. The requested four-week pilot is a separate operation.
+
+deferred_hardening_questions:
+  - whether later product experience warrants a two-page-per-meeting alternative
+  - whether accessibility conformance work is taken on for the printed artifact
+  - whether a later Program version should support same-target succession or a combined binder
+  - approval attribution remains policy-attributed rather than cryptographic identity authentication
+
+human_reserved:
+  - approving each standalone Weekly Instructor Guide plan
+  - approving each Instructor Guide Program plan through its one named-human question
+  - authorizing every real-course execution, including the first four-week pilot
+  - reviewing statistical correctness, pedagogy, timing, and accessibility of every guide
+  - handing any guide to another person, publishing, releasing, or performing any LMS action
+  - opening another immutable epoch and repointing the selector
+
+grants_no_authority:
+  weekly_instructor_guide_plan_approval: false
+  instructor_guide_program_plan_approval: false
+  real_course_execution: false
+  write_from_default_resolution: false
+  publication: false
+  lms_action: false
+  release: false
+  correctness_certification: false
+  accessibility_certification: false
+
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Matt Hester explicitly instructed the operating assistant on 2026-08-29 to select and activate
+    the Instructor Guide Program and then prepare a separate four-week Intro Statistics test for
+    Claude. This supersedes the earlier B4 sequencing choice that required a real weekly-kernel run
+    before Program selection, while preserving the authority boundary: activation is not execution,
+    and the pilot still requires its own exact plan and named-human approval.
+
+limitations: >
+  A recorded selection and activation decision, not a Program-plan approval or real-course run.
+  It makes the active private operator path resolvable and nothing more. Synthetic evidence remains
+  synthetic; correctness, pedagogy, timing, accessibility, review, publication, LMS action, and
+  release remain outside this record.

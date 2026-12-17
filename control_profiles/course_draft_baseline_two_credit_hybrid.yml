@@ -1,0 +1,128 @@
+# v3 canonical control profile — the Course Draft TWO-CREDIT HYBRID / STUDIO-SUPPORTED baseline variant.
+#
+# WHY THIS EXISTS. The standing baseline (control_profile:course_draft_baseline) states the ranges of a
+# standard three-credit course, and its hybrid_studio_supported modifier adjusts a THREE-credit hybrid
+# course visibly. A genuinely TWO-credit hybrid/studio course is a different course shape, not a
+# modified three-credit one: this variant is its real baseline, with the hybrid scale recorded directly
+# in its own production_scope rather than reached through a modifier. It is NEVER a standing default —
+# a plan selects it explicitly (resolution: plan_override), the selection is visible in the approval
+# summary, and the kernel refuses it for non-hybrid delivery and refuses the redundant
+# hybrid_studio_supported modifier on top of it. The two-credit identity is ENFORCED at the plan
+# seams, not by this record: check_course_draft_plan_structure and the kernel's resolver both refuse
+# any plan whose course.credits and syllabus_facts.credit_hours disagree, so nothing re-credits a
+# two-credit syllabus on the way to production.
+#
+# WHERE IT IS ENFORCED. Exactly like the standing baseline: at the Course Draft production seam
+# (scripts/_course_draft.py), against the ranges the APPROVED PLAN carries. Structural completeness and
+# extent only — never pedagogical quality or correctness.
+id: control_profile:course_draft_baseline_two_credit_hybrid
+kind: control_profile
+version: 0.2.0
+title: Course Draft two-credit hybrid/studio baseline (kernel v0.2)
+owner: authoring
+profile_kind: child
+lifecycle: active
+provenance:
+  v2_source: >
+    the same v2 course-quality recipe the standing baseline restates
+    (migration/v2-course-quality-model.2026-07-29.yml), scaled to the two-hour hybrid/studio delivery
+    form in which companion class activity carries part of the instruction.
+  disposition: port_with_rewrite
+summary: >
+  The explicit baseline for a genuinely two-credit hybrid or studio-supported course: about 1,200-2,800
+  substantive prose words and 0-3 meaning-bearing visuals per ordinary unit, at least one complete
+  worked example (normally two including a transfer example), the same semantic teaching obligations as
+  the standing baseline, a statistics/visually-intensive modifier scaled to the hybrid form, and the
+  same recognized per-unit exception kinds. Selected explicitly through the plan, never resolved as a
+  standing default.
+inherits:
+  - control_profile:base_invariant
+selected_controls:
+  - ref: control:worked_examples_cognitive_load@0.1.0
+    required: true
+    invariant: false
+    profile_role: >
+      the worked-example obligation of an ordinary instructional unit — at least one complete worked
+      example, normally two including a transfer example
+    applies_to: course_draft_unit_page
+    reason_selected: >
+      A hybrid unit's page still teaches through complete worked examples; the companion class
+      activity supplements the page, it does not replace the example the page itself carries.
+    trace_required: true
+  - ref: control:multiple_representations_visual_reasoning@0.1.0
+    required: true
+    invariant: false
+    profile_role: >
+      the meaning-bearing visual obligation — normally 0-3 visuals or representations per ordinary
+      hybrid unit, because part of the representation work happens in the companion session
+    applies_to: course_draft_unit_page
+    reason_selected: >
+      The visual ranges below are production-scope targets for this control's obligation at the hybrid
+      scale; every staged figure is manifest-bound, hash-verified, and carries alt text, and rendered
+      accessibility review stays human-reserved.
+    trace_required: true
+resolution_rules:
+  cannot_remove_invariants: true
+  cannot_lower_human_reserved: true
+  cannot_weaken_boundary: true
+  profile_settings_do_not_override_controls: true
+  versions_must_be_pinned: true
+
+settings:
+  production_scope:
+    posture: advisory
+    prose_words_floor: 1200
+    prose_words_target: [1200, 2800]
+    meaning_bearing_visuals_floor: 0
+    meaning_bearing_visuals_target: [0, 3]
+    worked_examples_floor: 1
+    worked_examples_target: 2
+    transfer_example_expected: true
+    evidence: >
+      Approximately 1,200-2,800 substantive prose words, normally 0-3 meaning-bearing visuals or
+      representations, and at least one complete worked example (normally two including a transfer
+      example) per ordinary unit of a two-credit hybrid/studio-supported course, where companion class
+      activity carries part of the instruction. These are PRODUCTION-SCOPE targets the approved plan
+      covers, enforced at the Course Draft production seam; they are not correctness or release
+      claims, and nothing here invites filler to satisfy length.
+
+  semantic_obligations:
+    posture: advisory
+    required_roles: [orientation, motivation, outcomes, conceptual_exposition, worked_examples,
+                     misconception_treatment, low_stakes_practice, source_guidance, course_navigation]
+    conditional_roles: [vocabulary, transfer_example]
+    evidence: >
+      The same obligations as the standing baseline, stated semantically and verified through the
+      bundle manifest's role_evidence anchors against the staged bytes — flexible structure, no rigid
+      H2 label list. Structural completeness evidence only.
+
+  modifier_stats_visual_intensive:
+    posture: advisory
+    meaning_bearing_visuals_floor: 2
+    meaning_bearing_visuals_target: [2, 5]
+    reason_required: true
+    evidence: >
+      Statistics or visually intensive material at the hybrid scale: normally 2-5 meaningful visuals.
+      Selecting this modifier is a plan-level declaration with its reason, visible in the pre-approval
+      summary.
+
+  unit_exceptions:
+    posture: advisory
+    recognized_kinds: [orientation, exam, review, bridge, capstone]
+    reason_required: true
+    evidence: >
+      Orientation, exam, review, bridge, and capstone units may differ from the ordinary ranges when
+      the plan records why. An exception names its kind, its reason, and its adjusted ranges, and
+      every exception appears in the approval summary.
+
+trace_obligations:
+  profile_id_must_appear_in_selected_set: true
+  selected_controls_must_appear_in_run_report: true
+  settings_must_appear_in_observed_evidence_records: true
+
+limitations: >
+  A production-scope baseline for genuinely two-credit hybrid/studio Course Drafts, not a quality or
+  correctness claim. It grants no authorization; every plan still needs its own human approval; it is
+  never a standing default and never resolves silently. It selects no page anatomy and is deliberately
+  not evaluable for ordinary weekly production. Mathematical/statistical correctness, pedagogical
+  adequacy, rendered accessibility conformance, source rights, and release remain human-reserved.

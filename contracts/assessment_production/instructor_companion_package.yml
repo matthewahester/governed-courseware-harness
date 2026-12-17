@@ -1,0 +1,49 @@
+# v3 record — Assessment-Production artifact contract. NON-EXECUTABLE (instructor-only companion package).
+id: contract:instructor_companion_package
+kind: artifact_contract
+version: 0.1.0
+title: Instructor-Only Companion Package (separately inventoried)
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2 instructor companion / key-packet concept (runbooks/assessment/assessment_production_private.yml instructor-only outputs) + docs/33
+  disposition: port_with_rewrite
+summary: >
+  The INSTRUCTOR-ONLY companion to a student-final assessment — the instructor-facing material (keys, worked
+  solutions, rubric internals, verification references, instructor notes, secure metadata) that pairs with a
+  student package but is NEVER merged into it. It is assembled under an explicit named
+  `instructor_companion_assembly` operation grant where applicable. It is SEPARATELY inventoried, private, and
+  off every public/export surface. It references the paired student package but is never embedded in it, and it
+  never carries mixed student-facing ownership.
+required_fields:
+  - companion_id                       # synthetic id
+  - paired_student_candidate_ref      # the student-final candidate it accompanies (by ref, never merged)
+  - operation_grant_ref               # the named instructor_companion_assembly grant this work sits under
+  - companion_inventory               # separately inventoried instructor-only members (never empty)
+  - ownership                         # single owner: instructor_only (never mixed student + instructor)
+  - boundary_statement                # private; off every public render/export surface; never inside the student package
+separation_rule: >
+  The companion is SEPARATELY inventoried and CANNOT be merged into the student package: no companion member may
+  appear in the student package inventory, and `included_in_student_package` may never be asserted. A single
+  artifact may not mix student-facing and instructor-only ownership.
+authorization_rule: >
+  Instructor-companion assembly requires an explicit named `instructor_companion_assembly` operation grant
+  (contract:ap_operation_grant) under the produce_private ceiling — human-granted, never fabricated, never
+  raising authorization. Reading named existing private material additionally requires a separate private-content
+  access grant (read is distinct from write). It adds no new authorization ladder.
+checked_by: check:instructor_companion_separation
+control_traces:
+  - control:boundary_public_private_lms
+  - control:verification_record_key_audit_trail
+  - control:release_human_authority
+private_public_boundary: >
+  PRIVATE instructor-only material — off every public render/export surface and never embedded in a student
+  package. It references keys/solutions/rubric internals held elsewhere; it authorizes no release.
+gate_effect: >
+  It scopes instructor-companion assembly. A companion assembled without its named grant, merged into or listed
+  inside the student package, not separately inventoried, on a public/export surface, or carrying mixed
+  ownership fails closed. It certifies no correctness and grants no release.
+human_reserved: approving the companion; whether a key/solution/rubric is accepted; delivery; release.
+limitations: >
+  PRIVATE instructor-only substrate, not a released key packet. It inventories instructor material by reference;
+  it produces no accepted keys and certifies no correctness.

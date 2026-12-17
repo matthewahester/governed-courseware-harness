@@ -1,0 +1,102 @@
+# SYNTHETIC WEEKLY-PACKET Prepare spec — the fixture the focused validator drives for the one_week vertical.
+#
+# It reads a SYNTHETIC public page, sealed syllabus, term calendar, and three SYNTHETIC assessment manifests,
+# all committed under this directory. No real course material is in scope, so the suite runs identically live
+# and in a cold export.
+#
+# WHY A SECOND CORPUS RATHER THAN A SECOND SPEC OVER THE FIRST. The one-meeting corpus is the evidence for the
+# one-meeting vertical and is left exactly as it is. A week packet needs shapes that corpus does not have and
+# should not grow: three declared rhythm sentences, several teaching sections to split across meetings, a
+# table to anchor an example on, a bulleted list inside a quoted section, and a COMPRESSED week whose own row
+# excludes a meeting. The validator drives week 4 (three meetings) from this spec and week 3 (two meetings,
+# one dropped) from a copy of it.
+#
+# STRUCTURALLY INCAPABLE OF WRITING A COURSE: this entry type has no writable_scope field, no
+# write_authorization_ref, no write_authorized, and no private_content_grants field at all, and the adapter
+# REFUSES a spec that names one rather than ignoring it. Its whole write set is its own run directory.
+schema_type: polish_instructor_guide_operation
+entry_type: instructor_guide_prepare_operation
+operation_id: ig_prepare_synthetic_week04_weekly
+title: Synthetic Week 4 — weekly instructor packet Prepare (fixture)
+human_authorization:
+  authorized_by: "Matt Hester"
+  authorization_kind: prepare_private_guide
+  date: "2026-07-28"
+  authorization_ref: >
+    Instructor Guide product-correction mission of 2026-07-28: reorient the product to a compact,
+    section-neutral WEEKLY instructor packet. This synthetic instance is the fixture half of that
+    authorization; it touches no real course material.
+  scope_statement: >
+    Assemble ONE private, section-neutral WEEKLY instructor packet for ONE synthetic week and render a PRIVATE
+    REVIEW PDF of it, writing only into the operation's own run directory under _state/. Read-only toward both
+    declared artifact roots. No course file may be written, applied, committed, published, deployed, sent to a
+    colleague, or sent to an LMS. This authorization grants no private-content access beyond the closed
+    nine-field projection, and it certifies nothing.
+public_artifact_root: examples/instructor_guide_prepare/synthetic_week/public
+private_artifact_root: examples/instructor_guide_prepare/synthetic_week/private
+meeting:
+  # THE WEEK, NOT A MEETING, AND NO SECTION. `section`, `weekday`, and `slot` are deliberately absent.
+  course_ref: course:synthetic-methods
+  course_title: SYNTH 10001, Synthetic Methods
+  term: Synthetic Term
+  week: 4
+  week_theme: Synthetic comparisons
+section_neutrality:
+  forbidden_person_tokens:
+    - "Matt Hester"
+  note: >
+    Declared data, checked mechanically. The run additionally derives the authorizing human and the signed
+    selection's decision_maker from its own records, so an omission here cannot silently widen what may be
+    printed.
+derivation_sources:
+  - kind: public_course_page
+    root: public
+    path: notes/week04-synthetic-comparisons.qmd
+  - kind: sealed_syllabus
+    root: private
+    path: syllabus/synthetic_syllabus.tex
+  - kind: term_calendar
+    root: private
+    path: syllabus/synthetic_content_calendar.md
+assessment_projection:
+  # NO slot filter: a week packet references the whole week's graded work. The quiz manifest declares NO slot,
+  # so attaching it to Friday must go through the calendar's own weekly-rhythm sentence or not at all.
+  manifests:
+    - path: bank/manifests/week04_monday_exit_ticket.yml
+    - path: bank/manifests/week04_wednesday_exit_ticket.yml
+    - path: bank/manifests/week04_quiz.yml
+excluded_paths:
+  # never opened: item content, scenarios, build output, keys, secure items, marking material, LMS/student data
+  - "bank/items"
+  - "bank/scenarios"
+  - "bank/output"
+  - "keys"
+  - "answer_key"
+  - "secure"
+  - "rubric"
+  - "roster"
+  - "gradebook"
+  - "lms"
+operation:
+  purpose: polish
+  owner_lane: authoring
+  target_surface: private
+  authorization_ceiling: produce_private
+instructor_guide_profile: template_profile:instructor_guide_weekly_packet
+control_selection_ref: decisions/instructor_guide/instructor_guide_weekly_packet_selection.yml
+resolver_selection_request: examples/instructor_guide_prepare/synthetic_week/selection_request.yml
+workspace_location: .
+permitted_checks:
+  - check:instructor_guide_profile
+  - check:instructor_guide_control_selection
+  - check:instructor_guide_projection
+  - check:instructor_guide_output
+  - check:polish_workspace_structure
+  - check:polish_findings_ledger
+  - check:run_report_structure
+render:
+  review_pdf: true
+  output_name: instructor_guide_review
+  note: >
+    A PRIVATE REVIEW render into the run directory. Not export, not staging, not deployment, and not
+    publication; the rendered PDF is private and has no public render path.

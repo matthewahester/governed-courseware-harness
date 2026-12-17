@@ -1,0 +1,57 @@
+# v3 record — check declaration: the producer-side check of a guide planning export. Originated at
+# mission CURR-ASSESSMENT-GUIDE-METADATA-V01-001 (2026-09-12), corrected at V01-002. Matt Hester's
+# owner activation of 2026-09-23
+# (decisions/assessment_production/assessment_program_guide_planning_export_activation.2026-09-23.yml)
+# pins THIS record's bytes, so an edit after activation reads as drift and the seam refuses
+# INACTIVE SEAM until an owner decision binds the new bytes.
+id: check:assessment_program_guide_planning_export
+kind: check
+version: 0.3.0
+title: Assessment Program guide planning export (grammar 0.3.0 producer obligations + byte-exact re-derivation)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/assessment_production/assessment_program_guide_planning_export.yml
+executable: scripts/check_assessment_program_guide_planning_export.py
+contract: contract:assessment_program_guide_planning_export
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-GUIDE-METADATA-V01-001 (2026-09-12);
+    contract:assessment_program_guide_planning_export; the closed consumer grammar of
+    contract:weekly_instructor_guide_assessment_projection at record_version 0.3.0; OPERATING_RULES.md
+    section 7 (bind, do not absorb); mission CURR-ASSESSMENT-GUIDE-METADATA-V01-002 (2026-09-12).
+summary: >
+  Validates one planning export. With --path alone: the record is a grammar 0.3.0 planning export
+  under the consumer checker (the export authority and method literals, a required execution
+  scope, the closed provenance anchors, a required planned duration and a required source-declared
+  setting per entry, the forbidden free-text list fields absent, and every string screened through
+  the shared boundary core and key-free lexicon) — a historical 0.1.0 projection is refused here
+  because it is not this producer's artifact. With --input-root, --plan, and --schedule:
+  BYTE-EXACT RE-DERIVATION — the export's raw bytes must equal the bytes the exporter would write
+  from the named resolved program plan, its recorded approval, and the named calendar; the
+  verifier follows the record's own execution scope (a synthetic evaluation export re-derives
+  through the synthetic path, which requires the program's bound syllabus status to be the
+  synthetic one; an ordinary export re-derives through the normal entry, which corroborates the
+  seam's recorded owner activation first and refuses INACTIVE SEAM before opening anything wherever
+  the seam is not active). A drifted plan, a substituted
+  approval, a changed calendar, an edited export, a line-ending conversion, or a non-UTF-8 byte is
+  a finding. Its --self-test exercises the mapping rules over in-memory records only — teaching
+  week from the calendar and the occurrence DATE, the meeting hint, `unscheduled` off-meeting, the
+  no-class calendar conflict and its out-of-class exception, the in-class-sitting-on-a-non-meeting-
+  day conflict, declared and undeclared settings carried verbatim, the reported calendar gap, the
+  family words including the quiz/exam split on the declared depth role, the missing-duration and
+  unexportable-title refusals, chronological sequence, held and deferred artifacts reported and
+  never exported, the honest not_applicable week, deterministic LF UTF-8 serialization, and the
+  normal entry's gate (it refuses INACTIVE SEAM, export and verify alike, under an explicitly
+  inactive authority copy the self-test builds and removes; under the governed root it passes the
+  gate and still refuses a synthetic evaluation export by its scope) — and validates the committed
+  export fixtures. BLOCKING wherever a planning
+  export is bound; never for release.
+limitations: >
+  A grammar, provenance, and re-derivation gate over the artifact's bytes. It proves the export
+  is what its named sources yield; it never proves those sources are true of any classroom, that
+  any assessment exists as drafted, or that a planned duration will hold.

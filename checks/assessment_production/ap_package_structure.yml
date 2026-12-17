@@ -1,0 +1,32 @@
+id: check:ap_package_structure
+kind: check
+version: 0.1.0
+title: AP package structure + PRODUCE/HOLD accounting (no silent gap)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/assessment_production/ap_package_structure.yml
+executable: scripts/check_ap_package_structure.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/shared/{assessment_package_manifest,assessment_production_substrate_structure}.yml + contracts/assessment/{assessment_package_inventory,assessment_hold_deferral_ledger}.yml
+  disposition: port_with_rewrite
+summary: >
+  Read-only structure + PRODUCE/HOLD/DEFERRED accounting for an AP package: every planned card is produced or
+  reason-coded held/deferred (a silent gap is a failure); every produced card is present in the inventory with
+  a member; every hold/deferral is reason-coded; the public assessment outline stays Authoring-owned; item-bank
+  material is referenced by path/role/status, never copied; a neutral package-level review checklist covers the
+  produced set (no scoring). It certifies no validity/difficulty/correctness; it inspects no real private content.
+severity_model:
+  block:                                # ERROR — gates the artifact
+    - a planned card neither produced nor reason-coded held/deferred (a silent gap)
+    - a produced card missing from the inventory, or an inventory entry with no card member
+    - a hold/deferral with no reason code; an invalid card status
+    - the public assessment outline ownership reassigned to AP
+    - item-bank content copied into a card rather than referenced by path/role/status
+    - a missing package-level review checklist, one not covering every produced artifact, or one carrying a scored rubric/points
+  never_automated:
+    - assessment validity, difficulty, pedagogy, correctness, security, accessibility, release
+limitations: >
+  Accounting + structure honesty only — produced/held/deferred distinct, no silent gap, produced-has-a-member,
+  bank-by-reference, outline-Authoring-owned. It lifts no hold and certifies no correctness/quality/release.

@@ -1,0 +1,16 @@
+# SYNTHETIC clean fixture — INERT. A DECLARED NON-SELECTION. The run's composition did not select
+# control:statistics_visual_argument_standard, so the standard does not bind and the check skips the
+# record untouched. Expected 0/0.
+#
+# WHAT CHANGED, AND WHY IT MATTERS HERE. This fixture used to prove that a NON-STATISTICS course name
+# was skipped. That was the wrong property to fix in place: the published portfolio showed the name
+# does not predict the construction (modern-sas matches the `statistic` stem and legitimately carries
+# zero visuals across fifteen weeks). It now proves the property the owner ratified — a composition
+# that did not select the standard is skipped, whatever the course is called. The course name below is
+# deliberately a STATISTICS one, so the fixture fails if discipline-name binding ever returns.
+schema_type: visual_argument_plan
+bad_for: []
+warn_for: []
+visual_argument_standard_selection: not_selected
+course_family: statistical_inference   # deliberately a stats name: it must NOT bind on its own
+visual_need_decision: optional

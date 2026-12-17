@@ -1,0 +1,37 @@
+# v3 record — check declaration. CANDIDATE record of the Weekly Instructor Guide kernel v0.1
+# (corrective mission CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-002).
+id: check:weekly_instructor_guide_instructor_input
+kind: check
+version: 0.2.0
+title: Weekly Instructor Guide instructor-input record
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/weekly_instructor_guide_instructor_input.yml
+executable: scripts/check_weekly_instructor_guide_instructor_input.py
+contract: contract:weekly_instructor_guide_instructor_input
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Corrective mission CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-002 (2026-08-21).
+summary: >
+  Validates one instructor-input record: exact course/term/input-version identity, the required
+  human privacy attestation with its exact statement literal, closed decision identities and
+  kinds (teaching_control with a governed control_ref, or accessibility_planning without one),
+  named-human authorship through the shared gate, term-or-named-week scope with no silent
+  carry-forward, exact-statement hygiene AND the identical recursive screening of every string leaf
+  of every typed control value (V01-005), through this kernel's own screens module rather than the
+  legacy section-neutrality lexicon, and refusal of
+  the enumerated high-risk carriers (roster, gradebook, student identifiers, grades, scores,
+  performance data, accommodation/IEP/504/disability tokens, email and phone shapes) and of
+  any free-text side channel (the removed basis field may not return). Its --self-test
+  validates the clean fixture record, refuses every instructor_input.*.bad.yml fixture for its
+  declared defect, and exercises focused in-memory mutations. BLOCKING wherever instructor
+  input is bound, never for release.
+limitations: >
+  Screening plus the human attestation REDUCE RISK and never prove universal absence of
+  personal information; the checker says so rather than overclaiming, and it never judges
+  whether a decision is pedagogically sound.

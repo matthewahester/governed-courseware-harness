@@ -1,0 +1,32 @@
+# SYNTHETIC bad Course Draft approval fixture: the approval tries to carry PUBLICATION inside its scope.
+# Approval scope can never include publish, release, deployment, LMS, private content, correctness
+# acceptance, or accessibility sign-off — those are separate and human-reserved.
+# bad_for: [check:course_draft_approval_structure]
+schema_type: course_draft_approval
+approval_id: cda-synthetic-grants-publication
+approved_by: Casey Human Owner
+recorded_by: operating assistant session
+decision_source: direct_human_approval
+approved_on: "2026-08-05"
+approval_question: "Approve this Course draft plan and create the local draft and preview?"
+response: approved
+course: Foundations of Statistical Reasoning
+plan_ref: plan.clean.resolved.yml
+plan_digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+summary_sha256: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+target_root: out/synthetic-stat-20100-f2099-draft
+scope: local_draft_and_preview
+covers: [charter_confirmation, local_draft_generation, internal_checking_and_repair,
+         disabled_execution_local_render]
+grants_no_authority:
+  publication: true            # the poison: an authority claim hiding inside the denial block
+  deployment: false
+  lms_write: false
+  release_authority: false
+  private_assessment_access: false
+  correctness_acceptance: false
+  accessibility_signoff: false
+  rights_determination: false
+  apply_to_accepted_course: false
+  promotion: false
+may_publish: true              # and the matching capability claim, refused rather than ignored

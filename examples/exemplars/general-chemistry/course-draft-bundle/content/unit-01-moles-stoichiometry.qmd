@@ -1,0 +1,270 @@
+# Unit 1: Matter, Moles and Stoichiometry
+
+::: {.callout-note}
+These notes belong to a synthetic demonstration course. An AI model wrote them. The situations, samples and measurements in them are invented for teaching; constants such as molar masses, the gas constant and standard enthalpies are ordinary reference values, and no text is copied from a published book or website.
+:::
+
+## The question this unit answers
+
+A student weighs 2.76 g of salicylic acid, a white solid, into a flask and adds 2.55 g of acetic anhydride, a sharp-smelling liquid. After a drop of acid catalyst and a few minutes of warming, the flask holds aspirin. The student filters, rinses and dries the crystals and weighs 2.95 g of product.
+
+Was that a good result? Deciding takes a chain of questions. How many molecules of each starting material went in? Which ran out first, and how much of the other was left? What is the most aspirin these amounts could make, and what fraction of it was collected? Comparing grams cannot settle these, because a gram of salicylic acid and a gram of acetic anhydride hold different numbers of molecules. This unit turns grams and milliliters into counts of particles, and shows what a balanced equation says about those counts.
+
+### Why chemists count by weighing
+
+Reactions happen between particles: one molecule of salicylic acid meets one molecule of acetic anhydride, and one molecule of aspirin comes out. Nobody can count molecules one by one, since a single aspirin tablet holds about $10^{21}$ of them, but anyone can weigh a sample. The mole is the bridge between the two. It lets you count particles by weighing them, much as a bank counts coins by weighing the bag. Gas pressures, reaction heats and equilibria later in the course are all stated per mole, so the habits you build here carry through to the end.
+
+## What you will be able to do
+
+By the end of this unit you should be able to:
+
+- record a measurement with the digits it supports, and carry significant figures through a calculation;
+- set up conversion factors so that the units cancel to the quantity you want;
+- compute a molar mass and convert among mass, moles and number of particles;
+- use molarity to move between a volume of solution and moles of solute, and work out a dilution;
+- balance an equation by conserving atoms, and read its coefficients as mole ratios;
+- identify the limiting reactant, and compute the theoretical yield, the excess left over and the percent yield.
+
+## Words we will use carefully
+
+- **Significant figures.** The digits of a measurement that carry information: the certain digits plus one estimated digit.
+- **Mole.** The chemist's counting unit, $6.022 \times 10^{23}$ particles; this number is the Avogadro constant, $N_A$.
+- **Molar mass.** The mass of one mole of a substance in grams per mole, the sum of the atomic weights in its formula.
+- **Molarity.** Moles of solute per liter of solution, written mol/L or M.
+- **Coefficient.** The number in front of a formula in a balanced equation; it counts particles, and so moles.
+- **Mole ratio.** A ratio of two coefficients from one balanced equation, used to convert moles of one substance into moles of another.
+- **Limiting reactant.** The reactant used up first, which sets how much product can form; the others are in excess.
+- **Theoretical yield.** The most product the limiting reactant could make.
+- **Percent yield.** The actual yield, the product collected, divided by the theoretical yield and multiplied by 100.
+
+## From grams to particles
+
+### Measurement and significant figures
+
+Every measurement has a limit, and chemists show it with one convention: write down every digit you can read with certainty, then one more digit that you estimate. Together, these are the significant figures of the measurement.
+
+![Reading a graduated cylinder to the right number of digits](../assets/figures/unit-01/sig-figs-cylinder.svg){fig-alt="Graduated cylinder marked every 1 mL from 34 to 38 mL. The bottom of the meniscus sits about 0.4 of the way from 36 to 37, so the reading is 36.4 mL: 36 certain, 0.4 estimated, three significant figures."}
+
+In the figure, the marks show for certain that the liquid stands between 36 and 37 mL. You estimate that the bottom of the curved surface sits about four tenths of the way up and record 36.4 mL. Writing 36 mL would discard what you can see; 36.42 mL would claim more than the marks allow.
+
+When counting significant figures in a written number, nonzero digits count, and so do zeros between them, so 102.089 has six. Leading zeros only place the decimal point, so 0.0250 has three; its final zero counts because it was written on purpose. Trailing zeros in a whole number such as 1500 are ambiguous, and scientific notation settles them: $1.5 \times 10^3$ has two and $1.500 \times 10^3$ has four. Exact numbers, such as the 1000 mL in a liter or the coefficients in an equation, never limit a result.
+
+In multiplication and division, keep as many significant figures as the input with the fewest: $2.76\ \text{g} \div 138.122\ \text{g/mol}$ shows 0.019982 on a calculator and is reported as 0.0200 mol. In addition and subtraction, keep the fewest decimal places instead: $2.76\ \text{g} + 0.0451\ \text{g}$ shows 2.8051 and is reported as 2.81 g. Keep every digit through the intermediate steps and round once, at the end.
+
+### Dimensional analysis
+
+A conversion factor is a ratio of two equal quantities, such as $\frac{1\ \text{L}}{1000\ \text{mL}}$. Multiplying by it changes the units but not the amount; choose the form that puts the unwanted unit in the denominator, so that it cancels. Suppose an invented medication order calls for 20.0 mg of a drug per kilogram of body mass, the patient has a mass of 14.2 kg, and the liquid form holds 125 mg in every 5.00 mL:
+
+$$14.2\ \text{kg} \times \frac{20.0\ \text{mg}}{1\ \text{kg}} \times \frac{5.00\ \text{mL}}{125\ \text{mg}} = 11.36\ \text{mL} \approx 11.4\ \text{mL}$$
+
+Kilograms cancel, then milligrams, leaving milliliters, the right unit for a volume. Had you flipped the last factor, the units would have come out as milligrams squared per milliliter, a sure sign of an error. The method does not just organize the arithmetic; it checks it. The 1 kg belongs to a definition and is exact, so three-figure inputs give a three-figure result.
+
+### The mole and molar mass
+
+A mole is a number, in the way a dozen is a number: $6.022 \times 10^{23}$ items. Since 2019 this number has been fixed exactly by definition, though four significant figures suffice here. Its size makes the mass of a mole in grams match, for all practical purposes, the mass of one particle in atomic mass units, so atomic weights double as molar masses.
+
+The molar mass of a compound is the sum of the atomic weights in its formula. For salicylic acid, $\mathrm{C_7H_6O_3}$,
+
+$$M = 7(12.011) + 6(1.008) + 3(15.999) = 138.122\ \text{g/mol}$$
+
+Likewise, acetic anhydride, $\mathrm{C_4H_6O_3}$, has 102.089 g/mol and aspirin, $\mathrm{C_9H_8O_4}$, has 180.159 g/mol. Divide by a molar mass to go from grams to moles, and multiply by it to go back. A tablet holding 0.325 g of aspirin contains
+
+$$0.325\ \text{g} \times \frac{1\ \text{mol}}{180.159\ \text{g}} = 1.804 \times 10^{-3}\ \text{mol}$$
+
+$$1.804 \times 10^{-3}\ \text{mol} \times \frac{6.022 \times 10^{23}}{1\ \text{mol}} = 1.09 \times 10^{21}\ \text{molecules}$$
+
+with one extra digit kept in the first line for the second. Notice also that equal masses of different substances hold different numbers of particles: a gram of acetic anhydride holds more molecules than a gram of salicylic acid, because its molecules are lighter. That fact sits behind the misreading discussed near the end of the unit.
+
+### Molarity
+
+For a solution, a volume is easier to measure than a mass, and molarity links volume to moles:
+
+$$c = \frac{n_{\text{solute}}}{V_{\text{solution}}} \qquad \text{in mol/L, written M}$$
+
+The volume is that of the finished solution, not of the water added, which is why careful work uses a volumetric flask: dissolve the solute in part of the water, then fill to the etched line.
+
+Normal saline, used in intravenous drips, contains 9.00 g of sodium chloride (58.44 g/mol) in each liter:
+
+$$\frac{9.00\ \text{g}}{1\ \text{L}} \times \frac{1\ \text{mol}}{58.44\ \text{g}} = 0.154\ \text{mol/L} = 0.154\ \text{M}$$
+
+A 0.500 L bag therefore holds $0.500\ \text{L} \times 0.154\ \text{mol/L} = 0.0770\ \text{mol}$ of NaCl, or 4.50 g. Each formula unit releases one sodium ion and one chloride ion, so the bag holds 0.0770 mol of each ion.
+
+Dilution adds solvent and nothing else, so the moles of solute stay fixed and $c_1 V_1 = c_2 V_2$. Diluting 25.0 mL of the saline to 100.0 mL gives $0.154\ \text{M} \times 25.0\ \text{mL} / 100.0\ \text{mL} = 0.0385\ \text{M}$: the same salt in four times the volume.
+
+![The mole map: every conversion runs through moles](../assets/figures/unit-01/mole-map.svg){fig-alt="Diagram with moles at the center. Mass converts to moles by dividing by molar mass, particles by dividing by 6.022 x 10^23 per mol, solution volume by multiplying by molarity; a mole ratio links to moles of another substance."}
+
+The mole map gathers this section into one picture. Each quantity connects to moles through one factor, multiplying one way and dividing the other: molar mass for mass, the Avogadro constant for particles, molarity for volume of solution. The mole-ratio arrow on the right, the subject of the next section, is the only place where one substance turns into another. No arrow joins the grams of one substance to the grams of another; that route always runs through moles.
+
+## Reading a balanced equation
+
+### Balancing by conserving atoms
+
+A chemical equation says that atoms are conserved: every atom present before the reaction is present after it, only rearranged. Balancing means choosing coefficients so that each element has the same count on both sides. Change coefficients, never subscripts; changing $\mathrm{H_2O}$ to $\mathrm{H_2O_2}$ turns water into hydrogen peroxide.
+
+Take cellular respiration, starting from the unbalanced skeleton:
+
+$$\mathrm{C_6H_{12}O_6 + O_2 \longrightarrow CO_2 + H_2O}$$
+
+Balance first the elements found in only one substance on each side, and leave a free element, here oxygen, until last. The six carbon atoms in glucose need 6 carbon dioxide molecules, and its twelve hydrogen atoms need 6 water molecules. The right side now holds 12 + 6 = 18 oxygen atoms. Glucose supplies 6, so 6 molecules of oxygen gas must supply the other 12:
+
+$$\mathrm{C_6H_{12}O_6 + 6\,O_2 \longrightarrow 6\,CO_2 + 6\,H_2O}$$
+
+A final full count, carbon 6 and 6, hydrogen 12 and 12, oxygen 18 and 18, catches the common slip of fixing one element while unbalancing another.
+
+### Mole ratios
+
+Coefficients count particles, so they also count moles: 1 mol of glucose reacts with 6 mol of oxygen to give 6 mol each of carbon dioxide and water. Any two coefficients form a mole ratio, a conversion factor between two substances in the same reaction, such as
+
+$$\frac{6\ \mathrm{mol\ O_2}}{1\ \mathrm{mol\ C_6H_{12}O_6}}$$
+
+Getting from grams of one substance to grams of another then takes three steps: grams to moles, moles to moles, moles to grams. The oxygen needed to oxidize 1.00 g of glucose (180.156 g/mol) completely is
+
+$$1.00\ \text{g glucose} \times \frac{1\ \text{mol}}{180.156\ \text{g}} \times \frac{6\ \mathrm{mol\ O_2}}{1\ \text{mol glucose}} \times \frac{31.998\ \text{g}}{1\ \mathrm{mol\ O_2}} = 1.07\ \mathrm{g\ O_2}$$
+
+The same route gives 1.47 g of carbon dioxide and 0.600 g of water. Mass is conserved, 2.07 g on each side, but moles of molecules are not: for each mole of glucose, 7 mol of reactant molecules become 12 mol of product molecules. Atoms and mass balance in every reaction; mole totals usually do not.
+
+### Limiting reactant and percent yield
+
+Reactants are seldom mixed in exactly the ratio the equation calls for, so one runs out first and the reaction stops there. Picture a bicycle shop with 10 frames and 16 wheels, where each bicycle needs one frame and two wheels. Wheels outnumber frames, yet the wheels run out first: 16 wheels make 8 bicycles and leave 2 frames idle. What decides is each supply compared with how much of it each bicycle uses.
+
+In chemistry the coefficients play that part. Convert each reactant to moles and divide by its own coefficient; the smallest quotient marks the limiting reactant. Equivalently, use a mole ratio to find how much of one reactant the other would need, and compare that with what is there.
+
+The figure shows the effect on the product. A 0.243 g strip of magnesium, 10.0 mmol, sits in a flask while 1.00 M hydrochloric acid is added a little at a time:
+
+$$\mathrm{Mg(s) + 2\,HCl(aq) \longrightarrow MgCl_2(aq) + H_2(g)}$$
+
+![Hydrogen formed as acid is added to a fixed amount of magnesium](../assets/figures/unit-01/hydrogen-vs-acid-added.svg){fig-alt="Modeled line of hydrogen formed against 1.00 M HCl added to 0.243 g Mg: it rises 1 mmol per 2 mL up to 20.0 mL, then stays flat at 10.0 mmol because the magnesium is used up."}
+
+The curve is a model, computed by assuming each portion of acid reacts completely, not a set of measurements. At first the acid is limiting: every 2 mmol of HCl releases 1 mmol of hydrogen, so the line climbs with a slope of one half. At 20.0 mL the flask has received 20.0 mmol of HCl, twice the magnesium, and both run out together. Beyond that the magnesium is limiting, and the hydrogen holds at 10.0 mmol. The break sits at twice the moles of magnesium, not at equal moles: the coefficient of 2 is written into the graph.
+
+The product calculated from the limiting reactant is the theoretical yield, a ceiling that real work rarely reaches. Some reactant fails to react, side reactions make other products, and a little product is lost in every transfer and rinse. The amount collected, the actual yield, is compared with the ceiling as
+
+$$\text{percent yield} = \frac{\text{actual yield}}{\text{theoretical yield}} \times 100\%$$
+
+A low percent yield signals losses worth finding. One above 100 means the weighed product is impure, most often still wet.
+
+## Worked example: limiting reactant and yield in an aspirin synthesis
+
+The student mixed 2.76 g of salicylic acid with 2.55 g of acetic anhydride and collected 2.95 g of dry aspirin. Which reactant was limiting, how much of the other was left over, and what were the theoretical and percent yields?
+
+**Step 1: check the balanced equation.**
+
+$$\mathrm{C_7H_6O_3 + C_4H_6O_3 \longrightarrow C_9H_8O_4 + C_2H_4O_2}$$
+
+Carbon gives $7 + 4 = 9 + 2 = 11$, hydrogen $6 + 6 = 8 + 4 = 12$, and oxygen $3 + 3 = 4 + 2 = 6$. The equation is balanced with every coefficient equal to 1.
+
+**Step 2: find the molar masses.** Salicylic acid has 138.122 g/mol, acetic anhydride 102.089 g/mol, aspirin 180.159 g/mol and acetic acid 60.052 g/mol. Both sides add up to 240.211 g/mol, as conservation of mass requires when every coefficient is 1.
+
+**Step 3: convert each mass to moles.**
+
+$$n_{\text{salicylic acid}} = 2.76\ \text{g} \times \frac{1\ \text{mol}}{138.122\ \text{g}} = 0.0200\ \text{mol}$$
+
+$$n_{\text{acetic anhydride}} = 2.55\ \text{g} \times \frac{1\ \text{mol}}{102.089\ \text{g}} = 0.0250\ \text{mol}$$
+
+**Step 4: find the limiting reactant.** To react completely, the salicylic acid would need
+
+$$0.0200\ \text{mol salicylic acid} \times \frac{1\ \text{mol acetic anhydride}}{1\ \text{mol salicylic acid}} = 0.0200\ \text{mol acetic anhydride}$$
+
+and the flask holds 0.0250 mol. Salicylic acid runs out first, so it is the limiting reactant and acetic anhydride is in excess, even though salicylic acid has the larger mass. Its molecules are heavier, so its larger mass holds fewer of them.
+
+**Step 5: build the before, change and after table.** With every coefficient equal to 1, each reactant falls and each product rises by the same 0.0200 mol.
+
+![Before, change and after table for the aspirin synthesis](../assets/figures/unit-01/aspirin-bca-table.svg){fig-alt="Table in moles: salicylic acid 0.0200 to 0, acetic anhydride 0.0250 to 0.0050 (0.51 g), aspirin 0 to 0.0200 (3.60 g), acetic acid 0 to 0.0200 (1.20 g). Mass in and out are both 5.31 g."}
+
+The after row shows salicylic acid at zero, which is exactly what limiting means. The leftover anhydride is $0.0250 - 0.0200 = 0.0050$ mol, and the subtraction keeps only two significant figures. In grams, 2.04 g of the anhydride reacted, so 0.51 g remains.
+
+**Step 6: compute the theoretical yield.** Using the unrounded amount of the limiting reactant,
+
+$$0.019982\ \text{mol} \times \frac{1\ \mathrm{mol\ C_9H_8O_4}}{1\ \mathrm{mol\ C_7H_6O_3}} \times \frac{180.159\ \text{g}}{1\ \mathrm{mol\ C_9H_8O_4}} = 3.60\ \text{g aspirin}$$
+
+That is about $1.20 \times 10^{22}$ molecules, one for each molecule of salicylic acid. The reaction also makes 0.0200 mol, or 1.20 g, of acetic acid.
+
+**Step 7: compute the percent yield.**
+
+$$\text{percent yield} = \frac{2.95\ \text{g}}{3.60\ \text{g}} \times 100\% = 81.9\%$$
+
+**Checking the result.** The mass balances: 5.31 g went in, and the aspirin, acetic acid and leftover anhydride add up to $3.60 + 1.20 + 0.51 = 5.31$ g. The percent yield is under 100, as it must be for a dry, pure product, and about 82 percent is plausible when some aspirin stays dissolved in the cold rinse water and some clings to the filter paper. Three-figure masses gave three-figure results. Had you called acetic anhydride limiting because its mass was smaller, you would have predicted $0.0250\ \text{mol} \times 180.159\ \text{g/mol} = 4.50\ \text{g}$ of aspirin, a ceiling the student could never reach.
+
+## Worked example: measuring chloride in a well-water sample
+
+A family's well sits near a road salted every winter. A water-testing lab measures its chloride by titration with silver nitrate from a buret; silver chloride is so insoluble that practically every chloride ion ends up in the white precipitate:
+
+$$\mathrm{Ag^+(aq) + Cl^-(aq) \longrightarrow AgCl(s)}$$
+
+An indicator in the flask changes color once the chloride is used up and excess silver ion appears.
+
+**Step 1: prepare a stock solution.** The lab makes 250.0 mL of 0.1000 M silver nitrate, $\mathrm{AgNO_3}$, with molar mass 169.872 g/mol. Molarity is per liter, so the volume enters as 0.2500 L:
+
+$$0.2500\ \text{L} \times \frac{0.1000\ \text{mol}}{1\ \text{L}} = 0.02500\ \text{mol}, \qquad 0.02500\ \text{mol} \times \frac{169.872\ \text{g}}{1\ \text{mol}} = 4.247\ \text{g}$$
+
+The weighed solid is dissolved in a 250 mL volumetric flask, which is then filled to the line.
+
+**Step 2: dilute it.** Diluting 10.00 mL of the stock to 100.0 mL in a volumetric flask leaves the moles of silver nitrate unchanged, so
+
+$$c_2 = \frac{c_1 V_1}{V_2} = \frac{0.1000\ \text{M} \times 10.00\ \text{mL}}{100.0\ \text{mL}} = 0.01000\ \text{M}$$
+
+The milliliters cancel, so a dilution needs no conversion to liters.
+
+**Step 3: titrate the sample.** A 50.00 mL portion of the well water needs 12.68 mL of the diluted titrant to reach the color change:
+
+$$12.68\ \text{mL} \times \frac{1\ \text{L}}{1000\ \text{mL}} \times \frac{0.01000\ \text{mol}}{1\ \text{L}} = 1.268 \times 10^{-4}\ \mathrm{mol\ Ag^+}$$
+
+**Step 4: use the mole ratio.** One silver ion takes up one chloride ion, so the sample held $1.268 \times 10^{-4}$ mol of chloride, a concentration of $1.268 \times 10^{-4}\ \text{mol} / 0.05000\ \text{L} = 2.536 \times 10^{-3}\ \text{M}$.
+
+**Step 5: convert to milligrams per liter**, the unit water reports use, with 35.45 g/mol for chlorine:
+
+$$1.268 \times 10^{-4}\ \text{mol} \times \frac{35.45\ \text{g}}{1\ \text{mol}} = 4.495 \times 10^{-3}\ \text{g} = 4.495\ \text{mg}, \qquad \frac{4.495\ \text{mg}}{0.05000\ \text{L}} = 89.90\ \text{mg/L}$$
+
+Every measured input has four significant figures, so the result keeps four.
+
+**Step 6: see why the dilution was worth it.** The undiluted stock would have needed only about 1.27 mL. A buret reading uncertainty of about 0.02 mL is over 1 percent of 1.27 mL but under 0.2 percent of 12.68 mL, so the tenfold dilution made the reading ten times more precise in relative terms.
+
+**Checking the result.** A rough estimate agrees: 13 mL of 0.01 M titrant is about 0.13 mmol, or about 4.5 mg of chloride in a twentieth of a liter, roughly 90 mg/L. The precipitate would weigh only 18.17 mg ($1.268 \times 10^{-4}$ mol at 143.318 g/mol), a small amount to filter, dry and weigh without loss, which is one reason the lab measures a volume instead. Finally, 90 mg/L is below 250 mg/L, the level the US Environmental Protection Agency recommends as an upper limit for chloride in drinking water because of its salty taste: the road salt shows, but the water stays within that guideline.
+
+### The same reasoning in a new setting: how much acid an antacid tablet can neutralize
+
+A chewable antacid tablet contains 0.500 g of calcium carbonate. Its capacity can be tested against a stand-in for stomach acid, 0.100 M hydrochloric acid. The fizz you see is carbon dioxide:
+
+$$\mathrm{CaCO_3(s) + 2\,HCl(aq) \longrightarrow CaCl_2(aq) + H_2O(l) + CO_2(g)}$$
+
+The reasoning is the chloride titration run in the other direction: a known mass, a mole ratio, and a molarity that turns moles into a volume. With 100.086 g/mol for calcium carbonate,
+
+$$0.500\ \text{g} \times \frac{1\ \text{mol}}{100.086\ \text{g}} = 4.9957 \times 10^{-3}\ \mathrm{mol\ CaCO_3}$$
+
+Each mole of carbonate uses two moles of acid, so the tablet can neutralize $2 \times 4.9957 \times 10^{-3} = 9.9914 \times 10^{-3}$ mol of HCl, and the molarity turns that into a volume:
+
+$$9.9914 \times 10^{-3}\ \text{mol} \times \frac{1\ \text{L}}{0.100\ \text{mol}} = 0.0999\ \text{L} = 99.9\ \text{mL}$$
+
+One tablet takes up roughly a tenth of a liter of this acid. The 2 to 1 ratio does real work here: a 1 to 1 ratio used out of habit would predict half that volume and make the tablet look half as effective as it is. The tablet also releases $5.00 \times 10^{-3}$ mol of carbon dioxide, 0.220 g of gas.
+
+## A misreading to avoid
+
+The misreading goes like this: the reactant with the smaller mass is the limiting reactant. A more careful-sounding version says the reactant with fewer moles is limiting. Both versions fail, for two separate reasons.
+
+First, grams do not count particles: in the aspirin example, salicylic acid had the larger mass and was still the limiting reactant.
+
+Second, even moles have to be compared through the coefficients. Take methane burning in a gas furnace:
+
+$$\mathrm{CH_4(g) + 2\,O_2(g) \longrightarrow CO_2(g) + 2\,H_2O(g)}$$
+
+Suppose 8.00 g of methane, 0.499 mol at 16.043 g/mol, meets 24.0 g of oxygen, 0.750 mol at 31.998 g/mol. Methane has the smaller mass and the fewer moles, so both versions pick it. But 0.499 mol of methane needs twice as much oxygen, almost a full mole, and only 0.750 mol is there, so oxygen runs out first. Dividing by the coefficients shows it at once: $0.499/1 = 0.499$ for methane against $0.750/2 = 0.375$ for oxygen. The oxygen burns 0.375 mol of methane, leaves 1.98 g of methane unburned, and makes 16.5 g of carbon dioxide.
+
+This is the bicycle shop again, and it matters in practice: a flame short of oxygen also turns part of the carbon into toxic carbon monoxide, which is why gas furnaces and boilers are adjusted to run with some excess air. The protective habit is short: convert to moles, divide by the coefficients, and only then decide.
+
+## Try it yourself
+
+These are for practice; nothing here is handed in.
+
+1. A beaker's mass is recorded as 52.4 g on one balance and a powder sample's as 0.3815 g on another. How many significant figures does each have, and how should their combined mass be reported? Why does the leftover 0.0050 mol of acetic anhydride in the aspirin example have only two?
+2. An ibuprofen tablet holds 0.200 g of ibuprofen, $\mathrm{C_{13}H_{18}O_2}$. Trace a route on the mole map, then find the molar mass, the moles in the tablet and the number of molecules. The count should fall between $10^{20}$ and $10^{21}$.
+3. The thermite reaction, used to weld railway rails, is $\mathrm{Fe_2O_3(s) + 2\,Al(s) \longrightarrow Al_2O_3(s) + 2\,Fe(l)}$. A charge holds 50.0 g of iron(III) oxide and 20.0 g of aluminum. Find the limiting reactant, the theoretical yield of iron and the excess left over, then the percent yield if 31.2 g of iron is recovered. Which reactant would the misreading pick? The theoretical yield should be a little under 35 g.
+4. A cell-biology lab needs 500.0 mL of 0.250 M glucose stock, $\mathrm{C_6H_{12}O_6}$ at 180.156 g/mol. What mass of glucose is weighed out, and what volume of the stock, diluted to 100.0 mL, gives a 5.00 mM medium (a millimolar is a thousandth of a mole per liter)? Say why that volume is much smaller than 100 mL.
+5. Another antacid uses magnesium hydroxide: $\mathrm{Mg(OH)_2(s) + 2\,HCl(aq) \longrightarrow MgCl_2(aq) + 2\,H_2O(l)}$. What volume of 0.100 M HCl can 0.400 g of it neutralize? Compare its capacity per gram with the calcium carbonate tablet and explain the difference with molar masses; magnesium hydroxide should come out ahead.
+
+## Where to read more
+
+These notes are the course text. For a second explanation and more examples, [OpenStax Chemistry 2e](https://openstax.org/books/chemistry-2e/pages/1-introduction) covers this unit in three places: Chapter 1, Essential Ideas, for measurement, significant figures and dimensional analysis; Chapter 3, Composition of Substances and Solutions, for the mole, molar mass and molarity; and Chapter 4, Stoichiometry of Chemical Reactions, for balancing, mole ratios, limiting reactants, yields and titrations. The [syllabus](../syllabus.qmd) shows where this unit sits in the course, and the [resources page](../resources/index.qmd) gathers its other free materials.
+
+## Where this goes next
+
+Moles become the common currency of the rest of the course. In [Unit 2](unit-02.qmd), the moles of a gas join pressure, volume and temperature in the ideal gas law, $PV = nRT$, and gas stoichiometry predicts the volume of hydrogen from the magnesium strip or of carbon dioxide from the antacid tablet. In [Unit 3](unit-03.qmd), reaction heats are reported per mole of reaction as written, so the limiting reactant that set the yield here also sets how much heat a reaction gives off.

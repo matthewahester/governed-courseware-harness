@@ -1,0 +1,73 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape). v3-native.
+id: contract:polish_recheck_receipt
+kind: artifact_contract
+version: 0.2.0
+title: Polish recheck receipt
+owner: polish
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+version_note: >
+  `version` is the CANONICAL RECORD (shape) version of this contract, reconciled to 0.2.0 with the closure
+  protocol. It is a DIFFERENT thing from the `protocol_version` field an instance carries, which is the
+  RUNTIME closure-protocol version it was produced under (polish_closure.PROTOCOL_VERSION, currently 0.2.0).
+  They are aligned at 0.2.0 today and move together, but a record-shape change and a protocol change are
+  distinct events. Structural validation and runtime re-derivation accept only the current protocol_version;
+  a record at a historical version (e.g. 0.1.0) is preserved as history and does not re-derive a current
+  verified_closed until a real operation re-records it.
+summary: >
+  Durable evidence that ONE required check actually executed, what it was executed against, and what it
+  observed. A receipt exists so that "the required checks passed" is a statement someone can re-derive
+  rather than a claim someone made.
+why_every_binding_is_present: >
+  Each field below closes a specific way a check could pass while proving nothing: the wrong file
+  (live_target), the wrong bytes (live_postimage_sha256), the sandbox copy instead of the course
+  (checked_live_artifact), a different approved change (repair_batch_ref, expected_output_sha256), a
+  different profile or a superseded version (profile_ref, profile_version), a different finding
+  (source_finding_ref), a different handoff (handoff_digest), or a check that never ran at all (executed).
+required_fields:
+  - schema_type                 # polish_recheck_receipt
+  - protocol_version
+  - check_id                    # must resolve in the trusted registry
+  - check_impl                  # the internal implementation that ran
+  - check_version
+  - source_finding_ref
+  - source_operation_id
+  - handoff_digest              # the handoff this receipt was issued under
+  - repair_operation_id
+  - repair_batch_ref
+  - artifact_root_id
+  - live_target
+  - live_postimage_sha256       # the artifact state the check actually saw
+  - checked_live_artifact       # must be true; a sandbox result closes nothing
+  - executed                    # false is recorded, never omitted
+  - result                      # passed_automated | failed | not_applicable
+  - receipt_digest              # recomputed on load
+optional_fields:
+  - expected_output_sha256
+  - profile_ref
+  - profile_version
+  - detail                      # what the check observed, in one line
+  - date
+  - limitations
+result_enum: [passed_automated, failed, not_applicable]
+result_note: >
+  These are automation-permitted results only. A receipt may never carry a human-reserved certification;
+  automation records what it observed and stops there.
+re_verification_rule: >
+  A receipt is re-verified at closure time against the handoff, the applied batch, the pinned profile, and
+  the LIVE artifact as they are then. Any mismatch — including a live artifact that changed after the check
+  ran — invalidates the receipt for closure purposes. The stored fields are claims; the re-derivation is
+  the evidence.
+honest_limit: >
+  A receipt is auditable and re-derived, NOT cryptographically unforgeable. Its digest catches a
+  hand-edited field. The substantive defence is that closure re-checks its claims against the live
+  artifact, the applied batch, and the pinned profile — facts that cannot be fabricated in `_state` without
+  actually performing the repair.
+checked_by: check:polish_repair_closure
+governed_by: policy:polish_recheck_and_closure
+limitations: >
+  Evidence that a named check ran and what it saw. It certifies no correctness, accessibility, source
+  legality, or release readiness.

@@ -1,0 +1,67 @@
+# BAD fixture — a conflicts_with block names no source. A disclosed conflict that does not say WHAT it
+# conflicts with discloses nothing a reader can check.
+schema_type: instructor_guide_control_selection
+decisions:
+  - decision_id: fixture_selection
+    decision_type: instructor_guide_control_selection
+    decision_maker: A Named Human
+    decision_source: explicit_decision_file
+    date: "2026-07-27"
+    status: ready_for_human_review
+    profile_ref: template_profile:instructor_guide_compact_meeting_notes
+    profile_version: "0.3.0"
+    course_identity: course:synthetic-fixture-course
+    prepared_evidence: >
+      A synthetic fixture record used only to exercise the control-selection checker; it describes no real
+      course and binds no real profile.
+    selection:
+      selected: false
+      teaching_controls:
+        interaction_model:
+          proposed_value: quiet_class_fallback
+          evidence_basis: a synthetic basis line long enough to count as substantive for the checker
+        class_time_stance:
+          proposed_value: do_not_re_narrate_the_page
+          evidence_basis: a synthetic basis line long enough to count as substantive for the checker
+        fallback_depth:
+          proposed_value: embedded_example_plus_reference
+          evidence_basis: a synthetic basis line long enough to count as substantive for the checker
+        site_role:
+          proposed_value: shared_instructional_spine
+          evidence_basis: a synthetic basis line long enough to count as substantive for the checker
+          conflicts_with:
+            what_the_source_records: the synthetic document records the opposite role for the site
+            status: unresolved
+      presentation_controls:
+        granularity:
+          proposed_value: one_meeting
+          evidence_basis: a synthetic basis line long enough to count as substantive for the checker
+        audience:
+          proposed_value: co_instructor
+          evidence_basis: a synthetic basis line long enough to count as substantive for the checker
+        output_extent:
+          proposed_value: a two-page core meeting spread
+          evidence_basis: a synthetic basis line long enough to count as substantive for the checker
+        register_legend:
+          proposed_value: shown
+          evidence_basis: a synthetic basis line long enough to count as substantive for the checker
+        role_set:
+          proposed_value: all required roles
+          evidence_basis: a synthetic basis line long enough to count as substantive for the checker
+    unselected_controls:
+      - control_id: meeting_emphasis
+        reason: meeting-scope, optional and non-inheriting, so it is chosen per meeting and never carried over
+      - control_id: named_confusion
+        reason: meeting-scope, optional and non-inheriting, so it is chosen per meeting and never carried over
+      - control_id: scope_boundary
+        reason: meeting-scope, optional and non-inheriting, so it is chosen per meeting and never carried over
+    grants_no_authority:
+      write_authorization: false
+      correctness_certification: false
+      accessibility_certification: false
+      release_authority: false
+      operating_authorization: false
+    limitations: synthetic fixture; records nothing real and binds nothing
+# The self-test asserts this fixture is rejected FOR THIS REASON, not merely rejected.
+bad_for: [instructor_guide_control_selection]
+expect_error_contains: 'conflicts_with missing source'

@@ -1,0 +1,266 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape). v3-native.
+# EXTENDS the existing template/profile architecture (contract:template_profile) with one further
+# template_kind. It is NOT a parallel profile system: an instructor guide profile is an ordinary canonical
+# template_profile record, registered in the same registry, selected through the same
+# contract:template_profile_selection, and bound by the same authority-safety rules.
+#
+# HOME vs OWNER vs SURFACE — three different things, deliberately not collapsed. The FILE is homed under
+# contracts/authoring/ because that is the canonical home every template_profile CONTRACT already uses
+# (contract:template_profile, contract:template_profile_selection, contract:course_family_page_profile,
+# contract:artifact_accessibility_profile), and splitting that family across directories would create a
+# second home for the same kind of record. The OWNER is `polish`, because the artifact this profile shapes
+# belongs to the Instructor Guide Polish tool family (policy:instructor_guide). The SURFACE is `private`,
+# because an instructor guide is a private document with no public render path.
+id: contract:instructor_guide_profile
+kind: artifact_contract
+version: 0.4.0
+title: Instructor guide profile
+owner: polish
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+governing_model: docs/instructor-guide-model.md
+summary: >
+  A reusable, declarative description of how ONE kind of instructor-facing guide is shaped: which structural
+  roles it carries, which REGISTER each role belongs to (derived | selected | guide_suggestion | common |
+  section_variable, or the `mixed` container), the closed assessment-metadata vocabulary it documents (the
+  trusted reader alone enforces it; a selected profile cannot reconfigure it), and what it explicitly does not
+  claim. It is keyed by
+  artifact type + granularity + surface + audience (docs/instructor-guide-model.md section 8) and is shared
+  across every course whose guides match it. It SHAPES a guide; it certifies nothing and authorizes nothing.
+why_its_own_template_kind: >
+  A guide is not a page. Page anatomy (course_family_page_anatomy) describes a public artifact's section
+  spine against a course's own conventions; accessibility (artifact_accessibility_profile) describes source
+  conditions against a WCAG target. An instructor guide profile describes a PRIVATE artifact whose content
+  mixes OBSERVED FACT with RECORDED HUMAN CHOICE, and whose central invariant — register attribution — has no
+  analogue in either. A separate template_kind keeps the records unambiguous about which engine owns them, and
+  makes a selection asking for one kind structurally unable to resolve another.
+template_kind: instructor_guide_profile
+profile_key:
+  # A profile is keyed by four things and shared across courses that match (model section 8).
+  - artifact_type              # e.g. instructor_meeting_guide
+  - granularity                # one_meeting | one_week
+  - surface                    # public | private | lms  (this family: private only)
+  - audience                   # self | co_instructor | course_version_instructor
+register_entry_fields:
+  - register_id                # one of the governed registers
+  - display_label              # the INSTRUCTOR-FACING label; governed, not decorative (see below)
+  - gloss
+required_fields:
+  - id
+  - kind                       # template_profile
+  - template_kind              # instructor_guide_profile
+  - version
+  - title
+  - surface                    # must equal the key surface; private in this family
+  - lifecycle                  # proposed | active | deprecated  (descriptive; grounds nothing — see below)
+  - provenance
+  - intended_artifact_family   # the artifact type + granularity + audience this profile applies to
+  - selection_evidence         # why THIS artifact/granularity/audience needs this profile
+  - artifact_type
+  - granularity
+  - audience
+  - overrides_controls         # must be exactly false
+  - does_not_override          # must include boundary, release, correctness, source, security
+  - grants_no_authority        # the five explicit false declarations (see below)
+  - inherited_controls         # the controls this profile defers to (incl. the boundary + release controls)
+  - registers                  # the closed register vocabulary this profile attributes roles to (five members)
+  - teaching_controls          # the closed selected-control set, each with its option set (model section 5)
+  - presentation_controls      # the closed selected presentation-control set (model section 5)
+  - assessment_projection      # the CLOSED vocabulary it documents; never a reader/customization input
+  - roles                      # the guide's structural roles; each carries a register + applicability
+  - output_extent              # the PREFERRED RENDERED target (model section 8); replaces the v0.1.0 length_ceiling
+  - non_claims                 # what a guide built to this profile does NOT assert (model section 10)
+optional_fields:
+  - selection_decision_ref     # a recorded human teaching/presentation SELECTION; REQUIRED iff lifecycle is active
+  - lifecycle_note
+  - section_variable_slots     # the named, mandatory-EMPTY recipient slots; REQUIRED iff audience is
+                               #   co_instructor and FORBIDDEN iff audience is course_version_instructor
+  - meeting_scopes             # REQUIRED iff granularity is one_week: the meetings a week guide covers, each
+                               #   {scope_id, preferred_label}; the axis a `scope: meeting` role repeats along
+  - applicability_note
+  - unresolved_decisions       # open human decisions the profile RECORDS and does not answer
+  - limitations
+role_entry_fields:
+  - role_id                    # the semantic identity of the role
+  - preferred_label            # this family's display vocabulary; separate from role_id on purpose
+  - scope                      # guide (default; appears once) | meeting (instantiated once per meeting_scope)
+  - render_as                  # list | prose — how the role's claims are laid out; DECLARED, never
+                               #   inferred from claim length (a length heuristic reshapes a role page to page)
+  - register                   # an attributable register, or `mixed` (a container, not a source)
+  - contributing_registers     # REQUIRED iff register is `mixed`; two or more ATTRIBUTABLE registers
+  - child_claim_attribution    # REQUIRED iff register is `mixed`; must be `required`
+  - applicability              # required | advisory | conditional | not_applicable
+  - required_kind              # content | presence — REQUIRED iff a required role may be filled by a draft
+  - order_index
+  - source_basis               # for a derived role: the artifact kind it is read from
+  - control_ref                # for a selected role: which teaching/presentation control supplies it
+  - claim_ceiling              # what the role's content amounts to
+  - non_claim                  # what it does NOT prove (model section 10)
+teaching_control_entry_fields:
+  - control_id                 # one of the closed governed set
+  - selection_scope            # term | meeting — the rhythm at which the choice is made (see below)
+  - option_set                 # the governed values, OR
+  - value_shape                # the declared shape, for a free-text control
+  - gloss
+  - why_not_derivable          # why the harness may never infer it
+governed_vocabularies:
+  registers: [derived, selected, guide_suggestion, common, section_variable, mixed]
+  attributable_registers: [derived, selected, guide_suggestion, common, section_variable]   # `mixed` is a CONTAINER, not a source
+  granularity: [one_meeting, one_week]
+  audience: [self, co_instructor, course_version_instructor]
+  role_scope: [guide, meeting]
+  render_as: [list, prose]
+  applicability: [required, advisory, conditional, not_applicable]
+  required_kind: [content, presence]
+  selection_scope: [term, meeting]
+  teaching_control_ids: [interaction_model, class_time_stance, meeting_emphasis, named_confusion,
+                         scope_boundary, fallback_depth, site_role]
+  presentation_control_ids: [granularity, audience, output_extent, role_set, register_legend]
+  assessment_projection_fields: [assessment_ref, manifest_path, assessment_type, slot, week,
+                                 declared_minutes, declared_band, companion_exists, workflow_status]
+register_attribution_is_total_and_exclusive: >
+  EVERY role carries exactly ONE register, and every ATOMIC CLAIM a guide renders carries exactly one.
+  Attribution is TOTAL — a role with no register is a structural error, not a default — and EXCLUSIVE — a role
+  may not carry two.
+display_labels_are_governed: >
+  Each register entry MUST carry a display_label, the form a guide shows a reader. The labels are part of the
+  control, not presentation polish. `common` MUST render as a COURSE COMMITMENT (a label naming the sealed
+  syllabus), because the bare word "common" reads as "the usual thing we both do" when it means the syllabus
+  committed to this and neither instructor may quietly re-decide it — a colleague who misreads that one label
+  misreads the only register that binds them. `guide_suggestion` MUST render in a form carrying DRAFT and UNREVIEWED
+  at the point of use, not only in a legend.
+mixed_is_a_container_not_a_register: >
+  `mixed` declares that a role's material SPANS registers; it is not itself a source of anything. A `mixed`
+  role MUST name two or more contributing registers (each an attributable register, never `mixed` itself) AND
+  MUST declare child_claim_attribution: required, meaning every atomic claim it renders carries its own
+  register mark. A mixed role that renders as one undifferentiated paragraph has defeated the model, so a
+  mixed role missing either declaration is a structural error. WHERE THE GUARANTEE LIVES: this contract's
+  checker enforces the DECLARATION only. Enforcing that a PRODUCED guide actually marks its child claims
+  requires a renderer this tranche does not build, and is an implementation-tranche obligation
+  (docs/instructor-guide-model.md section 12). The two halves are never conflated.
+the_guide_suggestion_register: >
+  `guide_suggestion` carries teaching support the HARNESS ITSELF DRAFTED — alternate examples, solution sketches for
+  those examples, pacing suggestions, likely misconceptions, alternate explanations, optional questions. It is
+  unreviewed and endorsed by nobody. A guide_suggestion claim may never appear as another register, may never satisfy
+  a required role or close a finding, may never become `selected` except through a recorded human selection
+  event, may never carry or reconstruct private assessment material (a sketch is only ever for an example the
+  guide itself drafted), and may never assert timing as fact. It is CORRECTNESS-SENSITIVE by default and caps
+  at ready_for_human_review. A role whose OWN register is `guide_suggestion` may therefore NOT be
+  `applicability: required` — drafted filler is not structurally obligatory.
+required_kind_separates_presence_from_standing: >
+  `applicability` alone carried two different meanings, and they are now split. A required role declares
+  `required_kind: content` (the slot must appear AND its content has standing) or `required_kind: presence`
+  (the slot must appear, and drafted content may fill it WITHOUT being endorsed). A required `mixed` role
+  whose contributing registers include `guide_suggestion` MUST declare `presence`; declaring `presence` on a
+  role no draft can fill is refused, because it would quietly lower a slot that should carry full standing.
+  This closes the route a one-word edit would otherwise open: `register: mixed` reaches the same place as
+  `register: guide_suggestion` without tripping the never-required guard, and the difference between the two
+  is now a DECLARED claim a checker reads rather than a promise made in prose.
+the_section_variable_rule: >
+  A section_variable slot belongs to the RECEIVING instructor. A profile DECLARES the slot; a guide NAMES it
+  and leaves it EMPTY. A profile may not carry a filled section-variable value, a default for one, or an
+  example value that could be copied forward. When audience is co_instructor the section_variable_slots block
+  is REQUIRED, because a recipient who never sees the slot never learns the field was theirs to fill.
+the_section_NEUTRAL_audience_is_the_other_branch_of_that_rule: >
+  ADDED AT v0.3.0. `course_version_instructor` is a THIRD audience, not a relabelling of co_instructor, and the
+  two differ in exactly the way the section-variable rule turns on. A co_instructor guide is prepared FROM one
+  section FOR another, so it must name the recipient's empty slots. A COURSE-VERSION guide belongs to no
+  section at all: it is written for whoever teaches this version of this course, names no section number, no
+  instructor of record, no room, no meeting time, no office hours, and no LMS shell, and carries no
+  section-specific dates or logistics. For that audience the section_variable_slots block and the
+  `section_variables` role are FORBIDDEN rather than required — a named-and-empty slot in a document written
+  for every section invites one section's fact to be written into the shared artifact, which is the
+  section-variable rule's own failure mode arriving from the opposite direction. Writable BLANK SPACE is not a
+  section-variable slot: it is unnamed, belongs to whoever holds the paper, and asserts nothing.
+a_WEEK_guide_repeats_roles_along_a_declared_MEETING_AXIS: >
+  ADDED AT v0.3.0. At granularity one_week a profile MUST declare `meeting_scopes` — the meetings the guide
+  covers, each with a scope_id and a preferred_label — and at least one role at `scope: meeting`. A guide then
+  instantiates each meeting-scoped role once per scope, and role identity in an assembled guide becomes the
+  pair (scope, role_id) rather than role_id alone. The axis is DECLARED rather than inferred from a calendar
+  for the same reason absence is data: a week whose Monday is a holiday has two meetings, and a guide that
+  repeated its per-meeting roles three times because most weeks have three would have invented a class
+  meeting. A `scope: meeting` role in a one_meeting profile is a structural error, because a one-meeting guide
+  has no axis to repeat along.
+selection_scope_is_orthogonal_to_attribution: >
+  Attribution answers WHO IS BEHIND A CLAIM; selection_scope answers HOW OFTEN IT IS CHOSEN. A term-scoped
+  SELECTED choice that holds across every meeting, and across both sections where one instructor's selection
+  covers both, is STILL `selected` — declinable, and breaking nothing if declined. Only the sealed syllabus
+  makes a claim `common`. A profile may not reclassify a wide-reaching selected choice as `common`.
+selection_scope_separates_two_rhythms: >
+  Every teaching control declares a selection_scope. A `term` control is chosen once and holds across
+  meetings — how a room is run does not change on a Wednesday. A `meeting` control is chosen per meeting and
+  may NEVER be carried forward from a sibling meeting, a sibling week, or a previous term: an emphasis that
+  belonged to one meeting is not an emphasis for the next, and reusing it silently would be the harness
+  inventing a teaching decision rather than carrying one. A term selection is what ACTIVATES a profile; a
+  meeting selection FILLS one guide. A control whose scope is undeclared is a structural error, because an
+  unscoped control is precisely the one that gets carried forward by accident.
+output_extent_is_a_rendered_target: >
+  REPLACES the v0.1.0 `length_ceiling`. A profile declares a PREFERRED RENDERED target (the first instance:
+  one two-page meeting spread, a single double-sided sheet) plus a counting basis. Source length is ADVISORY
+  GUIDANCE and NEVER a gate: no finding may be raised for a line count. The checker verifies that a target and
+  a basis are DECLARED; nothing in the repository renders anything, so nothing verifies a guide MEETS one, and
+  the profile may not imply otherwise.
+the_projection_is_closed: >
+  assessment_projection may name ONLY fields from governed_vocabularies.assessment_projection_fields, and a
+  profile may not extend that set. `companion_exists` is a BOOLEAN — that instructor-only material exists,
+  never any part of it. A manifest's free-text notes are CONTENT and are outside the projection. Widening the
+  projection is a wider CLAIM about what may be carried out of a private artifact and belongs in
+  policy:instructor_guide before it belongs here. The trusted selective reader owns the operational fixed
+  projection; selecting this profile cannot narrow, widen, or otherwise reconfigure that reader.
+posture_is_grounded_not_hand_set: >
+  A role marked `required` is BLOCKING only where its grounding holds — an inherited control the run actually
+  pins, or an ACTIVE human-selected profile. While a profile is `proposed`, required roles are evaluated at
+  ADVISORY posture and the downgrade is RECORDED, exactly as the Format-and-Course-Consistency evaluator
+  downgrades an ungrounded required expectation. A profile may not ground itself.
+lifecycle_and_selection: >
+  `lifecycle` is descriptive metadata and grounds nothing on its own (the same rule course_family_page_profile
+  and artifact_accessibility_profile are held to — a profile may not self-approve or self-select). A profile is
+  treated as ACTIVE by an operation ONLY when an external, human-recorded selection activates it: a profile at
+  lifecycle:active MUST carry selection_decision_ref (a tracked human record of
+  contract:instructor_guide_control_selection), and a profile at lifecycle:proposed MUST carry none. A
+  recorded selection is a human's DECISION about how they teach, never a recommendation this profile or the
+  harness endorses, and no check may score whether it was a good one.
+runtime_binding: >
+  The resolver request is the sole selector of an instructor-guide profile. A runbook declares only the
+  required `{template_kind: instructor_guide_profile, surface: private}` slot, and the resolver pins the
+  selected canonical profile's id, version, and path. An operation spec may retain an unversioned profile id
+  only as an assertion against that pin; it may not become a second selector or carry its own version. The
+  executor records contract:template_profile_application for the fields it materially consumes. That evidence
+  may name artifact-shape fields only; controls, authority, boundaries, source/security rules, release, and
+  the closed assessment projection remain outside profile customization.
+grants_no_authority:
+  summary: >
+    A mandatory, explicit block. Every key must be exactly false, checked statically by
+    check:instructor_guide_profile.
+  keys: [write_authorization, correctness_certification, accessibility_certification, release_authority, operating_authorization]
+forbidden:
+  - conferring write authorization, or naming a writable scope or an authorized preview id
+  - certifying pedagogy, teaching quality, correctness, accessibility conformance, source legality, or release readiness
+  - recording its own approval or selection (approved_by, approval_ref, human_approved, profile_approved, selected_for_course)
+  - self-activating (activated, is_active, selected_for_instructor, confirmed_selection, control_selection)
+  - overriding a control, the public/private/LMS boundary, or any human-reserved decision
+  - carrying a private item-content field name or a private-marked path (PRIVATE_FIELDS, scripts/_boundary_terms.py)
+  - carrying a filled section_variable value, a default for one, or a copyable example value
+  - declaring section_variable_slots or a `section_variables` role at audience course_version_instructor
+  - declaring a `scope: meeting` role at granularity one_meeting, or omitting meeting_scopes at one_week
+  - leaving a role's register unassigned, assigning two, or declaring `mixed` without both
+    contributing_registers and a required child_claim_attribution
+  - omitting a register's display_label, or labelling `common` as anything other than a course commitment
+  - marking a `guide_suggestion` role `applicability: required` — drafted filler may not be structurally obligatory
+  - gating on a source-line count, or implying the repository can verify a rendered extent
+  - extending assessment_projection beyond the governed field set, or projecting a manifest's free-text notes
+  - asserting that a meeting fits its time, or that a declared timing band is a prediction
+  - claiming a derivation SATISFIES a selected control, or that an unselected control may be defaulted
+checked_by: check:instructor_guide_profile
+selected_by: contract:template_profile_selection
+consumed_by: the bounded private Instructor Guide PREPARE operation, through the shared resolver pin and
+  contract:template_profile_application evidence
+limitations: >
+  A profile SHAPES an instructor guide. It certifies no pedagogy, no statistical or mathematical correctness,
+  no pacing, no completeness, no accessibility conformance, no source legality, and no release readiness, and
+  it grants no operating or write authority. Whether to teach this way, whether a colleague adopts any of it,
+  and whether to hand a guide over all remain human (docs/authority-model.md section 3;
+  control:release_human_authority).

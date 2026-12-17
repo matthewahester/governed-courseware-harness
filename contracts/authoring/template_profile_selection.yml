@@ -1,0 +1,27 @@
+id: contract:template_profile_selection
+kind: artifact_contract
+version: 0.1.0
+title: Template-profile selection
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2 check:template_profile_selection
+  disposition: port_with_rewrite
+summary: >
+  A declared selection of template-profile ids for an operation. Each selection names a template_profile id
+  with its expected_kind and expected_surface. The bounded resolver verifies the id resolves, the kind and
+  surface match, the profile is authority-safe, and there is no duplicate or conflicting kind. When the
+  selected runbook declares required_template_profiles, the selection fills exactly those declared
+  kind/surface slots; the request chooses the canonical profile id rather than the runbook hard-coding one.
+required_fields_per_entry:
+  - template_profile
+  - expected_kind
+  - expected_surface
+runbook_binding: >
+  A runbook MAY declare required_template_profiles as a list of {template_kind, surface} slots. For such a
+  runbook, the resolver requires exactly one matching selection for every declared slot and rejects an
+  undeclared selected template kind/surface. A runbook without that declaration retains its existing bounded
+  selection semantics. This contract declares a selection; it grants no authority and does not apply a
+  profile by itself.
+resolved_by: check:run_resolution
+limitations: a declaration; it resolves nothing itself and applies no template

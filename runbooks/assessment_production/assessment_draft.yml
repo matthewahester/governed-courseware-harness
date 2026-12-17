@@ -1,0 +1,349 @@
+# v3-native normal Assessment Draft workflow. Additive beside the AP private-drafts core and the
+# synthetic-only review renderer: those executors and their fixtures are unchanged.
+#
+# ROUTING (2026-08-16, Assessment Program v0.1): this runbook is the explicitly SPECIALIZED path
+# for ONE assessment at a time. An ordinary request to produce the assessments for a whole course
+# routes to runbook:assessment_production:assessment_program, which plans the complete program
+# from the official syllabus, obtains one human approval, and produces every approved draft
+# through THIS kernel as its governed child-document producer.
+id: runbook:assessment_production:assessment_draft
+kind: runbook
+version: 0.5.0
+title: Assessment Draft (plan, one approval, private key-free PDF preview)
+owner: assessment_production
+runnable: true
+lifecycle: active
+execution_classification: autonomous_executor
+executor_script: scripts/assessment_production_cli.py  # draft-plan / draft-approve / draft-produce / draft-revise / draft-render; source-check (2026-11-01) reads one content file against its prepared plan before production and writes nothing
+run_attributes:
+  purpose: assess
+  lane: assessment_production
+  authorization: produce_private
+  target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-DRAFT-KERNEL-V01-001 (authorized by Matt Hester, 2026-08-10): the first
+    normal Assessment Draft workflow — one plain-language intake, one human approval, one private
+    key-free XeLaTeX/Times PDF preview, additive beside the existing Assessment Production paths.
+summary: >
+  A colloquial assessment request and public course sources become a governed, digest-bound plan;
+  the instructor reads ONE plain-language setup summary and answers ONE question ("Approve this
+  Assessment draft plan and create the private PDF preview?"); the kernel composes the approved
+  key-free assessment through a closed XeLaTeX/Times course-handout mapping, compiles it under the
+  no-install posture, screens the rendered bytes, and promotes the private draft atomically.
+  Revision and rerender under the unchanged plan reuse the same approval; a material plan change
+  refuses and takes a fresh approval.
+response_presentation_v02: >
+  Since the additive v0.2 successor records (2026-08-13 epoch), the plan resolves WHERE the student
+  writes — on_handout or separate_paper — as an explicit choice distinct from the physical medium,
+  shown in the intake and overridable before approval. A separate-paper plan resolves
+  response_space_policy declared_only, lays out no working areas (an authored response_space block
+  refuses rather than being dropped), sets questions in compact spacing, and prints one
+  compiler-owned instruction directing work onto separate paper; an on-handout plan keeps the
+  per-item, per-part, and declared-only working-space behavior unchanged. The RESOLVED plan's
+  response decisions — not the untouched anatomy profile parameter — govern normalization, expected
+  layout marks, recomposition, and package validation. Where the pinned appearance record carries
+  the stacked title layout, the page identifies itself with a centered course-label / assessment-
+  title / term hierarchy built generically from the plan's own course fields. Response location and
+  the term shown on the page are material plan identity: changing either takes a revised plan and a
+  fresh approval. A plan resolved and approved under a recorded pre-v0.2 epoch carries no location
+  fields; it re-resolves canonically unchanged at its original digest, its effective location is
+  derived as on_handout internally and never written back, and its production, revision, and
+  rerender continue under its unchanged approval. The one-approval model and the private draft-only
+  ceiling are unchanged.
+concise_directions_v03: >
+  Since the additive v0.3 successor records (2026-08-14 epoch), the standing problem-set anatomy
+  opens the page concisely: the compiler-owned separate-paper instruction is the one sentence
+  "Complete this review neatly on separate paper.", and the authored directions are held to one
+  paragraph of at most 240 normalized visible characters. The limits ride on the pinned anatomy
+  record through two closed optional parameters; a record that predates them keeps the historical
+  allowance (up to four paragraphs of up to 600 characters), so every v0.1 and v0.2 plan keeps its
+  recorded instructions, digest, and approval unchanged, and moving an existing plan to the
+  concise arrangement is a material plan change taking a revised plan and a fresh approval.
+standing_visual_default_v04: >
+  Since the 2026-08-20 standing-default epoch, the ratified visual-stimulus contract v0.2 is the
+  SOLE STANDING visual arrangement for every newly resolved plan. A plan that declares no visual
+  arrangement inherits the standing pair — the technical contract record and the owner's
+  2026-08-19 activation record, each bound by exact path and SHA-256 — before final validation
+  and identity calculation, and the intake summary discloses the arrangement plus every planned
+  figure and every waiver in plain language. A new plan cannot opt out: a null declaration, an
+  empty mapping, a different contract, a different digest, or a different activation refuses
+  plainly, while an explicit declaration identical to the standing pair resolves to the same
+  plan. The arrangement stays construct-driven, never quota-driven — a none commitment with no
+  display demand carries zero figures; a non-none commitment resolves to planned stimuli or one
+  substantive visible waiver; a prompt that directs students at a named display refuses unless
+  that display is planned in the same question; decoration satisfies nothing. A plan resolved
+  from one of the four recorded pre-visual epochs — recognized only by its exact path-and-digest
+  pair — carries no arrangement and keeps resolving, producing, revising, and rerendering
+  byte-for-byte under its unchanged approval. Adopting the standing arrangement on an existing
+  plan is a material plan change taking a revised plan and a fresh approval.
+revision_move_007: >
+  The revision displacement, the rollback, and the interrupted-revision restoration all run
+  through one assessment-owned governed-directory move seam (2026-08-14): link-swept and
+  foreign-destination-refusing before any attribute is touched; on the observed Drive-mirror
+  failure — a permission error on a source root that actually carries the Windows ReadOnly
+  attribute — exactly that one root bit is cleared, the same atomic rename is retried once, and
+  the original disposition is restored wherever the tree comes to rest; an unrelated permission
+  failure refuses untouched; an unresolvable rollback is named in the attempt history and the
+  next governed run settles it from disk. Same-plan revision therefore works on Drive-mirrored
+  folders without manual attribute clearing.
+one_meaningful_authorization: >
+  draft-approve RECORDS an affirmative decision a named human already made; it never decides,
+  infers, defaults, or auto-confirms. A negative, unclear, or missing response writes no approval.
+  The one approval covers initial key-free composition, TeX generation, PDF compilation, bounded
+  structural/layout checks, the local private preview, repair of defects found during initial
+  production, same-plan revision, same-plan rerender, and exact reconstruction of a lost draft.
+entry_conditions:
+  - a resolved plan whose standing defaults came from the recorded immutable epoch, every
+    adjustment visible, and no unresolved blocker
+  - every byte-bound public course source present under the session input root, link-free, and
+    matching the digest the plan bound
+  - a digest-scoped plain-language summary ending in exactly the one approval question
+  - a recorded named-human approval binding that plan digest, summary, and target
+  - a structured key-free source bound to the same plan digest, validating against the pinned
+    document structure
+  - an explicit private target root with no publication, course-tree, or LMS marker in its lineage
+  - under the PROPOSED, DORMANT existing-source successor only — a corroborated owner activation, a
+    human-supplied access grant file the plan binds by digest, a run-supplied prior draft root
+    reconciling with that grant's identity and canonical fingerprint, and prior records reconciling
+    with the plan's lineage bindings (see existing_source_successor below)
+required_inputs:
+  - contract:assessment_draft_plan
+  - contract:assessment_draft_approval
+  - contract:assessment_draft_source
+  - contract:private_content_access_grant   # existing-source successor only; a human-supplied FILE the plan binds by SHA-256
+required_template_profiles:
+  - template_kind: assessment_document_anatomy
+    surface: private
+  - template_kind: assessment_pdf_style
+    surface: private
+governed_by:
+  - control:boundary_public_private_lms
+  - control:source_authority_classification
+  - control:release_human_authority
+  - policy:narrative_charter_wins
+produces:
+  - contract:assessment_draft_plan
+  - contract:assessment_draft_approval
+  - contract:assessment_draft_source
+  - contract:assessment_draft_runtime_records
+checks:
+  - check:assessment_draft_plan_structure
+  - check:assessment_draft_approval_structure
+  - check:assessment_draft_package
+steps:
+  - id: assessment_draft.plan
+    description: Resolve the colloquial request into a governed plan (standing defaults from the recorded epoch, family pairing from the assessment type, every selection and adjustment shown in ordinary language) and emit the digest-scoped resolved plan, summary, and unfilled approval template.
+    checks: [check:assessment_draft_plan_structure]
+    stop_conditions:
+      - the summary would name a record id, digest, command, or machinery term (it refuses itself)
+      - the request names an existing private bank, key, rubric, or prior assessment — other than
+        the ONE prior governed draft a content_origin block binds under the dormant existing-source
+        successor, which resolves only when its owner activation corroborates and the human access
+        grant, the run-supplied prior root, and the prior lineage all reconcile
+      - the plan asks for work on separate paper AND working space on the page (a contradiction is
+        refused, never silently resolved)
+  - id: assessment_draft.approve
+    description: Record the named human's affirmative answer to the one approval question; anything else records nothing.
+    checks: [check:assessment_draft_approval_structure]
+    stop_conditions:
+      - any response other than the exact affirmative
+      - an approver name failing the human-authorship gate
+  - id: assessment_draft.produce
+    description: Under the per-approval lock, re-measure the complete input world, compose and compile the document twice (measuring byte reproducibility honestly), screen the rendered text, reconcile the position-mark layout evidence, validate the staged tree, and promote it atomically; recognize a completed matching run idempotently.
+    checks: [check:assessment_draft_package]
+    stop_conditions:
+      - MATERIAL DRIFT between the plan, approval, source, profiles, or epoch record
+      - SOURCE DRIFT: a byte-bound public course source no longer matches the digest the plan bound
+      - a page that would print nothing but the running footer
+      - a compile working directory that could not be safely removed (STOP AND FLAG, named exactly;
+        the attempt is recorded failed and no draft is promoted)
+      - a target that exists and does not corroborate against this approval's recorded history
+      - a missing engine, typeface, or TeX package (controlled refusal; nothing is installed)
+  - id: assessment_draft.revise_and_render
+    description: Replace the complete source under the unchanged approved plan (two-move swap, displaced good tree preserved until success), or re-create the preview under the live unchanged approval (transaction-marked swap, last good PDF preserved); settle interruptions deterministically from disk alone.
+    checks: [check:assessment_draft_package]
+    stop_conditions:
+      - a revision or rerender nominated from a copied or relocated packet
+      - a preview mutated outside the lifecycle
+      - a transaction state that is not uniquely explainable (STOP AND FLAG)
+stop_conditions:
+  - any request for an existing private bank, key, rubric, prior assessment, or other private
+    material (the separately authorized path is not implemented here) — the one exception is the
+    dormant existing-source successor below, which carries an existing GOVERNED DRAFT's content
+    forward under a corroborated owner activation, a human-supplied access grant, and a fresh
+    approval, and reads nothing else private
+  - any target on a public, course, publication, or LMS surface
+semantic_renderer_successor: >
+  STANDING APPEARANCE since the 2026-09-07 owner-decision epoch, selecting tagged-v2, and since the
+  2026-11-02 epoch its successor tagged v0.3. A PDF appearance profile
+  MAY carry a closed `semantic_renderer` block. When the RESOLVED appearance carries one, this
+  runbook composes and renders the same visual handout through the portable LuaLaTeX toolchain the
+  profile binds by digest, and the rendered PDF carries document structure generated from the
+  assessment source: headings, paragraphs, real and nested lists, table header cells with column
+  scope, informative figures with their own alternative text, decorative graphics emitted as
+  artifact ink, links, formulas with generated MathML, and page furniture marked as artifacts.
+  Tagged-v2 additionally emits source-derived text alternatives on each Formula element.
+  When the resolved appearance carries NO such block, this runbook retains its historical
+  XeLaTeX behavior. Earlier plans keep the renderer and profile their own epoch and pins selected.
+
+  DECORATIVE FIGURES, PRECISELY. A source figure declared decorative has its GRAPHIC emitted as
+  artifact ink: the graphic contributes no Figure structure element and carries no alternative
+  text. Its authored `description` is required, is still printed, and still reaches the structure
+  tree as Caption content, so the source block as a whole is NOT absent from the structure.
+
+  Separately, the standing ratified visual-stimulus arrangement requires every realized source
+  figure to bind a planned stimulus, and the successor source grammar forbids a decorative figure
+  from carrying one, so a decorative source figure is presently UNAUTHORABLE through a newly
+  governed plan. Whether to permit them under a future visual-contract successor or to remove the
+  feature is an OPEN OWNER DECISION. The 2026-09-07 default-selection decision retains this
+  restriction and enables no decorative authoring capability; it decides no future permit-or-remove
+  policy. No rendered decorative case has been exercised.
+
+  SELECTION IS BY DATA, NOT BY NAME: no step compares a profile id to choose a renderer.
+
+  NEW DEFAULT: the 2026-11-02 epoch records Matt Hester's selection of tagged v0.3 for new Draft
+  and Program plans in every family, and of the problem-set structure v0.6 for the problem_set
+  family (the 2026-09-07 epoch had selected tagged-v2). Under tagged v0.3 a table past the margin
+  or any overfull line in the compiled document refuses production; under v0.6 a setup over 120
+  words, a part over 70 words or with more than 4 tasks, and a hyphen between two digits inside
+  text(...) refuse, and the other wording measures only warn in the run report. Explicit
+  pdf_appearance and document_structure overrides remain visible. The epoch supersedes the
+  pinned profiles' historical dormant/default-selection comments without changing their bytes.
+  Source under a semantic appearance must declare document_language and informative-figure
+  alternatives. This selection upgrades no existing plan and grants no private-content access,
+  plan approval, student-final promotion, or existing-source doctrine activation.
+
+  RUNTIME DEPENDENCY: draft-produce, draft-revise, draft-render, and program-produce accept
+  `--tex-toolchain-root`. It is REQUIRED when the selected appearance carries a semantic renderer,
+  must resolve to a tree matching every digest the profile binds, refuses when link-backed or
+  drifted, and has NO PATH fallback. It is ignored by every historical appearance.
+
+  CLAIM CEILING: the successor records MECHANICAL PDF STRUCTURE in a separate private evidence
+  record. It establishes no PDF/UA conformance, no accessibility conformance or certification, no
+  Blackboard Ally score or acceptance, no screen-reader or assistive-technology usability, no human
+  reading-order judgement, and no correctness, student-final, LMS, or release readiness.
+
+existing_source_successor: >
+  PROPOSED AND DORMANT (CURR-ASSESSMENT-DRAFT-EXISTING-SOURCE-ORIGIN-V01-002; proposal record
+  decisions/assessment_production/assessment_draft_existing_source_contract_v01_proposal.yml,
+  status proposed). A plan MAY carry one optional closed `content_origin` block whose only mode,
+  existing_governed_source, carries the content of an EXISTING governed draft forward under THIS
+  new plan — changed only within the closed vocabulary plan_binding, document_language, and
+  figure_alt_text — and re-renders it under the appearance this plan selects. Three distinct human
+  acts gate a real run and none is performed here: ratifying the proposal by authoring the SEPARATE
+  activation record it describes (no such record exists in this repository, so every real plan
+  carrying the block refuses); supplying — and later revoking — a dated, sourced, recorded
+  private-content access grant FILE naming the prior package (contract 0.2.0; never minted,
+  inferred, defaulted, or transcribed by anything here); and approving the newly resolved plan
+  through the unchanged draft-approve interface.
+
+  THE PLAN CARRIES NO AUTHORITY. It binds the grant, the proposal, and the activation by digest and
+  the prior draft's frozen source, plan, approval, receipt, and PDF by digest; it may never carry
+  authorized_by, authorized_on, granted_by, read_permission, a purpose, an absolute prior location,
+  or an unknown field, each refused by name. The absolute prior root is supplied per run through
+  --prior-draft-root on draft-plan, draft-produce, and draft-revise (never inferred, searched for,
+  taken from the environment, or copied into a plan) and recorded only as run-local observation;
+  draft-render has no such option, because a rerender recomposes the frozen source and reads no
+  prior record — it re-reads the LIVE grant, whose bytes any edit (a revocation included) changes,
+  so under an already bound plan a drifted permission stops it as GRANT DRIFT, and a newly bound
+  grant that is revoked refuses as revoked; an immutable plan never silently accepts edited grant
+  bytes.
+
+  ORDER OF VERIFICATION, FIXED: proposal and activation corroborate at resolution → the grant file
+  loads without following links, digest-bound, strictly validated (typed scalars, recorder distinct
+  from grantor after trimming and case-folding), unrevoked → the prior root reconciles with the
+  grant's root identity and canonical fingerprint BEFORE anything beneath it is enumerated → every
+  prior record is inside the grant's named material → only then the prior records are opened and
+  hashed (a duplicate key, an unhashable key, or a mapping tag on a non-mapping node in any of
+  them is a controlled refusal), the prior plan's
+  canonical digest recomputed, the prior approval and receipt required to agree, program lineage
+  recorded without claiming projection, the new plan's governed content fields required to equal
+  the prior plan's (visual stimuli and every asset digest included) except the plan identity, the
+  target, the appearance, and the block itself, and — at production and revision — the source
+  compared canonically against the prior frozen source with source_id unchanged.
+
+  THE INTAKE SAYS SO, FROM THE RECORDS. With the block, the summary is derived from the validated
+  human grant and the corroborated prior records — never from the plan block alone: it names the
+  earlier private draft by title and production date (from the prior frozen plan and the prior
+  receipt's produced_on stamp), says who gave the permission and on what date, says who
+  separately wrote it down as a
+  different party from the giver, quotes the permission's stated purpose exactly, and states the
+  permitted kinds of difference as the maximum authorized boundary at planning — actual source
+  changes are measured later, at production and revision, and everything outside that boundary
+  must then match the earlier draft exactly or the draft is refused. It says the figures must be
+  carried over byte-for-byte as a condition of creation; it never says no private material was
+  read, never says the content was written fresh, never calls a carried-over figure newly drawn,
+  and never claims changes already happened or that everything else is unchanged. WHERE THOSE
+  FACTS LAND (V01-006): the ephemeral facts mapping is handed to the summary composer only and is
+  serialized into no plan, plan digest, approval template, or source — but its values are already
+  bound and, in part, recorded by records that exist anyway: the plan binds the grant and the
+  prior records by SHA-256; the summary digest the approval pins binds the wording the human read;
+  the receipt's access_grant block records granted_by and granted_on (never the purpose or the
+  recorder); the frozen byte-preserved grant copy carries the whole grant and joins the governed
+  digest; and the assessment title is an ordinary plan field. Those are evidence of what was
+  honored, never newly created authority.
+  Without the block, every summary is byte-identical to before. The receipt records the honest
+  label existing_governed_source_rerendered_under_approved_plan, a closed lineage echo, the
+  immutable grant binding, the run-local observation, and a frozen byte-preserved copy of the
+  grant; the approval contract, question, covers list, and denial keys are untouched, and
+  private_content_access false stays truthful because the approval itself grants no read.
+
+  PRODUCED ON, NOT CREATED ON (V01-006). The prior date the intake states is the prior receipt's
+  produced_on stamp, which this kernel writes at initial production, revision, and recovery
+  alike — the date of the prior draft's latest governed production, not an original-creation
+  date, so a revised or recovered prior draft is described by its revision's or recovery's date.
+  Carrying over a prior package requires a usable YYYY-MM-DDTHH:MM:SS stamp: a prior receipt
+  without one refuses at draft-plan, at draft-produce (initial production and exact recovery),
+  and at draft-revise, all through the one content-origin verification; draft-render reads no
+  prior record and is unaffected. No receipt field is added or renamed.
+
+  KNOWN GAPS, DEFERRED (V01-006). Coherent synthetic fixtures are not enforcement. No rule
+  compares the prior production date with granted_on or with the planning date, so a
+  future-dated or post-grant "prior" package is not refused (the only enforced orderings are
+  activation on or after proposal, revocation on or after grant, and grant not after today);
+  whether a reusable grant covers later governed revisions and recovery, and how dates would be
+  compared, are owner decisions reserved before activation. The grant's purpose, grantor, and
+  recorder are interpolated verbatim into the Markdown intake with no printable-character,
+  newline, or Markdown screen, so multi-line or Markdown-shaped grant text could evade the
+  one-question screen, an inherited gap the ordinary assessment purpose shares. Both gaps block
+  activation and any real grant, not the recording of this dormant candidate.
+
+  CLAIM CEILING: dormant mechanical support and synthetic evidence only. No doctrine is adopted,
+  no grant exists, no plan is approved, no real course content is read, the Homework 3 tagged-PDF
+  pilot is not resumed, and nothing here certifies correctness, accessibility, PDF/UA conformance,
+  any Blackboard Ally outcome, or readiness of any kind.
+
+human_reserved:
+  - ratifying the existing-source proposal by authoring its separate activation record, and
+    supplying or revoking every private-content access grant that names a prior package
+  - approving each Assessment Draft plan, and every material change to one
+  - activating any semantic-renderer PDF appearance as a standing default, and any decision to
+    pair one in an epoch or repoint the current-default selector
+  - reviewing the produced draft's content and visual quality
+  - keys, solutions, scoring, verification, secure variants, student-final promotion, delivery,
+    LMS writes, publication, and release (outside this path entirely)
+  - correctness acceptance, accessibility sign-off, and rights determinations
+deferred_verticals:
+  - multi-assessment packages — homed since 2026-08-16 in the course-program successor
+    (runbook:assessment_production:assessment_program), which is that documented extension;
+    this runbook itself still creates one assessment PDF per request
+  - answer-key, scoring, and secure-variant production (separately authorized, not designed here)
+  - private-material-derived assessment AUTHORING (separately authorized, not designed here; the
+    dormant existing-source successor above authors nothing — it carries an existing governed
+    draft's content forward unchanged apart from its closed permitted vocabulary)
+forbidden_actions:
+  - deciding, inferring, defaulting, or auto-confirming an approval
+  - reading private assessment material of any kind, except the five prior governed-draft records a
+    corroborated existing-source plan binds — read only after the human access grant, the
+    run-supplied prior root, and the grant's named material reconcile, and never anything else
+  - accepting caller-authored raw TeX, HTML, remote embeds, or arbitrary file inclusions
+  - installing TeX packages or changing global engine/font configuration
+  - resolving a semantic renderer's engine from PATH, or rendering through a toolchain whose
+    bound digests do not match
+  - claiming PDF/UA conformance, accessibility certification, or any Blackboard Ally outcome
+  - writing outside the approved target root, the session input root's digest-scoped artifacts,
+    and the harness repository's own private attempt history

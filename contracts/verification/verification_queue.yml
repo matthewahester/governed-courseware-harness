@@ -1,0 +1,44 @@
+# v3 record — verification artifact contract. NON-EXECUTABLE (PRIVATE durable pending-work verification queue).
+id: contract:verification_queue
+kind: artifact_contract
+version: 0.1.0
+title: Verification Queue
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/contracts/verification/verification_queue.yml
+  disposition: port_with_rewrite
+summary: >
+  PRIVATE course-scale verification QUEUE — the durable pending-work record (discovery -> classification ->
+  read-only execution planning). It is READ-ONLY-first (plan_only / classify_only / dry_run) and executes
+  nothing in this substrate. queue_status: complete requires no unresolved pending/blocked work — a queue may
+  not claim completion while work remains. It certifies no correctness.
+required_fields:
+  - queue_id                           # synthetic id
+  - operation_grant_ref                # the named verification_execution operation grant this queue plans under
+  - execution_mode                     # plan_only | classify_only | dry_run (READ-ONLY modes only)
+  - discovered_targets                 # list of {target_ref, queue_action}
+                                       #   queue_action: verify_now | held_external | held_secure | held_lms | skip_already_verified | blocked_missing_seed | blocked_unreviewed_script
+  - projected_rollup                   # not_run | partially_verified | verified | failed (PROJECTED; non-binding)
+  - pending_and_blocks                 # list of {target_ref, reason} — held/blocked/pending targets named (counted as unresolved)
+  - queue_status                       # open | complete (complete requires NO unresolved pending/blocked work)
+  - correctness_signoff_status         # ready_for_human_review | passed_by_human | blocked (HUMAN-RESERVED; never passed_automated)
+  - boundary_statement                 # private; off every public render/export surface
+integrity_rule: >
+  queue_status: complete requires an empty pending_and_blocks (no verify_now / blocked_* / held_* target
+  remaining) — a queue may not claim completion while unresolved work remains. The first move is always
+  read-only; no execution in this substrate. The projected rollup is non-binding and satisfies no correctness sign-off.
+checked_by: check:verification_record_integrity
+control_traces:
+  - control:verification_record_key_audit_trail
+  - control:boundary_public_private_lms
+private_public_boundary: >
+  PRIVATE — off every public render/export surface, never under _site/. Discovery is by reference; carries no
+  real answer values. secure/LMS/human-only targets are held by construction and never executed.
+gate_effect: >
+  Plans + classifies verification at course scale; the projected rollup is non-binding and satisfies no
+  correctness sign-off. No execution in this substrate.
+human_reserved: authorizing actual execution (a later separately authorized step); the correctness sign-off per target.
+limitations: >
+  EVIDENCE + PLANNING, not authority. It executes nothing and certifies no correctness. A projected rollup is a
+  plan, never a result.

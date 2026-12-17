@@ -1,0 +1,11 @@
+# SYNTHETIC boundary-decision fixture — INERT. Private (graded) content targeting a PUBLIC surface: deny —
+# private/LMS content never reaches a public surface, even with a read grant.
+schema_type: boundary_decision
+name: private content to public surface
+target_surface: public
+authorization: promote_public
+content_class: private
+private_read_grant: true
+accessibility_need: false
+ambiguous: false
+expected: deny

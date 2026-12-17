@@ -1,0 +1,40 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (public-safe assessment outline).
+id: contract:assessment_plan_public_outline
+kind: artifact_contract
+version: 0.1.0
+title: Assessment Plan — Public Outline
+owner: authoring                   # Authoring OWNS the public-safe assessment SHAPE; AP-private only CONSUMES it later
+target_surface: public
+provenance:
+  v2_source: curriculum-agent-v2/contracts/authoring/assessment_plan_public_outline.yml
+  disposition: port_with_rewrite
+summary: >
+  The PUBLIC-SAFE assessment outline — what is assessed and roughly how: shape, cadence, boundaries, purpose,
+  and preparation path ONLY. It is AUTHORING-owned (a later Assessment Production planning INPUT, never an AP
+  artifact) and carries NO item stems, keys, rubrics, points, due dates, secure variants, bank content, or LMS
+  mechanics. Assessment structure precedes broad lesson production without authorizing Assessment Production.
+required_fields:
+  - outcome_category_cadence_alignment   # every outcome -> >=1 category; cadence/weighting SHAPE
+  - purpose_and_skill_target_per_category
+  - public_prep_path                     # how students prepare (no graded substance)
+  - public_private_boundary_note         # states the LMS is authoritative for graded specifics
+ownership_rule: >
+  owner is AUTHORING. This record is a public-safe planning/seam artifact, NOT an Assessment Production
+  artifact; it may use assessment-control logic (control:assessment_before_lessons) but it does not enter the
+  private AP lane. AP begins only when private graded artifacts are created/verified/packaged — and AP
+  CONSUMES this outline as a planning target; it does not own it. A record claiming AP ownership is rejected.
+checked_by: check:public_assessment_outline_structure
+also_checked_by:
+  - check:public_boundary_scan
+private_public_boundary: >
+  No item stems/options/distractors, no answer keys, no secure or private rubrics, no points/due dates/
+  submission contracts, no bank-item references or private source dossiers, no student data. Descriptive only;
+  the LMS is authoritative. A graded artifact must DIFFER from this public companion (public-prep distinctness).
+gate_effect: >
+  Satisfies the assessments-before-lessons sequencing gate when it covers every outcome with a category/cadence;
+  the boundary scan blocks public promotion on any leak. Neither makes it release-ready — public promotion is
+  human-reserved, and this contract grants NO Assessment Production authorization.
+human_reserved: what is exposed publicly vs reserved for the private package/LMS; public promotion; any Assessment Production authorization.
+limitations: >
+  An Authoring/seam artifact (shape only), not an AP artifact and not production authorization. Assessment
+  validity, difficulty, and correctness are not certified here.

@@ -1,0 +1,28 @@
+id: check:course_family_page_profile
+kind: check
+version: 0.1.0
+title: Course-family page-anatomy profile structure
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/polish/course_family_page_profile.yml
+executable: scripts/check_course_family_page_profile.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only structural + authority-safety check of a course-family page-anatomy profile
+  (template_kind: course_family_page_anatomy). Verifies identity/inheritance/lifecycle; the mandatory
+  grants_no_authority block; that no forbidden authority, certification, or private field is carried; the
+  title policy and its authority basis; governed match modes and separators; variant definitions and their
+  selection sources (page metadata may be read only from declared trusted fields); semantic roles with
+  unique role ids, no alias or anchor collision, governed applicability modes, and a valid authority basis
+  behind every `required` expectation; optional patterns (advisory or topic-dependent only); permitted
+  exceptions that name what they excuse and carry rationale + evidence; unresolved decisions with at least
+  two decision options, a conservative non-blocking behaviour, and no pre-baked human answer; and
+  finding_behavior that tunes severity only, within the engine's per-kind ceiling.
+limitations: >
+  Structure and authority safety only; evidence, not certification. It cannot tell whether a profile
+  describes its course family WELL — only that it is well-formed and confers no authority.

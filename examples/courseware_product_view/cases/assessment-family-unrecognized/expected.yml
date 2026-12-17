@@ -1,0 +1,139 @@
+case_id: assessment-family-unrecognized
+contract: "contract:courseware_product_view"
+units:
+  - unit_id: unit-01
+    title: Sampling variability
+    sequence: 1
+    source: plan
+  - unit_id: unit-02
+    title: Interval estimates
+    sequence: 2
+    source: plan
+products:
+  - key: lesson/unit-01
+    family: lesson
+    title: Sampling variability
+    title_source: receipt
+    location: course
+    binding:
+      kind: kernel-recorded
+      course_title_agreement: not-applicable
+    unit_id: unit-01
+    sequence: 1
+    availability: produced
+    knowledge_source: course-draft-receipt
+    metadata_verification: parsed
+    preferred_representation: rendered-page
+    representations:
+      - key: rendered-page
+        kind: rendered-page
+        media_type: text/html
+        relpath: _site/notes/unit-01.html
+        state: usable
+        verification: inventory-and-stat
+      - key: source-page
+        kind: source-page
+        media_type: text/x-quarto
+        relpath: notes/unit-01.qmd
+        state: present
+        verification: stat-observed
+    issue_codes: []
+  - key: lesson/unit-02
+    family: lesson
+    title: Interval estimates
+    title_source: receipt
+    location: course
+    binding:
+      kind: kernel-recorded
+      course_title_agreement: not-applicable
+    unit_id: unit-02
+    sequence: 2
+    availability: produced
+    knowledge_source: course-draft-receipt
+    metadata_verification: parsed
+    preferred_representation: rendered-page
+    representations:
+      - key: rendered-page
+        kind: rendered-page
+        media_type: text/html
+        relpath: _site/notes/unit-02.html
+        state: usable
+        verification: inventory-and-stat
+      - key: source-page
+        kind: source-page
+        media_type: text/x-quarto
+        relpath: notes/unit-02.qmd
+        state: present
+        verification: stat-observed
+    issue_codes: []
+  - key: syllabus/syllabus.synthetic.md
+    family: syllabus
+    title: syllabus.synthetic.md
+    title_source: declaration
+    location: course
+    binding:
+      kind: kernel-recorded
+      course_title_agreement: not-applicable
+    unit_id: null
+    sequence: null
+    availability: declared
+    knowledge_source: course-draft-plan
+    metadata_verification: parsed
+    preferred_representation: source-document
+    representations:
+      - key: source-document
+        kind: source-document
+        media_type: text/markdown
+        relpath: syllabus.synthetic.md
+        state: present
+        verification: stat-observed
+    issue_codes: []
+  - key: assessment/loc-mystery/root
+    family: other_assessment
+    title: Mystery Assessment
+    title_source: receipt
+    location: loc-mystery
+    binding:
+      kind: operator-declared
+      course_title_agreement: agrees
+    unit_id: null
+    sequence: null
+    availability: produced
+    knowledge_source: assessment-draft-receipt
+    metadata_verification: parsed
+    preferred_representation: pdf
+    representations:
+      - key: pdf
+        kind: pdf
+        media_type: application/pdf
+        relpath: assessment.pdf
+        state: present
+        verification: stat-observed
+    issue_codes:
+      - product.assessment-family-unrecognized
+locations:
+  - id: course
+    kind: course-root
+    recognized_as: course-draft
+    status: read
+    product_count: 3
+  - id: loc-mystery
+    kind: linked
+    recognized_as: assessment-draft
+    status: read
+    product_count: 1
+issues:
+  - code: product.assessment-family-unrecognized
+    scope: product
+    relevance: routine
+    severity: information
+    products:
+      - assessment/loc-mystery/root
+    location: loc-mystery
+counts:
+  products: 4
+  by_availability:
+    declared: 1
+    produced: 3
+scope:
+  complete: true

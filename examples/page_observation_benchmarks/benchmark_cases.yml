@@ -1,0 +1,513 @@
+# v3 PAGE-OBSERVATION BENCHMARK CASES — the comparative superiority test.
+#
+# WHY THE DAMAGED CASES ARE DECLARED MUTATIONS RATHER THAN HAND-WRITTEN FILES. A discrimination test is only
+# meaningful if the damaged artifact differs from the strong one in a way a reader can verify. Eight
+# hand-written near-copies would make that impossible to audit: nobody could tell whether a case failed
+# because of the damage under test or because of an unrelated difference that crept in while retyping it.
+# Every damaged case here is therefore a NAMED, EXPLICIT mutation of one reference artifact
+# (strong_weekly_note.qmd), materialized into off-mirror scratch at test time. The diff is the record.
+#
+# HOW TO READ A CASE. `mutations` is what was broken. `control_profile` is the composition the case is
+# measured against — cases that are not testing visual frequency deliberately use the BASE default (whose
+# visual floor is 0) so the failure under test is not buried under family-specific advisory noise.
+# `expect.anatomy_properties_not_passing` and `expect.visual_properties_not_passing` are the EXACT sets of
+# properties that must come back non-passing; `not_applicable` is excluded from those sets, because "this
+# does not apply here" is a legitimate disposition and not a finding. An unexpected extra failure fails the
+# test just as surely as a missing one — a checker that flags everything discriminates nothing.
+#
+# THE ARTIFACTS ARE WHOLLY SYNTHETIC. strong_weekly_note.qmd invents its data, its two references, and its
+# findings, and copies nothing from any real course. The real produced courses are used as read-only
+# comparison evidence by scripts/validate_v3_page_observation.py and are never copied into this repository.
+schema_type: page_observation_benchmark_cases
+version: 0.1.0
+reference_artifact: strong_weekly_note.qmd
+reference_assets_dir: assets
+
+# The plan the reference artifact is measured against. A case may override any part of it. This is the
+# DECLARED side of every reconciliation, and the whole point of the benchmark is that it cannot substitute
+# for the artifact: see the `declaration_only_cannot_satisfy` case at the end.
+reference_plan:
+  course_family: synthetic_inference_methods
+  learning_outcomes:
+    - name the difference of group averages with units and subtraction order
+    - compare a difference against within-group spread
+    - read side-by-side displays for centre, spread, and overlap
+    - explain why small groups weaken a difference
+    - identify the missing information in a claim about two groups
+  visual_artifacts:
+    - visual_id: fig-two-group
+      asset_target_path: assets/two-group-comparison.svg
+      caption: Two synthetic groups on a shared axis
+      evidence_category: static_diagram
+      visual_role: anchor
+    - visual_id: fig-same-gap
+      asset_target_path: assets/same-gap-wider-spread.svg
+      caption: The same gap against a wider scale
+      evidence_category: static_diagram
+      visual_role: comparison
+    - visual_id: fig-gap-spread
+      asset_target_path: assets/gap-against-spread.svg
+      caption: Gap against spread, drawn
+      evidence_category: static_diagram
+      visual_role: example_support
+
+cases:
+
+  # ---------------------------------------------------------------------------------------------------
+  # 1. THE STRONG REFERENCE. Everything must pass under the family profile that sets real floors.
+  # ---------------------------------------------------------------------------------------------------
+  - case_id: strong_reference
+    kind: strong
+    control_profile: control_profile:authoring_weekly_course_page_stats_visual_intensive
+    mutations: []
+    rationale: >
+      The reference artifact, measured against the STRICTEST composition in the repository: the stats family
+      child, whose extent floor is 2500 prose words, whose visual floor is 3, and whose interpretation carrier
+      floor is 30 words. It carries 3146 prose words, 12 of the profile's 14 roles (the two unbound are
+      advisory beats this dialect does not use), 3 figures whose assets all resolve, an interpretation callout
+      of 75-93 words beside each, two worked-example instances, five enumerated outcomes, five practice items,
+      and one `eval: false` plotting chunk deliberately paired with a rendered figure.
+    expect:
+      anatomy_properties_not_passing: []
+      visual_properties_not_passing: []
+
+  # ---------------------------------------------------------------------------------------------------
+  # 2. INSUFFICIENT INSTRUCTIONAL SUBSTANCE — the thinned derivative.
+  # ---------------------------------------------------------------------------------------------------
+  - case_id: thinned_substance
+    kind: damaged
+    failure_mode: insufficient instructional substance
+    control_profile: control_profile:authoring_weekly_course_page_stats_visual_intensive
+    mutations:
+      - op: keep_prose_fraction
+        fraction: 0.2
+    rationale: >
+      Drops trailing PROSE paragraphs from every section while preserving every heading, every list, every
+      figure, every interpretation callout, and the code chunk. The result is the page's skeleton with its
+      teaching removed — superficially complete and pedagogically thin, which is precisely the material the
+      mission asks whether the system can distinguish. Anatomy still binds, the visuals still resolve, the
+      outcomes and practice items are still enumerated; only extent collapses. That is why exactly one
+      property is expected to fail.
+    expect:
+      anatomy_properties_not_passing: [instructional_extent]
+      visual_properties_not_passing: []
+
+  # ---------------------------------------------------------------------------------------------------
+  # 3. MISSING EXPECTED SECTION.
+  # ---------------------------------------------------------------------------------------------------
+  - case_id: missing_expected_section
+    kind: damaged
+    failure_mode: missing expected section
+    control_profile: control_profile:authoring_weekly_course_page
+    mutations:
+      - op: delete_section
+        label: A common mistake
+    rationale: >
+      Removes the misconception beat. It is chosen deliberately: it is the one required role in the profile
+      whose absence affects NO other observed property, so the case isolates anatomy exactly. Measured against
+      the base default rather than the stats child, so the ~500 prose words the section carried do not also
+      trip the tighter family extent floor.
+    expect:
+      anatomy_properties_not_passing: [page_anatomy]
+      visual_properties_not_passing: []
+
+  # ---------------------------------------------------------------------------------------------------
+  # 4. DECLARED VISUAL WITH NO REAL OUTPUT.
+  # ---------------------------------------------------------------------------------------------------
+  - case_id: declared_visual_no_rendered_output
+    kind: damaged
+    failure_mode: declared visual with no real output
+    control_profile: control_profile:authoring_weekly_course_page_stats_visual_intensive
+    mutations:
+      - op: delete_asset
+        path: assets/same-gap-wider-spread.svg
+    rationale: >
+      The page still SHOWS the figure and the plan still declares it, so attribution succeeds and the source
+      side is intact — only the rendered artifact is gone. This is the property v2 could not check at all: its
+      page reconciler was source-text only by its own declaration and could never tell whether a referenced
+      figure existed. Exactly one property fails, and it fails structurally.
+    expect:
+      anatomy_properties_not_passing: []
+      visual_properties_not_passing: [visual_source_vs_rendered]
+
+  # ---------------------------------------------------------------------------------------------------
+  # 5. DECLARED VISUAL ABSENT FROM THE PAGE ENTIRELY.
+  # ---------------------------------------------------------------------------------------------------
+  - case_id: declared_visual_absent_from_page
+    kind: damaged
+    failure_mode: declared visual that never reached the artifact
+    control_profile: control_profile:authoring_weekly_course_page_stats_visual_intensive
+    mutations:
+      - op: delete_figure
+        visual_id: fig-same-gap
+        with_following_callout: true
+    rationale: >
+      The plan still promises three visuals; the artifact carries two. This is the tautology case made
+      concrete — under the pre-restoration runtime BOTH sides of this reconciliation came from the same
+      request field, so it could not fail by construction. Two properties fail and both are correct: the
+      declaration is unmatched, and the observed count drops below the family floor of 3.
+    expect:
+      anatomy_properties_not_passing: []
+      visual_properties_not_passing: [declared_visual_observed, visual_frequency]
+
+  # ---------------------------------------------------------------------------------------------------
+  # 6. PLOTTING SOURCE WITH NO RENDERED EVIDENCE.
+  # ---------------------------------------------------------------------------------------------------
+  - case_id: plotting_source_without_output
+    kind: damaged
+    failure_mode: plotting source without rendered evidence
+    control_profile: control_profile:authoring_weekly_course_page
+    plan_overrides:
+      visual_artifacts:
+        - visual_id: fig-two-group
+          asset_target_path: assets/two-group-comparison.svg
+          caption: Two synthetic groups on a shared axis
+        - visual_id: fig-same-gap
+          asset_target_path: assets/same-gap-wider-spread.svg
+          caption: The same gap against a wider scale
+    mutations:
+      - op: delete_figure
+        visual_id: fig-gap-spread
+        with_following_callout: true
+    rationale: >
+      Removes the rendered figure the `eval: false` simulation chunk was paired with, and removes it from the
+      plan too so the declaration side stays clean. What remains is shown-but-not-run plotting code with
+      nothing to show for it — v2's `source_without_output`, whose only v3 producer had been the literal `[]`.
+      The base profile is used so the drop from 3 visuals to 2 does not also trip a family frequency floor.
+      Exactly one property fails.
+    expect:
+      anatomy_properties_not_passing: []
+      visual_properties_not_passing: [source_without_output]
+
+  # ---------------------------------------------------------------------------------------------------
+  # 7. VISUAL WITHOUT INTERPRETATION.
+  # ---------------------------------------------------------------------------------------------------
+  - case_id: visual_without_interpretation
+    kind: damaged
+    failure_mode: visual without interpretation
+    control_profile: control_profile:authoring_weekly_course_page_stats_visual_intensive
+    mutations:
+      - op: isolate_figure
+        visual_id: fig-gap-spread
+        before: 1
+        after: 1
+    rationale: >
+      The figure stays, its asset stays, its declaration stays; only the explanatory blocks on either side of
+      it are removed, leaving a figure that is pasted rather than taught. The detection is STRUCTURAL adjacency
+      — is there an explanatory carrier within the profile's line distance, and is it long enough — because
+      v2's cue-phrase keyword list is deliberately not ported.
+
+      WHY THE MUTATION ISOLATES BOTH SIDES. An earlier version of this case deleted only the callout AFTER a
+      figure and the check correctly reported no finding: the produced style surrounds a figure with prose on
+      both sides, so the prose that remained WAS a valid carrier. That non-result is evidence the detector is
+      sound rather than eager, and the case was rewritten to create the failure mode it claims to test instead
+      of being relaxed until it passed.
+    expect_note: >
+      One property, advisorily. An automated prose-quality verdict stays out of bounds, so this reports
+      `warning` rather than blocking.
+    expect:
+      anatomy_properties_not_passing: []
+      visual_properties_not_passing: [interpretation_cues]
+
+  # ---------------------------------------------------------------------------------------------------
+  # 8. MISSING WORKED EXAMPLE.
+  # ---------------------------------------------------------------------------------------------------
+  - case_id: missing_worked_example
+    kind: damaged
+    failure_mode: missing worked example
+    control_profile: control_profile:authoring_weekly_course_page
+    plan_overrides:
+      visual_artifacts: []
+    mutations:
+      - op: delete_section
+        label: Worked examples
+    rationale: >
+      Removes the whole worked-example section. Because the figures and the code chunk lived inside it, the
+      case is measured against the base default (visual floor 0) and with an empty declared visual list, so the
+      visual cascade does not obscure the failure under test.
+
+      THREE properties fail, and the third is not noise. The section carried roughly a third of the page's
+      prose, so removing it drops the artifact below the base extent expectation as well. That is a true
+      statement about the mutated artifact and it is recorded rather than suppressed: a page that loses its
+      worked examples really has lost instructional substance too, and a benchmark that hid the second finding
+      to make the first look surgical would be misrepresenting what the checks saw.
+    expect:
+      anatomy_properties_not_passing: [page_anatomy, worked_examples, instructional_extent]
+      visual_properties_not_passing: []
+
+  # ---------------------------------------------------------------------------------------------------
+  # 9. MISSING PRACTICE.
+  # ---------------------------------------------------------------------------------------------------
+  - case_id: missing_independent_practice
+    kind: damaged
+    failure_mode: missing practice component
+    control_profile: control_profile:authoring_weekly_course_page
+    mutations:
+      - op: delete_section
+        label: Low-stakes self-checks (ungraded)
+    rationale: >
+      Removes the independent practice set. Two properties fail because two things are genuinely true: the
+      required anatomy role is gone, and no independent practice is observed on the artifact.
+    expect:
+      anatomy_properties_not_passing: [page_anatomy, practice]
+      visual_properties_not_passing: []
+
+  # ---------------------------------------------------------------------------------------------------
+  # 10. LEARNING OUTCOMES NOT OBSERVABLE ON THE ARTIFACT.
+  # ---------------------------------------------------------------------------------------------------
+  - case_id: unobservable_learning_outcomes
+    kind: damaged
+    failure_mode: missing or unobservable learning outcomes
+    control_profile: control_profile:authoring_weekly_course_page
+    mutations:
+      - op: delete_section
+        label: Learning goals
+    rationale: >
+      The plan still declares five outcomes; the page states none. The required role is absent and the
+      outcomes are unobservable, so two properties fail.
+    expect:
+      anatomy_properties_not_passing: [page_anatomy, learning_outcomes]
+      visual_properties_not_passing: []
+
+  # ---------------------------------------------------------------------------------------------------
+  # 11. DECLARED OUTCOMES EXCEED WHAT THE PAGE STATES — the pure declared-vs-observed case.
+  # ---------------------------------------------------------------------------------------------------
+  - case_id: declared_outcomes_exceed_page
+    kind: damaged
+    failure_mode: plan promises capabilities the page does not state
+    control_profile: control_profile:authoring_weekly_course_page
+    plan_overrides:
+      learning_outcomes:
+        - name the difference of group averages with units and subtraction order
+        - compare a difference against within-group spread
+        - read side-by-side displays for centre, spread, and overlap
+        - explain why small groups weaken a difference
+        - identify the missing information in a claim about two groups
+        - construct a confidence interval for a difference of averages
+        - choose between a pooled and an unpooled variance estimate
+        - carry out a two-sample test and interpret its p-value
+        - report an effect size alongside a test result
+    mutations: []
+    rationale: >
+      The ARTIFACT IS UNTOUCHED and completely strong. Only the declaration changes: the plan promises nine
+      capabilities where the page enumerates five. This is the property v2 never checked — it required
+      outcomes in the plan, expected them on the page, and reconciled neither — and it is the cleanest single
+      demonstration that a declaration is not self-proving here. Exactly one property fails, on an otherwise
+      perfect page.
+    expect:
+      anatomy_properties_not_passing: [learning_outcomes]
+      visual_properties_not_passing: []
+
+  # ---------------------------------------------------------------------------------------------------
+  # 12. NUMERIC PROMISES WITH NO EVIDENCE RECORD.
+  # ---------------------------------------------------------------------------------------------------
+  - case_id: claims_without_evidence_record
+    kind: damaged
+    failure_mode: executable claim with no evidence
+    control_profile: control_profile:authoring_weekly_course_page
+    mutations:
+      - op: insert_lines
+        after_regex: '^\*\*This chunk is shown but not executed'
+        lines:
+          - ""
+          - "Running the chunk above yields an empirical gap of 2.04 index points with n = 12 per group, and"
+          - "the wide-spread comparison should land near 0.31 by the same simulation."
+    rationale: >
+      Adds prose promising two concrete computed numbers, which the ported claim grammar detects in the page
+      TEXT while executing nothing. No evidence record is supplied. Before this restoration the claim list was
+      author-supplied, so a page could promise numbers while declaring none and the check read green; now the
+      promise is observed and the missing evidence is a structural finding.
+    expect:
+      anatomy_properties_not_passing: []
+      # TWO properties, because two different things are true: the record is MISSING (reported by
+      # executable_claim_evidence) and attribution therefore could not be evaluated at all (reported by
+      # claim_evidence_integrity as not_started, never as a pass).
+      visual_properties_not_passing: [executable_claim_evidence, claim_evidence_integrity]
+
+  # ---------------------------------------------------------------------------------------------------
+  # 13. STALE EVIDENCE — the record evidences a different version of the page.
+  # ---------------------------------------------------------------------------------------------------
+  - case_id: stale_claim_evidence
+    kind: damaged
+    failure_mode: evidence record that no longer tracks the page it evidences
+    control_profile: control_profile:authoring_weekly_course_page
+    plan_overrides:
+      executable_claims_evidence:
+        schema_type: executable_claims_evidence
+        page_ref: strong_weekly_note.qmd
+        executable_claims_mode: required
+        computed_evidence_status: computed_and_reproduced
+        correctness_signoff_status: pending_human_review
+        source_digest: STALE_DIGEST
+    mutations:
+      - op: insert_lines
+        after_regex: '^\*\*This chunk is shown but not executed'
+        lines:
+          - ""
+          - "Running the chunk above yields an empirical gap of 2.04 index points with n = 12 per group."
+    rationale: >
+      The same detected claim, this time WITH an evidence record — but one whose cited source_digest does not
+      match the artifact's observed digest, so it evidences a different version of the page. v2 had
+      page_digest/stale_digest over the live text; v3 had replaced it with a self-declared `stale` flag. The
+      digest is newline-normalised so a CRLF checkout cannot fake staleness. `STALE_DIGEST` is substituted at
+      materialization time with a digest that is deliberately wrong.
+    expect:
+      anatomy_properties_not_passing: []
+      visual_properties_not_passing: [executable_claim_evidence, claim_evidence_integrity]
+    expect_note: >
+      The stale record carries no `records:` entries, so attribution has nothing to resolve and
+      claim_evidence_integrity reports not_started alongside the staleness finding. Both are true and both are
+      separately visible.
+
+  # ---------------------------------------------------------------------------------------------------
+  # 14. THE ANTI-TAUTOLOGY CASE. A rich declaration over a hollowed-out artifact.
+  # ---------------------------------------------------------------------------------------------------
+  - case_id: declaration_only_cannot_satisfy
+    kind: damaged
+    failure_mode: >
+      a fully-declared plan over an artifact that contains none of it — the direct proof that a request
+      declaration cannot satisfy a restored check
+    control_profile: control_profile:authoring_weekly_course_page_stats_visual_intensive
+    mutations:
+      - op: delete_section
+        label: Learning goals
+      - op: delete_section
+        label: Worked examples
+      - op: delete_section
+        label: Low-stakes self-checks (ungraded)
+      - op: delete_section
+        label: A common mistake
+    rationale: >
+      The declaration is the FULL reference plan: five learning outcomes, three visual artifacts with their
+      asset paths and captions, a declared statistics course family. The artifact has had its outcomes,
+      worked examples, practice, misconception beat, and every figure removed. If a declaration could satisfy
+      these checks, this case would pass. It must fail on every property whose evidence was removed, and the
+      set is declared exhaustively so that a future weakening anywhere in the chain shows up here as a
+      changed expectation rather than as a quiet pass.
+    expect:
+      anatomy_properties_not_passing:
+        - page_anatomy
+        - instructional_extent
+        - worked_examples
+        - practice
+        - learning_outcomes
+      visual_properties_not_passing:
+        - declared_visual_observed
+        - visual_frequency
+
+  # ---------------------------------------------------------------------------------------------------
+  # 15-17. THE CLAIM-INTEGRITY GUARDS, restored from v2 as behavioural evidence.
+  #
+  # All three keep the ARTIFACT identical apart from the inserted claim prose and vary only the EVIDENCE
+  # RECORD, so each isolates one attribution failure. `AUTO_DIGEST` is substituted with the materialized
+  # artifact's real digest so staleness never fires and the guard under test is the only thing that can.
+  # ---------------------------------------------------------------------------------------------------
+  - case_id: claim_evidence_anchor_not_on_page
+    kind: damaged
+    failure_mode: claimed evidence not found on the page
+    control_profile: control_profile:authoring_weekly_course_page
+    plan_overrides:
+      executable_claims_evidence:
+        schema_type: executable_claims_evidence
+        page_ref: strong_weekly_note.qmd
+        executable_claims_mode: required
+        computed_evidence_status: computed_and_reproduced
+        correctness_signoff_status: pending_human_review
+        source_digest: AUTO_DIGEST
+        records:
+          - claim_id: c1
+            anchor: "the bootstrap percentile interval for the treated cohort"
+            claimed_value: 2.04
+            tolerance: 0.01
+            status: matches
+    mutations:
+      - op: insert_lines
+        after_regex: '^\*\*This chunk is shown but not executed'
+        lines:
+          - ""
+          - "Running the chunk above yields an empirical gap of 2.04 index points with n = 12 per group."
+    rationale: >
+      The record cites an anchor that appears nowhere in the artifact. v2 tracked this as an `orphan`
+      anchor. The claim itself is real and detected; what fails is that the cited evidence is not
+      attributable to this page at all, so it may not discharge anything.
+    expect:
+      anatomy_properties_not_passing: []
+      visual_properties_not_passing: [claim_evidence_integrity]
+
+  - case_id: claim_value_not_on_page
+    kind: damaged
+    failure_mode: evidence anchored on the page but evidencing a value the page does not promise
+    control_profile: control_profile:authoring_weekly_course_page
+    plan_overrides:
+      executable_claims_evidence:
+        schema_type: executable_claims_evidence
+        page_ref: strong_weekly_note.qmd
+        executable_claims_mode: required
+        computed_evidence_status: computed_and_reproduced
+        correctness_signoff_status: pending_human_review
+        source_digest: AUTO_DIGEST
+        records:
+          - claim_id: c1
+            anchor: "empirical gap"
+            claimed_value: 9.99
+            tolerance: 0.01
+            status: matches
+    mutations:
+      - op: insert_lines
+        after_regex: '^\*\*This chunk is shown but not executed'
+        lines:
+          - ""
+          - "Running the chunk above yields an empirical gap of 2.04 index points with n = 12 per group."
+    rationale: >
+      This is v2's `claim_not_on_page` exactly. The anchor DOES locate a line in the artifact, so the
+      evidence is attributable — but the value it claims (9.99) is not among the numbers on that line
+      (2.04 and 12) within tolerance. The record evidences a promise the page does not make, which is
+      self-referential evidence rather than support.
+    expect:
+      anatomy_properties_not_passing: []
+      visual_properties_not_passing: [claim_evidence_integrity]
+
+  - case_id: claim_evidence_blanket_anchor
+    kind: damaged
+    failure_mode: evidence present but too broadly anchored
+    control_profile: control_profile:authoring_weekly_course_page
+    plan_overrides:
+      executable_claims_evidence:
+        schema_type: executable_claims_evidence
+        page_ref: strong_weekly_note.qmd
+        executable_claims_mode: required
+        computed_evidence_status: computed_and_reproduced
+        correctness_signoff_status: pending_human_review
+        source_digest: AUTO_DIGEST
+        records:
+          - claim_id: c1
+            anchor: "synthetic index"
+            claimed_value: 12
+            tolerance: 0.01
+            status: matches
+    mutations:
+      - op: insert_lines
+        after_regex: '^\*\*This chunk is shown but not executed'
+        lines:
+          - ""
+          - "The synthetic index gap settles at n = 12 per group under repeated draws."
+          - ""
+          - "The synthetic index spread settles at n = 12 per group under repeated draws."
+          - ""
+          - "The synthetic index overlap settles at n = 12 per group under repeated draws."
+    rationale: >
+      One short generic anchor ("synthetic index") matches all three inserted claim lines, reaching the
+      profile's blanket limit of 3 distinct detected lines. v2 refused such an anchor coverage outright
+      rather than letting it discharge a whole section, and so does this: a genuine evidence anchor pins
+      ONE claim. Note the anchor would otherwise SUCCEED — 12 really is on those lines — so what is
+      refused is the breadth, not the arithmetic.
+    expect:
+      anatomy_properties_not_passing: []
+      visual_properties_not_passing: [claim_evidence_integrity]
+
+
+limitations: >
+  These are FIXTURES. They exercise the observer and the two restored checks; they certify nothing about any
+  real course. A clean benchmark run means the detectors distinguish the strong reference from each damaged
+  derivative across the declared failure modes — it does not mean the harness can judge whether a real page
+  teaches well, which stays reviewer-owned (OPERATING_RULES.md section 9).

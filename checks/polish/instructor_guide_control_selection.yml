@@ -1,0 +1,35 @@
+id: check:instructor_guide_control_selection
+kind: check
+version: 0.1.0
+title: Instructor guide control selection governance (structure + binding + conflict disclosure)
+check_type: structural
+automated_or_reviewer: automated
+blocking: false
+descriptive_only: false
+canonical_path: checks/polish/instructor_guide_control_selection.yml
+executable: scripts/check_instructor_guide_control_selection.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only STRUCTURAL + BINDING check of a recorded human teaching/presentation selection
+  (contract:instructor_guide_control_selection), per docs/instructor-guide-model.md. It exists to satisfy the
+  ACTIVATION INVARIANT: a decision record is harmless while staged and consequential the moment it is signed,
+  because at `selected: true` it activates a profile and grounds that profile's required roles, so no such
+  record may become operative unless a canonical validator covers its structure and bindings and the suite's
+  governance-obligation map names that validator for the surface. This is that validator, and `decisions/` is
+  now an obliged surface. It enforces the record shape and governed vocabularies; that the decider is a NAMED
+  HUMAN and not a model or a process; that every named control is governed and in-set; that a meeting-scope
+  control (meeting_emphasis, named_confusion, scope_boundary) is NEVER fixed at term level, since those are
+  optional, meeting-specific and non-inheriting; that a selected value contradicting a sealed course document
+  carries a conflicts_with block naming the source, what it records, and an UNRESOLVED status, so a signed
+  selection can never read as a syllabus amendment; that the mandatory grants_no_authority block declares
+  every key exactly false; and, for a SIGNED record only, a TWO-WAY binding — the profile exists, is at the
+  exact version signed against, is lifecycle `active`, and points its selection_decision_ref back at this
+  record — so neither side can claim activation alone and a stale-version signature binds nothing.
+limitations: >
+  Governs the decision RECORD's shape, vocabulary, and binding only. It does not decide whether a teaching
+  choice is good, certify pedagogy or correctness, resolve a recorded conflict, or make a staged record
+  operative. A clean result is evidence that a signature would bind what it claims to bind — never that the
+  choice behind it was the right one.

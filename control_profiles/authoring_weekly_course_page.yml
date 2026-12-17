@@ -1,0 +1,389 @@
+# v3 canonical control profile — the AUTHORING WEEKLY COURSE PAGE default.
+#
+# WHAT THIS FIXES. The properties that made the live courses good were real, reproduced across 120 produced
+# pages, and written down nowhere a reader could see. Some of them lived as constants inside a v2 checker
+# (AMBIGUOUS_ANCHOR_LINES, INTERPRETATION_CUES, the per-profile visual floors), some lived in a page-standard
+# record a build could simply never assert, and some lived only in the author's habits. That is the failure
+# mode this profile removes: a course-construction CHOICE now has a visible name, a declared value, an
+# evidence line saying where the value came from, and a posture saying what happens when a page misses it.
+#
+# THE SETTINGS ARE CHOICES, NOT AUTHORITY. `settings` may never name or override a canonical control
+# (contract:control_profile; enforced by check:control_profile_structure). Every setting below is a swappable
+# authoring expectation. Nothing here raises an authorization, lowers a human-reserved decision, weakens the
+# boundary, or converts a pedagogical judgment into an automated verdict — the postures make that explicit
+# per setting, and `advisory` means exactly what OPERATING_RULES.md section 9 says it means.
+#
+# WHY IT IS A CHILD OF THE BASE FLOOR. A weekly page is a public artifact carrying sourced material, so it
+# inherits the whole invariant floor (boundary, release authority, source classification, rendered
+# accessibility, narrative charter) and adds the two content controls that govern weekly teaching material.
+#
+# EVIDENCE. Every numeric default below is traceable to migration/v2-course-quality-model.2026-07-29.yml,
+# which records for each property whether it is invariant, an established default, profile-selectable,
+# family-specific, artifact-specific, or an obsolete v2 implementation detail. Where v2's declared number and
+# the produced artifacts disagreed, the ARTIFACTS won and the v2 number is recorded as obsolete rather than
+# quietly inherited.
+id: control_profile:authoring_weekly_course_page
+kind: control_profile
+version: 0.1.0
+title: Weekly course page authoring expectations (established default)
+owner: authoring
+profile_kind: child
+lifecycle: active
+provenance:
+  v2_source: >
+    curriculum-agent-v2/templates/authoring/page_standards/page_standard.yml +
+    templates/authoring/page_standards/week_contract.yml — the generic public-page standard and the weekly
+    contract that instantiated it, including their explicit gating / advisory / release_blockers split.
+  disposition: port_with_rewrite
+  artifact_evidence: migration/v2-course-quality-model.2026-07-29.yml
+summary: >
+  The default control selection and authoring expectations for a public weekly course page. It pins the
+  invariant floor through its parent, adds the worked-example and multiple-representations controls, and
+  declares the observable construction expectations (anatomy profile, instructional extent, worked-example
+  and practice cadence, visual posture, executable-evidence posture, interpretation posture) that the
+  restored observed-evidence checks compare a real artifact against.
+inherits:
+  - control_profile:base_invariant
+selected_controls:
+  - ref: control:worked_examples_cognitive_load@0.1.0
+    required: true
+    invariant: false
+    profile_role: worked-example presence and load expectation for weekly teaching material
+    applies_to: public_weekly_page
+    reason_selected: >
+      A weekly page must carry at least one example worked all the way through at a level a novice can
+      study from; v2 stated this in its page standard and made the worked-example beat part of the gating
+      anatomy.
+    trace_required: true
+  - ref: control:multiple_representations_visual_reasoning@0.1.0
+    required: true
+    invariant: false
+    profile_role: visual-reasoning and interpretation posture for weekly teaching material
+    applies_to: public_weekly_page
+    reason_selected: >
+      A figure is taught, not pasted. This control owns the advisory, reviewer-authoritative verdict on
+      whether a page's representations do reasoning work; the profile supplies the observable expectations
+      it is measured against, never the verdict.
+    trace_required: true
+resolution_rules:
+  cannot_remove_invariants: true
+  cannot_lower_human_reserved: true
+  cannot_weaken_boundary: true
+  profile_settings_do_not_override_controls: true
+  versions_must_be_pinned: true
+
+# =====================================================================================================
+# The construction choices, made visible.
+#
+# Each setting carries: the value, the POSTURE (what a miss means), and the EVIDENCE (where the value came
+# from). A setting with no evidence line is a preference masquerading as a standard, so every one has it.
+#
+# POSTURE vocabulary, and why it is only two words:
+#   structural — the property is either present or it is not, and a machine can see which. Missing it is a
+#                reportable structural finding.
+#   advisory   — the property involves a judgment a machine may not make. A miss is REPORTED with its
+#                evidence and carried to a reviewer; it never accepts or rejects the page.
+# There is deliberately no third value that would let a profile promote a pedagogical judgment into an
+# automated acceptance.
+#
+# ONE POSTURE PER GROUP, WHICH IS WHY THE GROUPS ARE SPLIT THE WAY THEY ARE. Posture is declared on the
+# GROUP, and a child may tighten a group's posture but never relax it (enforced in
+# scripts/_observed_expectations.py). An earlier draft of this profile put "a declared visual must be
+# observed in the artifact" (structural) and "a page should carry 4-8 visuals" (advisory) in ONE
+# `visual_posture` group. The family child then had to declare that group advisory to set its counts — which
+# would have silently relaxed the structural evidence property along with it. The resolver refused it, and
+# the groups were split instead:
+#
+#   visual_evidence     structural   a declared visual is observed; unrendered plotting source is reported
+#   visual_frequency    advisory     how many visuals a page should carry
+#
+# The same split is applied to worked examples, practice, and learning outcomes: the PRESENCE of the
+# property is structural and its VOLUME is advisory, and they are separate groups so a family cannot move
+# one by adjusting the other.
+# =====================================================================================================
+settings:
+  page_anatomy:
+    anatomy_profile: template_profile:course_family_page_anatomy_weekly_course_note
+    posture: structural
+    evidence: >
+      The established default weekly spine, observed in 120/120 produced weekly notes across three label
+      dialects. The profile carries the roles, their labels, and their instructional functions; this setting
+      only says WHICH profile a weekly page is measured against.
+    note: >
+      While that profile is `proposed`, its role expectations evaluate at advisory posture regardless of
+      this setting. Promoting them is the profile's own recorded human decision (weekly_spine_posture), not
+      a side effect of selecting the profile here.
+
+  instructional_extent:
+    minimum_prose_words: 2400
+    target_prose_words: [2400, 5300]
+    posture: advisory
+    measure: observed prose words, excluding code fences, table rows, and fenced-div markers
+    evidence: >
+      Observer-derived prose extent across the produced corpus runs 1554-5259, and 2579-5259 across the four
+      mature figure-bearing builds. 2400 sits just below the mature floor and above every earlier-generation
+      page, so it separates "a real weekly lesson" from "a stub" without failing the courses that already
+      exist.
+    v2_value_not_carried: 900
+    v2_value_disposition: >
+      OBSOLETE IMPLEMENTATION DETAIL, not inherited. v2 declared `chunk_test_minimum_words: 900` in both the
+      generic standard and the stats escalation, warn-only, and never revisited it; every produced page is
+      1.7x-5.8x above it. Adopting it would have certified a page several times thinner than anything the
+      courses contain. Recorded here so its absence is a decision rather than an omission.
+    posture_reasoning: >
+      ADVISORY and staying advisory. A word count can tell a reviewer where to look; it cannot judge whether
+      a page teaches. v3 already recorded this reasoning when it declined to carry a numeric floor
+      (migration/v2-v3-enforcement-comparison.2026-07-29.yml, minimum_instructional_extent_not_carried), and
+      restoring the measure as OBSERVED evidence does not change the posture.
+
+  worked_examples:
+    minimum_instances: 1
+    posture: structural
+    evidence: >
+      v2's page standard required ">=1 worked example for novices" and made the worked-example beat part of
+      the gating anatomy. Observed in 120/120 produced weekly notes. Whether the page carries a worked
+      example at all is structural: the heading and its content are either there or they are not.
+
+  worked_example_cadence:
+    expected_instances: 2
+    transfer_example_expected: true
+    posture: advisory
+    evidence: >
+      v2's stats escalation named "family target 2". The mature build carries exactly 2 per week as H3
+      sub-sections beneath one heading — a primary example in a recurring real context plus an explicitly
+      labelled transfer example. The earlier intro-stats generation carries 1. Observed instances: 2
+      (statistical-inference wk08 and wk14), 1 (intro-stats wk04).
+    posture_reasoning: >
+      ADVISORY: how many examples a topic needs is a teaching judgment, and the corpus contains good pages
+      at both 1 and 2.
+
+  practice:
+    independent_practice_required: true
+    independent_practice_must_be_marked_ungraded: true
+    # --- DELIVERY MODE, added 2026-07-30 on the owner's ratified decision -----------------------------
+    # `taught_lesson_independent_practice_gap`, answered option D:
+    #   "practice REQUIRED, companion delivery PERMITTED".
+    # The requirement did not move. What the decision settled is that the practice a weekly page owes a
+    # student may be DELIVERED by a companion artifact (an exit-ticket sheet, an LMS item) instead of being
+    # enumerated in the page's own prose — provided the page still ROUTES to it and still marks its stakes.
+    permitted_delivery: [on_page_enumerated, companion_routed]
+    delivery_mode: on_page_enumerated
+    companion_delivery_must_be_routed_on_page: true
+    companion_delivery_must_mark_stakes: true
+    posture: structural
+    evidence: >
+      120/120 produced weekly notes and every one of the eight ASSEMBLED published courses carry an
+      enumerated independent practice set, marked ungraded in the heading or the first line. v2 named the beat
+      `low_stakes_checks` in its week contract. That is `on_page_enumerated`, and it stays the default.
+      The two INSTRUCTOR-SUPPORTED published courses (intro-stats, math-software) carry none: 0/31 pages, and
+      the word "ungraded" appears nowhere in intro-stats. Their practice is real — two timed in-class checks
+      per week with linked student sheets — and it is delivered by companion artifacts the page routes to.
+    delivery_reasoning: >
+      WHY THIS IS A SELECTOR AND NOT A RELAXATION. `permitted_delivery` is the parent's list and a family
+      child may only SELECT from it; `delivery_mode` is named in the resolver's selector-key set for exactly
+      that reason, so re-selecting is a family choice rather than a weakening, and a child that named a mode
+      the parent never blessed is refused by check:page_observed_anatomy rather than quietly honoured.
+      `independent_practice_required` is untouched and still structural: a page with NO practice of either
+      kind is a finding in every family.
+    what_companion_delivery_does_not_license: >
+      It does NOT mean the harness has seen the practice. Nothing in v3 opens a linked PDF or an LMS item, so
+      under `companion_routed` what is observed is that the page carries a routing beat and marks stakes —
+      never that the companion exists, is ungraded, or is any good. The check says so on the row rather than
+      reporting a bare pass, and `practice_volume` is reported not-applicable because no item count is
+      observable. That limit is the price of the permission and is recorded with it.
+    posture_reasoning: >
+      STRUCTURAL for all of it. The stakes MARKING is the public/LMS boundary showing on the page, and the
+      boundary control owns it — so this is a boundary property observed on the artifact, not a preference.
+      Companion routing does not lower that: it moves where the practice lives, not whether the student can
+      tell what is graded.
+
+  practice_volume:
+    guided_practice_expected: true
+    minimum_independent_items: 4
+    expected_independent_items: [4, 6]
+    posture: advisory
+    evidence: >
+      Observed independent item counts are 4-7 (5 in intro-stats wk04 and statistical-inference wk08, 7 in
+      applied-statistical-methods wk03).
+    posture_reasoning: >
+      ADVISORY. Guided practice is carried inside worked-example prose and cannot be counted reliably, and
+      an item count is a volume measure rather than a quality one.
+
+  learning_outcomes:
+    required_on_page: true
+    declared_outcomes_must_appear_on_page: true
+    posture: structural
+    evidence: >
+      120/120 produced pages state outcomes as an enumerated list of capabilities before the exposition
+      begins. v2 required `learning_outcomes` as a planning section WITH CONTENT, and v3 had weakened that
+      to key-presence
+      (migration/v2-v3-enforcement-comparison.2026-07-29.yml, week_plan_learning_outcomes_weakened).
+    declared_vs_observed_reasoning: >
+      NEW relative to v2, which required outcomes in the plan, expected them on the page, and reconciled
+      neither. A plan may not promise capabilities the page never states. This is structural because it is a
+      reconciliation between two records, not a judgment about wording.
+
+  learning_outcomes_volume:
+    minimum_items: 3
+    expected_items: [4, 6]
+    posture: advisory
+    evidence: "Observed counts 4-7 across the produced corpus."
+    posture_reasoning: >
+      ADVISORY for counts, and there is deliberately NO setting at all for outcome QUALITY: whether an
+      outcome is well written stays reviewer-owned and the observer only counts enumerated items.
+
+  visual_evidence:
+    declared_visual_must_be_observed_in_artifact: true
+    local_output_asset_must_resolve: true
+    source_without_output_reported: true
+    posture: structural
+    renamed_from: >
+      `rendered_output_required_for_declared_visual` -> `local_output_asset_must_resolve` (2026-07-30), and
+      the declared-versus-observed reconciliation split out into its own key.
+    rename_reasoning: >
+      THE OLD NAME OVERSTATED WHAT THE OBSERVER PROVES, and it did so in the direction that matters: it
+      promised RENDERING. Nothing in v3 opens a rendered HTML or PDF and nothing executes an observed chunk
+      (control_profile:base_invariant, evidence_observation_policy). What the setting actually governed was
+      narrower and worth stating exactly: when the source names a LOCAL asset target, that file must exist
+      inside the artifact root. It was also doing double duty — `declared_visual_observed`, a completely
+      different property about a PLAN's promise appearing in the artifact, cited this key as its expectation
+      source, so a receipt attributed a reconciliation finding to a setting about asset files. The two keys
+      are now separate and each names what it governs.
+    evidence: >
+      Across all 120 produced pages, and again across the ten published course repositories, the observer
+      found ZERO local asset references that resolve to no file. The expectation costs the existing courses
+      nothing and closes a hole v2 could not even see: its page reconciler was explicitly source-text only
+      and could not check whether a referenced figure existed.
+    corpus_evidence: >
+      The rename is corroborated rather than cosmetic. bayesian-statistics produces all 27 of its figures as
+      `#| label: fig-*` executable chunks, which name no local target at all; every one resolves
+      `not_evaluated` under render_time_output_disposition and NONE is `absent`. Under the old name a reader
+      would reasonably have concluded that the harness had confirmed those 27 figures render. It has not, and
+      cannot.
+    product_failure_prevented: >
+      A page that references `../assets/figures/wk05_x.png` where no such file exists — a figure the student
+      is shown a caption for and never sees. That is the failure this key catches. It does NOT catch a figure
+      that renders wrong, renders blank, or renders inaccessibly, and the split names make that boundary
+      readable without opening the checker.
+    posture_reasoning: >
+      STRUCTURAL, and kept in its own group so a family that adjusts visual COUNTS cannot relax it. These are
+      the properties that hold for every family in the portfolio.
+
+  visual_frequency:
+    expectation: recommended
+    minimum_counted_visuals: 0
+    target_counted_visuals: null
+    posture: advisory
+    evidence: >
+      The corpus does not support a portfolio-wide visual floor: observed counted visuals run 0-1
+      (intro-stats, math-software) to 4-8 (statistical-inference, intro-probability). A floor set high enough
+      for the mature stats build would fail two courses that are not defective, so the DEFAULT sets no floor
+      and each family child sets its own.
+    posture_reasoning: >
+      ADVISORY, in agreement with v2, whose own standard said density and visual sufficiency "stay ADVISORY
+      AT RELEASE and NEVER gate promotion".
+
+  interpretation:
+    required_near_visual: true
+    maximum_carrier_distance_lines: 8
+    accepted_carrier_kinds: [fenced_div, prose, list, table]
+    minimum_carrier_words: 20
+    carrier_quality: human_reserved
+    posture: advisory
+    posture_reasoning: >
+      ADVISORY, and the mechanism is deliberately structural rather than lexical. v2 scored page prose
+      against a fixed list of English cue phrases ("what to notice", "tells us", "the takeaway") and warned
+      "may be pasted, not taught". That list is NOT ported: v3 already recorded that an automated
+      prose-quality verdict is out of bounds under control:multiple_representations_visual_reasoning, whose
+      authority is advisory and reviewer-owned. What is observed instead is whether an explanatory CARRIER
+      sits beside the visual, what kind it is, how far away it is, and how long it is. Whether the
+      interpretation is any good is not observed, because it cannot be.
+    evidence: >
+      In the mature build every figure carries a carrier within 2 lines (observed: 8/8 on
+      statistical-inference wk08, four of them minimal callout divs headed "What the figures show
+      (non-visual equivalent)", carrier lengths 43-99 words). The derivation family does the same with a
+      notice callout after each of its figures. Two visuals in statistical-design carry no adjacent carrier
+      and are reported.
+
+  executable_evidence:
+    claim_detection: observed
+    claim_evidence_required_when_claims_detected: true
+    evidence_staleness_checked_against_page_digest: true
+    unexecuted_code_is_never_rendered_evidence: true
+    code_execution_permitted: false
+    posture: structural
+    # --- the claim-integrity thresholds MOVED OUT of this group on 2026-07-30 ------------------------
+    # `minimum_anchor_length`, `blanket_anchor_distinct_line_limit`, `numeric_tolerance_relative_max`,
+    # `numeric_tolerance_absolute_floor` and the guard list now live in the INVARIANT EVIDENCE-POLICY LAYER
+    # on control_profile:base_invariant (settings.claim_evidence_integrity), unchanged in value.
+    claim_integrity_thresholds_relocated: control_profile:base_invariant#claim_evidence_integrity
+    relocation_reasoning: >
+      They were in the wrong layer. Sitting here, beside instructional extent and visual counts, an
+      evidence-integrity threshold read as one more course-style choice a family child could tune — and two
+      of them are CEILINGS, so the resolver's no-weakening guard (which recognises a lowered number, not a
+      raised one) would have permitted a child to raise the blanket-anchor limit or the tolerance and gut the
+      guard while the change read as a tightening. The layer they moved to may not be re-declared by any
+      descendant in either direction. Nothing about the VALUES changed; only who is allowed to change them.
+    posture_scope: >
+      STRUCTURAL for the DISPOSITION only: when the artifact promises concrete numbers, the run must record
+      an evidence disposition on the canonical ladder rather than silently omitting the check. It is NOT
+      structural for correctness — whether a number is right is a human-reserved sign-off, and there is
+      deliberately no automated "passed" value in the sign-off vocabulary.
+    evidence: >
+      v2's obligation was ALWAYS-ON: detect_claims_qmd scanned every page carrying an executable block with
+      a C1-C4 claim grammar, and page_digest/stale_digest tied an evidence record to the page text. v3 had
+      made both author-declared, which
+      migration/v2-v3-enforcement-comparison.2026-07-29.yml classified TAUTOLOGICAL. Detection and the digest
+      are restored observationally; the grammar executes nothing.
+    carried_2026_07_30:
+      - claim_not_on_page
+      - anchor_not_on_page
+      - blanket_anchor
+    carried_note: >
+      v2's two evidence-integrity guards (`claim_not_on_page` and the AMBIGUOUS_ANCHOR_LINES blanket-anchor
+      refusal) are now operational, plus the orphan-anchor case v2 tracked separately. They became meaningful
+      once claim lines were DERIVED rather than declared, which the previous tranche did; they are evaluated
+      by check:page_observed_visual_evidence against the artifact's own numeric-line index.
+    still_not_carried:
+      - tolerance_too_wide
+      - recorded_mismatch_must_be_resolved
+    still_not_carried_reasoning: >
+      Two v2 guards remain outside this layer, and both are record-internal rather than
+      artifact-observational: `tolerance_too_wide` compares a declared tolerance against a declared claimed
+      value, and `recorded_mismatch` refuses to ship a claim the record itself marks mismatched. Neither needs
+      the artifact, so neither belongs in an OBSERVED-evidence check; they are record-shape rules for
+      check:executable_claims_evidence. Recorded here so their absence from THIS check is a boundary rather
+      than an omission.
+
+  cross_week_consistency:
+    expected: true
+    measure: profile-bound role sequence agreement across the course's weekly pages
+    minimum_agreement: null
+    posture: advisory
+    scope: corpus_only
+    evidence: >
+      Observed role-sequence agreement: 1.00 (statistical-inference, intro-stats), 0.93
+      (statistical-design, applied-statistical-methods, integral-transforms), 0.67 (intro-probability,
+      math-software), 0.33 (resampling-nonparametric). The 0.33 build is the portfolio's clearest case of
+      structurally thin material and the strongest argument for writing the default down.
+    scope_reasoning: >
+      A single page cannot exhibit this property. A check given one artifact must therefore report it
+      `not_applicable` WITH that reason rather than passing it, which is why the observer exposes corpus
+      observation as a separate entry point.
+    minimum_agreement_reasoning: >
+      Deliberately null. Setting a numeric agreement floor would decide how much a legitimately different
+      week may differ, and the corpus shows that question is unsettled (a page named "workshop" is a
+      full-spine weekly note in one course and a different artifact family in two others). Recorded as an
+      open profile decision on the anatomy profile rather than answered here.
+
+trace_obligations:
+  profile_id_must_appear_in_selected_set: true
+  selected_controls_must_appear_in_run_report: true
+  settings_must_appear_in_observed_evidence_records: true
+
+limitations: >
+  Authoring expectations and control selection only. This profile grants no authorization, certifies no
+  pedagogy, mathematics, accessibility conformance, source legality, or release readiness, and infers no
+  authority. Its `structural` postures govern whether a property is OBSERVED and REPORTED, never whether a
+  course is good; its `advisory` postures carry evidence to a human and decide nothing. A clean result over
+  a page built to this profile is evidence that prepares a human decision (OPERATING_RULES.md section 9).

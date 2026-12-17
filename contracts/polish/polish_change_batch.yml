@@ -1,0 +1,39 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape). v3-native.
+id: contract:polish_change_batch
+kind: artifact_contract
+version: 0.1.0
+title: Polish change batch (owner-scoped write record)
+owner: polish
+target_surface: owner_scoped   # equals the batch's own declared target_surface
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  The one genuinely new v3 contract. Makes a writing-capable Polish edit auditable: the single
+  owner/surface/authorization/baseline, a preview, per-file preimage SHA-256, an application result with
+  postimage hashes, bounded rollback, required rechecks, and a conformance-evidence reference.
+owner_scope_invariant:
+  - owner_lane          # EXACTLY ONE of authoring | assessment_production
+  - target_surface      # EXACTLY ONE of public | private | lms
+  - authorization       # EXACTLY ONE; a private edit requires a named private-content grant
+  - baseline_manifest   # ONE manifest; per-file preimage_hash (sha256) + size; may list many files
+record_fields:
+  - batch_id
+  - workspace_ref
+  - ledger_ref
+  - selected_fixes
+  - preview             # per file: a diff (text/code) or a described_change (rendered/binary); REQUIRED before authorize
+  - lifecycle           # workflow enum: drafted, previewed, authorized, applied, rechecked, rolled_back, superseded, abandoned
+  - application_result  # applied_at, files_written (each with postimage_hash), stale
+  - rollback_info       # method inverse_patch or bounded_corrective_batch; never a repository-wide reset
+  - required_rechecks   # includes the boundary guard
+  - recheck_result
+  - conformance_evidence_ref   # a check-result trace; NOT a new persistent record
+  - run_report_ref
+change_batch_lifecycle_enum: [drafted, previewed, authorized, applied, rechecked, rolled_back, superseded, abandoned]
+forbidden:
+  - files_written outside the declared target_surface
+  - any private content (for example a *_key.* file) on a public batch
+  - claiming any human-reserved certification (a batch prepares evidence, it never certifies)
+governed_by: policy:polish_change_envelope

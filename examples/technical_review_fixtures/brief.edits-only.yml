@@ -1,0 +1,61 @@
+# Synthetic brief (contract:technical_review_brief) for the technical review fixture. Every name, date and
+# sentence below is made up for the fixture; no text of a real course.
+schema_type: technical_review_brief
+grammar_version: "0.1.0"
+brief_id: trb-syn-1010-fixture-edits-only-r1
+review:
+  review_id: SYN-1010-TECH-REVIEW-002
+  revision: 1
+subject: The second review of the made-up course SYN 1010, for the change that reworded unit 1.
+finding_letter: G
+surface: public
+requests:
+- request_id: C1
+  words: make the first unit's questions ask a little more of students
+  said_by: A. Instructor
+  said_on: 2026-01-05
+  standing: own_words
+- request_id: C2
+  words: "Correct the two earlier findings in unit 1."
+  said_by: A. Instructor
+  said_on: 2026-01-06
+  standing: accepted_recommendation
+  reading: The orchestrating session read this as covering the page and its figure.
+standing_rules:
+- rule_id: R1
+  words: no page names a weekday
+  said_by: A. Instructor
+  said_on: 2026-01-02
+  effect: A page that names a weekday is not used as it stands.
+  breach: refused
+protected_content:
+- protection_id: P1
+  words: unit 3 stays as it is until the summer study ends
+  said_by: B. Researcher
+  said_on: 2026-01-03
+  unchanged_files:
+  - notes/unit-03.qmd
+  protected_ideas:
+  - the median resists one extreme value
+  - choosing between the mean and the median for a skewed list
+  not_protected:
+  - computing the mean of a short list
+  applies_to: text that the change added to units 1 and 2
+course_facts:
+- fact_id: K1
+  statement: SYN 1010 is a made-up first course in quantitative reasoning, with one unit page a week.
+  source: the fixture's own plan
+earlier_findings:
+  path: earlier-return/findings.json
+  sha256: 7530978a0014f1d22de80165b8edff0ba39e420c4976e9aae26edaa941c4f9f1
+  carry:
+  - F-001
+  - F-002
+  strip_prefix: after/
+parts:
+- edits
+- corrections
+- requests
+- level_and_order
+withheld:
+- the writer's own description of each edit

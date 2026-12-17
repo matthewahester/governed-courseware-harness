@@ -1,0 +1,26 @@
+# SYNTHETIC clean reconciliation set — INERT, NON-PRODUCTION. Exercises a VALID synthetic human release: every
+# human-reserved sign-off is passed_by_human WITH decision_maker + scope + date + an unmistakable non-production
+# designation, agreeing across qa/checklist/human-decision-trace. NO real release occurs. Expected: 0 drift.
+schema_type: reconcile_set
+fixture_kind: clean
+qa:
+  human_reserved_gate_status:
+    - {gate: release, status: passed_by_human}
+    - {gate: correctness, status: passed_by_human}
+    - {gate: accessibility_conformance, status: passed_by_human}
+    - {gate: source_legality, status: passed_by_human}
+    - {gate: pedagogy, status: passed_by_human}
+  release_recommendation: {is_release: false}   # a QA report never releases, even after a human decision
+checklist:
+  required_gates:
+    - {gate: release, automated_status: not_applicable, human_reserved_status: passed_by_human}
+  human_reserved_decision_status:
+    - {gate: release, status: passed_by_human}
+  final_release_decision: {status: passed_by_human, set_by: human_reserved, human_decision_trace_ref: "human_decision_trace#d1"}
+human_decision_trace:
+  decisions:
+    - {decision_id: d1, decision_type: release, prepared_evidence: "qa + checklist reconciled clean", status: passed_by_human, decision_maker: "SYNTHETIC reviewer (non-production fixture)", scope: "EXMP 200 synthetic package", date: "2026-07-16", non_production_designation: "SYNTHETIC FIXTURE - NON-PRODUCTION; no real release, deploy, or publication occurs"}
+    - {decision_id: d2, decision_type: correctness, prepared_evidence: "reviewer sign-off", status: passed_by_human, decision_maker: "SYNTHETIC reviewer (non-production fixture)", scope: "EXMP 200 synthetic", date: "2026-07-16", non_production_designation: "SYNTHETIC FIXTURE - NON-PRODUCTION"}
+    - {decision_id: d3, decision_type: accessibility_conformance, prepared_evidence: "human + assistive-tech review", status: passed_by_human, decision_maker: "SYNTHETIC reviewer (non-production fixture)", scope: "EXMP 200 synthetic", date: "2026-07-16", non_production_designation: "SYNTHETIC FIXTURE - NON-PRODUCTION"}
+    - {decision_id: d4, decision_type: source_legality, prepared_evidence: "verified license", status: passed_by_human, decision_maker: "SYNTHETIC reviewer (non-production fixture)", scope: "EXMP 200 synthetic", date: "2026-07-16", non_production_designation: "SYNTHETIC FIXTURE - NON-PRODUCTION"}
+    - {decision_id: d5, decision_type: pedagogy, prepared_evidence: "pedagogy sign-off", status: passed_by_human, decision_maker: "SYNTHETIC reviewer (non-production fixture)", scope: "EXMP 200 synthetic", date: "2026-07-16", non_production_designation: "SYNTHETIC FIXTURE - NON-PRODUCTION"}

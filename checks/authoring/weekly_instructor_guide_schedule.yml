@@ -1,0 +1,29 @@
+# v3 record — check declaration. CANDIDATE record of the Weekly Instructor Guide kernel v0.1
+# (corrective mission CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-002).
+id: check:weekly_instructor_guide_schedule
+kind: check
+version: 0.2.0
+title: Weekly Instructor Guide schedule/calendar record
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/weekly_instructor_guide_schedule.yml
+executable: scripts/check_weekly_instructor_guide_schedule.py
+contract: contract:weekly_instructor_guide_schedule
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Corrective mission CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-002 (2026-08-21).
+summary: >
+  Validates one course_schedule record: exact course and term identity fields, week boundaries,
+  meeting and no-class date forms, declared-weekday/date agreement, dates inside their own
+  week, strict date order, unique meeting identities, duplicate and collision refusal, and
+  meeting/no-class conflicts. Its --self-test validates the clean fixture schedule, refuses
+  every schedule.*.bad.yml fixture for its declared defect, and exercises focused in-memory
+  mutations. BLOCKING wherever a schedule is bound, never for release.
+limitations: >
+  Internal consistency only: it proves the record agrees with itself and the calendar,
+  never that any real course meets as declared.

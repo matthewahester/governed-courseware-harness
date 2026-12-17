@@ -1,0 +1,190 @@
+# v3 record — Assessment Production artifact contract. NON-EXECUTABLE specification (shape +
+# obligations): the producer side of the assessment planning metadata a weekly instructor guide
+# may consume. ACTIVE since 2026-09-23 by Matt Hester's owner decision, recorded in
+# decisions/assessment_production/assessment_program_guide_planning_export_activation.2026-09-23.yml,
+# which binds this record and its check by path and SHA-256 (schema integration_seam_activation, the
+# pattern of decisions/integration/courseware_gateway_activation.2026-09-11.yml). THIS RECORD IS THE
+# SEAM'S OWN LIFECYCLE RECORD: the export's normal entry and its consumption by an ordinary guide
+# plan are available only while `lifecycle` reads active AND that named record corroborates this
+# record's and the check's current bytes. The runtime checks exactly that
+# (check_weekly_instructor_guide_assessment_projection.seam_activation_problems) before it opens any
+# input, so an edit to this file or the check is visible as drift and refuses INACTIVE SEAM.
+# HISTORY: a candidate of mission CURR-ASSESSMENT-GUIDE-METADATA-V01-001 (2026-09-12), corrected at
+# V01-002 and V01-003, integrated on 2026-09-13 as engineering with the seam inactive (0.2.0,
+# lifecycle proposed). Activation is not a real-course run, not a program selection, and not a
+# private-content grant.
+id: contract:assessment_program_guide_planning_export
+kind: artifact_contract
+version: 0.3.0
+lifecycle: active
+activation:
+  schema: integration_seam_activation
+  route: decisions/assessment_production/
+  record: decisions/assessment_production/assessment_program_guide_planning_export_activation.2026-09-23.yml
+  meaning: >
+    Matt Hester recorded this activation on 2026-09-23 for the ordinary Weekly Instructor Guide
+    and Instructor Guide Program planning paths; the named record is his decision, written down
+    by the recording mission and decided by none. While this record and its check corroborate
+    against it, program-guide-planning-export and --verify run on an operator's explicit command
+    and the weekly kernel's ordinary path admits an ordinary export. Wherever that corroboration
+    fails (a lifecycle other than active, a missing, malformed, or drifted record) both refuse
+    INACTIVE SEAM before reading anything. The in-process synthetic evaluation path is unaffected
+    by activation and never reaches a real program.
+title: Assessment Program guide planning export (the producer of a grammar 0.3.0 projection)
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-GUIDE-METADATA-V01-001 (Matt Hester's approved direction, 2026-09-12):
+    connect the Assessment Program's declared schedule and planned durations to Weekly Instructor
+    Guide planning through an Assessment Production-owned exporter over a narrowly supported
+    governed planning input. Mission CURR-ASSESSMENT-GUIDE-METADATA-V01-002 (2026-09-12, Matt's
+    approval of Codex's four review findings): the inactive normal entry and the isolated
+    synthetic evaluation path, the source-declared setting, and byte-exact verification.
+    OPERATING_RULES.md section 7 (bind, do not absorb) governs what the export may carry; the
+    consumer contract governs the closed grammar.
+summary: >
+  The ONE producer of a Weekly Instructor Guide assessment projection at grammar 0.3.0
+  (contract:weekly_instructor_guide_assessment_projection, record_version "0.3.0"). For ONE
+  teaching week of ONE course offering it serializes, from an APPROVED resolved Assessment
+  Program plan, the opaque identity, public label, family, meeting placement, SOURCE-DECLARED
+  SETTING, and PLANNED duration of every produce-disposition assessment the calendar places in
+  that week, plus the provenance a verifier needs: the canonical digest of the resolved program
+  plan, the recorded approval that binds it, the exact calendar bytes the placement was resolved
+  against, and the exporter version. The record states its EXECUTION SCOPE (ordinary or
+  synthetic_evaluation), is written scoped-immutable as exact UTF-8 LF bytes, named by the
+  teaching week and by BOTH digests it depends on, and re-derivable byte-for-byte from the same
+  inputs.
+execution_boundary: >
+  Two entry points, disjoint by construction. The NORMAL entry (program-guide-planning-export,
+  --verify) is GATED: its first act corroborates this record's lifecycle and the activation
+  record above, before the program root, the plan, the approval, the summary, the schedule, the
+  standing export, or any output path is touched, and refuses INACTIVE SEAM wherever that
+  corroboration fails; since the owner activation of 2026-09-23 it passes under the governed
+  root. A record it writes carries execution_scope ordinary. The SYNTHETIC
+  EVALUATION path (evaluate_export_synthetic, verify_export_synthetic) is in-process only — no
+  CLI reaches it — and classifies its input STRUCTURALLY: after allowlisted read 1 (the
+  resolved plan) and before reads 2..4 and before any write, the plan's bound syllabus status
+  must be syllabus_like, the status the ordinary program-plan command refuses to resolve, so a
+  resolved and approved plan carrying it can only have been built through the program kernel's
+  in-process synthetic-fixture scope. A program that binds an official syllabus refuses there
+  whatever its names, dates, or paths look like; a course label, a date, a file name, or the
+  caller's choice of entry point classifies nothing. A record it writes carries execution_scope
+  synthetic_evaluation, which the weekly kernel's ordinary path refuses and its in-process
+  synthetic seam alone admits. The in-process activation_authority_root parameter exists only
+  so the validators can prove the gate against owned authority copies (inactive and
+  synthetic-active); no CLI passes it.
+supported_source: >
+  Exactly one: a resolved Assessment Program plan — the digest-scoped `*.resolved.<d12>.yml`
+  that program-plan emitted — together with the program approval recorded against that exact
+  digest (`program_approval.<d12>.yml`) and the summary that approval binds. A request plan, a
+  child plan, a produced package, a manifest, a receipt, a single-document Assessment Draft plan,
+  and a syllabus are not sources. A PRODUCED program is not required and is never implied: the
+  export is planning metadata, and nothing in it states that any assessment PDF exists or that
+  any duration was measured.
+read_allowlist_is_closed: >
+  Four files and nothing else: the named resolved plan; the approval derived from the plan's own
+  digest; the bound summary, read only inside the kernel's own approval seam
+  (_program_approval_problems), which re-hashes the summary the human read; and the guide's
+  canonical schedule calendar (contract:weekly_instructor_guide_schedule), named explicitly. The
+  exporter enumerates no directory and opens nothing under children/, the target root,
+  assessments/, course_sources/, receipts, ledgers, or _state/. The dedicated validator
+  (scripts/validate_v3_assessment_guide_metadata.py) proves this — and proves that the inactive
+  normal entry opens nothing at all — by intercepting every file-open and directory-enumeration
+  primitive during real calls over a program root planted with the committed forbidden-file
+  sentinels (examples/assessment_guide_metadata_fixtures/forbidden_sentinels/).
+source_verification_reuses_existing_seams: >
+  The plan validates under check:assessment_program_plan_structure; its canonical digest must
+  equal the twelve-character scope in its own filename, so a copy or an edit refuses; the
+  approval validates and binds THIS plan through the program kernel's _program_approval_problems
+  (plan name, plan digest, course and program titles, target root, summary name and byte
+  digest, not revoked) — the same seam program-produce runs; the schedule validates under the
+  canonical schedule checker with the program's course label and term supplied as required
+  identity, so a sibling course's or term's calendar refuses before anything is exported.
+exported_fields_and_nothing_more: >
+  Per record: schema_type, record_version "0.3.0", projection_id, course_label, term, the
+  TEACHING week, status (available or not_applicable), the authority literal
+  assessment_program_planning_export, execution_scope (ordinary | synthetic_evaluation),
+  produced_on, and the closed provenance mapping {produced_by, method, source_scope,
+  program_plan_digest, program_approval_id, schedule_sha256, exporter_version}. Per entry:
+  assessment_ref (the program's artifact id — an identifier, never a path), public_label (the
+  artifact's title, screened; a title that fails the shared screens refuses the export and is
+  retitled in a revised program plan, never rewritten here), family, week, meeting_hint,
+  sequence, planned_duration_minutes (the artifact's declared student_time_minutes, verbatim),
+  and setting (in_class | out_of_class | undeclared — see setting_is_declared). Deliberately
+  absent: dates, the program's own week number, coverage, item counts, balance, dispositions of
+  other artifacts, target roots, child plan references, any production or workflow state, and
+  the three free-text list fields of grammar 0.1.0, which the consumer grammar FORBIDS on an
+  export. Held and deferred artifacts are reported on the operator result and never enter the
+  record.
+setting_is_declared: >
+  A date on a meeting day does not make an assessment an in-class sitting. The setting is the
+  value the program plan's family DECLARED with its own syllabus quote
+  (syllabus_declarations.families[*].setting: {value: in_class | out_of_class, evidence}; the
+  quote is verified against the bound syllabus text like a weight or a cadence, and the program
+  approval summary shows it to the approver), else `undeclared` — explicit, never silently
+  in-class and never "not applicable". It is never inferred from the family word, the title, the
+  date, or the calendar. The setting shapes placement: an in-class sitting must fall on a class
+  meeting (a declared no-class day or a non-meeting day is a CALENDAR CONFLICT); out-of-class
+  work on a declared no-class day is `unscheduled`; an undeclared entry on a declared no-class
+  day still refuses, fail closed. The consumer allocates class time only to an in-class entry
+  (equality with the planned duration plus bounded handling minutes), carries out-of-class and
+  undeclared entries as graded work outside class time in words, and refuses an allocation
+  naming either.
+family_words: >
+  exit_ticket -> exit_ticket; problem_set -> homework; guided_worksheet -> worksheet;
+  analytic_project_brief -> project; quiz_exam -> exam when the family's declared depth role is
+  `exam`, else quiz. No other word is ever emitted and no family is invented.
+calendar_mapping: >
+  The program's calendar is arithmetic (consecutive seven-day weeks; a whole no-class week still
+  occupies a number) while the guide's schedule numbers TEACHING weeks and may skip a break, so
+  occurrence.week is never used. Placement is resolved from the occurrence DATE against the
+  schedule: the week whose boundaries contain the date is the teaching week; a date on one of
+  that week's meetings takes the meeting's weekday; a date inside the week on no meeting is
+  `unscheduled` (or a CALENDAR CONFLICT for a declared in-class sitting); a date inside no
+  declared schedule week is reported as a calendar gap (the schedule carries no term boundary
+  and need not cover the whole term) and is never placed. No filename is read for placement and
+  no date is moved to make a mapping fit.
+verification_is_byte_exact: >
+  serialize_export_bytes is the one function that yields the bytes an export is written as
+  (canonical YAML, UTF-8, LF). Verification reads the standing file as RAW BYTES, hashes the
+  bytes it read, decodes them strictly as UTF-8, parses and validates the record, re-derives the
+  export from the same four inputs with the record's own producer, date, and execution scope,
+  and requires BYTE equality: an LF-to-CRLF conversion, an edit, a stray byte, or a non-UTF-8
+  byte refuses EXPORT DRIFT, and the reported digest is always the digest of the bytes that were
+  read. Re-running the export over a standing file is byte-exact scoped recognition: identical
+  bytes are a no-op, any other bytes at the scoped name refuse. The consumer additionally
+  requires provenance.schedule_sha256 to equal the calendar its own plan binds; it never opens
+  the program.
+what_it_does_not_do: >
+  It reads no assessment content, key, rubric, score, due date, LMS datum, or student record;
+  it produces nothing, approves nothing, and implies no PDF; it never carries a point value or
+  weight (the official syllabus is the sole weight authority); it does not claim that any timing
+  was measured or that any assessment suits the course. A planned duration is a declared
+  expectation the human approved in the program plan and nothing more; a declared setting is
+  the human's reading of quoted syllabus words, shown to the approver.
+checked_by: check:assessment_program_guide_planning_export
+executable: scripts/_assessment_program_guide_export.py
+validator: scripts/validate_v3_assessment_guide_metadata.py
+consumer_contract: contract:weekly_instructor_guide_assessment_projection
+control_traces:
+  - control:boundary_public_private_lms
+  - control:source_authority_classification
+human_reserved: >
+  RECORDED FACTS, not pending decisions: engineering integration of the export (2026-09-13) and
+  the owner activation of this seam (2026-09-23, the decision record named in the header).
+  Everything below remains reserved to Matt Hester: running the export over any REAL program,
+  which begins with selecting the authoritative live Assessment Program and its sources; every
+  decision about what a real course's planning metadata should say; every real weekly guide or
+  Program plan and its one approval; any private-content access; and every correctness, timing,
+  accessibility, publication, or release decision.
+limitations: >
+  A producer of planning metadata and nothing more. Verification proves the export is what its
+  sources yield; it does not prove the sources are true of any classroom, that any assessment
+  will run as placed, or that it will take the planned minutes. The synthetic classification is
+  structural (the bound syllabus status the ordinary surface refuses) and is stronger than a
+  name, a date, or a flag, but it is a property of the governed program surface, not a proof
+  about the world.

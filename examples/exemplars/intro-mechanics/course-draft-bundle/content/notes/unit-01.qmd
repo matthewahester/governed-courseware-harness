@@ -1,0 +1,172 @@
+# Unit 1: Motion in One and Two Dimensions
+
+::: {.callout-note}
+These notes belong to a synthetic demonstration course. An AI model wrote them, and every number and example in them is made up for teaching. No text is copied from a published book or website.
+:::
+
+## Where this unit starts
+
+Before we can explain why things move the way they do, we need a precise way to say how they move. A bus pulls away from a stop, cruises, and brakes at the next corner. A ball leaves a player's foot, rises, slows, and comes back down some distance away. A dropped phone falls faster and faster until it hits the floor. In everyday speech we describe these with words like fast, slow, speeding up and far. In physics we describe them with three quantities that change with time, position, velocity and acceleration, and with graphs and equations that connect them.
+
+### Why a careful description comes first
+
+Every later unit in this course leans on this one. When we study forces in Unit 2, the thing a force changes is an object's velocity, so we must already know what velocity and acceleration mean and how to read them from a graph. When we study energy in Unit 3, the kinetic energy of an object depends on its speed, which we will often get from the motion equations of this unit. Students who skim the description of motion usually struggle later, not because forces or energy are hard, but because they are unsure which quantity a number refers to. So we go slowly here, and we insist on units, signs and graphs from the start.
+
+## What you will be able to do
+
+By the end of this unit you should be able to:
+
+- describe one-dimensional motion with position, displacement, velocity and acceleration, keeping track of sign and unit;
+- read velocity from the slope of a position-time graph, acceleration from the slope of a velocity-time graph, and displacement from the area under a velocity-time graph;
+- choose and use the constant-acceleration equations to find an unknown time, distance or velocity;
+- treat free fall as motion with a constant downward acceleration of about 9.8 m/s², the same for every object when air resistance is small;
+- split a projectile's motion into an unchanging horizontal motion and a free-fall vertical motion, and combine them to find a range, a flight time or a landing speed.
+
+## Words we will use carefully
+
+- **Position** $x$ is where an object is, measured from a chosen origin along a chosen axis, in metres. Position can be negative: it only means the object is on the negative side of the origin.
+- **Displacement** $\Delta x = x_f - x_i$ is the change in position. It is not the same as distance travelled: a runner who completes one lap of a track has run 400 m but has zero displacement.
+- **Average velocity** over an interval is the displacement divided by the time taken, $\bar v = \Delta x / \Delta t$, in metres per second. Its sign tells you the direction.
+- **Instantaneous velocity** is the velocity at one moment, the limit of the average velocity over shorter and shorter intervals around that moment. Its size is the **speed**.
+- **Acceleration** is the rate at which velocity changes, $a = \Delta v / \Delta t$, in metres per second per second (m/s²). An object can be moving forward while accelerating backward; that is what braking is.
+- **Free fall** is motion under gravity alone, with air resistance small enough to ignore. Near Earth's surface its acceleration has size $g = 9.8$ m/s² and points down.
+- A **projectile** is an object launched into the air and then left to move under gravity alone.
+
+## Describing motion along a line
+
+### Choosing an origin and a positive direction
+
+Every motion problem starts with two choices that are yours to make: where $x = 0$ is, and which direction counts as positive. Neither choice changes the physics, but it fixes the signs of every number that follows, so write both down. For a bus on a straight road, a natural choice puts the origin at the bus stop and makes the direction of travel positive. For a dropped phone, you might put the origin at the hand that drops it and make downward positive, so that every quantity in the problem comes out positive. Other choices are also correct. What is not correct is changing your mind halfway through a problem.
+
+### Velocity as the slope of a position-time graph
+
+Plot an object's position on the vertical axis against time on the horizontal axis. Over any interval, the average velocity is the rise of the graph divided by the run, which is the slope of the straight line joining the two ends of that interval. If the graph is itself a straight line, the slope is the same over every interval and the velocity is constant. If the graph curves upward, the slope grows with time and the object is speeding up in the positive direction. The instantaneous velocity at a moment is the slope of the line that just touches the graph there, its tangent.
+
+A useful habit is to read a position-time graph in words before you calculate anything: where does the object start, which way does it go, does it go faster or slower as time passes, and does it ever stop or turn around? A turning point shows as a peak or a valley, where the tangent is flat and the velocity is momentarily zero.
+
+### Acceleration and the velocity-time graph
+
+Now plot velocity against time. The slope of this graph is the acceleration, and the area between the graph and the time axis is the displacement. The area rule is worth understanding rather than memorising. Over a short time $\Delta t$, an object moving at velocity $v$ moves $v\,\Delta t$, which is the area of a thin rectangle of height $v$ and width $\Delta t$. Adding up all such thin rectangles gives the whole area under the graph. Area below the time axis counts as negative displacement, because the velocity there is negative.
+
+The graph below follows a city bus between two stops. It speeds up steadily from rest for 8.0 s, cruises at 12 m/s for 6.0 s, and then brakes steadily to a stop over another 6.0 s.
+
+![Velocity against time for a bus that speeds up, cruises and brakes](../assets/figures/unit-01/bus-velocity-time.svg){fig-alt="A velocity-time graph shaped like a trapezoid: velocity rises from zero to 12 m/s over 8 s, stays at 12 m/s until 14 s, then falls to zero at 20 s; the three regions under it are shaded and labelled 48 m, 72 m and 36 m."}
+
+The rising segment has slope $12/8.0 = 1.5$ m/s², the flat segment has slope zero, and the falling segment has slope $-12/6.0 = -2.0$ m/s². The three shaded areas are the distances covered in each phase, and they add to the distance between the stops.
+
+### The constant-acceleration equations
+
+When the acceleration is constant, the velocity-time graph is a straight line, and its slope and area give three equations that connect the five quantities of the motion: the displacement $\Delta x$, the initial velocity $v_0$, the final velocity $v$, the acceleration $a$ and the time $t$.
+
+$$
+v = v_0 + a t
+$$
+
+$$
+\Delta x = v_0 t + \tfrac{1}{2} a t^2
+$$
+
+$$
+v^2 = v_0^2 + 2 a \,\Delta x
+$$
+
+The first is the slope rule written as an equation. The second is the area of the trapezoid under a straight velocity-time line. The third comes from eliminating the time between the first two, and it is the one to reach for when a problem says nothing about time. Each equation leaves out one of the five quantities, so a good strategy is to list the quantities you know, name the one you want, and pick the equation that leaves out the one you neither know nor want.
+
+These equations hold only while the acceleration is constant. When it changes, as it does for the bus at 8 s and again at 14 s, split the motion into phases, each with its own constant acceleration, and use the final velocity of one phase as the initial velocity of the next.
+
+## Free fall
+
+### Every object falls with the same acceleration
+
+Drop a heavy ball and a light ball from the same height at the same time, and, as long as air resistance is small, they land together. Their positions match at every instant. The acceleration of a freely falling object does not depend on its mass: it is $g = 9.8$ m/s² downward for a pebble, a bowling ball or a person, near Earth's surface. Unit 2 explains why. The pull of gravity on the heavier ball is larger, but so is its resistance to changing its motion, and the two grow in exactly the same proportion.
+
+![Distance fallen against time for two balls of different mass](../assets/figures/unit-01/free-fall-two-masses.svg){fig-alt="Distance fallen against time for a 0.5 kg ball and a 5.0 kg ball; the two sets of points coincide on one upward-curving curve reaching about 11 m at 1.5 s."}
+
+With downward taken as positive and the object released from rest, the constant-acceleration equations give the distance fallen and the speed after a time $t$:
+
+$$
+d = \tfrac{1}{2} g t^2, \qquad v = g t.
+$$
+
+After 1.0 s a dropped object has fallen 4.9 m and is moving at 9.8 m/s. After 1.5 s it has fallen about 11.0 m and is moving at 14.7 m/s. The distance grows with the square of the time, which is why the graph curves upward: in the second half-second the object covers three times the distance it covered in the first.
+
+### Throwing upward
+
+An object thrown straight up is in free fall from the moment it leaves the hand, on the way up as well as on the way down. Its acceleration is $g$ downward the whole time, including at the very top, where its velocity is momentarily zero. A common slip is to say that the acceleration is zero at the top. If it were, the velocity would stay at zero and the object would hang in the air. Instead the velocity passes through zero and keeps changing, from upward to downward, at the same steady rate.
+
+## Motion in two dimensions
+
+### Independent horizontal and vertical motions
+
+A ball kicked across a field moves both sideways and up and down. The key idea of two-dimensional motion is that, for a projectile, these two motions do not affect each other. Gravity pulls only downward, so it changes only the vertical part of the velocity. Nothing pushes the ball sideways once it is in the air, if we ignore air resistance, so the horizontal part of the velocity stays the same for the whole flight. A projectile is therefore two simple motions running side by side on one clock: steady motion across, and free fall up and down.
+
+### Splitting a launch velocity into components
+
+If a ball is launched at speed $v_0$ at an angle $\theta$ above the horizontal, its horizontal and vertical velocity components at launch are
+
+$$
+v_x = v_0 \cos\theta, \qquad v_{y0} = v_0 \sin\theta .
+$$
+
+From then on, $v_x$ stays fixed and $v_y$ falls by 9.8 m/s every second. The time is shared: whatever time the vertical motion takes to bring the ball back to the ground is also the time the horizontal motion has to carry it forward.
+
+## Worked example 1: a bus between two stops
+
+Use the bus graph above. How far apart are the two stops, and what is the bus's average velocity over the trip?
+
+**Plan.** The motion has three phases with constant acceleration in each. The distance in each phase is the area under its piece of the velocity-time graph.
+
+**Speeding up.** The bus starts from rest and reaches 12 m/s in 8.0 s, so its acceleration is $a = (12 - 0)/8.0 = 1.5$ m/s². The area of the first triangle is $\tfrac{1}{2}(8.0)(12) = 48$ m. As a check, $\Delta x = v_0 t + \tfrac12 a t^2 = 0 + \tfrac12(1.5)(8.0)^2 = 48$ m.
+
+**Cruising.** At a steady 12 m/s for 6.0 s the bus covers $12 \times 6.0 = 72$ m, the rectangle in the middle.
+
+**Braking.** The bus slows from 12 m/s to rest in 6.0 s, an acceleration of $-2.0$ m/s². The triangle's area is $\tfrac12(6.0)(12) = 36$ m. The third equation agrees: $0 = 12^2 + 2(-2.0)\Delta x$ gives $\Delta x = 144/4.0 = 36$ m.
+
+**Answer.** The stops are $48 + 72 + 36 = 156$ m apart. The whole trip takes 20 s, so the average velocity is $156/20 = 7.8$ m/s in the direction of travel. Notice that the average is not the cruising speed, and it is not half the cruising speed either: it depends on how long the bus spends in each phase.
+
+## Worked example 2: a ball launched at an angle
+
+A ball leaves level ground at 15.0 m/s, 40° above the horizontal. How high does it rise, how long is it in the air, and how far away does it land?
+
+![The path of a ball launched at 15 m/s and 40 degrees, with its velocity components](../assets/figures/unit-01/projectile-components.svg){fig-alt="A symmetric arc rising to 4.74 m and landing 22.6 m away; equal horizontal arrows of 11.5 m/s at launch, top and landing, and vertical arrows of 9.6 m/s up at launch and 9.6 m/s down at landing."}
+
+**Components.** $v_x = 15.0\cos 40^\circ = 11.5$ m/s and $v_{y0} = 15.0\sin 40^\circ = 9.64$ m/s.
+
+**Highest point.** At the top the vertical velocity is zero. From $v_y^2 = v_{y0}^2 - 2 g h$ with $v_y = 0$, the greatest height is $h = v_{y0}^2/(2g) = (9.64)^2/19.6 = 4.74$ m.
+
+**Time in the air.** The vertical velocity falls from 9.64 m/s to zero in $9.64/9.8 = 0.984$ s. On level ground the fall back down takes the same time, so the flight lasts $2 \times 0.984 = 1.97$ s.
+
+**Range.** During those 1.97 s the ball moves across at a steady 11.5 m/s, so it lands $11.5 \times 1.97 = 22.6$ m away.
+
+**Check.** The figure shows the ball arriving with the same speed it left with, 9.64 m/s downward and 11.5 m/s across, which is what we expect when it lands at its launch height. The horizontal arrows are all the same length, because nothing changed the horizontal velocity.
+
+### The same reasoning in a new setting: a marble rolling off a table
+
+A marble rolls off the edge of a table 1.20 m high at 2.50 m/s. Where does it land, and how fast is it going when it gets there?
+
+This looks different, since there is no launch angle, but the method is the same. The marble leaves the table moving horizontally, so its vertical velocity starts at zero. The vertical motion is a drop from rest through 1.20 m, which takes $t = \sqrt{2(1.20)/9.8} = 0.495$ s. In that time the horizontal motion carries the marble $2.50 \times 0.495 = 1.24$ m from the foot of the table. At landing its vertical velocity is $9.8 \times 0.495 = 4.85$ m/s downward and its horizontal velocity is still 2.50 m/s, so its speed is $\sqrt{2.50^2 + 4.85^2} = 5.46$ m/s.
+
+What carried over is the decision to treat the two directions separately and to let the vertical motion set the clock. What changed is only which vertical motion we had: a throw up and back down before, a drop from rest now.
+
+## The misreading to avoid
+
+The most persistent misreading in this unit is that heavier objects fall faster. It feels right, because a feather drifts down while a stone drops, and because a heavy object seems to need more effort to hold up. But the feather is slowed by the air, not by its small mass. In a vacuum tube, or for any pair of compact objects where air resistance is small, a light object and a heavy object dropped together land together, as the free-fall graph above shows. The heavier one is pulled harder, but it also needs a larger force to reach the same acceleration, and Unit 2 shows that these two effects cancel exactly.
+
+A second misreading is to treat velocity and acceleration as if they must point the same way. A braking bus moves forward with a backward acceleration. A ball at the top of its flight has zero vertical velocity but a full downward acceleration. Whenever you write down an acceleration, ask separately which way the object is moving and which way its velocity is changing.
+
+## Try it yourself
+
+1. A car starts from rest and reaches 24 m/s in 8.0 s with steady acceleration. Find its acceleration and the distance it covers in that time.
+2. A stone dropped from a footbridge hits the water 2.0 s later. Ignoring air resistance, how high is the bridge above the water, and how fast is the stone moving when it hits?
+3. Using the bus graph, find the bus's velocity 17 s after it leaves the first stop, and the distance it has covered by then.
+4. A ball is thrown horizontally at 8.0 m/s from a ledge 5.0 m above level ground. How far from the foot of the ledge does it land?
+
+To check your work: the car's acceleration is 3.0 m/s² and it covers 96 m; the bridge is about 19.6 m high and the stone hits at 19.6 m/s; at 17 s the bus is moving at 6.0 m/s and has covered 147 m; and the ball lands about 8.1 m from the foot of the ledge after a fall of about 1.01 s.
+
+## Where to read more
+
+This course has no required textbook: these notes and the lab pages on this site are the reading. Read the companion lab page for this unit next, then come back to the sections above on the velocity-time graph and its slope, which the lab puts to work on real-looking data. If a step in a worked example feels too quick, redo it with your own numbers before moving on.
+
+## Where this goes next
+
+The companion lab, [Lab 1: Cart on an Inclined Track](../labs/unit-01.qmd), gives you motion-sensor readings from a cart rolling down a tilted track and asks you to read its acceleration from the slope of a velocity-time graph and compare it with what the tilt alone predicts. [Unit 2](unit-02.qmd) then asks why objects accelerate at all. It introduces forces, and Newton's second law connects the net force on an object to the acceleration you have learned to measure here. The [course home](../index.qmd) lists every unit and lab.

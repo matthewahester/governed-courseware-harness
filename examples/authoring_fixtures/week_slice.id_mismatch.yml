@@ -1,0 +1,10 @@
+# SYNTHETIC reconciliation drift — a page visual id not present in the visual plan (mismatched ids across
+# plan and page). MUST be SURFACED as an advisory WARNING (never a release gate).
+schema_type: week_slice_reconciliation
+fixture_kind: bad
+bad_for: [week_visual_links]
+week: 2
+week_visuals: [{visual_id: VP_week2_box, decision: recommended}]
+visual_plan_ids: [VP_week2_box]
+page_visual_ids: [VP_week2_scatter]     # drift: not in the visual plan
+page_source_only: []

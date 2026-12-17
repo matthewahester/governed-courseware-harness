@@ -1,0 +1,24 @@
+note: focused rechecks ride the check-result trace; gate_status DERIVED from the actual checks.
+trace:
+- check_id: check:response_block_guard(source-structural)
+  conformant: false
+  gate_status: warning
+  input_artifacts:
+  - working/assessment_review.tex
+  note: the response block was unguarded in the source (the repair target)
+  phase: pre_apply
+- check_id: check:pdf_pagination_layout
+  conformant: true
+  gate_status: passed_automated
+  input_artifacts:
+  - working/assessment_review.tex
+  - template_profiles/assessment_pdf_style.department_standard.yml
+  note: 'ACTUAL rendered page evidence: label with area; private-review draft present'
+  phase: post_apply
+- check_id: check:ap_access_grant
+  gate_status: passed_automated
+  input_artifacts:
+  - examples/polish_proofs/ap_polish_proof_2/input/private_content_grant.yml
+  - examples/polish_proofs/ap_polish_proof_2/input/assessment_review.pre.tex
+  phase: pre_apply
+  read_not_write: true

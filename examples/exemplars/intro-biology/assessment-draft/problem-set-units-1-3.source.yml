@@ -1,0 +1,138 @@
+# SYNTHETIC Assessment Draft source for the synthetic exemplar SYN-BIOL-1400 (Introductory Quantitative Biology),
+# written by Claude Code (Opus 5.5) on 2026-12-02 under the approved plan named below. Four key-free questions over
+# Units 1 to 3: no answers, solutions, keys, rubrics, scores or point values anywhere. Every organism and number is
+# hypothetical. The figure in question 1 is the committed SVG the plan binds as stimulus vs-1; its caption is the
+# plan's description, byte for byte. Work is done on separate paper, so no question carries a response space.
+schema_type: assessment_draft_source
+source_id: ads-syn-biol-1400-units-1-3-problem-set
+plan_ref: problem-set-units-1-3.resolved.60d5f5f689f5.yml
+plan_digest: 60d5f5f689f5b3adebf5c3238e2e859048a2de07b5f9acc7009403bf72428a4f
+figures_root: assessment-draft/figures
+document:
+  document_language: en-US
+  directions:
+  - Show the reasoning behind each number, and give units with every quantity. All organisms and data are
+    hypothetical.
+  sections:
+  - items:
+    - id: item-1
+      intro:
+      - kind: text
+        text: A hypothetical enzyme was studied at many substrate concentrations S, with the amount of enzyme held
+          fixed. The graph shows the initial reaction rate v at each concentration.
+      - kind: figure
+        source: assessment-draft/figures/enzyme-saturation-curve.svg
+        format: svg
+        sha256: 56cdf802babc5c1d15b16c0df9d4bfe9ff5b1295895ac0f0703f4d4dbf9b2f8a
+        description: Reaction rate of an enzyme against substrate concentration, with dashed lines marking the
+          maximum rate and half the maximum rate.
+        alt_text: A curve that rises steeply from the origin and then levels off toward a dashed horizontal line
+          labeled Vmax = 10. A second dashed line, labeled Vmax/2 = 5, crosses the curve at a low substrate
+          concentration. Substrate runs from 0 to 40 mM and rate from 0 to 12, with gridlines every 1 unit.
+        width_fraction: 0.8
+        stimulus_id: vs-1
+      - kind: text
+        runs:
+        - text: 'The curve follows the Michaelis-Menten model, '
+        - math: v = frac(V_(max) S, K_(m) + S)
+        - text: .
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          runs:
+          - text: 'Estimate '
+          - math: K_(m)
+          - text: ', the substrate concentration at which the rate is half its maximum. Explain how you read it
+              from the graph.'
+      - id: part-2
+        blocks:
+        - kind: text
+          runs:
+          - text: 'Use your estimate and the model to predict the rate at '
+          - math: S = 12
+          - text: ' mM. Check your prediction against the graph.'
+      - id: part-3
+        blocks:
+        - kind: text
+          text: A competitive inhibitor is now added at a fixed concentration. Sketch the original curve and a
+            second curve for the reaction with the inhibitor present.
+      - id: part-4
+        blocks:
+        - kind: text
+          runs:
+          - text: 'Explain what the inhibitor does to '
+          - math: V_(max)
+          - text: ' and to the apparent '
+          - math: K_(m)
+          - text: ', and whether adding much more substrate can bring back the original rate.'
+    - id: item-2
+      intro:
+      - kind: text
+        text: 'In a hypothetical breed of laboratory mouse, two autosomal recessive conditions are each caused by
+          one gene: a hearing condition (recessive allele h) and a coat condition (recessive allele c). The two
+          genes are on different chromosomes. Two mice that are heterozygous at both genes, Hh Cc, are mated.'
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          text: 'Find the expected proportion of offspring in each of the four phenotype classes: neither condition,
+            the hearing condition only, the coat condition only, and both conditions.'
+      - id: part-2
+        blocks:
+        - kind: text
+          text: An offspring is examined and has the hearing condition. What is the probability that it also has
+            the coat condition? Explain your reasoning.
+      - id: part-3
+        blocks:
+        - kind: text
+          text: Among offspring that have at least one of the two conditions, what fraction have both?
+    - id: item-3
+      intro:
+      - kind: text
+        runs:
+        - text: 'A hypothetical freshwater protist grows in a culture flask according to the logistic model '
+        - math: frac(d N, d t) = r N (1 - frac(N, K))
+        - text: ', with carrying capacity '
+        - math: K = 800
+        - text: ' cells per milliliter and intrinsic rate '
+        - math: r = 0.25
+        - text: ' per day.'
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          runs:
+          - text: 'Compute the per-capita growth rate at '
+          - math: N = 200
+          - text: ' and at '
+          - math: N = 600
+          - text: .
+      - id: part-2
+        blocks:
+        - kind: text
+          runs:
+          - text: 'Compute the population growth rate '
+          - math: frac(d N, d t)
+          - text: ' at each of those two densities, with units.'
+      - id: part-3
+        blocks:
+        - kind: text
+          text: At what density is the population growth rate fastest? Explain how you know.
+    - id: item-4
+      intro:
+      - kind: text
+        text: An ecologist counts a hypothetical prey species, a small herbivore, every year for 30 years in a
+          forest where a predator that eats it also lives. The prey counts rise and fall in repeated cycles of
+          about ten years, and the predator counts rise and fall a few years behind them. The ecologist fits a
+          single-species logistic model to the prey counts alone.
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          text: Name one assumption of the single-species logistic model that this system violates, and explain
+            how the predator breaks it.
+      - id: part-2
+        blocks:
+        - kind: text
+          text: Describe one feature of the prey counts that the fitted logistic curve cannot reproduce.

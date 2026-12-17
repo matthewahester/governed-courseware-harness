@@ -1,0 +1,52 @@
+# v3-native, private fixture-input contract. NON-EXECUTABLE.
+id: contract:synthetic_rich_course_manifest
+kind: artifact_contract
+version: 0.1.0
+title: Wholly Synthetic Rich-Course Fixture Manifest
+owner: authoring
+target_surface: private
+provenance:
+  v3_native: true
+  disposition: v3_native
+summary: >
+  A deliberately narrow parity-fixture descriptor for a representative public
+  course candidate. It names only wholly synthetic/public source records,
+  compiler-owned note/lab/resource routes, and hash-checked inert local SVG
+  assets. It is not a real-course import, a source-license certification, an
+  executable notebook format, a private assessment input, or a release path.
+required_fields:
+  - schema_type                     # synthetic_rich_course_manifest
+  - fixture_class                   # wholly_synthetic
+  - code_execution                  # disabled
+  - source_authority_map            # public-safe synthetic source records
+  - assets                          # local assets/*.svg, source/target/hash/source-id/alt
+  - labs                            # descriptor only; static route and execution: disabled
+  - resources                       # public resource descriptors with source ids
+  - routes                          # symbolic compiler-owned public route graph
+  - visual_plans                    # source-linked asset references only
+  - assessment_outline_categories   # public shape only, never items/keys/points/dates
+runtime_rules:
+  wholly_synthetic_only: true
+  fixed_route_families:
+    - index.qmd
+    - notes/*.qmd
+    - labs/*.qmd
+    - resources.qmd
+    - assessment-outline.qmd
+  asset_grammar:
+    media_type: image/svg+xml
+    input_prefix: assets/
+    output_prefix: assets/
+    rejects: [script, event_handlers, foreignObject, external_href, data_href, traversal, symlink]
+  execution: disabled
+  source_linkage: every asset, route, lab, resource, and visual plan must reference declared public-safe source ids
+  rejects:
+    - real/private course or assessment input
+    - arbitrary route paths, remote resources, active SVG, runtime download, embedded HTML, or code execution
+    - private/non-public/unknown source linkage on a public candidate
+    - LMS, delivery, release, deployment, grading, key, rubric, points, or due-date claims
+checked_by: check:synthetic_rich_course_manifest
+limitations: >
+  Structural fixture evidence only. A clean manifest proves bounded local
+  inputs and referential integrity, not pedagogy, correctness, accessibility
+  conformance, source rights, acceptance, delivery, LMS readiness, or release.

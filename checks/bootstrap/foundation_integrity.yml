@@ -1,0 +1,29 @@
+# v3 foundation record — check. v3-native. The bootstrap integrity check.
+id: check:foundation_integrity
+kind: check
+version: 0.1.0
+title: v3 foundation integrity (bootstrap)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/bootstrap/foundation_integrity.yml
+executable: scripts/validate_v3_bootstrap.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only bootstrap integrity of the v3 foundation skeleton. Establishes that the skeleton is
+  internally coherent; it builds nothing, writes nothing, and certifies no human-reserved decision.
+verifies:
+  - required foundation files exist
+  - provenance covers every source file (each has a v2 source with disposition, or is v3-native)
+  - the run grammar declares purpose polish and the two-owner lane enum, with no active refine or refinement
+  - no foundation record declares a refinement lane or a refine purpose
+  - the Polish records, controls, and runbooks are well-formed with the expected identity fields
+  - the one-to-one-to-one identity holds for checks (executable to record to registry entry)
+  - every registry entry resolves to an existing canonical file, and every foundation record is indexed
+limitations: >
+  Establishes structural skeleton integrity only. Never certifies correctness, accessibility, source
+  legality, security, or release. Evidence, not certification.

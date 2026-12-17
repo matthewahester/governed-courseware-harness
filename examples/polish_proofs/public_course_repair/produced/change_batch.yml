@@ -1,0 +1,44 @@
+application_result:
+  applied_at: 2026-07-12 (synthetic)
+  files_written:
+  - postimage_hash: 5ae9db7e7b3e61afaa2f6a309e70577c186c55fe75e76d70b896cfc60123522c
+    target_file: working/week01_synthetic.qmd
+  stale: false
+authorization:
+  date: 2026-07-12 (synthetic)
+  granted_by: Matt (mission authorization 2026-07-12)
+  value: draft
+baseline_manifest:
+- owner: authoring
+  preimage_hash: 2c04e5c80e88bbeae3ccbb4fb5bd268527f587434ce2a696e9396f22f737c234
+  size: 465
+  target_file: working/week01_synthetic.qmd
+batch_id: B1
+conformance_evidence_ref: check_result_trace.yml
+governed_by: policy:polish_change_envelope
+ledger_ref: L1
+lifecycle: rolled_back
+owner_lane: authoring
+preview:
+- body: "--- a/working/week01_synthetic.qmd\n+++ b/working/week01_synthetic.qmd\n@@ -10,7 +10,7 @@\n \n This synthetic page stands in for a public course note. Placeholder overview text only.\n \n-### Worked Example\n+## Worked Example\n \n A placeholder worked example. Synthetic content only; no real course material.\n \n"
+  kind: diff
+  target_file: working/week01_synthetic.qmd
+recheck_result:
+- batch_ref: B1
+  check_id: check:template_conformance
+  date: 2026-07-12 (synthetic)
+  gate_status: passed_automated
+- check_id: check:polish_change_batch(owner-scope+boundary)
+  gate_status: passed_automated
+rollback_info:
+  exercised: true
+  method: inverse_patch
+  note: bounded to the batch's own target files; restored from on-disk preimages; never a repository-wide reset
+  restores:
+  - working/week01_synthetic.qmd
+  verifies_against: recorded per-file preimage_hash (byte-for-byte)
+run_report_ref: run_report.md
+selected_fixes:
+- F1
+target_surface: public
+workspace_ref: W1

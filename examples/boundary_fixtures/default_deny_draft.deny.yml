@@ -1,0 +1,11 @@
+# SYNTHETIC boundary-decision fixture — INERT. DEFAULT-DENY: a draft authorization is not affirmatively
+# compatible with a public surface (public needs promote_public), so even public content is denied.
+schema_type: boundary_decision
+name: default-deny below-floor authorization
+target_surface: public
+authorization: draft
+content_class: public
+private_read_grant: false
+accessibility_need: false
+ambiguous: false
+expected: deny

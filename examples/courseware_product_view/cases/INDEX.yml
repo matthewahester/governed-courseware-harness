@@ -1,0 +1,98 @@
+contract: "contract:courseware_product_view"
+cases:
+  - case_id: course-two-units-produced
+    title: Two produced week-note pages and one linked homework draft; many supporting files
+    products: 4
+    linked_roots: 1
+  - case_id: course-no-links
+    title: "The same course with no linked location: absence of homework is not claimed or warned about"
+    products: 3
+    linked_roots: 0
+  - case_id: lesson-source-only
+    title: "A produced draft whose receipt records no local render: the source page is the usable representation"
+    products: 3
+    linked_roots: 0
+  - case_id: lesson-output-missing
+    title: "The render inventory lists a page whose rendered file is absent: the page is not claimed current"
+    products: 3
+    linked_roots: 0
+  - case_id: lesson-render-stale
+    title: "The receipt and the render evidence record different output digests: the rendered pages are stale or uncertain"
+    products: 3
+    linked_roots: 0
+  - case_id: lesson-render-unsettled
+    title: "A rerender transaction marker stands: the preview lifecycle is unsettled and no rendered page is claimed current"
+    products: 3
+    linked_roots: 0
+  - case_id: lesson-not-in-inventory
+    title: "A rendered file exists on disk but the recorded render inventory does not list it: the association is not established"
+    products: 3
+    linked_roots: 0
+  - case_id: legacy-quarto-declared
+    title: "A Quarto course with no Course Draft records: declared unit pages are listed as declared, never produced, and no HTML is associated"
+    products: 2
+    linked_roots: 0
+  - case_id: receipt-version-unsupported
+    title: "A Course Draft receipt from a foreign kernel version: no product is derived from it, one explanation is given, declared pages fall back"
+    products: 3
+    linked_roots: 0
+  - case_id: linked-title-conflict
+    title: "A linked assessment draft records a different course title: the association is flagged as a conflict, not silently matched"
+    products: 4
+    linked_roots: 1
+  - case_id: linked-unrecognized
+    title: "A linked folder with no supported metadata: one explanation and no file listing"
+    products: 3
+    linked_roots: 1
+  - case_id: linked-program
+    title: "A linked Assessment Program: produced homework and quiz children, held and deferred entries, one digest mismatch, one hostile manifest entry never followed"
+    products: 9
+    linked_roots: 1
+  - case_id: linked-unsettled-assessment
+    title: "A linked assessment draft with a standing staging marker: unsettled, its preview not claimed current"
+    products: 4
+    linked_roots: 1
+  - case_id: linked-course-draft
+    title: "A linked folder holding Course Draft records: it is a course root, not a product location, and yields no product"
+    products: 3
+    linked_roots: 1
+  - case_id: assessment-family-unrecognized
+    title: "A linked assessment draft whose recorded family is outside the known vocabulary: listed honestly as an unrecognized assessment family"
+    products: 4
+    linked_roots: 1
+  - case_id: lesson-source-missing
+    title: "A produced lesson whose staged source page is absent on disk, and a declared syllabus that is missing"
+    products: 3
+    linked_roots: 0
+  - case_id: lesson-unit-ambiguity
+    title: "A receipt page for a unit the plan does not declare, and two receipt pages for one unit: ambiguity is stated, not resolved"
+    products: 4
+    linked_roots: 0
+  - case_id: lesson-digest-both-missing
+    title: "Neither the receipt nor the render evidence records an output digest: two absent values are not agreement, no rendered page is established"
+    products: 3
+    linked_roots: 0
+  - case_id: lesson-digest-receipt-missing
+    title: "The receipt's render block omits its output digest while the evidence records a valid one: no rendered page is established"
+    products: 3
+    linked_roots: 0
+  - case_id: lesson-digest-evidence-empty
+    title: "The render evidence records an empty output digest while the receipt records a valid one: no rendered page is established"
+    products: 3
+    linked_roots: 0
+  - case_id: lesson-digest-null-or-non-string
+    title: "The receipt records a null output digest and the evidence a non-string one: neither is a digest, no rendered page is established"
+    products: 3
+    linked_roots: 0
+  - case_id: lesson-digest-equal-malformed
+    title: "Both records carry the same malformed output digest: equal values that are not digests establish no rendered page"
+    products: 3
+    linked_roots: 0
+  - case_id: lesson-digest-newline-both
+    title: "Both records carry the same valid-looking digest followed by a newline: a 65-character value is not a digest, and two equal non-digests establish no rendered page"
+    products: 3
+    linked_roots: 0
+  - case_id: lesson-digest-newline-one-side
+    title: "The receipt records a valid digest and the render evidence the same digest followed by a newline: the evidence value is not a digest, so no rendered page is established"
+    products: 3
+    linked_roots: 0

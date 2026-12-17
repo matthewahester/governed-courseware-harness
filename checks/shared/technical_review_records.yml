@@ -1,0 +1,84 @@
+# v3 record - SHARED check. The PROPOSED check of the technical review records. CANDIDATE prepared under mission
+# CURR-TECHNICAL-REVIEW-V01-001 revision 1 (2026-11-13), on Matt Hester's recorded line "Technical review mission:
+# TR1–TR7 as recommended, go, subagent approved". It is indexed so the foundation can see it; indexing is not
+# acceptance, integration, selection, or activation. No runbook selects it and no consumer reads it. Revised before
+# its merge by the corrective CURR-TECHNICAL-REVIEW-V01-002 revision 1 (2026-11-13, Matt Hester's line "Technical
+# review corrective: CR1–CR6 as recommended, go, subagent (opus 5.5) approved"); the version stayed 0.1.0. Version
+# 0.2.0 under mission CURR-TECHNICAL-REVIEW-V02-001 revision 4 (2026-11-16, Matt Hester's line "Review structure
+# mission 2: RS1–RS7 as recommended, go, subagent approved"): it gains the findings ledger's rules and its --ledger
+# mode. Version 0.3.0 under mission CURR-TECHNICAL-REVIEW-V03-001 revision 1 (2026-11-17, Matt Hester's line "Review structure mission 3: RT1–RT9 as recommended, go, subagent approved"): its --ledger mode
+# also reads ledgers of 0.2.0 as 0.2.0 read them, checks each recheck's carried digest and the numbering of the
+# finds of the writer's own; its self-test gains the cases of R1, R3 to R6. Still a proposed candidate that nothing
+# selects.
+id: check:technical_review_records
+kind: check
+version: 0.3.0
+title: Technical review records - the brief's closed grammar, the kit's pins and manifest, the return's completeness, forms, ids, links, quotes and headings, and the findings ledger's revisions (candidate)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/shared/technical_review_records.yml
+executable: scripts/check_technical_review_records.py
+contract: contract:technical_review_brief
+contracts:
+  - contract:technical_review_brief
+  - contract:technical_review_kit
+  - contract:technical_review_return
+  - contract:technical_review_ledger
+lifecycle: proposed
+status: candidate
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-TECHNICAL-REVIEW-V01-001 revision 1, sections 3.8 to 3.10, after the two return checkers written by
+    hand on 2026-11-12 (check_review_return.py and check_review_return_2.py).
+summary: >
+  The checker of the three technical review records. The rules live in scripts/_technical_review.py and this
+  executable applies them, reading only. --brief <path> checks one brief's closed grammar and the earlier findings
+  file it names. --kit <output folder> [--withheld <folder>] checks that a kit still matches its pins (and the
+  build report's digest of them) and that KIT.yml and forms.json follow their contracts. --return <output folder>
+  [--withheld <folder>] checks a return against its kit: the kit unchanged, the return complete and well formed,
+  the ids exactly the kit's, the forms, the links, the quotes and the report's headings; it prints, from the files,
+  the edit checks by result, the recomputed entries, the corrections, the findings and the observations, and with
+  the withheld key the coding by unit, version and level. --ledger <folder> checks one findings ledger
+  (contract:technical_review_ledger): every revision read strictly and in its canonical form, the revisions r1, r2
+  and so on each naming the one before it by its digest and holding every entry of it byte for byte before entries
+  of its own, the references between entries, and each finding's disposition computed again from its entries by
+  the one derivation. Every problem carries a rule code. The kit and return
+  modes print what they covered: whether the pins file was compared with the build report and whether the coding
+  summary was made. Every record is read strictly, and an exception nobody foresaw ends in TOOL_EXCEPTION.
+
+  --self-test: every committed positive record under examples/technical_review_fixtures/ is clean (the three briefs,
+  the build from the two bundle records, from the two digest lists and with the reference records, and the good
+  return), every committed case under cases/ produces EXACTLY its declared set of rule codes while its positive twin,
+  which differs only in the fault, produces none, and every rule code has such a case. The cases of the ledger build
+  two made-up reviews' kits and returns and run the ledger's commands on them (cases.yml, stage ledger).
+inputs:
+  - examples/technical_review_fixtures/sets/             # two synthetic sets as bundle records
+  - examples/technical_review_fixtures/lists/            # the same pair as digest lists
+  - examples/technical_review_fixtures/brief.yml         # a brief with items, a coding and carried findings
+  - examples/technical_review_fixtures/brief.edits-only.yml
+  - examples/technical_review_fixtures/earlier-return/   # the earlier findings the briefs carry
+  - examples/technical_review_fixtures/return/           # one complete good return
+  - examples/technical_review_fixtures/brief.references.yml   # a brief of grammar 0.2.0 with two reference records
+  - examples/technical_review_fixtures/references/       # the two made-up reference records
+  - examples/technical_review_fixtures/ledger/           # the made-up first review and the record of its decisions
+  - scripts/technical_review_mission_template.md         # the template of the reviewer's mission file
+  - examples/technical_review_fixtures/cases/cases.yml   # the committed cases
+writes: >
+  Nothing in the repository. The path modes write nothing at all. The self-test allocates one world through the
+  repository's scratch allocator (scripts/_scratch.py), off this repository, builds each case in a new folder inside
+  it, and discards that world at the end through the same allocator (--keep-worlds keeps it); it never writes under
+  this repository or any `_state`. That discard is the only removal; the function's own commands remove nothing.
+  The executable sets sys.dont_write_bytecode before any repository-local import.
+# The record codes are the four contracts' (contract:technical_review_brief, _kit, _return and _ledger). The one below
+# belongs to no record: it is the last line of every command of technical_review_cli.py and of this executable's
+# path modes.
+rule_codes:
+  TOOL_EXCEPTION: "an exception the tools did not foresee stopped the command; its type and message are printed"
+limitations: >
+  Structural and consistency evidence over synthetic records. A clean return is complete and well formed and quotes
+  the kit where it says; that is not acceptance, and it says nothing about whether a finding is right.

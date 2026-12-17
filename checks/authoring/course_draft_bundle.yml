@@ -1,0 +1,53 @@
+id: check:course_draft_bundle
+kind: check
+version: 0.2.0
+title: Course Draft artifact bundle (kernel v0.2; manifest-bound model-authored QMD pages + local assets)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/course_draft_bundle.yml
+executable: scripts/check_course_draft_bundle.py
+contract: contract:course_draft_bundle
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Course Draft kernel v0.2 was decided by Matt Hester in-session on 2026-08-05: the model authors
+    complete, flexibly structured QMD lesson pages and their assets; the harness constrains, validates,
+    observes, stages, and renders them — byte-preserved, never flattened or rebuilt through
+    one-flat-field-per-heading templates.
+summary: >
+  Read-only structural verification of one contract:course_draft_bundle manifest and its supplied files:
+  manifest shape and 64-hex digests; slug-form unit ids that claim no compiler-owned route; the closed
+  destination vocabulary (notes/<unit>.qmd, assets/figures/<unit>/<name>.svg|.png) with no duplicate
+  destinations and no traversing, absolute, drive-qualified, or UNC destination — a destination is
+  joined onto the approved target root and written, so it is measured with a source's suspicion; source
+  paths that resolve under the input root with no absolute path, traversal segment, or symlink/reparse point;
+  size bounds; recorded sha256 values matched against file bytes (a mismatch is refused, never re-hashed
+  into agreement); required alt text and captions; SVG inertness (including entity-encoded schemes and
+  anchor/animation elements) and its visible text against the private/graded lexicon, plus PNG magic —
+  a matching hash cannot launder active content; the v0.2 QMD grammar — H1 title, H2/H3+ structure,
+  math, tables, callouts, plain fenced code blocks (whose contents are exempt from the raw-markup scan,
+  so ordinary tag-shaped code output does not refuse a page), HTTPS source links, and internal relative
+  links admitted; YAML front matter, shortcodes/includes/filters, raw HTML, HTML comments, executable
+  brace-form cells, execution-enabling cell options, reference-style links/images and autolinks (which
+  Pandoc would resolve at render time, unmeasured), remote embedded assets, unsafe link schemes, and
+  private/graded content refused; two-way
+  page/asset reconciliation (every referenced image manifest-listed, every declared asset referenced by
+  its unit's page); role-evidence declarations for every required semantic teaching obligation; and a
+  bundle_root sweep so a supplied file no manifest entry accounts for refuses. Everything refuses BEFORE
+  the target boundary. Its --self-test runs over examples/course_draft_fixtures/bundle/.
+candidate_lab_extension: >
+  A LAB-BEARING bundle (lab pages and student downloads of the instructional-lab family) is
+  additionally measured through this check's own entry point by check:course_draft_instructional_lab: closed
+  lab and download routes, digest and size, the download allowlist, the lab link forms, and the lab
+  obligation anchors; its lab sources join the bundle-root sweep, and it may carry an empty notes list only
+  when it carries lab pages. Every other bundle is measured exactly as before. Active for ordinary plans since
+  2026-09-26 (Matt Hester's owner record).
+limitations: >
+  Structure and admissibility only: it binds no plan digest, verifies no role anchor against staged
+  bytes, measures no production scope, and certifies no pedagogy, correctness, accessibility
+  conformance, source rights, or readiness — the plan-bound half lives in scripts/_course_draft.py, and
+  the judgments stay with the humans this path reserves them for.

@@ -1,0 +1,167 @@
+# SYNTHETIC extra-practice reserve fixture - wholly invented problems for the fixture week
+# (comparing two groups). Every problem carries the complete closed card grammar, the exact
+# guide-authored origin literal, and - where it declares arithmetic - machine-checkable evidence.
+# The reserve floor is the pinned profile's (two per scheduled meeting); one flexible problem
+# rides along. The chooser is DERIVED from these cards at composition and never hand-authored.
+schema_type: weekly_instructor_guide_extra_problems
+meeting_scopes: [monday, wednesday, friday]
+problems:
+  - problem_id: m1
+    order_index: 1
+    title: One question, two displays
+    kind: numerical
+    posture: standard; numbers small enough for the board
+    applicability: {status: meeting, scope_ids: [monday]}
+    use_case: right after the fair-setup rules, as the parallel problem with numbers on it
+    prompt: >
+      Two community gardens each weighed four squash at harvest, in pounds. Garden A recorded 4,
+      6, 6, and 8; Garden B recorded 2, 3, 5, and 10. Draw side-by-side dot plots on one shared
+      scale, then compute each garden's mean weight and describe the overlap before describing any
+      difference.
+    answer_cue: >
+      Garden A sums to 24, so its mean is 6 pounds; Garden B sums to 20, so its mean is 5. The
+      middles sit one pound apart while the spreads differ far more - A runs 4 to 8 and B runs 2
+      to 10 - and the two ranges overlap almost everywhere, which is the sentence worth saying
+      first.
+    wrong_turn: >
+      Drawing the two plots on different scales, which manufactures a difference before any number
+      is read. Also comparing A's mean against B's largest value instead of B's mean.
+    follow_up: >
+      Swap one squash between the gardens so the two means become equal. Which swap works, and
+      what happens to the spreads when it does?
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: "(4+6+6+8)/4", equals: 6}
+      - {expression: "(2+3+5+10)/4", equals: 5}
+  - problem_id: m2
+    order_index: 2
+    title: The count against the proportion
+    kind: verbal
+    posture: the easiest start here; good first silent write
+    applicability: {status: meeting, scope_ids: [monday]}
+    use_case: when the room needs the cheapest possible entry into fair setup
+    prompt: >
+      A neighborhood newsletter reports that 40 households on Elm compost, while on Oak "only a
+      quarter do." In one sentence each, say what was reported for Elm, what was reported for Oak,
+      and why the two numbers cannot yet be compared.
+    answer_cue: >
+      Elm's figure is a count and Oak's is a proportion, and nothing says how many households
+      either street has. Forty households could be nearly all of a short street or a sliver of a
+      long one; the comparison needs both streets on the same footing.
+    wrong_turn: >
+      Declaring Elm the better composter because forty sounds larger than a quarter - the exact
+      mismatch the setup rules exist to catch.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+  - problem_id: w1
+    order_index: 3
+    title: Same middle, different stories
+    kind: numerical
+    posture: standard; runs on paper with no discussion needed
+    applicability: {status: meeting, scope_ids: [wednesday]}
+    use_case: as the parallel to the same-mean displays, or the day's quiet-room fallback
+    prompt: >
+      Two reading clubs each logged four finishing counts for the season. Club A logged 11, 12,
+      12, and 13 books; Club B logged 2, 9, 15, and 22. Compute each club's mean, then write two
+      sentences: one thing the identical means honestly summarize, and one thing they hide.
+    answer_cue: >
+      Both lists sum to 48, so both means are 12 books. The means summarize the season totals
+      fairly; they hide that every Club A reader sits within one book of the middle while no Club
+      B reader is within two of it - the clubs read nothing alike.
+    wrong_turn: >
+      Concluding the clubs are "the same" because the means match, or reaching for a spread word
+      without pointing at the values that carry it.
+    follow_up: >
+      Which single logged value could you change to make the means differ by exactly one book, and
+      does the story about spread change with it?
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: "(11+12+12+13)/4", equals: 12}
+      - {expression: "(2+9+15+22)/4", equals: 12}
+  - problem_id: w2
+    order_index: 4
+    title: Choose the display and defend it
+    kind: verbal
+    posture: standard; asks for reasons rather than pictures
+    applicability: {status: meeting, scope_ids: [wednesday]}
+    use_case: when the display table needs a second pass in fresh contexts
+    prompt: >
+      For each scenario, name the display you would choose for a two-group comparison and give one
+      reason and one thing your choice hides. (a) Seven seedlings per tray, two trays. (b) Two
+      hundred commute distances per neighborhood, two neighborhoods. (c) Two groups whose values
+      cluster at two separate humps.
+    answer_cue: >
+      (a) Dot plots - small groups show every case, though crowding would ruin them at scale.
+      (b) Side-by-side boxplots - middles and spread stay readable at two hundred cases, though
+      gaps and clusters vanish. (c) Overlaid histograms - shape is the story, though bin choices
+      change the look and deserve saying aloud.
+    wrong_turn: >
+      Choosing one favorite display for all three, which answers a style question instead of the
+      question asked.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+  - problem_id: f1
+    order_index: 5
+    title: The overreaching caption
+    kind: mixed
+    posture: the hardest here; a forward-edge claim-reading exercise
+    applicability: {status: meeting, scope_ids: [friday]}
+    use_case: for a room that took the honest-language work well and wants the hard case
+    prompt: >
+      A poster caption reads, "Raised beds outperform ground plots." Behind it: one season, one
+      garden, 18 of the 24 raised-bed plantings thrived, and 12 of the 20 ground plantings did.
+      Check the proportions, then rewrite the caption into the strongest sentence these plantings
+      can actually carry.
+    answer_cue: >
+      The proportions are 0.75 for raised beds against 0.6 for ground - the arithmetic holds, so
+      the failure is the verb. Something like: among these plantings, three quarters of the
+      raised-bed group thrived against three fifths of the ground group; one garden and one season
+      cannot say whether the beds did the work.
+    wrong_turn: >
+      Attacking the arithmetic, which is sound, instead of the leap from what was observed to what
+      is asserted. Also reporting the gap without either proportion.
+    follow_up: >
+      Which single extra fact about how plantings were assigned to beds would most change the
+      weight the caption can bear?
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+    arithmetic_evidence:
+      - {expression: "18/24", equals: 0.75}
+      - {expression: "12/20", equals: 0.6}
+  - problem_id: f2
+    order_index: 6
+    title: Three sentences about the trail counter
+    kind: verbal
+    posture: fast; produces written evidence from everyone at once
+    applicability: {status: meeting, scope_ids: [friday]}
+    use_case: the day's paper fallback, or the closing silent write
+    prompt: >
+      A trail counter logged an average of 60 crossings per morning over thirty spring mornings.
+      Label each sentence as a description, a generalization, or a causal claim, and underline the
+      exact words that do the crossing. (1) These thirty mornings averaged 60 crossings. (2) About
+      60 people use this trail on a typical morning. (3) The new signage brought walkers to the
+      trail.
+    answer_cue: >
+      (1) stays with the logged mornings - a description. (2) crosses twice: "typical morning"
+      leaves the observed mornings, and "people" is not what a counter counts - one walker out and
+      back is two crossings. (3) is causal; "brought" asserts the signage produced the walkers,
+      with no comparison anywhere in sight.
+    wrong_turn: >
+      Catching the generalization in the second sentence and missing that the unit changed from
+      crossings to people.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.
+  - problem_id: x1
+    order_index: 7
+    title: Say what one dot is
+    kind: verbal
+    posture: the cheapest repetition here; any dead room
+    applicability: {status: flexible, scope_ids: []}
+    use_case: any meeting, especially to recover the week's earlier moves in three minutes
+    prompt: >
+      For each display described below, write one sentence saying what a single dot stands for.
+      (1) A dot plot of squash weights from two gardens. (2) A dot plot of finishing counts from
+      two reading clubs. (3) A dot plot of morning crossing totals from one trail.
+    answer_cue: >
+      One squash, one reader's season count, one morning's total. The third catches the most
+      readers: the case is a morning, not a walker.
+    wrong_turn: >
+      Naming the actor instead of the thing recorded - the garden, the club, the trail - which the
+      third item is built to expose.
+    origin: Authored for this guide. Not an assessment item, and not derived from one.

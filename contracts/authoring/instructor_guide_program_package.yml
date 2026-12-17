@@ -1,0 +1,134 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (shape + obligations).
+# CANDIDATE record of the Instructor Guide Program kernel v0.1 (operating-session proposal,
+# mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-001, 2026-08-28). Nothing here is ratified,
+# selected, or activated.
+id: contract:instructor_guide_program_package
+kind: artifact_contract
+version: 0.2.0
+title: Instructor Guide Program package (the produced program tree, its manifest, and its report)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Operating-session proposal, mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-001
+    (2026-08-28). The exact planned == produced + no_instruction + held + deferred
+    reconciliation mirrors the Assessment Program's public architecture; the closed-over-
+    directories membership rule mirrors contract:weekly_instructor_guide_package; and the
+    parent-record privacy screening exists because no registered checker dispatches on a
+    cross-week record type — a parent without its own registered content-screening checker
+    would be an ungoverned aggregation point, and this contract is what forbids that.
+summary: >
+  The produced private tree of ONE Instructor Guide Program: weeks/week-NN holding one complete
+  child Weekly Instructor Guide package per produce week (each governed by the CHILD's own
+  contracts, unopened here beyond its canonical receipt), and
+  _state/instructor_guide_program/records/ holding exactly five parent records — the frozen
+  approved program plan, the frozen program approval, the manifest, the receipt, and the run
+  report. Membership at the parent level is closed in BOTH directions over files AND
+  directories, including empty ones; the manifest reconciles the complete inventory exactly, by
+  count and by identity; every produce entry binds its child by plan digest and approval id and
+  records the digests OBSERVED AT COMPLETION; and every parent record is screened so no
+  per-week private fact is hoisted into a course-wide artifact.
+what_it_does_not_do: >
+  It reaches no public surface, no LMS, no release path, and no reader the owner does not hand
+  it to; it re-validates no child interior (the child package check owns each child tree, and a
+  parent walking child internals would be the second document kernel this family forbids); it
+  contains no key, solution, rubric, scoring, security, companion, or student material; it
+  aggregates no course-wide assessment view; and its existence certifies nothing about the
+  guides it binds.
+the_parent_tree: >
+  At the program target root, exactly TWO entries: weeks/ and _state/. Under weeks/, exactly one
+  directory per produce week, named by the derived program-relative path (week-NN), and nothing
+  else — a held, deferred, or no-instruction week has NO directory, because an absent week is
+  accounted for in the manifest, never by an empty tree, and an empty or unexpected directory
+  refuses. Under _state/instructor_guide_program/, the records/ directory (exactly
+  approved_program_plan.yml, program_approval_record.yml, program_manifest.yml,
+  program_receipt.yml, program_run_report.md) and, while a run is incomplete, the incompleteness
+  marker — WHOSE PRESENCE MEANS THE PACKAGE IS NOT COMPLETE: while it stands, every surface
+  reports an incomplete private program, safe to resume, never a completed package. The
+  records-staging subtree exists only between assembly and its one atomic promotion.
+the_manifest: >
+  {schema_type: instructor_guide_program_manifest, program_kernel_version, approval_id,
+  plan_digest, counts {produce, no_instruction, hold, defer}, weeks} — closed. One weeks entry
+  per inventory week, {week, disposition, outcome, meeting_count, reason?, child?}: dispositions
+  and reasons equal the frozen plan's inventory exactly; outcomes map produced <- produce and
+  carry every other disposition forward unchanged; failed is NOT an outcome here, because a
+  failed child ends the attempt honestly and NO manifest is written while one stands. A produce
+  entry's child block binds {plan_id, plan_ref, plan_digest, approval_id, target_rel,
+  delivery_dir_rel, delivery_pdf_rel, observed_at_completion {receipt_sha256, governed_digest,
+  pdf_sha256, delivered_pdf_sha256, revision_seq}} — identities fixed at the human-decision
+  moment, digests an OBSERVATION the field name says is of completion time. Paths are
+  program-relative and delivery-root-relative ONLY; the two absolute roots live in the frozen
+  plan, declared once.
+reconciliation_is_exact_and_two_fold: >
+  planned == produced + no_instruction + held + deferred, by COUNT (the counts block equals the
+  tallies) AND by IDENTITY (the manifest's week set, dispositions, and reasons equal the frozen
+  plan's inventory exactly), with a reason on every non-produce entry and nothing unaccounted
+  anywhere in the parent tree. The produce set equals the standing weeks/ directories equals the
+  bound children — no extras, no omissions.
+child_binding_and_the_revision_posture: >
+  For every produce entry the checker reads and hashes the child's canonical production receipt
+  from disk (weeks/week-NN/_state/weekly_instructor_guide/production_receipt.yml): it must
+  parse, carry the weekly receipt schema and kernel version, and bind THIS entry's approval id
+  and plan digest — an identity mismatch is CHILD_BROKEN and refuses. THE DELIVERED BINDING
+  FOLLOWS THE STANDING PACKAGE, NOT THE PRODUCTION-ERA RECEIPT: the delivered clean PDF must
+  stand at the derived destination and hash to the standing child package's own PDF bytes,
+  because a child rerender legitimately replaces both while the receipt keeps its
+  production-era digests (the weekly family's own V01-008 lesson — terminals follow the
+  evidence). Receipt agreement is then classified honestly rather than forced: a standing
+  receipt whose bytes hash to observed_at_completion.receipt_sha256 is INTACT; one whose
+  revision_seq strictly exceeds the observed revision_seq is
+  CHILD_REVISED_SINCE_PROGRAM_COMPLETION — a reported fact, NOT an error and NOT silent
+  agreement, because per-week revision under the projected child approval is a covered act that
+  never re-consults the program approval and the parent acquires no write path into a completed
+  program to chase it; a recovery-mode receipt at the observed revision_seq is INTACT, because
+  exact recovery rebuilds the same governed guide from its bound bytes; anything else is
+  CHILD_BROKEN.
+the_run_report_is_recomposed: >
+  The run report carries exactly the five things OPERATING_RULES section 10 obliges a run report
+  to separate without blurring — changed files, unresolved issues, warnings, gates, and
+  human-reserved decisions — and it is recomposed deterministically from the frozen plan and the
+  manifest and required to match byte-for-byte, so an edited heading, an omitted section, or a
+  falsified line is visible to the check rather than only to a careful reader.
+parent_records_carry_structure_not_content: >
+  THE NEW PRIVACY SURFACE, CLOSED. Every screen in the weekly family dispatches on a weekly
+  record type, so nothing else would ever fire on a parent record; this contract therefore
+  obliges its own checker to screen every parent record itself, through the SAME shared cores
+  (the weekly screens module, the boundary core, the key-free lexicon — never a second
+  parallel lexicon). Parent records carry identities, digests, dates, dispositions, counts,
+  relative paths, and reasons ONLY. They never carry instructor-decision text, projected
+  assessment content or labels, extra-practice content, question/answer/key/rubric/security
+  content, a course-wide joined assessment view, a person the plan does not explicitly carry,
+  an email or phone shape, a student-data carrier, or ANY absolute path beyond the two roots
+  the frozen plan declares once — an absolute or drive-qualified path in any other parent
+  field, including the manifest and the report, refuses. ONE FIELD MAY NAME A FOLDER
+  (2026-12-16, CURR-HARNESS-V1-FINAL-TIDY-001): the approval's response_verbatim, the named
+  human's own reply quoted exactly, because a person approving a program says where its files
+  go and the harness never rewords or re-asks an approval to satisfy a screen. Only the path
+  test is set aside there, and no step reads a path from it; student data, an email shape, or
+  a phone shape in it refuses as anywhere else. The same screen is asked of the plan when it
+  is resolved and of the approval before it is recorded, so nothing a program's closing
+  check refuses in either can first be refused after its guides are made.
+checked_by: check:instructor_guide_program_package
+executable: scripts/_instructor_guide_program.py
+validator: scripts/validate_v3_instructor_guide_program.py
+reuses: >
+  check:weekly_instructor_guide_runtime_records' receipt authority for every child receipt read;
+  the weekly screens module, scripts/_boundary_terms.py, and the key-free lexicon for every
+  content screen; polish_workbench.canonical_digest through the plan it freezes. No second
+  receipt validator, no second lexicon, and no child-interior walk is introduced.
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+human_reserved: >
+  Reviewing every produced guide; every handover; every disposition of a CHILD_BROKEN or
+  STOP-AND-FLAG state.
+limitations: >
+  A structural and accounting authority over the PARENT level only. Child interiors are the
+  child contracts' jurisdiction; a clean parent check proves binding, reconciliation, closure,
+  and screening — never that any guide is correct, complete, accessible, well timed, or ready
+  to teach from.
+repaired_at_v01_002: >
+  Mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-002 (2026-08-29). THREE authority repairs. (1) FULL WEEKLY RECEIPT AUTHORITY: every child receipt this checker reads must pass the weekly family's OWN canonical receipt validator (check:weekly_instructor_guide_runtime_records) with the exact expected child target in the plan's own spelling, then bind the expected plan digest, projected approval id, and derived delivery destination, before its bytes are hashed — the earlier subset-only manual validation is retired, and a malformed-but-plausible receipt now refuses through the canonical authority. (2) THE CANONICAL ANCESTRY/KIND MECHANISM: the root ancestry and every read path classify through the weekly kernel's own primitives before any stat, list, open, or hash; a dangling link is never absent, and a link-backed, special, or wrong-kind component refuses before anything beneath it is read. (3) The kernel's OWN contextual completed-program verifier now guards recognition, settlement, and the report; this checker remains the internal-validity half of that pair.

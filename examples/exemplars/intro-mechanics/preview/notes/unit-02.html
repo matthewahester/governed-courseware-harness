@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>unit-02 – Introductory Physics I: Mechanics</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-ea57450cf74576ca82fdc8fc810d29ae.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../styles/course_family_sections.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Introductory Physics I: Mechanics</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../syllabus.html"> 
+<span class="menu-text">Syllabus</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../schedule.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../notes/unit-02.html">2 — Forces and Newton’s Laws</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../notes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 — Motion in One and Two Dimensions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-02.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">2 — Forces and Newton’s Laws</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 — Work, Energy and Momentum</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notes/unit-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 — Oscillations and Review</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../labs/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Labs</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../labs/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../labs/unit-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 1: Cart on an Inclined Track</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../labs/unit-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 2: Spring Stretch and Energy Conservation</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Resources</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="2">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#unit-2-forces-and-newtons-laws" id="toc-unit-2-forces-and-newtons-laws" class="nav-link active" data-scroll-target="#unit-2-forces-and-newtons-laws">Unit 2: Forces and Newton’s Laws</a>
+  <ul class="collapse">
+  <li><a href="#where-this-unit-starts" id="toc-where-this-unit-starts" class="nav-link" data-scroll-target="#where-this-unit-starts">Where this unit starts</a>
+  <ul class="collapse">
+  <li><a href="#why-forces-deserve-a-careful-method" id="toc-why-forces-deserve-a-careful-method" class="nav-link" data-scroll-target="#why-forces-deserve-a-careful-method">Why forces deserve a careful method</a></li>
+  </ul></li>
+  <li><a href="#what-you-will-be-able-to-do" id="toc-what-you-will-be-able-to-do" class="nav-link" data-scroll-target="#what-you-will-be-able-to-do">What you will be able to do</a></li>
+  <li><a href="#words-we-will-use-carefully" id="toc-words-we-will-use-carefully" class="nav-link" data-scroll-target="#words-we-will-use-carefully">Words we will use carefully</a></li>
+  <li><a href="#newtons-three-laws" id="toc-newtons-three-laws" class="nav-link" data-scroll-target="#newtons-three-laws">Newton’s three laws</a>
+  <ul class="collapse">
+  <li><a href="#the-first-law-inertia" id="toc-the-first-law-inertia" class="nav-link" data-scroll-target="#the-first-law-inertia">The first law: inertia</a></li>
+  <li><a href="#the-second-law-net-force-and-acceleration" id="toc-the-second-law-net-force-and-acceleration" class="nav-link" data-scroll-target="#the-second-law-net-force-and-acceleration">The second law: net force and acceleration</a></li>
+  <li><a href="#the-third-law-interaction-pairs" id="toc-the-third-law-interaction-pairs" class="nav-link" data-scroll-target="#the-third-law-interaction-pairs">The third law: interaction pairs</a></li>
+  </ul></li>
+  <li><a href="#drawing-a-free-body-diagram" id="toc-drawing-a-free-body-diagram" class="nav-link" data-scroll-target="#drawing-a-free-body-diagram">Drawing a free-body diagram</a>
+  <ul class="collapse">
+  <li><a href="#a-procedure-that-works-every-time" id="toc-a-procedure-that-works-every-time" class="nav-link" data-scroll-target="#a-procedure-that-works-every-time">A procedure that works every time</a></li>
+  <li><a href="#tension-in-a-rope" id="toc-tension-in-a-rope" class="nav-link" data-scroll-target="#tension-in-a-rope">Tension in a rope</a></li>
+  </ul></li>
+  <li><a href="#friction" id="toc-friction" class="nav-link" data-scroll-target="#friction">Friction</a>
+  <ul class="collapse">
+  <li><a href="#static-friction-adjusts-kinetic-friction-does-not" id="toc-static-friction-adjusts-kinetic-friction-does-not" class="nav-link" data-scroll-target="#static-friction-adjusts-kinetic-friction-does-not">Static friction adjusts; kinetic friction does not</a></li>
+  <li><a href="#friction-depends-on-the-normal-force-not-on-the-weight" id="toc-friction-depends-on-the-normal-force-not-on-the-weight" class="nav-link" data-scroll-target="#friction-depends-on-the-normal-force-not-on-the-weight">Friction depends on the normal force, not on the weight</a></li>
+  </ul></li>
+  <li><a href="#inclined-planes" id="toc-inclined-planes" class="nav-link" data-scroll-target="#inclined-planes">Inclined planes</a></li>
+  <li><a href="#circular-motion" id="toc-circular-motion" class="nav-link" data-scroll-target="#circular-motion">Circular motion</a></li>
+  <li><a href="#worked-example-1-dragging-a-crate-with-a-rope" id="toc-worked-example-1-dragging-a-crate-with-a-rope" class="nav-link" data-scroll-target="#worked-example-1-dragging-a-crate-with-a-rope">Worked example 1: dragging a crate with a rope</a></li>
+  <li><a href="#worked-example-2-will-the-block-slide-down-the-ramp" id="toc-worked-example-2-will-the-block-slide-down-the-ramp" class="nav-link" data-scroll-target="#worked-example-2-will-the-block-slide-down-the-ramp">Worked example 2: will the block slide down the ramp?</a>
+  <ul class="collapse">
+  <li><a href="#the-same-reasoning-in-a-new-setting-a-car-on-a-flat-curve" id="toc-the-same-reasoning-in-a-new-setting-a-car-on-a-flat-curve" class="nav-link" data-scroll-target="#the-same-reasoning-in-a-new-setting-a-car-on-a-flat-curve">The same reasoning in a new setting: a car on a flat curve</a></li>
+  </ul></li>
+  <li><a href="#the-misreading-to-avoid" id="toc-the-misreading-to-avoid" class="nav-link" data-scroll-target="#the-misreading-to-avoid">The misreading to avoid</a></li>
+  <li><a href="#try-it-yourself" id="toc-try-it-yourself" class="nav-link" data-scroll-target="#try-it-yourself">Try it yourself</a></li>
+  <li><a href="#where-to-read-more" id="toc-where-to-read-more" class="nav-link" data-scroll-target="#where-to-read-more">Where to read more</a></li>
+  <li><a href="#where-this-goes-next" id="toc-where-this-goes-next" class="nav-link" data-scroll-target="#where-this-goes-next">Where this goes next</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/index.html">Notes</a></li><li class="breadcrumb-item"><a href="../notes/unit-02.html">2 — Forces and Newton’s Laws</a></li></ol></nav></header>
+
+
+
+
+<section id="unit-2-forces-and-newtons-laws" class="level1">
+<h1>Unit 2: Forces and Newton’s Laws</h1>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>These notes belong to a synthetic demonstration course. An AI model wrote them, and every number and example in them is made up for teaching. No text is copied from a published book or website.</p>
+</div>
+</div>
+<section id="where-this-unit-starts" class="level2">
+<h2 class="anchored" data-anchor-id="where-this-unit-starts">Where this unit starts</h2>
+<p>Unit 1 described motion without asking what causes it. This unit asks. Why does a crate dragged across a floor speed up only if you pull hard enough? Why does a block on a steep ramp slide while the same block on a gentle ramp stays put? Why can a car take a curve at one speed but skid out at a higher one? Newton’s three laws answer all of these with one idea: the acceleration of an object is set by the net force on it, divided by its mass.</p>
+<section id="why-forces-deserve-a-careful-method" class="level3">
+<h3 class="anchored" data-anchor-id="why-forces-deserve-a-careful-method">Why forces deserve a careful method</h3>
+<p>The laws themselves fit on an index card. Almost every mistake students make in using them comes from bookkeeping: a force left out, a force counted twice, a force put on the wrong object, or a component taken with the wrong sign. The free-body diagram is the tool that prevents those mistakes. Much of this unit is about drawing one well and turning it, step by step, into equations you can solve. Time spent on clean diagrams now saves far more time in every later unit, because energy and momentum problems also start from knowing which forces act.</p>
+</section>
+</section>
+<section id="what-you-will-be-able-to-do" class="level2">
+<h2 class="anchored" data-anchor-id="what-you-will-be-able-to-do">What you will be able to do</h2>
+<p>By the end of this unit you should be able to:</p>
+<ul>
+<li>state Newton’s three laws and say which object each force in a situation acts on;</li>
+<li>identify the weight, normal, tension and friction forces on an object and give each a direction;</li>
+<li>draw a clean free-body diagram for one object, and for each object of a connected system;</li>
+<li>write Newton’s second law along chosen axes, including axes tilted along an incline, and solve for an acceleration or an unknown force;</li>
+<li>decide whether static friction can hold an object at rest, and use kinetic friction once it slides;</li>
+<li>explain circular motion at constant speed as motion with an inward net force, and find the largest speed friction allows on a flat curve.</li>
+</ul>
+</section>
+<section id="words-we-will-use-carefully" class="level2">
+<h2 class="anchored" data-anchor-id="words-we-will-use-carefully">Words we will use carefully</h2>
+<ul>
+<li>A <strong>force</strong> is a push or a pull exerted on one object by another. Every force has an agent, the object doing the pushing or pulling, and a receiver. If you cannot name the agent, the force is probably not there.</li>
+<li>The <strong>net force</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>F</mi><mo accent="true">→</mo></mover><mtext mathvariant="normal">net</mtext></msub><mo>=</mo><mo>∑</mo><mover><mi>F</mi><mo accent="true">→</mo></mover></mrow><annotation encoding="application/x-tex">\vec F_{\text{net}} = \sum \vec F</annotation></semantics></math> is the vector sum of all the forces on one object.</li>
+<li><strong>Mass</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>, in kilograms, measures inertia, an object’s resistance to changes in its velocity. <strong>Weight</strong> is the gravitational force on an object, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">mg</annotation></semantics></math> downward, in newtons. A 20 kg crate has a weight of about 196 N on Earth.</li>
+<li>The <strong>normal force</strong> is the push a surface exerts on an object pressed against it, perpendicular to the surface. It is not always equal to the weight.</li>
+<li><strong>Tension</strong> is the pull exerted by a rope, string or cable, along its own length and away from the object it is attached to.</li>
+<li><strong>Friction</strong> is the force a surface exerts parallel to itself. <strong>Static friction</strong> opposes the tendency to slide and can take any size up to a largest value; <strong>kinetic friction</strong> opposes actual sliding and has a nearly fixed size.</li>
+<li>A <strong>free-body diagram</strong> shows one object, drawn as a box or a dot, with an arrow for every force on it and nothing else: no velocity arrows and no forces the object exerts on others.</li>
+</ul>
+<p>One newton is the force that gives a 1 kg mass an acceleration of 1 m/s², so 1 N = 1 kg·m/s².</p>
+</section>
+<section id="newtons-three-laws" class="level2">
+<h2 class="anchored" data-anchor-id="newtons-three-laws">Newton’s three laws</h2>
+<section id="the-first-law-inertia" class="level3">
+<h3 class="anchored" data-anchor-id="the-first-law-inertia">The first law: inertia</h3>
+<p>An object with zero net force on it keeps its velocity. If it is at rest it stays at rest, and if it is moving it keeps moving in a straight line at constant speed. Motion does not need a force to keep it going; a change in motion does. A puck on smooth ice glides a long way, and it slows only because of the small friction and air drag that remain. This law also tells us that when an object moves at constant velocity, the forces on it must balance, which is often the quickest way to find an unknown force.</p>
+</section>
+<section id="the-second-law-net-force-and-acceleration" class="level3">
+<h3 class="anchored" data-anchor-id="the-second-law-net-force-and-acceleration">The second law: net force and acceleration</h3>
+<p>The acceleration of an object is proportional to the net force on it and inversely proportional to its mass:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>F</mi><mo accent="true">→</mo></mover><mtext mathvariant="normal">net</mtext></msub><mo>=</mo><mo>∑</mo><mover><mi>F</mi><mo accent="true">→</mo></mover><mo>=</mo><mi>m</mi><mover><mi>a</mi><mo accent="true">→</mo></mover><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\vec F_{\text{net}} = \sum \vec F = m \vec a .
+</annotation></semantics></math></p>
+<p>This is a vector equation, so in practice we use it one component at a time:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>F</mi><mi>x</mi></msub><mo>=</mo><mi>m</mi><msub><mi>a</mi><mi>x</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mo>∑</mo><msub><mi>F</mi><mi>y</mi></msub><mo>=</mo><mi>m</mi><msub><mi>a</mi><mi>y</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sum F_x = m a_x, \qquad \sum F_y = m a_y .
+</annotation></semantics></math></p>
+<p>Three habits make it work. First, the sum runs over the forces on one object only. Second, the acceleration points along the net force, which need not be the direction of motion: a car that is braking moves forward while its acceleration points backward. Third, when you know the acceleration along some axis is zero, as it is perpendicular to the floor for a crate that stays on the floor, the forces along that axis must balance, and that is usually how the normal force is found.</p>
+</section>
+<section id="the-third-law-interaction-pairs" class="level3">
+<h3 class="anchored" data-anchor-id="the-third-law-interaction-pairs">The third law: interaction pairs</h3>
+<p>Forces come in pairs. If object A pushes on object B, then B pushes on A with a force of the same size in the opposite direction. The two forces of a pair always act on different objects, so they never appear on the same free-body diagram and never cancel each other. When you lean on a wall, the wall pushes back on you; when a horse pulls a cart, the cart pulls back on the horse. The horse moves forward because the ground pushes forward on its hooves harder than the cart pulls back, a fact about the forces on the horse alone.</p>
+</section>
+</section>
+<section id="drawing-a-free-body-diagram" class="level2">
+<h2 class="anchored" data-anchor-id="drawing-a-free-body-diagram">Drawing a free-body diagram</h2>
+<section id="a-procedure-that-works-every-time" class="level3">
+<h3 class="anchored" data-anchor-id="a-procedure-that-works-every-time">A procedure that works every time</h3>
+<ol type="1">
+<li>Choose one object and draw it as a simple box or dot, away from everything else.</li>
+<li>Go around the object and list everything that touches it. Each contact can exert a normal force, a friction force, or, for a rope, a tension.</li>
+<li>Add the non-contact forces. In this course that is the weight, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">mg</annotation></semantics></math> straight down.</li>
+<li>Draw each force as an arrow starting on the object, pointing the way the force acts, and label it.</li>
+<li>Choose axes. Put one axis along the direction the object accelerates, or along the surface it moves on, so that the acceleration has only one component.</li>
+<li>Split any force that is not along an axis into components, and then write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>F</mi><mo>=</mo><mi>m</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">\sum F = ma</annotation></semantics></math> along each axis.</li>
+</ol>
+<p>The diagram below follows these steps for a 20 kg crate dragged across a level floor by a rope that pulls at 30° above the horizontal.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-02/crate-rope-fbd.svg" class="img-fluid figure-img" alt="A crate on a level floor with weight 196 N down, normal force 156 N up, friction 46.8 N to the left, and an 80 N rope pull at 30 degrees above the horizontal."></p>
+<figcaption>Free-body diagram of a crate dragged by a rope at 30 degrees above the horizontal</figcaption>
+</figure>
+</div>
+<p>Notice that the normal force, 156 N, is smaller than the weight. The rope lifts a little on the crate, so the floor does not have to push as hard. That one detail changes the friction force too.</p>
+</section>
+<section id="tension-in-a-rope" class="level3">
+<h3 class="anchored" data-anchor-id="tension-in-a-rope">Tension in a rope</h3>
+<p>An ideal rope, light and unstretchable, pulls along its length with the same tension at both ends. If you lift a 2.0 kg bucket with a rope and the bucket speeds up upward at 1.5 m/s², the bucket’s free-body diagram has the tension <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> up and the weight <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">mg</annotation></semantics></math> down. Taking up as positive, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>−</mo><mi>m</mi><mi>g</mi><mo>=</mo><mi>m</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">T - mg = ma</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>g</mi><mo>+</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2.0</mn><mo>×</mo><mn>11.3</mn><mo>=</mo><mn>22.6</mn></mrow><annotation encoding="application/x-tex">T = m(g + a) = 2.0 \times 11.3 = 22.6</annotation></semantics></math> N. The tension is larger than the bucket’s 19.6 N weight because the rope must both hold the bucket up and speed it up. If the bucket moved up at constant speed instead, the tension would equal the weight exactly.</p>
+</section>
+</section>
+<section id="friction" class="level2">
+<h2 class="anchored" data-anchor-id="friction">Friction</h2>
+<section id="static-friction-adjusts-kinetic-friction-does-not" class="level3">
+<h3 class="anchored" data-anchor-id="static-friction-adjusts-kinetic-friction-does-not">Static friction adjusts; kinetic friction does not</h3>
+<p>Push gently on a heavy box on the floor and it does not move. The floor’s static friction pushes back with exactly the force needed to keep the box at rest. Push harder and static friction grows to match, but only up to a largest value,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>s</mi><mo>,</mo><mo>max</mo></mrow></msub><mo>=</mo><msub><mi>μ</mi><mi>s</mi></msub><mi>N</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+f_{s,\max} = \mu_s N ,
+</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>s</mi></msub><annotation encoding="application/x-tex">\mu_s</annotation></semantics></math> is the coefficient of static friction for the two surfaces and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> is the normal force. Once your push exceeds that value, the box breaks free and slides. From then on the floor exerts kinetic friction, whose size is nearly constant,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>k</mi></msub><mo>=</mo><msub><mi>μ</mi><mi>k</mi></msub><mi>N</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+f_k = \mu_k N ,
+</annotation></semantics></math></p>
+<p>with a coefficient of kinetic friction <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\mu_k</annotation></semantics></math> that is usually smaller than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>s</mi></msub><annotation encoding="application/x-tex">\mu_s</annotation></semantics></math>. That is why a box is harder to start than to keep moving.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-02/friction-static-kinetic.svg" class="img-fluid figure-img" alt="Friction against horizontal push for a 12 kg box: friction equals the push up to 52.9 N, then drops to a constant 41.2 N once the box slides."></p>
+<figcaption>Friction force on a 12 kg box as a horizontal push grows</figcaption>
+</figure>
+</div>
+<p>Read the graph from left to right. Along the rising line, friction equals the push and the box stays put. At 52.9 N the box starts to slide, and friction drops to 41.2 N and stays there no matter how hard you push. The extra push beyond 41.2 N is what accelerates the box.</p>
+</section>
+<section id="friction-depends-on-the-normal-force-not-on-the-weight" class="level3">
+<h3 class="anchored" data-anchor-id="friction-depends-on-the-normal-force-not-on-the-weight">Friction depends on the normal force, not on the weight</h3>
+<p>The formulas use the normal force <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>, not the weight <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">mg</annotation></semantics></math>. On a level floor with only horizontal pushes, the two are equal. But a rope that pulls upward, a push that presses downward, or a tilted surface all change the normal force, and friction changes with it. Always find <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> from the forces perpendicular to the surface before you compute friction.</p>
+</section>
+</section>
+<section id="inclined-planes" class="level2">
+<h2 class="anchored" data-anchor-id="inclined-planes">Inclined planes</h2>
+<p>On a ramp, tilt the axes so that one runs along the slope and the other is perpendicular to it. The normal force and friction then lie along the axes, and only the weight needs splitting. For a ramp at angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>, the weight has a component <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>g</mi><mo>sin</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">mg\sin\theta</annotation></semantics></math> down the slope and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>g</mi><mo>cos</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">mg\cos\theta</annotation></semantics></math> into the surface. Because the block does not sink into the ramp or lift off it, the forces perpendicular to the slope balance, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>m</mi><mi>g</mi><mo>cos</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">N = mg\cos\theta</annotation></semantics></math>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/figures/unit-02/incline-block-fbd.svg" class="img-fluid figure-img" alt="A 4.0 kg block on a 30 degree ramp with its weight straight down, the normal force perpendicular to the ramp, kinetic friction up the slope, and dashed weight components along and into the slope."></p>
+<figcaption>Free-body diagram of a 4.0 kg block on a 30 degree ramp</figcaption>
+</figure>
+</div>
+</section>
+<section id="circular-motion" class="level2">
+<h2 class="anchored" data-anchor-id="circular-motion">Circular motion</h2>
+<p>An object moving in a circle at constant speed is accelerating, because the direction of its velocity keeps changing. The acceleration points toward the centre of the circle and has size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>c</mi></msub><mo>=</mo><msup><mi>v</mi><mn>2</mn></msup><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">a_c = v^2/r</annotation></semantics></math> for a circle of radius <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>. By the second law, something must supply a net inward force of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">m v^2/r</annotation></semantics></math>. That force is not a new kind of force; it is whichever real force points inward. For a ball on a string it is the tension, for a satellite it is gravity, and for a car on a flat curve it is static friction from the road on the tyres.</p>
+</section>
+<section id="worked-example-1-dragging-a-crate-with-a-rope" class="level2">
+<h2 class="anchored" data-anchor-id="worked-example-1-dragging-a-crate-with-a-rope">Worked example 1: dragging a crate with a rope</h2>
+<p>The 20 kg crate in the first diagram is pulled by a rope with tension 80 N at 30° above the horizontal. The coefficient of kinetic friction between crate and floor is 0.30. Find the crate’s acceleration.</p>
+<p><strong>Forces.</strong> Weight <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>g</mi><mo>=</mo><mn>20</mn><mo>×</mo><mn>9.8</mn><mo>=</mo><mn>196</mn></mrow><annotation encoding="application/x-tex">mg = 20 \times 9.8 = 196</annotation></semantics></math> N down; normal force <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> up; kinetic friction <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>k</mi></msub><annotation encoding="application/x-tex">f_k</annotation></semantics></math> opposite the motion; tension 80 N at 30°.</p>
+<p><strong>Components of the tension.</strong> Horizontal: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>80</mn><mo>cos</mo><msup><mn>30</mn><mo>∘</mo></msup><mo>=</mo><mn>69.3</mn></mrow><annotation encoding="application/x-tex">80\cos 30^\circ = 69.3</annotation></semantics></math> N. Vertical: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>80</mn><mo>sin</mo><msup><mn>30</mn><mo>∘</mo></msup><mo>=</mo><mn>40.0</mn></mrow><annotation encoding="application/x-tex">80\sin 30^\circ = 40.0</annotation></semantics></math> N.</p>
+<p><strong>Vertical axis.</strong> The crate does not leave the floor, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>y</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a_y = 0</annotation></semantics></math>: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>+</mo><mn>40.0</mn><mo>−</mo><mn>196</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N + 40.0 - 196 = 0</annotation></semantics></math>, which gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>156</mn></mrow><annotation encoding="application/x-tex">N = 156</annotation></semantics></math> N.</p>
+<p><strong>Friction.</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>k</mi></msub><mo>=</mo><msub><mi>μ</mi><mi>k</mi></msub><mi>N</mi><mo>=</mo><mn>0.30</mn><mo>×</mo><mn>156</mn><mo>=</mo><mn>46.8</mn></mrow><annotation encoding="application/x-tex">f_k = \mu_k N = 0.30 \times 156 = 46.8</annotation></semantics></math> N.</p>
+<p><strong>Horizontal axis.</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>69.3</mn><mo>−</mo><mn>46.8</mn><mo>=</mo><mn>20</mn><mspace width="0.167em"></mspace><msub><mi>a</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">69.3 - 46.8 = 20 \, a_x</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>x</mi></msub><mo>=</mo><mn>22.5</mn><mi>/</mi><mn>20</mn><mo>=</mo><mn>1.12</mn></mrow><annotation encoding="application/x-tex">a_x = 22.5/20 = 1.12</annotation></semantics></math> m/s².</p>
+<p><strong>Check.</strong> If the rope were horizontal, the normal force would be the full 196 N, friction would be 58.8 N, and the 80 N pull would give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>80</mn><mo>−</mo><mn>58.8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>20</mn><mo>=</mo><mn>1.06</mn></mrow><annotation encoding="application/x-tex">(80 - 58.8)/20 = 1.06</annotation></semantics></math> m/s². Tilting the rope gives up some forward pull but reduces friction by more, so the tilted rope wins slightly here.</p>
+</section>
+<section id="worked-example-2-will-the-block-slide-down-the-ramp" class="level2">
+<h2 class="anchored" data-anchor-id="worked-example-2-will-the-block-slide-down-the-ramp">Worked example 2: will the block slide down the ramp?</h2>
+<p>A 4.0 kg block is placed at rest on a ramp tilted at 30°. The coefficients of friction are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>s</mi></msub><mo>=</mo><mn>0.40</mn></mrow><annotation encoding="application/x-tex">\mu_s = 0.40</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>k</mi></msub><mo>=</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">\mu_k = 0.25</annotation></semantics></math>. Does it slide, and if so, with what acceleration?</p>
+<p><strong>Components of the weight.</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>g</mi><mo>=</mo><mn>39.2</mn></mrow><annotation encoding="application/x-tex">mg = 39.2</annotation></semantics></math> N. Down the slope: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>39.2</mn><mo>sin</mo><msup><mn>30</mn><mo>∘</mo></msup><mo>=</mo><mn>19.6</mn></mrow><annotation encoding="application/x-tex">39.2\sin 30^\circ = 19.6</annotation></semantics></math> N. Into the surface: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>39.2</mn><mo>cos</mo><msup><mn>30</mn><mo>∘</mo></msup><mo>=</mo><mn>33.9</mn></mrow><annotation encoding="application/x-tex">39.2\cos 30^\circ = 33.9</annotation></semantics></math> N, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>33.9</mn></mrow><annotation encoding="application/x-tex">N = 33.9</annotation></semantics></math> N.</p>
+<p><strong>Can static friction hold it?</strong> The most static friction can provide is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.40</mn><mo>×</mo><mn>33.9</mn><mo>=</mo><mn>13.6</mn></mrow><annotation encoding="application/x-tex">0.40 \times 33.9 = 13.6</annotation></semantics></math> N up the slope. The block needs 19.6 N of support along the slope to stay at rest, which is more than 13.6 N, so it slides.</p>
+<p><strong>Sliding.</strong> Kinetic friction is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.25</mn><mo>×</mo><mn>33.9</mn><mo>=</mo><mn>8.48</mn></mrow><annotation encoding="application/x-tex">0.25 \times 33.9 = 8.48</annotation></semantics></math> N up the slope. Taking down the slope as positive, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>19.6</mn><mo>−</mo><mn>8.48</mn><mo>=</mo><mn>4.0</mn><mspace width="0.167em"></mspace><mi>a</mi></mrow><annotation encoding="application/x-tex">19.6 - 8.48 = 4.0\,a</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>2.78</mn></mrow><annotation encoding="application/x-tex">a = 2.78</annotation></semantics></math> m/s² down the slope.</p>
+<p><strong>A shortcut worth knowing.</strong> The mass cancels throughout. A block at rest on a ramp starts to slide when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>tan</mo><mi>θ</mi><mo>&gt;</mo><msub><mi>μ</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\tan\theta &gt; \mu_s</annotation></semantics></math>, and once sliding its acceleration is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>sin</mo><mi>θ</mi><mo>−</mo><msub><mi>μ</mi><mi>k</mi></msub><mo>cos</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(\sin\theta - \mu_k\cos\theta)</annotation></semantics></math>. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>tan</mo><msup><mn>30</mn><mo>∘</mo></msup><mo>=</mo><mn>0.577</mn></mrow><annotation encoding="application/x-tex">\tan 30^\circ = 0.577</annotation></semantics></math>, which exceeds 0.40, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.8</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.500</mn><mo>−</mo><mn>0.25</mn><mo>×</mo><mn>0.866</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2.78</mn></mrow><annotation encoding="application/x-tex">9.8(0.500 - 0.25 \times 0.866) = 2.78</annotation></semantics></math> m/s², as before.</p>
+<section id="the-same-reasoning-in-a-new-setting-a-car-on-a-flat-curve" class="level3">
+<h3 class="anchored" data-anchor-id="the-same-reasoning-in-a-new-setting-a-car-on-a-flat-curve">The same reasoning in a new setting: a car on a flat curve</h3>
+<p>A car rounds a flat curve of radius 40 m. The coefficient of static friction between tyres and dry road is 0.60. What is the largest speed at which the car can take the curve without skidding?</p>
+<p>The free-body diagram has the weight down, the normal force up, and static friction pointing toward the centre of the curve. Vertically the forces balance, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>m</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">N = mg</annotation></semantics></math>. The inward force must be <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">mv^2/r</annotation></semantics></math>, and static friction can supply at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>s</mi></msub><mi>N</mi><mo>=</mo><msub><mi>μ</mi><mi>s</mi></msub><mi>m</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">\mu_s N = \mu_s m g</annotation></semantics></math>. Setting them equal at the largest speed gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mi>/</mi><mi>r</mi><mo>=</mo><msub><mi>μ</mi><mi>s</mi></msub><mi>m</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">m v^2/r = \mu_s m g</annotation></semantics></math>, so</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mo>max</mo></msub><mo>=</mo><msqrt><mrow><msub><mi>μ</mi><mi>s</mi></msub><mi>g</mi><mi>r</mi></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>0.60</mn><mo>×</mo><mn>9.8</mn><mo>×</mo><mn>40</mn></mrow></msqrt><mo>=</mo><mn>15.3</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m/s</mtext></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+v_{\max} = \sqrt{\mu_s g r} = \sqrt{0.60 \times 9.8 \times 40} = 15.3 \text{ m/s},
+</annotation></semantics></math></p>
+<p>about 55 km/h. What carried over from the ramp example is the procedure: list the forces, choose axes along the acceleration, balance the forces on the axis with no acceleration, and compare what static friction would have to supply with the most it can supply. What changed is the direction of the acceleration, which now points toward the centre of a circle. As on the ramp, the mass cancels, so a heavy truck and a light car on the same tyres have the same limit.</p>
+</section>
+</section>
+<section id="the-misreading-to-avoid" class="level2">
+<h2 class="anchored" data-anchor-id="the-misreading-to-avoid">The misreading to avoid</h2>
+<p>The commonest misreading in this unit is that a moving object must have a force pushing it along in the direction of motion. Students draw a forward arrow on a ball in flight, or on a puck gliding across ice, and label it the force of the throw. Once the ball leaves the hand, the hand no longer touches it and exerts no force on it. The ball keeps moving forward because of the first law, not because of a remembered push. On a free-body diagram, every arrow needs an agent touching the object now, or gravity.</p>
+<p>A second misreading is that the normal force always equals the weight. It does on a level floor with nothing else pushing up or down, and nowhere else. On a ramp it is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>g</mi><mo>cos</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">mg\cos\theta</annotation></semantics></math>. With a rope pulling up at an angle it is less than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">mg</annotation></semantics></math>. With someone pressing down on a box it is more. Find it from the perpendicular forces every time.</p>
+</section>
+<section id="try-it-yourself" class="level2">
+<h2 class="anchored" data-anchor-id="try-it-yourself">Try it yourself</h2>
+<ol type="1">
+<li>An 8.0 kg box is pushed across a level floor by a horizontal force of 40 N. The coefficient of kinetic friction is 0.20. Draw its free-body diagram and find its acceleration.</li>
+<li>For the 12 kg box in the friction graph, what horizontal push is needed to start it moving? If the push is then held at that value, what is the box’s acceleration once it slides?</li>
+<li>What is the steepest ramp angle at which the 4.0 kg block of the second worked example can rest without sliding?</li>
+<li>A horse pulls a cart forward. Name the third-law partner of the force the horse exerts on the cart, and say which object that partner acts on.</li>
+</ol>
+<p>To check your work: the box accelerates at about 3.04 m/s²; the 12 kg box starts at 52.9 N and then accelerates at about 0.98 m/s²; the steepest angle has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>tan</mo><mi>θ</mi><mo>=</mo><mn>0.40</mn></mrow><annotation encoding="application/x-tex">\tan\theta = 0.40</annotation></semantics></math>, about 21.8°; and the partner is the cart pulling backward on the horse.</p>
+</section>
+<section id="where-to-read-more" class="level2">
+<h2 class="anchored" data-anchor-id="where-to-read-more">Where to read more</h2>
+<p>This course has no required textbook: these notes are the reading. The constant-acceleration equations used in the worked examples are in the <a href="../notes/unit-01.html">Unit 1 notes</a>, and the free-fall section there is worth rereading now that you know why every object falls with the same acceleration. Redraw each free-body diagram on this page from memory before you check it against the figure.</p>
+</section>
+<section id="where-this-goes-next" class="level2">
+<h2 class="anchored" data-anchor-id="where-this-goes-next">Where this goes next</h2>
+<p><a href="../notes/unit-03.html">Unit 3</a> looks at the same forces from a different angle. Instead of asking what acceleration a force produces at each instant, it asks how much a force changes an object’s speed over a distance, which leads to work and energy, and how much it changes an object’s motion over a short time, which leads to impulse and momentum. Problems like the ramp, which took a free-body diagram and two steps here, often take one line there. The <a href="../index.html">course home</a> lists every unit and lab.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2027 Introductory Physics I: Mechanics</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Draft course site · Built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

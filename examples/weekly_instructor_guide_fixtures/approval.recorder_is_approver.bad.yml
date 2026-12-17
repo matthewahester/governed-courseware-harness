@@ -1,0 +1,39 @@
+# BAD: recorder equals approver; the writer of a record and the maker of a decision are
+# different roles.
+expect_error_contains: "recorded_by equals approved_by"
+schema_type: weekly_instructor_guide_approval
+approval_id: wiga-bad-fixture-aaaaaaaa
+course_title: Foundations of Statistical Reasoning
+week_label: Week 5
+plan_ref: plan.weekly_guide.resolved.aaaaaaaaaaaa.yml
+plan_digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+summary_ref: approval_summary.aaaaaaaaaaaa.md
+summary_sha256: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+target_root: D:/synthetic-wig-home/week05-guide
+approved_by: Casey Quill
+recorded_by: Casey Quill
+approved_on: "2099-09-02"
+decision_source: direct_human_approval
+approval_question: Approve this Weekly Instructor Guide plan and create the private guide and review PDF?
+response: approved
+scope: private_weekly_instructor_guide_and_review_pdf
+covers:
+  - model_drafting_under_approved_plan
+  - structural_checking_and_repair
+  - private_guide_composition
+  - review_pdf_render
+  - same_plan_content_revision
+  - same_plan_rerender
+  - exact_recovery_of_lost_guide
+  - deterministic_interruption_settlement
+grants_no_authority:
+  publication: false
+  deployment: false
+  lms_write: false
+  release: false
+  promotion: false
+  private_assessment_access: false
+  companion_access: false
+  correctness_acceptance: false
+  accessibility_signoff: false
+  pedagogical_acceptance: false

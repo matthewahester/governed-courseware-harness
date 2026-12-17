@@ -1,0 +1,37 @@
+# SYNTHETIC EVALUATION AUTHORITY of the ordinary Course Draft route - committed SOURCE only. The route's
+# gate never reads this file: it reads decisions/authoring/course_draft_offering_route_synthetic_
+# evaluation.yml, which the committed repository does not contain, and the route's validator copies
+# this file there inside its own disposable worlds only. It claims no human decision and admits only
+# the exact synthetic (syllabus digest, SYN course label) pairs listed.
+schema_type: course_draft_offering_route_authority
+authority_id: cdo-synthetic-evaluation-v01
+authority_kind: synthetic_evaluation
+status: synthetic_evaluation_only
+recorded_by: the CURR-SYLLABUS-TO-PLAN-V01-001 validation fixtures (operating session); no human decided anything
+  recorded here
+human_decision: none
+capability:
+  record: decisions/authoring/course_draft_offering_route_v01_proposal.yml
+  sha256: 27a55bdbbb0e7b9b6ae33956acc4aece6e33178ebb81d7277bfb70a6b4fe7448
+admits:
+- syllabus: examples/course_offering_interpretation_fixtures/route/inputs/syllabus.syn-4101-statistics.md
+  syllabus_sha256: 5631cf8de08b46074c5a2d6ad9a30c1d3807457d6c7ae651ee84656c03bdd5f3
+  course_label: SYN 4101
+- syllabus: examples/course_offering_interpretation_fixtures/route/inputs/syllabus.syn-4102-hybrid.md
+  syllabus_sha256: 0c37ed4ec96fe2567ecc1d58e7db3d4d855f3d5992de289c18e989ec00526907
+  course_label: SYN 4102
+- syllabus: examples/course_offering_interpretation_fixtures/route/inputs/syllabus.syn-4103-studio.md
+  syllabus_sha256: 17bafe1e0f046f3ad880dd6116694bc6fd110783926ec234b4a649e332ffb50f
+  course_label: SYN 4103
+grants_no_authority:
+  standing_default_epoch: false
+  selector_repoint: false
+  real_course_run: false
+  course_plan_approval: false
+  publication: false
+  release: false
+  correctness_certification: false
+  accessibility_certification: false
+meaning: 'Synthetic evaluation authority for the proposed ordinary Course Draft path: it lets the route''s validator
+  derive and bind plans from synthetic_fixture records of the three synthetic syllabi named above, in a disposable
+  world. It authorizes nothing about any real offering, and it never admits an ordinary record.'

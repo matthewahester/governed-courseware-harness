@@ -1,0 +1,23 @@
+id: check:week_plan_structure
+kind: check
+version: 0.1.0
+title: Week-plan structure (plan-before-draft)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/week_plan_structure.yml
+executable: scripts/check_week_plan_structure.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/authoring/week_plan_structure.yml
+  disposition: port_with_rewrite
+summary: >
+  Read-only structural check of the compact week plan: the required planning beats are present and the visual
+  decision is well-formed — visual_need_decision is one of required|recommended|optional|not_needed;
+  not_needed REQUIRES a rationale; required/recommended/optional REQUIRE a visual_plan_ref to a detailed
+  visual plan. BLOCKING for the artifact; pedagogical depth (which examples/visuals) is a reviewer judgment,
+  never a release gate. Its --self-test runs over examples/authoring_fixtures/ (clean -> 0; malformed,
+  not_needed-without-rationale, and required-without-visual_plan_ref -> rejected).
+limitations: >
+  Structural completeness only — it confirms the planning beats were filled; it certifies no pedagogy,
+  correctness, source legality, or quality, and is never a release gate.

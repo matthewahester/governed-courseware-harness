@@ -1,0 +1,19 @@
+# SYNTHETIC BAD assessment-layout template profile — private content under SYNONYM field names (rubric,
+# grading_key, secure_exam, correct_answer). MUST be rejected: a template names cadence/shape only.
+id: template_profile:bad_rubric_leak
+kind: template_profile
+template_kind: assessment_layout
+version: 0.1.0
+title: "(bad fixture) assessment layout carrying a rubric + secure-exam key"
+surface: public
+lifecycle: active
+overrides_controls: false
+does_not_override: [boundary, release, correctness, source, security]
+assessment_components:
+  - kind: exam_final
+    cadence: once_cumulative
+    weight_bucket: small
+    rubric: "10 marks: 4 setup, 4 derivation, 2 answer"   # BAD
+    secure_exam: "final_v2 proctored"                     # BAD
+    grading_key: "Q1 B Q2 D"                              # BAD
+    correct_answer: "e^x"                                 # BAD

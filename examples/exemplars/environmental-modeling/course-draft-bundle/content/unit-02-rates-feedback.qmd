@@ -1,0 +1,164 @@
+# Unit 2: Rates, decay and feedback
+
+::: {.callout-note}
+These notes belong to a synthetic demonstration course. An AI model wrote them. Every pond, spill and number in them is invented for teaching, and no text is copied from a published book or website.
+:::
+
+## The question this unit answers
+
+A truck overturns on a farm road and spills a pesticide into a drainage ditch that runs to a small pond. The pesticide breaks down in water, but not instantly. Within a day the concentration in the pond is far above the level that is safe for the insects and fish living there. The county wants to know when the pond will be safe again. Meanwhile, a few kilometres away, a lake that turned faintly green last week is turning greener by the day. Its managers want to know how green it will get, and when the bloom will stop growing.
+
+These look like two different problems, one about a chemical disappearing and one about living things multiplying. They are the same problem in disguise. In both, the rate at which a quantity changes depends on how much of the quantity there is. This unit develops the mathematics of that idea: first-order decay, exponential growth, and the logistic growth that happens when a population runs into a limit. It ends with feedback loops, a way of drawing the causes that make a quantity speed up or slow down its own change.
+
+### Why rates deserve their own unit
+
+Unit 1 used one rate rule without much comment: the phosphorus leaving a lake each year was proportional to the phosphorus in it. That single assumption produced the smooth curve toward steady state and the response time. Rates that depend on the current amount appear everywhere in environmental science, in radioactive decay, in the breakdown of pollutants, in the growth of algae, bacteria and fish populations, and in the spread of an invasive plant. They share a few habits that surprise people the first time: equal stretches of time remove equal fractions, not equal amounts; growth that looks slow for a long time can suddenly look explosive; and a population can level off without anything visibly changing in its surroundings. Understanding these habits is what lets you look at a graph of a spill or a bloom and say what will happen next.
+
+## What you will be able to do
+
+By the end of this unit you should be able to:
+
+- write a first-order decay model, find its rate constant from a half-life, and use it to predict a concentration or a time;
+- explain why a first-order process removes the same fraction, not the same amount, in each equal stretch of time;
+- describe exponential growth and logistic growth with equations and graphs, and find where a logistic curve bends;
+- explain what a carrying capacity is and what sets it in a lake;
+- recognize reinforcing and balancing feedback loops in a written description of a system, and draw them as a causal loop diagram.
+
+## Words we will use carefully
+
+- **Rate constant.** The fraction of a quantity that changes per unit of time in a first-order process, written $k$ for decay and $r$ for growth, with units of one per day or one per year.
+- **First-order process.** A process whose rate is proportional to the current amount: $\text{rate} = k \times \text{amount}$.
+- **Half-life.** The time a first-order decay takes to cut the amount in half. It is the same no matter how much you start with.
+- **Doubling time.** The growth counterpart of a half-life: the time an exponentially growing quantity takes to double.
+- **Carrying capacity.** The largest population an environment can sustain over time, set by a limiting resource such as a nutrient or light; written $K$.
+- **Logistic growth.** Growth that is nearly exponential while a population is small and slows to zero as the population approaches its carrying capacity.
+- **Feedback loop.** A closed chain of causes in which a change in one quantity eventually comes back around to affect that same quantity.
+- **Reinforcing loop.** A feedback loop that amplifies change: more leads to more, or less to less.
+- **Balancing loop.** A feedback loop that opposes change and pulls a quantity toward a limit or a target.
+
+## Rates that depend on the amount
+
+### First-order decay and half-lives
+
+Suppose a pollutant breaks down in water so that, each day, a fixed fraction $k$ of what is present disappears. With $C$ for the concentration, the rate of change is
+
+$$\frac{dC}{dt} = -kC,$$
+
+and a concentration that starts at $C_0$ follows
+
+$$C(t) = C_0 \, e^{-kt}.$$
+
+The defining habit of this curve is that equal times remove equal fractions. If a day removes 20 percent of the pollutant, the next day removes 20 percent of what is left, and so on. The amount removed shrinks every day, but the fraction never changes.
+
+That habit is what makes the half-life a useful number. Setting $C(t) = C_0/2$ and solving gives
+
+$$t_{1/2} = \frac{\ln 2}{k} \approx \frac{0.693}{k}.$$
+
+A pesticide with a half-life of 3 days has $k = 0.693/3 \approx 0.231$ per day. The figure shows what that means: 50 percent left after 3 days, 25 percent after 6, 12.5 percent after 9. Each 3-day stretch halves what the previous one left.
+
+![First-order decay with a three-day half-life](../assets/figures/unit-02/first-order-decay.svg){fig-alt="Curve of a pollutant concentration falling from 100 percent at day 0, with dotted guides marking a three-day half-life: 50 at day 3, 25 at day 6 and 12.5 at day 9."}
+
+### Exponential and logistic growth
+
+Flip the sign and the same rule describes growth. A population of algae in a lake with plenty of nutrients and light grows at a rate proportional to its size: each cell divides at about the same pace, so twice as many cells make twice as many new cells. With $N$ for the biomass and $r$ for the growth rate constant,
+
+$$\frac{dN}{dt} = rN, \qquad N(t) = N_0 \, e^{rt}.$$
+
+The doubling time is $\ln 2 / r$. Exponential growth has a deceptive shape: for a long time the numbers look small, and then, within a few doubling times, they look enormous. No population keeps this up for long, because sooner or later it runs short of something. In a lake, that is usually phosphorus or nitrogen, sometimes light, as a dense bloom shades itself.
+
+The simplest model of a limit is logistic growth,
+
+$$\frac{dN}{dt} = rN\left(1 - \frac{N}{K}\right).$$
+
+When $N$ is small compared with the carrying capacity $K$, the bracket is close to 1 and growth is nearly exponential. As $N$ approaches $K$, the bracket shrinks toward zero and so does growth. Starting from $N_0$, the population follows
+
+$$N(t) = \frac{K}{1 + \dfrac{K - N_0}{N_0}\, e^{-rt}}.$$
+
+The figure compares the two curves for algae starting at 5 micrograms of chlorophyll per litre and growing at $r = 0.6$ per day when sparse, with a carrying capacity of 200. They are almost identical for the first few days. Then the exponential curve shoots off the chart while the logistic curve bends and levels off.
+
+![Exponential and logistic growth of algae](../assets/figures/unit-02/logistic-vs-exponential.svg){fig-alt="Two curves of algal chlorophyll over 14 days, both starting at 5 micrograms per litre. The dashed exponential curve leaves the chart before day 7; the logistic curve bends near day 6 at 100 and levels off toward a carrying capacity of 200."}
+
+The logistic curve grows fastest at exactly half the carrying capacity, $N = K/2$. Below that point growth speeds up; above it, growth slows. The bend is called the inflection point, and finding it tells you when a bloom will stop accelerating.
+
+### Feedback loops
+
+The logistic equation is a compact way of writing two causal stories at once, and drawing them makes the structure easier to see. The figure is a causal loop diagram for the algae in a lake.
+
+![A reinforcing loop and a balancing loop in a lake](../assets/figures/unit-02/feedback-loops.svg){fig-alt="Causal loop diagram: algal biomass raises the growth of new algae, which raises algal biomass, a reinforcing loop marked R. Algal biomass also uses up dissolved nutrients, and fewer nutrients slow growth, a balancing loop marked B."}
+
+Each arrow says that a change at its tail causes a change at its head, and its sign says in which direction. A plus sign means "more leads to more": more algal biomass means more cells dividing, so more growth. A minus sign means "more leads to less": more algae means more nutrients taken up, so fewer nutrients left in the water.
+
+Follow the upper loop. More biomass means more growth, which means more biomass: a reinforcing loop, marked R. On its own, a reinforcing loop produces exponential growth, or exponential collapse if the quantity starts falling. Now follow the lower loop. More biomass uses up more nutrients; fewer nutrients slow growth; slower growth means less biomass than there would otherwise be. That loop pushes back against the change that started it: a balancing loop, marked B. A quick way to tell the two apart is to count the minus signs around the loop. An even number, including zero, makes a reinforcing loop; an odd number makes a balancing loop.
+
+Logistic growth is what you see when the reinforcing loop dominates at first and the balancing loop takes over as nutrients run low. The carrying capacity is set by the balancing loop: it is the biomass at which nutrient limitation slows growth to nothing.
+
+## Worked example: when is the pond safe again?
+
+The spill raises the pesticide in the pond to 80 micrograms per litre. The level considered safe for the pond's insects is 4 micrograms per litre, and the pesticide's half-life in pond water is 3 days. Assuming first-order decay and no further input, when will the pond reach the safe level?
+
+**Step 1: the rate constant.** From the half-life, $k = 0.693/3 \approx 0.231$ per day.
+
+**Step 2: the fraction that must disappear.** The safe level is $4/80 = 0.05$ of the starting concentration: 5 percent must remain, so 95 percent must break down.
+
+**Step 3: solve for the time.** Setting $C(t)/C_0 = 0.05$ in $C(t) = C_0 e^{-kt}$ and taking natural logarithms,
+
+$$t = \frac{\ln(C_0/C)}{k} = \frac{\ln 20}{0.231} = \frac{3.00}{0.231} \approx 13 \text{ days}.$$
+
+**Step 4: check with half-lives.** Counting half-lives gives a quick estimate without logarithms: 80, 40, 20, 10, 5, 2.5. Four half-lives, 12 days, bring the level to 5 micrograms per litre, still above the limit; five half-lives, 15 days, bring it to 2.5, below. Thirteen days sits between, closer to four half-lives, as it should.
+
+**Step 5: what the model assumes.** The answer relies on the pesticide breaking down at a constant fractional rate. In a real pond the rate depends on temperature, sunlight and microbes, and some pesticide may stick to sediment and leak back out later. A careful report would give the 13-day figure along with those caveats, and would recommend measuring the pond before declaring it safe.
+
+## Worked example: when does the bloom stop accelerating?
+
+The green lake's chlorophyll was 5 micrograms per litre when the bloom began. Lake managers estimate a growth rate constant of $r = 0.6$ per day when algae are sparse, and, from the lake's nutrient levels, a carrying capacity of about 200 micrograms per litre. When will the bloom stop accelerating, and how big will it be after ten days?
+
+**Step 1: the inflection point.** The bloom grows fastest at $N = K/2 = 100$ micrograms per litre. Setting $N(t) = K/2$ in the logistic solution makes the denominator equal to 2, which gives
+
+$$t^* = \frac{\ln\left((K - N_0)/N_0\right)}{r} = \frac{\ln 39}{0.6} = \frac{3.66}{0.6} \approx 6.1 \text{ days}.$$
+
+After about six days the bloom keeps growing, but more slowly each day.
+
+**Step 2: the bloom after ten days.** Substituting $t = 10$,
+
+$$N(10) = \frac{200}{1 + 39\, e^{-6}} = \frac{200}{1 + 39 \times 0.00248} = \frac{200}{1.097} \approx 182 \text{ micrograms per litre}.$$
+
+The bloom is at about 91 percent of its carrying capacity.
+
+**Step 3: compare the exponential model.** Without the limit, $N(10) = 5\, e^{6} \approx 2017$ micrograms per litre, ten times the carrying capacity and far beyond anything a lake can hold. The two models agree closely for the first three days or so, which is exactly why early data alone cannot tell you which one you are on. Knowing the nutrient supply, and so the carrying capacity, is what makes a forecast possible.
+
+**Step 4: what the model leaves out.** Real blooms rarely sit at their carrying capacity. Cells die and sink, grazers eat them, and a change in the weather can mix nutrients up from the bottom or end the bloom. The logistic model gives the shape of the growth phase, not the bloom's whole life.
+
+### The same reasoning in a new setting: trout in a new pond
+
+A newly built fishing pond is stocked with 100 trout. Fisheries biologists estimate that the pond's food supply can support about 1,200 trout and that, while the population is small, it grows at $r = 0.5$ per year. When will the trout population be growing fastest?
+
+The reasoning is identical to the bloom's. The fastest growth comes at half the carrying capacity, 600 trout, which the population reaches at
+
+$$t^* = \frac{\ln\left((1200 - 100)/100\right)}{0.5} = \frac{\ln 11}{0.5} = \frac{2.40}{0.5} \approx 4.8 \text{ years}.$$
+
+The biologists can use this. A harvest taken while the population is near 600 removes fish where they are replaced fastest, which is why fisheries models often aim to hold a population near half its carrying capacity. The units have changed from micrograms and days to fish and years, and the balancing loop is now food rather than nutrients, but the structure, the equation and the three steps are the same.
+
+## A misreading to avoid
+
+A common misreading is that a half-life is half of the time a substance takes to disappear, so that two half-lives clear it completely. Two half-lives leave a quarter of the starting amount, not none. First-order decay never quite reaches zero; it only gets smaller by the same factor in each equal stretch of time. In the pond example, two half-lives, 6 days, would leave 20 micrograms per litre, five times the safe level.
+
+The misreading comes from imagining the substance disappearing at a constant amount per day, a straight line down to zero. That is zero-order decay, and it does describe a few processes, such as a pump draining a tank at a fixed rate. But most breakdown of pollutants, and all radioactive decay, removes a fixed fraction, and the difference matters enormously in the tail. Under a straight-line picture, the 80 micrograms per litre would be gone in 6 days. Under the first-order picture, after 6 days a quarter remains, and the last few micrograms take longest to go.
+
+The growth version of the misreading is just as common: assuming that a quantity that has doubled once in a month will add the same amount again next month. If its growth is exponential, it will double again, and the amount added in the second month will be twice the amount added in the first.
+
+## Try it yourself
+
+These are for practice; nothing here is handed in. Work them on paper, then compare your reasoning with a classmate.
+
+1. A herbicide has a half-life of 5 days in soil. What fraction of it remains after 20 days? After how many days, to the nearest day, does 1 percent remain? You should find that the second time is a little under seven half-lives; explain why it cannot be a whole number of them.
+2. An algal population grows exponentially with a doubling time of 2 days. What is its growth rate constant $r$? If it starts at 3 micrograms of chlorophyll per litre, how long until it reaches 96? Count doublings first, then check with the formula.
+3. A lake's bloom follows a logistic curve with a carrying capacity of 150 micrograms per litre. Managers add a treatment that removes half of the lake's dissolved phosphorus. Using the feedback-loop diagram, explain which loop the treatment acts on and what it should do to the carrying capacity.
+4. In a warming lake, warmer water speeds algal growth, denser algae absorb more sunlight near the surface, and that warms the surface water further. Draw this as a causal loop diagram with signs on each arrow, and decide whether the loop is reinforcing or balancing.
+
+## Where to read more
+
+These notes are the course text, and every example in them is invented to keep the arithmetic clear. The [syllabus](../syllabus.qmd) shows where this unit sits in the course, and the [resources page](../resources/index.qmd) lists the free tools the course uses. When you see a graph of a pollutant or a population in a report, ask two questions from this unit: does the quantity change by equal amounts or equal fractions, and what limit, if any, will bend the curve?
+
+## Where this goes next
+
+The models in this unit describe how one quantity changes over time. [Unit 3](unit-03.qmd) connects several quantities into a chain of causes, from rain falling on a field to the oxygen at the bottom of a lake, and asks how to tell a real causal link from a misleading comparison. [Unit 1](unit-01.qmd) has the box model that the decay rules plug into.

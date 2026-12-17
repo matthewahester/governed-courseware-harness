@@ -1,0 +1,109 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape).
+id: contract:polish_external_operation
+kind: artifact_contract
+version: 0.1.0
+title: Polish external operation specification (file-supplied, proof-neutral)
+owner: polish
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  A proof-NEUTRAL specification that lets an operator supply ONE bounded, real Polish operation to the CLI
+  through a file — instead of registering a proof scenario. It records SCOPE and a HUMAN AUTHORIZATION; it is
+  a distinct entry type from a proof scenario and it may never be treated as an authorized proof, widen the
+  proof ceiling, or self-grant authority. It carries no executable code and references no unregistered adapter;
+  all detection/transform content lives in supplied DECLARATIVE records (a findings seed, a declarative repair
+  record), never as code in the spec. It reuses the existing workspace / findings ledger / change batch /
+  session log / traces / run report — it introduces no parallel state, session, authorization, or history model.
+record_fields:
+  - schema_type            # literal: polish_external_operation
+  - entry_type             # literal: external_operation (NEVER 'proof'/'scenario' — an external op is not a proof)
+  - operation_id           # a safe token naming this operation (no path separators)
+  - human_authorization    # authorized_by (a human; not self/model/the operation), authorization_kind
+                           #   (real_operation | write_repair; NEVER 'proof'), authorization_ref, date,
+                           #   scope_statement, write_authorized (bool; only true enables a course write)
+  - artifact_root          # the course / artifact root — READ-ONLY domain evidence, never self-granting
+  - readable_scope         # exact readable relpaths under artifact_root (non-empty; relative; no '..'/absolute)
+  - writable_scope         # exact writable relpaths under artifact_root; EMPTY unless write_authorized is true
+  - excluded_paths         # private / excluded paths that must never be read or written
+  - operation              # purpose, owner_lane (none|authoring|assessment_production), authorization_ceiling
+                           #   (diagnose|draft|produce_private; never promote_public/release), target_surface
+  - resolver_selection_request   # relpath (under the workspace) to the resolver request the resolver consumes
+  - workspace_location     # the _state/polish/<run>/ directory this operation persists under
+  - permitted_checks       # the checks this operation may run (evidence, not certification)
+  - current_phase          # inspection | preview | repair | recheck | rollback
+optional_fields:
+  - findings_seed          # relpath to a DECLARATIVE findings record loaded on a fresh init (never detection code)
+  - repair_record          # relpath to a DECLARATIVE repair record (the change request) for preview/repair
+  - write_authorization_ref  # relpath to a SEPARATE human-authored write-authorization grant (the ONLY write source)
+# The SPEC never carries write authority: writable_scope MUST be empty and human_authorization.write_authorized
+# MUST be false. A write requires a SEPARATE human-authored write-authorization grant, referenced (never authored)
+# by the spec. This is what makes a read-only real-operation authorization non-convertible to write by editing the
+# spec or the state.
+write_authorization_grant:            # the separate record (schema_type: polish_write_authorization); adapter-validated
+  - schema_type                       # literal: polish_write_authorization
+  - operation_id                      # MUST equal the operation it authorizes (never another op)
+  - write_authorized                  # literal true
+  - authorized_by                     # a genuine human (never a machine/model/state/report/'self')
+  - authorization_ref                 # the human authorization reference
+  - date
+  - owner_lane                        # must match the operation's owner lane
+  - target_surface                    # must match the operation's target surface
+  - authorization_ceiling             # may not exceed the operation's ceiling
+  - writable_scope                    # the exact writable target(s) — the authority the spec cannot carry
+  - change_scope                      # {finding_refs, target}: the named change/finding scope this grant covers
+grant_preview_binding_and_provenance: # OPTIONAL fields distinguishing the human DECISION from its MATERIALIZATION
+  - authorized_preview_id             # the canonical preview DIGEST this approval binds to (sha256). The primary
+                                      #   `approve` interface path ALWAYS sets it -> an altered/different preview
+                                      #   fails closed at apply. A hand-authored advanced grant MAY set it (binds
+                                      #   to one exact preview) or omit it (binds by op + finding + target).
+  - decision_source                   # direct_human_approval (materialized by the interface) | explicit_grant_file
+                                      #   (hand-authored, the advanced/audit path)
+  - recorded_by                       # the interface that WROTE the record (required for direct_human_approval); a
+                                      #   record of a human decision is NEVER claimed to be hand-authored
+  - decision_maker                    # the human who decided (must be a genuine human; == authorized_by)
+declarative_change_request:           # the repair_record (schema_type: polish_declarative_repair) -> a polish_change_batch
+  - target_file                       # exact target path under artifact_root (+ in the grant's writable_scope)
+  - preimage_sha256                   # asserted CANONICAL-text (LF) preimage (== canonical_text_sha256)
+  - postimage_sha256                  # asserted CANONICAL-text (LF) expected postimage
+  - "one bounded transformation: `transforms` (exact old->new with a UNIQUE match) OR a single-file `unified_diff`"
+  - selected_fixes                    # finding references
+  - required_checks                   # focused rechecks
+  # OPTIONAL explicit byte-identity fields (else derived from the staged source; see byte_identity_model below):
+  - source_bytes_sha256               # raw source bytes (as-is on disk)
+  - source_line_endings               # lf | crlf | none  (mixed / non-UTF-8 -> UNSUPPORTED, fail closed)
+  - output_line_ending_policy         # preserve_source (default) | canonical_lf
+  # NO executable code, hook, command, expression, or adapter reference is permitted in a change request.
+byte_identity_model:                  # what each Polish hash MEANS (source: scripts/polish_lineends.py)
+  - "source_bytes_sha256: raw bytes of the external source file as on disk"
+  - "source_line_endings: lf | crlf | none; mixed endings or non-UTF-8 are UNSUPPORTED and fail closed"
+  - "canonical_text_sha256: BOM-stripped, LF-normalized canonical text — the bytes of the governed _state working
+     copy, and the meaning of preimage_sha256 / postimage_sha256"
+  - "output_line_ending_policy: how the LIVE artifact-root write re-materializes bytes (preserve_source re-applies
+     the source's own endings + BOM). The _state sandbox is ALWAYS canonical LF regardless of the policy."
+  - "expected_output_bytes_sha256: the exact bytes written to the live artifact-root target under the policy"
+sandbox_vs_live_boundary: >
+  Prepare touches ONLY the _state/polish/<run>/working/ sandbox (canonical LF postimage). Apply materializes the
+  sandbox postimage internally AND writes the LIVE artifact-root working-tree target: it re-reads the live target
+  immediately before writing (TOCTOU), verifies the current raw + canonical preimage equals the previewed identity,
+  materializes the exact approved output per the policy, writes atomically (temp sibling + os.replace), and verifies
+  the live raw-byte postimage == expected_output_bytes. Governed rollback restores BOTH the live artifact and the
+  sandbox from the _state preimage archives byte-for-byte (never git). The change batch carries SEPARATE sandbox
+  and live_artifact trace blocks; reports and the audit view never blur sandbox application with live-file
+  application. Commit / publish / deploy / LMS are NOT included in Apply — they are separate, later authority.
+  Live Apply is constrained to a single target per operation in this tranche (explicit + fail-closed).
+authority_separation: >
+  The CLI distinguishes FOUR authorities and NONE implies another: (1) proof authorization (a frozen synthetic
+  proof), (2) real-operation authorization (this spec's human_authorization), (3) private-content access (a
+  named private-content grant), (4) artifact write authority (write_authorized true + a mandatory
+  authorized_preview_id exact-preview digest + a writable scope). A read-only external operation carries (2)
+  only; it may inspect, reopen, verify, display, and PREVIEW (touching only its _state/polish/ workspace). An
+  Apply under (4) writes the LIVE artifact-root working tree; it does NOT commit, publish, deploy, or touch the
+  LMS — those remain separate, later authority.
+checked_by: check:polish_external_operation_structure
+lifecycle: >
+  Authored by an operator outside polish_scenarios.py, validated structurally, then consumed by the CLI `open`
+  command which reuses the generic workbench. It grants no authority of its own; a course write always requires
+  a SEPARATE explicit write authorization.

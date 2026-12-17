@@ -1,0 +1,173 @@
+# SYNTHETIC course offering interpretation record (fixture), mission CURR-OFFERING-INTERPRETATION-RECORD-V01-001.
+# One reading of the COMMITTED Course Draft fixture syllabus (STAT 20100, Fall 2099), bound by repository-relative
+# path and digest and not copied (input root: the repository root). Wholly synthetic: no real course, person, or
+# decision. Purpose: reproduce the supported fields of examples/course_draft_fixtures/plan.clean.yml; show the
+# Assessment Program and guide derivations blocked by what THEY need (an official syllabus, a grading scheme, a
+# schedule, a section and version, a quoted week count) while the Course Draft derivation completes.
+schema_type: course_offering_interpretation
+grammar_version: "0.1.0"
+record_id: coi-stat-20100-f2099-cd
+revision: 1
+supersedes: null
+scope: synthetic_fixture
+sources:
+  syllabus:
+    role: working
+    path: examples/course_draft_fixtures/syllabus.standard_three_credit.md
+    sha256: 51dce0949d21ddf7c68e311feeb9c041de767144ed7a897f56e6be1840106c29
+    encoding: utf-8
+  schedule_calendar: null
+facts:
+  - fact_id: F-label
+    field: course.label
+    value: STAT 20100
+    evidence: ["Course: STAT 20100 — Foundations of Statistical Reasoning"]
+    classification: public_eligible
+  - fact_id: F-title
+    field: course.title
+    value: Foundations of Statistical Reasoning
+    evidence: ["Course: STAT 20100 — Foundations of Statistical Reasoning"]
+    classification: public_eligible
+  - fact_id: F-credits
+    field: offering.credit_hours
+    value: 3
+    evidence: ["Credits: 3 (three lecture hours per week)"]
+    classification: public_eligible
+  - fact_id: F-term
+    field: offering.term
+    value: Fall 2099
+    evidence: ["Term: Fall 2099"]
+    classification: public_eligible
+  - fact_id: F-delivery
+    field: syllabus.statement
+    value: "Delivery: in-person lecture, standard three-credit pattern"
+    evidence: ["Delivery: in-person lecture, standard three-credit pattern"]
+    classification: public_eligible
+  - fact_id: F-meetings
+    field: offering.meeting_pattern
+    value: Monday/Wednesday/Friday, 50 minutes
+    evidence: ["Meetings: Monday/Wednesday/Friday, 50 minutes"]
+    classification: public_eligible
+  - fact_id: F-purpose
+    field: course.description
+    value: "Students learn to reason from data: describing variability, framing questions about populations from samples, and interpreting uncertainty honestly."
+    evidence: ["Students learn to reason from data: describing variability, framing questions about populations from samples, and interpreting uncertainty honestly."]
+    classification: public_eligible
+  - fact_id: F-out-1
+    field: course.outcome
+    value: Describe variability in a dataset and choose an appropriate summary.
+    evidence: ["Describe variability in a dataset and choose an appropriate summary."]
+    classification: public_eligible
+  - fact_id: F-out-2
+    field: course.outcome
+    value: Explain how sampling variability shapes what a sample can say about a population.
+    evidence: ["Explain how sampling variability shapes what a sample can say about a population."]
+    classification: public_eligible
+  - fact_id: F-out-3
+    field: course.outcome
+    value: Interpret an interval estimate in context without overclaiming.
+    evidence: ["Interpret an interval estimate in context without overclaiming."]
+    classification: public_eligible
+  - fact_id: F-unit-1
+    field: syllabus.topic
+    value: "Unit 1 (weeks 1-7): Sampling variability — describing distributions, sampling distributions of a mean."
+    evidence: ["Unit 1 (weeks 1-7): Sampling variability — describing distributions, sampling distributions of a mean."]
+    classification: public_eligible
+  - fact_id: F-unit-2
+    field: syllabus.topic
+    value: "Unit 2 (weeks 8-15): Interval estimates — standard errors, confidence intervals, honest interpretation."
+    evidence: ["Unit 2 (weeks 8-15): Interval estimates — standard errors, confidence intervals, honest interpretation."]
+    classification: public_eligible
+  - fact_id: F-term-start
+    field: calendar.term_start
+    value: "2099-08-24"
+    evidence: ["Term runs 2099-08-24 through 2099-12-11."]
+    classification: public_eligible
+  - fact_id: F-term-end
+    field: calendar.term_end
+    value: "2099-12-11"
+    evidence: ["Term runs 2099-08-24 through 2099-12-11."]
+    classification: public_eligible
+  - fact_id: F-materials
+    field: syllabus.commitment
+    value: All course materials are provided on the public course site at no cost.
+    evidence: ["All course materials are provided on the public course site at no cost."]
+    classification: public_eligible
+  - fact_id: F-grading-location
+    field: syllabus.statement
+    value: graded work is administered in the LMS, which remains authoritative for section logistics and graded details.
+    evidence: ["graded work is administered in the LMS, which remains authoritative for section logistics and graded details."]
+    classification: public_eligible
+interpretations:
+  - interpretation_id: I-delivery-mode
+    field: offering.delivery_mode
+    value: in_person
+    basis: [F-delivery]
+    mode: reading
+    classification: public_eligible
+  - interpretation_id: I-cd-pattern
+    field: course_draft.delivery_pattern
+    value: standard_three_credit
+    basis: [F-delivery, F-credits]
+    mode: reading
+    classification: public_eligible
+  - interpretation_id: I-contact
+    field: offering.contact_pattern
+    value: three 50-minute lectures per week
+    basis: [F-credits, F-meetings]
+    mode: reading
+    classification: public_eligible
+  - interpretation_id: I-weeks
+    field: calendar.week_count
+    value: 15
+    basis: [F-unit-2]
+    mode: reading
+    classification: public_eligible
+    note: the syllabus states no week count; "(weeks 8-15)" is the only support, so fifteen is a reading, not a fact
+defaults: []
+decisions:
+  - decision_id: M-label-spelling
+    field: course.label
+    value: STAT-20100
+    departs_from: [F-label]
+    statement: The catalog label is spelled STAT-20100 across this offering's plans.
+    words: Spell the catalog label STAT-20100 in this offering's plans, as the committed synthetic Course Draft plan does.
+    decided_by: Casey Human Owner
+    decided_on: "2099-08-01"
+    status: passed_by_human
+    classification: public_eligible
+questions:
+  - question_id: Q-A1
+    question: What is the sixteenth calendar week between 2099-08-24 and 2099-12-11, which the two units (weeks 1-15) do not cover?
+    triage: deferrable
+    status: ready_for_human_review
+    concerns: {fields: [calendar.week_count]}
+  - question_id: Q-A2
+    question: The syllabus leaves graded work to the LMS and declares no weights. Plan single Assessment Drafts instead, or obtain a syllabus that declares the grading scheme?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {fields: [assessment_program.grading_scheme]}
+  - question_id: Q-A3
+    question: The bound document is a working syllabus. Is there an official syllabus for the Assessment Program and the guides?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {fields: [sources.official_syllabus]}
+  - question_id: Q-A4
+    question: No canonical schedule record exists for this offering. Draft one from the calendar and confirm it?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {fields: [sources.schedule_calendar]}
+  - question_id: Q-A6
+    question: The syllabus names no section and no course version. What are they for this offering?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {fields: [offering.section, offering.course_version]}
+capability_gaps: []
+grants_no_authority:
+  approval: false
+  write_authorization: false
+  private_content_access: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  declassification: false

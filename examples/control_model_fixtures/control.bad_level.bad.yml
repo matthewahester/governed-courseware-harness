@@ -1,0 +1,11 @@
+# SYNTHETIC bad fixture — INERT. An invalid control LEVEL (off the ladder). Expected: BLOCK.
+schema_type: control_model_case
+bad_for: [control_model]
+expect_error_contains: "invalid default_control_level"
+id: control:synthetic_bad_level
+kind: policy_control
+version: 0.1.0
+default_control_level: super_gate
+decision_authority: reviewer
+provenance:
+  v3_native: true

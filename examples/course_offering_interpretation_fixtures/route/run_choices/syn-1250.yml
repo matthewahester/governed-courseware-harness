@@ -1,0 +1,40 @@
+# SYNTHETIC run choices for the route fixture syn-1250: the plan id, a placeholder target (the validator
+# sets a world's own), and each lab's per-run fields. Not record content.
+schema_type: course_draft_offering_run_choices
+plan_id: cdp-syn-1250-f2099
+target_root: out/syn-1250-draft
+labs:
+  unit-01:
+    title: 'Lab 1: A reproducible summary with R and Quarto'
+    purpose: 'Practice a reproducible workflow: read a small data file, compute group summaries with a script, and
+      report them in a rendered Quarto document whose numbers come from code.'
+    workload: about 75 minutes in the studio session
+    setup:
+    - r
+    - quarto
+    demonstration: expected
+    downloads:
+    - name: reaction-times.csv
+      role: dataset
+      purpose: Twelve synthetic reaction times in two conditions, the data every task uses.
+    - name: summarize.R
+      role: starter_code
+      purpose: A short script that prints the mean and standard deviation for each condition.
+    - name: lab01-report.qmd
+      role: template
+      purpose: A Quarto report template students render once the script runs.
+  unit-02:
+    title: 'Lab 2: Typesetting a proof by induction'
+    purpose: Write and typeset a short proof by induction with standard notation, and compile it with a bibliography
+      into a clean PDF.
+    workload: about 75 minutes in the studio session, plus a short revision at home
+    setup:
+    - latex
+    demonstration: expected
+    downloads:
+    - name: induction-proof.tex
+      role: template
+      purpose: A LaTeX template with the theorem stated and the proof left for students to complete.
+    - name: sources.bib
+      role: reference
+      purpose: Two reference entries the template cites, so students compile a bibliography.

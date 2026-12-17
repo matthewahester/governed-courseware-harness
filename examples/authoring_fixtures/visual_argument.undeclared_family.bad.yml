@@ -1,0 +1,39 @@
+# SYNTHETIC bad fixture — INERT. THE ABSENT DISCRIMINATOR. Since 2026-07-30 the discriminator is explicit
+# SELECTION (`visual_argument_standard_selection`), and this record simply does not declare it.
+#
+# Before this check existed, an undeclared discriminator took the same branch as a DECLARED
+# non-applicability (visual_argument.nonstats_skip.clean.yml) and returned zero errors and zero warnings,
+# so a week escaped control:statistics_visual_argument_standard by omitting one optional, undocumented
+# field while the Authoring runtime still recorded `status: passed_automated` in its receipt. Absent and
+# not-applicable are different facts and may not collapse. The guard is inherited unchanged from the stem
+# era; only the field it guards has moved.
+#
+# This fixture asserts the STRUCTURAL obligation only — say which standard the run selected. It makes no
+# pedagogy judgment: whether the visuals are sufficient stays advisory and reviewer-judged.
+#
+# NOTE the course_family below IS declared, and is a STATISTICS one. That is deliberate: it proves the
+# error comes from the missing SELECTION and not from a missing course name, and it would fail loudly if
+# a stats-family name were ever again enough to bind the standard by itself.
+schema_type: visual_argument_plan
+bad_for: [visual_argument_plan]
+expect_error_contains: visual_argument_standard_selection is not declared
+warn_for: []
+# visual_argument_standard_selection: DELIBERATELY ABSENT — this is the defect under test.
+course_family: statistical_inference   # declared, and a stats name: it must not bind on its own
+visual_need_decision: required
+visual_argument_plan:
+  visual_intensity: high
+  intensity_rationale: "would be the default if the selection were declared"
+  page_profile: standard_note
+  minimum_visible_artifacts: 4
+  minimum_example_visuals: 2
+  required_visual_roles: [anchor, example_support, misconception]
+  code_scaffolds_count: paired_only
+  worked_examples:
+    - example_id: w06_worked_clinic_wait
+      visual_artifact_ids: [w06_null_density]
+  artifacts:
+    - artifact_id: w06_null_density
+      category: distribution_plot
+      role: anchor
+      evidence: rendered_output

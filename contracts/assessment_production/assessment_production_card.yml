@@ -1,0 +1,76 @@
+# v3 record — Assessment Production artifact contract. NON-EXECUTABLE (one bounded AP planning unit — a card).
+id: contract:assessment_production_card
+kind: artifact_contract
+version: 0.1.0
+title: Assessment Production Card
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/contracts/assessment/assessment_card.yml
+  disposition: port_with_rewrite
+summary: >
+  One bounded planning unit — the reusable assessment MECHANISM (problem_set / lab_studio / analytic_memo /
+  project / quiz / written_exam / …) a course's graded families attach to. It carries its PRODUCE/HELD status,
+  and where it draws on item-bank material it REFERENCES that material by path/role/status — it never copies it.
+  It names a mechanism; it carries no item stems, options, keys, solutions, rubric text, point values, due
+  dates, or secure variants. item_bank is never the default.
+required_fields:
+  - card_id                                # opaque card-<digits> id in the bounded key-free drafts core
+  - mechanism                              # problem_set | lab_studio | analytic_memo | project | portfolio | quiz | written_exam | practical_exam | micro_check | item_bank | ...
+  - attaches_to_families                   # the graded artifact families this mechanism serves (by name)
+  - status                                 # produced | held
+  - hold_reason                            # required WHEN status is held (a reason code; a hold with no reason is rejected)
+  - produces_numeric_or_model_answer       # bool — if true, the answer is HELD until verified (verification substrate is Tranche 5C)
+  - held_answer_refs                       # OPTIONAL produced-card projection: [{ref: card-<digits>:prompt-<digits>, reason: controlled code}], no values
+  - bank_reference                         # CONDITIONAL: {path, role, status} only when named existing bank material is read; never a copied 'bank_content' field
+  - boundary_statement                     # private; no item/key content
+doctrine_sections:                         # OPTIONAL per-artifact assessment-DOCTRINE records (Tranche 5E), present WHEN
+                                           # the package declares the matching plan-level mode; each is DECLARED FACTS +
+                                           # placeholder scaffolding only — NO student stems, keys, solutions, or rubric text.
+  - artifact_spec                          # {spec_id, blueprint_ref, schema_type_marker: artifact_spec_scaffold, renders_to (PRIVATE path),
+                                           #   deferred_body ({{PLACEHOLDER}} only), boundary_flags (all false), verification_ref, artifact_status}
+                                           #   -> bound to a coverage entry by check:ap_coverage_binding
+  - item_sufficiency                       # LIST, one per item: {item, domain, governing_operator_or_equation, boundary_initial_conditions,
+                                           #   conventions_needed, supplied_data_parameters, requested_outputs, solution_route, facts_withheld,
+                                           #   entities_in_givens, references_annotations}  -> check:ap_assessment_validity (prompt sufficiency)
+  - deep_practice_intensity                # {production_mode, substantive_task_count, substantive_task_refs, required_role_signals,
+                                           #   intensity_review: pending|checked, intensity_review_notes}  -> check:ap_deep_practice_intensity
+  - stimulus_semantics                     # LIST, one per student-embedded figure: {stimulus_id, stimulus_role, domain_geometry, visible_entities,
+                                           #   visible_annotations, reveals_allowed, reveals_prohibited, coordinates, relied_on_by}  -> check:ap_assessment_validity
+  - slice_inventory                        # LIST: {family, slice_id, variant_id, generated_for, freshness_scope, source_role}  -> check:ap_slice_policy
+  - slice_reuse                            # {variant: fresh_required|reapplication_declared|continuation_declared|synthesis_reuse, reuses_from, rationale, claims_freshness}
+  - public_prep_slice_separation           # distinct_numbers | shared_world_fresh_numbers | shared_world_shared_numbers  -> check:ap_content_leakage (public axis)
+  - delivery                               # per-member OVERRIDE of the plan-default assessment_delivery  -> check:ap_assessment_validity
+reference_rule: >
+  item-bank material is referenced by {path, role, status}, NEVER copied — a card carrying a bank_content /
+  copied-stem field is rejected. bank_reference is absent for newly authored cards and required only when the
+  card uses named existing private bank material covered by a read grant. A card that produces a numeric/model answer holds that answer by an opaque card-<digits>:prompt-<digits> ref and controlled reason code
+  (verification is deferred to Tranche 5C); no key/solution/rubric is produced in the AP core. The
+  doctrine_sections carry DECLARED FACTS + placeholder scaffolds only — the artifact_spec deferred_body is
+  {{PLACEHOLDER}} tokens with all boundary_flags false; no section carries a key, solution, rubric text, point
+  value, due date, or secure variant.
+checked_by: check:ap_package_structure
+also_checked_by:
+  - check:ap_private_boundary
+  - check:ap_deep_practice_intensity
+  - check:ap_slice_policy
+  - check:ap_content_leakage
+  - check:ap_assessment_validity
+  - check:ap_coverage_binding
+control_traces:
+  - control:assessment_before_lessons
+  - control:assessment_deep_practice_intensity
+  - control:assessment_slice_freshness
+  - control:assessment_validity
+  - control:boundary_public_private_lms
+  - control:source_authority_classification
+private_public_boundary: >
+  PRIVATE planning structure — off the render allow-list. It binds a mechanism to families by name and
+  references bank material by path/role/status; it copies no item/key content.
+gate_effect: >
+  Planning structure only — it organizes which mechanism a family uses; item_bank is never default; a
+  numeric/model answer is held until verified. It authorizes no graded production.
+human_reserved: the AP-private authorization; assessment security; the mechanism's pedagogical fitness.
+limitations: >
+  EVIDENCE + PLANNING, not authority. It names a mechanism and references material; it produces no items, keys,
+  or rubrics and certifies no validity, difficulty, or correctness.

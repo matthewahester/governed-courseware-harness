@@ -1,0 +1,114 @@
+# Unit 1 — Sampling variability
+
+## Where this unit starts
+
+Every dataset you will meet in this course is a *sample*: a finite slice of some larger process. The
+question this unit takes up is deceptively simple — **if we had drawn a different sample, how different
+would our summary have been?** Everything else in the course builds on being able to answer it.
+
+Why does this matter now? Because a summary without a sense of its own variability is a number wearing a
+lab coat: it looks precise, and it tells you nothing about how far it might miss. This unit is entirely
+synthetic demonstration content for a fixture, and every number in it is invented for illustration.
+
+## What you will be able to do
+
+By the end of this unit you can:
+
+- describe the shape, center, and spread of a distribution from a plot and from summaries;
+- explain what the sampling distribution of the mean is, in your own words;
+- predict how the spread of sample means changes as the sample size grows.
+
+## Words worth owning
+
+| Term | What it means here |
+|------|--------------------|
+| Population | The full process or group a question is about |
+| Sample | The finite subset of the population we actually observed |
+| Statistic | A number computed from a sample, like $\bar{x}$ |
+| Sampling distribution | How a statistic varies across repeated samples |
+
+## How variability behaves
+
+### One sample at a time
+
+Start with a single synthetic sample of 25 commute times. Its histogram is lumpy, its mean is
+$\bar{x} = 31.4$ minutes, and its standard deviation is $s = 8.2$ minutes.
+
+![Histogram of one synthetic sample of commute times](../assets/figures/unit-01/sample-histogram.svg){fig-alt="Histogram of twenty-five synthetic commute times, roughly mound shaped, centered near thirty-one minutes with values from fifteen to fifty."}
+
+The histogram describes *this* sample. Nothing about it yet says how a different sample would behave.
+
+### Many samples at once
+
+Now imagine repeating the sampling: draw 25 commute times, record the mean, and do it again — hundreds
+of times. The collection of those means has its own distribution, the **sampling distribution of the
+mean**.
+
+![Means of many repeated synthetic samples](../assets/figures/unit-01/means-distribution.svg){fig-alt="A narrow, symmetric distribution of sample means centered at the population mean, much less spread out than the single-sample histogram."}
+
+Two things happen, and both are worth staring at:
+
+$$ \text{center of the means} \approx \mu, \qquad \text{spread of the means} \approx \frac{\sigma}{\sqrt{n}} $$
+
+The means cluster around the population mean, and their spread shrinks with the square root of the
+sample size. Doubling $n$ does not halve the spread — it divides it by $\sqrt{2} \approx 1.41$.
+
+::: {.callout-note}
+The sampling distribution is a distribution **of statistics**, not of raw observations. Mixing those
+two up is the single most common early misreading in this topic — see the misconception below.
+:::
+
+## A worked example
+
+**Setting (synthetic).** A transit survey process has population mean $\mu = 30$ minutes and standard
+deviation $\sigma = 8$ minutes. We plan a sample of $n = 16$ riders.
+
+**Step 1 — describe the sampling distribution of $\bar{x}$.** Its center is $\mu = 30$. Its spread is
+$\sigma/\sqrt{n} = 8/\sqrt{16} = 2$ minutes.
+
+**Step 2 — interpret.** A typical sample of 16 riders lands its mean within a couple of minutes of 30.
+A sample mean of 37 would sit far outside typical sampling variability for this process.
+
+**Step 3 — check the units.** The spread of the means is in minutes, the same units as the data —
+smaller than $\sigma$, never a different kind of quantity.
+
+### A transfer of the same idea
+
+Same process, but now $n = 64$. The spread of the means becomes $8/\sqrt{64} = 1$ minute. Notice what
+quadrupling the sample size bought: the spread halved. The *shape* of the reasoning did not change at
+all — only the arithmetic did. That is the transfer worth practicing: recognize the same structure
+under new numbers.
+
+![How the spread of sample means shrinks with sample size](../assets/figures/unit-01/spread-vs-n.svg){fig-alt="A decreasing curve showing the spread of sample means falling as sample size grows, with marked values at sixteen and sixty-four."}
+
+## The misreading to avoid
+
+**"With a bigger sample, the data get less spread out."** They do not. The *observations* keep the
+population's spread no matter how many you draw; it is the *means* whose spread shrinks. If your
+histogram of raw data looks narrower after collecting more observations, something other than sample
+size did that. Say it to yourself both ways until the difference feels obvious: data vary like the
+population; means vary like the population divided by $\sqrt{n}$.
+
+## Try it yourself
+
+Ungraded practice — check your reasoning, not a grade:
+
+1. A process has $\sigma = 12$. What is the spread of sample means when $n = 9$? When $n = 36$?
+2. Sketch, by hand, the histogram of one sample and the histogram of many sample means on the same
+   axis. Label which is which without looking back.
+3. A classmate says a sample mean of 33 from the worked example's process ($\mu = 30$, $n = 16$) is
+   "way off." Using the spread you computed, say whether typical sampling variability covers it.
+
+## Where to read more
+
+- The course [syllabus](../syllabus.qmd) lists the open primary sources this unit draws on.
+- OpenIntro-style treatments of sampling distributions cover the same ground with more exercises; see
+  the open text listed on the [resources page](../resources/index.qmd).
+- For the historical roots of the idea, any open history of the standard error is a good rabbit hole:
+  [an open encyclopedia entry](https://en.wikipedia.org/wiki/Standard_error) is a fine start.
+
+## Where this goes next
+
+Unit 2 turns the sampling distribution into an instrument: if we know how much means vary, we can wrap
+an honest interval around the one mean we actually observed. Keep the $\sigma/\sqrt{n}$ picture close —
+it is the engine under everything that follows. Back to the [course home](../index.qmd).

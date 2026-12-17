@@ -1,0 +1,40 @@
+# SYNTHETIC read-only Format and Course Consistency operation over the contrasting fixture family.
+# Proof-neutral (no proof_id, no proof-gated runbook) and structurally incapable of writing: this entry
+# type has no writable_scope and no write-authorization path at all.
+schema_type: polish_format_consistency_operation
+entry_type: format_consistency_operation
+operation_id: fc_synthetic_contrast_01
+title: Synthetic contrasting family — page anatomy inspection
+human_authorization:
+  authorized_by: "Matt Hester (synthetic validator fixture)"
+  authorization_kind: read_only_inspection
+  authorization_ref: "scripts/validate_v3_format_consistency.py contrasting-family fixture"
+  date: "2026-07-18 (synthetic)"
+  scope_statement: >
+    Read-only inspection of the synthetic contrasting page family. No course exists; no artifact is
+    written; no private material is in scope.
+artifact_root: examples/format_consistency/synthetic_family_b/course
+readable_scope:
+  - "pages/*.qmd"
+excluded_paths:
+  - "assessment_production/"
+  - "private/"
+  - "holds/"
+  - "*_key.*"
+  - "*secure*"
+  - "*lms*"
+operation:
+  purpose: polish
+  owner_lane: authoring
+  authorization_ceiling: diagnose
+  target_surface: public
+analyzers:
+  - page_anatomy
+course_family_profile: template_profile:course_family_page_anatomy_synthetic_contrast_family
+resolver_selection_request: selection_request.yml
+workspace_location: .
+permitted_checks:
+  - check:course_family_page_profile
+  - check:polish_workspace_structure
+  - check:polish_findings_ledger
+inspection_depth: audit

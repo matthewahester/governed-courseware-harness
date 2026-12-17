@@ -1,0 +1,44 @@
+# v3 record — verification artifact contract. NON-EXECUTABLE (the named per-OPERATION grant).
+id: contract:ap_operation_grant
+kind: artifact_contract
+version: 0.1.0
+title: AP Operation Grant (verification / keying / rubric-scoring)
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/runbooks/assessment/assessment_production_private.yml (explicit per-operation authorization) + docs/35-37
+  disposition: port_with_rewrite
+summary: >
+  A human-granted record naming ONE Assessment-Production operation a run may perform — verification_execution,
+  keying, or rubric_scoring — and the target it applies to. It is DISTINCT from the run's private-production
+  authorization ceiling (produce_private) and from the private-content ACCESS grant (which permits reading
+  existing private material): the ceiling bounds what the run may write; a content-access grant permits a
+  private READ; an OPERATION grant permits a specific verification/keying/rubric operation. It adds NO new
+  global authorization ladder. Neither state, a profile, a record, nor a prior output may create it.
+required_fields:
+  - grant_id                           # synthetic id
+  - operation                          # verification_execution | keying | rubric_scoring
+  - named_target                       # the target this operation is authorized for (by path/role/status)
+  - authorization                      # the run's ceiling this grant sits under — must be produce_private (never raised)
+  - granted_by                         # the human who granted it (never self-granted; never state/record/profile-supplied)
+  - boundary_statement                 # private; off every public render/export surface
+authorization_rule: >
+  verification execution, keying, and rubric/scoring authoring EACH require an explicit named operation grant
+  matching the operation + target; the grant sits UNDER the existing produce_private ceiling (it never raises
+  authorization) and adds no new authorization ladder. State, profiles, records, and prior outputs may NOT
+  fabricate a grant — it is human-granted only.
+checked_by: check:ap_operation_grant
+control_traces:
+  - control:verification_record_key_audit_trail
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+private_public_boundary: >
+  PRIVATE authorization substrate — off every public surface. It names an operation + target by reference; it
+  copies no content and authorizes no write beyond the produce_private ceiling and no release.
+gate_effect: >
+  It scopes ONE named operation. A verification/keying/rubric operation without its matching grant, or a grant
+  fabricated by state/records/profiles/prior-outputs, fails closed. It certifies no correctness and grants no release.
+human_reserved: granting/revoking an operation; the correctness sign-off; rubric acceptance; release.
+limitations: >
+  EVIDENCE + AUTHORIZATION substrate, not production authority. It names what one operation may do; it produces
+  nothing and verifies nothing.

@@ -1,0 +1,43 @@
+# SYNTHETIC read-only Accessibility Readiness operation over the synthetic public page set.
+# Proof-neutral (no proof_id, no proof-gated runbook) and structurally incapable of writing: this entry type
+# has no writable_scope and no write-authorization path at all.
+schema_type: polish_accessibility_readiness_operation
+entry_type: accessibility_readiness_operation
+operation_id: ar_synthetic_pages_01
+title: Synthetic public pages — source-level accessibility readiness inspection
+human_authorization:
+  authorized_by: "Matt Hester (synthetic validator fixture)"
+  authorization_kind: read_only_inspection
+  authorization_ref: "scripts/validate_v3_accessibility_readiness.py synthetic fixture"
+  date: "2026-07-24 (synthetic)"
+  scope_statement: >
+    Read-only, source-level accessibility inspection of the synthetic public page set against the active
+    WCAG 2.1 AA profile. No real course exists; no artifact is written; no private material is in scope.
+artifact_root: examples/accessibility_readiness/synthetic_pages/course
+readable_scope:
+  - "pages/*.qmd"
+excluded_paths:
+  - "assessment_production/"
+  - "private/"
+  - "holds/"
+  - "*_key.*"
+  - "*secure*"
+  - "*lms*"
+operation:
+  purpose: polish
+  owner_lane: none          # lane-less: no owner-scoped writer
+  authorization_ceiling: diagnose
+  target_surface: private   # OUTPUT surface: findings/state under _state/. It READS public pages (the selected
+                            # profile's surface: public); output and inspected surfaces are decoupled for a lane-less run.
+analyzers:
+  - source_accessibility
+accessibility_profile: template_profile:artifact_accessibility_public_markdown_quarto_wcag21aa
+resolver_selection_request: selection_request.yml
+workspace_location: .
+permitted_checks:
+  - check:artifact_accessibility_profile
+  - check:accessibility_source_register
+  - check:accessibility_static_lint
+  - check:polish_workspace_structure
+  - check:polish_findings_ledger
+inspection_depth: audit

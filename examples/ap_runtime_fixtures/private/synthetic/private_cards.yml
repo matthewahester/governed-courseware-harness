@@ -1,0 +1,22 @@
+# SYNTHETIC, key-free test data. It is not a real private assessment artifact.
+schema_type: synthetic_private_card_bundle
+cards:
+  - card_id: card-001
+    mechanism: problem_set
+    attaches_to_families: [practice]
+    disposition: produced
+    source_mode: authorized_existing_private_reference
+    bank_reference:
+      path: synthetic/private_cards.yml
+      role: synthetic_seed_bundle
+      status: referenced
+    produces_numeric_or_model_answer: true
+    title: "Synthetic granted practice"
+    instructions: "Write concise reasoning using the supplied synthetic information."
+    prompts:
+      - id: prompt-001
+        text: "State one conclusion supported by the synthetic observation."
+        starter_code: "observation <- 'synthetic'"
+    held_answers:
+      - ref: card-001:prompt-001
+        reason: unverified_response_value

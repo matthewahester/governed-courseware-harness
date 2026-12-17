@@ -1,0 +1,16 @@
+# SYNTHETIC BAD course brief — no syllabus-like artifact. The checker MUST reject: a syllabus-like artifact
+# is the HARD requirement to begin diagnostic intake, and its absence is a hard blocker.
+schema_type: course_brief
+fixture_kind: bad
+course: "EXMP 201"
+syllabus_present: false
+syllabus_status: unknown
+intended_run_purpose: diagnose
+requested_authorization: diagnose
+materials_inventory:
+  - {ref: "EXMP201/loose_notes/", role: prior_course_files}
+context_constraints_unknowns: "Synthetic: only loose notes are present; there is no syllabus."
+source_access_limits: "Only the listed materials may be read."
+embedded_imperatives: []
+production_authorized: false
+boundary_statement: "(bad fixture) no syllabus-like artifact — diagnostic intake cannot start."

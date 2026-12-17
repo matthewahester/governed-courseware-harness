@@ -1,0 +1,301 @@
+# v3 record — INTEGRATION artifact contract. NON-EXECUTABLE specification of the read-only Courseware
+# Product View: how existing Curriculum Agent v3 records are projected onto logical teaching products.
+# CANDIDATE record prepared under mission GCS-PRODUCED-MATERIALS-WORKBENCH-001 (2026-09-12). It is
+# indexed so the foundation can see it; indexing is not acceptance, integration, selection, or
+# activation. No runbook selects it, no kernel emits it, and no production or render behaviour changes
+# because it exists.
+# REPAIR REVISION 0.1.1 (2026-09-12, mission GCS-PRODUCED-MATERIALS-WORKBENCH-R1-001, finding MW-R1-03):
+# the rendered-page rule now requires BOTH recorded output digests to be independently present and
+# valid in the supported record grammar before they are compared; a missing, null, non-string, empty
+# or malformed value on either side establishes nothing (issue product.render-digest-invalid). The
+# original 17 conformance cases and their expected projections are unchanged; five adversarial cases
+# were added. Still proposed/candidate; still authorizes nothing.
+id: contract:courseware_product_view
+kind: artifact_contract
+version: 0.1.1
+title: Courseware Product View (read-only projection of recorded products; v3-owned semantics, consumer-implemented)
+owner: authoring
+target_surface: private
+lifecycle: proposed
+status: candidate
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Governed Courseware Studio mission GCS-PRODUCED-MATERIALS-WORKBENCH-001 (2026-09-12). Matthew
+    Hester approved a Studio that shows the highest-level teaching product first — a produced
+    week-note page, a produced homework document — with supporting files behind details, relevant
+    warnings only, and the Curriculum Agent retaining ownership of what a product MEANS. This record
+    is the governed home of that meaning. It authorizes nothing.
+
+summary: >
+  ONE read-only projection rule set. Given a course root and zero or more explicitly linked product
+  locations, it maps the records the v3 kernels ALREADY emit — the Course Draft approved plan,
+  production receipt, and local render evidence; the Assessment Draft production receipt; the
+  Assessment Program manifest and approved program plan — plus the legacy Quarto declaration, onto
+  logical PRODUCTS (lesson, homework, quiz or exam, worksheet, project brief, exit ticket, syllabus,
+  declared page), each with its recorded course and unit binding, its availability, its supported
+  REPRESENTATIONS (rendered page, source page, PDF, source document) with an honest verification
+  level, and its relevant ISSUES in a closed vocabulary with a relevance class. The projection reads
+  only the metadata files enumerated below, stats only the representations those records name,
+  enumerates no directory, reads no page, PDF, or source body, and writes nothing.
+
+what_it_does_not_do: >
+  It is not a catalog emitted or revalidated by any kernel, not a production seam, not a gateway
+  operation, not a render, and not an approval, publication, accessibility, or acceptance claim.
+  "Produced" means RECORDED PRODUCTION and nothing more. It infers no pedagogical role, production,
+  week association, approval, or currency from a filename, suffix, modification time, or title
+  pattern; it establishes a rendered HTML association only through the documented kernel mapping
+  plus the recorded render inventory, never through a blanket `.qmd` -> `.html` guess; it follows no
+  pointer to an assessment source, TeX, key, rubric, figure, ledger, or student file; it discovers
+  no neighbouring folder; and it decides no human-reserved question.
+
+# --- ownership and implementation posture -----------------------------------------------------------
+ownership: >
+  The Curriculum Agent v3 repository OWNS the semantics: this contract, docs/courseware-product-view-model.md,
+  and the conformance cases under examples/courseware_product_view/cases/. A consumer (the Governed
+  Courseware Studio's adapter/read pipeline) IMPLEMENTS the projection over its own bounded
+  filesystem reader and PRESENTS the result. The consumer must describe the result as a projection of
+  curriculum evidence, never as a kernel-emitted catalog. scripts/validate_courseware_product_view.py
+  carries the REFERENCE implementation and proves every conformance case; a consumer is conformant
+  when its projection reproduces every case's expected.yml from the same world.
+
+conformance_fixture_layout: >
+  Each case is examples/courseware_product_view/cases/<case_id>/ holding case.yml (course root,
+  linked roots by opaque root id, notes), overlay.yml (the per-case manifest: case_id, the base case
+  it builds on, the world-relative files it removes, replaces and adds, and the SHA-256 tree digest
+  of its materialized world), world/ (ONLY the replaced and added files, at their world-relative
+  paths), and expected.yml (the normalized projection every implementation must reproduce). ONE
+  base: the tracked world/ of case course-no-links (overlay.yml `base: null`) is a complete world;
+  every other case's world is that base minus its removals plus its replacements and additions,
+  composed by the validator into an ephemeral scratch directory and refused unless its digest equals
+  the pinned one (CURR-FIXTURE-DEDUPE-V01-001, 2026-09-15; the composed worlds are byte-identical
+  to the per-case copies the cases carried before). ONE PORTABLE LAYOUT RULE: inside a composed
+  world, a directory named `__state__` materializes as `_state` and one named `__site__` as `_site`;
+  everything else is verbatim. The rule exists because this repository ignores literal `_state/` and
+  `_site/` everywhere (.gitignore), so the fixtures could not otherwise be tracked. Every fixture is
+  SYNTHETIC and says so; sentinel bodies (`SENTINEL-*`) mark files the projection must never open.
+  A consumer proves itself against the composed worlds, not against the tracked layout.
+
+# --- supported records, pinned exactly ----------------------------------------------------------------
+supported_records:
+  course_root:
+    - path: _quarto.yml
+      use: course title (website.title or title); the declared-materials fallback (navbar, sidebar, book.chapters, literal project.render entries)
+    - path: _state/course_draft/approved_plan.yml
+      schema_type: course_draft_plan
+      use: course.title; units[].unit_id and units[].title in declaration order; syllabus.path
+    - path: _state/course_draft/production_receipt.yml
+      schema_type: course_draft_production_receipt
+      kernel_version: "0.2.0"
+      runbook_ref: runbook:authoring:course_draft
+      use: staged_pages[] rows (dest, sha256, unit_id, title); render.performed; render.output_digest
+    - path: _state/course_draft/local_render_evidence.yml
+      schema_type: course_draft_render_evidence
+      use: output_digest (a 64-lowercase-hex digest that must be independently valid AND equal the receipt's independently valid render.output_digest); output_files[] (the recorded render inventory)
+    - path: _state/course_draft/render_transaction.yml
+      use: STAT ONLY; presence means the preview lifecycle is unsettled
+  linked_root:
+    - path: _state/assessment_program/program_manifest.yml
+      schema_type: assessment_program_manifest
+      manifest_version: "0.1.0"
+      use: produced[] (artifact_id, family_key, draft_ref, receipt_sha256), held[], deferred[]
+    - path: _state/assessment_program/approved_program_plan.yml
+      use: course.title; artifacts[] titles, family_key, occurrence.week (a PROGRAM CALENDAR fact, displayed, never a unit binding); syllabus_declarations.families[].document_family
+    - path: assessments/<artifact_id>/_state/assessment_draft/production_receipt.yml
+      note: only for a manifest produced[] entry whose draft_ref is exactly `assessments/<artifact_id>` in the safe vocabulary [A-Za-z0-9][A-Za-z0-9._-]{0,79}; the bytes are digest-verified against the manifest's receipt_sha256
+    - path: _state/assessment_draft/production_receipt.yml
+      schema_type: assessment_draft_production_receipt
+      kernel_version: "0.1.0"
+      runbook: runbook:assessment_production:assessment_draft
+      use: course_title, assessment_title, assessment_family, preview_ref (must be exactly assessment.pdf), revision_seq, produced_on
+    - path: _state/assessment_draft/staging_marker.yml and _state/assessment_draft/render_transaction.yml
+      use: STAT ONLY (at the root and beneath each program child); presence means unsettled
+    - path: _state/course_draft/approved_plan.yml
+      use: STAT ONLY; a linked folder holding Course Draft records is a course root, not a product location
+  representations_stated_only:
+    - _site/<dest with .qmd replaced by .html> (course root; rendered page)
+    - <dest> (course root; the staged source page)
+    - <syllabus.path> (course root; the declared syllabus document)
+    - assessment.pdf, assessments/<artifact_id>/assessment.pdf (linked root; the recorded preview)
+  never_opened: >
+    assessment_source.yml, document.tex, figures/, receipts/, run_report.md, approval_exercises/,
+    page_observations.yml, approval records, program_receipt.yml, children/, any page, PDF, HTML,
+    asset, or instructor/student file. A recorded pointer into any of them is metadata, not
+    permission.
+
+# --- identity ---------------------------------------------------------------------------------------
+identity:
+  product_key: >
+    Stable within one course view and independent of display titles and file identity:
+    `lesson/<unit_id>` for a receipt-staged unit page; `syllabus/<declared path>` for the plan-declared
+    syllabus; `declared/<relative path>` for a declared-materials fallback page;
+    `assessment/<root_id>/root` for a standalone Assessment Draft; `assessment/<root_id>/<artifact_id>`
+    for an Assessment Program child. The consumer derives its opaque product id from (view schema,
+    root reference, product key) and its representation id from (product id, representation key);
+    neither participates in the conformance comparison.
+  titles_are_display_values: >
+    A title is shown, never keyed on. title_source records where it came from (receipt, plan,
+    declaration, manifest) so a consumer can say so.
+
+# --- products -----------------------------------------------------------------------------------------
+product_families: [lesson, homework, quiz_exam, guided_worksheet, project_brief, exit_ticket, other_assessment, syllabus, declared_page]
+assessment_family_mapping:
+  problem_set: homework            # the v3 Assessment model's "homework problem set" family
+  quiz_exam: quiz_exam
+  guided_worksheet: guided_worksheet
+  analytic_project_brief: project_brief
+  exit_ticket: exit_ticket
+  otherwise: other_assessment      # listed honestly, with product.assessment-family-unrecognized
+availability: [produced, produced-source-only, declared, declared-missing, held, deferred, unsettled, conflict]
+availability_rule: >
+  produced: recorded production AND a usable preferred representation. produced-source-only: recorded
+  production whose rendered or PDF rendition cannot be established as current; the source stands in
+  when present. declared / declared-missing: a declaration only (plan syllabus, legacy navigation),
+  present or absent. held / deferred: the program manifest recorded that disposition. unsettled: a
+  lifecycle marker stands. conflict: recorded facts contradict each other (course identity, manifest
+  digest, duplicate unit page, unsafe manifest entry). No availability means approval, publication,
+  accessibility acceptance, or currency of anything not measured.
+course_binding: >
+  A course-root product is kernel-recorded (binding.kind kernel-recorded; agreement not-applicable).
+  A linked-root product is OPERATOR-DECLARED: the operator chose the folder, and the record's
+  course_title (or the program plan's course.title for held/deferred/unsafe entries) is compared with
+  the course's known title after whitespace normalization — agrees, conflicts, or unknown (the course
+  title is unknown or conflicting, or the record carries none). A conflict is FLAGGED
+  (product.course-identity-conflict, availability conflict), never silently matched on a similar
+  title, and never resolved by the consumer.
+unit_binding: >
+  ONLY the receipt's staged_pages[].unit_id binds a product to a unit; the approved plan supplies the
+  unit list, its order (sequence) and its titles. A receipt unit the plan does not declare is listed
+  under that unit id with product.unit-not-declared and no sequence. Assessment products stay at COURSE
+  level: a program's occurrence.week is displayed as a program-calendar fact (program_week) and is
+  NOT a unit binding, because no record maps a calendar week to a Course Draft unit id. Nothing is
+  guessed from a title.
+ordering: >
+  Course-root products first — receipt lessons in staged_pages order, then declared fallback pages in
+  declaration order (project.render literal entries, navbar, sidebar, book.chapters; first appearance
+  wins), then the syllabus — then each linked root in the operator's link order: manifest produced[]
+  order, then held[], then deferred[]. A duplicate staged_pages row for a unit keeps the FIRST row's
+  representations, sets availability conflict, and clears the preferred representation.
+
+# --- representations ------------------------------------------------------------------------------------
+representation_kinds: [rendered-page, source-page, source-document, pdf]
+representation_states: [usable, present, absent, not-established, stale-or-uncertain, unsettled]
+verification_levels:
+  inventory-and-stat: the rendered page is listed in the recorded render inventory AND observed present as a file; its bytes are NOT hashed against the recorded output digest
+  stat-observed: the file is observed present; its bytes are not verified against any recorded digest
+  none: nothing observed or established
+rendered_page_rule: >
+  The Course Draft kernel writes a Quarto website project with `output-dir: _site` and stages every
+  unit page under the closed route notes/<unit_id>.qmd; Quarto's HTML output for a source page is the
+  same relative path with .html. The rendered representation of a staged page is therefore
+  `_site/<dest with .qmd -> .html>` — and it is USABLE only when, in order: no render_transaction.yml
+  marker stands (else unsettled); the receipt records render.performed true (else not-established,
+  product.render-not-performed); local_render_evidence.yml parses with its schema (else
+  not-established, product.render-evidence-missing); BOTH its output_digest and the receipt's
+  render.output_digest are present strings of exactly 64 lowercase hexadecimal characters — the
+  digest grammar the Course Draft kernel writes — checked independently BEFORE any comparison (else
+  not-established, product.render-digest-invalid: a missing, null, non-string, empty or malformed
+  value on either side establishes nothing, and two absent or two equal malformed values are not
+  agreement); the two valid digests are equal (else stale-or-uncertain,
+  product.render-evidence-mismatch); its output_files
+  lists exactly `<dest with .html>` (else not-established, product.rendered-output-not-in-inventory);
+  and a stat shows a file at `_site/<that>` (else absent, product.rendered-output-missing). A rendered
+  file that exists on disk but is not in the recorded inventory is NEVER associated.
+pdf_rule: >
+  The Assessment Draft's supported preview is exactly `assessment.pdf` at the draft root (preview_ref
+  must say so). It is PRESENT (stat-observed) or ABSENT (product.preview-missing); a standing
+  staging_marker.yml or render_transaction.yml makes it UNSETTLED. The recorded pdf_sha256 is
+  reported as recorded and is not verified against the bytes.
+source_rule: >
+  The staged source page (dest) and the declared syllabus document are stat-observed only. Their
+  bodies are never read to populate a card; an explicit consumer action may open one through the
+  consumer's existing guarded text-editor path.
+
+# --- issues ---------------------------------------------------------------------------------------------
+issue_scopes: [view, location, product]
+issue_relevance:
+  scope: partial or untrustworthy VIEW SCOPE; stays visible in the page context including when panes are switched or collapsed
+  actionable: an item-specific fact that calls for a human action or decision; shown beside the product or location
+  routine: a provenance explanation, optional-metadata gap, or diagnostic; shown in a quiet diagnostics disclosure with its severity, reason and scope intact
+issue_codes:
+  product-view.reads-truncated: {scope: view, relevance: scope, severity: warning}
+  product-view.location-limit: {scope: view, relevance: scope, severity: warning}
+  location.unavailable: {scope: location, relevance: actionable, severity: warning}
+  location.refused-untrusted: {scope: location, relevance: scope, severity: warning}
+  location.unsupported: {scope: location, relevance: actionable, severity: information}
+  location.record-unreadable: {scope: location, relevance: actionable, severity: error}
+  location.record-version-unsupported: {scope: location, relevance: actionable, severity: warning}
+  location.course-draft-not-linkable: {scope: location, relevance: actionable, severity: information}
+  location.production-metadata-unsupported: {scope: location, relevance: scope, severity: information}
+  location.program-children-truncated: {scope: location, relevance: scope, severity: warning}
+  product.course-identity-conflict: {scope: product, relevance: actionable, severity: warning}
+  product.render-not-performed: {scope: product, relevance: routine, severity: information}
+  product.render-evidence-missing: {scope: product, relevance: actionable, severity: warning}
+  product.render-evidence-mismatch: {scope: product, relevance: actionable, severity: warning}
+  product.render-digest-invalid: {scope: product, relevance: actionable, severity: warning}
+  product.rendered-output-not-in-inventory: {scope: product, relevance: actionable, severity: warning}
+  product.rendered-output-missing: {scope: product, relevance: actionable, severity: warning}
+  product.source-missing: {scope: product, relevance: actionable, severity: warning}
+  product.lifecycle-unsettled: {scope: product, relevance: actionable, severity: warning}
+  product.preview-missing: {scope: product, relevance: actionable, severity: warning}
+  product.manifest-receipt-mismatch: {scope: product, relevance: actionable, severity: error}
+  product.manifest-entry-unsafe: {scope: product, relevance: actionable, severity: error}
+  product.duplicate-unit-page: {scope: product, relevance: actionable, severity: warning}
+  product.assessment-family-unrecognized: {scope: product, relevance: routine, severity: information}
+  product.unit-not-declared: {scope: product, relevance: routine, severity: information}
+  product.title-missing: {scope: product, relevance: routine, severity: information}
+  product.page-row-malformed: {scope: product, relevance: actionable, severity: warning}
+issue_rules: >
+  One issue per (code, location); repeated occurrences add product keys rather than repeating the
+  issue, so evidence is kept and display is deduplicated. An UNKNOWN code a consumer meets is shown
+  conservatively as actionable. Hiding an issue behind a disclosure never relabels it: severity,
+  reason and scope travel with it. Neither an absent optional product nor an uninspected or unlinked
+  root establishes that the course has no such product, so no issue is manufactured for optional
+  homework that is not recorded, and unknown inventory is never presented as an authoritative
+  absence.
+
+# --- limits -------------------------------------------------------------------------------------------
+limits:
+  roots_per_course: 8            # including the course root
+  metadata_file_bytes: 1048576   # per metadata file
+  metadata_total_bytes: 8388608  # per refresh, across every root; never reset per root
+  staged_pages_rows: 500
+  program_children: 64
+  declared_pages: 200
+  nesting_depth: 10              # declaration traversal
+  directory_enumeration: none    # every path is a fixed relative name from a record
+
+# --- location binding (consumer-owned; stated here so its meaning is governed) ------------------------
+linked_locations: >
+  A product location outside the course root is an EXPLICIT, HOST-OWNED binding: the consumer's own
+  folder picker supplies the root, the consumer stores {course id -> opaque root id, root, safe label}
+  in its private state, and removing the association removes only that metadata. No incoming message
+  may supply a path. A linked root is read as one of exactly three kinds — assessment-program,
+  assessment-draft, or unsupported (including a Course Draft carrier, which is a course root, not a
+  product location) — through the fixed relative names above, with no parent, sibling, or
+  school-drive discovery and no automatic following of recorded pointers to arbitrary input roots.
+  The binding is labelled operator-declared, not kernel-verified.
+
+checked_by: check:v3_courseware_product_view
+executable: scripts/validate_courseware_product_view.py
+validator: scripts/validate_courseware_product_view.py
+reuses: >
+  scripts/check_course_draft_runtime_records.py — its receipt and render-evidence validators are
+  driven over the positive fixture, and its KERNEL_VERSION / RUNBOOK_REF / RECEIPT_SCHEMA constants
+  are proved equal to the identity this contract pins. No production kernel module is imported.
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+
+human_reserved: >
+  Everything: whether this candidate is accepted, integrated, selected, or activated; whether any
+  consumer build is installed; every correctness, pedagogical, accessibility, rights, publication,
+  and release decision about any product the view lists; and the first projection over any real
+  course.
+limitations: >
+  A projection over SYNTHETIC fixtures. It proves that the rules reproduce the recorded expectations
+  and that the reference reads only enumerated metadata; it proves nothing about any real course,
+  any consumer's build, or any product's fitness. Recognition is filesystem-and-record evidence;
+  approval attribution in the underlying records is policy-attributed, not authenticated.

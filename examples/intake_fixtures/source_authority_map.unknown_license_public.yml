@@ -1,0 +1,15 @@
+# SYNTHETIC BAD source authority map — an UNKNOWN-license source proposed for PUBLIC adaptation. The checker
+# MUST reject: an unknown/unverified license is blocked-for-public (no adapt_* op, no public class). Public
+# access is not remix permission; citation is not adaptation permission.
+schema_type: source_authority_map
+fixture_kind: bad
+course: "EXMP 200"
+sources:
+  - source_id: SRC_unknown_public
+    source_role: example_ecology
+    license_status: unknown                 # BAD in combination with the fields below
+    allowed_operations: [adapt_with_attribution]   # BAD: adapt on an unknown license
+    public_private_status: public           # BAD: public class on an unknown license
+    source_tier: 2
+    assessment_use_rule: "cadence shape only"
+    unresolved_license_questions: []

@@ -1,0 +1,30 @@
+# SYNTHETIC resolver request for the WEEKLY instructor-packet Prepare. Resolves against v3 canonical records
+# only. Identical in lane, authorization, and surface to the one-meeting request: the product correction of
+# 2026-07-28 changed the PROFILE, not the run attributes, and this fixture is what proves that claim rather
+# than restating it.
+id: selection_request:instructor_guide_prepare_synthetic_week
+requested_runbook: runbook:polish:polish_instructor_guide
+control_profile: control_profile:base_invariant
+selected_controls:
+  - policy:instructor_guide
+  - policy:polish_route_and_disposition
+exercised_invariants:
+  - control:boundary_public_private_lms      # the packet is PRIVATE and has no public render path
+  - control:release_human_authority          # handing a packet over is PREPARED here, never advanced
+invariant_notes:
+  control:source_authority_classification: >
+    The synthetic public page, sealed syllabus, and term calendar are read as EVIDENCE only. Where the packet
+    reproduces the page's own material it is quoted verbatim and named as the page's.
+  control:accessibility_rendered_review: >
+    Not exercised. This operation asserts nothing about the accessibility of the packet it produces.
+  policy:narrative_charter_wins: >
+    A Prepare binds an existing course basis; no intake or charter is present to conflict.
+template_profile_selection:
+  - template_profile: template_profile:instructor_guide_weekly_packet
+    expected_kind: instructor_guide_profile
+    expected_surface: private
+operation:
+  lane: authoring
+  authorization: produce_private
+  target_surface: private
+  owner: authoring

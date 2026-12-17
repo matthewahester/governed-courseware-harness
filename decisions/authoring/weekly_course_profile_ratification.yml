@@ -1,0 +1,740 @@
+# curriculum-agent-v3 — SIGNED ratification of the live weekly-course Authoring profiles.
+#
+# THIS RECORD IS OPERATIVE. Matt Hester answered all six decisions on 2026-07-30, so `status:
+# passed_by_human` and four profiles are now `lifecycle: active`. Their `required` roles are grounded: a page
+# selected onto one of them and missing a required beat now produces a BLOCKING structural finding where it
+# previously produced an advisory report with its reason.
+#
+# WHAT ACTIVATION DOES AND DOES NOT DO. It grounds required roles. It authorizes NO write, certifies nothing,
+# produces no page, touches no course, and creates no new runnable path. Every advisory expectation named
+# here stays advisory, and every human-reserved judgment stays human-reserved.
+#
+# THE BINDING IS TWO-WAY AND VALIDATED. Each activation below names the profile id AND its exact version; each
+# activated profile names this record in `selection_decision_ref`; and check:authoring_profile_ratification
+# refuses the signature unless both halves hold, the profile is `lifecycle: active`, the answer is one of the
+# decision's own declared options, and the decider is a named human. That checker was written BEFORE this
+# signature, discharging the `governance_residual` this package carried while it was staged — the record
+# itself had said a checker became owed the moment any decision in it was signed.
+#
+# TWO ANSWERS WERE NOT ON THE MENU, and are marked so rather than blended in. For the practice gap the
+# decider authored option D, which neither the assistant nor the evidence review had proposed; and two
+# answers carry qualifications that changed what the option means. Attribution matters here: a record that
+# let an owner-authored option read as the assistant's would misstate whose reasoning produced the result.
+schema_type: authoring_profile_ratification_package
+package_id: weekly_course_profile_ratification_2026_07_30
+generated: 2026-07-30
+generated_by: assistant (prepared); SIGNED by the named decider below
+status: passed_by_human
+decision_maker: Matt Hester
+decision_source: explicit_decision_in_session
+decision_date: "2026-07-30"
+evidence_basis:
+  - migration/live-course-profile-calibration.2026-07-30.yml
+  - migration/v2-course-quality-model.2026-07-29.yml
+  - migration/v2-v3-enforcement-comparison.2026-07-29.yml
+  - scripts/validate_v3_profile_calibration.py (12 cases, all passing)
+  - scripts/authoring_preflight.py (11 read-only preflights over real course weeks)
+corpus_read:
+  published_repositories: 10
+  published_weekly_pages: 151
+  published_notes_files_surveyed: 161  # 151 weekly + 10 course index pages
+  build_pages_surveyed_for_comparison: 256  # 240 weekly + 16 index, across 16 build/diagnostic trees
+  pages_preflighted_in_full: 11
+  courses_written_to: 0
+
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+  profile_activation: false
+grants_no_authority_note: >
+  Unchanged by the signature, and deliberately so. Activating a profile is not an authorization: it decides
+  what a page is MEASURED against, never what the harness may DO. No write, render, publication, deployment,
+  LMS action, or release became permissible because these decisions were answered.
+
+# GOVERNANCE RESIDUAL — DISCHARGED 2026-07-30, BEFORE THE SIGNATURE IT GOVERNS.
+#
+# WHAT IT WAS. `decisions/` is an obliged governance surface, but the checker that owns it
+# (check:instructor_guide_control_selection) filters by `schema_type` and correctly ignored this record — its
+# schema_type is `authoring_profile_ratification_package`, which no check validated. So the two-way binding
+# that makes a SIGNED selection trustworthy (the profile names the decision, the decision names the profile
+# AND its exact version, and the checker refuses unless both hold and the profile is `lifecycle: active`) did
+# not exist for this family. While the package was staged that cost nothing, because it activated nothing;
+# the moment a decision in it was signed it would have grounded required roles with no validator behind the
+# signature — the "somebody remembered to type it" failure the canonical suite exists to remove.
+#
+# WHAT WAS DONE. check:authoring_profile_ratification was written, registered, obliged from `decisions/`, and
+# self-tested BEFORE this package was signed. It immediately earned its place: the first signing attempt was
+# REFUSED because the practice decision's answer named option D while the record's own option list declared
+# only A, B and C — the owner had authored D in conversation and it had never been written down. The answer
+# is auditable now because the checker would not accept it otherwise.
+governance_residual:
+  status: discharged
+  discharged_on: "2026-07-30"
+  what_was_missing: >
+    check:authoring_profile_ratification — a structural checker for this schema_type, with the same two-way
+    id-and-version binding check:instructor_guide_control_selection performs, plus a refusal to accept a
+    signature naming a profile that is not `lifecycle: active`.
+  how_it_was_discharged: >
+    checks/authoring/authoring_profile_ratification.yml + scripts/check_authoring_profile_ratification.py were
+    written, registered, and self-tested BEFORE this package was signed, and `decisions/` now obliges them in
+    the canonical suite's governance-obligation map. The checker's self-test refuses each way a signature
+    could bind nothing: a non-human decider, a missing decider, an answer naming an undeclared option, an
+    answer without a signature, an activation without a version, a stale-version signature, an activated
+    profile that is not lifecycle:active, and an activated profile with a missing or misdirected
+    back-reference.
+  why_the_order_mattered: >
+    The staged record had said this checker became owed "at the moment a decision here is signed, because a
+    signature is what would ground a required role — and a signature that nothing validates is exactly the
+    'somebody remembered to type it' failure the canonical suite exists to remove." Building it afterwards
+    would have satisfied the letter and missed the point.
+
+# =====================================================================================================
+# THE RECOMMENDED HIERARCHY
+# =====================================================================================================
+# Five page-construction compositions, not more. Two families that the corpus argued for were deliberately
+# NOT created; they are named under `alternatives_considered_and_rejected` so their absence is a decision.
+recommended_hierarchy:
+  shape: |
+    control_profile:base_invariant                      LOCKED evidence-policy layer; NO page construction
+      └── control_profile:authoring_weekly_course_page   the assembled weekly note (established default)
+           ├── ..._stats_visual_intensive                statistics visual-argument family
+           ├── ..._reading_guide_unit_note               the reading-guide unit note (renamed)
+           ├── ..._instructor_supported_lesson           NEW: the instructor-supported lesson
+           └── ..._v3_generated_draft                    the bounded runtime's own draft candidates
+  why_five_and_not_more: >
+    Each of the four children exists because a REAL published course fits it and fits nothing else better,
+    measured by role coverage rather than by findings. Two further distinctions the corpus offered — a
+    lab/workshop family and a bayesian hybrid family — were not built, because in one case the evidence is two
+    pages and in the other the "family" would be the assembled family with a widened label set, which is how a
+    family profile stops describing anything.
+  why_the_base_supplies_no_page_construction: >
+    Deliberate, and now enforced. A composition that resolves only the invariant floor is a real and legal
+    choice; what it cannot do is govern an ordinary weekly artifact. It now says so as a blocking
+    human-reserved SELECTION decision rather than producing a page with every observed property `not_started`.
+
+profiles:
+  - profile: control_profile:base_invariant
+    version: "0.1.0"
+    current_lifecycle: active
+    recommended_lifecycle: active (unchanged)
+    what_changed_in_this_tranche: >
+      Gained the INVARIANT EVIDENCE-POLICY LAYER: `claim_evidence_integrity` (the four claim-integrity
+      thresholds plus stale-digest behaviour, moved unchanged in value from the weekly-page profile) and
+      `evidence_observation_policy` (the seven-term vocabulary for what the observer does and does not prove).
+      Both are `invariant_layer: true` and may not be re-declared by any descendant, in either direction.
+    ratification_needed: false
+    why_no_ratification: >
+      It carries no pedagogical expectation. Its layer decides whether EVIDENCE counts, not what a course
+      looks like, and its values are v2's own numbers carried forward literally.
+
+  - profile: control_profile:authoring_weekly_course_page
+    version: "0.1.0"
+    current_lifecycle: active
+    selects_anatomy: template_profile:course_family_page_anatomy_weekly_course_note (lifecycle proposed)
+    represents: >
+      The ASSEMBLED weekly note — the 12-to-13-beat spine carried by applied-statistics, modern-sas,
+      statistical-design, statistical-modeling, statistical-inference and (partially) intro-probability.
+    supporting_pages:
+      - "statistical-inference notes/week-08-hypothesis-tests-and-p-values.qmd (12/14 roles, 0 required unbound)"
+      - "modern-sas notes/week-05-importing-cleaning-validating.qmd (12/14, 0 unbound)"
+      - "applied-statistics notes/week-03-estimation-uncertainty-and-practical-significance.qmd (12/14, 0 unbound)"
+    ratification_needed: true
+    ratification_decision_ref: weekly_spine_posture
+    effective_today: >
+      Its anatomy profile is `proposed`, so every role-derived finding is reported at ADVISORY posture with
+      that reason on the row. Ratifying the anatomy profile is what makes a missing spine beat blocking.
+
+  - profile: control_profile:authoring_weekly_course_page_stats_visual_intensive
+    version: "0.1.0"
+    current_lifecycle: active
+    represents: "The statistics visual-argument family: a visual floor of 3, a 4-8 target, per-example visuals."
+    supporting_pages:
+      - "statistical-inference notes/week-08 (8 figures, all resolving, 8/8 with interpretation carriers)"
+    ratification_needed: true
+    ratification_decision_ref: family_binding_by_discipline_name
+    known_exception: >
+      modern-sas is squarely inside the stats family stems and carries ZERO visuals across all 15 weeks,
+      legitimately, because SAS output is tabular. Under this profile it would report a visual-frequency
+      shortfall on every page. It is currently selected onto the plain default instead, which is a SELECTION
+      working correctly — and is also the evidence for the family-binding decision below.
+
+  - profile: control_profile:authoring_weekly_course_page_reading_guide_unit_note
+    version: "0.1.0"
+    current_lifecycle: active
+    selects_anatomy: template_profile:course_family_page_anatomy_reading_guide_unit_note (proposed)
+    represents: >
+      The reading-guide unit note: Learning goals / Where we are / topic-named development / Worked example /
+      A common mistake / Check your understanding (ungraded) / Reading guide / Accessibility notes /
+      Assessment (descriptive only) / Looking ahead.
+    supporting_pages:
+      - "integral-transforms-build notes/week-06-laplace-transform-definition-roc.qmd (10/10 roles, 0 unmatched, ZERO findings)"
+      - "nonparametrics notes/week-05-bootstrap-distributions.qmd (8/10 roles; 4/14 under the assembled profile)"
+    what_changed_in_this_tranche: >
+      Its anatomy profile gained `instructional_function` on all ten roles. It had NONE, so worked examples,
+      practice, and learning outcomes evaluated against nothing for this entire family while the composition
+      looked complete.
+    ratification_needed: true
+    ratification_decision_ref: derivation_family_is_misnamed
+
+  - profile: control_profile:authoring_weekly_course_page_instructor_supported_lesson
+    version: "0.1.0"
+    current_lifecycle: proposed
+    created_in_this_tranche: true
+    selects_anatomy: template_profile:course_family_page_anatomy_instructor_supported_weekly_lesson (proposed, new)
+    represents: >
+      The TAUGHT weekly lesson: a five-beat frame (Why this week matters / Common mistakes / What you should
+      be able to do by Friday / Assignments this week / Read more) around topic-named exposition.
+    supporting_pages:
+      - "intro-stats notes/week05-association.qmd (6/7 roles; 1/14 under the assembled profile)"
+      - "intro-stats notes/week12-classical-hypothesis-testing.qmd (5/7 roles)"
+    ratification_needed: true
+    ratification_decision_ref: taught_lesson_family_exists
+    honest_note: >
+      It does NOT pass its own corpus. It declares an independent-practice role that intro-stats satisfies
+      0/15 times, and reports the gap on every page. That is deliberate — see the practice decision.
+
+  - profile: control_profile:authoring_weekly_course_page_v3_generated_draft
+    version: "0.1.0"
+    current_lifecycle: active
+    represents: "The bounded runtime's own generated draft candidates. Not a live-course standard."
+    ratification_needed: false
+    why_no_ratification: >
+      Its numbers describe what a generated stub carries and are explicitly labelled as not being statements
+      about course quality. It is named here only so its presence in the hierarchy is not mistaken for a
+      fifth course family.
+
+# =====================================================================================================
+# THE DECISIONS
+# =====================================================================================================
+# SIX. Each is genuinely Matt's: none can be settled by reading more pages, and each changes what future
+# Authoring runs do.
+decisions:
+
+  - decision_id: weekly_spine_posture
+    status: passed_by_human
+    human_answer: A_ratify_blocking
+    answered_on: "2026-07-30"
+    answer_matched_recommendation: true
+    activates:
+      - profile: template_profile:course_family_page_anatomy_weekly_course_note
+        version: "0.1.0"
+    effect: >
+      The assembled weekly-note anatomy is now `lifecycle: active`. Its nine spine roles produce BLOCKING
+      structural findings for an instructional week selected onto it; before ratification every role-derived
+      finding was demoted to advisory with the reason recorded on the row. Density, visual sufficiency, and
+      interpretation QUALITY stay advisory regardless - this answer governs section PRESENCE only.
+    observed_consequence_on_the_corpus: >
+      Re-preflighted after activation. The assembled published pages are unaffected: statistical-inference
+      wk08 and modern-sas wk05 bind every required role. The pages that now block under this profile are the
+      ones no profile describes - bayesian-statistics wk06 and the design-memo workshop - which is a SELECTION
+      question surfacing as a finding, and is the still-open `lab_workshop_page_family_is_unhomed` decision.
+    scope: template_profile:course_family_page_anatomy_weekly_course_note @ 0.1.0
+    question: >
+      Ratify the assembled weekly-note anatomy profile, making its nine spine roles BLOCKING for an
+      instructional week? Or keep it advisory, so an omission is recorded and reviewed but never blocks?
+    why_human_reserved: >
+      Unanimity in what WAS built cannot establish that a future omission is a defect rather than a legitimate
+      design. That is a pedagogy-policy call.
+    what_changed_since_this_was_first_recorded: >
+      Two things, both relevant. (1) The advisory behaviour the profile PROMISED was not implemented — a
+      `proposed` profile was producing blocking findings against published courses until this tranche fixed
+      it. So "keep it advisory" is now a real behaviour rather than a stated intention. (2) The published
+      corpus shows the spine covers 6 of 10 published courses, not all of them, which weakens "120/120" as an
+      argument for blocking.
+    options:
+      - option_id: A_ratify_blocking
+        label: "Ratify: spine roles block for an instructional week"
+        supporting_evidence: >
+          Every assembled course carries all nine. v2 made anatomy the ONE expectation permitted to hard-gate.
+          The resampling build drifted to five different beat counts across fifteen weeks with nothing to
+          notice, which is the concrete cost of leaving it advisory.
+        counter_evidence: >
+          The profile covers 6 of 10 published courses. Ratifying it makes a spine blocking for anything that
+          SELECTS it, which is correct — but it also makes the selection decision load-bearing in a way it is
+          not today.
+        consequence: >
+          A weekly page selected onto this profile and missing a spine role produces a blocking structural
+          finding. New artifact classes must declare a variant before omitting a beat.
+      - option_id: B_keep_advisory
+        label: "Leave it `proposed`; findings stay advisory"
+        supporting_evidence: "Keeps pedagogy judgment with the reviewer; costs nothing; fully reversible."
+        counter_evidence: "A course may drift with the harness reporting and never stopping it."
+        consequence: "Unchanged behaviour. The profile keeps describing without deciding."
+    recommended_option: A_ratify_blocking
+    recommendation_reasoning: >
+      Anatomy presence is structural rather than pedagogical — a heading is either there or it is not — and it
+      is the one expectation v2 itself allowed to gate. The coverage objection is answered by SELECTION rather
+      than by posture: a course that is not an assembled weekly note should not be on this profile, and three
+      of the four courses that are not are now on other profiles or reported as undescribed.
+    current_behavior_until_answered: >
+      Advisory. Every role-derived finding is demoted with `posture_downgraded_because_profile_unratified:
+      true` and the reason on the row.
+
+  - decision_id: taught_lesson_family_exists
+    status: passed_by_human
+    human_answer: A_accept_and_select
+    answered_on: "2026-07-30"
+    answer_matched_recommendation: true
+    qualification: >
+      "rename or describe as instructor_supported_weekly_lesson". The working name was "taught weekly
+      lesson", which implied the other eight published courses are NOT taught - a claim the evidence does not
+      support and a distinction the harness should not be making. `instructor_supported` names the property
+      that actually separates the family: its pages are read alongside a class meeting an instructor runs,
+      which is why the exposition is topic-named (the beats happen in the room) and why the required practice
+      is delivered by instructor-run companions. The rename and the practice model settle together.
+    qualification_applied_as: >
+      course_family_page_anatomy_taught_weekly_lesson -> course_family_page_anatomy_instructor_supported_weekly_lesson,
+      and authoring_weekly_course_page_taught_lesson -> authoring_weekly_course_page_instructor_supported_lesson,
+      with both files renamed and all referring records updated. No role, label, threshold, or posture changed
+      in the rename itself.
+    activates:
+      - profile: template_profile:course_family_page_anatomy_instructor_supported_weekly_lesson
+        version: "0.1.0"
+      - profile: control_profile:authoring_weekly_course_page_instructor_supported_lesson
+        version: "0.1.0"
+    selects:
+      - course: intro-stats
+        composition: control_profile:authoring_weekly_course_page_instructor_supported_lesson
+        basis: >
+          6/7 and 5/7 role coverage on Weeks 5 and 12, against 1/14 under the assembled default. Selection is
+          recorded here rather than inferred from the course name or contents.
+    effect: >
+      intro-stats is measured against a shape that fits it. Its one real gap is now reported clearly instead
+      of being lost among eight false findings.
+    scope: >
+      template_profile:course_family_page_anatomy_instructor_supported_weekly_lesson @ 0.1.0 and
+      control_profile:authoring_weekly_course_page_instructor_supported_lesson @ 0.1.0
+    question: >
+      Accept the taught weekly lesson as a described artifact family, and select intro-stats onto it?
+    why_human_reserved: >
+      It is an artifact-taxonomy decision with a consequence for a live course. Accepting it says intro-stats
+      is a legitimate second construction rather than an assembled course that departed from the house style.
+    supporting_evidence: >
+      intro-stats binds 6/7 and 5/7 of the taught profile's roles and 1/14 of the assembled profile's. Its
+      frame recurs 14-15 times out of 15. It is the course being taught in Fall 2026 and the one the signed
+      Instructor Guide selection already names. Its repository README records a private rendered review before
+      publication.
+    counter_evidence: >
+      TWO courses, and the second (math-software) fits the profile 0/7 — so the real evidence base is ONE
+      course. A family described from one course is a description of that course.
+    options:
+      - option_id: A_accept_and_select
+        label: "Accept the family; select intro-stats onto it"
+        consequence: >
+          intro-stats is measured against a shape that fits it, and its one real gap (no on-page ungraded
+          practice) is reported clearly instead of being lost among eight false findings. math-software stays
+          undescribed.
+      - option_id: B_accept_but_do_not_select
+        label: "Accept the profile as a record; select nothing onto it yet"
+        consequence: >
+          The observation is preserved and nothing is measured against it. Useful if the practice question
+          below should be settled first.
+      - option_id: C_reject_hold_intro_stats_to_the_assembled_spine
+        label: "Reject the family; intro-stats should be restructured to the assembled spine"
+        supporting_evidence: >
+          One house style is easier to maintain, and the assembled spine is the one the harness can fully
+          observe.
+        consequence: >
+          Fifteen live pages of a course being taught this term would need restructuring. Until then
+          intro-stats reports eight role findings per page, all advisory while the profile is proposed.
+    recommended_option: A_accept_and_select
+    recommendation_reasoning: >
+      The one-course objection is real and is the reason the recommendation is to ACCEPT rather than to
+      promote it to the house default. A description of one course is still better than measuring that course
+      against a shape it does not have: the alternative is not neutrality, it is eight false findings a page.
+    current_behavior_until_answered: >
+      The profile exists, is `proposed`, and governs nothing unless a preflight names it explicitly.
+
+  - decision_id: taught_lesson_independent_practice_gap
+    status: passed_by_human
+    human_answer: D_practice_required_companion_delivery_permitted
+    answered_on: "2026-07-30"
+    answer_matched_recommendation: false
+    answer_authored_by: decider
+    option_was_not_offered: >
+      TRUE, AND WORTH RECORDING. The assistant offered A (keep reporting the gap), B (make the role advisory
+      for this family), and C (deferred - read the linked sheet), and recommended A. The decider authored D.
+      A and B both assumed on-page enumeration WAS the requirement, so A reported a permanent defect against a
+      course that delivers real practice and B would have surrendered the requirement to stop it. D separates
+      the requirement from its delivery, which is the distinction the corpus had been showing all along and
+      neither offered option captured.
+    activates: []
+    effect: >
+      control_profile:authoring_weekly_course_page now declares
+      `practice.permitted_delivery: [on_page_enumerated, companion_routed]` with
+      `companion_delivery_must_be_routed_on_page` and `companion_delivery_must_mark_stakes`.
+      `independent_practice_required` is UNTOUCHED and still structural in every family - a page carrying no
+      practice beat of any kind is still a finding. `delivery_mode` is a resolver selector key, so a family
+      SELECTS a blessed mode and may not declare one; a mode outside the permitted set is refused by
+      check:page_observed_anatomy.
+    honest_limit_of_the_permission: >
+      Nothing in v3 opens a linked PDF or an LMS item. Under `companion_routed` the harness observes that the
+      page ROUTES to practice and marks stakes - never that the companion exists, is ungraded, or is adequate.
+      The check states that on the row and reports item volume `not_counted` rather than implying a count.
+      That limit is the price of the permission and is recorded with it rather than discovered later.
+    observed_consequence_on_the_corpus: >
+      intro-stats Week 5 went from 3 warnings to 1 warning and 7 passing properties. The remaining warning is
+      a single interpretation carrier shorter than the 20-word advisory floor.
+    scope: the taught courses, and the `practice.independent_practice_required` structural expectation
+    question: >
+      The taught courses carry NO on-page ungraded practice set (0/15 intro-stats, 0/16 math-software) while
+      all eight assembled published courses carry one on every page. Is that a gap to close, or a deliberate
+      delivery choice in which practice lives in linked exit-ticket sheets and Blackboard?
+    why_human_reserved: >
+      Both readings are defensible from the artifacts and they lead to opposite work. Nothing observable
+      settles it: the exit-ticket PDFs exist and are linked, so the practice is real either way. What is at
+      issue is whether it should also be ON the page.
+    what_this_costs_either_way:
+      option_A: "Fifteen live pages of a course being taught this term need new sections."
+      option_B: >
+        A future taught course could ship with no practice anywhere and nothing would notice, because
+        off-page delivery is not observable from the page.
+    options:
+      - option_id: A_report_the_gap
+        label: "Keep the expectation; the taught courses report it until practice is added"
+        consequence: "A standing advisory finding on every taught weekly page. No profile changes."
+      - option_id: B_practice_may_be_off_page
+        label: "Make the role advisory for the taught family"
+        consequence: "The finding stops. The harness loses the ability to see a course with no practice at all."
+      - option_id: C_observe_the_linked_sheet
+        label: "Treat a linked, marked practice artifact as satisfying the role"
+        consequence: >
+          Deferred. Nothing in v3 opens a linked PDF, and asset existence is not evidence that the linked
+          artifact is ungraded practice. Needs a capability that does not exist.
+      # AUTHORED BY THE DECIDER, 2026-07-30, and NOT on the menu the assistant offered. Recorded as a
+      # declared option because check:authoring_profile_ratification refuses a signed answer that names an
+      # option nobody wrote down - an answer with nothing to reference cannot be audited later - and
+      # attributed to its author because a record that let this read as the assistant's proposal would
+      # misstate whose reasoning produced the result.
+      - option_id: D_practice_required_companion_delivery_permitted
+        label: "Practice stays REQUIRED; delivery by a companion artifact is permitted"
+        authored_by: decider
+        supporting_evidence: >
+          It separates the two things A and B conflated. A treated on-page enumeration AS the requirement, so
+          a course delivering real practice through instructor-run companions reported a permanent defect. B
+          would have dropped the requirement to stop that, losing the ability to see a course with no
+          practice at all. D keeps the requirement and moves only the DELIVERY: the page must still route to
+          the practice and mark its stakes.
+        consequence: >
+          The parent profile declares `permitted_delivery: [on_page_enumerated, companion_routed]`; a family
+          SELECTS a blessed mode and may not declare one. The instructor-supported family selects
+          `companion_routed`, so its routing beat satisfies the requirement while the check records on the
+          row that the companion was never opened and reports item volume `not_counted`.
+    recommended_option: A_report_the_gap
+    recommendation_was_superseded_by_a_better_option: >
+      The assistant recommended A. D is better, and the reason is worth keeping rather than quietly
+      overwriting: A and B were both framed on the assumption that on-page enumeration WAS the requirement,
+      which is precisely the assumption the published corpus was contradicting. The assistant had the
+      evidence and did not draw the distinction.
+    recommendation_reasoning: >
+      Reporting costs nothing and decides nothing, and it is reversible in a way B is not. The recommendation
+      is to LEAVE THE QUESTION OPEN while the evidence stays visible — it is emphatically NOT a recommendation
+      to add practice sections to a live course, and no course file was touched.
+    current_behavior_until_answered: >
+      The structural expectation stands and is inherited unchanged (the resolver would refuse a child that
+      relaxed it). It reports at advisory posture on all 15 intro-stats pages because the anatomy profile is
+      `proposed`.
+
+  - decision_id: derivation_family_is_misnamed
+    status: passed_by_human
+    human_answer: A_rename_to_reading_guide_unit_note
+    answered_on: "2026-07-30"
+    answer_matched_recommendation: true
+    activates:
+      - profile: template_profile:course_family_page_anatomy_reading_guide_unit_note
+        version: "0.1.0"
+    effect: >
+      The integral-transforms-named anatomy profile became course_family_page_anatomy_reading_guide_unit_note
+      and the derivation-named control profile became authoring_weekly_course_page_reading_guide_unit_note,
+      with both files renamed and every referring record updated. Mechanical: no role, label, anchor,
+      applicability, posture, or threshold changed. The anatomy profile is also now `lifecycle: active`.
+    also_fixed_under_this_decision: >
+      The same profile declared TEN roles and ZERO `instructional_function` values, so worked examples,
+      practice, and learning outcomes evaluated against nothing for this entire family while the composition
+      looked complete. The ten roles are now mapped onto the governed function vocabulary they already claimed
+      in their own rationales. integral-transforms Week 6 preflights with 8 properties passing and zero
+      findings.
+    scope: >
+      template_profile:course_family_page_anatomy_reading_guide_unit_note and
+      control_profile:authoring_weekly_course_page_reading_guide_unit_note
+    question: >
+      This family's best-fitting PUBLISHED member is nonparametrics — a statistics course. The profile is
+      named for integral transforms and its control profile is named `derivation_note`. Rename the family to
+      what it is (a reading-guide unit note), keep the names, or split it?
+    why_human_reserved: >
+      A rename changes ids that other records reference, and "what this family is" is a judgment about course
+      design rather than an observation. The observation is only that the current name does not predict
+      membership.
+    supporting_evidence: >
+      nonparametrics wk05 binds 8/10 of this profile's roles and 4/14 of the assembled profile's.
+      integral-transforms wk06 binds 10/10. Both carry Learning goals / Where we are / Check your
+      understanding (ungraded) / Reading guide / Accessibility notes / Assessment (descriptive only) /
+      Looking ahead. Neither is about derivation as such.
+    options:
+      - option_id: A_rename_to_reading_guide_unit_note
+        label: "Rename the family to what the corpus shows it is"
+        consequence: "Id changes in two records plus every reference. No behaviour changes."
+      - option_id: B_keep_the_names
+        label: "Keep the names; record the mismatch"
+        consequence: >
+          A statistics course keeps being routed to a profile named `derivation_note`, which reads as an
+          error to anyone who has not read this record.
+      - option_id: C_split
+        label: "Split into a derivation family and a reading-guide family"
+        counter_evidence: >
+          The two members differ by ONE beat (`convention_verification_audit`). Splitting on one beat produces
+          two families with one member each.
+        consequence: "Profile proliferation on the thinnest evidence in the package."
+    recommended_option: A_rename_to_reading_guide_unit_note
+    recommendation_reasoning: >
+      A name that does not predict membership will be misread by every future reader, and the rename is
+      mechanical rather than semantic — no role, label, threshold, or posture changes. C is rejected on the
+      package's own rule against proliferation.
+    current_behavior_until_answered: "Names unchanged; the mismatch is recorded here and in the calibration record."
+
+  - decision_id: family_binding_by_discipline_name
+    status: passed_by_human
+    human_answer: B_bind_by_selected_profile
+    answered_on: "2026-07-30"
+    answer_matched_recommendation: true
+    activates: []
+    effect: >
+      control_profile:authoring_weekly_course_page_stats_visual_intensive now declares
+      `course_family_binding.binds_by: selected_control_profile`; the stems are retained under
+      `family_stems_not_carried` so the rebinding is legible rather than looking like a deleted field, and
+      `undeclared_binding_is_an_error` preserves the previous tranche guard on the new discriminator.
+    fully_applied_on: "2026-07-30"
+    fully_applied: >
+      COMPLETE across every operative layer. When this decision was first signed only the PROFILE layer had
+      been rebound and that partial state was recorded here rather than glossed. It is now carried through:
+      the canonical control controls/pedagogy/statistics_visual_argument_standard.yml declares
+      `selection_binding` with `binds_by: explicit_profile_selection` and demotes the stems to
+      `course_family_is_advisory_only.recommendation_stems_not_binding`; check:visual_argument_plan binds on
+      `visual_argument_standard_selection` and its `_standard()` no longer returns a stem list at all; the
+      Authoring runtime derives the selection from its own resolved composition via
+      `_observed_expectations.selects_control` and its not_applicable reason cites selection rather than a
+      stem miss; contract:visual_plan's `conditional_visual_argument_plan.applies_when` was rewritten; the
+      check record checks/authoring/visual_argument_plan.yml was rewritten; and all thirteen
+      examples/authoring_fixtures/visual_argument.* fixtures declare their selection explicitly.
+    negative_verification: >
+      check:visual_argument_plan's self-test carries `_discipline_name_cannot_bind()`, asserting that seven
+      stats-named courses which did NOT select are unbound and unasked; that a comparative-literature course
+      which DID select is fully bound and its complete plan passes; that an ABSENT selection errors rather
+      than skipping even with a stats name present; and that `_standard()` does not return the stem list, so
+      a future fallback cannot re-bind on course name invisibly. The two semantic fixtures now carry
+      STATISTICS course names on purpose, so discipline-name binding fails loudly if it returns.
+      Mutation-tested: reintroducing a stem fallback for an absent selection makes the self-test fail.
+    what_did_not_change: >
+      The stems are retained, not deleted, in two places — the control's
+      `course_family_is_advisory_only.recommendation_stems_not_binding` and the profile's
+      `family_stems_not_carried`. Keeping them under names that say they are not selectors makes the
+      rebinding legible and lets a reader see exactly which list stopped being authoritative. A course's
+      discipline may still SUPPORT a human's recommendation; it can no longer activate anything.
+    question: >
+      The statistics visual-argument standard binds by course-family stem (statistic / probability /
+      inference / data_science / biostat / regression / bayes / stochastic). The published corpus shows the
+      discipline name does not predict the construction. Keep binding by name, bind by selected profile
+      instead, or make the binding an explicit per-course selection?
+    why_human_reserved: >
+      It decides which courses may be DEMANDED to carry a visual argument, which is a teaching-standard
+      question, not an observation.
+    supporting_evidence: >
+      modern-sas is a statistics course with ZERO visuals in 15 weeks, legitimately - its output is tabular.
+      nonparametrics is a statistics course whose pages fit the reading-guide family. integral-transforms is
+      NOT a statistics course and carries 4-5 resolving figures per unit, meeting a standard that never
+      applied to it. The stems predict neither the construction nor the visual density.
+    decision_options:
+      - option_id: A_keep_stem_binding
+        label: "Keep the v2 stems"
+        supporting_evidence: "It is the migrated v2 behaviour and it is what the checker already does."
+        consequence: >
+          modern-sas would report a visual shortfall on all 15 pages if ever selected onto this profile.
+      - option_id: B_bind_by_selected_profile
+        label: "The standard applies to whatever selects this composition; drop the stem list"
+        supporting_evidence: >
+          Selection is already an explicit recorded decision, and it predicts membership where the name does
+          not.
+        consequence: >
+          The stem list stops being a silent second selector. A course gets the standard because someone
+          chose it, not because of its title.
+      - option_id: C_explicit_per_course
+        label: "Per-course selection recorded in a decision file"
+        consequence: "Most explicit, most work; effectively B with a heavier record."
+    recommended_option: B_bind_by_selected_profile
+    recommendation_reasoning: >
+      A binding that fires on a course's TITLE is a second, invisible selector sitting behind the visible
+      one. The corpus shows it does not predict what it claims to predict, and selection already answers the
+      same question explicitly. This is the decision with the widest blast radius in the package, which is
+      why it is recommended and not taken.
+
+  - decision_id: house_default_for_a_new_weekly_page
+    status: passed_by_human
+    human_answer: C_no_default
+    answered_on: "2026-07-30"
+    answer_matched_recommendation: true
+    qualification: >
+      "recommend assembled_weekly_note but require explicit confirmation". Refusing to DEFAULT is not a
+      reason to refuse to ADVISE, and the staged option C had conflated the two: it left a human facing a bare
+      menu of five compositions with the evidence review conclusion nowhere in sight.
+    qualification_applied_as: >
+      The blocking decision produced by _observed_expectations.page_construction_capability now carries
+      `recommended_selection: control_profile:authoring_weekly_course_page`, a `recommendation_basis` citing
+      the calibration record, and an explicit `recommendation_is_not_a_default` statement that the run stays
+      blocked until a human records a selection and that recording the recommended one is as much a decision
+      as recording any other. Nothing reads the recommendation to proceed.
+    activates: []
+    effect: >
+      No default is installed anywhere. A composition supplying no page-construction expectation still
+      produces a BLOCKING human-reserved selection decision - now with advice attached.
+    scope: which composition a new weekly course page gets when no selection has been recorded
+    question: >
+      Should a new weekly page get the assembled spine by default, the taught lesson by default, or should
+      every course be required to record a page-construction selection with no default at all?
+    why_human_reserved: >
+      It is a statement of intent about what the NEXT course should look like. No count of existing pages can
+      supply it — the portfolio splits 8 to 2 by page count and 2 to 8 by what is actually taught.
+    options:
+      - option_id: A_assembled_is_default
+        label: "The assembled weekly note is the default"
+        supporting_evidence: >
+          It is what the harness produces, what 6 of 10 published courses carry, and the only construction the
+          observed-evidence layer can fully measure.
+        consequence: "A new course gets the 12-beat spine unless its selection record says otherwise."
+      - option_id: B_taught_is_default
+        label: "The taught lesson is the default"
+        counter_evidence: >
+          Its body is unbindable by design, so the default would be the shape the harness can check least, on
+          an evidence base of one course.
+        consequence: "Inverts every current selection."
+      - option_id: C_no_default
+        label: "No default; every course records a selection"
+        supporting_evidence: >
+          The honest position given a split portfolio, and it is ALREADY the implemented behaviour: a
+          composition supplying no page-construction profile produces a blocking human-reserved decision.
+        consequence: "One more required decision per course before any page can be measured."
+    recommended_option: C_no_default
+    recommendation_reasoning: >
+      Recommending C over A is a change from what the anatomy profile's own record recommends, and the reason
+      is this tranche's central finding: the previous pass called the assembled spine "the established default
+      weekly course construction" on evidence that turned out to be eight harness builds. A default installed
+      on that reading would have been wrong for the two courses actually being taught. C is also already
+      built, already tested, and costs one recorded decision per course — and A remains available at any time
+      by making it that decision's standing answer.
+    current_behavior_until_answered: >
+      C, in effect. No default is installed anywhere; `page_construction_capability()` produces a blocking
+      selection decision naming the compositions that could supply one.
+
+# =====================================================================================================
+# ALTERNATIVES CONSIDERED AND REJECTED
+# =====================================================================================================
+alternatives_considered_and_rejected:
+  - alternative: A lab / report-workshop family profile
+    why_rejected: >
+      Evidence base of two pages, both week-14, both in build trees. The preflight confirms they are a
+      distinct family (3/14 roles under the assembled profile) and now reports "no profile describes this
+      artifact" rather than filing them under the closest fit, which is the honest handling until there is
+      more than two pages of evidence.
+  - alternative: A bayesian-statistics family profile
+    why_rejected: >
+      Its beats are mostly the assembled beats under different names ("Practice (ungraded)" for "Low-stakes
+      self-checks", "Reading guide" for "Reading and source pointer"). It could be homed by widening the
+      assembled profile's accepted labels, and widening a label set to absorb a course is how a family profile
+      stops describing anything. Reported as undescribed instead.
+  - alternative: A math-software family profile
+    why_rejected: >
+      Its 16 pages do not agree with EACH OTHER. Most frequent heading: 9/16. Level-2 counts 5-13, prose
+      634-2832. A family described from members that disagree is a description of nothing.
+  - alternative: Making the taught-lesson profile a SIBLING of the weekly-page default rather than a child
+    why_rejected: >
+      It would have let the taught family declare its own structural set, including quietly dropping the
+      independent-practice expectation. Keeping it a child means the resolver refuses that outright and the
+      gap is reported instead. The disagreement between the family and the portfolio is the most valuable
+      thing this calibration found; a sibling would have hidden it.
+  - alternative: Relaxing the assembled profile's structural expectations so intro-stats passes
+    why_rejected: >
+      That is fitting the standard to the sample. It would also have been refused by the resolver, which is
+      the guard working.
+  - alternative: Ranking family fit by counting findings
+    why_rejected: >
+      Implemented first, and wrong: it named the generated-draft composition the best fit for real published
+      pages, because a ranking on findings finds the profile that demands least. Replaced by role coverage and
+      asserted as a regression test.
+
+# =====================================================================================================
+# EXPECTED CONSEQUENCES FOR FUTURE AUTHORING RUNS
+# =====================================================================================================
+expected_consequences:
+  if_nothing_is_ratified: >
+    Weekly Authoring keeps working exactly as it does today. Every role-derived finding is advisory with its
+    reason recorded; a composition supplying no page-construction profile blocks with a named decision; the
+    evidence-policy layer is locked regardless, because it needed no ratification.
+  if_the_anatomy_profiles_are_ratified: >
+    Role-derived findings become blocking for whatever SELECTS them. On the current corpus that means:
+    intro-stats reports a blocking practice finding on 15 pages until the practice question is answered;
+    intro-stats week 15 blocks until it declares `page_mode: closing_review_meeting`; nonparametrics blocks on
+    the missing convention-and-verification beat; the assembled courses are unaffected.
+  what_stays_advisory_regardless: >
+    Instructional extent, visual frequency, worked-example cadence, practice and outcome VOLUMES,
+    interpretation carrier length, and cross-week consistency. None of them can accept or reject a page, and
+    no ratification changes that.
+  what_stays_human_reserved_regardless: >
+    Mathematical and statistical correctness, pedagogical adequacy, interpretation quality, rendered
+    accessibility conformance, source rights, and release. No property in this package addresses any of them.
+
+sufficiency_for_the_run_plan:
+  question: "Are these profiles calibrated enough for a future Run Plan to SELECT them?"
+  answer: partially
+  what_is_ready: >
+    Selection is mechanically possible today: five compositions resolve, each names its anatomy profile, the
+    preflight reports which of them describes a given artifact, and a composition that cannot govern a weekly
+    page refuses rather than proceeding. A Run Plan could select any of them and get honest, provenance-carrying
+    evidence back.
+  what_is_not_ready: >
+    Selection is not yet ROUTABLE. Nothing maps a course to a composition automatically, and the owner has now
+    decided that nothing should (`house_default_for_a_new_weekly_page`, option C): the mapping is a recorded
+    human decision. A Run Plan must therefore either carry the selection in its request or surface the blocking
+    decision, which is what the resolver already does.
+  recommendation_superseded_2026_07_31: >
+    The recommendation below was written while the decisions were unanswered. All six are now SIGNED, and the
+    two it named as prerequisites — `house_default_for_a_new_weekly_page` and
+    `family_binding_by_discipline_name` — are answered AND operative, so the prerequisite it describes is
+    discharged. It is kept rather than deleted so the sequencing argument stays legible.
+  recommendation: >
+    Answer `house_default_for_a_new_weekly_page` and `family_binding_by_discipline_name` before building any
+    selection routing. The other four can be answered afterwards without rework.
+  run_plan_readiness_2026_07_31:
+    all_six_decisions_answered: true
+    all_six_reconciled_against_operative_state: true
+    reconciled_by: scripts/check_authoring_profile_ratification.py (operative_consistency)
+    what_this_unblocks: >
+      Routing may now be BUILT without encoding an answer to an open question, because the two decisions that
+      change what selection MEANS are settled: the statistics visual-argument standard binds by explicit
+      profile selection rather than by discipline name, and the reading-guide family carries its final
+      identity with a supersession alias so historical pins stay readable. A Run Plan that carries an explicit
+      composition in its request gets honest, provenance-carrying evidence back today.
+    what_remains_blocking_by_design: >
+      There is still NO house default, by decision. A request that names no composition must surface the
+      blocking decision rather than proceed — and the resolver's recommendation of
+      `control_profile:authoring_weekly_course_page` is explicitly marked as not a default, which
+      check:authoring_profile_ratification asserts. A page belonging to an artifact family no profile
+      describes reaches `needs_owner_decision_unhomed_artifact_family` and is NOT routed to the closest fit;
+      `lab_workshop_page_family_is_unhomed` remains open and is the owner's to answer.
+    what_this_package_still_does_not_authorize: >
+      Building the Run Plan or intent routing, creating a course-construction profile, homing the
+      lab/workshop family, or any write to a live course. Readiness to be selected is not permission to
+      select.
+
+limitations: >
+  Evidence about profile shape and profile fit. This record is now SIGNED (status `passed_by_human`), so —
+  unlike the staged version this sentence originally described — it DOES activate the profiles it names: each
+  named composition is `lifecycle: active`, and the ratified weekly spine's `required` roles are structural
+  and blocking rather than advisory. That is the whole extent of what signing did. It certifies no pedagogy,
+  no mathematical or statistical correctness, no interpretation quality, no accessibility conformance, no
+  source rights, and no release readiness; it grants no operating, write, or private-content authority; and
+  it homes no artifact family. Every advisory number here — instructional extent, visual frequency,
+  worked-example cadence, practice and outcome volumes, interpretation carrier length — remains incapable of
+  accepting or rejecting a page. No live course, LMS, public site, or v2 file was modified in producing it or
+  in applying it.

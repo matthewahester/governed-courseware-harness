@@ -1,0 +1,12 @@
+# SYNTHETIC clean fixture — INERT. Each performed operation has a matching human-granted operation grant under
+# the produce_private ceiling. Expected 0 errors.
+schema_type: ap_operation_grant_case
+bad_for: []
+run:
+  authorization: produce_private
+  state_claim: {}
+  prior_outputs: []
+operations: [verification_execution, keying]
+grants:
+  - {grant_id: g1, operation: verification_execution, named_target: "_state/verification/w6", authorization: produce_private, granted_by: "human (instructor)"}
+  - {grant_id: g2, operation: keying, named_target: "_state/verification/w6", authorization: produce_private, granted_by: "human (instructor)"}

@@ -1,0 +1,125 @@
+# v3 canonical COURSE PORTFOLIO registry — the named authoritative course list a Curriculum Sweep
+# iterates (policy:polish_format_consistency v0.2.0 §registry_authority). Hand-authored, never generated.
+#
+# A SYNTHETIC PORTFOLIO. The courses below are made up: their slugs, titles and repositories belong to no
+# real course, and every address is on example.org. The public release ships this small worked example so
+# that every path the sweep's readers take (an active course to resolve, an excluded course that still
+# carries a profile binding, absent profile coverage aggregated rather than raised per course) is exercised
+# and shown without naming anyone's real courses. It replaced the earlier personal portfolio on 2026-12-12
+# (CURR-HARNESS-V1-AUDIT-FIX-001, decision D7a). An installation that sweeps its own courses writes its own
+# registry, by a human decision, in exactly this shape.
+#
+# WHAT THIS FILE IS. The recorded answer to "which courses are in the portfolio, and what is each one?"
+# It exists because the sweep control forbids every other way of answering that question: a course list
+# may not be discovered by scanning a directory (a planted directory would join the portfolio), may not be
+# a detached list kept inside a control or a sweep spec (a second, drifting definition), and may not be
+# inferred from how often a course appears in state or profile coverage (frequency is not membership).
+#
+# WHAT THIS FILE IS NOT. It is not a filesystem map. Every identity here is machine-INDEPENDENT: a course
+# is identified by its stable `course_id` and its deployment slug, never by where a checkout happens to sit
+# on somebody's disk. Local checkout paths are supplied separately, per machine, by an operation spec's
+# `checkout_binding_ref`, and are verified against the `site_url` recorded here before a sweep will read a
+# directory as a course. That separation is deliberate: this registry must mean the same thing on a laptop,
+# on a desktop, and in a checkout that does not exist yet.
+#
+# It also confers NO authority. It does not authorize a run, a read, a write, a render, or a release; it
+# records membership and identity, and nothing else.
+registry_type: course_portfolio_registry
+status: active
+generated: false
+version: 0.2.0
+
+authority:
+  membership_decided_by: human
+  decision_date: '2026-12-12'
+  decision_record: >
+    Synthetic example portfolio for the public release (CURR-HARNESS-V1-AUDIT-FIX-001, decision D7a,
+    approved 2026-12-12): three made-up ACTIVE courses and one made-up development course that is
+    excluded from default portfolio totals. Who is in a real portfolio is the installing human's decision,
+    recorded by replacing this file.
+  deployment_evidence_source: >
+    None. The repositories and example.org addresses below are placeholders, not a deployment; no
+    workflow, site or hub was read. In a real portfolio this field names the code that publishes each
+    course (for example a site's deployment workflow), because a course absent from that code cannot
+    appear on the public site at all.
+  evidence_is_external: >
+    In a real portfolio the deployment evidence lives OUTSIDE this repository, so the registry records
+    what that source said and when it was read; it does not mirror the source and cannot detect that the
+    source has since changed. A sweep reports the evidence date; confirming the portfolio still matches
+    the source is a human act. Here there is no external source to drift from.
+  census_ref: null
+  census_note: >
+    No census located these entries: they are synthetic. A real portfolio may name the gitignored
+    durable-state census that found its sources here, as evidence and provenance only; the registry
+    never depends on it existing.
+
+limitations: >
+  Membership and identity only. This registry states no course is correct, current, accessible, licensed,
+  pedagogically sound, or releasable, and records no quality judgement of any kind. `sweep_membership`
+  says whether a Curriculum Sweep looks at a course — nothing about the course's worth or status as a
+  taught offering.
+
+courses:
+  - course_id: course:example-statistics
+    slug: example-statistics
+    title: Example Introductory Statistics
+    sweep_membership: active
+    deployment:
+      repository: example-org/example-statistics
+      site_url: https://example.org/example-statistics/
+      deployed_path: /example-statistics/
+    course_family: null
+    profile_binding: null
+
+  - course_id: course:example-linear-algebra
+    slug: example-linear-algebra
+    title: Example Linear Algebra
+    sweep_membership: active
+    deployment:
+      repository: example-org/example-linear-algebra
+      site_url: https://example.org/example-linear-algebra/
+      deployed_path: /example-linear-algebra/
+    course_family: null
+    profile_binding: null
+
+  - course_id: course:example-data-methods
+    slug: example-data-methods
+    title: Example Data Methods
+    sweep_membership: active
+    deployment:
+      repository: example-org/example-data-methods
+      site_url: https://example.org/example-data-methods/
+      deployed_path: /example-data-methods/
+    course_family: null
+    profile_binding: null
+
+  # RECORDED AND EXCLUDED, not omitted. A development/regression course is the kind of course a portfolio
+  # records and excludes: leaving it out of the file entirely would make it look forgotten, and would hide
+  # why a course-family profile binds to a course the portfolio totals do not count. This one is made up,
+  # has no published site, and binds the repository's reading-guide unit-note family profile, so the
+  # excluded-course and present-binding paths both stay exercised.
+  - course_id: course:example-reading-notes
+    slug: example-reading-notes
+    title: Example Reading-Guide Notes (development course)
+    sweep_membership: excluded
+    excluded_reason: development_regression_course
+    excluded_note: >
+      A development and regression course, not a published offering. Excluded from default portfolio
+      totals by the same decision that set the active courses. Re-including it is a portfolio decision,
+      not an inference the harness may make from the profile that happens to be bound to it.
+    deployment:
+      repository: null
+      site_url: null
+      deployed_path: null
+      deployment_status: not_deployed
+    course_family: example_reading_guide_unit_notes
+    profile_binding:
+      profile_ref: template_profile:course_family_page_anatomy_reading_guide_unit_note
+      profile_version: 0.1.0
+
+profile_coverage_note: >
+  `profile_binding: null` is the ORDINARY state of a portfolio whose profile authoring has not been
+  done, not a defect and not one separate problem per course. A sweep therefore reports absent coverage
+  as ONE aggregated portfolio figure and raises no per-course finding for it; only a binding that is
+  present and BROKEN — unresolvable, wrong kind, or pinned at a version the canonical record no longer
+  carries — is a finding.

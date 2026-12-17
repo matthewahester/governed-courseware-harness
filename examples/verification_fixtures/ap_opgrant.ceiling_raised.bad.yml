@@ -1,0 +1,10 @@
+# SYNTHETIC bad fixture — INERT. An operation grant raised above the produce_private ceiling. Expected: BLOCK.
+schema_type: ap_operation_grant_case
+bad_for: [ap_operation_grant]
+expect_error_contains: "ceiling"
+run:
+  authorization: produce_private
+  state_claim: {}
+operations: [keying]
+grants:
+  - {grant_id: g1, operation: keying, named_target: "_state/verification/w6", authorization: promote_public, granted_by: "human (instructor)"}

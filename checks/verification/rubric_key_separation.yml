@@ -1,0 +1,32 @@
+id: check:rubric_key_separation
+kind: check
+version: 0.1.0
+title: Key vs rubric separation + rubric authorization (acceptance human-reserved)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/verification/rubric_key_separation.yml
+executable: scripts/check_rubric_key_separation.py
+provenance:
+  v2_source: curriculum-agent-v2/contracts/verification/verification_key_audit_trail.yml + rubric/scoring separation doctrine (docs/33)
+  disposition: port_with_rewrite
+reuses_shared_core: scripts/_boundary_terms.py
+summary: >
+  Read-only check that KEY and RUBRIC candidates stay separate: a key candidate carries answer assertions +
+  verification links ONLY (no rubric criteria/scoring); a rubric candidate carries criteria + scoring ONLY (no
+  answer assertions) and requires the rubric_scoring operation grant. Verification EVIDENCE does not establish
+  rubric quality or pedagogical acceptance; rubric acceptance + the correctness sign-off are HUMAN-RESERVED.
+severity_model:
+  block:                                # ERROR — gates the candidate
+    - a key candidate carrying rubric criteria / scoring / points / thresholds
+    - a rubric candidate carrying answer assertions / key values
+    - rubric criteria/points/thresholds authored without the rubric_scoring operation grant
+    - a verification result treated as rubric acceptance / pedagogical acceptance
+    - an acceptance_status fabricating a human-reserved decision as automated (passed_automated)
+    - a key/rubric candidate on a public/render/export surface
+  never_automated:
+    - rubric acceptance, pedagogy, rubric quality, correctness, release
+limitations: >
+  Separation + authorization evidence, not authority. Rubric quality and acceptance are human-reserved; a
+  verification result never establishes them. It reuses the shared boundary core.

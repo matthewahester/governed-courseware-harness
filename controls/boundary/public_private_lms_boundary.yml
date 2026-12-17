@@ -1,0 +1,34 @@
+# v3 canonical INVARIANT control — the public/private/LMS three-surface boundary.
+id: control:boundary_public_private_lms
+kind: boundary_control
+version: 0.1.0
+title: Public / private / LMS boundary
+owner: shared
+invariant: true
+default_control_level: blocking_gate
+decision_authority: reviewer   # the genuinely ambiguous boundary CALL stays human-reserved (doc-rule human_reserved_not_lowerable)
+provenance:
+  v2_source: curriculum-agent-v2/controls/boundary/public_private_lms_boundary.yml
+  disposition: port_with_rewrite
+summary: >
+  The strict three-surface boundary. Private/LMS material — graded prompts, rubrics, point values, due
+  dates, submission contracts, answer keys, bank internals, secure items, student data — never reaches a
+  public surface, and nothing private is placed on a public render allow-list. A leak is a stop-and-flag
+  event, not something to repair in passing.
+applies_when: >
+  any operation that writes, promotes, renders, or reports an artifact that could carry content across the
+  public / private / LMS surfaces.
+does_not_apply_when: >
+  never off; the boundary binds every surface-touching operation. An operation may have no exercised
+  boundary evidence, but the invariant is never removed, weakened, or overridden.
+enforced_in_v3:
+  - OPERATING_RULES.md section 6 (doctrine)
+  - docs/authority-model.md section 5 (doctrine)
+  - scripts/polish_engine.py enforce_owner_scope + scripts/check_polish_change_batch.py (path-level owner-scope, PRIVATE_MARKERS, key files)
+required_trace: >
+  the owner-scoped change batch (single target_surface; files_written within surface) plus the boundary
+  recheck in the run report; a content-level scan is added by obligation with the Proof-2 AP substrate.
+limitations: >
+  Evidence, not certification. The path-level owner-scope is proven for the public Polish path; a
+  content-level boundary scan (keys/rubrics/points inside a file) is a separate obligation (Proof 2). The
+  genuinely ambiguous boundary call is human-reserved and may never be lowered to automated.

@@ -1,0 +1,105 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape). v3-native.
+# It introduces NO parallel authorization system: this is a HUMAN DECISION record, recorded in the shape of
+# the existing contract:human_decision_trace and bound to a profile id + VERSION. It confers no write,
+# correctness, pedagogy, accessibility, release, or operating authority, and it is not a route to one. It is
+# the selection twin of contract:polish_course_family_profile_decision and
+# contract:artifact_accessibility_activation_decision, for the instructor-guide profile family.
+id: contract:instructor_guide_control_selection
+kind: artifact_contract
+version: 0.1.0
+title: Instructor guide control selection (teaching and presentation choices)
+owner: polish
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+governing_model: docs/instructor-guide-model.md
+summary: >
+  The recorded human selection of the TEACHING and PRESENTATION controls that an instructor guide profile
+  leaves open (docs/instructor-guide-model.md sections 5 and 14). A profile at lifecycle:active is treated as
+  active by an Instructor Guide operation ONLY under a resolvable selection_decision_ref pointing at a record
+  of this shape; a proposed profile carries none. It records WHAT A NAMED HUMAN CHOSE about how they teach and
+  how the document should look. It is not advice, not a recommendation the harness endorses, and not a claim
+  that the choices are good ones.
+why_the_profile_cannot_carry_this: >
+  contract:instructor_guide_profile forbids self-selection (activated, is_active, selected_for_instructor,
+  confirmed_selection, control_selection) and forbids recording its own approval, and `lifecycle` is
+  descriptive metadata that grounds nothing. A profile that recorded its own teaching selections would be the
+  shaped artifact writing its own licence. Nothing else substitutes either: not an operation spec, a report,
+  durable state, a fixture, a derivation, or engine output. Only a verified, externally-recorded human
+  selection of this shape activates a profile and grounds a selected role.
+schema_type: instructor_guide_control_selection
+required_top_fields:
+  - schema_type                 # instructor_guide_control_selection
+  - decisions                   # a human_decision_trace entry list; each entry as below
+required_fields_per_decision:
+  - decision_id
+  - decision_type               # instructor_guide_control_selection (NEVER a pedagogy or correctness verdict)
+  - decision_maker              # a named HUMAN; a model-authored decider is refused
+  - decision_source             # direct_human_response | explicit_decision_file
+  - date
+  - status                      # passed_by_human for a made selection; else ready_for_human_review | blocked | deferred_with_reason
+  - prepared_evidence
+  - profile_ref                 # the profile id this selection activates
+  - profile_version             # the profile VERSION it was made against; a stale version binds nothing
+  - course_identity             # the course the selection was made FOR
+  - selection                   # {selected: bool, teaching_controls{}, presentation_controls{}}
+optional_fields:
+  - term_identity               # the term the selection applies to, where a selection is term-specific
+  - scope_statement
+  - rationale
+  - grants_no_authority         # the five explicit false declarations, if present, mirror the profile's
+  - unselected_controls         # controls deliberately LEFT open, with the reason; each becomes a targeted question
+  - limitations
+governed_vocabularies:
+  decision_type: [instructor_guide_control_selection]
+  decision_source: [direct_human_response, explicit_decision_file]
+  teaching_control_ids: [interaction_model, class_time_stance, meeting_emphasis, named_confusion,
+                         scope_boundary, fallback_depth]
+  presentation_control_ids: [granularity, audience, length_ceiling, role_set, register_legend]
+  interaction_model: [quiet_class_fallback, discussion_led, paired_work, instructor_worked]
+  class_time_stance: [do_not_re_narrate_the_page, narrate_the_page, mixed_by_section]
+  fallback_depth: [none, parallel_problem, extra_practice_by_reference]
+  granularity: [one_meeting, one_week]
+  audience: [self, co_instructor]
+  register_legend: [shown, hidden]
+scope_rule: >
+  A selection may name ONLY a control the profile itself declares, from the governed control-id sets above,
+  and may take ONLY a value from that control's governed option set (or, for the free-text controls
+  meeting_emphasis, named_confusion, scope_boundary, and length_ceiling, a value of the declared shape). A
+  selection therefore cannot invent a control, cannot reach a control the profile does not carry, and cannot
+  supply an option the profile's set does not offer.
+binding_rule: >
+  A selection ACTIVATES a profile and GROUNDS its selected roles only when EVERY binding holds: schema_type, a
+  governed decision_type, a governed decision_source, a human decision_maker, a date, status passed_by_human
+  WITH that decision_maker, profile_ref == the pinned profile id, profile_version == the pinned profile
+  version, selection.selected == true, and every named control governed and in-set. Any failure is fail-closed
+  AND DISCLOSED — a record that does not bind is reported with its reasons and the profile is treated as NOT
+  active, never silently ignored.
+unselected_is_not_defaulted: >
+  A control absent from a binding selection is UNSELECTED. An unselected control is OMITTED from any guide and
+  raised as a targeted question; it is never defaulted, never inferred from the course, and never filled from
+  a sibling week, a sibling meeting, or a previous term's selection. Recording a control in
+  unselected_controls with a reason is the honest way to leave it open; silence is not.
+a_selection_is_not_advice: >
+  This record states what a named human chose. It does not state that the choice is effective, appropriate,
+  or better than an alternative; it does not recommend the choice to anyone else; and it does not oblige a
+  colleague who receives a guide built from it. Whether another instructor adopts any of it is that
+  instructor's own professional judgment, and no check may score it.
+what_a_selection_may_not_do:
+  - confer write authorization, name a writable scope, or carry an authorized preview id
+  - grant, imply, or inherit a private-content grant; reading assessment CONTENT is a separate named grant
+  - certify pedagogy, teaching quality, correctness, accessibility conformance, source legality, or release readiness
+  - set a gate status, or advance any human-reserved decision
+  - fill a section_variable slot, or supply a default or example value for one
+  - assert that a meeting fits its time, or that a declared timing band is a prediction
+  - authorize handing a guide to anyone (that is outward-facing, control:release_human_authority)
+  - widen the profile's closed assessment projection or its closed control sets
+persisted_in: contract:human_decision_trace
+checked_by: check:trace_evidence_structure
+consumed_by: the read-only Instructor Guide operation (implementation tranche; not built in this tranche)
+limitations: >
+  Binds a profile's teaching and presentation SELECTION only. Evidence for a human decision about DOCUMENT
+  SHAPE and TEACHING CONDUCT; it certifies no pedagogy, no correctness, no accessibility conformance, and no
+  release readiness, and it grants no operating, write, or private-content authority of any kind.

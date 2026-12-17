@@ -1,0 +1,222 @@
+# Updating beliefs about a proportion
+
+## The question this unit answers
+
+A small clinic tries a new rehabilitation program with its next twenty patients, and seven of them recover within
+the program's first month. The clinic wants to know the program's recovery rate, the proportion of all similar
+patients who would recover under it. Twenty patients cannot settle that question, but they can move our beliefs
+about it, and this unit shows exactly how far and in which direction. The unknown recovery rate is written
+$\theta$, a number between zero and one. Before the data arrive we hold some belief about $\theta$; after the data
+arrive we hold an updated belief. Everything in this unit is about the step between those two beliefs.
+
+Why updating beliefs matters for a decision becomes clear the moment the clinic has to choose. If the program is
+expensive, the clinic may continue it only if the recovery rate is likely to exceed a third, the rate under its
+current approach. A single number such as seven out of twenty does not answer that. A description of which
+recovery rates remain plausible, and how plausible each one is, does. That description is the posterior
+distribution, and it is what this unit teaches you to compute and to read.
+
+## What you will be able to do
+
+- write down a Beta prior for a proportion and say in words what belief it describes;
+- update a Beta prior with binomial data by adding successes and failures to its two parameters;
+- report a posterior mean and a range of plausible values, and explain what each one means for a decision;
+- measure how much a prior influenced a conclusion by repeating the update with a different prior.
+
+## Words we will use carefully
+
+Four words carry the unit, and each has a precise meaning here. The prior is a probability distribution for
+$\theta$ that describes belief before the data. The likelihood is the probability of the observed data, viewed as
+a function of $\theta$; it is not a distribution for $\theta$ and does not add up to one over the values of
+$\theta$. The posterior is the probability distribution for $\theta$ after the data, proportional to the prior
+times the likelihood. A conjugate prior is a prior whose family is preserved by the update, so that the posterior
+belongs to the same family as the prior with updated parameters. For a proportion with binomial data, the Beta
+family is conjugate, which is why this unit works with it.
+
+## From prior to posterior
+
+The update has one rule, and the rest of the unit is that rule applied carefully. The posterior density at each
+value of $\theta$ is proportional to the prior density at that value times the likelihood at that value:
+
+$$
+p(\theta \mid \text{data}) \propto p(\theta) \times p(\text{data} \mid \theta).
+$$
+
+The proportionality sign matters. The product of prior and likelihood has the right shape but not the right
+scale, and it is rescaled so that it integrates to one over the interval from zero to one. For many priors that
+rescaling is hard to do by hand, which is why the companion lab computes it numerically on a grid. For the Beta
+family it can be done exactly, as the next three subsections show.
+
+### The prior as a starting position
+
+A Beta distribution with parameters $a$ and $b$ has density proportional to $\theta^{a-1}(1-\theta)^{b-1}$ on the
+interval from zero to one. Its mean is $a/(a+b)$. The choice $a = b = 1$ gives a flat density, the uniform prior,
+which treats every recovery rate between zero and one as equally plausible before the data. Larger values of $a$
+and $b$ concentrate the prior: Beta(10, 10) still centers on one half but makes rates far from one half much less
+plausible. A useful way to read the parameters is as counts. A Beta($a$, $b$) prior behaves like a record of
+$a - 1$ earlier successes and $b - 1$ earlier failures, so Beta(10, 10) behaves like eighteen earlier patients,
+half of whom recovered.
+
+That reading also shows what a prior should not do. A prior should describe what was believed before these data,
+based on earlier evidence or on stated judgment, and it should be reported. It should never be tuned after seeing
+the data to make a conclusion look stronger.
+
+### The likelihood as the evidence in the data
+
+With $s$ successes in $n$ independent trials, the binomial likelihood is proportional to
+$\theta^{s}(1-\theta)^{n-s}$. For the clinic, $s = 7$ and $n = 20$, so the likelihood is proportional to
+$\theta^{7}(1-\theta)^{13}$. It is largest at $\theta = 0.35$, the observed proportion, and it falls off on both
+sides. Values of $\theta$ near 0.35 make seven recoveries in twenty patients quite probable; a value such as 0.8
+makes the observation very improbable, so the data argue strongly against it.
+
+The likelihood is where the data speak. It does not depend on the prior at all, and two analysts with different
+priors use exactly the same likelihood. What differs between them is the starting position the likelihood
+multiplies.
+
+Notice that the likelihood was written only up to proportionality. The full binomial probability includes a
+counting factor, the number of ways to choose which seven of the twenty patients recovered. That factor is the
+same for every value of $\theta$, so it changes the height of the likelihood curve but not its shape, and the
+rescaling step removes it anyway. This is a general habit of Bayesian calculation: any factor that does not
+involve the unknown quantity can be dropped early, because the posterior is rescaled at the end. Keeping only
+the parts that depend on $\theta$ makes the structure of the update easier to see.
+
+### Why the Beta family is convenient
+
+Multiply a Beta($a$, $b$) prior by the binomial likelihood and collect powers of $\theta$ and $1-\theta$:
+
+$$
+\theta^{a-1}(1-\theta)^{b-1} \times \theta^{s}(1-\theta)^{n-s} = \theta^{a+s-1}(1-\theta)^{b+n-s-1}.
+$$
+
+The product has the shape of another Beta density, with parameters $a + s$ and $b + n - s$. So the posterior is
+Beta($a + s$, $b + n - s$): add the successes to the first parameter and the failures to the second. No integral
+has to be computed, because the rescaling constant of a Beta density is known. This is what conjugacy buys, and it
+is also its limit. Change the prior to a shape outside the Beta family, and the exact calculation disappears; an
+approximation such as the grid in the companion lab takes its place.
+
+![Uniform prior and the Beta(8, 14) posterior for seven recoveries in twenty patients](../assets/figures/unit-02/prior-posterior.svg){fig-alt="Two curves over recovery rates from zero to one: a flat line for the uniform prior and a single-peaked curve for the posterior, peaking near 0.35."}
+
+The figure shows the whole update at once. The flat prior line says that every rate was equally plausible
+beforehand. The posterior curve rises to a peak near 0.35 and is nearly zero above 0.7, so after the data the
+plausible rates are concentrated in the lower half of the interval.
+
+## Worked example: seven recoveries in twenty patients
+
+Start with the uniform prior, Beta(1, 1), because the clinic has no earlier data on this program. The data are
+$s = 7$ recoveries in $n = 20$ patients, so there are 13 non-recoveries. The update adds 7 to the first
+parameter and 13 to the second: the posterior is Beta(8, 14).
+
+Now read the posterior. Its mean is $8/(8 + 14) = 8/22$, about 0.364. Its mode, the single most plausible rate,
+is $(8 - 1)/(8 + 14 - 2) = 7/20 = 0.35$, the observed proportion. The mean sits slightly above the mode because the
+uniform prior behaves like one earlier success and one earlier failure, which pulls the estimate a little toward
+one half. With only twenty patients that pull is visible; with two thousand it would not be.
+
+The clinic's decision question was whether the rate is likely to exceed a third. The posterior probability that
+$\theta$ exceeds one third is the area under the Beta(8, 14) curve to the right of one third. A statistics program
+reports it as about 0.60. So the data make it somewhat more likely than not that the program beats the clinic's
+current rate, but far from certain. That sentence, with its honest hedge, is the kind of statement a posterior
+supports and a single proportion does not.
+
+### Reading the posterior's spread
+
+A mean alone hides how uncertain the conclusion is. The central 95 percent of the Beta(8, 14) posterior runs from
+about 0.18 to about 0.57. Read literally, the analysis says that the recovery rate is very probably somewhere in
+that range, and that values below 0.18 or above 0.57 are hard to reconcile with a flat prior and seven recoveries
+in twenty patients. The range is wide because twenty patients are few. It narrows as data accumulate, roughly in
+proportion to one over the square root of the number of patients.
+
+![The Beta(8, 14) posterior with its central 95 percent range shaded](../assets/figures/unit-02/posterior-range.svg){fig-alt="A single-peaked posterior curve over recovery rates with a shaded band from about 0.18 to about 0.57 marking the central 95 percent of its area."}
+
+The shaded band in the second figure is that central range. Notice that it is not symmetric around the peak: the
+posterior has a longer tail toward higher rates, because rates near zero are cut off by the boundary of the
+interval. A symmetric interval of the form estimate plus or minus a margin would misdescribe this shape.
+
+This range is often called a credible interval, and its reading differs from the confidence interval of a first
+statistics course. A 95 percent confidence interval describes a procedure: over many repetitions of the study,
+intervals built that way would contain the true rate about 95 percent of the time. A 95 percent credible interval
+describes this one posterior: given the prior and these data, the probability that the rate lies in the range is
+0.95. With a flat prior and a moderate amount of data the two intervals are often numerically close, which is
+why they are easy to confuse. They answer different questions, and the Bayesian one is the question the clinic
+actually asked about its own program.
+
+### Carrying the idea to a new setting
+
+The same two-parameter update works for any proportion with independent binary outcomes. A small online shop
+records 30 purchases among 200 visitors to a redesigned page. From earlier redesigns it believes conversion rates
+near ten percent are typical, and it encodes that belief as a Beta(2, 18) prior, which has mean $2/20 = 0.10$ and
+behaves like twenty earlier visitors. The update adds 30 to the first parameter and 170 to the second: the
+posterior is Beta(32, 188), with mean $32/220$, about 0.145. The observed proportion is $30/200 = 0.15$, and the
+posterior mean sits just below it, pulled slightly toward the prior's ten percent. Nothing about the calculation
+changed except the numbers: prior counts plus observed counts.
+
+## Worked example: how much the prior matters
+
+The first worked example used a flat prior. Suppose instead that a colleague argues from a similar program at
+another clinic that recovery rates near one half are most plausible, and proposes a Beta(10, 10) prior. How much
+does that change the conclusion from the same seven recoveries in twenty patients?
+
+The update is identical in form. Adding 7 and 13 gives a Beta(17, 23) posterior, with mean $17/40 = 0.425$. The
+flat-prior posterior had mean 0.364, so the colleague's prior moves the estimate up by about six percentage points.
+That is a real difference, and it comes from the prior behaving like eighteen earlier patients, nearly as many as
+the twenty new ones. With this little data, the prior matters, and an honest report shows both analyses.
+
+Now imagine the clinic had seen 70 recoveries in 200 patients, the same observed proportion. The flat prior gives
+Beta(71, 131), with mean about 0.351. The colleague's prior gives Beta(80, 140), with mean about 0.364. The two
+estimates now differ by about one percentage point, because 200 new patients outweigh the eighteen that the prior
+behaves like. This is the general pattern: priors matter when data are scarce and fade when data are plentiful,
+and the way to find out which case you are in is to try more than one reasonable prior.
+
+A sensitivity check of this kind has three steps. First, choose a small set of priors that informed people could
+defend, such as a flat prior, a prior centered on an earlier study's rate, and a skeptical prior centered on the
+clinic's current rate. Second, run the same update under each and put the posterior means and central ranges side
+by side. Third, ask whether the decision would change: if every defensible prior leads the clinic to the same
+choice, the choice is robust to the prior; if the choice flips, the honest conclusion is that the data do not yet
+settle the question. The check costs a few lines of arithmetic with a conjugate prior, and it turns a possible
+objection to the analysis into part of the analysis.
+
+## Reporting a posterior in words
+
+A posterior is a whole distribution, but a report has to be read by people who will not look at the density.
+A useful report names the prior and why it was chosen, states the data, gives the posterior mean or mode with a
+central range, and then answers the decision question directly. For the clinic, such a report could read: with a
+flat prior and seven recoveries among twenty patients, the recovery rate is most plausibly around 0.35 to 0.36,
+very probably between 0.18 and 0.57, and there is about a 60 percent chance that it exceeds the current rate of
+one third. A colleague's prior centered on one half moves the central estimate to about 0.43, so the conclusion
+depends noticeably on the prior at this sample size, and more patients would settle the question.
+
+Each clause of that report does work. Naming the prior lets a reader repeat the analysis with a different one.
+The central range keeps a single estimate from sounding more precise than twenty patients allow. The final
+sentence tells the decision maker how fragile the conclusion is, which is often the most useful thing a small
+study can say.
+
+## A misreading to avoid
+
+A tempting misreading is that a flat prior lets the data speak with no prior influence at all, so that the
+posterior mean should equal the observed proportion. It does not. The Beta(1, 1) prior behaves like one earlier
+success and one earlier failure, and it moved the clinic's estimate from 0.35 to about 0.364. The influence is
+small and it shrinks as data accumulate, but it is not zero, and calling a flat prior neutral hides a choice that
+was made. The accurate statement is that a flat prior is a weak prior. Its influence is easy to measure, as the
+second worked example shows, and it should be reported like any other.
+
+## Try it yourself
+
+1. Write the posterior for a Beta(2, 2) prior after 3 successes in 10 trials, and compute its mean.
+2. Explain in one sentence why the posterior mean from question 1 lies between the prior mean and 0.3.
+3. Repeat the clinic's flat-prior update with 14 recoveries in 40 patients and compare the posterior mean with 0.364.
+4. Describe a situation in which you would choose a Beta(10, 10) prior, and one in which you would not.
+
+To check your work on the first question: the posterior is Beta(5, 9), whose mean is 5/14, about 0.357. For the
+third, the posterior is Beta(15, 27), whose mean is 15/42, about 0.357, a little below the twenty-patient estimate
+because the flat prior's pull weakens as the data double.
+
+## Where to read more
+
+The open text covers Beta priors, conjugate updating, and reading posterior intervals in its chapters on
+proportions: [the open Bayesian text](https://example.org/synthetic-bayes-text). Read its discussion of prior
+sensitivity alongside the second worked example here.
+
+## Where this goes next
+
+The companion lab computes the same posterior a second way, on a grid, and shows which summaries a grid recovers
+easily and which need a finer grid: [Lab: Approximating a posterior on a grid](../labs/unit-02.qmd). The
+orientation in [unit 1](unit-01.qmd) states the three ingredients this unit computed with, and the
+[course home](../index.qmd) lists everything else.

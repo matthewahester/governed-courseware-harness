@@ -1,0 +1,10 @@
+# SYNTHETIC bad fixture — INERT. required mode: the page makes an executable claim but NO record covers it.
+# Expected: BLOCK (in required mode an uncovered executable claim is an error).
+schema_type: executable_claims_evidence
+bad_for: [executable_claims_evidence]
+warn_for: []
+executable_claims_mode: required
+page_ref: labs/w06_permutation.qmd
+public_claim_lines:
+  - "rand_p                       # -> 0.058 with this seed"
+records: []

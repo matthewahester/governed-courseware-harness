@@ -1,0 +1,10 @@
+# SYNTHETIC bad evidence bundle — claims artifact ownership. Release Review owns no domain. Expected: BLOCK.
+schema_type: release_review_evidence_bundle
+bad_for: [release_review_evidence_bundle]
+expect_error_contains: "claims artifact ownership"
+bundle_id: rr-bad-02
+lane: none
+owns_artifact_domain: true
+reviewed_artifacts:
+  - {ref: "_state/build/exmp-200-site", role: build_site, status: reviewed, surface: private}
+boundary_statement: "private; reference-only"

@@ -1,0 +1,507 @@
+# v3 canonical template-profile record — a COURSE-FAMILY page-anatomy profile.
+#
+# This is the FIRST REAL INSTANCE of the reusable course-family profile model, not the model itself. The
+# model is contract:course_family_page_profile; the engine that consumes it is generic
+# (scripts/polish_profile_eval.py) and contains no Integral Transforms identifier of any kind. Everything
+# course-specific about this family lives here, as data.
+#
+# Evidence basis: the completed read-only page-anatomy analysis of the 15 public lesson notes
+# (_state/polish/integral_transforms_page_anatomy_01/: corpus_manifest.yml, page_anatomy_matrix.yml,
+# heading_matrix.csv, page_family_analysis.md, profile_crosswalk.yml, preliminary_findings.yml).
+#
+# It SHAPES review. It certifies nothing and authorizes nothing.
+#
+# RENAMED 2026-07-30, on the owner's ratified decision `derivation_family_is_misnamed` (option A). It was
+# `course_family_page_anatomy_integral_transforms_public_notes`, named for the one course it was first drawn
+# from. Reading the PUBLISHED portfolio showed the name does not predict membership: this family's
+# best-fitting published member is `nonparametrics` — "Resampling, Nonparametric & Robust Methods", a
+# STATISTICS course — which binds 8/10 of these roles against 4/14 of the assembled weekly-note profile.
+# The family is a HOUSE STYLE (a reading-guide unit note with an accessibility beat and a descriptive
+# assessment beat), not a discipline. Only the id, filename and title changed; no role, label, anchor,
+# applicability, posture or threshold was touched.
+
+id: template_profile:course_family_page_anatomy_reading_guide_unit_note
+kind: template_profile
+template_kind: course_family_page_anatomy
+version: 0.1.0
+title: Reading-guide unit note anatomy (course family)
+surface: public
+lifecycle: active
+intended_artifact_family: >
+  Public, source-informed lesson notes for the graduate/PhD-exam Integral Transforms course
+  (page_standard: math_derivation) — the 15 unit notes under notes/, excluding the navigation landing page.
+selection_evidence: >
+  The generic template_profile:page_anatomy_public_course_page expects a visible Markdown H1 plus
+  Overview / Worked Example / Practice. Applied to this family it misreads all 15 notes (0 Markdown H1s
+  because the title comes from YAML front matter; no section named Overview or Practice; "Worked example"
+  differs from "Worked Example" by case), which would manufacture roughly 45 false findings. This family
+  profile records the anatomy the corpus actually has.
+# --- ACTIVATION (human-reserved, recorded outside this profile) --------------------------------------
+# A profile may not approve itself. This block NAMES the independent decision record that activated it; the
+# record names this profile id and this exact version back, and check:authoring_profile_ratification refuses
+# the signature unless both halves hold and this profile is `lifecycle: active`. A stale-version signature
+# binds nothing.
+selection_decision_ref: decisions/authoring/weekly_course_profile_ratification.yml
+activated_by_decision: derivation_family_is_misnamed
+activated_option: A_rename_to_reading_guide_unit_note
+activated_on: "2026-07-30"
+activation_consequence: >
+  Its roles now produce BLOCKING structural findings for a page selected onto this family. Before activation every role-derived finding was demoted to advisory with its reason recorded
+  (check:page_observed_anatomy). Activation is what turns them blocking; nothing else changed.
+# --- SUPERSEDED IDENTITIES (added 2026-07-31) ---------------------------------------------------------
+# A RENAME IS A BREAKING CHANGE TO HISTORY, and the previous tranche discovered that the hard way. Retiring
+# this record's former id made every durable record that pinned it unreadable: polish_supersession classified
+# a real historical operation `unsupported` — correctly, and for the reason its own code gives, that "a pin
+# naming a record that no longer exists also breaks the CURRENT resolution ... what changed cannot be shown,
+# so the earlier operation cannot be honestly described." Three reinspection cases had to be skipped.
+#
+# The fix is not to rewrite `_state/` to match the new name. That would make history read as though the
+# rename never happened, which is the one thing the supersession layer exists to prevent. It is to keep the
+# retired id RESOLVABLE as a superseded alias, so:
+#   * historical receipts, decisions and migration evidence stay readable;
+#   * the supersession delta can report an identity_change instead of an unreadable pin;
+#   * the retired id is REFUSED for new selection (polish_resolver._pin), so nothing new binds to it;
+#   * there are never two ACTIVE identities — the alias carries lifecycle `superseded`, not `active`.
+superseded_ids:
+  - id: template_profile:course_family_page_anatomy_integral_transforms_public_notes
+    superseded_on: "2026-07-30"
+    superseded_by_decision: derivation_family_is_misnamed
+    decision_record: decisions/authoring/weekly_course_profile_ratification.yml
+    reason: >
+      The retired name asserted a discipline the published corpus contradicts: this family's best-fitting
+      published member is nonparametrics, a STATISTICS course. Only the identity changed - no role, label,
+      anchor, applicability, posture or threshold moved with it.
+    selectable_for_new_work: false
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+# authority-safe: a template SHAPES artifacts; it may not override any control/boundary/release/correctness/source/security
+overrides_controls: false
+does_not_override:
+  - boundary
+  - release
+  - correctness
+  - source
+  - security
+# --- what this profile explicitly does NOT confer (checked structurally AND at runtime) ---
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+# --- department controls this profile defers to; a `required` expectation may cite only these ---
+inherited_controls:
+  - control:boundary_public_private_lms
+  - control:course_site_family_profile
+  - policy:polish_format_consistency
+
+# --- title model -----------------------------------------------------------------------------------
+# Evidence: 15/15 notes carry a YAML front-matter `title`; 15/15 have a Markdown H1 count of 0.
+title_policy:
+  yaml_title: required
+  markdown_h1: prohibited_as_duplicate
+  permitted_title_source_combinations:
+    - [yaml_title]
+  authority_basis:
+    kind: inherited_control
+    ref: control:course_site_family_profile
+    evidence: >
+      A public course page carries exactly one visible title; a Markdown H1 alongside the YAML title would
+      render the page title twice. Family layout/house-style consistency is that control's remit.
+
+# --- deterministic label matching -------------------------------------------------------------------
+match_policy:
+  default_mode: normalized
+  prefix_separators: ["-", ":"]
+
+# --- variants ---------------------------------------------------------------------------------------
+# `orientation_unit` RELAXES expectations, so the engine requires it to be selected by a durable
+# profile-declared rule. The front-matter corroboration is recorded as evidence and is never decisive —
+# a page cannot talk itself into the easier variant.
+trusted_metadata_fields:
+  - module
+  - week
+  - page_standard
+variants:
+  - variant_id: instructional_unit
+    default: true
+    title: Instructional unit (weeks 02-15)
+    selection_rules: []
+    evidence: "14/15 notes; the standard ten-section teaching skeleton."
+  - variant_id: orientation_unit
+    title: Orientation unit (the Foundations opener)
+    selection_rules:
+      - source: profile_declared_path_pattern
+        pattern: "notes/week-01-*.qmd"
+        role: decisive
+      - source: artifact_metadata
+        field: module
+        equals: Foundations
+        role: corroborating
+    evidence: >
+      The opening unit substitutes a families-gallery + diagonalization + recognition framing for the
+      standard worked-example-plus-convention-trap pair and omits the per-example convention audit. The
+      departure is documented in the note's own verification gate ("applied in full from Unit 2 onward")
+      and in notes/index.qmd. It is a deliberate design, not a defect.
+unresolved_variant_behavior: review_required
+order_policy: advisory
+
+# --- semantic structural roles ----------------------------------------------------------------------
+# role_id is the SEMANTIC identity. preferred_label / accepted_labels / accepted_anchors are this family's
+# display vocabulary. The two are deliberately separate so a label difference can never be reported as a
+# missing role.
+structural_roles:
+  # INSTRUCTIONAL FUNCTIONS ADDED 2026-07-30, and the reason is a defect this profile was carrying silently.
+  # This record declared ten roles and NOT ONE `instructional_function`. The role bindings worked — the
+  # observer matched 10/10 headings on a real unit — but the FUNCTION view was empty, so every check that
+  # reasons in function vocabulary saw nothing. Preflighting integral-transforms Week 6 through
+  # control_profile:authoring_weekly_course_page_reading_guide_unit_note reported:
+  #
+  #     worked_examples     not_started  "the selected anatomy profile declares no role carrying the
+  #                                       worked-example instructional function"
+  #     practice            absent       "the selected profile declares no role carrying the
+  #                                       independent-practice function"
+  #     learning_outcomes   absent       "the selected profile declares no role carrying the
+  #                                       learning-outcome function"
+  #
+  # All three beats are on the page — "Worked example - ...", "Check your understanding (ungraded)",
+  # "Learning goals" — and all three were bound as ROLES. The composition looked complete and evaluated three
+  # of its parent's structural expectations against nothing. That is the quiet version of the failure the
+  # whole observed-evidence layer exists to remove: not a check that reports wrongly, a check that reports
+  # `not_started` with an honest-sounding reason forever.
+  #
+  # The mapping below is the semantic identity each role already claimed in its own rationale. Nothing about
+  # the roles, labels, anchors, or applicability changed.
+  - role_id: learning_goals
+    instructional_function: fn_learning_outcomes
+    expectation_group: unit_structural_spine
+    preferred_label: "Learning goals"
+    accepted_labels: ["Learning goals", "Unit goals"]
+    accepted_anchors: ["learning_goals"]
+    label_policy: preferred_enforced
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 10
+    applicability:
+      default: required
+    authority_basis:
+      kind: human_profile_decision
+      evidence: "15/15 notes open with this section under {#learning_goals}; awaiting human approval of the family profile."
+    rationale: "Every unit states what the reader should be able to do; it anchors the unit's own assessment boundary note."
+    evidence: "15/15 present at H2 with the {#learning_goals} anchor."
+
+  - role_id: concept_development
+    instructional_function: fn_concept_development
+    expectation_group: unit_structural_spine
+    preferred_label: "The idea"
+    accepted_labels: ["The idea", "The core idea"]
+    accepted_anchors: ["concept_development"]
+    label_policy: preferred_enforced
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 20
+    applicability:
+      default: required
+    authority_basis:
+      kind: human_profile_decision
+      evidence: "15/15 notes carry the conceptual development under {#concept_development}."
+    rationale: "The structural exposition the course's index page names as the spine of each unit."
+    evidence: "15/15 present at H2 with the {#concept_development} anchor."
+
+  - role_id: worked_example
+    instructional_function: fn_worked_example
+    expectation_group: unit_structural_spine
+    preferred_label: "Worked example"
+    accepted_labels: ["Worked example"]
+    accepted_anchors: ["worked_example"]
+    match_mode: normalized_prefix
+    prefix_separators: ["-", ":"]
+    label_policy: aliases_equal
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 30
+    applicability:
+      default: required
+      orientation_unit: advisory
+    authority_basis:
+      kind: human_profile_decision
+      evidence: "14/15 notes title this 'Worked example - <topic>'; week 01 anchors {#worked_example} on a differently-titled section."
+    rationale: >
+      Each unit carries one fully worked derivation. The topic suffix is expected to vary, so the label is
+      matched by governed prefix and the per-unit suffix is never a difference.
+    evidence: >
+      14/15 titled "Worked example - <topic>" at H2 with {#worked_example}; the orientation unit carries
+      the same anchor on "Diagonalization - why it works", so the role is recognized there by its anchor.
+
+  - role_id: convention_warning
+    instructional_function: fn_misconception
+    expectation_group: convention_and_recognition_devices
+    preferred_label: "A convention trap"
+    accepted_labels: ["A convention trap", "A convention pitfall"]
+    label_policy: preferred_enforced
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 40
+    applicability:
+      default: human_decision_pending
+      orientation_unit: not_applicable
+    rationale: >
+      The recurring device that names the convention a reader is most likely to get wrong. Near-universal,
+      but pedagogically substitutable — whether its absence should be flagged is a human decision, recorded
+      in unresolved_decisions below and NOT answered by this profile.
+    evidence: "14/15 present (weeks 02-15); the orientation unit omits it by design."
+
+  - role_id: understanding_check
+    instructional_function: fn_independent_practice
+    expectation_group: unit_structural_spine
+    preferred_label: "Check your understanding (ungraded)"
+    accepted_labels: ["Check your understanding (ungraded)", "Check your understanding"]
+    label_policy: preferred_enforced
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 50
+    applicability:
+      default: required
+    authority_basis:
+      kind: human_profile_decision
+      evidence: "15/15 present; the family's ungraded self-check, explicitly marked ungraded to keep the public/LMS boundary legible."
+    rationale: "The family's public, ungraded recognition check — the analogue of a generic 'Practice' section."
+    evidence: "15/15 present at H2, all carrying the '(ungraded)' qualifier."
+
+  - role_id: convention_verification_audit
+    instructional_function: fn_verification_status
+    expectation_group: unit_structural_spine
+    preferred_label: "Convention & verification audit"
+    accepted_labels:
+      - "Convention & verification audit"
+      - "Convention and verification audit"
+    label_policy: preferred_enforced
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 60
+    applicability:
+      default: required
+    authority_basis:
+      kind: human_profile_decision
+      evidence: "15/15 present, each containing the .verification-gate callout."
+    rationale: >
+      The section in which the unit states the conventions in force and the checks a reader can run. Both
+      the ampersand and the spelled-out forms denote the same section; the ampersand form is the family's
+      preferred display label.
+    evidence: >
+      15/15 present at H2. 14/15 use "Convention & verification audit"; week 15 alone uses
+      "Convention and verification audit". Both are accepted labels for this role, so the difference is a
+      preferred-label style difference and never a missing section.
+
+  - role_id: reading_guide
+    instructional_function: fn_source_provenance
+    expectation_group: unit_structural_spine
+    preferred_label: "Reading guide"
+    accepted_labels: ["Reading guide"]
+    label_policy: preferred_enforced
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 70
+    applicability:
+      default: required
+    authority_basis:
+      kind: human_profile_decision
+      evidence: "15/15 present; cite-only reading routing."
+    rationale: "Routes the reader to the named reference spine without reproducing closed material."
+    evidence: "15/15 present at H2."
+
+  - role_id: accessibility_notes
+    instructional_function: fn_accessibility_note
+    expectation_group: unit_structural_spine
+    preferred_label: "Accessibility notes"
+    accepted_labels: ["Accessibility notes"]
+    label_policy: preferred_enforced
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 80
+    applicability:
+      default: required
+    authority_basis:
+      kind: human_profile_decision
+      evidence: "15/15 present."
+    rationale: >
+      STRUCTURAL presence of the section only. Accessibility CONFORMANCE is a human-reserved sign-off that
+      this profile neither performs nor prepares; it lives in control:accessibility_rendered_review.
+    evidence: "15/15 present at H2."
+
+  - role_id: assessment_boundary_note
+    instructional_function: fn_boundary_note
+    preferred_label: "Assessment (descriptive only)"
+    accepted_labels: ["Assessment (descriptive only)", "Assessment"]
+    label_policy: preferred_enforced
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 90
+    applicability:
+      default: required
+    authority_basis:
+      kind: inherited_control
+      ref: control:boundary_public_private_lms
+      evidence: >
+        The section states, on the public page, that graded work lives in the LMS. Keeping the public/LMS
+        boundary legible on every public page is that control's remit, not this profile's preference.
+    rationale: "The public page's boundary note: what is public and ungraded here, and what is governed by the LMS."
+    evidence: "15/15 present at H2, each containing the .boundary-note callout."
+
+  - role_id: looking_ahead
+    instructional_function: fn_forward_link
+    expectation_group: unit_structural_spine
+    preferred_label: "Looking ahead"
+    accepted_labels: ["Looking ahead"]
+    label_policy: preferred_enforced
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 100
+    applicability:
+      default: required
+    authority_basis:
+      kind: human_profile_decision
+      evidence: "15/15 present as the closing section."
+    rationale: "Closes the unit by naming the next unit's move, which is what makes the hub-and-spoke navigation readable."
+    evidence: "15/15 present at H2 in final position."
+
+# --- common but non-required patterns (advisory; never a gate) ---------------------------------------
+optional_patterns:
+  - pattern_id: opt_source_basis
+    kind: callout_class
+    value: source-basis
+    posture: advisory
+    evidence: "15/15 — the source-hygiene opener."
+  - pattern_id: opt_thisweek
+    kind: callout_class
+    value: thisweek
+    posture: advisory
+    evidence: "15/15 — the unit overview callout."
+  - pattern_id: opt_recognition_drill
+    expectation_group: convention_and_recognition_devices
+    kind: callout_class
+    value: recognition-drill
+    posture: advisory
+    evidence: "15/15 — the choose/reject/predict drill. Posture is pending the open family decision."
+  - pattern_id: opt_misconception
+    expectation_group: convention_and_recognition_devices
+    kind: callout_class
+    value: misconception
+    posture: advisory
+    evidence: "15/15 — the named misconception. Posture is pending the open family decision."
+  - pattern_id: opt_verification_gate
+    kind: callout_class
+    value: verification-gate
+    posture: advisory
+    evidence: "15/15 — sits inside the convention & verification audit section."
+  - pattern_id: opt_boundary_note
+    kind: callout_class
+    value: boundary-note
+    posture: advisory
+    evidence: "15/15 — sits inside the assessment boundary section."
+  - pattern_id: opt_figure_notice
+    kind: callout_class
+    value: notice
+    posture: advisory
+    evidence: "61 figures corpus-wide, each followed by a 'What to notice' .notice block."
+  - pattern_id: opt_convention_reference_link
+    kind: internal_link
+    value: "convention-and-verification-reference.qmd"
+    posture: advisory
+    evidence: "15/15 link the shared public convention-and-verification reference page."
+  - pattern_id: opt_static_code_illustration
+    kind: code_block
+    posture: topic_dependent
+    evidence: >
+      1/15 (a static, non-executed SymPy illustration in the Laplace initial-value unit). Useful where the
+      computation is illustrative; never expected of a unit that does not need it.
+
+# --- permitted structural exceptions ------------------------------------------------------------------
+permitted_exceptions:
+  - exception_id: exc_orientation_unit
+    scope: variant
+    variant: orientation_unit
+    excuses_roles:
+      - convention_warning
+    allows_unmatched_headings: true
+    inherited: false
+    requires_human_confirmation: false
+    rationale: >
+      The orientation unit deliberately substitutes a families gallery, a diagonalization argument, and a
+      recognition framing for the standard worked-example-plus-convention-trap pair, and defers the
+      per-example convention audit to the instructional units. Its own verification gate states this
+      ("applied in full from Unit 2 onward"), and the course index page describes the same design.
+    evidence: >
+      notes/week-01-*.qmd carries 11 H2 sections: the eight-section shared spine plus three
+      orientation-specific sections, and no "A convention trap". Recorded as PF-03 in the prior read-only
+      analysis with recommended disposition "no change — encode as a permitted exception".
+
+# --- open human decision (recorded, NOT answered) -----------------------------------------------------
+unresolved_decisions:
+  - decision_id: pedagogical_device_posture
+    status: unresolved
+    question: >
+      For the Integral Transforms family profile, should the recurring pedagogical devices — "A convention
+      trap" and the recognition-drill / misconception framing — be treated as (A) required family
+      conventions for every instructional unit, so that a future unit omitting one produces a blocking
+      finding; (B) expected-but-advisory patterns, so that an absence is recorded as a warning, never
+      auto-repaired, and a well-motivated alternative device is not flagged; or (C) topic-dependent,
+      expected only of units that teach a convention-sensitive transform?
+    why_human_input_is_needed: >
+      This is a pedagogy-policy decision, not a structural observation. The corpus shows near-universal use
+      but cannot say whether a future omission would be a defect or a legitimate pedagogical choice. It
+      caps at a human-reserved call.
+    affects_roles:
+      - convention_warning
+    affects_patterns:
+      - opt_recognition_drill
+      - opt_misconception
+    decision_options:
+      - option_id: A_required
+        label: "Required family convention (a future omission is a finding)"
+        supporting_evidence: '"A convention trap" in 14/15 (weeks 02-15); recognition-drill and misconception callouts in 15/15.'
+        counter_evidence: "The orientation unit omits the convention trap by design."
+        consequence: >
+          convention_warning becomes a grounded required role for instructional units; an omission produces
+          a probable_inconsistency finding, and a substituted alternative device is flagged.
+      - option_id: B_expected_but_advisory
+        label: "Expected-but-advisory (recorded, never blocking)"
+        supporting_evidence: "The same near-universality, but the devices are pedagogically substitutable."
+        consequence: >
+          convention_warning stays advisory and the two callout patterns stay advisory; an omission is
+          recorded as an advisory difference, never repaired automatically, and a valid alternative device
+          is not flagged.
+      - option_id: C_topic_dependent
+        label: "Topic-dependent (convention-sensitive units only)"
+        supporting_evidence: >
+          The device targets convention-sensitive transforms (the Fourier 2-pi/sign choice, the
+          Riemann-Liouville versus Caputo split, the Mellin strip).
+        consequence: >
+          convention_warning becomes topic-dependent; units that do not teach a convention-sensitive
+          transform are not evaluated against it.
+    recommended_option: B_expected_but_advisory
+    recommendation_reasoning: >
+      The profile's job is to make future review accurate without over-normalizing. Treating the structural
+      spine as expected for its unit class while leaving the pedagogical devices advisory flags real drift
+      (a unit that loses its shape) without punishing a well-motivated substitution, and keeps the profile
+      honest about what it can observe (structure) versus what stays human-reserved (pedagogy).
+    conservative_behavior: advisory
+    current_behavior_until_answered: >
+      convention_warning and the two affected callout patterns are evaluated at advisory posture; their
+      absence produces no blocking failure; one targeted question is raised and the finding waits for a
+      real human answer.
+
+# --- severity tuning (bounded by the engine ceilings; the outcome and finding class are engine-owned) ---
+finding_behavior:
+  preferred_label_difference:
+    severity: low
+    note: "A one-word display difference in a section whose semantic role is unambiguously present."
+
+limitations: >
+  Structural page anatomy only. This profile certifies no pedagogy, no mathematical or statistical
+  correctness, no accessibility conformance, no source legality, and no release readiness, and it confers
+  no authorization of any kind. Its `required` expectations are grounded only where authority_basis names a
+  control the run actually pins, or an active human-approved profile; while this profile is `proposed`, the
+  rest are evaluated at advisory posture.

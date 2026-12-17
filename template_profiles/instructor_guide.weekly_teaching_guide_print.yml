@@ -1,0 +1,264 @@
+# v3 record — template profile of the closed kind weekly_instructor_guide_print_profile.
+#
+# ACTIVE AND SELECTED (2026-10-02) — VALIDATION EVIDENCE REMAINS SYNTHETIC. The standing PRINT
+# presentation a NEW Weekly Instructor Guide plan inherits, and each week of a new Instructor Guide
+# Program plan with it, selected by Matt Hester's recorded owner decision
+# decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-10-02.yml, which this record names
+# back in `selection_decision_ref`; the binding is TWO-WAY. That epoch pins these bytes by digest, so they
+# no longer change in place.
+#
+# HISTORY, kept as history. The PRINT presentation of the second Weekly Instructor Guide
+# format, the teaching guide (mission CURR-WEEKLY-GUIDE-TEACHING-FORMAT-V01-001, 2026-09-30; revised in
+# place at 0.1.0 by its corrective 001, 2026-10-01, when the format became one guide for the whole week,
+# organized by learning objective; revised again in place by its corrective 002, 2026-10-01, for less
+# blank space). It stands BESIDE the first print profile
+# (template_profile:instructor_guide_weekly_guide_print 0.3.0), which is unchanged on disk and stays the
+# paper appearance of every plan that bound an earlier epoch. Until the 2026-10-02 epoch this record was
+# PROPOSED and unselected, and no plan had used it.
+#
+# WHAT IS DIFFERENT. The `layout` block switches the flowing layout on: ONE column; the week overview
+# first, its week map kept on one page; the learning objectives' sections follow the overview directly
+# (since corrective 002 no page is forced between them) and flow one after another, each running as
+# long as it needs; the extra problems follow them on a page of their own, each solution kept with its
+# common wrong turn; table cells wrap; and body type is 11 pt (the first format's is 9.8 pt over a
+# 9.5 pt floor), with every other size raised in proportion. The palette, the five print-native primitives, the adapted-visual rule,
+# the dependency posture, and the clean-output boundary are the first print profile's, unchanged. The
+# composer reads every size, colour, margin, and the line height from here.
+id: template_profile:instructor_guide_weekly_teaching_guide_print
+kind: template_profile
+template_kind: weekly_instructor_guide_print_profile
+version: 0.1.0
+title: Weekly Instructor Guide print presentation, teaching format (one flowing column by learning objective, 11 pt body; SELECTED)
+surface: private
+lifecycle: active
+# The recorded owner decision that SELECTED this record. Two-way: that epoch pins this profile by exact
+# id, version, governed path, and raw SHA-256, and this field names it back.
+selection_decision_ref: decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-10-02.yml
+validation_scope: synthetic_fixture_only   # synthetic evidence only, including its real local prints
+                                           # in isolated temporary worlds; no accessibility or
+                                           # grayscale conformance is certified
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-WEEKLY-GUIDE-TEACHING-FORMAT-V01-001 (2026-09-30) and its correctives 001 and 002
+    (2026-10-01). The layout answers the design basis's finding that the first format's
+    one-page-per-section breaks, two-column meetings, 9.5 pt floor, and unwrapped table cells forced
+    content to be cut to fit a sheet; corrective 001 made the learning objectives' sections flow one
+    after another, and corrective 002 let them follow the overview without a forced page and kept an
+    extra problem's solution with its common wrong turn, so a last line does not spill onto a page of
+    its own. The palette, primitives, and clean-output boundary are carried unchanged from the first
+    print profile.
+intended_artifact_family: weekly_instructor_guide
+artifact_type: weekly_instructor_guide_print
+selection_evidence: >
+  SELECTED on 2026-10-02 by Matt Hester, recorded in the EXTERNAL owner decision named in
+  selection_decision_ref above, which pins this profile by exact id, exact version (0.1.0), governed
+  path, and raw SHA-256, and which this record names back. The selection lives in that record, not in
+  this one. It establishes which paper appearance a new plan inherits, and nothing about accessibility
+  conformance, grayscale legibility for any particular reader, print fidelity on any particular device,
+  or readiness to hand to anyone.
+overrides_controls: false
+does_not_override:
+  - boundary
+  - release
+  - correctness
+  - source
+  - security
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+inherited_controls:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+  - policy:instructor_guide
+  - policy:weekly_instructor_guide
+
+# --- the flowing layout: the declaration that switches it on -------------------------------------------
+layout:
+  flow: flowing_one_column
+  objectives_follow_overview: true         # the objectives' sections follow the overview directly
+  objective_sections_flow: true            # one objective's section follows the last with no page break
+  extra_problems_follow_objectives: true
+  extra_problems_start_new_page: true
+  table_cells_wrap: true
+  week_map_kept_on_one_page: true          # the overview's week map never splits across pages
+  solution_kept_with_wrong_turn: true      # an extra problem's solution and common wrong turn stay together
+  body_line_height: 1.38
+
+# --- page geometry: US Letter, printable margins (a narrower measure for the larger type) -------------
+page:
+  size: letter
+  width_pt: 612
+  height_pt: 792
+  margin_vertical_in: 0.6
+  margin_horizontal_in: 0.75
+
+# --- the compact stone/neutral palette with ONE restrained accent (unchanged) -------------------------
+palette:
+  neutrals:
+    paper: "#ffffff"
+    stone_50: "#f6f5f3"
+    stone_100: "#ecebe7"
+    stone_200: "#d8d6d0"
+    stone_300: "#c3c0b8"
+    stone_700: "#3a3935"
+    stone_900: "#1c1b19"
+    muted: "#605d56"
+    rule_strong: "#444444"
+    wash: "#ececec"
+  accent:
+    name: iron
+    value: "#8a4a2b"
+  accent_rule: >
+    Exactly one restrained accent. Every distinction the accent carries is duplicated by a word or a
+    rule, never by hue alone, so the document survives grayscale printing unchanged in meaning.
+
+# --- typography: the same four categories, every size larger -----------------------------------------
+typography:
+  family_stack: system_sans
+  # (1) PROSE — the reading text of the document, 11 pt
+  body_pt: 11.0
+  body_min_pt: 10.5
+  prose_scope: >
+    ordinary prose and list items on every page, the week overview, every learning objective's
+    section, the worked examples and quick checks, the extra-problem introduction and chooser table,
+    and EVERY extra problem's prompt, full solution (its answer cue), common wrong turn, and optional
+    follow-up. Problem prose is prose, never chrome.
+  # (2) INFORMATION-BEARING VISUAL TEXT
+  visual_text_min_pt: 9.0
+  visual_label_pt: 9.4
+  visual_value_pt: 10.0
+  visual_title_pt: 11.0
+  visual_lead_pt: 10.6
+  visual_scope: >
+    every label, value, axis tick, card line, rung, key line, and caption inside a print-native
+    visual — that is, every glyph whose removal would lose information the figure carries.
+  # (3) COMPACT CHROME
+  chrome_min_pt: 7.5
+  chrome_pt: 8.0
+  chrome_scope: >
+    NON-information-bearing furniture only: the identification strip that opens the overview and the
+    extra problems, the notes-area label, and the problem identity chip. Nothing
+    whose removal would lose information is set at chrome size, and problem prose is never chrome.
+  # (4) FOOTER / DISCLAIMER
+  footer_pt: 9.4
+  footer_scope: >
+    the one governed footer disclaimer that closes the document and the one-line lead of the
+    gathered choices.
+  heading_h1_pt: 18.0
+  heading_h2_pt: 14.0
+  heading_h3_pt: 12.0
+  caption_pt: 9.6
+
+legibility:
+  selectable_text: required
+  color_independence: required
+  layout_integrity: >
+    No clipping, overlap, orphaned heading, unexpected blank page, or margin escape. The composed
+    print stylesheet keeps headings with what follows, keeps a step, a board block, a quick check, a
+    question for the class, the week map, an extra problem's solution with its common wrong turn, and
+    a table row together, keeps a place to stop and the closing footer with what precedes them, and
+    lets everything else flow; the rendered pages are inspected by a human against it, and no
+    automated pass certifies it.
+
+dependencies:
+  external_assets: forbidden
+  scripts: forbidden
+  embedded_fonts: renderer_subset
+  embedded_fonts_verified_at_render: true
+  embedded_fonts_verification: >
+    The produced PDF's own font table is READ at render time and every face it lists must be both
+    embedded and subset; a render whose fonts cannot be read, or which lists a face that is not
+    embedded and subset, FAILS rather than being reported as measured.
+
+# --- the GENERAL print-native visual primitives (closed vocabulary, unchanged) ------------------------
+visual_primitives:
+  - primitive_id: ordered_card_flow
+    cardinality: "2-6"
+    gloss: an ordered flow of labelled cards with separators and an optional habit strip; the
+      composed layout is generated from the ACTUAL card count
+  - primitive_id: semantic_table
+    gloss: a compact data table whose emphasis is word-labelled (a tagged row, a marked cell, a
+      labelled column) with a key of real text, never hue alone; in this layout its cells wrap
+  - primitive_id: card_grid
+    gloss: a small classification grid of labelled cards (an eyebrow word, a term, a cue line, an
+      example line)
+  - primitive_id: comparison_plot
+    gloss: a labelled dot-track comparison — named tracks of values on one shared axis with a
+      marked reference line and printed values beneath
+  - primitive_id: reasoning_ladder
+    gloss: a claim or reasoning ladder — numbered rungs joined by arrows, each a step from a claim
+      toward what the data support
+
+adapted_visual_record:
+  rule: >
+    A source visual (for example a figure on the public course site) is never copied or shrunk into
+    the PDF. It may be adapted into a print-native semantic representation ONLY when the visual's
+    own record states what follows; a visual without an adaptation block is guide-native.
+  required_fields:
+    - source_concept
+    - preserved_information
+  carried_by_every_visual:
+    - primitive
+    - placement
+    - description
+  optional_fields:
+    - posture
+
+# --- extent posture: nothing is cut to fit a page -----------------------------------------------------
+extent:
+  core_pages: >
+    the week overview with its one-page week map, then the learning objectives' sections, which follow
+    the overview directly and flow one after another, each running as long as it needs — a
+    presentation preference the print rules defend, not a validity ceiling, and never a reason to cut
+    content
+  appendix_pages: >
+    the extra problems are a separate section after the objectives' sections: they begin on a new
+    page, flow in one column, may add pages, and no universal total-page count is imposed
+  no_universal_total_page_ceiling: true
+  no_dedicated_feedback_page: true
+
+# --- the clean teacher-facing output boundary (unchanged in substance) --------------------------------
+clean_output:
+  identification_strip: >
+    the overview and the extra problems each open with a one-line identification strip — course,
+    term, week; never a section label, since one guide serves every section — and a right-aligned word
+    naming the block; the objectives' sections follow the overview without one, and continuation
+    pages flow without one
+  title_rule: >
+    the document title is "Week <week number> Instructor Guide - <theme>", followed by one identity
+    line naming the course, its title, the term, and the week's date range; no meeting pattern,
+    weekday, clock time, or section label is printed
+  footer_disclaimer_required: true
+  forbidden_language: >
+    no agent, generation, repository, schema, validator, pipeline, machine-state, digest, or
+    local-path language anywhere in the visible document; the composed text and the extracted PDF
+    text are both screened against the kernel's closed clean-output lexicon
+  page_number_limitation: >
+    the local renderer's paged-media support carries no page-number counters and no script
+    workaround is introduced; the identification strips stand in for running page numbers, and this
+    is recorded as an honest limitation rather than styled around
+
+renderer_reality: >
+  The private render is the locally installed Edge, run headless with an isolated user-data
+  directory, printing the composed self-contained HTML to PDF with browser headers and footers
+  disabled. Fonts are embedded and subset by the renderer. Byte reproducibility is MEASURED by two
+  independent renders and recorded honestly; no cross-machine or cross-version byte claim is made.
+
+non_claims:
+  - universal accessibility conformance of the rendered artifact; the floors and the
+    color-independence rule are legibility obligations, not a conformance standard
+  - that a declared floor or a larger body size makes a page legible to any particular reader
+  - cross-machine or cross-version PDF byte reproducibility; the measurement is local evidence
+  - that any page count is proof of quality; a longer guide is not a better one
+  - that a passing screen proves the visible document is pedagogically apt; a human reads it
+
+limitations: >
+  A SELECTED print profile whose evidence is synthetic only. Selection makes it the paper appearance a
+  new plan inherits; it authorizes no production on its own, and nothing about it is validated against
+  a real course or certified accessible.

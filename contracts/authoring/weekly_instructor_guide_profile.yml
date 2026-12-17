@@ -1,0 +1,241 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (shape + obligations).
+# CANDIDATE record of the Weekly Instructor Guide kernel v0.1 (operating-session proposal, missions
+# CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-001/-002). Nothing here is ratified or activated.
+id: contract:weekly_instructor_guide_profile
+kind: artifact_contract
+version: 0.5.0
+title: Weekly Instructor Guide profile (the authoritative document-shape record)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Corrective mission CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-002 (2026-08-21): the candidate's
+    profile becomes AUTHORITATIVE — a record of its own closed template kind
+    (weekly_instructor_guide_profile) that materially governs document validation and rendering —
+    rather than a loosely accepted instance of the legacy instructor_guide_profile kind, which is
+    restored to its exact committed behavior and left untouched beside this.
+summary: >
+  The document-shape authority of ONE Weekly Instructor Guide: the closed role vocabulary with
+  order, rendered labels, weekly-versus-per-meeting multiplicity, applicability (required,
+  machine-evaluable conditional, advisory), body-versus-record-only treatment, contributing
+  registers, permitted source authorities, permitted human-control relationships, the
+  unresolved-question treatment, the governed footer text, and the output-extent posture. The
+  kernel pins exactly one such record by identity, template kind, version, path, digest, lifecycle,
+  and surface; the document checker, package checker, and composer read shape from the pinned
+  record and never trust document fields for what the profile owns.
+what_it_does_not_do: >
+  It selects nothing and activates nothing: lifecycle proposed grounds nothing, no selection record
+  exists, none may be fabricated, and validation_scope synthetic_fixture_only means the profile
+  supports explicitly synthetic validation and authorizes NO real production. An active legacy
+  instructor_guide_profile (including template_profile:instructor_guide_weekly_packet) can never
+  satisfy this kernel: the template kind itself refuses.
+required_fields:
+  - schema_type_note         # profiles carry id/kind/template_kind rather than schema_type; see identity
+  - id                       # template_profile:<name>
+  - kind                     # template_profile
+  - template_kind            # the closed literal weekly_instructor_guide_profile
+  - version
+  - title
+  - surface                  # private
+  - lifecycle                # proposed (this candidate); an activation is a separate governed act
+  - validation_scope         # the closed literal synthetic_fixture_only while lifecycle is proposed
+  - provenance
+  - intended_artifact_family # weekly_instructor_guide
+  - artifact_type            # weekly_instructor_guide
+  - granularity              # one_week
+  - audience                 # course_offering_instructor (ONE actual course offering)
+  - selection_evidence       # prose stating no selection exists; never a selection itself
+  - overrides_controls       # exactly false
+  - does_not_override        # must include boundary, release, correctness, source, security
+  - grants_no_authority      # closed all-false block
+  - inherited_controls       # must include the boundary core, release authority, and both governing policies
+  - registers                # the complete closed register vocabulary with governed display labels
+  - teaching_controls        # the closed seven-control set
+  - decision_kinds           # exactly teaching_control and accessibility_planning
+  - unselected_controls_stay_open
+  - presentation             # body_marks none, the review-copy status banner, drafted cue,
+                             #   unresolved-question lead, title rule, footer_text, and the
+                             #   bounded notes_lines (0-8; zero is valid)
+  - appendix                 # the instructor-only extra-practice block: its ungraded heading,
+                             #   its reserve-posture introduction, the RENDERER-DERIVED chooser,
+                             #   and the end-of-appendix disclaimer position
+  - extra_problem_reserve    # the plan-declared reserve, its per-meeting floor, the
+                             #   flexible-problems allowance, the no-fixed-total posture, the
+                             #   closed problem field list, and the exact origin literal
+  - meeting_scope_derivation # the closed schedule-derived meeting axis (no weekday list)
+  - assessment_projection    # the closed projection reference incl. synthetic_only and excluded_and_why
+  - condition_vocabulary     # the closed machine-evaluable condition ids
+  - roles                    # the closed role set; see role_entry_fields
+  - output_extent
+  - non_claims
+  - limitations
+role_entry_fields:
+  - role_id                  # unique; THE closed role vocabulary — a document role outside it refuses
+  - scope                    # guide | meeting (multiplicity: once, or once per schedule-derived meeting)
+  - label                    # the rendered heading; the composer uses THIS, never a document field
+  - render_as                # list | prose
+  - register                 # one attributable register, or mixed
+  - contributing_registers   # iff mixed; two or more attributable registers
+  - child_claim_attribution  # iff mixed; the literal required
+  - allowed_sources          # closed subset of {syllabus, schedule, public_course, projection, profile};
+                             #   REQUIRED where derived or common claims may appear
+  - allowed_controls         # closed subset of the seven teaching controls; the ONLY controls a
+                             #   selected claim in this role may cite
+  - allows_visuals           # exactly true where the role may carry a print-native visual at
+                             #   its point of use; absent means the role admits none
+  - max_claims               # an integer bound where the role's set is deliberately small
+  - allowed_decision_kinds   # alternative to allowed_controls for accessibility_planning roles
+  - applicability            # required | conditional | advisory
+  - condition_id             # iff conditional; from condition_vocabulary; presence is EXACTLY
+                             #   condition-true, absence is exactly condition-false
+  - required_kind            # presence, iff required and guide_suggestion contributes
+  - presentation_policy      # body_only | body_or_record | record_only
+  - unresolved_treatment     # render_question_at_point_of_use | (absent = record_only treatment);
+                             #   only control-bearing roles may declare it, and record-only
+                             #   treatment is legitimate ONLY where this record declares it
+  - order_index              # total order within the role's scope block; the composer sorts by THIS
+  - claim_ceiling
+  - non_claim
+the_pin_is_exact: >
+  The kernel resolves the profile from the plan's pin and refuses unless ALL of: record id equals
+  the pinned identity; kind is template_profile; template_kind is weekly_instructor_guide_profile;
+  version equals the pin exactly; the record path equals the pin and lies under
+  template_profiles/; the record bytes hash to the pinned digest; lifecycle is proposed (while this
+  candidate stands) and recorded in the plan's resolution; surface is private; granularity is
+  one_week; audience is course_offering_instructor (CORRECTED V01-006: this clause demanded an
+  audience literal the kernel explicitly REFUSES, so a profile built from this contract would have
+  been rejected by the runtime, while the same record states the correct value 59 lines earlier). A wrong identity, kind, version, lifecycle,
+  surface, path, or digest refuses by name, and the legacy weekly-packet profile refuses on KIND
+  before anything else is measured.
+materiality: >
+  The profile is consumed, not echoed: document role instances carry only {role_id, scope, status,
+  reason, claims}; labels, order, render_as, multiplicity, applicability, presentation policy,
+  register constraints, source constraints, control constraints, unresolved-question treatment,
+  the footer text, and the writable-notes rendering are read from the pinned record at validation
+  and at composition. A document that invents a role, misorders roles, mislabels nothing (it
+  carries no labels to mislabel), wrongs a multiplicity, prints a record-only role, cites a source
+  a role does not permit, or cites a control a role does not permit refuses against the profile.
+decision_kinds_are_this_record_s_declaration: >
+  ADDED V01-007, and the two questions are kept apart deliberately.
+  WHAT THIS PROFILE VERSION DECLARES: at v0.5.0, exactly `teaching_control` (carrier control_ref)
+  and `accessibility_planning` (carrier none, typing no value, admissible at term scope). That is a
+  fact about this version, not a permanent ceiling.
+  WHAT THE RUNTIME CAN GENERICALLY ENFORCE: any kind whose declared CARRIER is one it binds
+  (`control_ref` or `none`), whose declared VALUE SHAPE is one it validates, and whose declared
+  SELECTION SCOPES are drawn from term/week/meeting — with exactly one control-bearing kind, since
+  that binding is implemented once. ESTABLISHED BY EVIDENCE AT V01-008: validator cases WG149 and
+  WG150 build a complete profile world in a temporary directory, rename the control-bearing kind,
+  repin the temporary plan to the recalculated digest, and drive profile validation, instructor-input
+  loading, the carried-decision index, resolved plan decisions, selected-claim document validation,
+  package validation, and production through the real successor chain — proving the renamed kind
+  succeeds with no code edit and the retired name refuses in that same world. Before V01-008 this
+  sentence was an unexercised claim. A profile may rename, add, or remove a supported kind and every
+  consumer follows: instructor-input validation, the carried plan decisions, document selected-claim
+  validation, package validation, and composition-relevant role validation all read the same
+  normalized model. NO consumer holds a kind name of its own — the last such literal, in document
+  validation, was removed at V01-007.
+  A kind declaring semantics the runtime cannot enforce is refused at profile-validation time; that
+  is the honest boundary between what the profile decides and what the runtime can carry.
+the_pin_is_checked_at_two_depths_and_they_are_different: >
+  STATED EXACTLY (V01-007), because a single sentence claiming that all three sites run the full
+  resolver would be false. There is ONE shared invariant, used at two depths.
+  THE STRUCTURAL CHECKER (check:weekly_instructor_guide_plan_structure) runs the complete LEXICAL
+  pin grammar — all five keys required, closed key set, slot template_kind, a 64-hex digest, and a
+  record_path every component of which is a plain repository name beneath template_profiles/. It
+  touches no filesystem at all, by design: it validates a record's structure, not a world.
+  THE KERNEL AND THE PACKAGE CHECKER run that same lexical grammar and then the FULL resolution: a
+  per-segment link/junction/reparse sweep, real-path containment beneath this repository's own
+  template_profiles directory, a regular-file test, the exact SHA-256 verified BEFORE the bytes are
+  parsed, and only then identity, kind, version, surface, lifecycle, and validation scope.
+  So a pin that passes the structural checker is not yet known to be safe to open; a pin that passes
+  the kernel or package resolver is. Neither record may claim the other's depth.
+the_profile_is_the_control_authority: >
+  CORRECTED AT V01-005, because the direction was backwards. This record's `teaching_controls` block
+  was previously validated AGAINST a hard-coded table inside the runtime, which made the declaration
+  an enforced mirror rather than the authority it claims to be. The direction is now inverted:
+  control identities, selection scopes, option sets, and value shapes are READ FROM this record and
+  passed into instructor-input, plan, document, and package validation as ONE normalized
+  representation. No second table of control semantics exists anywhere.
+  .
+  What the runtime still decides, because a profile cannot decide it for itself: the closed
+  vocabulary of SCOPES a declaration may name (term | meeting), and the closed set of value SHAPES
+  the runtime can actually enforce (sentence | confusion_list | scope_pair). A profile declaring a
+  shape nothing can validate is decoration and refuses at profile-validation time. Decision KINDS
+  are likewise this record's own declaration, validated for well-formedness plus the one
+  structurally special kind the runtime binds — `teaching_control`, the kind that carries a
+  control_ref.
+  .
+  THE AUTHORITY IS DIGEST-BOUND OR IT IS NOTHING. A plan pins this record by exact repository path
+  AND exact SHA-256; both are REQUIRED, the path must lie inside template_profiles/, and identity is
+  asserted after loading. The earlier arrangement resolved a pin by SCANNING for a record carrying a
+  matching id, with the digest optional — under which a plan could silently adopt whatever record on
+  disk happened to carry that id, and take its control semantics from it.
+  .
+  Materiality is proven in BOTH directions and without a code edit: tightening a declaration (a
+  re-scoped control, a narrowed option set, a swapped value shape, a dropped control) refuses a
+  record the canonical profile admits, and WIDENING an option set ADMITS a value the closed set
+  refused. A check that only ever refuses would be indistinguishable from a hard-coded table.
+teaching_format: >
+  ADDED IN PLACE, VERSION AND FIRST-FORMAT MEANING UNCHANGED (mission
+  CURR-WEEKLY-GUIDE-TEACHING-FORMAT-V01-001 and its correctives 001 to 003, 2026-10-01; its current
+  state updated in place at the 2026-10-02 activation). It describes a SECOND format, selected and
+  active since Matt Hester's owner epoch of 2026-10-02 (the standing default for new plans, while a
+  plan bound to an earlier epoch keeps the first format), which applies only when the pinned content
+  profile
+  declares a `teaching_format` block and the pinned print profile a flowing `layout`; the two halves
+  come as a pair or a record refuses as MISMATCHED PAIR. Everything above keeps its first-format
+  meaning exactly, and a first-format record, profile, or reserve reads exactly as before.
+  A teaching-format content profile declares `teaching_format` {format_id teaching_guide,
+  authoring_standard control:weekly_teaching_guide_authoring_standard (advisory, reviewer-judged),
+  gathered_questions_label, objective_spine {objectives_role week_learning_goals, section_label},
+  structured_blocks {worked_examples per objective, quick_check per objective}, graded_work
+  excluded, section_neutral true, mechanical_checks_note}. Its roles are a closed table: the
+  overview (week_arc, week_learning_goals as the numbered learning objectives drawn from the public
+  course alone, shared_example, week_materials, accessibility_preparation, homework_questions,
+  provenance_and_limits) and, in the added role scope `objective` (instantiated once per learning
+  objective), objective_takeaways, objective_warm_up, objective_lecture, objective_worked_examples,
+  objective_confusions (drafted claims only, each with student_says), objective_quick_check (labeled
+  not graded, with no lead-in of its own: the week map carries the one statement that a quick check
+  is not an exit ticket), and objective_notes_space. It declares no meeting-scope role, no
+  week_identity or course_outcomes role, no conditional role, and no point-of-use question; no role
+  admits a meeting-scoped control. Roles may add min_claims, claim_extensions (board, subheading,
+  student_says, and the warm-up's topic), lead_in, and content_screen, and render_as gains numbered. The
+  presentation carries one review line with the check-the-numbers caution and no per-claim cue. The
+  reserve replaces the per-meeting floor with min_per_objective and min_total (at least six) and adds
+  the closed task-type and level vocabularies and the variety rules. The profile's own printed
+  strings name no day of the week, meeting pattern, clock time, or minute or hour figure. Since
+  corrective 002 (2026-10-01) the declaration adds `week_map` {label, lead_in}, whose lead-in carries
+  the one statement that a quick check is not an exit ticket and is neither handed in nor graded;
+  `stopping_points` {label, map_label}, which name no class count; `takeaways` {role_id
+  objective_takeaways, required_at_every_objective true}; `shared_example_max_objectives` (1 or 2);
+  `honest_claims` descriptive_unless_objectives_name_inference; and `self_contained_problems` true.
+  The objective table opens with objective_takeaways (a drafted list of two or three claims, advisory
+  in the shared grammar and required by the format); the warm-up admits the `topic` extension; the
+  quick check declares no lead-in; materials draw on the public course only, never the syllabus; no
+  section allows any of the first format's teaching controls, which stay declared so instructor-input
+  records read alike under both formats, and a plan that carries a decision the format does not use
+  is refused at plan time, by name; and the reserve's problem grammar adds `data_source`. Since
+  corrective 003 (2026-10-01) the declarations are unchanged and their meaning is stated as the
+  checks apply it: `honest_claims` holds over the text the guide's author writes, unless a learning
+  objective names a listed inference term, and `self_contained_problems` refuses a listed pointer
+  phrase; the output extent describes the flowing layout, in which the objectives follow the overview
+  directly and only the extra problems open a new page.
+checked_by: check:weekly_instructor_guide_profile
+executable: scripts/_weekly_instructor_guide.py
+validator: scripts/validate_v3_weekly_instructor_guide.py
+reuses: >
+  The register vocabulary and display-label discipline of policy:instructor_guide; the shared
+  boundary core for the private-field scan. The legacy instructor_guide_profile contract, checker,
+  profiles, and selections are UNTOUCHED and validate exactly as committed.
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+human_reserved: >
+  Selecting this profile; activating it; widening any closed set on it; every real-course use.
+limitations: >
+  A shape authority for a synthetic-only candidate. It certifies no pedagogy, no correctness, no
+  accessibility, and no release readiness, and its passing checks are engineering evidence, never
+  acceptance.

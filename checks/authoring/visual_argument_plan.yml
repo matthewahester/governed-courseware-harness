@@ -1,0 +1,47 @@
+id: check:visual_argument_plan
+kind: check
+version: 0.1.0
+title: Statistics-family visual-argument plan (record structural; targets advisory)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true                          # the RECORD is blocking; the density TARGETS are warn-only
+descriptive_only: false
+canonical_path: checks/authoring/visual_argument_plan.yml
+executable: scripts/check_visual_argument_plan.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/authoring/visual_argument_plan.yml + scripts/check_visual_argument_plan.py (Patch 51)
+  disposition: port_with_rewrite
+reads_vocabulary_from: control:statistics_visual_argument_standard   # single source of truth (categories/floors/roles)
+summary: >
+  Read-only structural guard for the visual_argument_plan block (the conditional block inside
+  contract:visual_plan). It binds by EXPLICIT PROFILE SELECTION — the record declares
+  `visual_argument_standard_selection: selected | not_selected`, and that declaration alone decides
+  applicability — and READS control:statistics_visual_argument_standard for its honest evidence categories,
+  page-profile floors, and required-role vocabulary, duplicating none of them. It executes nothing and
+  certifies no correctness/quality/accessibility.
+binding_rebound_2026_07_30: >
+  Owner-ratified decision `family_binding_by_discipline_name` = option B. This check previously matched the
+  week's `course_family` against a stem list, so a course was held to the statistics visual-argument standard
+  because of its NAME. The published portfolio showed the name does not predict the construction: modern-sas
+  matches the `statistic` stem and legitimately carries zero visuals across fifteen weeks (SAS output is
+  tabular), while integral-transforms matches no stem yet carries four to five resolving figures per unit.
+  `course_family` is still REQUIRED metadata on a plan record and may support a human's recommendation; it is
+  no longer read to decide applicability, and the checker's own self-test proves discipline-name binding
+  cannot return through omission, fallback, or fixture default.
+severity_model:
+  block:                                # ERROR — gates the visual_plan ARTIFACT, never release
+    - a stats-family plan with no visual_argument_plan block and no substantive exemption
+    - an invalid/missing block field (intensity/profile/minimums/roles/scaffold doctrine); low intensity without a rationale
+    - a bound artifact with no honest evidence_category (or an unknown one); an unpaired code_scaffold
+    - a required visual role carried by NO artifact, or ONLY by a code_scaffold / decorative_image / off-profile notation_table / contrast-less comparison_table
+    - a worked_examples row with neither visual_artifact_ids nor a no_visual_rationale; a worked example claiming a code_scaffold/decorative_image as its move
+  warn:                                 # advisory unmet_visual_standard — never a release gate
+    - counted artifacts below minimum_visible_artifacts / minimum_example_visuals
+    - minimum_visible_artifacts below the page_profile family floor (unless intensity low with rationale)
+    - a comparison_table without a conceptual_contrast (recorded but does not count)
+  never_automated:
+    - visual quality / sufficiency, pedagogy, mathematical/statistical correctness, accessibility conformance, source legality, release
+limitations: >
+  STRUCTURE + honest counting only. Density/count targets are AUTHORING TARGETS, never correctness or release
+  claims; family floors are defaults, not proof of sufficiency; it mandates no single visual (rationales are
+  first-class). Self-tests over examples/authoring_fixtures/ (clean -> 0/0; bad rejected; below-target warns).

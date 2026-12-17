@@ -1,0 +1,176 @@
+# Synthetic, public-safe input for validate_v3_authoring_runtime.py.
+schema_type: authoring_execution_request
+request_id: authoring-runtime-synthetic-001
+authority:
+  authorization: draft
+  granted_by: "Synthetic Course Owner"
+  source: direct_human_request
+  scope: "Create a local synthetic draft course candidate only."
+intake_brief:
+  schema_type: course_brief
+  syllabus_present: true
+  syllabus_status: syllabus_like
+  intended_run_purpose: author
+  requested_authorization: draft
+  materials_inventory:
+    - ref: request:synthetic-syllabus-summary
+      role: human-supplied syllabus-like input
+  source_access_limits: "Only the explicit synthetic request data may be used; no external source is mined."
+  context_constraints_unknowns: "Delivery, correctness, accessibility, source rights, and release decisions remain open."
+  embedded_imperatives: []
+  production_authorized: false
+charter_confirmation:
+  value: human_confirmed
+  confirmation_ref: human_decision:synthetic-charter-confirmation-001
+  confirmed_by: "Synthetic Course Owner"
+  source: direct_human_request
+  scope: "Confirm the synthetic charter for bounded draft shell and week generation only."
+operations:
+  - intake_diagnose
+  - author_course_shell
+  - author_public_assessment_outline
+  - author_week_slice
+resolver_requests:
+  intake_diagnose:
+    id: selection_request:synthetic_intake
+    requested_runbook: runbook:intake:intake_diagnose
+    control_profile: control_profile:base_invariant
+    selected_controls:
+      - policy:narrative_charter_wins
+      - control:source_authority_classification
+      - control:boundary_public_private_lms
+    exercised_invariants:
+      - control:boundary_public_private_lms
+    invariant_notes:
+      control:release_human_authority: "No release action exists in this synthetic intake."
+    template_profile_selection: []
+    operation:
+      lane: authoring
+      owner: authoring
+      authorization: diagnose
+      target_surface: private
+  author_course_shell:
+    id: selection_request:synthetic_shell
+    requested_runbook: runbook:authoring:author_course_shell
+    control_profile: control_profile:base_invariant
+    selected_controls:
+      - control:course_site_family_profile
+      - control:boundary_public_private_lms
+      - control:source_authority_classification
+      - policy:narrative_charter_wins
+    exercised_invariants:
+      - control:boundary_public_private_lms
+    invariant_notes:
+      control:release_human_authority: "No release action exists in this synthetic shell."
+    template_profile_selection:
+      - template_profile: template_profile:site_layout_quarto_public_course
+        expected_kind: site_layout
+        expected_surface: public
+    operation:
+      lane: authoring
+      owner: authoring
+      authorization: draft
+      target_surface: public
+  author_public_assessment_outline:
+    id: selection_request:synthetic_outline
+    requested_runbook: runbook:authoring:author_public_assessment_outline
+    control_profile: control_profile:base_invariant
+    selected_controls:
+      - control:assessment_before_lessons
+      - control:boundary_public_private_lms
+      - control:source_authority_classification
+      - policy:narrative_charter_wins
+    exercised_invariants:
+      - control:boundary_public_private_lms
+    invariant_notes:
+      control:release_human_authority: "No release action exists in this synthetic outline."
+    template_profile_selection:
+      - template_profile: template_profile:assessment_layout_continuous_practice_exams
+        expected_kind: assessment_layout
+        expected_surface: public
+    operation:
+      lane: authoring
+      owner: authoring
+      authorization: draft
+      target_surface: public
+  author_week_slice:
+    id: selection_request:synthetic_week
+    requested_runbook: runbook:authoring:author_week_slice
+    control_profile: control_profile:base_invariant
+    selected_controls:
+      - control:multiple_representations_visual_reasoning
+      - control:statistics_visual_argument_standard
+      - control:worked_examples_cognitive_load
+      - control:source_authority_classification
+      - control:boundary_public_private_lms
+      - control:accessibility_rendered_review
+      - policy:narrative_charter_wins
+    exercised_invariants:
+      - control:boundary_public_private_lms
+      - control:accessibility_rendered_review
+    invariant_notes:
+      control:release_human_authority: "No release action exists in this synthetic week."
+    template_profile_selection:
+      - template_profile: template_profile:page_anatomy_public_course_page
+        expected_kind: page_anatomy
+        expected_surface: public
+    operation:
+      lane: authoring
+      owner: authoring
+      authorization: draft
+      target_surface: public
+course:
+  course_id: synthetic-statistics-foundations
+  title: "Synthetic Statistics Foundations"
+  # REQUIRED. The discriminator for control:statistics_visual_argument_standard. This fixture declares a
+  # stats-family stem, so the standard BINDS and the week below must either carry a visual_argument_plan
+  # or record a substantive exemption — which is what it does. While this field was optional, omitting it
+  # made the check skip silently and still record passed_automated.
+  course_family: statistics
+  site_role: public_shell
+  outcomes:
+    - id: OUT_01
+      label: "Interpret a synthetic summary."
+      assessment_category: ungraded_practice
+weeks:
+  - week_id: week-01
+    slug: week-01-synthetic-summary
+    title: "Synthetic summary and interpretation"
+    overview: "This synthetic page demonstrates only the v3 Authoring runtime shape."
+    worked_example: "Work through the supplied synthetic summary, state the assumption, and explain the interpretation."
+    practice: "Try an analogous ungraded interpretation in your own words."
+    misconceptions:
+      - "A summary value alone does not establish a causal explanation."
+    source_pointers:
+      - "Human-supplied synthetic authoring input"
+    next_week_bridge: "A human author chooses the next course topic."
+    visual:
+      decision: recommended
+      rationale: "A synthetic relationship diagram is planned beside the example."
+      # The stats-family standard binds (course_family above), and a SUBSTANTIVE exemption rationale is
+      # first-class in control:statistics_visual_argument_standard. It is the truthful record here: this
+      # fixture exists to exercise the bounded runtime, and asserting a visual-argument plan over content
+      # that carries no real statistics would claim teaching structure the record does not have.
+      visual_argument_exempt_rationale: >
+        This synthetic fixture exercises the bounded Authoring runtime and its evidence records only. It
+        carries no real statistical content, no genuine worked examples, and no rendered artifacts, so a
+        visual-argument plan would assert instructional structure that this record does not possess.
+      plan:
+        visual_id: week-01-relationship
+        visual_role: conceptual_relation
+        meaning_bearing: true
+        teaching_purpose: "Connect the supplied summary to the interpretation text."
+        provenance_posture: synthetic
+        artifact_relationship:
+          linked_example_ids: [week-01]
+          representation_translation: "The page states the relationship in prose."
+          page_placement: "after worked example"
+        accessibility_strategy:
+          essential_message: "The interpretation depends on the stated assumption."
+          short_alt: "Synthetic relationship diagram."
+          nonvisual_equivalent: "Adjacent explanatory text states the same relation."
+          human_review_note: "Rendered accessibility review remains human-reserved."
+        generation_engine: markdown_table
+        caption: "Synthetic visual plan for the worked example."
+output:
+  course_root: generated-synthetic-course

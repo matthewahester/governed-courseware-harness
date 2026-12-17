@@ -1,0 +1,68 @@
+# v3 foundation record — runbook. NON-EXECUTABLE specification (procedure).
+id: runbook:polish:polish_repair_assessment
+kind: runbook
+version: 0.1.0
+title: Polish repair (Assessment-Production-owned write)
+owner: polish
+runnable: true
+lifecycle: active
+proof_pilot: ap_polish_proof_2   # PROOF-GATED PILOT: the resolver resolves this runbook ONLY when the request
+                                 # carries proof_id: ap_polish_proof_2 AND that proof is a recorded, authorized
+                                 # operational proof (migration_gates + the frozen AUTHORIZED_PROOFS ceiling).
+                                 # It is NOT a general AP production/verification/rendering/delivery executor.
+pilot_reason: >
+  ACTIVE ONLY as the ap_polish_proof_2 proof-gated pilot (authorized 2026-07-16, see
+  migration/proof-2-authorization.md). It demonstrates ONE bounded, owner-scoped Polish repair of an EXISTING
+  synthetic private assessment-review artifact under a named private-content grant. It is NOT a production
+  generator, verification runner, key/rubric producer, general renderer, delivery executor, or release path;
+  every one of those remains deferred and human-reserved.
+run_attributes:
+  purpose: polish
+  lane: assessment_production
+  authorization: produce_private
+  target_surface: private
+provenance:
+  v2_source: runbooks/refinement/refinement_review.yml split into an AP-owned repair
+  disposition: port_with_rewrite
+summary: >
+  An owner-scoped Polish repair of an existing private assessment artifact, executed under Assessment
+  Production ownership. Requires a separate, named private-content grant. Keys stay held; secure and exam
+  and correctness decisions remain human-reserved; delivery preparation is separately authorized.
+governed_by:
+  - policy:polish_change_envelope
+  - policy:polish_route_and_disposition
+  # The closure protocol is the TAIL of a repair: this runbook opens the handoff that the recheck /
+  # receipt / episode / closure chain reconciles, and all four of those contracts already declare
+  # `governed_by: policy:polish_recheck_and_closure`. Until now that policy was the ONE registered
+  # control named by no profile and no runbook, so the resolver could never bind it and no
+  # selected_control_set could ever carry it — the doctrine was real, its engine and checker were
+  # real, and the control was unreachable. Declared here, the resolver's required-control gate
+  # enforces it. It is deliberately NOT added to `checks:` — nothing reconciles a runbook's declared
+  # checks against what a run discharged, so that would add a second declared-only obligation.
+  - policy:polish_recheck_and_closure
+produces:
+  - contract:polish_change_batch
+  - contract:run_report
+checks:
+  - check:polish_change_batch
+  - check:ap_access_grant
+  - check:ap_private_boundary
+  - check:pdf_pagination_layout
+  - check:run_report_structure
+  - check:trace_evidence_structure
+required_inputs:
+  - a named private-content grant covering the specific material and purpose
+steps:
+  - id: repair.preview
+    description: assemble a change batch on the named private material; record per-file preimage SHA-256; generate a diff or described change
+  - id: repair.apply
+    description: apply only under the named grant when hashes match and a preview exists; a key file never goes public; record postimage hashes
+  - id: repair.recheck
+    description: run boundary, package, and layout rechecks; append to recheck history
+stop_conditions:
+  - no named private-content grant, stop and ask
+  - foundational greenfield scope (a new package or ecology), hand off to AP groundwork
+human_reserved:
+  - assessment security; verification and keying; delivery-preparation authorization; correctness; release; LMS publication
+forbidden_actions:
+  - producing a key, solution, or verified value without separate authorization; placing any private artifact on a public surface

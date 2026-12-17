@@ -1,0 +1,13 @@
+# SYNTHETIC bad fixture — INERT. A control asserting it CERTIFIES — automation prepares evidence but never
+# finalizes a human-reserved decision. Expected: BLOCK.
+schema_type: control_model_case
+bad_for: [control_model]
+expect_error_contains: "PREPARES evidence"
+id: control:synthetic_certifier
+kind: accessibility_control
+version: 0.1.0
+default_control_level: blocking_gate
+decision_authority: human_reserved
+certifies: true
+provenance:
+  v3_native: true

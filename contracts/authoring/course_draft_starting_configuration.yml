@@ -1,0 +1,178 @@
+# v3 record - AUTHORING artifact contract. The PROPOSED Course Draft starting configuration: a small, versioned,
+# immutable record that a course CHOOSES as the starting point of its Course Draft plan, and that never becomes a
+# standing default. CANDIDATE prepared under mission CURR-SYLLABUS-TO-PLAN-V01-001 revision 1 (2026-09-26), after
+# Matt Hester's step-2 approval and his default (c). Indexing is not acceptance, integration, or activation: no
+# selector, epoch, or profile resolver reads starting_configurations/, and a configuration reaches a plan only
+# through a decision in an offering record on the proposed (inactive) offering route.
+# ACTIVE since 2026-09-27 with that route (mission CURR-SYLLABUS-TO-PLAN-INTEGRATION-ACTIVATION-V01-001), which Matt
+# Hester activated by his owner record decisions/authoring/course_draft_offering_route_activation.yml: a configuration
+# now reaches a real course's plan through a decision in that course's saved reading. lifecycle proposed -> active and
+# status candidate -> active; the version (0.1.0), the grammar and the five configurations are unchanged. Activation
+# made no configuration a default: each course still chooses one, and no selector, epoch, or resolver reads the folder.
+id: contract:course_draft_starting_configuration
+kind: artifact_contract
+version: 0.1.0
+title: Course Draft starting configuration (a per-course starting point for one Course Draft plan; never a standing default)
+owner: authoring
+target_surface: private
+lifecycle: active
+status: active
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-SYLLABUS-TO-PLAN-V01-001 revision 1 (2026-09-26), CONTROL.md section 3C and the implementing
+    session's DESIGN.md section 2(2): Matt Hester's step-2 approval and his default (c), "Starting configurations
+    are chosen for each course and never become automatic defaults", recorded in the packet's DISPOSITION.md. The
+    design basis is CURR-SYLLABUS-CONFIGURATION-DESIGN-V01-001 DESIGN.md section 6.4 (starting profiles), as
+    amended by that packet; where the two differ, the packet governs. Matt Hester accepted the kind with the route on
+    2026-09-27 and activated the route the same day (decisions/authoring/course_draft_offering_route_activation.yml,
+    mission CURR-SYLLABUS-TO-PLAN-INTEGRATION-ACTIVATION-V01-001).
+
+summary: >
+  ONE immutable file per version, starting_configurations/<configuration_id>.<version>.yml, holding the production
+  choices a syllabus does not make for a Course Draft: the instructional baseline and the site presentation by
+  existing profile id and exact version; modifiers, each with a reason template holding one slot the session
+  completes for the course; the family shape (notes only, lab-led, or notes with companion labs on chosen units)
+  with the lab baseline exactly where labs are used; the unit-exception kinds a session may propose; and a unit
+  rule. A course chooses a configuration by a decision in its offering record that names the file by path and raw
+  SHA-256, so a changed configuration is drift for every plan derived through it, and a successor is a new file
+  beside the old one. Production scope then follows from the baseline, modifiers, and exceptions exactly as the
+  Course Draft kernel resolves it today; a configuration adds no production-scope rule.
+
+what_it_is_not: >
+  Not a standing default, a selector, an epoch, a profile, or an approval. The kernel's profile resolver never
+  indexes starting_configurations/, and nothing selects a configuration automatically. It holds no syllabus fact,
+  no identity, term, section, or instructor, no calendar date, no assessment setting or weight, no source posture,
+  no target or delivery root, no content, and nothing for the Assessment Program or Instructor Guide workflows.
+  Choosing one for a course is a human decision recorded in that course's offering record, and the course's plan
+  still takes its own one approval.
+
+# --- the record grammar (closed at every level; an unknown key refuses by name) ---------------------------------
+grammar:
+  schema_type: course_draft_starting_configuration
+  home: >
+    starting_configurations/<configuration_id>.<version>.yml, directly under the folder, UTF-8 with no byte-order
+    mark and LF line endings, pinned byte-exact (text eol=lf). The file name must equal the record's own
+    configuration_id and version. Paths naming a configuration are forward-slash and repository-relative, never
+    absolute, drive-qualified, traversing, or reached through a symlink or junction.
+  top_level_required: [schema_type, configuration_id, version, title, description, standing, chosen, settings,
+                       supersedes, human_reserved, grants_no_authority, provenance]
+  configuration_id: "a slug, the pattern ^[a-z0-9][a-z0-9_]{2,80}$"
+  version: "a quoted exact version string N.N.N"
+  title: one line of 1 to 120 characters, the plain name the approval summary shows
+  description: 1 to 800 characters saying in plain words what the configuration sets
+  standing: exactly the boolean false
+  chosen: exactly per_course
+  supersedes: >
+    null, or exactly {path, sha256}: the predecessor directly under starting_configurations/ and its raw SHA-256.
+    Against a repository the predecessor must exist at that digest, carry the same configuration_id, and precede
+    this version.
+  human_reserved: a non-empty list of statements
+  grants_no_authority: [standing_default, selector_repoint, course_plan_approval, real_course_run, publication,
+                        release]
+  grants_no_authority_rule: every key present and exactly false
+  provenance: [v2_source, v3_native, disposition, doctrine_source]
+  settings:
+    keys: [instructional_baseline, site_presentation, modifiers, family_shape, proposed_exception_kinds, unit_rule]
+    instructional_baseline: "{profile, version}: a control_profile id and its exact version"
+    site_presentation: "{profile, version}: a template_profile id and its exact version"
+    modifiers: >
+      a list, possibly empty, of {modifier_id, reason_template}; modifier ids unique; each template one line of 12
+      to 300 characters holding EXACTLY ONE slot of the form {...} (the pattern \{[^{}]+\}, not blank) and no other
+      brace. The session completes the slot for the course; a completed reason is the template with its slot
+      replaced by at least three characters of text carrying no brace or line break, holding a letter or digit, and
+      neither a placeholder (TBD, TBA, TODO, to do, to be decided, to be determined, xxx, n/a, etc) nor the slot's
+      own words, compared with whitespace runs collapsed.
+    family_shape: >
+      {shape, lab_baseline}: shape notes_only | lab_led | notes_with_companion_labs; lab_baseline, a
+      {profile, version} control_profile selection, is present if and only if the shape uses labs.
+    proposed_exception_kinds: a list, possibly empty and without repeats, drawn from orientation, exam, review, bridge, capstone
+    unit_rule: one_unit_per_syllabus_unit | one_unit_per_week
+
+may_set: >
+  Only the six settings above: the instructional baseline and site presentation by existing profile id and
+  version; modifiers with reason templates; the family shape with the lab baseline where labs are used; proposed
+  per-unit exception kinds; and a unit rule.
+
+# --- the forbidden categories (design 6.4 as amended by CONTROL.md 3C) ----------------------------------------------
+forbidden_categories:
+  categories: >
+    a syllabus fact, identity, term, section, instructor, calendar date, assessment setting or weight, source
+    posture, target or delivery root, or anything for the Assessment Program or Instructor Guide workflows.
+  keys: [syllabus_facts, syllabus, course, course_id, title_override, identity, presentation_identity, term, section,
+         offering, instructor, calendar, start_date, end_date, dates, credits, credit_hours, delivery_mode,
+         delivery_pattern, meeting_pattern, assessment, assessments, weights, grading, source_posture, open_sources,
+         sources, target_root, delivery_root, assessment_program, instructor_guide, outcomes, units, audience,
+         constraints]
+  rule: >
+    A key with one of these names ANYWHERE in the record (at the top level, inside settings, or nested deeper)
+    refuses with the reason "a starting configuration may never set <key> (a syllabus fact, identity, term,
+    section, instructor, calendar date, assessment setting or weight, source posture, target or delivery root, or
+    anything for the Assessment Program or Instructor Guide workflows)", in addition to the closed grammar's
+    unknown-key refusal. Delivery in particular is a syllabus fact on the offering record, never a configuration
+    setting.
+
+# --- the rules ------------------------------------------------------------------------------------------------------
+rules:
+  never_standing: >
+    standing is exactly false and chosen exactly per_course. No selector, epoch, resolver index, runbook default, or
+    CLI default reads starting_configurations/; the kernel's profile resolver still walks only control_profiles/
+    and template_profiles/. Making any configuration a default is Matt Hester's decision and would extend the
+    scoped supersession of the Course Draft base case.
+  immutable_versions: >
+    A configuration never changes. A successor is a new file beside the old one, naming it in supersedes by path
+    and raw SHA-256. A course's decision names the configuration by path and raw SHA-256, and a changed file is
+    drift for every plan derived through it: the binding refuses rather than re-hashing it into agreement.
+  profiles_resolve: >
+    Against a repository, every named profile resolves under control_profiles/ or template_profiles/ (the Course
+    Draft plan checker's own lookup) at its EXACT version, with lifecycle active or supported, and is never one of
+    the synthetic-fixture compositions a real-course Course Draft may not select. The instructional baseline is an
+    Authoring control profile carrying settings.production_scope; the site presentation a public site_layout
+    template profile carrying a site_presentation block; the lab baseline a control profile carrying
+    settings.lab_production_scope.
+  modifiers_and_exceptions: >
+    Every modifier_id is a modifier the selected instructional baseline records (settings.modifier_<id>), and every
+    proposed exception kind is one it recognizes (settings.unit_exceptions.recognized_kinds). A configuration names
+    existing modifiers only; it defines none.
+  family_shape_and_site: >
+    A lab shape (lab_led, notes_with_companion_labs) names a lab baseline and takes a site presentation with a
+    navigation section conditional on the instructional_labs family, requiring no family its plans do not declare;
+    a lab-led one takes a presentation whose Notes section is conditional. A notes-only shape names no lab baseline
+    and takes a presentation that requires no family. The kernel's own site gate stays the authority at resolution.
+  delivery: >
+    A configuration is delivery-neutral. The kernel still applies its delivery rule to every plan: a hybrid or
+    studio syllabus needs the visible hybrid modifier or the two-credit variant, so a hybrid or studio course under
+    a configuration that carries neither records that adjustment as the owner's decision in its offering record.
+  production_scope: >
+    No new production-scope rule. The derivation takes the scope the kernel resolves from the baseline, modifiers,
+    and exceptions; two modifiers whose ranges meet at one value (statistics 3 to 8 visuals with hybrid 0 to 3)
+    leave exactly that value, which the approval summary states.
+
+initial_set:
+  - {configuration: course_draft_p1_lecture_without_labs, version: "0.1.0", baseline: "control_profile:course_draft_baseline 0.2.0", site: "template_profile:site_layout_course_family_sections_quiet_math_standing 0.6.0", modifiers: [stats_visual_intensive], shape: notes_only, lab_baseline: none, exceptions: [orientation, review, exam], unit_rule: one_unit_per_syllabus_unit}
+  - {configuration: course_draft_p2_lecture_three_credit_hybrid, version: "0.1.0", baseline: "control_profile:course_draft_baseline 0.2.0", site: "template_profile:site_layout_course_family_sections_quiet_math_standing 0.6.0", modifiers: [stats_visual_intensive, hybrid_studio_supported], shape: notes_only, lab_baseline: none, exceptions: [orientation, review, exam], unit_rule: one_unit_per_syllabus_unit}
+  - {configuration: course_draft_p3_two_credit_hybrid_studio, version: "0.1.0", baseline: "control_profile:course_draft_baseline_two_credit_hybrid 0.2.0", site: "template_profile:site_layout_course_family_sections_quiet_math_standing 0.6.0", modifiers: [], shape: notes_only, lab_baseline: none, exceptions: [orientation, review, exam], unit_rule: one_unit_per_syllabus_unit}
+  - {configuration: course_draft_p4_lab_led, version: "0.1.0", baseline: "control_profile:course_draft_baseline 0.2.0", site: "template_profile:site_layout_course_family_instructional_labs 0.1.0", modifiers: [], shape: lab_led, lab_baseline: "control_profile:course_draft_instructional_lab_baseline 0.1.0", exceptions: [], unit_rule: one_unit_per_week}
+  - {configuration: course_draft_p5_lecture_with_companion_labs, version: "0.1.0", baseline: "control_profile:course_draft_baseline 0.2.0", site: "template_profile:site_layout_course_family_instructional_labs 0.1.0", modifiers: [], shape: notes_with_companion_labs, lab_baseline: "control_profile:course_draft_instructional_lab_baseline 0.1.0", exceptions: [orientation, review, exam], unit_rule: one_unit_per_syllabus_unit}
+
+checked_by: check:course_draft_starting_configuration
+executable: scripts/check_course_draft_starting_configuration.py
+validator: scripts/validate_v3_course_draft_offering_route.py
+reuses: >
+  check_course_draft_plan_structure's profile lookup (_profile_record), FORBIDDEN_PROFILES, and EXCEPTION_KINDS;
+  authoring_draft_grant's file_digest and its symlink and junction sweep (_ancestors, _link_like). No second
+  implementation of any of them.
+
+human_reserved: >
+  Choosing a configuration for a course; approving the plan derived through it; any successor configuration; making
+  any configuration a default; amending or withdrawing the offering route's owner activation (2026-09-27), with
+  which this kind is active.
+limitations: >
+  Structural and repository-resolution evidence only. A clean configuration is well formed and names profiles that
+  stand at the versions it pins, of the kind each slot needs; it is not a claim that it suits any course, and it
+  certifies no pedagogy, correctness, accessibility, source rights, or readiness. The forbidden categories are
+  enforced by key name over the closed grammar, not by reading prose. The site-presentation rules mirror the lab
+  family's site gate for the shape; the kernel's gate stays the authority at resolution. Synthetic evidence only:
+  the offering route's owner activation stands since 2026-09-27, and no real course has chosen a configuration yet.

@@ -1,0 +1,54 @@
+# Course Draft starting configuration (contract:course_draft_starting_configuration). Chosen per course by
+# path and SHA-256, never a standing default. Immutable: a successor is a new file beside this one.
+schema_type: course_draft_starting_configuration
+configuration_id: course_draft_p1_lecture_without_labs
+version: "0.3.0"
+title: Lecture course without labs, full semester
+description: >
+  Sets the standing Course Draft instructional baseline with the statistics and visually intensive
+  modifier, the quiet-math site presentation with offering wording, notes pages only with no labs, orientation,
+  review and exam as the unit exceptions a session may propose, and one unit per syllabus unit. It is
+  chosen for one course at a time and is never a standing default.
+standing: false
+chosen: per_course
+settings:
+  instructional_baseline:
+    profile: control_profile:course_draft_baseline
+    version: "0.2.0"
+  site_presentation:
+    profile: template_profile:site_layout_course_family_offering_v2
+    version: "0.8.0"
+  modifiers:
+    - modifier_id: stats_visual_intensive
+      reason_template: "Quantitative course taught through data displays and graphs: {what this course's units show with them}"
+  family_shape:
+    shape: notes_only
+  proposed_exception_kinds: [orientation, review, exam]
+  unit_rule: one_unit_per_syllabus_unit
+supersedes:
+  path: starting_configurations/course_draft_p1_lecture_without_labs.0.2.0.yml
+  sha256: a87a67b5436dda267abdf0fb9198789ef32ea2d3d638e987d2a7bee40a9a30f8
+human_reserved:
+  - choosing a configuration for a course
+  - approving the plan derived through it
+  - any successor configuration
+  - making any configuration a default
+grants_no_authority:
+  standing_default: false
+  selector_repoint: false
+  course_plan_approval: false
+  real_course_run: false
+  publication: false
+  release: false
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    The neutral v1.0 successor of starting_configurations/course_draft_p1_lecture_without_labs.0.2.0.yml, which
+    stays unchanged: the same settings, with the site presentation moved to
+    template_profile:site_layout_course_family_offering_v2 0.8.0, the neutral successor of
+    template_profile:site_layout_course_family_offering 0.7.0. Accepted in Matt Hester's decision of 2026-12-12,
+    recorded verbatim in decisions/authoring/course_draft_default_epoch.2026-12-12.yml ("the starting
+    configurations P1 to P5 0.3.0 and the three reference configurations 0.2.0 that name them"; mission
+    CURR-HARNESS-V1-AUDIT-FIX-001, decision D1). Chosen per course and never a default.

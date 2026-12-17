@@ -1,0 +1,35 @@
+# SYNTHETIC valid external-operation spec (read-only). The validator copies this + its sibling declarative
+# records into a temp _state/polish workspace, opens it through the CLI, verifies, and reproduces the preview.
+# Fail-closed negatives are generated at runtime by mutating a copy of this spec.
+schema_type: polish_external_operation
+entry_type: external_operation
+operation_id: ext_synth_readonly_01
+human_authorization:
+  authorized_by: "Matt (synthetic external-operation validation)"
+  authorization_kind: real_operation
+  authorization_ref: "validate_v3_cli synthetic external-operation fixture, 2026-07-17"
+  date: "2026-07-17 (synthetic)"
+  scope_statement: "read-only external operation over a synthetic public page; preview one candidate repair; apply nothing"
+  write_authorized: false
+artifact_root: examples/polish_external/synthetic/course
+readable_scope:
+  - page.qmd
+writable_scope: []
+excluded_paths:
+  - "private/"
+  - "assessment_production/"
+  - "*_key.*"
+  - "*secure_exam*"
+operation:
+  purpose: polish
+  owner_lane: none
+  authorization_ceiling: draft
+  target_surface: public
+resolver_selection_request: selection_request.yml
+workspace_location: .
+permitted_checks:
+  - check:template_conformance
+  - check:polish_change_batch
+current_phase: preview
+findings_seed: findings_seed.yml
+repair_record: repair_record.yml

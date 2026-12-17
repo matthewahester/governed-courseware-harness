@@ -1,0 +1,49 @@
+# SYNTHETIC fixture for check:curriculum_sweep_summary. Describes no real course, names no real
+# portfolio, and governs nothing.
+# a well-formed sweep state: every ACTIVE course is reviewed or reported unavailable
+active_courses:
+- course:a
+- course:b
+analyzer:
+  id: course_shell_and_profile_health
+  version: 0.1.0
+cache:
+  recomputed:
+  - course:a
+  reused: []
+control:
+  ref: policy:polish_format_consistency
+  version: 0.3.0
+courses_reviewed:
+- course:a
+courses_unavailable:
+- course:b
+findings:
+- course_id: course:b
+  evidence: no local checkout is bound
+  finding_id: SWP-SOUR-e5b6f184120c
+  finding_kind: source_unavailable
+  grants:
+    private_content: false
+    release_authority: false
+    repair_handoff: false
+    write_authorization: false
+  recommended_deep_review: null
+  scope: curriculum_sweep
+  severity: medium
+  statement: the course could not be read for this sweep
+no_course_file_written: true
+operation_id: synthetic_sweep_01
+portfolio_registry: registries/course_portfolio.v3.yml
+profile_coverage:
+  active_courses: 2
+  coverage_fraction: 0/2
+  with_resolved_profile: 0
+resolutions:
+- course_id: course:a
+  resolved: true
+  site_url_verified: true
+- course_id: course:b
+  reason: no local checkout is bound
+  resolved: false
+schema_type: curriculum_sweep_state

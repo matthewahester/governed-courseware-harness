@@ -1,0 +1,141 @@
+schema_type: weekly_instructor_guide_plan
+plan_id: wigp-syn-biol-1400-f2027-01-week04
+kernel_version: 0.14.0
+course:
+  label: SYN-BIOL-1400
+  title: Introductory Quantitative Biology
+  term: Fall 2027
+  version: course-version-2027
+  offering: '01'
+week:
+  number: 4
+  start_date: '2027-09-13'
+  end_date: '2027-09-17'
+  theme: How inhibitors shift the saturation curve
+sources:
+  official_syllabus:
+    path: syllabus.md
+    sha256: 4f3036e256c391bbd8a4489e7f3478d4bd2cf4c335ed3fd58670a73f4f938009
+    identity:
+      course_label: SYN-BIOL-1400
+      title: Introductory Quantitative Biology
+      term: Fall 2027
+      evidence: 'Course: SYN-BIOL-1400, Introductory Quantitative Biology'
+    facts:
+    - fact_id: grading-problem-sets
+      kind: assessment_inventory
+      family: homework
+      statement: Four problem sets are part of the graded work.
+      evidence: 'Graded work: four problem sets, one midterm exam and one final exam.'
+    - fact_id: grading-midterm
+      kind: assessment_inventory
+      family: exam
+      statement: One midterm exam is part of the graded work.
+      evidence: 'Graded work: four problem sets, one midterm exam and one final exam.'
+    - fact_id: grading-final
+      kind: assessment_inventory
+      family: final
+      statement: One final exam is part of the graded work.
+      evidence: 'Graded work: four problem sets, one midterm exam and one final exam.'
+    - fact_id: outcome-enzyme-kinetics
+      kind: learning_outcome
+      statement: Interpret enzyme-catalyzed reaction rates using Michaelis-Menten saturation curves and distinguish competitive from noncompetitive inhibition graphically.
+      evidence: Interpret enzyme-catalyzed reaction rates using Michaelis-Menten saturation curves and distinguish competitive from noncompetitive inhibition graphically.
+    - fact_id: materials-open
+      kind: commitment
+      statement: All course materials are provided on the public course site at no cost.
+      evidence: All course materials are on the public course site at no cost
+  schedule_calendar:
+    path: weekly-guide/schedule.yml
+    sha256: 56d0a598590d825bcdfbcb7c89daf5d80c1d9d2e99df4be250c242abcc363a05
+  public_course:
+    members:
+    - path: course-draft-bundle/content/unit-01-enzyme-kinetics.qmd
+      sha256: 964a3f8362eaa8e5ae1de498608643f64db477182e39f85a247e6b33d612e331
+      role: week_page
+  assessment_projection:
+    status: not_applicable
+    reason: the teaching format leaves graded work out of the guide
+  instructor_input:
+    path: weekly-guide/instructor-input.yml
+    sha256: da8f2e3b5b119f49fd8b09b465405e232a0eed772d8d41db874120eb2bf5edf3
+extra_problem_reserve:
+  min_per_meeting: 2
+target_root: D:/gcs-exemplars-private/intro-biology/weekly-guide-week04
+delivery:
+  clean_pdf_path: D:/gcs-exemplars-private/intro-biology/teacher-pdfs/weekly-guide-week04.pdf
+ceiling:
+  private_only: true
+  draft_only: true
+  no_publication: true
+  no_lms: true
+  no_release: true
+unresolved_blockers: []
+meeting_instances:
+- scope_id: monday
+  weekday: monday
+  date: '2027-09-13'
+  order_index: 1
+  label: Monday
+- scope_id: wednesday
+  weekday: wednesday
+  date: '2027-09-15'
+  order_index: 2
+  label: Wednesday
+- scope_id: friday
+  weekday: friday
+  date: '2027-09-17'
+  order_index: 3
+  label: Friday
+dropped_meetings: []
+instructor_decisions: []
+conflicts: []
+omissions:
+- what: assessment planning metadata
+  reason: the teaching format leaves graded work out of the guide
+profile:
+  ref: template_profile:instructor_guide_weekly_teaching_guide_v2
+  template_kind: weekly_instructor_guide_profile
+  version: 0.2.0
+  record_path: template_profiles/instructor_guide.weekly_teaching_guide_v2.yml
+  record_sha256: 200889fab47c1c588518231cfe6994ac16389324eea75fe15b4ed45344649fc3
+print_profile:
+  ref: template_profile:instructor_guide_weekly_teaching_guide_print_v2
+  template_kind: weekly_instructor_guide_print_profile
+  version: 0.2.0
+  record_path: template_profiles/instructor_guide.weekly_teaching_guide_print_v2.yml
+  record_sha256: e03d653c35e72eac6c5f611cbd0e00e59d5d8cdeeda10e3e95cea83306a3dc97
+default_authority:
+  selector:
+    record: decisions/instructor_guide/weekly_instructor_guide_current_default.yml
+    schema_type: weekly_instructor_guide_default_selector
+    selector_version: 0.1.0
+  epoch:
+    decision_id: weekly_instructor_guide_default_epoch_2026_12_09
+    epoch_version: 0.3.0
+    record: decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-12-09.yml
+    sha256: eae8b77ae6ebeda7e7db9846ac3a297094fde25b96f3382d33e47558d15f1348
+  content_profile:
+    profile: template_profile:instructor_guide_weekly_teaching_guide_v2
+    version: 0.2.0
+    record: template_profiles/instructor_guide.weekly_teaching_guide_v2.yml
+    sha256: 200889fab47c1c588518231cfe6994ac16389324eea75fe15b4ed45344649fc3
+  print_profile:
+    profile: template_profile:instructor_guide_weekly_teaching_guide_print_v2
+    version: 0.2.0
+    record: template_profiles/instructor_guide.weekly_teaching_guide_print_v2.yml
+    sha256: e03d653c35e72eac6c5f611cbd0e00e59d5d8cdeeda10e3e95cea83306a3dc97
+  pins_supplied: neither
+resolution:
+  resolved: true
+  profile_lifecycle: active
+  activation: owner_recorded
+  kernel: normal_private_authoring_path
+  evidence: synthetic_fixture_only
+  authority_order:
+  - official_syllabus
+  - schedule_calendar
+  - public_course
+  - assessment_projection
+  - instructor_input
+  conflict_detection: enumerated_mechanical_refusals_plus_declared_known

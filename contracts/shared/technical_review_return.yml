@@ -1,0 +1,162 @@
+# v3 record - SHARED artifact contract. The PROPOSED return of the technical review of a change: what an independent
+# reviewer writes back, in the fixed forms the kit's forms.json states. CANDIDATE prepared under mission
+# CURR-TECHNICAL-REVIEW-V01-001 revision 1 (2026-11-13), on Matt Hester's recorded line "Technical review mission:
+# TR1–TR7 as recommended, go, subagent approved". It is indexed so the foundation can see it; indexing is not
+# acceptance, integration, selection, or activation. No runbook selects it and no consumer reads it; no existing
+# record, kernel, command, profile, epoch, selector or fixture changes because it exists. Revised before its merge by
+# the corrective CURR-TECHNICAL-REVIEW-V01-002 revision 1 (2026-11-13, Matt Hester's line "Technical review
+# corrective: CR1–CR6 as recommended, go, subagent (opus 5.5) approved"): strict reading, the kit's links and
+# `_state` folders, the link from a finding to its edit's check, the coding key, what a check covered, and the
+# comparison's accounting; the version stayed 0.1.0. Version 0.2.0 under mission CURR-TECHNICAL-REVIEW-V02-001
+# revision 4 (2026-11-16, Matt Hester's line "Review structure mission 2: RS1–RS7 as recommended, go, subagent
+# approved"): a finding's place (RS8, it need not be about an edit), three kinds of finding, and the corrective
+# review's points R1 and R4 in the comparison. Version 0.3.0 under mission CURR-TECHNICAL-REVIEW-V03-001 revision 1
+# (2026-11-17, Matt Hester's line "Review structure mission 3: RT1–RT9 as recommended, go, subagent approved"): the forms are of
+# grammar 0.3.0 with the kit, and nothing else of the return changes. Still a proposed candidate that nothing
+# selects.
+id: contract:technical_review_return
+kind: artifact_contract
+version: 0.3.0
+title: Technical review return (the reviewer's findings and rows in fixed forms, and the check of them)
+owner: shared
+target_surface: private
+lifecycle: proposed
+status: candidate
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-TECHNICAL-REVIEW-V01-001 revision 1, sections 3.7 and 3.8, and decision TR4, starting from the forms
+    of the second review done by hand on 2026-11-12 (S27-M21003-TECH-REVIEW-002) and its checker
+    check_review_return_2.py, with defect D6 closed (the reviewer's own manifest and its observations that are not
+    findings now have a place).
+
+summary: >
+  The return is written in the kit's `return/` folder, the reviewer's only writable place, in the forms the kit's
+  forms.json states for that kit (FORMS.md says the same for reading). The check of a return reads only: it proves
+  the kit unchanged, the return complete and well formed, the ids exactly the kit's, every value inside its form,
+  the links between rows consistent, every quote where its row says, and the report's headings in order. Beside
+  the problems it prints, from the files and not from the reviewer's report, the edit checks by result, the
+  recomputed entries and those that do not agree, the corrections, the findings, the count of observations, and,
+  with the withheld folder's key, the coding by unit, version and level and each changed or replaced item's level
+  before and after with both reasons. A second command compares two codings of the same texts.
+
+what_it_is_not: >
+  Not an acceptance of anything. A model's or a person's review ends in findings; a clean check of a return says the
+  return is complete and well formed and nothing about whether its findings are right. Comparing the reviewer's
+  recomputed numbers with numbers the writer withheld stays a reading by a person. Reading each finding against the
+  page, and every decision about a finding, are the human's.
+
+forms:
+  file: kit/forms.json
+  schema_type: technical_review_return_forms
+  fields: [schema_type, grammar_version, contract, review_id, brief_id, finding_id_pattern, observation_id_pattern,
+           quote_window, allowed_folder, recomputed_fields, link_rules, files]
+  link_rules: >
+    the rules that tie a return's rows to each other, in words, as FORMS.md states them: an edit check's result is
+    `finding` exactly when its finding_ids is not empty; a finding whose edit_id is not null is listed in the
+    finding_ids of that edit's check; a correction that is not resolved, brings a new problem or names another place
+    names a finding; every finding id a row names is a finding of the return, and every edit id a finding names is an
+    edit of the kit
+  checked_in_full: >
+    whenever a return is checked against it, forms.json is read strictly and checked in full before anything uses
+    it: its fields, its two id patterns (the fixed forms the build writes), every file's keys, fields, types, values,
+    word floors, id field and ids, the five files every return has, and manifest.json's three fields
+    (KIT_RECORD_INVALID)
+  files:
+    edit_checks.json: "always; one row for each edit id: edit_id, what_was_checked (at least 8 words), recomputed (entries of quantity, page_value, reviewer_value, agrees), result (no finding | finding), finding_ids"
+    findings.json: "always, may be empty: finding_id, part, unit, place, file, line, edit_id, quote, kind, what_is_wrong, evidence, proposed_action, finding_class, priority, confidence"
+    corrections.json: "when findings are carried; one row for each carried finding: finding_id, judgment (resolved | partly resolved | not resolved), new_problem, other_places (`<kit file>:<line>` places), evidence (at least 8 words), finding_ids"
+    levels.json: "when a coding is asked for; one row for each coding id: coding_id, level (a value of the brief's scale), reason (at least 4 words)"
+    observations.json: "always, may be empty: things noticed that are not findings: observation_id, file, line, quote, note"
+    TECHNICAL_REVIEW.md: "always: the headings forms.json lists, in order (a leading number such as `1.` is allowed)"
+    manifest.json: "always: the reviewer's own list of its other return files: name, bytes, sha256"
+  values:
+    finding_class: [mechanical, interpretive, correctness_sensitive, human_reserved]   # Polish's classes; assessment_sensitive is not a value in 0.1
+    priority: [low, medium, high]
+    confidence: [low, medium, high]
+    part: "one of the brief's parts, or outside_scope"
+    kind: "one of the kinds the two reviews done by hand used, the three of 0.2.0 (absent from the course: something the course needs and does not have; taught again: a page teaches again what an earlier page taught, with nothing new; not suited to the stated students: text that does not suit the students the brief's reference records describe), plus any the brief adds"
+    place: >
+      (0.2.0, RS8) where a finding stands; it need not be about an edit. `line`: one line of one file (file, line
+      and quote given; the quote within the window of the line). `page`: a whole file (file given; line and quote
+      null). `pages`: several files (file a list of two or more distinct files; line and quote null). `absent`:
+      something the course does not have (file, line and quote null). Every file named is a pinned text file of the
+      kit (RET_QUOTE_FILE); a place that disagrees with its file, line and quote is RET_PLACE.
+    finding_id: "the brief's letter, a hyphen and three digits"
+    observation_id: "O, a hyphen and three digits"
+  default_report_headings: [Preflight, Summary, "Earlier findings (when findings are carried)", The requests,
+                            "The coding (when a coding is asked for)", What was validated and what was not,
+                            What remains uncertain, Decisions reserved for the human, Stop point]
+  quote_window: "a quote must stand within 3 lines of its stated line, unless the brief sets another number"
+  work_folder: "return/work/ is allowed and is not read"
+
+the_check:
+  kit_unchanged: "every pinned file matches, none is missing or extra, no link of any kind and no `_state` folder stands anywhere under kit/ (each is named by its path and neither is entered or read), and the pins file is the one the build report recorded when the withheld folder is given; the return is not read against a changed kit"
+  complete: "each required file present; strict UTF-8 JSON (no key twice in one object, no NaN or infinity, nested at most 32 deep; an array of objects) or text; nothing else at the top of return/ but work/; manifest.json's rows checked before they are used and matching the files as they are"
+  ids: "exactly the kit's edit ids, coding ids and carried finding ids, none repeated; finding and observation ids not repeated"
+  forms: "exactly the fields forms.json gives and only its allowed values; a string that holds a surrogate code point is a problem"
+  links: "a row's result is `finding` exactly when it names finding ids; every id named exists; a finding that names an edit is listed among that edit's finding ids (read where the edit's check stands with a list of finding ids); a correction that is not resolved, or brings a new problem, or names another place, names a finding"
+  quotes: "each observation's file, and the file of each finding about one line, is a pinned text file of the kit and its quote stands within the window of its stated line; the problem gives the offset; a finding about a page or pages names pinned text files, and one about something absent names none (RET_PLACE)"
+  report: "the headings forms.json lists, in order"
+  coding_key: "with the withheld folder given and a coding in the kit, the coding key is read strictly and must hold exactly its fields and the kit's coding ids, once each; it is never passed over"
+  covered: "check-pins and check-return print whether the pins file was compared with the build report (true only when the withheld folder was given and the comparison ran) and whether the coding summary was made"
+  compare: >
+    two codings, each with its coding list, both read strictly and checked before use (a scale of distinct
+    non-empty texts; entries that are objects with a text id, a text and a unit that is a text or null). Within one
+    coding, entries whose texts are equal after whitespace is normalized are one text: with one level among them it
+    counts once; with two or more it is listed under texts_coded_two_ways, with its levels and its coding, and left
+    out of the agreement figures; when every text the two share is coded two ways, CMP_NO_SHARED_TEXT's message lists
+    those texts with their levels and their coding (review point R4). The report accounts for every entry (for each
+    coding its entries, distinct texts,
+    repeated entries and texts coded two ways; the texts in both, compared and left out, and only in either), and
+    nothing in it depends on the order of the coding ids. It reports the count that agree, Cohen's kappa on the
+    scale and on two groups split at a named level, the count by unit, the texts coded differently, and the
+    agreement rate's posterior under a flat Beta(1, 1) prior (a descriptive summary of these codings, not a test).
+    Its incomplete beta function sums the binomial terms in logarithms (math.lgamma and the log-sum-exp form), so no
+    count of texts overflows it (review point R1); the terms carry a relative error of about n log(n) times 1e-16,
+    below 1e-9 up to a million texts, far inside the six decimals printed.
+
+rule_codes:
+  RET_PINS_CHANGED: "the kit's pins file is missing or malformed, the build report cannot be read strictly, or the pins file is not the one the build report recorded"
+  RET_KIT_FILE_MISSING: "a pinned kit file is missing or cannot be read"
+  RET_KIT_FILE_CHANGED: "a pinned kit file does not match its pin"
+  RET_KIT_FILE_EXTRA: "a file, a `_state` folder or a folder that cannot be listed stands in the kit and the pins do not name it; a `_state` folder is not entered"
+  RET_KIT_LINK: "a symbolic link, junction or other reparse point stands in the kit, pinned or not; it is not followed and nothing behind it is read"
+  RET_FILE_MISSING: "a required return file is missing"
+  RET_FILE_EXTRA: "something other than the return files and `work` stands at the top of `return`"
+  RET_MALFORMED: "a return file cannot be read, or is not strict UTF-8 JSON (no key twice in one object, no NaN or infinity, not nested too deep) holding an array of objects, or UTF-8 text"
+  RET_MANIFEST: "manifest.json does not list the other return files as they are"
+  RET_ID_MISSING: "an id the kit gives is not covered"
+  RET_ID_EXTRA: "a row names an id the kit does not give"
+  RET_ID_REPEATED: "an id is covered more than once"
+  RET_FIELDS: "a row's fields are not exactly the fields forms.json gives"
+  RET_VALUE: "a value has the wrong form or is outside its list"
+  RET_TOO_SHORT: "a text has fewer words than forms.json asks for"
+  RET_SURROGATE: "a string holds a surrogate code point"
+  RET_LINK_RESULT: "an edit check's result is `finding` and it names no finding id, or the reverse"
+  RET_LINK_CORRECTION: "a correction that is not resolved, brings a new problem or names another place names no finding"
+  RET_LINK_UNKNOWN_ID: "a row names a finding id or an edit id that does not exist"
+  RET_LINK_EDIT: "a finding names an edit, and that edit's check does not list the finding among its finding ids"
+  RET_QUOTE_FILE: "a finding's or an observation's file is not a pinned text file of the kit"
+  RET_QUOTE_PLACE: "a quote does not stand within the allowed number of lines of its stated line"
+  RET_PLACE: "a finding's place (line, page, pages or absent) and its file, line and quote disagree"
+  RET_HEADING: "the report lacks a heading forms.json lists, or has them out of order"
+  RET_CODING_KEY: "the withheld folder is given and the kit has a coding, and the coding key cannot be read strictly or does not hold exactly the kit's coding ids, once each, in its fields"
+  CMP_INPUT_INVALID: "a coding or a coding list cannot be read as strict UTF-8 JSON or is malformed (a scale of distinct non-empty texts; entries that are objects with a text id, a text and a unit that is a text or null; no surrogate code point), or the two do not cover the same ids"
+  CMP_LEVEL_UNKNOWN: "a level, or the level to split at, is not on the scale"
+  CMP_NO_SHARED_TEXT: "the two codings share no text that each codes one way; the message lists the shared texts coded two ways, with their levels and their coding"
+
+checked_by: check:technical_review_records
+rules: scripts/_technical_review.py
+command: scripts/technical_review_cli.py
+validator: scripts/validate_v3_technical_review.py
+fixtures: examples/technical_review_fixtures/
+human_reserved: >
+  whether each finding is right; what is done about it; whether a correction resolved what was found; the
+  comparison of the reviewer's recomputed numbers with the writer's withheld ones; acceptance of anything.
+limitations: >
+  Structure and consistency only. A clean return is complete and well formed and quotes the kit where it says; it is
+  not evidence that its findings are right, that the review was thorough, or that the version was hidden from the
+  coder in fact.

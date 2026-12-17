@@ -1,0 +1,40 @@
+# v3 canonical control — an assessment_control: the course-level assessment ECOLOGY / deep-practice plan.
+id: control:assessment_ecology
+kind: assessment_control
+version: 0.1.0
+title: Assessment ecology and deep-practice planning
+owner: assessment_production           # the assessment-DOCTRINE owner (a PRIVATE AP draft-flow control)
+default_control_level: strict_completeness   # a full-course run's ecology plan must be complete + meet its declared floors before the package is accepted
+decision_authority: reviewer           # a reviewer confirms the mix is adequate; whether a declared floor/depth is apt, and any release, stay human-reserved (authority-model 3)
+provenance:
+  v2_source: curriculum-agent-v2/controls/assessment/assessment_ecology.yml
+  disposition: port_with_rewrite
+summary: >
+  A full-course private Assessment Production run must make its assessment ECOLOGY explicit BEFORE drafting: the
+  mix of artifact types across the course, the produced deep-practice floor, the homework-equivalent count, the
+  tolerated run of consecutive light/spec-only weeks, and each major exam's mapping back to prior PRODUCED
+  practice. Ecology and cadence are PLANNED, never inferred from generated drafts. It stops a package that is
+  structurally clean but pedagogically too light. SHAPE + accounting only — it certifies NO pedagogy, difficulty,
+  assessment validity, correctness, accessibility, or release, and produces no keys/points/rubrics/LMS/dates.
+applies_when: >
+  A full-course (whole-term) private AP run (assessment_ecology.mode: full_course). The run carries an ecology
+  plan (course_length_weeks + the three floors + per-artifact depth_level/assessment_role/produced_status + the
+  exam_support mapping) as a structured section of contract:ap_production_plan, reconciled against the produced
+  members in contract:ap_package_manifest.
+does_not_apply_when: >
+  A single-unit / bounded-slice run (mode: unit — shortfalls are advisory), a deliberately light course
+  (mode: intentionally_light with a substantive recorded rationale — the floor / consecutive-light / exam-support
+  checks do not apply), or a legacy package declaring no ecology mode (back-compat; skipped). It never authorizes
+  producing any graded artifact, and a spec-only / held artifact never counts as produced deep practice.
+required_trace: >
+  an assessment_ecology section on contract:ap_production_plan (mode + course_length_weeks + deep_practice_floor
+  + homework_equivalent_count + consecutive_light_weeks_max + per_artifact depth/role/produced_status +
+  exam_support + ecology_waivers), reconciled by check:ap_assessment_ecology against the produced set, and a
+  run-report "assessment_ecology" line stating the mode + produced-deep / homework-equivalent counts against the
+  floor (or naming the shortfall / substantive waiver). (docs/trace-reporting.md.)
+limitations: >
+  A course-level MIX + deep-practice-floor + exam-support completeness gate over a PRIVATE draft package. The
+  floors, depth levels, roles, and exam-support families are AUTHOR DECLARATIONS it reconciles honestly against
+  the produced artifacts; whether a declared floor / depth / role is pedagogically APT is human-reserved. It is
+  NOT human release authority, does NOT authorize private item/key/rubric/package generation, and certifies
+  nothing about assessment validity, difficulty, or correctness.

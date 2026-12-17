@@ -1,0 +1,19 @@
+# SYNTHETIC clean fixture — INERT, KEY-FREE. A well-accounted AP package: every planned card produced or
+# reason-coded held; produced cards in the inventory; bank referenced by path/role/status; neutral checklist.
+schema_type: ap_package
+bad_for: []
+public_outline_owner: authoring
+production_plan:
+  planned: [card_a, card_b, card_c]
+cards:
+  - {card_id: card_a, mechanism: problem_set, status: produced, bank_reference: {path: item_bank/synthetic/q1, role: seed, status: referenced}}
+  - {card_id: card_b, mechanism: written_exam, status: held, hold_reason: unverified_answer}
+  - {card_id: card_c, mechanism: quiz, status: produced, bank_reference: {path: item_bank/synthetic/q2, role: seed, status: referenced}}
+manifest:
+  planned: [card_a, card_b, card_c]
+  produced: [card_a, card_c]
+  held: [{card_ref: card_b, hold_reason: unverified_answer}]
+  deferred: []
+review_checklist:
+  covers_produced: [card_a, card_c]
+  review_prompts: ["Is each draft a real, answerable assignment with no answer key or scoring?"]

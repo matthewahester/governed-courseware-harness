@@ -1,0 +1,132 @@
+# curriculum-agent-v3 - IMPLEMENTATION PROPOSAL: the ordinary Course Draft path from a saved syllabus reading (v0.1).
+#
+# WHAT THIS IS. The proposal record for step 2 of the order Matt Hester adopted on 2026-09-26: one syllabus, read once
+# into a saved course offering interpretation record (scope `ordinary`), leading through a starting configuration
+# chosen for that course to one complete Course Draft plan that binds the record. Implemented as a CANDIDATE under
+# mission CURR-SYLLABUS-TO-PLAN-V01-001 (2026-09-26) and validated over synthetic fixtures, plus a read-only fit probe
+# of three real syllabi in a disposable work folder.
+#
+# WHAT THIS IS NOT. Not an owner decision, a ratification, an activation, or a default. It is PROPOSED BY THE
+# OPERATING SESSION; nothing in it records, implies, or stands in for a decision by the owner. No owner activation of
+# this route exists in the repository, so no ordinary record can feed a derivation or a plan binding until the owner
+# disposes of the reviewed candidate and authors the separate activation record described below.
+schema_type: authoring_implementation_proposal
+proposal_id: course_draft_offering_route_v01
+route: course_draft_ordinary_path_from_a_saved_syllabus_reading
+owner: authoring
+proposed_by: >-
+  operating assistant session (Claude Code, mission CURR-SYLLABUS-TO-PLAN-V01-001), for independent review by the
+  orchestrating session and Matt Hester's disposition
+proposed_on: "2026-09-26"
+status: proposed
+ratification: >-
+  pending owner review. Accepting the candidate, integrating it, and separately authoring the activation record that
+  makes the route operable for real offerings are reserved to Matt Hester; this file records none of them.
+
+capability: >
+  A course offering interpretation record may carry scope `ordinary` (a real offering's reading) and the Course Draft
+  plan fields of grammar 0.2.0: the course intent, audience and constraints, the unit plan (units, topics, proposed
+  exceptions, and which units carry labs and why), the source posture, the chosen starting configuration by path and
+  digest with its completed reasons, every adjustment to it, and optionally a course identity and a public site - each
+  as a fact, a reading, or a decision in the owner's words, never as content. The record's syllabus source is its
+  UTF-8 text (the .tex when one exists); a PDF is never the evidence text. A deterministic, read-only derivation turns
+  the record, its chosen configuration, and the run's own choices (plan id, target, and each lab's per-run fields)
+  into one complete Course Draft plan request, or a blocked result naming what is still open. The request carries an
+  optional `offering_binding`, and the Course Draft kernel re-derives the record-backed fields at plan resolution,
+  production, revision and rerender, refusing any disagreement or drift; restoring the exact bytes restores the
+  operation. The one plain-language approval summary of a bound plan says where each value came from and lists what
+  is still open, and still asks exactly one question. Plans without the binding, and every historical plan, resolve
+  exactly as before.
+
+exclusions:
+  - a standing or automatic starting configuration; a configuration is chosen for each course and is never a default
+  - lesson pages, lab text, downloads, assessments, guides, or any content in the record; content is authored per run
+  - the Assessment Program and Instructor Guide workflows, whose behaviour this route does not change
+  - a real offering record, a real plan approval, or a course production under this proposal
+  - any flag, parameter, or environment switch that relabels a real offering as synthetic
+  - publication, LMS work, and release
+
+activation_requirements: >
+  Ordinary use requires, in order: independent review of the candidate; Matt Hester's disposition of it; its
+  integration; and a separate owner activation record at decisions/authoring/course_draft_offering_route_activation.yml
+  in the closed grammar below, binding THIS record by exact path and SHA-256. The route's gate reads that record first
+  at every derivation and plan binding; until it exists, an ordinary record refuses before any derivation or write.
+  Activating the route opens no standing-default epoch, repoints no selector, makes no configuration a default, and
+  approves no plan: each real course still takes its own reading, its own plan, and its own one approval.
+
+activation_grammar: >
+  schema_type course_draft_offering_route_authority, CLOSED to exactly these keys: authority_id (cdo-<lowercase
+  slug>); authority_kind ordinary_activation; status ratified; decision_maker (a named human passing the repository's
+  shared human-authorship screen and the Course Draft owner-decision screen); recorded_by (the interface that wrote the
+  file, never equal to decision_maker); decision_source explicit_decision_in_session; activated_on (a real YYYY-MM-DD
+  not before this record's proposed_on); capability {record: this file's path, sha256: this file's raw digest};
+  grants_no_authority with standing_default_epoch, selector_repoint, real_course_run, course_plan_approval,
+  publication, release, correctness_certification and accessibility_certification each exactly false; and a plain
+  meaning. Any unknown or missing key, a non-human or self-recorded decider, another decision source, a changed
+  proposal digest, or a flipped flag refuses, and an invalid owner record never falls through to synthetic
+  evaluation. It is DESCRIBED here and deliberately NOT instantiated: authoring it is the owner's act.
+
+synthetic_evaluation_grammar: >
+  The same schema with authority_kind synthetic_evaluation, status synthetic_evaluation_only, human_decision none (it
+  claims no human decision and carries no decision_maker, decision_source or activated_on), recorded_by, the same
+  capability binding and negative flags, and `admits`: a list of exact {syllabus, syllabus_sha256, course_label}
+  triples, each syllabus a committed file under examples/course_offering_interpretation_fixtures/route/ whose first
+  line is the synthetic-syllabus marker and each label of the form SYN <digits>. It admits only a synthetic_fixture
+  record whose bound syllabus digest and resolved course label match one triple, so a real offering can never run
+  under it, and it never admits an ordinary record. It is read only from
+  decisions/authoring/course_draft_offering_route_synthetic_evaluation.yml, which the committed repository does not
+  contain: its source is the committed fixture
+  examples/course_offering_interpretation_fixtures/route/authority/synthetic_evaluation.yml, copied only into
+  disposable validation worlds.
+
+records:
+  offering_contract: contracts/shared/course_offering_interpretation.yml
+  offering_check: checks/shared/course_offering_interpretation.yml
+  offering_module: scripts/_course_offering_interpretation.py
+  configuration_contract: contracts/authoring/course_draft_starting_configuration.yml
+  configuration_check: checks/authoring/course_draft_starting_configuration.yml
+  configurations: starting_configurations/
+  plan_contract: contracts/authoring/course_draft_plan.yml
+  kernel: scripts/_course_draft.py
+  commands: scripts/authoring_cli.py (offering-check, offering-plan-request)
+  validator: scripts/validate_v3_course_draft_offering_route.py
+  fixtures: examples/course_offering_interpretation_fixtures/route/
+  offering_records_home: >-
+    by convention only, a private folder per course and term under Teaching\offering-records\ on the school drive
+    (for example Teaching\offering-records\MATH-21003\2026-fall\), holding the syllabus copy, the record's revisions,
+    and the offering's Course Draft plan, summary and approval records; never a class folder, a course site, this
+    repository, or any public output. No code depends on that folder.
+
+human_reserved:
+  - reviewing and disposing of this proposal, including the record fields, the gate, and the starting configurations
+  - authoring the activation record described above (nothing else makes the route operable for real offerings)
+  - each real offering's reading, every decision in it, and its choice of starting configuration
+  - approving any real course plan, and the order of the course runs
+  - any evidence-policy change, including a normalization of LaTeX text for quote verification
+  - publication, LMS work, release, correctness, accessibility sign-off, and rights determinations
+
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+  profile_activation: false
+
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-SYLLABUS-TO-PLAN-V01-001 revision 1 (packet by the orchestrating Claude Code session in Codex's place,
+    2026-09-26), authorized by Matt Hester's replies recorded verbatim in its DISPOSITION.md: "2- yes" (adopting the
+    order of work, whose step 2 is this path) and "1- yes 2 - yes - 3 - approved" (folding in the wording cleanup and
+    approving the step-2 packet with its three defaults: offering records in a private folder per course and term,
+    the .tex as the evidence text, and starting configurations chosen per course and never standing).
+
+limitations: >
+  A proposal, not an authorization. Quote occurrence and typed corroboration are bounded mechanical evidence that a
+  reading's words are in the syllabus text, not certification that the reading is right, and real LaTeX text
+  corroborates less than the synthetic fixtures do (the mission's fit probe reports exactly what). The binding
+  re-derives what the plan takes from the record; it measures no teaching quality and no correctness. All execution
+  evidence is synthetic.

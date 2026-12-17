@@ -1,0 +1,41 @@
+# BAD: a grammar 0.2.0 planning export carrying a 0.1.0 free-text list field - the export carries
+# identity, family, placement, planned duration, and provenance, and can never grow prose
+expect_error_contains: "FORBIDDEN here"
+schema_type: weekly_instructor_guide_assessment_projection
+record_version: '0.3.0'
+projection_id: wigproj-stat20100-fall2099-week05-000000000000
+course_label: STAT 20100
+term: Fall 2099
+week: 5
+status: available
+authority: assessment_program_planning_export
+execution_scope: synthetic_evaluation
+produced_on: '2099-09-15'
+provenance:
+  produced_by: Robin Vale
+  method: assessment_program_planning_export
+  source_scope: planned assessments read from the approved program plan and placed on the
+    course calendar; no produced draft, item, answer material, or private record was opened
+  program_plan_digest: '0000000000000000000000000000000000000000000000000000000000000000'
+  program_approval_id: apa-stat20100-fall2099-00000000
+  schedule_sha256: '0000000000000000000000000000000000000000000000000000000000000000'
+  exporter_version: 0.2.0
+entries:
+- assessment_ref: exit-tickets-w05-mon
+  public_label: Exit ticket
+  family: exit_ticket
+  week: 5
+  meeting_hint: monday
+  sequence: 1
+  planned_duration_minutes: 10
+  setting: in_class
+- assessment_ref: weekly-quizzes-w05-fri
+  public_label: Quiz 2
+  family: quiz
+  week: 5
+  meeting_hint: friday
+  sequence: 2
+  planned_duration_minutes: 15
+  setting: in_class
+  preparation_needs:
+  - review the page

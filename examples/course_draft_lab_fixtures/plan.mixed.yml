@@ -1,0 +1,122 @@
+# SYNTHETIC mixed Course Draft plan fixture (the CANDIDATE instructional-lab family). Draft-plan INPUT shape: the
+# session authored this from syllabus.mixed_bayes.md. Both units have notes under the standing notes baseline
+# (unit 1 is a short orientation unit with its recorded exception); only unit 2 carries a companion lab, placed by
+# explicit curation for a named statistical purpose. It selects the candidate lab site presentation and the
+# candidate lab baseline explicitly. Wholly synthetic; no real course, human, or target. It resolves only where
+# an admitting lab authority stands, which the committed repository does not contain.
+schema_type: course_draft_plan
+plan_id: cdp-synthetic-syn-3350-f2099
+kernel_version: "0.2.0"
+course:
+  title: Bayesian Reasoning
+  course_id: SYN-3350
+  credits: 3
+  contact_pattern: three 50-minute lectures per week
+  delivery_mode: in_person
+syllabus:
+  path: syllabus.mixed_bayes.md
+  sha256: 69c21aaea32de67b47eb9709f73e53037908f31706e734cb84e0d4dffd0019e4
+  status: syllabus_like
+syllabus_facts:
+  credit_hours: 3
+  delivery_pattern: standard_three_credit
+  meeting_pattern: Monday/Wednesday/Friday, 50 minutes
+  term: Fall 2099
+  calendar:
+    start_date: "2099-08-24"
+    end_date: "2099-12-11"
+    unit_count: 2
+course_intent: >
+  Students learn to reason about uncertainty with probability: stating prior beliefs, updating them with data,
+  and reporting what the updated beliefs support.
+audience: undergraduate students who have completed a first statistics course
+outcomes:
+  - {id: OUT_01, outcome: "Explain what a prior, a likelihood, and a posterior each contribute to an analysis."}
+  - {id: OUT_02, outcome: Update a Beta prior for a proportion with binomial data and interpret the result.}
+  - {id: OUT_03, outcome: Check a computed posterior against an exact result and explain any difference.}
+constraints: >
+  Zero student cost; the public course site is the primary source of truth; graded work stays in the LMS, which
+  remains authoritative for section logistics and graded details.
+units:
+  - unit_id: unit-01
+    title: "Orientation: what a Bayesian analysis is for"
+    topics: [priors, likelihoods, posteriors]
+    families: [weekly_notes]
+    exception:
+      kind: orientation
+      reason: >-
+        a short opening unit that names the three ingredients of a Bayesian analysis before the first
+        calculation
+      adjusted:
+        prose_words: [500, 1500]
+        meaning_bearing_visuals: [0, 2]
+        worked_examples_floor: 1
+        transfer_example_expected: false
+  - unit_id: unit-02
+    title: Updating beliefs about a proportion
+    topics: [Beta priors, binomial likelihood, conjugate updating, posterior summaries]
+    families: [weekly_notes, instructional_labs]
+    exception: null
+artifact_families:
+  - family_id: weekly_notes
+    basis: >
+      The synthetic syllabus teaches the course through course-site notes, one set per unit.
+  - family_id: instructional_labs
+    label: purposeful labs
+    basis: >
+      The synthetic syllabus asks students to compute posteriors by more than one route and allows labs only
+      where a computation serves a named statistical purpose; one companion lab is curated for unit 2.
+site_presentation:
+  profile: template_profile:site_layout_course_family_instructional_labs
+  version: "0.1.0"
+  resolution: plan_override
+instructional_labs:
+  baseline:
+    profile: control_profile:course_draft_instructional_lab_baseline
+    version: "0.1.0"
+  labs:
+    - unit_id: unit-02
+      role: companion
+      title: "Lab: Approximating a posterior on a grid"
+      purpose: >-
+        See which posterior summaries a grid approximation recovers easily and which need a much finer grid, by
+        comparing grid results with the exact Beta posterior for seven successes in twenty trials.
+      basis: curation
+      basis_note: >-
+        The syllabus asks for posteriors computed by more than one route; this lab sits beside unit 2 because
+        the grid route makes approximation error visible.
+      workload: about 60 minutes, in class or at home
+      setup: [r]
+      demonstration: expected
+      downloads:
+        - name: grid-posterior.R
+          role: starter_code
+          purpose: >-
+            A script that prints the exact posterior summaries and their grid approximations on three grids.
+source_posture:
+  student_cost: zero_cost_required
+  primary_source_of_truth: course_site
+  open_sources:
+    - source_id: synthetic-bayes-text
+      title: A synthetic open Bayesian text
+      author_or_org: A synthetic open-textbook collective
+      role: supplemental_reading
+      access_status: open_verified
+      url: https://example.org/synthetic-bayes-text
+      license:
+        label: CC BY-SA 4.0
+        status: verified
+        verified_on: "2099-08-01"
+  supplements_note: >
+    An open text supplements the course-site notes; students never have to buy materials or assemble the course
+    from scattered sources.
+target_root: out/synthetic-syn-3350-f2099-draft
+local_preview:
+  intent: true
+  mode: disabled_execution_quarto
+ceiling:
+  draft_only: true
+  no_publish: true
+  no_lms: true
+  no_release: true
+unresolved_blockers: []

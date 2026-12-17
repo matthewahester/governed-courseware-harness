@@ -1,0 +1,370 @@
+# SYNTHETIC course offering interpretation record (grammar 0.2.0, scope ordinary) for the synthetic exemplar
+# SYN-ENVS-2200, Quantitative Environmental Modeling. A MODEL READING: written by Claude Code (Opus 5.5) on 2026-12-12,
+# not by a person. Every fact quotes the synthetic syllabus beside it. No real course, institution, instructor, student
+# or offering is represented. The two decisions are Matt Hester's: on 2026-12-12 he adopted, as written, the sentences
+# each decision quotes. Nothing else here is a human decision. Input root: this folder.
+# The syllabus is prose. Its grading sentence is read with the parenthetical shape ("Quizzes (drop 2): 15%") and its
+# Spring Break with the one-month day-range shape ("March 22-26, 2027") that the record contract admits since
+# 2026-12-12. A day range names its two endpoints only, so the reading records March 22 and March 26 as no-class dates
+# and no day between them. The grading components and weights are private (private_lms).
+schema_type: course_offering_interpretation
+grammar_version: 0.2.0
+record_id: coi-syn-envs-2200-spring-2027
+revision: 1
+supersedes: null
+scope: ordinary
+sources:
+  syllabus:
+    role: official
+    path: syllabus.md
+    sha256: 5784254ea2c7c60054a1607c3cbd8bf5bf610214278929995674aad97d244b1f
+    encoding: utf-8
+  schedule_calendar: null
+facts:
+- fact_id: F-label
+  field: course.label
+  value: SYN-ENVS-2200
+  evidence:
+  - SYN-ENVS-2200, Quantitative Environmental Modeling, is offered by the Department of Environmental Science at
+    Example State University.
+  classification: public_eligible
+- fact_id: F-title
+  field: course.title
+  value: Quantitative Environmental Modeling
+  evidence:
+  - SYN-ENVS-2200, Quantitative Environmental Modeling, is offered by the Department of Environmental Science at
+    Example State University.
+  classification: public_eligible
+- fact_id: F-credits
+  field: offering.credit_hours
+  value: 3
+  evidence:
+  - It is a 3-credit course, taught in Spring 2027.
+  classification: public_eligible
+- fact_id: F-term
+  field: offering.term
+  value: Spring 2027
+  evidence:
+  - It is a 3-credit course, taught in Spring 2027.
+  classification: public_eligible
+- fact_id: F-meetings
+  field: offering.meeting_pattern
+  value: Tuesday and Thursday, 75 minutes
+  evidence:
+  - The class meets Tuesday and Thursday, 75 minutes, in person.
+  classification: public_eligible
+- fact_id: F-in-person
+  field: syllabus.statement
+  value: The class meets Tuesday and Thursday, 75 minutes, in person.
+  evidence:
+  - The class meets Tuesday and Thursday, 75 minutes, in person.
+  classification: public_eligible
+- fact_id: F-delivery
+  field: syllabus.statement
+  value: 'There are no lab sections: each meeting mixes a short lecture with modeling at the board and on paper.'
+  evidence:
+  - 'There are no lab sections: each meeting mixes a short lecture with modeling at the board and on paper.'
+  classification: public_eligible
+- fact_id: F-audience
+  field: syllabus.statement
+  value: The course is written for second-year students in environmental science, biology, geography and
+    engineering who have taken college algebra and one semester of introductory biology or chemistry.
+  evidence:
+  - The course is written for second-year students in environmental science, biology, geography and engineering who
+    have taken college algebra and one semester of introductory biology or chemistry.
+  classification: public_eligible
+- fact_id: F-start
+  field: calendar.term_start
+  value: '2027-01-19'
+  evidence:
+  - Classes begin Tuesday, January 19, 2027.
+  classification: public_eligible
+- fact_id: F-break-first
+  field: calendar.no_class_date
+  value: '2027-03-22'
+  evidence:
+  - Spring Break runs March 22-26, 2027, and no classes meet that week.
+  classification: public_eligible
+- fact_id: F-break-last
+  field: calendar.no_class_date
+  value: '2027-03-26'
+  evidence:
+  - Spring Break runs March 22-26, 2027, and no classes meet that week.
+  classification: public_eligible
+- fact_id: F-end
+  field: calendar.term_end
+  value: '2027-04-30'
+  evidence:
+  - The last day of classes is Friday, April 30, 2027.
+  classification: public_eligible
+- fact_id: F-purpose
+  field: course.description
+  value: 'Students learn to build and question the small quantitative models that environmental scientists use every
+    day: a lake treated as a box with water and nutrients flowing through it, a pollutant that decays at a steady rate,
+    a population of algae that grows until something limits it, and a chain of causes that runs from a rainstorm on a
+    farm field to a fish kill in a lake downstream.'
+  evidence:
+  - 'Students learn to build and question the small quantitative models that environmental scientists use every day:
+    a lake treated as a box with water and nutrients flowing through it, a pollutant that decays at a steady rate, a
+    population of algae that grows until something limits it, and a chain of causes that runs from a rainstorm on a
+    farm field to a fish kill in a lake downstream.'
+  classification: public_eligible
+- fact_id: F-out-1
+  field: course.outcome
+  value: Set up a mass balance for a lake or a reach of river, compute a residence time and a steady-state
+    concentration, and say what each assumption in the model buys and costs.
+  evidence:
+  - Set up a mass balance for a lake or a reach of river, compute a residence time and a steady-state concentration,
+    and say what each assumption in the model buys and costs.
+  classification: public_eligible
+- fact_id: F-out-2
+  field: course.outcome
+  value: Describe first-order decay, exponential growth and logistic growth with equations and graphs, and recognize
+    reinforcing and balancing feedback loops in a written description of a system.
+  evidence:
+  - Describe first-order decay, exponential growth and logistic growth with equations and graphs, and recognize
+    reinforcing and balancing feedback loops in a written description of a system.
+  classification: public_eligible
+- fact_id: F-out-3
+  field: course.outcome
+  value: Draw a causal diagram that runs from land use and weather to runoff, nutrient loading, algal blooms and low
+    oxygen, and use it to say which comparisons in observational data could mislead because a common cause drives both
+    of the things being compared.
+  evidence:
+  - Draw a causal diagram that runs from land use and weather to runoff, nutrient loading, algal blooms and low oxygen,
+    and use it to say which comparisons in observational data could mislead because a common cause drives both of the
+    things being compared.
+  classification: public_eligible
+- fact_id: F-unit-1
+  field: syllabus.topic
+  value: 'Unit 1 (weeks 1-5): Stocks, flows and box models - mass balance, residence time, steady state, and a
+    phosphorus model of a single lake.'
+  evidence:
+  - 'Unit 1 (weeks 1-5): Stocks, flows and box models - mass balance, residence time, steady state, and a phosphorus
+    model of a single lake.'
+  classification: public_eligible
+- fact_id: F-unit-2
+  field: syllabus.topic
+  value: 'Unit 2 (weeks 6-9): Rates, decay and feedback - first-order decay and half-life, exponential and logistic
+    growth of algae, and reinforcing and balancing feedback loops.'
+  evidence:
+  - 'Unit 2 (weeks 6-9): Rates, decay and feedback - first-order decay and half-life, exponential and logistic growth
+    of algae, and reinforcing and balancing feedback loops.'
+  classification: public_eligible
+- fact_id: F-unit-3
+  field: syllabus.topic
+  value: 'Unit 3 (weeks 10-14): Causal pathways in watersheds - land cover and storm runoff, nutrient export
+    coefficients, from nitrogen load to algal blooms and low bottom-water oxygen, and common causes that can make a
+    comparison mislead.'
+  evidence:
+  - 'Unit 3 (weeks 10-14): Causal pathways in watersheds - land cover and storm runoff, nutrient export coefficients,
+    from nitrogen load to algal blooms and low bottom-water oxygen, and common causes that can make a comparison
+    mislead.'
+  classification: public_eligible
+- fact_id: C-quizzes
+  field: assessment.component
+  value: Quizzes
+  evidence:
+  - 'Quizzes (drop 2): 15%. Problem sets: 25%. Modeling project: 30%. Final exam: 30%.'
+  classification: private_lms
+- fact_id: W-quizzes
+  field: assessment.weight
+  about: C-quizzes
+  value: 15
+  evidence:
+  - 'Quizzes (drop 2): 15%. Problem sets: 25%. Modeling project: 30%. Final exam: 30%.'
+  classification: private_lms
+- fact_id: C-problem-sets
+  field: assessment.component
+  value: Problem sets
+  evidence:
+  - 'Quizzes (drop 2): 15%. Problem sets: 25%. Modeling project: 30%. Final exam: 30%.'
+  classification: private_lms
+- fact_id: W-problem-sets
+  field: assessment.weight
+  about: C-problem-sets
+  value: 25
+  evidence:
+  - 'Quizzes (drop 2): 15%. Problem sets: 25%. Modeling project: 30%. Final exam: 30%.'
+  classification: private_lms
+- fact_id: C-project
+  field: assessment.component
+  value: Modeling project
+  evidence:
+  - 'Quizzes (drop 2): 15%. Problem sets: 25%. Modeling project: 30%. Final exam: 30%.'
+  classification: private_lms
+- fact_id: W-project
+  field: assessment.weight
+  about: C-project
+  value: 30
+  evidence:
+  - 'Quizzes (drop 2): 15%. Problem sets: 25%. Modeling project: 30%. Final exam: 30%.'
+  classification: private_lms
+- fact_id: C-final-exam
+  field: assessment.component
+  value: Final exam
+  evidence:
+  - 'Quizzes (drop 2): 15%. Problem sets: 25%. Modeling project: 30%. Final exam: 30%.'
+  classification: private_lms
+- fact_id: W-final-exam
+  field: assessment.weight
+  about: C-final-exam
+  value: 30
+  evidence:
+  - 'Quizzes (drop 2): 15%. Problem sets: 25%. Modeling project: 30%. Final exam: 30%.'
+  classification: private_lms
+- fact_id: F-graded-lms
+  field: syllabus.statement
+  value: The problem sets, the modeling project and the final exam are described, with their due dates, in the LMS.
+  evidence:
+  - The problem sets, the modeling project and the final exam are described, with their due dates, in the LMS.
+  classification: public_eligible
+- fact_id: F-materials
+  field: syllabus.statement
+  value: The course notes on the public course site are the course text; no textbook is required.
+  evidence:
+  - The course notes on the public course site are the course text; no textbook is required.
+  classification: public_eligible
+- fact_id: F-access
+  field: syllabus.statement
+  value: All course materials are on the public course site at no cost, and graded work stays in the LMS.
+  evidence:
+  - All course materials are on the public course site at no cost, and graded work stays in the LMS.
+  classification: public_eligible
+- fact_id: F-synthetic
+  field: syllabus.statement
+  value: This is a wholly synthetic syllabus, written as a demonstration input for the governed course-authoring
+    harness.
+  evidence:
+  - This is a wholly synthetic syllabus, written as a demonstration input for the governed course-authoring harness.
+  classification: public_eligible
+interpretations:
+- interpretation_id: I-delivery-mode
+  field: offering.delivery_mode
+  value: in_person
+  basis:
+  - F-in-person
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-pattern
+  field: course_draft.delivery_pattern
+  value: standard_three_credit
+  basis:
+  - F-delivery
+  - F-credits
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-contact
+  field: offering.contact_pattern
+  value: two 75-minute meetings per week
+  basis:
+  - F-meetings
+  - F-delivery
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-audience
+  field: course_draft.audience
+  value: second-year students in environmental science, biology, geography and engineering who have taken college
+    algebra and one semester of introductory biology or chemistry
+  basis:
+  - F-audience
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-constraints
+  field: course_draft.constraints
+  value: 'Zero student cost; the public course site is the primary source of truth; graded work stays in the LMS,
+    which remains authoritative for section logistics and graded details. This is a synthetic demonstration course:
+    no real offering, institution, instructor, watershed, or student stands behind it.'
+  basis:
+  - F-access
+  - F-graded-lms
+  - F-synthetic
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-units
+  field: course_draft.unit_plan
+  value:
+  - unit_id: unit-01
+    title: Stocks, flows and box models
+    topics:
+    - mass balance
+    - residence time
+    - steady state
+    - a phosphorus model of a single lake
+  - unit_id: unit-02
+    title: Rates, decay and feedback
+    topics:
+    - first-order decay and half-life
+    - exponential and logistic growth of algae
+    - reinforcing and balancing feedback loops
+  - unit_id: unit-03
+    title: Causal pathways in watersheds
+    topics:
+    - land cover and storm runoff
+    - nutrient export coefficients
+    - from nitrogen load to algal blooms and low bottom-water oxygen
+    - common causes that can make a comparison mislead
+  basis:
+  - F-unit-1
+  - F-unit-2
+  - F-unit-3
+  mode: proposal
+  classification: public_eligible
+- interpretation_id: I-sources
+  field: course_draft.source_posture
+  value:
+    open_sources: []
+    supplements_note: The course notes are the course text; students never have to buy materials.
+  basis:
+  - F-materials
+  mode: reading
+  classification: public_eligible
+defaults: []
+decisions:
+- decision_id: D-config
+  field: course_draft.starting_configuration
+  value:
+    configuration: starting_configurations/course_draft_p1_lecture_without_labs_reference.0.2.0.yml
+    sha256: 001c65c666837901e34a36951853ee92cff414c95fdad4348b06e1fbc097cfd3
+    modifier_reasons:
+      stats_visual_intensive: 'Quantitative course taught through data displays and graphs: box-model stock-and-flow
+        diagrams, decay and logistic growth curves, and causal pathway diagrams from land use to lake oxygen'
+  statement: Use the reference variant of the lecture-without-labs starting configuration (P1 reference, version
+    0.2.0) for this course, with the stats_visual_intensive reason.
+  words: SYN-ENVS-2200 uses the P1 reference variant, lecture without labs, version 0.2.0, with the
+    stats_visual_intensive reason.
+  decided_by: Matt Hester
+  decided_on: '2026-12-12'
+  status: passed_by_human
+  classification: public_eligible
+- decision_id: D-graded
+  statement: The graded quizzes, problem sets, modeling project and final exam are not produced by the course draft;
+    they stay in the LMS as graded work.
+  words: Graded work in either syllabus stays out of the draft.
+  decided_by: Matt Hester
+  decided_on: '2026-12-12'
+  status: passed_by_human
+  classification: public_eligible
+  disposes:
+  - G-graded
+questions: []
+capability_gaps:
+- gap_id: G-graded
+  workflow: course_draft
+  requirement:
+  - F-graded-lms
+  harness_rule: Course Draft produces lecture notes and ungraded instructional labs only; graded quizzes, problem
+    sets, projects and exams have no Course Draft route and belong to Assessment Production
+  disposition: proceed_without
+  decision: D-graded
+grants_no_authority:
+  approval: false
+  write_authorization: false
+  private_content_access: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  declassification: false
+notes: SYNTHETIC exemplar reading for starting configuration P1 reference 0.2.0 (lecture without labs, an evergreen
+  course-reference site). A model reading by Claude Code; the two decisions are Matt Hester's, adopted as written on
+  2026-12-12.

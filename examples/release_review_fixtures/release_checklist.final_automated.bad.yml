@@ -1,0 +1,12 @@
+# SYNTHETIC bad release checklist — the final release decision set_by automation. Expected: BLOCK.
+schema_type: release_checklist
+bad_for: [release_checklist_structure]
+expect_error_contains: "only a human may set the final release decision"
+release_tier: minimum_viable_release
+required_gates:
+  - {gate: boundary, evidence_source: "qa_report#boundary", automated_status: passed_automated, reviewer_status: not_applicable, human_reserved_status: not_applicable}
+  - {gate: release, evidence_source: "human_decision_trace", automated_status: not_applicable, reviewer_status: not_applicable, human_reserved_status: ready_for_human_review}
+human_reserved_decision_status: [{gate: release, status: ready_for_human_review}]
+final_release_decision: {status: ready_for_human_review, set_by: automation, human_decision_trace_ref: null}
+unresolved_items: {blocking_failures: [], holds: [], warnings: [], deferred: []}
+no_self_release_statement: "Only a human records the final release decision; the checklist cannot release."

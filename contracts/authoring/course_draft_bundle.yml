@@ -1,0 +1,153 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (Course Draft kernel v0.2: the bundle).
+id: contract:course_draft_bundle
+kind: artifact_contract
+version: 0.2.0
+title: Course Draft artifact bundle (model-authored QMD pages + local assets, manifest-bound)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Course Draft kernel v0.2 was decided by Matt Hester in-session on 2026-08-05: the normal Course
+    Draft path returns to the successful v2 division of labor — the model authors complete, flexibly
+    structured QMD lesson pages and their assets; the harness constrains, validates, observes, stages,
+    and renders them, and must not reconstruct substantive teaching prose through
+    one-flat-field-per-heading templates. The flat compiler remains only for explicitly synthetic
+    regression fixtures.
+summary: >
+  THE real production input of a Course Draft run: a manifest binding complete QMD lesson pages and
+  their local assets, all authored in the operating session from the approved plan. The manifest names
+  every page (destination, source, sha256, unit, title, and the role evidence that shows where each
+  semantic teaching obligation is met) and every asset (destination, source, sha256, alt text, caption,
+  unit). The kernel PRESERVES substantive QMD bytes — staged pages are byte-identical to their verified
+  sources — and verifies everything it can measure before the target boundary.
+what_it_does_not_do: >
+  It is not a general import or embed path: it admits no remote embedded assets, no executable content,
+  no includes or filters, no raw HTML, no private or graded material, and no unbounded files. It stages
+  draft pages under one approved target; it publishes, deploys, releases, and writes nothing else.
+
+required_fields:
+  - schema_type                      # course_draft_bundle
+  - bundle_id
+  - plan_ref                         # the EXACT resolved-plan FILENAME these pages were authored from;
+                                     #  the kernel requires it to equal the plan file in use, so a
+                                     #  bundle for another resolved-plan artifact (even one with an
+                                     #  identical digest under a different name) refuses
+  - plan_digest                      # canonical digest of that plan — a bundle for another plan refuses
+  - pages                            # [{unit_id, dest, source, sha256, title, role_evidence}]
+  - assets                           # [{unit_id, dest, source, sha256, alt_text, caption}]
+
+page_entry_fields:
+  - unit_id                          # a plan unit; exactly one page per plan unit, no extras
+  - dest                             # notes/<unit_id>.qmd — the closed public destination vocabulary
+  - source                           # bundle-relative path under the input root
+  - sha256                           # over the page bytes; staged bytes must re-hash identically
+  - title                            # the page's H1 title
+  - role_evidence                    # where each semantic obligation is met (below)
+asset_entry_fields:
+  - unit_id
+  - dest                             # assets/figures/<unit_id>/<name>.svg|.png
+  - source
+  - sha256
+  - alt_text                         # required, bounded; a figure without alt text is refused
+  - caption                          # required, bounded
+  - purpose                          # required, bounded: WHAT the visual teaches; a visual that cannot
+                                     #  say is declared decorative instead
+  - decorative                       # optional boolean; a decorative asset stages but never counts
+                                     #  toward the meaning-bearing teaching-visual baseline
+
+# --- semantic obligations, declared and STRUCTURALLY verified ---------------------------------------------
+role_evidence: >
+  The instructional baseline states semantic teaching obligations, not a rigid list of H2 labels. Each
+  page's role_evidence maps every required role — orientation, motivation, outcomes,
+  conceptual_exposition, worked_examples (a list; at least one), misconception_treatment,
+  low_stakes_practice, source_guidance, course_navigation — plus vocabulary where needed and
+  transfer_example where expected, to an ANCHOR: an exact text fragment (normally a heading) verified
+  STRUCTURALLY against the page: every anchor is a meaningful bounded span (length and word floors —
+  a trivial string discharges nothing), anchors are pairwise DISTINCT across all roles (one span, one
+  role), and an anchor must appear in the page's PROSE — an anchor visible only inside a code fence
+  evidences nothing. Worked examples count by the DISTINCT parsed sections their anchors land in, so
+  a duplicated or co-located anchor can never inflate the count; an ordinary substantial unit must
+  show nested conceptual development (top-level sections with subsections) unless the plan records an
+  approved exception for a genuinely shorter format; and only non-decorative assets with a stated
+  instructional purpose count toward the visual baseline. ALL of this measures STRUCTURAL
+  COMPLETENESS AND EXTENT — never pedagogical quality or correctness, which stay human-reserved.
+  Prose, example, and visual production scope are MEASURED by the kernel against the approved plan's
+  ranges — a bundle below its approved scope is repaired before promotion or refuses, and is never
+  reported as a clean complete Course Draft.
+
+# --- what the page grammar admits and refuses -------------------------------------------------------------
+qmd_grammar: >
+  Pages are complete QMD documents: markdown H1 title, H2/H3 (and deeper) structure, TeX math, pipe
+  tables, Quarto callout divs (:::), fenced code blocks (shown, never executed — their CONTENTS are
+  exempt from the raw-markup scan, so ordinary tag-shaped code output such as a tibble's column types
+  does not refuse the page), ordinary HTTPS source
+  links, internal relative links to staged pages, and figure references to manifest-listed staged
+  assets carrying fig-alt text. REFUSED before the target boundary: YAML front matter; Quarto
+  shortcodes/includes/filters and metadata directives; raw HTML and HTML comments; execution enablement
+  in any form (code execution stays disabled — the emitted project config disables it and the render
+  runs --no-execute); reference-style links and images and autolinks, whose targets Pandoc would
+  resolve at render time and reach a student page unmeasured; remote embedded assets (a remote image
+  or embed is refused; an https LINK is not);
+  javascript:/file:/absolute/traversal targets; images that are not manifest-listed local staged assets
+  or that lack fig-alt; private or graded content (the shared private-content lexicons); and the
+  machine/governance vocabulary the public-separation check closes (no AW-2, grant, ledger, hash,
+  _state, receipt-terminology, or provenance-label text on any student-visible surface).
+# --- external destinations are part of the APPROVED SOURCE POSTURE ----------------------------------------
+external_source_correspondence: >
+  Every external HTTPS destination a page's PROSE links (fenced example URLs are shown code and are
+  never student-visible source evidence) must CORRESPOND to a structured source the approved plan
+  declares, under ONE canonicalization rule: a URL's canonical form is its lowercase scheme and host
+  with a default port stripped, its path with any trailing slash removed, its query preserved, and
+  its fragment dropped; a destination corresponds to an approved source when the canonical forms are
+  equal, or when scheme and host are equal and the destination's path extends the approved source's
+  path at a "/" segment boundary — a declared source covers its own sub-pages, and nothing else
+  covers anything. A new external textbook, dataset, article, or other source — including one a
+  REVISED bundle introduces — is a SOURCE-POSTURE CHANGE and therefore takes a revised plan and a
+  fresh approval; the kernel refuses it before any target or lifecycle-state mutation. Internal
+  relative links and manifest-bound local assets are untouched by this rule.
+
+path_and_reconciliation_rules: >
+  Every source resolves under the input root — no absolute paths, no traversal, no symlinks or reparse
+  points anywhere in the lineage. DESTINATIONS are measured with the same suspicion, because a
+  destination is joined onto the approved target root and written: a traversing, empty, absolute,
+  drive-qualified, or UNC destination refuses, a destination outside the closed vocabulary refuses, a
+  duplicate destination refuses, and a unit id that would claim a compiler-owned route (index,
+  syllabus, schedule, resources, assets, styles, site) refuses. Reconciliation is two-way and complete: every manifest asset must be referenced
+  by its unit's page, every page image must resolve to a manifest asset, a manifest entry whose file is
+  missing refuses, and a supplied file no manifest entry accounts for refuses. Sizes are bounded (pages
+  and assets alike); recorded sha256 values must match the bytes — a mismatch is refused, never
+  re-hashed into agreement. Everything above runs BEFORE the approved target is created; a refused
+  bundle mutates no target and no lifecycle state.
+
+candidate_lab_extension: >
+  The instructional-lab family (contract:course_draft_instructional_lab; proposed 2026-09-25, activated for ordinary
+  plans on 2026-09-26). A bundle for a plan that declares the instructional_labs family may also carry `labs` (lab pages at labs/<unit>.qmd) and `downloads`
+  (student files at downloads/<unit>/<name>), each closed and bound by destination, source, digest, size, role, and
+  purpose; its notes pages also declare `bytes`, and `pages` may be empty only when the plan has no notes units. A
+  notes page in such a bundle may link its companion lab. Lab pages and downloads join the two-way reconciliation
+  and the bundle-root sweep, and a bundle carrying lab entries for a plan with no lab family refuses. Every bundle
+  without lab entries is measured exactly as before.
+checked_by: check:course_draft_bundle
+executable: scripts/_course_draft.py
+validator: scripts/validate_v3_course_draft.py
+reuses: >
+  the shared private-content lexicons (_authoring_runtime.PRIVATE_VALUE_RX via
+  _key_free_draft_safety.normalize_visible_text) and authoring_draft_grant.file_digest. The byte-preserving
+  staging pattern follows _authoring_runtime._copy_rich_manifest_assets: manifest-listed, hash-verified at
+  copy time, confined to the target.
+control_traces:
+  - control:boundary_public_private_lms
+  - control:worked_examples_cognitive_load
+  - control:multiple_representations_visual_reasoning
+
+human_reserved: >
+  whether the authored pages are any good; mathematical/statistical correctness; pedagogical adequacy;
+  rendered accessibility conformance; source rights; publication and release.
+limitations: >
+  EVIDENCE substrate. A verified bundle is evidence that manifest-bound model-authored pages and assets
+  hash, reconcile, and stay inside the admitted grammar. It certifies no pedagogy, no correctness, no
+  accessibility conformance, and no rights, and nothing staged from it is release-ready until a human,
+  outside this path, says so.

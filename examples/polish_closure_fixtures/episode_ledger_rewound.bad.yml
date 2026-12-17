@@ -1,0 +1,89 @@
+# SYNTHETIC fixture for check:polish_repair_closure. Describes no real course and governs nothing.
+# a LEDGER whose sequence goes backwards: an append-only ledger may not rewind
+episodes:
+- artifact_root_id: synthetic_course
+  basis:
+    handoff_digest: e5831497834bd3c6e0165cd01bc6dfa3aa0112bed63eef72eb4aa49ad5424e4c
+    live_postimage_sha256: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+    live_target: pages/p.qmd
+    profile_ref: template_profile:synthetic_family
+    profile_version: 0.1.0
+    repair_batch_ref: syn-batch
+  date: '2026-07-19'
+  episode_digest: 0bee3eb32f82c8ecc39943db282c624255d82ddd56bfacec41891d820f9869f7
+  episode_seq: 1
+  limitations: Evidence of ONE recheck dispatch against ONE stated basis. It certifies nothing, and it is superseded — never deleted — by a later applicable episode.
+  prev_episode_digest: null
+  protocol_version: 0.2.0
+  receipts:
+  - artifact_root_id: synthetic_course
+    check_id: check:live_artifact_intact
+    check_impl: _chk_live_intact
+    check_version: 0.1.0
+    checked_live_artifact: true
+    date: '2026-07-19'
+    detail: ok
+    executed: true
+    expected_output_sha256: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+    handoff_digest: e5831497834bd3c6e0165cd01bc6dfa3aa0112bed63eef72eb4aa49ad5424e4c
+    limitations: Evidence that a named check ran and what it observed. It certifies nothing.
+    live_postimage_sha256: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+    live_target: pages/p.qmd
+    profile_ref: template_profile:synthetic_family
+    profile_version: 0.1.0
+    protocol_version: 0.2.0
+    receipt_digest: e2b96f53b352b8ead9a940e12718679e7248fa73e62dacccd4c6f9c9de7f24de
+    repair_batch_ref: syn-batch
+    repair_operation_id: syn_repair_01
+    result: passed_automated
+    schema_type: polish_recheck_receipt
+    source_finding_ref: SYN-1
+    source_operation_id: syn_inspect_01
+  repair_operation_id: syn_repair_01
+  required_checks:
+  - check:live_artifact_intact
+  schema_type: polish_recheck_episode
+  source_finding_ref: SYN-1
+- artifact_root_id: synthetic_course
+  basis:
+    handoff_digest: e5831497834bd3c6e0165cd01bc6dfa3aa0112bed63eef72eb4aa49ad5424e4c
+    live_postimage_sha256: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+    live_target: pages/p.qmd
+    profile_ref: template_profile:synthetic_family
+    profile_version: 0.1.0
+    repair_batch_ref: syn-batch
+  date: '2026-07-19'
+  episode_digest: 7d448e08dfaf32182342b8fc47f2d17897a32e4c42b2687b335886faec93ab7a
+  episode_seq: 0
+  limitations: Evidence of ONE recheck dispatch against ONE stated basis. It certifies nothing, and it is superseded — never deleted — by a later applicable episode.
+  prev_episode_digest: 0bee3eb32f82c8ecc39943db282c624255d82ddd56bfacec41891d820f9869f7
+  protocol_version: 0.2.0
+  receipts:
+  - artifact_root_id: synthetic_course
+    check_id: check:live_artifact_intact
+    check_impl: _chk_live_intact
+    check_version: 0.1.0
+    checked_live_artifact: true
+    date: '2026-07-19'
+    detail: ok
+    executed: true
+    expected_output_sha256: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+    handoff_digest: e5831497834bd3c6e0165cd01bc6dfa3aa0112bed63eef72eb4aa49ad5424e4c
+    limitations: Evidence that a named check ran and what it observed. It certifies nothing.
+    live_postimage_sha256: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+    live_target: pages/p.qmd
+    profile_ref: template_profile:synthetic_family
+    profile_version: 0.1.0
+    protocol_version: 0.2.0
+    receipt_digest: e2b96f53b352b8ead9a940e12718679e7248fa73e62dacccd4c6f9c9de7f24de
+    repair_batch_ref: syn-batch
+    repair_operation_id: syn_repair_01
+    result: passed_automated
+    schema_type: polish_recheck_receipt
+    source_finding_ref: SYN-1
+    source_operation_id: syn_inspect_01
+  repair_operation_id: syn_repair_01
+  required_checks:
+  - check:live_artifact_intact
+  schema_type: polish_recheck_episode
+  source_finding_ref: SYN-1

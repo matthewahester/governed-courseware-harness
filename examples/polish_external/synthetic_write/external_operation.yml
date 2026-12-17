@@ -1,0 +1,37 @@
+# SYNTHETIC external WRITE operation (interface-validation fixture; NOT a fourth proof). It begins read-only:
+# the spec carries NO write authority (writable_scope [], write_authorized false); it only REFERENCES a separate
+# human-authored write-authorization grant. Until that grant file is placed, apply fails closed (read-only). The
+# validator stages this without the grant, previews, apply-fails, then supplies write_authorization.yml and applies.
+schema_type: polish_external_operation
+entry_type: external_operation
+operation_id: ext_synth_write_01
+human_authorization:
+  authorized_by: "Matt (synthetic external write-path validation)"
+  authorization_kind: write_repair
+  authorization_ref: "validate_v3_cli synthetic external write fixture, 2026-07-17"
+  date: "2026-07-17 (synthetic)"
+  scope_statement: "read-only real operation that may write ONLY under a separate human-authored write-authorization grant"
+  write_authorized: false
+artifact_root: examples/polish_external/synthetic/course
+readable_scope:
+  - page.qmd
+writable_scope: []                 # the SPEC never carries a writable scope — the grant does
+excluded_paths:
+  - "private/"
+  - "assessment_production/"
+  - "*_key.*"
+  - "*secure_exam*"
+operation:
+  purpose: polish
+  owner_lane: authoring
+  authorization_ceiling: draft
+  target_surface: public
+resolver_selection_request: selection_request.yml
+workspace_location: .
+permitted_checks:
+  - check:polish_change_batch
+  - check:template_conformance
+current_phase: repair
+findings_seed: findings_seed.yml
+repair_record: repair_record.yml
+write_authorization_ref: write_authorization.yml    # a SEPARATE human-authored grant (supplied later; not the spec)

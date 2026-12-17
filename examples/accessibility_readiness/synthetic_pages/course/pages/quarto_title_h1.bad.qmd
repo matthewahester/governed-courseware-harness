@@ -1,0 +1,22 @@
+---
+title: "Front-matter title plus a markdown H1"
+lang: en
+---
+
+This synthetic page declares a front-matter `title` AND also opens a markdown H1 of its own. Under the
+Markdown/Quarto technology semantics the front-matter title renders the document H1, so this page has TWO
+effective H1 headings and its heading outline is malformed (check heading_structure).
+
+It exercises the genuine defect the technology-aware correction must PRESERVE: a page that really does carry
+more than one top-level heading is still reported, even though a page whose only title source is the
+front-matter title is not.
+
+# A second top-level heading
+
+Content under the markdown H1 that competes with the rendered title.
+
+## An ordinary subsection
+
+Nothing else on this page is defective: the language is declared, no figure is present, no media is embedded,
+and the one link carries discernible text — see the
+[clean synthetic page](clean.qmd) for the conforming shape.

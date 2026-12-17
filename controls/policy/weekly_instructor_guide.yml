@@ -1,0 +1,498 @@
+# v3 record — policy control. NON-EXECUTABLE specification (shape + doctrine).
+#
+# STATUS: ACTIVE. The SELECTED normal private authoring path, activated 2026-08-28 under mission
+# CURR-WEEKLY-INSTRUCTOR-GUIDE-NORMAL-PATH-ACTIVATION-V01-019 on Matt Hester's recorded owner
+# decision decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-08-28.yml.
+# Both profiles are selected; the runbook is runnable and operator_guided; five explicit
+# weekly-guide-* commands reach it. ALL LIFECYCLE EVIDENCE REMAINS SYNTHETIC-FIXTURE EVIDENCE and
+# no real-course run has occurred or is authorized. History: this control was an operating-session
+# proposal from 2026-08-21 (missions CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-001/-002,
+# PRODUCT-RECONCILED under CURR-WEEKLY-INSTRUCTOR-GUIDE-PRODUCT-RECONCILIATION-V01-003, 2026-08-23)
+# and attributed no decision to any human until the activation above. The companion proposal record
+# is decisions/instructor_guide/weekly_instructor_guide_kernel_v01_proposal.yml.
+#
+# The doctrine of the WEEKLY INSTRUCTOR GUIDE kernel: the normal one-document teaching-support product —
+# ONE private weekly guide for one instructional week of ONE ACTUAL COURSE OFFERING, produced by
+# the Authoring lane on a private surface through the same architecture as the Course Draft and Assessment
+# Draft kernels: plan -> one plain-language approval -> produce -> revise -> rerender -> exact recovery.
+# It is a SIBLING product beside the retained Compact Instructor Meeting Notes profile and the historical
+# Instructor Guide PREPARE path (policy:instructor_guide), not a replacement and not a rewrite of either.
+id: policy:weekly_instructor_guide
+kind: policy_control
+version: 0.19.0
+title: Weekly Instructor Guide (Authoring; the SELECTED normal private authoring path)
+owner: authoring
+default_control_level: advisory        # a guide is evidence supporting a human's teaching decision, never a gate
+decision_authority: reviewer           # a reviewer weighs a guide; teaching, correctness, boundary, and release stay human-reserved
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Operating-session proposal under mission CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-001 (2026-08-21).
+    HISTORICAL PROVENANCE (kept as history): the register grammar, the closed-projection
+    discipline, an originally SECTION-NEUTRAL audience, and the body/record_only presentation
+    split were reused from policy:instructor_guide (v0.4.0) and
+    docs/instructor-guide-model.md; the plan/approval/produce/revise/rerender/recover lifecycle is the
+    Course Draft and Assessment Draft kernel architecture (docs/course-draft-model.md,
+    docs/assessment-draft-model.md). ACTIVATION (2026-08-28, mission
+    CURR-WEEKLY-INSTRUCTOR-GUIDE-NORMAL-PATH-ACTIVATION-V01-019): Matt Hester recorded the
+    owner decision that selects both profiles and makes this the normal private authoring
+    path. Until that date this record deliberately carried no human decision at all.
+governing_model: docs/weekly-instructor-guide-model.md
+summary: >
+  Governs the Weekly Instructor Guide: one PRIVATE weekly teaching-support
+  document for one instructional week of ONE ACTUAL COURSE OFFERING, bound to five RANKED source authorities
+  (official syllabus, schedule/calendar, live public course, an optional closed Assessment Program metadata
+  projection, and a named human's instructor input), produced under exactly one plain-language human
+  approval whose plan identity is a canonical digest, staged before promotion, revisable and rerenderable
+  under the unchanged approval, exactly recoverable from its bound bytes, and settled deterministically
+  after interruption. Every atomic claim in a guide carries exactly one register (derived, selected,
+  guide_suggestion, common); attribution is retained in the checked record and never narrated on the page;
+  the document has three layers (week, one page per scheduled meeting, and an instructor-only
+  extra-practice appendix) and NO dedicated feedback page; ONE canonical record is mechanically
+  composed into Markdown, self-contained HTML, and a clean printed PDF; the internal governed
+  package and the private clean-PDF target are distinct places, and the delivery surface receives
+  the clean PDF and nothing else; and the teacher-facing output carries no internal or machine
+  language, no LMS or room or office-hours logistics, no private assessment content, no student
+  data, and no person the plan does not explicitly carry.
+naming_boundary: >
+  FOUR NAMES, KEPT APART. The WEEKLY INSTRUCTOR GUIDE is this product: the normal one-document
+  teaching-support artifact. The COMPACT INSTRUCTOR MEETING NOTES profile is the retained specialized
+  legacy profile (template_profile:instructor_guide_compact_meeting_notes), untouched and still active
+  under its own signed selection. The INSTRUCTOR GUIDE PROGRAM is a possible future whole-course parent
+  and is explicitly OUTSIDE this control. The INSTRUCTOR COMPANION PACKAGE
+  (contract:instructor_companion_package) is the separate Assessment Production package holding keys,
+  solutions, rubrics, and security material; this product is never called an Instructor Companion, never
+  absorbs, inventories, duplicates, or exposes that package or its assembly, and a guide records at most
+  that instructor-only material exists elsewhere, never any part of it.
+ownership: >
+  The kernel is OWNED BY AUTHORING and writes to a PRIVATE surface (purpose author, lane authoring,
+  authorization produce_private, target_surface private) — the owner-and-surface orthogonality
+  docs/run-model.md section 3a records. It does not sit under Assessment Production, under Course Draft,
+  or under the Polish lifecycle. What separates it from Assessment Production on the shared private
+  surface is PATH, GRANT, and the AUTHORIZATION FLOOR: its target may never be a private assessment
+  path, it holds no private-content grant and needs none, and produce_private is the private surface's
+  own floor. Its reuse of the legacy Instructor Guide grammar creates no dependency on a Polish run, a
+  Polish workspace, a resolver selection, or any Polish-owned durable state.
+audience_correction_of_record: >
+  THE ORIGINAL SHAPE IS SUPERSEDED, AND SAID SO HERE RATHER THAN REWRITTEN AWAY. This kernel
+  was first proposed (V01-001/-002) as a SECTION-NEUTRAL, course-version guide. The
+  product-reconciliation mission V01-003 corrected the audience to ONE ACTUAL COURSE OFFERING,
+  and the independent-review repair V01-004 finished binding that identity through the
+  schedule and the instructor-input record. Every statement in this control describes the
+  CURRENT offering-bound product; the earlier section-neutral shape survives only as history
+  in the provenance note above and in the model document's corrections of record.
+the_source_authority_split: >
+  FIVE RANKED SOURCES; a lower authority MAY SUPPLEMENT BUT MAY NEVER SILENTLY OVERRIDE a higher
+  one, and a contradiction the harness cannot mechanically refuse is DISCLOSED, never resolved by
+  it. The order is: official syllabus, canonical schedule/calendar, live public course, optional
+  Assessment Program projection, named instructor input. The legacy site_role
+  shared-instructional-spine conflict is NOT imported as authority: the public course may govern
+  instructional sequence and available material and can never override an official syllabus
+  obligation, and structurally no profile role grounds a site_role claim at all.
+  (1) The OFFICIAL SYLLABUS controls course obligations, the assessment inventory, and binding course
+  commitments. Every relied-on syllabus fact is byte-bound and carries a locator or exact evidence
+  passage verified against the bound bytes; a public course page can neither invent nor remove a
+  syllabus obligation.
+  (2) The CANONICAL SCHEDULE/CALENDAR controls actual dates, actual meeting instances,
+  cancellations, holidays, breaks, week boundaries, meeting order, and - where it declares them -
+  each meeting's SLOT and TIME, which this offering-bound product PRINTS. Nothing hard-codes
+  Monday/Wednesday/Friday, three meetings, any course-specific rhythm, or any time; the meeting scopes of a guide are DERIVED from
+  the bound schedule for the selected week, and a derivation that invents or silently drops a meeting
+  refuses.
+  (3) The LIVE PUBLIC COURSE controls the instructional sequence, the public teaching material actually
+  available, and the public examples, figures, and links a guide may reference. It determines no
+  assessment inventory, no date, no course obligation, and no instructor decision.
+  (4) ASSESSMENT PROGRAM metadata may enter ONLY through the closed, byte-bound metadata projection
+  (contract:weekly_instructor_guide_assessment_projection), consumed as an input ARTIFACT. The kernel
+  never opens Assessment Program packages, child drafts, private manifests, or companion material. A
+  week with no assessment declares the projection not_applicable; a missing optional projection is
+  represented honestly and shown in the approval summary, never inferred from private material; and a
+  plan that declares the metadata essential treats absence as a blocker. Since 0.16.0 (mission
+  CURR-ASSESSMENT-GUIDE-METADATA-V01-001, 2026-09-12, CANDIDATE) the projection carries its own
+  grammar version: 0.1.0 is admitted only under the synthetic-fixture literal, unchanged; the
+  Assessment Production-owned planning export (record_version 0.3.0 since 0.17.0, mission
+  CURR-ASSESSMENT-GUIDE-METADATA-V01-002; the never-integrated 0.2.0 literal refuses by name) is
+  admitted only under its own literal, only when the calendar digest it records equals the
+  schedule this plan binds, and ONLY through the execution-scope rule: an ordinary export needs
+  the producer seam ACTIVE (its contract's lifecycle plus a recorded owner activation pinning the
+  contract's and check's bytes) — none is recorded, so every export refuses on the ordinary path
+  and real-input consumption is unavailable; a synthetic evaluation export enters only through
+  the kernel's in-process seam, which no CLI reaches, and never feeds an ordinary guide. A date
+  on a meeting day is not a sitting: each export entry carries the SETTING its program plan
+  declared on quoted syllabus words (in_class, out_of_class) or `undeclared`. Only an IN-CLASS
+  entry the calendar places at a meeting takes class time and MUST be allocated it; the
+  allocation must equal the planned duration exactly (a shorter or longer sitting is a TIMING
+  CONFLICT, refused, with neither plan changed), a meeting's allocations may not exceed the
+  schedule's stated span (OVERFILLED MEETING), a meeting with no stated span cannot host an
+  allocation; an OUT-OF-CLASS entry is workload that takes no meeting minutes and an allocation
+  naming it refuses; an UNDECLARED entry stays explicit — nothing set aside, nothing assumed,
+  an allocation naming it refuses — and both reach the summary and the overview page in words
+  (assessment_workload). The derived time plans reach the guide record and the page unchanged as
+  a planned length, never a measured time, and EVERY PRINTED TEXT the document checker
+  enumerates (since 0.18.0, mission CURR-ASSESSMENT-GUIDE-METADATA-V01-003: claim texts,
+  point-of-use cues, rendered open questions, visual strings, meeting labels, the week theme,
+  the provenance footer, the unresolved-question lead — never the flow prose alone) is held to
+  it: a sentence bound to a meeting that carries a time plan and timing an allocated assessment
+  states the allocation's own figures (TIMING CONTRADICTION otherwise), timed teaching plus the
+  set-aside minutes fit the span (OVERFILLED FLOW), an unreadable time claim refuses and is never
+  reported as checked (UNVERIFIABLE TIMING), a guide-level sentence — and, since 0.19.0 (mission
+  CURR-ASSESSMENT-GUIDE-PROGRAM-TIMING-V01-001), a sentence on a meeting without a time plan —
+  naming an allocated assessment is held to that allocation while one naming none is carried in
+  the run report as NOT checked, a meeting without a time plan is itself never reported checked
+  (its own time has no budget to check), the run report names per meeting what was read and what
+  is outside the read surface (the practice appendix and the profile's own strings), and untimed
+  prose stays free.
+  (5) INSTRUCTOR INPUT controls only human teaching judgments — pedagogy, pacing choices, examples
+  actually selected, known misconceptions, classroom decisions, course-level accessibility planning,
+  and changes made during the term — through the canonical instructor-input contract
+  (contract:weekly_instructor_guide_instructor_input): exact course/term/version identity, a
+  REQUIRED human privacy attestation, closed decision kinds, named-human authorship, and
+  term-or-named-week scope with no silent carry-forward. A selected claim in a guide is a
+  DETERMINISTIC PROJECTION of one carried decision — exact text after one narrow whitespace
+  normalization, never semantic equivalence, model judgment, or paraphrase — and model-authored
+  material is never attributed to a human merely because it cites a decision record.
+  Student-specific accommodation details, diagnoses, names, and performance data are never
+  admitted; the screens and the attestation REDUCE RISK and never prove universal absence of
+  personal information, and no record may claim otherwise. The schedule is likewise a canonical
+  contract (contract:weekly_instructor_guide_schedule), bound to the same course and term exactly.
+the_closed_assessment_projection: >
+  The projection contract has a CLOSED allowlist and rejects unknown fields. Permissible concepts
+  are only mechanically bounded planning metadata: an opaque assessment identity, a public label
+  and a family that MUST map to the official syllabus's own assessment inventory, placement
+  relative to the course schedule (a meeting hint is explicitly unscheduled or matches a real
+  meeting in the authoritative schedule week, meeting-scoped use agrees with it, and sequences are
+  unique and deterministically ordered), public learning targets, non-answer-bearing preparation
+  needs, and declared public resource conditions. NO Assessment Program internal workflow or
+  production-state field exists in this channel — the earlier draft's workflow_status was such a
+  field and was REMOVED at v0.2.0. An available projection is admitted ONLY under the explicit
+  synthetic-fixture authority literal: no separately governed Assessment Program export authority
+  or receipt interface exists yet, and any other available projection FAILS CLOSED. Byte binding
+  establishes immutability of what was bound — never source authority.
+  PROHIBITED in every field: item text or recognizable paraphrases; answer keys or answer-bearing
+  hints; solutions; rubric or scoring content; point values (a weight that is an official public
+  syllabus obligation is sourced from the SYLLABUS authority, never from this projection); security
+  instructions; private paths; companion-package membership or contents; internal workflow prose;
+  free-text private notes; LMS or student data. The deny side is the shared boundary core
+  (scripts/_boundary_terms.py) plus the key-free lexicon; it is never a second parallel lexicon.
+one_plan_one_approval: >
+  A resolved plan binds the course/version identity, the term and selected week, every source by path
+  and digest, the SELECTED weekly profile pinned EXACTLY — record identity, its OWN closed
+  template kind (weekly_instructor_guide_profile; an active legacy Instructor Guide profile can
+  never satisfy this kernel), version, path, digest, lifecycle, and document surface, with the
+  pinned record AUTHORITATIVE for role identities, order, labels, multiplicity, applicability,
+  body-versus-record-only treatment, contributing registers, source authorities, human-control
+  relationships, unresolved-question treatment, and the footer — the schedule-derived
+  ordered meeting instances, the disclosed conflicts and omissions, the target root, the private-only
+  and no-release ceiling, and any unresolved blockers. The plan's CANONICAL DIGEST is its material
+  identity: source, profile, week, meeting-inventory, instructor-decision, assessment-projection,
+  privacy-posture, or target drift changes the identity and requires a fresh approval. Exactly one
+  meaningful approval question exists — "Approve this Weekly Instructor Guide plan and create the
+  private guide and review PDF?" — and the recording interface RECORDS a decision a named human already
+  made; it never decides, infers, defaults, or auto-confirms one, a negative, unclear, missing, or
+  template response writes nothing, and the recorder is never the approver. The summary the human reads
+  is bound by name and byte digest and communicates the week, the actual meetings, the source
+  authorities, the important omissions and conflicts, the assessment-metadata status, the carried
+  instructor decisions, the intended output, and the limits, in ordinary language with no hashes,
+  profile jargon, ledgers, or governance narration. The one approval covers model drafting under the
+  approved plan, structural checking and repair, the private guide and review render, same-plan content
+  revision, rerender, exact recovery, and deterministic interruption settlement — and it is never
+  pedagogical acceptance of the resulting guide.
+the_extra_problem_reserve: >
+  The instructor-only extra practice is STRUCTURED, never flattened into undifferentiated claims.
+  Every problem carries a stable identity, a deterministic contiguous order, a title, a kind, an
+  instructional posture, meeting applicability or flexible status, a use case, a student-facing
+  prompt, an expected reasoning or answer cue, a common wrong turn, an optional follow-up, and the
+  EXACT guide-authored origin declaration asserting it is not an assessment item and is not derived
+  from one. The plan DECLARES the reserve target and may raise the pinned profile's floor but never
+  lower it; the provisional floor is two problems per scheduled meeting; additional flexible
+  problems are permitted; and NO TOTAL IS FIXED. The chooser is DERIVED from the cards so it cannot
+  drift from them. Answer cues are admissible precisely because the prompts are guide-authored and
+  ungraded; any problem or cue referencing or derived from a private assessment, an assessment
+  bank, a key, a rubric, a secure scenario or variant, or student work REFUSES. The checks verify
+  structural completeness, arithmetic-consistency evidence, origin declarations, and boundary
+  compliance - and NEVER that a problem is pedagogically viable.
+the_print_model: >
+  CONTENT authority and PRINT authority are SEPARATE pinned records. The print profile governs US
+  Letter geometry with printable margins, a compact stone/neutral palette with EXACTLY ONE
+  restrained accent whose every distinction is duplicated by a word or a rule, body text no smaller
+  than 9.5 pt and information-bearing visual text no smaller than 8 pt, selectable text for
+  meaning-bearing labels and values, no clipping, overlap, orphaned heading, unexpected blank page,
+  or margin escape, no external font, image, script, stylesheet, or network dependency, embedded
+  and subset fonts, grayscale survival, a clean teacher-facing title and footer, and a closed
+  forbidden-language posture. Five GENERAL print-native primitives are permitted; a source visual
+  is never blindly shrunk in and may be ADAPTED only under a record stating the source concept, the
+  information preserved, the print representation kind, the placement, a textual or semantic
+  description, and any projection posture. The core prefers one overview page plus one page per
+  scheduled meeting; the appendix has a SEPARATE posture and may add pages; no universal total-page
+  count is imposed. No universal accessibility conformance and no cross-machine PDF byte
+  reproducibility is claimed.
+the_composition_and_delivery_boundary: >
+  There is ONE canonical structured document record, and the Markdown, the self-contained HTML, and
+  the PDF are all MECHANICALLY COMPOSED from it - never separately hand-maintained. The governed
+  internal package may carry the frozen plan, the approval, the canonical record, the composed
+  Markdown and HTML, the PDF, render evidence, the receipt, the run report, and revision lineage.
+  The TEACHER-FACING DELIVERY SURFACE receives ONLY the clean PDF: internal files are never copied
+  there, and an internal file standing beside the delivered PDF is a stop-and-flag event. A public,
+  Blackboard or other LMS, assessment-bank, key, rubric, or student-data path is REFUSED as a
+  delivery target. PRODUCING A PRIVATE PDF DOES NOT SEND, EMAIL, PUBLISH, POST, RELEASE, OR ACCEPT
+  IT; those acts remain human-reserved and the approval's denial block names distribution
+  explicitly.
+the_document_grammar: >
+  The guide is a RECORD first and a document second. Every atomic claim carries exactly one register —
+  derived (an observation naming the bound source it was read from), selected (a named human's recorded
+  teaching decision, never inferred), guide_suggestion (teaching support the model drafted under the
+  approved plan, reviewed by nobody), or common (a course commitment carried by reference from the
+  official syllabus) — and attribution is TOTAL and EXCLUSIVE in the record while the rendered page
+  prints no register mark, label, or legend. Claims are body or record_only; a detail kept off the page
+  is RELOCATED to the record and the run report, never deleted. A guide_suggestion claim may never
+  masquerade as a syllabus commitment, a derived fact, or an instructor selection; a drafted
+  mathematical claim carries an ordinary-language point-of-use cue where it is read; and one restrained
+  footer carries the machine-drafted disclosure and the no-review-event statement. The document has THREE LAYERS - a week overview; one page per
+  scheduled meeting carrying exactly one move to land, an optional opening, a point-of-use visual, a
+  bounded prompt set, a flexible flow, an anchor example, likely confusions, a quiet-room fallback,
+  an explicit scope boundary, a brief closing check, and an OPTIONAL bounded notes area where zero
+  is valid; and an instructor-only extra-practice appendix. There is NO dedicated feedback or notes
+  page: post-use observations belong to an internal human-authored record outside the
+  teacher-facing artifact. The document is OFFERING-BOUND: dates, weekdays, slots, and times reach
+  the page ONLY through the plan's schedule-derived meeting instances, and every printed free text
+  is screened for LMS shells, office hours, rooms, due-date phrases, raw clock times and ISO dates,
+  student-data carriers, email and phone shapes, internal or machine language, and any person the
+  plan does not explicitly carry. An instructor name is optional, explicitly carried, and never
+  inferred. Nothing hard-codes a course, term, weekday, meeting count, or time anywhere in the
+  grammar.
+the_lifecycle: >
+  A produced package has a stable private layout — the guide markdown, the review PDF, and the frozen
+  governed records under its own state directory — and moves only through owned same-volume staging
+  validated before atomic promotion. Unowned or unrecognized target content is never overwritten or
+  adopted. Every act runs under a per-approval lock and lands in an append-only, hash-chained attempt
+  history with exactly one terminal per attempt; a matching prior success is recognized idempotently;
+  revision binds its predecessor receipt and swaps trees with the displaced good tree preserved until
+  the swap succeeds; a rerender may replace render evidence but never the approved guide record; exact
+  recovery reconstructs the governed guide source and records from their bound bytes and refuses a
+  materially different rebuild; rendered-PDF reproducibility is MEASURED and recorded honestly, never
+  assumed; and an interrupted replacement is settled deterministically where the disk evidence permits
+  exactly one answer, and STOP-AND-FLAG where the state is ambiguous, foreign, malformed, link-backed,
+  or digest-inconsistent.
+  .
+  POST-TERMINAL CLEANUP IS GATED ON THE COMPLETE PACKAGE (V01-008). One planner follows every
+  delivery-bearing terminal, and before it removes any cleanup evidence it proves the standing
+  package closes: exact membership in BOTH directions, every canonical record under its own check,
+  and the standing terminal's own preview binding rather than the production-era receipt's. The only
+  members temporarily tolerated are the ones that terminal positively supports, each named
+  explicitly and bound to the digest the record explaining it carries. A staging sibling beneath a
+  completed terminal refuses in every non-absent state and is never reclaimed or removed, because
+  approval and plan identity say whose it is and not which run made it. Before V01-008 both of these
+  were written down and neither was reachable.
+  .
+  PRIVATE RENDER BYTES ARE ATTEMPT-OWNED (V01-009). The composed HTML, both printed PDFs, and the
+  browser's own user-data directory are private instructor-facing bytes and are never written to an
+  unowned, unrecorded temporary directory. They live inside a tree the attempt already owns, whose
+  ownership record exists BEFORE the first byte is printed, so a hard kill leaves private bytes that
+  a governed record names and re-entry can attribute rather than an anonymous directory nothing can.
+  Recursive removal is fail-closed: nothing is removed that has not been affirmatively attributed, a
+  link is never followed, absence is verified afterwards, and a survivor is reported as PARTIAL
+  CLEANUP naming the surviving paths — never as a completed cleanup, and never as "nothing was
+  removed" over a tree that was partly destroyed. A reserved filename is never ownership.
+  .
+  ORDERED AND TRUTHFUL SINCE V01-010. The ownership evidence falls LAST in every recursive
+  removal — the staging marker after all other staging content, a displaced predecessor's receipt
+  after all its other content, a rerender bracket only after its recorded scratch is verifiably
+  absent — so an interruption at any point leaves exactly the record a re-entry needs. A partial
+  failure names how many entries were actually removed and never claims zero mutation after bytes
+  were removed. A rerender whose scratch cleanup does not complete leaves its rendering-phase
+  bracket standing and appends NO terminal: the history never asserts a removal that absence did
+  not verify. Re-entry completes a partially reclaimed staging tree (its marker is proof) and
+  STOPs AND FLAGs a partially removed predecessor (its receipt proves which tree, not that the
+  remnant is this kernel's own doing) — refusal over guessing, stated deliberately.
+  .
+  SUPERSEDED FOR THE PREDECESSOR AT V01-011, by explicit architectural decision: predecessor
+  destruction is now governed by a DURABLE, DIGEST-BOUND CLEANUP TRANSACTION written outside the
+  predecessor before its first byte is deleted and bound by the revision terminal. Every byte the
+  cleanup may delete is manifest-bound in advance, so a partially removed predecessor stays
+  attributable: re-entry proves the remainder is an exact byte-identical subset of the recorded
+  manifest and FINISHES the same attributed cleanup — missing members mean the attributed cleanup
+  already removed them; an extra or changed member, a missing, rewritten, foreign, malformed,
+  wrong-run, or wrong-root transaction, or a transaction the terminal does not bind refuses before
+  further mutation. A pre-terminal transaction authorizes nothing. The transaction outlives even
+  the predecessor's internal receipt and is cleared only after the predecessor root is verified
+  absent, its terminal-bound digest rechecked immediately before the unlink. The staging-tree
+  marker rule above is unchanged.
+  .
+  THE EVIDENCE-LAST CEILING, exact (V01-011; monotonic at V01-012; non-enumerating at V01-013):
+  removal is not atomic across
+  OS unlink/rmdir boundaries. Ownership evidence outlives all sensitive bytes UNTIL it falls;
+  in-tree evidence falls only after a fresh closed rescan proves nothing non-evidence remains or
+  appeared, and its exact caller-supplied identity — mandatory, never optional — is re-verified
+  immediately before deletion. AFTER it falls, cleanup is MONOTONIC AND NON-ENUMERATING: no
+  enumeration of any kind ever runs again — no walk, no directory listing, no child discovery,
+  no globbing, no recursive deletion, and no helper that inspects unknown descendants; retries
+  attempt only non-recursive, kind-reclassified rmdir of the known canonical
+  empty ancestors and root. Because nothing is enumerated, no surviving child is named or
+  claimed known: a non-empty or wrong-kind result refuses with a truthful report of exactly what
+  IS known — the evidence is absent, the prior removals really occurred, a known canonical
+  directory or the root remains non-empty or otherwise unremovable, and unexpected content
+  remains for human inspection; after the evidence falls, a hard interruption can still leave
+  canonical empty directories, and no universal evidence
+  survival or universal zero mutation is claimed beyond the exact evidenced cases. Staging markers
+  carry creation-time intended-bytes identity, so a failure handler settles only against what this
+  run actually wrote; ambiguous marker identity refuses with the tree standing and no
+  attempt_failed recorded.
+  .
+  EVERY DIRECT MARKER DELETION CARRIES AN EXACT IDENTITY (V01-013) — successful production and
+  revision included, not only failure handling: the shedding seam structurally requires the
+  marker's creation-time or survey-bound digest, validates the marker through the COMPLETE
+  canonical checker with exact approval and plan identity, and reclassifies and re-hashes the
+  marker immediately before chmod/unlink. A missing, null, malformed, rewritten, link-backed,
+  non-regular, or wrong-record marker refuses without deletion and without fabricating
+  attempt_failed, produced, or delivery-bearing events; because those refusals fire after
+  promotion, they describe the promoted state truthfully, and restoring the exact creation-time
+  marker lets governed re-entry settle.
+  .
+  THE DESTRUCTIVE BOUNDARY CLOSES OVER EXACT KINDS (V01-013), through one canonical direct-entry
+  classifier (absent | ordinary regular file | ordinary directory | link/reparse-backed |
+  special): the predecessor root must be an ordinary directory — a wrong-kind root no longer
+  yields a vacuously empty reconciliation — every standing entry must carry its exact manifest
+  kind, a special entry is never opened or hashed, and every file, the receipt, every directory,
+  and the root are reclassified immediately before their own chmod/unlink/rmdir. A wrong-kind or
+  changed entry discovered mid-execution stops deletion immediately with honest partial-cleanup
+  reporting; unrelated entries are not deleted. Post-terminal cleanup authority is verified
+  CONTEXTUALLY by one canonical verifier — never by recomposition: the complete-world composer
+  serves creation and pre-terminal adoption only, and a partially cleaned predecessor is never
+  recomposed as a complete original tree.
+  .
+  ANCESTRY-CLOSED, NOT MERELY FINAL-ENTRY-CLASSIFIED (V01-014), through ONE canonical
+  ancestry-aware chain classification beside the standing root-ancestry gate: marker deletion
+  classifies the promoted tree root, every intervening component, and the marker itself before
+  any read and again immediately before chmod/unlink — a detector-positive root or intermediate
+  leaves the marker standing byte-for-byte with no fabricated event; the post-terminal verifier
+  re-establishes, after every mutation hook, the target root's upward ancestry, the cleanup
+  transaction's and standing receipt's complete component chains, and the predecessor root's
+  upward ancestry before reading, hashing, or reconciling anything — a link/reparse-backed
+  authority carrier refuses with the terminal and transaction standing and no predecessor byte
+  moved; the reconciliation walk PRUNES link-, special-, unrecorded-, and wrong-kind directories
+  before descent, so nothing below them is enumerated, opened, or hashed; and every destructive
+  operation reclassifies the complete root-to-member chain plus the final direct kind
+  immediately before its own hash/chmod/unlink/rmdir, stopping deletion at once on an ancestry
+  change with prior removals reported honestly and the durable authority standing. Deletion
+  remains nonrecursive and receipt/evidence-last, and exact manifest-subset recovery is
+  unchanged.
+approval_invalidation: >
+  A revised plan and a fresh approval are required for: any source-byte change; a schedule or
+  meeting-inventory change; a profile change; a target change; an assessment-projection change; the
+  addition or modification of a human teaching decision; an audience or privacy change; a newly
+  introduced external source; and any change to course obligations or the assessment inventory. The
+  unchanged approval covers technical retries, revisions to model-drafted suggestions and document
+  presentation within the approved plan, rerenders, exact recovery, and interruption settlement.
+normal_path_activation: >
+  ACTIVATED 2026-08-28 (mission CURR-WEEKLY-INSTRUCTOR-GUIDE-NORMAL-PATH-ACTIVATION-V01-019). This IS
+  the selected normal PRIVATE AUTHORING path for one offering-bound weekly instructor guide. The
+  runbook is Authoring-owned, private, runnable, and classified operator_guided; five explicit
+  weekly-guide-* subcommands on scripts/authoring_cli.py reach it; both profiles are lifecycle active
+  under Matt Hester's recorded owner decision
+  decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-08-28.yml, reached through
+  decisions/instructor_guide/weekly_instructor_guide_current_default.yml.
+
+  WHAT ACTIVATION IS AND IS NOT. It is an EXTENT AND AUDIENCE decision — which recorded content and
+  print shapes a new plan inherits, written for instructors as EXPERT REVIEWERS, condensing rather
+  than exhausting. It is NOT permission to fabricate a fact, to change a source obligation silently,
+  or to claim that any guide is statistically, pedagogically, or accessibly correct or correctly
+  timed. It is NOT a validation result: every piece of lifecycle evidence remains SYNTHETIC-FIXTURE
+  evidence from the dedicated validator's isolated temporary worlds, and the separate private product
+  pilot is HUMAN PRODUCT EVIDENCE for the presentation direction and nothing else. NO real-course run
+  has occurred and none is authorized here. There is still NO intent routing anywhere in v3 — an
+  operator selects a command deliberately — no command decides or infers an approval, no command
+  produces as a side effect of planning, and no whole-course Instructor Guide Program is selected,
+  activated, or implied.
+what_the_activation_did_and_did_not: >
+  TWO MAPPINGS, KEPT APART, both mechanically checked (V01-019A). The owner epoch's
+  `decision_effects` records what the activation DID — content-profile selection, print-profile
+  selection, profile lifecycle activation, runbook activation, and normal-private-authoring default
+  selection — every value exactly true. Its `grants_no_authority` records what remains
+  UNAUTHORIZED, every value exactly false, and it is deliberately NOT the inverse of the effects:
+  no individual Weekly Instructor Guide plan approval, no real-course execution, NO WRITE MERELY
+  FROM RESOLVING A DEFAULT, no publication, no LMS action, no release, no correctness
+  certification, no accessibility certification, and no whole-course Instructor Guide Program.
+
+  The middle clause is the one that is easiest to lose and the most important to keep: resolving a
+  default produces a PLAN and nothing else. Nothing is created, staged, promoted, or delivered
+  because a default resolved. Production requires this recorded decision AND a separate exact
+  human-approved plan for that specific week. The current-default selector is a mutable pointer and
+  is not an operating grant; neither profile is an operating grant; the epoch is not an operating
+  grant. An activation says which shapes a new plan inherits, and says nothing about whether any
+  particular guide may be made.
+the_exact_standing_selection: >
+  The epoch pins each selected profile by FOUR facts — id, exact version, governed record path, and
+  raw SHA-256 — and the digest is verified BEFORE the record's bytes are parsed. Corrected at
+  V01-019A: the first form pinned id and version only, so a same-id, same-version REWRITE of either
+  profile resolved silently as the selected record. Both profiles are pinned `text eol=lf` at exactly
+  their two paths so those digests reproduce on every checkout. A moved, link-backed, wrong-kind,
+  stale-version, wrong-path, or wrong-digest profile refuses, and an explicitly pinned plan and an
+  inherited one resolve to the same exact object or refuse.
+prior_dormant_posture_as_history: >
+  HISTORY, kept as history rather than deleted. From 2026-08-21 (V01-001) until 2026-08-28 this
+  control said, correctly for that period: "The kernel candidate is NOT a normal workflow. Its
+  runbook is Authoring-owned, private, and explicitly non-runnable pending activation; no command is
+  added to any operator CLI; no resolver selection routes to it; no intent routing exists; the
+  proposed weekly profile is lifecycle proposed with no human selection record; and no record created
+  with it may describe it as established, normal, accepted, or production-ready. Its internal
+  lifecycle is exercised only by the dedicated synthetic validator over wholly synthetic fixtures.
+  Activation is a separate owner decision taken after independent review, and nothing in this control
+  anticipates its outcome." That separate owner decision is the one recorded above.
+rules:
+  - the five sources are RANKED; a lower authority may supplement but may never silently override a
+    higher one, and a conflict the harness cannot mechanically refuse is disclosed and left unresolved
+  - meeting scopes, dates, weekdays, slots, and times are derived from the bound schedule for the
+    selected week; a guide that emits a meeting the schedule does not carry, silently drops one it
+    does, or drifts a time refuses
+  - the assessment projection is closed; an unknown field, a private path, answer-bearing content,
+    scoring or security material, workflow prose, or LMS/student data refuses; a week with no
+    assessment declares not_applicable; a missing optional projection is represented honestly
+  - every carried instructor decision names a human source and its scope; an absent decision is never
+    defaulted, inferred, or carried across weeks
+  - every atomic claim carries exactly one register; attribution is total and exclusive in the record
+    and unprinted on the page; a suppressed detail is relocated to the record and the run report,
+    never deleted
+  - a guide_suggestion claim is drafted and unreviewed; it never appears as derived, selected, or
+    common, and a drafted mathematical claim carries its point-of-use cue where it is read
+  - the teacher-facing files carry no internal or machine language, no LMS, room, office-hours, or
+    due-date logistics, no private content, no student data, and no person the plan does not
+    explicitly carry; a hit is a stop-and-flag error, never an advisory finding
+  - the extra-practice reserve is structured, plan-declared, verified against the profile floor per
+    scheduled meeting, and separated from every assessment; its chooser is derived from its own cards
+  - one canonical record is composed into the Markdown, the HTML, and the PDF; the delivery surface
+    receives the clean PDF alone, and producing it sends, publishes, releases, and accepts nothing
+  - one plan, one approval, one target; material drift refuses at every seam and takes a revised plan
+    and a fresh approval; technical retry, same-plan revision, rerender, and exact recovery do not
+  - the package is private, bounded to its target, staged before promotion, never adopted from
+    unowned state, and recoverable or fail-closed after interruption
+  - the kernel caps at ready_for_human_review and emits no pedagogy, correctness, accessibility,
+    completeness, publication, or release claim; approval is never pedagogical acceptance
+an_operation_may_not: >
+  open, read, or reason over Assessment Program packages, child drafts, private manifests, item
+  content, keys, rubrics, scoring material, secure variants, companion material, or LMS/student data;
+  write any path outside its approved target root, its session input root's digest-scoped artifacts,
+  and its own private attempt history; target a private assessment path, a public surface, a course
+  repository, or an LMS; create, absorb, inventory, or duplicate an instructor companion package;
+  decide, infer, mint, or auto-confirm an approval; present a guide_suggestion draft as derived,
+  selected, or common; print a room, office hours, an LMS shell, a due-date phrase, a student
+  datum, or a person the plan does not explicitly carry; carry a point value
+  out of the assessment projection; resolve a source conflict in either direction; publish, deploy,
+  release, promote, or perform any LMS action; or describe itself, its profile, or its runbook as
+  established, normal, accepted, or production-ready.
+distinct_from: >
+  policy:instructor_guide governs the retained Polish-owned Instructor Guide family (the PREPARE
+  operation, the compact meeting-notes and weekly-packet profiles, and their signed selections); this
+  control governs the ADDITIVE Authoring-owned kernel and reinterprets, retires, and
+  deactivates nothing in that family. contract:instructor_companion_package holds the key/solution/
+  rubric internals this product never touches. The Assessment Program kernel produces assessments;
+  this kernel only consumes the closed projection of their public planning metadata.
+limitations: >
+  An ACTIVE control whose lifecycle evidence is nonetheless entirely synthetic. Selection is not
+  validation: it certifies no pedagogy, no statistical or
+  mathematical correctness, no pacing, no completeness, no accessibility conformance, and no release
+  readiness; it activates nothing; and it records no human decision. Teaching quality, adoption,
+  handover, activation, and every boundary call that is genuinely ambiguous remain human-reserved
+  (docs/authority-model.md section 3; control:release_human_authority;
+  control:boundary_public_private_lms).

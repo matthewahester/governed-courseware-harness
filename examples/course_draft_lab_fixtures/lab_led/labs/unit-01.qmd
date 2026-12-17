@@ -1,0 +1,106 @@
+# Lab 1: A reproducible summary with R and Quarto
+
+## What this lab is for
+
+In this lab you build the small workflow that every later lab in the course uses: data in a file, a
+script that computes from the file, and a report whose numbers come from the script rather than from
+copying. The data are twelve reaction times measured in two conditions, quiet and noisy. The question is
+modest on purpose, because the point of the lab is the workflow, not the statistics.
+
+By the end of the lab you will be able to:
+
+- run a short R script on a data file from the command line and say what each line computes;
+- render a Quarto report whose summary numbers are produced by code inside the report;
+- explain why a number produced by code is easier to trust and to update than a number typed by hand.
+
+## Before you start: setup and tools
+
+You need two free programs, R and Quarto, installed on the computer you work on. The studio computers
+already have both. On your own machine, open a terminal and check that each one answers with a version
+number:
+
+```text
+R --version
+quarto --version
+```
+
+If either command is not found, follow the installation notes in [the open guide to R](https://example.org/synthetic-r-guide)
+before the session, or work on a studio computer. Make one new, empty folder for this lab and keep every
+file for the lab inside it. Working in one folder is what lets the script and the report find the data
+without any path gymnastics.
+
+## Files you need for this lab
+
+Download all three files into your lab folder:
+
+- [reaction-times.csv](../downloads/unit-01/reaction-times.csv) holds the data: one row per participant,
+  with a participant label, the condition, and the reaction time in milliseconds.
+- [summarize.R](../downloads/unit-01/summarize.R) is the starter script. It reads the data and prints one
+  summary line for each condition.
+- [lab01-report.qmd](../downloads/unit-01/lab01-report.qmd) is the report template. It repeats the same
+  computation inside a document you render.
+
+Open each file in a text editor before you run anything. Reading code before running it is a habit worth
+building from the first lab onward.
+
+## Watch it once: a worked demonstration
+
+Before the real data, here is the whole idea on three numbers you can check in your head. Suppose three
+reaction times were 300, 310, and 320 milliseconds. In R you would store them in a vector and ask for the
+mean and the standard deviation:
+
+```r
+x <- c(300, 310, 320)
+mean(x)
+sd(x)
+```
+
+R prints 310 for the mean, which you can confirm by adding the three values and dividing by three. It
+prints 10 for the standard deviation: the values sit 10 below, at, and 10 above the mean, the squared
+deviations add to 200, and dividing by one less than the count gives 100, whose square root is 10. The
+starter script does exactly this, once per condition, and formats the result as one readable line. Nothing
+in the script is more complicated than these three lines; it only repeats them for each group.
+
+## Your task, step by step
+
+1. Put the three downloaded files together in your empty lab folder.
+2. Open a terminal in that folder and run the starter script with `Rscript summarize.R`.
+3. Compare the two printed lines with the demonstration above and name what each number means.
+4. Open the report template and read how its second code block repeats the script's computation.
+5. Render the report with `quarto render lab01-report.qmd` and open the HTML file it produces.
+6. Replace the placeholder paragraph at the end of the report with your own comparison of the conditions.
+7. Render the report once more and confirm that your paragraph appears under the numbers.
+
+### Checkpoint 1: the script runs
+
+After step 2 you should see exactly two lines, one per condition, listed in alphabetical order. The noisy
+line reports a mean of 330.0 ms and the quiet line a mean of 300.0 ms, each from six participants. If R
+reports that it cannot open the file, the script and the data are not in the same folder.
+
+### Checkpoint 2: the report renders
+
+After step 5 there is a new file, `lab01-report.html`, next to the template. Open it in a browser: the
+condition summaries section shows the same two lines the script printed. If the numbers differ, the report
+is reading a different copy of the data file.
+
+## What the numbers tell you
+
+The noisy condition is slower on average by about 30 ms. Now look at the spread: the standard deviations
+are between 6 and 8 ms, so the 30 ms gap is several times larger than the typical distance of a single time
+from its own condition's mean. Write down, in your own words, why that comparison matters more than the
+difference in means alone. Then ask what the data cannot tell you: twelve times from twelve people say
+nothing about whether noise slows everyone, and the lab does not claim that it does. Finally, change one
+value in the data file, render the report again, and notice that every number updates without any retyping.
+That last observation is the reason reproducible reports exist.
+
+## What you will have at the end
+
+You leave the lab with a folder holding the data, the working script, and a rendered report,
+`lab01-report.html`, that contains your comparison paragraph beneath numbers computed by code. Keep the
+folder. Lab 2 starts from the same habit of one folder per piece of work.
+
+## Where to go next
+
+The next lab moves from computing to writing: [Lab 2](unit-02.qmd) typesets a short proof with LaTeX. The
+[schedule](../schedule.qmd) shows where each lab falls in the term, and [the open guide to R](https://example.org/synthetic-r-guide)
+covers reading data and summaries in more depth.

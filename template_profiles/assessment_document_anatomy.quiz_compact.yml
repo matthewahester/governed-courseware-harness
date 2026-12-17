@@ -1,0 +1,64 @@
+# v3 record — Assessment Draft document anatomy (Assessment Program kernel v0.1,
+# CURR-ASSESSMENT-PROGRAM-PRODUCTION-V01-001).
+#
+# A SECOND ANATOMY FOR ONE FAMILY, NOT A FAMILY SPLIT. The recorded quiz-or-exam family and its
+# standing exam-sitting anatomy (template_profile:assessment_document_anatomy_quiz_exam@0.1.0) are
+# unchanged and remain the standing family pairing. This record is the deliberate answer to
+# whether quizzes and exams need separate document structures: they do — a ten-to-fifteen-minute
+# quiz wants compact spacing and modest working room where a full exam sitting wants generous
+# room — while remaining ONE plan family, because what an assessment IS lives in the governed
+# plan, and how it sits on the page lives here. A plan selects this record as a visible
+# plan_override; it is never a silent default.
+id: template_profile:assessment_document_anatomy_quiz_compact
+kind: template_profile
+template_kind: assessment_document_anatomy
+version: 0.1.0
+title: Assessment document anatomy — quiz (short timed sitting, compact)
+surface: private
+lifecycle: active
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-PROGRAM-PRODUCTION-V01-001 (authorized by Matt Hester, 2026-08-16)
+    directed a deliberate determination on quiz vs exam document structure instead of silently
+    treating them as one. The operating session's PROPOSED answer — separate anatomy records over
+    one plan family — is recorded as an implementation proposal in
+    decisions/assessment_production/assessment_program_kernel_v01.yml. It is not a decision the
+    owner has made: this record exists so the proposal can be exercised and judged, and its
+    ratification for real-course use remains with him.
+overrides_controls: false
+does_not_override: [boundary, release, correctness, source, security]
+anatomy_params:
+  document_family: quiz_exam
+  name_date_line: true
+  directions_placement: after_title
+  section_headings: false
+  part_labels: alpha_paren
+  item_spacing: compact
+  item_break_policy: keep_together
+  response_space_policy: per_item
+  default_response_height_cm: 3.5
+  default_response_style: blank_space
+  callouts_permitted: [note, data]
+  figures_permitted: true
+  code_permitted: true
+  response_location: on_handout
+  directions_paragraph_limit: 1
+  directions_visible_char_limit: 240
+intake:
+  structure_summary: >
+    a short timed quiz: a Name and Date line, one concise direction line, and plainly numbered
+    questions with lettered parts where needed, each kept whole on the page with a modest working
+    area under it, sized for a ten-to-fifteen-minute sitting
+  spacing_summary: >
+    compact spacing with a modest working area after each question, so a short quiz stays on one
+    or two pages
+selection_decision_ref: decisions/assessment_production/assessment_program_kernel_v01.yml
+note: >
+  Structure and spacing only: this record arranges one assessment family's questions, parts, and
+  working space for a short sitting; the standing exam-sitting arrangement is a different record
+  the family pairing keeps. The shared visual identity lives on the course-handout appearance
+  record. It certifies no pedagogy, correctness, or readiness, and it never determines what a
+  course assesses, when, or for what weight — those live in the governed plan a human approves.

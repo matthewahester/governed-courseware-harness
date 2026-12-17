@@ -1,0 +1,12 @@
+# SYNTHETIC drift set — a human-reserved gate (correctness) marked passed_automated. Expected: >=1 drift.
+schema_type: reconcile_set
+fixture_kind: drift
+expect_error_contains: "passed_automated"
+qa:
+  human_reserved_gate_status: [{gate: correctness, status: passed_automated}]
+  release_recommendation: {is_release: false}
+checklist:
+  required_gates: [{gate: correctness, automated_status: not_applicable, human_reserved_status: passed_automated}]
+  final_release_decision: {status: ready_for_human_review, set_by: human_reserved}
+human_decision_trace:
+  decisions: [{decision_id: d1, decision_type: correctness, status: passed_automated}]

@@ -1,0 +1,54 @@
+# v3 record — verification artifact contract. NON-EXECUTABLE (the PRIVATE per-target verification record).
+id: contract:verification_record
+kind: artifact_contract
+version: 0.1.0
+title: Verification Record
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/contracts/verification/verification_record.yml
+  disposition: port_with_rewrite
+summary: >
+  The PRIVATE per-target verification evidence record. It binds the target BY PATH/ROLE/STATUS, records the
+  script/tool provenance + inputs + environment/version + captured output that REPRODUCED a computed value, and
+  states the asserted-subset-of-captured relation (using synthetic/reference values, never copied real
+  answers). It is REPRODUCIBILITY + AUDIT evidence only: automation may set computed_and_reproduced, but the
+  mathematical/statistical correctness sign-off is HUMAN-RESERVED. A record of an unverified answer is still
+  unverified.
+required_fields:
+  - record_id                          # synthetic id
+  - target_ref                         # {target_id, path, role, status} — by reference; a private path only
+  - verification_method                # reproduce_script | recompute | manual_review
+  - script_provenance                  # {script_ref (path), tool, version, script_status: drafted|reviewed|executed}
+  - inputs                             # the inputs/seed the reproduction used (by reference/synthetic)
+  - environment                        # {runtime, version} — the environment the reproduction ran in
+  - captured_output                    # the captured results (synthetic) — substantive when reproduced
+  - captured_values                    # list of {ref, value} — the captured results the assertion must be a subset of
+  - asserted_values                    # {relation: subset_of_captured, values: [...]} — asserted ⊆ captured (synthetic)
+  - faithfulness_review                # a substantive human note that the transcription faithfully reflects the run
+  - computed_evidence_status           # not_run | computed_and_reproduced | computation_failed
+  - verification_status                # passing | failed | held | stale | superseded | incomplete
+  - correctness_signoff_status         # ready_for_human_review | passed_by_human | blocked (HUMAN-RESERVED; never passed_automated)
+  - supersedes                         # {record_id, archived_path} or none — a superseded record is ARCHIVED + LINKED, never deleted
+  - boundary_statement                 # private; off every public render/export surface
+integrity_rule: >
+  render/lint/generation is NOT correctness. verification_status: passing requires
+  computed_evidence_status: computed_and_reproduced WITH substantive captured evidence AND
+  correctness_signoff_status: passed_by_human, and the record must not be stale/superseded. A record claiming
+  reproduction with no substantive captured evidence is theater. correctness_signoff_status may never be
+  passed_automated. A superseded record must carry supersedes.archived_path (archived + linked, never deleted).
+checked_by: check:verification_record_integrity
+control_traces:
+  - control:verification_record_key_audit_trail
+  - control:boundary_public_private_lms
+private_public_boundary: >
+  PRIVATE evidence — off every public render/export surface, never under _site/. It binds the target + script
+  by path; it copies no item stems, options, solutions, rubrics, or real answer values (computed/asserted
+  values are synthetic references).
+gate_effect: >
+  Feeds the correctness control as EVIDENCE — it never satisfies the math/stat correctness sign-off. A
+  computed_and_reproduced record is reproduction evidence, not a correctness certification.
+human_reserved: the math/stat correctness sign-off (passed_by_human); whether an asserted value may back a key; release.
+limitations: >
+  EVIDENCE, not authority. It performs no computation, asserts no real answers, and certifies no correctness. A
+  well-formed record of an unverified answer is still unverified; passed_automated never reads as correct.

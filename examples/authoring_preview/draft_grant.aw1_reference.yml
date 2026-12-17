@@ -1,0 +1,88 @@
+# v3 GOVERNED FIXTURE — the reference human-issued weekly Authoring `draft` grant (AW-1).
+#
+# WHAT THIS FILE IS. A real grant record, authored by the named human below, for use against the SYNTHETIC
+# course fixtures that scripts/validate_v3_authoring_preview.py builds in a temporary directory. It is the
+# ONLY source of human authorization anywhere in AW-1's validation: every positive case binds this record
+# and every negative case is this record DEGRADED. Nothing in the validator constructs a grant.
+#
+# WHY THAT MATTERS. A validator that assembled its own grant dictionaries would be proving that the harness
+# can authorize itself, and then asserting that the harness refuses to authorize itself. The two claims
+# cannot both be tested by the same code path, so the authority lives in a committed record instead.
+#
+# THE MACHINE-BOUND FIELDS. A synthetic course is built in a fresh temporary directory each run, so its
+# path, its page's digest, the plan's digest, and the staging root cannot exist at the time this file is
+# written. Those are the ONLY fields the validator fills, plus a per-world `grant_id` derived from the one
+# below (see `machine_bound_fields_note`). `machine_bound_fields` names them exactly; the validator asserts
+# it writes no other key, and asserts that no human-authority field carries a sentinel.
+#
+# THE PROMPT THAT COMMISSIONED AW-1 IS NOT A PRODUCTION GRANT. This record authorizes one bounded
+# preparation run against a SYNTHETIC fixture course. It names no real course, and binding it to one would
+# fail immediately: the course root, the target digest, and the plan digest would not match.
+schema_type: weekly_authoring_draft_grant
+grant_id: aw1-reference-synthetic-week
+
+# --- human authority (never machine-supplied) ---------------------------------------------------------
+authorized_by: Matt Hester
+decision_maker: Matt Hester
+decision_source: explicit_grant_file
+issued_on: "2026-08-01"
+recorded_by: null                      # hand-authored; no interface materialized this record
+basis: >
+  I have read the resolved Run Plan for the synthetic weekly fixture and the page it targets, and I
+  authorize ONE bounded candidate-preparation run for it, outside the course, so the staged result can be
+  read. This authorizes preparation only. It is not an approval of the candidate, and it is not permission
+  to apply anything to any course.
+
+# --- what plan this authorizes (bound by digest, not by name) -----------------------------------------
+plan_ref: (bound by the validator to the plan record it just prepared)
+plan_digest: BIND_PLAN_DIGEST
+
+# --- what target ---------------------------------------------------------------------------------------
+course_root: BIND_COURSE_ROOT
+target_page: notes/week06-two-groups.qmd
+target_page_digest: BIND_TARGET_PAGE_DIGEST
+
+# --- what composition -----------------------------------------------------------------------------------
+page_construction: weekly_course_note
+emphasis: []
+production_stage: ordinary_production
+resolved_composition: control_profile:authoring_weekly_course_page
+
+# --- what operation ---------------------------------------------------------------------------------------
+purpose: author
+lane: authoring
+target_surface: public
+authorization: draft
+
+# --- where output may go ---------------------------------------------------------------------------------
+staging_root: BIND_STAGING_ROOT
+staging_parent: null
+
+# --- reuse and revocation ---------------------------------------------------------------------------------
+single_use: true
+revoked: false
+
+# --- the boundary this grant does NOT cross ---------------------------------------------------------------
+boundary_statement: >
+  Public surface only, outside the accepted course. This grant permits preparing one candidate in the named
+  staging root. It permits no write to the course, no apply, no promotion, no publication, no deployment,
+  no release, no LMS write, no render, no page-code execution, and no read of private assessment material.
+  It raises no authorization: `draft` is what it carries and `draft` is all it carries.
+
+machine_bound_fields:
+  - grant_id
+  - plan_digest
+  - course_root
+  - target_page_digest
+  - staging_root
+machine_bound_fields_note: >
+  Exactly these five, and only because a synthetic world built at run time cannot be named in a committed
+  file. Four are the identity of something that already exists when they are written. `grant_id` is the
+  fifth because the exercise ledger is keyed by grant id and this one record stands in for MANY independent
+  synthetic authorizations across a validation run; without a distinct id per world they would share one
+  ledger and the single-use evidence would be meaningless. The validator derives it from this record's own
+  id plus the file it writes, so every derived id still traces back here.
+
+  Every field that carries HUMAN AUTHORITY — who decided, when, on what basis, whether it is single-use,
+  whether it is revoked, which construction and authorization are permitted, which surface, which page — is
+  authored here and is never supplied, defaulted, or repaired by any code.

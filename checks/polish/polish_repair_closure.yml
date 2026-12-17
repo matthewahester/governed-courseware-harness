@@ -1,0 +1,48 @@
+id: check:polish_repair_closure
+kind: check
+version: 0.2.0
+title: Polish repair handoff, recheck receipt, recheck episode, and finding closure structure
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/polish/polish_repair_closure.yml
+executable: scripts/check_polish_repair_closure.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+# `version` is the canonical record version of THIS check (bumped to 0.2.0 to reconcile with the closure
+# protocol it validates); `runtime_protocol_version` is the RUNTIME protocol_version the executable
+# requires each validated record instance to carry. The executable cross-checks the declared scope below
+# against its own DISPATCH set and the runtime protocol, and fails on any drift.
+validates_protocol_records:
+  - polish_repair_handoff
+  - polish_recheck_receipt
+  - polish_recheck_episode
+  - polish_finding_closure
+validates_episode_ledger_integrity: true
+runtime_protocol_version: 0.2.0
+summary: >
+  Read-only structural + authority-safety check of the FOUR closure-protocol records plus the append-only
+  episode-ledger integrity. Every validated record must carry the current runtime protocol_version; a
+  missing, historical, or unsupported version is refused. For a HANDOFF: schema and required fields, the
+  mandatory all-false grants block, no write-authority-shaped field, a digest that recomputes, at least one
+  required check, and every named check resolvable in the trusted registry. For a RECEIPT: schema and
+  required fields (including a non-null live_postimage_sha256 that is a valid SHA-256), a resolvable check
+  id, a governed result, a digest that recomputes, an explicit executed flag, and the live-artifact flag
+  that distinguishes a real check from a sandbox one. For a RECHECK EPISODE: schema, a non-negative
+  episode_seq, a present basis (with a valid-SHA-256 live_postimage_sha256), at least one receipt (each
+  validated as a receipt), and a digest that recomputes. For a LEDGER (an `episodes` list): every episode
+  validated, plus the append-only chain re-walked (`verify_ledger_chain`) so a rewound, rewritten, or
+  unchained history is refused. For a CLOSURE: schema, a governed current_disposition, a digest that
+  recomputes, a preserved original observation, and — for `verified_closed` — the presence of a handoff, a
+  batch, and one passing receipt per required check. It also asserts the trusted registry itself is
+  well-formed, and that this check record's own declared scope has not drifted from what the executable
+  validates.
+limitations: >
+  Record structure and authority safety only; evidence, not certification. It verifies that a closure
+  record is well-formed and internally consistent — it does not re-run the checks, re-read the course, or
+  decide whether the checks a repair required were the RIGHT ones. A `verified_closed` finding means the
+  approved repair was made and the required checks passed; it certifies no correctness, accessibility,
+  source legality, or release readiness.

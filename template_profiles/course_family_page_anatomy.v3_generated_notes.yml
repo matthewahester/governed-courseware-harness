@@ -1,0 +1,339 @@
+# v3 canonical template-profile record — the anatomy the BOUNDED v3 AUTHORING RUNTIME ITSELF PRODUCES.
+#
+# WHY A SECOND PROFILE FOR PAGES THAT ALREADY HAVE ONE. The runtime GENERATES a page from a flat
+# `template_kind: page_anatomy` profile (`required_sections: [{name, level}]`), which is a SHAPING record:
+# check:template_conformance asks whether the emitted headings match it. That record cannot answer the
+# questions the observed-evidence checks ask, because it carries no semantic roles, no applicability, no
+# variants, and no statement of what instructional JOB each section does — a heading named "Practice" is just
+# a string to it.
+#
+# So there are two records with two jobs, and keeping them separate is deliberate rather than duplication:
+#
+#     page_anatomy.*                     SHAPES generation      "emit these headings at these levels"
+#     course_family_page_anatomy (this)  DESCRIBES observation   "this heading performs this instructional job"
+#
+# ONE PROFILE, BOTH GENERATED SHAPES. The runtime emits two anatomies today, and this profile covers both
+# rather than forking:
+#
+#   from page_anatomy.public_course_page (the small generic fixture) —
+#       Overview · Worked Example · Practice · [Visual plan note] · Assessment boundary · Looking ahead
+#   from page_anatomy.rich_course_notes_labs (the rich parity fixture) —
+#       Overview · Learning focus · Worked Example · Visual reasoning · Lab notebook ·
+#       Resources and source note · Practice · Looking ahead · Assessment boundary
+#
+# The five beats BOTH shapes carry are `required`; the four only the rich shape carries are `advisory`. That is
+# what lets one profile describe both without excusing anything: an advisory role's absence is reported, and no
+# required role is ever waived for either shape.
+#
+# WHAT THIS IS NOT. It is not the established live-course weekly anatomy — that is
+# template_profile:course_family_page_anatomy_weekly_course_note, reconstructed from 120 produced pages. The
+# pages THIS profile describes are bounded synthetic draft candidates, and calling them weekly course notes
+# would overstate what the runtime produces. The distinction is the reason a separate control-profile child
+# selects this profile instead of the weekly default.
+#
+# It SHAPES review. It certifies nothing and authorizes nothing.
+id: template_profile:course_family_page_anatomy_v3_generated_notes
+kind: template_profile
+template_kind: course_family_page_anatomy
+version: 0.1.0
+title: v3-generated draft note anatomy (bounded Authoring runtime output)
+surface: public
+lifecycle: proposed
+intended_artifact_family: >
+  The `notes/week-*.qmd` draft candidates the bounded v3 Authoring runtime emits under
+  runbook:authoring:author_week_slice, from either shipped flat page-anatomy profile. It describes generated
+  DRAFT candidates, not published course material.
+selection_evidence: >
+  Applied to a produced draft candidate, the established weekly-course-note profile binds only a minority of
+  its roles: the generated page uses "Overview" where that family uses "The week question", "Learning focus"
+  where it uses "Learning goals", and carries no motivation, vocabulary, concept-development, misconception,
+  verification, or lateral-link beat at all. Measuring generated drafts against it would report a dozen absent
+  roles that are absent by design, which is exactly the false-finding problem the course-family profile model
+  exists to prevent. This profile records the anatomy the runtime actually emits.
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+overrides_controls: false
+does_not_override:
+  - boundary
+  - release
+  - correctness
+  - source
+  - security
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+inherited_controls:
+  - control:boundary_public_private_lms
+  - control:source_authority_classification
+  - control:course_site_family_profile
+  - control:worked_examples_cognitive_load
+
+# --- title model -----------------------------------------------------------------------------------
+# The runtime emits the week title as a Markdown heading at the flat profile's `title_level` (1), and writes
+# no YAML front matter into the generated note.
+title_policy:
+  yaml_title: optional
+  markdown_h1: required
+  permitted_title_source_combinations:
+    - [markdown_h1]
+  expectation_group: generated_page_frame
+  authority_basis:
+    kind: inherited_control
+    ref: control:course_site_family_profile
+    evidence: >
+      The generated candidate carries exactly one visible title, emitted by the runtime at the selected flat
+      profile's declared title_level. House-style consistency across a generated course is that control's remit.
+
+match_policy:
+  default_mode: normalized
+  prefix_separators: ["-", ":"]
+
+variants:
+  - variant_id: generated_draft_note
+    default: true
+    title: Generated draft note (either shipped flat anatomy)
+    selection_rules: []
+    evidence: >
+      One variant, deliberately. The two generated shapes differ only in which ADVISORY beats are present, and
+      applicability already expresses that; a variant would additionally have to be SELECTED, and no durable
+      artifact-side signal distinguishes them (both live at notes/week-*.qmd).
+unresolved_variant_behavior: review_required
+order_policy: advisory
+
+# --- semantic structural roles ----------------------------------------------------------------------
+structural_roles:
+  - role_id: generated_overview
+    instructional_function: fn_orientation
+    expectation_group: generated_teaching_spine
+    preferred_label: "Overview"
+    accepted_labels: ["Overview", "Orientation"]
+    label_policy: preferred_enforced
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 10
+    applicability:
+      default: required
+    authority_basis:
+      kind: human_profile_decision
+      evidence: >
+        Emitted by both shipped flat anatomies and filled from the request's supplied week overview. Awaiting
+        human approval of this profile.
+    rationale: "The generated page opens by stating what the week is about."
+    evidence: "Present in both generated shapes."
+
+  - role_id: generated_learning_focus
+    instructional_function: fn_learning_outcomes
+    expectation_group: generated_teaching_spine
+    preferred_label: "Learning focus"
+    accepted_labels: ["Learning focus", "Learning goals", "Learning outcomes"]
+    label_policy: preferred_enforced
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 20
+    applicability:
+      default: advisory
+    rationale: >
+      The runtime emits this beat as an ENUMERATED list built from the request's `learning_focus`, which is
+      what makes observed outcome counting possible at all. It is advisory because only the rich flat anatomy
+      declares the section; the small generic fixture has no outcome beat, and reporting that as a defect would
+      punish a fixture for being minimal.
+    evidence: "Present in the rich generated shape; absent from the small generic one."
+
+  - role_id: generated_worked_example
+    instructional_function: fn_worked_example
+    expectation_group: generated_teaching_spine
+    preferred_label: "Worked Example"
+    accepted_labels: ["Worked Example", "Worked example", "Method"]
+    match_mode: normalized_prefix
+    prefix_separators: ["-", ":"]
+    label_policy: aliases_equal
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 30
+    applicability:
+      default: required
+    authority_basis:
+      kind: inherited_control
+      ref: control:worked_examples_cognitive_load
+      evidence: >
+        Both shipped flat anatomies declare the beat and the runtime fills it from the request's supplied
+        worked example. Whether a page carries a studiable worked example at all is that control's remit.
+    rationale: "A generated draft still leads with an example a reader can follow."
+    evidence: "Present in both generated shapes."
+
+  - role_id: generated_visual_note
+    instructional_function: fn_accessibility_note
+    expectation_group: generated_visual_devices
+    preferred_label: "Visual reasoning"
+    accepted_labels: ["Visual reasoning", "Visual plan note"]
+    label_policy: aliases_equal
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 40
+    applicability:
+      default: advisory
+    rationale: >
+      Where a visual is planned, the runtime emits the planned caption plus its nonvisual equivalent — and it
+      does NOT fabricate a rendered artifact. The role is mapped to the accessibility-note function rather
+      than to a visual function precisely because what the runtime writes here is the nonvisual equivalent,
+      not evidence of a figure.
+    evidence: >
+      Emitted as "Visual reasoning" by the rich anatomy and appended as "Visual plan note" by the runtime when
+      a visual is planned and the selected anatomy declares no visual section.
+
+  - role_id: generated_lab_route
+    instructional_function: fn_guided_practice
+    expectation_group: generated_teaching_spine
+    preferred_label: "Lab notebook"
+    accepted_labels: ["Lab notebook", "Lab route"]
+    label_policy: preferred_enforced
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 50
+    applicability:
+      default: advisory
+    rationale: >
+      A local lab route, present only where the manifest supplies one. Mapped to guided practice because a lab
+      is practice carried out with the material in front of the student, and advisory because most generated
+      drafts have no lab.
+    evidence: "Present in the rich generated shape only."
+
+  - role_id: generated_source_note
+    instructional_function: fn_source_provenance
+    expectation_group: generated_page_frame
+    preferred_label: "Resources and source note"
+    accepted_labels: ["Resources and source note", "Resources", "Source note"]
+    label_policy: preferred_enforced
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 60
+    applicability:
+      default: advisory
+    rationale: >
+      Source and resource linkage. Advisory rather than required only because the small generic anatomy omits
+      the section; the source-basis obligation itself is carried structurally by check:public_page_structure
+      and by control:source_authority_classification, neither of which this profile weakens.
+    evidence: "Present in the rich generated shape only."
+
+  - role_id: generated_practice
+    instructional_function: fn_independent_practice
+    expectation_group: generated_teaching_spine
+    preferred_label: "Practice"
+    accepted_labels: ["Practice", "Try it", "Exercises"]
+    label_policy: preferred_enforced
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 70
+    applicability:
+      default: required
+    authority_basis:
+      kind: human_profile_decision
+      evidence: >
+        Both shipped flat anatomies declare the beat and the runtime fills it from the request's supplied
+        practice content. Awaiting human approval of this profile.
+    rationale: "A generated draft carries something for the reader to attempt."
+    evidence: "Present in both generated shapes."
+
+  - role_id: generated_boundary_note
+    instructional_function: fn_boundary_note
+    expectation_group: generated_page_frame
+    preferred_label: "Assessment boundary"
+    accepted_labels: ["Assessment boundary", "Assessment (descriptive only)", "Public vs. graded"]
+    label_policy: preferred_enforced
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 80
+    applicability:
+      default: required
+    authority_basis:
+      kind: inherited_control
+      ref: control:boundary_public_private_lms
+      evidence: >
+        The runtime APPENDS this beat whenever the selected anatomy declares no assessment/boundary section, so
+        every generated candidate carries it. Keeping the public/LMS boundary legible on every public page is
+        that control's remit, which is why this role stays required for both shapes.
+    rationale: "The generated page states on its own face that the LMS is authoritative for graded specifics."
+    evidence: "Present in both generated shapes — declared by the rich anatomy or appended by the runtime."
+
+  - role_id: generated_forward_link
+    instructional_function: fn_forward_link
+    expectation_group: generated_teaching_spine
+    preferred_label: "Looking ahead"
+    accepted_labels: ["Looking ahead", "Next week", "Wrap-up"]
+    label_policy: preferred_enforced
+    expected_level: 2
+    cardinality: {min: 1, max: 1}
+    order_index: 90
+    applicability:
+      default: required
+    authority_basis:
+      kind: human_profile_decision
+      evidence: >
+        Declared by the rich anatomy and appended by the runtime for the small one, so both generated shapes
+        carry it. Awaiting human approval of this profile.
+    rationale: "The generated page names the next week's move, which is what makes a generated sequence readable."
+    evidence: "Present in both generated shapes."
+
+optional_patterns:
+  - pattern_id: opt_generated_internal_route
+    kind: internal_link
+    value: "../resources.qmd"
+    posture: advisory
+    evidence: "The compiler-owned resource route the runtime emits where the site layout selects a resources section."
+
+permitted_exceptions: []
+
+unresolved_decisions:
+  - decision_id: generated_note_spine_posture
+    status: unresolved
+    question: >
+      Should the five roles this profile marks `required` for a generated draft become BLOCKING once the
+      profile is approved, so a future runtime change that stopped emitting one produced a blocking finding?
+    why_human_input_is_needed: >
+      These roles are required because the RUNTIME currently always emits them, which is a fact about today's
+      generator rather than a statement about what a draft candidate must contain. Turning generator behaviour
+      into a blocking expectation is a governance choice: it would make this profile a regression test on the
+      runtime, which is arguably exactly what it should be, but it is not this profile's call to make.
+    affects_roles:
+      - generated_overview
+      - generated_practice
+      - generated_forward_link
+    decision_options:
+      - option_id: A_blocking
+        label: "Blocking (a generated draft missing a spine beat is a finding)"
+        supporting_evidence: >
+          Every candidate the runtime has ever produced carries all five, and two of them are grounded in
+          inherited controls rather than in this profile's preference.
+        consequence: >
+          The profile becomes a regression guard on the generator: a runtime change that dropped a beat would
+          block the run that produced it.
+      - option_id: B_advisory
+        label: "Advisory (recorded, never blocking)"
+        supporting_evidence: "Keeps the profile descriptive of what the generator does rather than prescriptive."
+        consequence: "A generator regression is reported and waits for a human instead of stopping the run."
+    recommended_option: A_blocking
+    recommendation_reasoning: >
+      A generated draft that lost its worked example or its boundary note would be a defect in the generator,
+      and the boundary note is already an invariant control's requirement rather than this profile's taste.
+      Recorded as a recommendation, not applied.
+    conservative_behavior: advisory
+    current_behavior_until_answered: >
+      Every role is evaluated at advisory posture while this profile is `proposed`. Absences are reported with
+      their evidence reference and block nothing.
+
+finding_behavior:
+  preferred_label_difference:
+    severity: low
+    note: "The two generated shapes name the same job differently in two places; neither is wrong."
+
+limitations: >
+  Structural page anatomy and the instructional-function mapping for GENERATED DRAFT CANDIDATES only. It
+  describes what the bounded runtime emits; it makes no claim that a generated draft is course material, is
+  pedagogically adequate, is correct, is accessible, or is publishable. Its `required` expectations are
+  grounded only where authority_basis names a control the run actually pins; while this profile is `proposed`,
+  the rest evaluate at advisory posture.

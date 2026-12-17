@@ -1,0 +1,92 @@
+# curriculum-agent-v3 — RECORDED owner decision: Assessment Draft default epoch, 2026-08-10.
+#
+# WHAT THIS IS. The FIRST immutable epoch of the Assessment Draft standing defaults. It establishes
+# the shared course-handout appearance and the ordinary family-to-structure pairings the normal
+# Assessment Draft path resolves automatically, so an instructor's colloquial request never requires
+# naming a record id.
+#
+# WHY EPOCHS EXIST. A resolved Assessment Draft plan binds the decision record it resolved from by
+# SHA-256, and the kernel re-measures THAT exact record at production, revision, rendering, and
+# recovery. Editing a decision record in place would therefore invalidate every approval that ever
+# resolved from it. Standing defaults are consequently VERSIONED, never mutated: a change of default
+# adds a new epoch record beside this one and repoints the small selector, and every previously
+# approved plan keeps re-measuring against the epoch it actually used.
+#
+# IMMUTABILITY. Once recorded, this file's bytes do not change. A later change of the standing
+# defaults adds a NEW epoch record beside it.
+schema_type: assessment_draft_owner_decision
+decision_id: assessment_draft_default_epoch_2026_08_10
+decision_maker: Matt Hester
+decision_source: authorized_mission_directive
+decided_on: "2026-08-10"
+recorded_by: operating assistant session (CURR-ASSESSMENT-DRAFT-KERNEL-V01-001)
+status: recorded
+
+decision: >
+  The ordinary standing appearance of every Assessment Draft is a NEW course-handout standard based
+  on the measured visual authority (the Spring 2026 MATH 21003 midterm review PDF, read for layout,
+  typography, hierarchy, spacing, and page-composition evidence only): US Letter, single column,
+  restrained black-and-white, Times type at approximately twelve points with one-inch margins, a
+  centered title, a clean Name and Date line, a short visibly distinct Instructions section,
+  ordinary numbered questions with lettered subparts, generous question-specific working space,
+  well-spaced tables and mathematics, a centered page number, and no logo, hero, color theme,
+  decorative sidebar, banner, or rubric chrome. All assessment families share that recognizable
+  presentation; family selection changes structure and spacing through the paired document-anatomy
+  record, never the visual identity. Reasonable standing pairings resolve automatically from the
+  assessment type, appear in the intake in ordinary language, and remain overridable before
+  approval. The reference PDF is untagged; no accessibility property or parity is claimed.
+
+standing_defaults:
+  pdf_appearance:
+    profile: template_profile:assessment_pdf_style_course_handout_standard
+    version: "0.1.0"
+  family_pairings:
+    problem_set:
+      profile: template_profile:assessment_document_anatomy_problem_set
+      version: "0.1.0"
+    quiz_exam:
+      profile: template_profile:assessment_document_anatomy_quiz_exam
+      version: "0.1.0"
+    guided_worksheet:
+      profile: template_profile:assessment_document_anatomy_guided_worksheet
+      version: "0.1.0"
+    analytic_project_brief:
+      profile: template_profile:assessment_document_anatomy_analytic_project_brief
+      version: "0.1.0"
+
+human_reserved:
+  - approving each Assessment Draft plan (one plan, one approval)
+  - reviewing any produced draft; nothing produced under this decision is student-ready
+  - keys, solutions, scoring, verification, secure variants, student-final promotion, delivery,
+    LMS writes, publication, and release (all outside the Assessment Draft path entirely)
+  - ratifying or revising this standing appearance, opening a new default epoch, and repointing
+    the current-default selector at one
+  - correctness acceptance, accessibility sign-off, and rights determinations
+
+grants_no_authority:
+  write_authorization: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  operating_authorization: false
+  profile_activation: false
+
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-DRAFT-KERNEL-V01-001 (authorized by Matt Hester, 2026-08-10) directed a
+    normal Assessment Draft workflow equivalent in usability to Course Draft, with a standing
+    course-handout appearance based on the named visual authority and automatic family pairings.
+    Recorded as an immutable epoch plus mutable selector following the Course Draft standing-default
+    structure, so future default changes are additive successors, never edits. This record is a
+    working default recorded under that mission; its ratification for real-course use remains with
+    Matt.
+
+limitations: >
+  A recorded decision, not an authorization. Consuming it lets the Assessment Draft plan resolver
+  fill the standing appearance and the family pairing for plans resolved from this epoch; every plan
+  still requires its own named-human approval, and every authority listed under human_reserved stays
+  where it is. It certifies no pedagogy, no correctness, no accessibility conformance, and no
+  readiness of any kind.

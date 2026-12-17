@@ -1,0 +1,114 @@
+# v3 foundation record — runbook. NON-EXECUTABLE specification (procedure).
+# The reusable Accessibility Readiness Polish OPERATION: a read-only, source-level accessibility inspection of
+# existing PUBLIC Markdown/Quarto course pages against a selected, ACTIVE artifact accessibility profile.
+# Proof-neutral: it carries no proof_pilot, it is not a scenario, and it adds no operational proof.
+id: runbook:polish:polish_accessibility_readiness
+kind: runbook
+version: 0.2.0
+title: Polish — accessibility readiness (read-only source-level inspection)
+owner: polish
+run_attributes:
+  purpose: polish
+  lane: none                # GENUINELY lane-less: a read-only inspection carries no owner lane (run-model §§2,5)
+  authorization: diagnose
+  target_surface: private   # the OUTPUT surface: findings/state under _state/ (run-model §5). It READS public
+                            # pages — the inspected surface is carried by the selected profile (surface: public).
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  A bounded, READ-ONLY, SOURCE-LEVEL accessibility inspection of an existing public Markdown/Quarto page set
+  against a selected, ACTIVE artifact accessibility profile for a named WCAG technical target. It observes the
+  source, evaluates it against the profile's closed eight-check set (posture + evidence_class + satisfied_by),
+  and writes typed findings, targeted questions, and preserved negative evidence into the Polish workspace. It
+  writes no course artifact and assembles no change batch. It caps at ready_for_human_review and prepares —
+  never finalizes — control:accessibility_rendered_review.
+lane_note: >
+  This inspection is GENUINELY LANE-LESS (`lane: none`, `owner: none`): it has no owner lane, no owner-scoped
+  writer, no writable scope, and no write-authorization path (docs/run-model.md §§2,5 — a read-only Polish
+  inspection has no lane). TWO surfaces are kept distinct: the OUTPUT `target_surface` is `private` — the run
+  writes only findings/state under `_state/`, and a lane-less run has no write authority to a public or LMS
+  surface; the INSPECTED (read) surface is `public`, carried by the selected profile (`surface: public`) and
+  the readable public-page globs. The bounded resolver resolves a lane-less run directly (no owner→surface
+  binding when there is no owner) and DECOUPLES the private output surface from the public inspected surface;
+  the write path stays closed because the engine's owner-scope guard accepts only the two owner lanes.
+  `diagnose` is the read-only ceiling: a repair of anything found here is a SEPARATE, separately-authorized
+  OWNER-SCOPED operation (under the authoring lane) with its own preview, preview-bound approval, and recheck.
+assembled_from:
+  - artifact_scope                # the artifact root plus the readable page globs, minus the excluded paths
+  - selected_analyzers            # the accessibility analyzers to run (this tranche: source_accessibility)
+  - selected_accessibility_profile  # exactly one ACTIVE artifact_accessibility_profile, pinned by the resolver at a version
+  - inherited_controls            # the invariant control floor (boundary + rendered accessibility review) plus the operation's selected controls
+  - inspection_depth              # how much observation evidence is retained (normal | detailed | audit)
+  - finding_behavior              # which typed outcomes become findings, in which evidence class, at what severity
+  - output_target_surface         # private (findings/state under _state/); the inspected surface is public (the profile)
+governed_by:
+  - policy:accessibility_readiness
+  - policy:polish_route_and_disposition
+produces:
+  - contract:polish_workspace
+  - contract:polish_findings_ledger
+  - contract:polish_structural_observation
+  - contract:run_report
+  - contract:check_result_trace
+checks:
+  - check:artifact_accessibility_profile
+  - check:accessibility_source_register
+  - check:accessibility_static_lint
+  - check:polish_workspace_structure
+  - check:polish_findings_ledger
+  - check:run_report_structure
+steps:
+  - id: ar.scope
+    description: >
+      bind the artifact scope from the operation spec; refuse any path that escapes the artifact root or
+      matches an excluded/private path; record the corpus manifest with a per-file hash
+  - id: ar.observe
+    description: >
+      run the source_accessibility analyzer read-only over each page — reusing the shared page extraction for
+      the structural spine and adding the source-level accessibility observation (title, language, headings,
+      figures with text alternatives, math rendering, link text, media embeds), reading the source AS THE
+      TECHNOLOGY THE PINNED PROFILE NAMES defines it (docs/accessibility-readiness-model.md §6a: a
+      title the technology renders as the H1 joins the effective heading spine; a document language resolves
+      page -> project -> the technology's implicit default; code rendered as a literal example, fenced or
+      inline, is not page content); an observation judges nothing and the check set stays closed at eight
+  - id: ar.evaluate
+    description: >
+      evaluate each observation against the selected profile's closed eight-check set; reuse the static
+      accessibility predicates for the conditions they already implement and the shared boundary core for the
+      boundary_safety ERROR; derive each check's effective posture (downgrading an ungrounded target-required
+      to advisory and recording it); carry each check's evidence_class, satisfied_by, claim ceiling, and
+      non_claim
+  - id: ar.record
+    description: >
+      write findings for the finding-bearing outcomes only; raise one targeted question per assisted review
+      (link purpose, media captions); raise the implicit-document-language fallback ONCE, scoped to the
+      inspected corpus and naming the affected pages, never once per page (§6a); record the
+      deliberately-excluded source-level conditions as NOT evaluated and routed to the rendered review;
+      preserve conforming and not-applicable evaluations as negative evidence; re-inspection refines an
+      existing finding rather than duplicating it
+  - id: ar.report
+    description: >
+      assemble the normal / detailed / audit views and the six-section run report from the same durable
+      state; report honestly that no course file was changed; cap at ready_for_human_review and record
+      control:accessibility_rendered_review as a prepared, human-reserved decision
+stop_conditions:
+  - no accessibility profile is selected, or the selected profile does not resolve, is not an
+    artifact_accessibility_profile, or is not ACTIVE (lifecycle:active with a resolvable activation_decision_ref)
+  - the selected profile's surface does not match the operation target_surface (public)
+  - an artifact path escapes the declared artifact root or matches an excluded/private path
+  - a boundary leak in the inspected set stops and flags (an ERROR, never weakened by an accessibility need)
+human_reserved:
+  - the accessibility conformance verdict, and every assisted review (whether an alt text is a meaningful
+    equivalent, whether a link's purpose is clear in context, whether captions are accurate) — prepared,
+    never answered by the run
+  - legal applicability, institutional coverage, a population tier, a compliance date, an exception, and
+    release; pedagogical quality, mathematical/statistical correctness, and source legality
+forbidden_actions:
+  - any course-artifact write (this operation is read-only; repair is a separate authorized operation)
+  - assembling or applying a change batch, or a preview / approve / apply of a course change
+  - opening private assessment/key/rubric/secure/LMS material
+  - rendering the page, running assistive technology, or measuring resolved colors
+  - emitting a conformance, legal-coverage, or release claim, or treating a profile posture as a certification
+  - adding a ninth source-level check

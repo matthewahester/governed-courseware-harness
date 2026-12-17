@@ -1,0 +1,49 @@
+# v3 GOVERNED FIXTURE — the reference weekly Authoring preview request (AW-1).
+#
+# WHAT THIS FILE IS. The human's side of one preview run: the change being asked for, and the prose that
+# answers it. Every substantive word below was written by a person. The harness contains no canned section
+# text and no default that could occupy an anatomy role, so if this fixture were emptied the run would
+# refuse rather than produce a page with the shape of a lesson and the content of a form.
+#
+# `responds_to_plan_intent` must reproduce the plan's own `intent` verbatim. That is the link between the
+# ask recorded in the Run Plan and the material supplied to answer it: a supplement written against a
+# different question is refused rather than composed.
+#
+# The content is WHOLLY SYNTHETIC and describes nothing real. It exists to exercise the vertical.
+schema_type: weekly_authoring_preview_request
+run_id: aw1-reference-synthetic-week
+requested_by: Matt Hester
+requested_on: "2026-08-01"
+
+# The code-execution posture is DECLARED, not defaulted. `disabled` is the only value AW-1 has a path for.
+code_execution: disabled
+
+responds_to_plan_intent: >-
+  Add an explicit statement of what this week's evidence does and does not show, and rewrite the closing
+  bridge so it names next week's move in one sentence.
+
+authoring_supplement:
+  sections:
+    - role_id: evidence_limits
+      action: add
+      text: >-
+        The two comparisons on this page establish one thing and one thing only: that a difference of group
+        averages has to be read against the spread inside the groups, and that the same two-point gap can be
+        convincing in one setting and negligible in another. They do not establish that either difference
+        would reappear if the whole exercise were repeated on fresh material. They attach no probability to
+        anything, and they say nothing about which line is better on any dimension other than the index that
+        happened to be measured. Every number on this page is synthetic and illustrative.
+
+    - role_id: looking_ahead
+      action: revise
+      text: >-
+        This week compared two groups by setting their summaries side by side and reading the gap against
+        the spread inside each group. Next week holds the two sources fixed, draws fresh material from them
+        repeatedly, and watches the difference of averages wander from one draw to the next, which turns
+        "the gap might have come out otherwise" from a caution you are asked to take on trust into something
+        you can watch happen.
+
+fixture_note: >
+  Used by scripts/validate_v3_authoring_preview.py against a synthetic course built in a temporary
+  directory. `plan_ref` and `grant_ref` are supplied by the validator because the plan and the bound grant
+  are materialized at run time; no other field is machine-supplied.

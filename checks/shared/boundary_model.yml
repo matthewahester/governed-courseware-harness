@@ -1,0 +1,34 @@
+id: check:boundary_model
+kind: check
+version: 0.1.0
+title: Three-surface boundary decision model (default-deny; read != write; no accessibility override)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/shared/boundary_model.yml
+executable: scripts/check_boundary_model.py
+provenance:
+  v2_source: curriculum-agent-v2/controls/boundary/public_private_lms_boundary.yml + docs/authority-model.md (three-surface boundary) + checks/authoring/boundary_render_allowlist.yml
+  disposition: port_with_rewrite
+reads_model_from: scripts/_boundary_terms.py   # the SHARED boundary core (surface_decision); no parallel scanner
+summary: >
+  Read-only check of the three-surface (public/private/LMS) boundary DECISION model in the shared boundary
+  core (scripts/_boundary_terms.py surface_decision + docs/boundary-model.md). It runs the model against
+  synthetic decision fixtures AND a set of mode-independent fail-closed invariants. It inspects NO real
+  private content, renders nothing, and certifies nothing. The public-artifact leak SCAN is the sibling
+  check:public_boundary_scan reading the SAME core (one model, not parallel scanners).
+severity_model:
+  block:                                # ERROR — a model decision that is not fail-closed
+    - private/LMS content allowed onto a public surface (or a public render allow-list)
+    - private access allowed from a general write authorization without an explicit private-content READ grant (read != write)
+    - an accessibility need used to override the boundary
+    - an ambiguous boundary call auto-allowed instead of human-reserved
+    - a below-floor authorization allowed to write a surface (default-deny violated); an unknown surface not failing closed
+  never_automated:
+    - the genuinely ambiguous boundary call; license/legality; the release/LMS publication decision; correctness; accessibility conformance
+limitations: >
+  A boundary DECISION model + evidence, never a release. A "deny" is a stop-and-flag boundary outcome and a
+  "human_reserved" is not an automated allow; a clean decision prepares a human call, it never certifies one.
+  Private-content READ permission is distinct from WRITE authorization, and the genuinely ambiguous call stays
+  human-reserved. It inspects no real private/LMS/student material.

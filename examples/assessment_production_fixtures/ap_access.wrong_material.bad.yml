@@ -1,0 +1,14 @@
+# SYNTHETIC bad fixture — INERT. An access grant that names NO material. Expected: BLOCK (the grant must name
+# the material — and a substantive purpose — it permits reading).
+schema_type: ap_access_grant_case
+bad_for: [ap_access_grant]
+expect_error_contains: "names no material"
+run:
+  authorization: produce_private
+  state_claim: {}
+grant:
+  named_material: []
+  purpose: "produce a synthetic key-free practice-set draft for a synthetic MATH course unit"
+  read_permission: granted
+  granted_by: "human (instructor)"
+ap_content_refs: []

@@ -1,0 +1,31 @@
+# v3 record — check declaration. CANDIDATE record of the Instructor Guide Program kernel
+# v0.1 (operating-session proposal, mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-001).
+id: check:instructor_guide_program_documents
+kind: check
+version: 0.1.0
+title: Instructor Guide Program documents manifest
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/instructor_guide_program_documents.yml
+executable: scripts/check_instructor_guide_program_documents.py
+contract: contract:instructor_guide_program_documents
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Operating-session proposal, mission CURR-INSTRUCTOR-GUIDE-PROGRAM-KERNEL-V01-001
+    (2026-08-28); contract:instructor_guide_program_documents.
+summary: >
+  Validates one program documents manifest: the closed grammar; the program plan digest
+  shape; per-entry week/path/sha256/child_plan_digest with lexical path safety (relative,
+  forward-slash, no traversal, no absolute or drive-qualified form); unique weeks; and a
+  non-empty entry list. Its --self-test validates a clean in-memory manifest and refuses a
+  focused mutation matrix (duplicate week, traversal path, absolute path, bad digest,
+  unknown key, empty entries).
+limitations: >
+  A binding check only. Document CONTENT is validated per child by
+  check:weekly_instructor_guide_document, and coverage against the approved produce set is
+  the program kernel's and package check's seam, where the resolved plan is in hand.

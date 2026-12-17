@@ -1,0 +1,33 @@
+assessment_validity:
+  mode: required
+expect_warn_contains: exceeds nominal
+members:
+- card_ref: exam1
+  delivery:
+    delivery_mode: in_class_written
+    nominal_duration_minutes: 60
+    per_item_estimate_minutes:
+    - - 30
+      - 50
+    - - 30
+      - 50
+    response_medium: handwritten
+    time_buffer_minutes: 10
+  item_sufficiency:
+  - domain: whole_line
+    governing_operator_or_equation: L
+    item: 1
+    requested_outputs:
+    - closed_form
+    supplied_data_parameters:
+    - a
+rendered_semantic_review:
+  covers_produced:
+  - exam1
+  review_id: rr1
+  reviews:
+  - artifact_ref: exam1
+    evidence_note: Inspected rendered prompt+figure; consistent.
+schema_type: ap_validity
+warn_for:
+- ap_assessment_validity

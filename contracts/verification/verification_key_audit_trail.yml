@@ -1,0 +1,46 @@
+# v3 record — verification artifact contract. NON-EXECUTABLE (the PRIVATE record-to-key audit trail).
+id: contract:verification_key_audit_trail
+kind: artifact_contract
+version: 0.1.0
+title: Verification Key Audit Trail
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/contracts/verification/verification_key_audit_trail.yml
+  disposition: port_with_rewrite
+summary: >
+  The PRIVATE audit trail linking a key to its verification record. A key is EVIDENCE-backed ONLY when its
+  verification_record PASSED (computed_and_reproduced + a human correctness sign-off where required) and its
+  asserted values are a subset of that record's captured results. A key with no record, or claiming
+  record_backed while the record failed/held/stale/superseded/incomplete, is rejected. It certifies no
+  correctness and produces no real key.
+required_fields:
+  - key_id                             # synthetic id
+  - key_target_ref                     # {target_id, path, role, status} — a private path only
+  - verification_record_ref            # REQUIRED — the record this key is backed by (no record => no valid key)
+  - backed_by_passed_record            # bool — true ONLY when the record is passing (computed_and_reproduced + passed_by_human)
+  - key_status                         # drafted | record_backed | held | rejected (record_backed requires a passing record)
+  - asserted_key_values                # {relation: subset_of_captured, values: [...]} — a subset of the record's captured values (synthetic)
+  - human_acceptance_status            # ready_for_human_review | passed_by_human | blocked (HUMAN-RESERVED; never passed_automated)
+  - supersedes                         # {key_id, archived_path} or none — archived + linked, never deleted
+  - no_fabrication_statement           # explicit: no fabricated evidence; no key without a passing record
+  - boundary_statement                 # private; off every public render/export surface
+integrity_rule: >
+  every asserted key value must be backed by a PASSING verification record and be a subset of that record's
+  captured values. key_status: record_backed requires backed_by_passed_record: true AND a passing record. A key
+  backed by a failed/held/stale/superseded/incomplete record, or asserting a value the record did not capture,
+  is rejected. human_acceptance_status may never be passed_automated.
+checked_by: check:verification_record_integrity
+control_traces:
+  - control:verification_record_key_audit_trail
+  - control:boundary_public_private_lms
+private_public_boundary: >
+  PRIVATE — off every public render/export surface, never under _site/. Carries NO answer/key values (only
+  synthetic references to the record's captured values); real key content stays AP-private + explicitly authorized.
+gate_effect: >
+  A key is evidence-backed only when its record passed AND (where required) a human accepted it. It releases
+  nothing and certifies no correctness.
+human_reserved: acceptance of a key for use (passed_by_human) where required; the correctness sign-off (on the record).
+limitations: >
+  EVIDENCE + AUDIT LINK, not authority. A record_backed key is audit-linked, never proof the answer is correct
+  (that sign-off is human-reserved). It produces no real key.

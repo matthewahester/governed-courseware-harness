@@ -1,0 +1,13 @@
+assessment_slice_policy:
+  mode: enforce
+  public_overlap_waivers: []
+bad_for:
+- ap_content_leakage
+expect_error_contains: cumulative final
+members:
+- assessment_role: exam
+  card_ref: final
+  is_cumulative_final: true
+  is_graded: true
+  public_overlap_detected: true
+schema_type: ap_leakage

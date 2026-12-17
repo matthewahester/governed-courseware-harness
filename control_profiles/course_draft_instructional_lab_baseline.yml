@@ -1,0 +1,110 @@
+# v3 control profile — CANDIDATE lab baseline for the proposed Course Draft instructional-lab family.
+#
+# WHY THIS EXISTS. A public instructional lab is not a lecture note. Mission
+# CURR-COURSE-DRAFT-LAB-PRODUCTION-V01-001 (2026-09-25) requires lab pages NOT to inherit the notes baseline's
+# prose, worked-example and visual quotas automatically, and asks for a governed lab-specific baseline
+# instead. This profile is that baseline: the structural obligations every lab page evidences and the lab
+# production-scope ranges an approved plan covers, adjusted per lab only visibly and with a reason.
+#
+# WHAT IT IS NOT. Not a standing default, not the notes baseline, and not an activation. A plan reaches it
+# only by naming it explicitly in its instructional_labs block, and that block resolves only under an
+# admitting lab authority (decisions/authoring/course_draft_instructional_lab_v01_proposal.yml describes
+# both kinds; neither exists in the committed repository). It records settings.lab_production_scope and no
+# settings.production_scope, so it cannot fill the notes slot, and the notes baseline cannot fill the lab
+# slot. It selects no page anatomy, so it never enters the weekly family-fit or page-construction menus.
+#
+# LIFECYCLE. `active` only so the kernel's typed resolver can read it once a lab plan is admitted; the
+# family gate, not this field, is what keeps the capability inert. validation_scope records that every
+# execution so far is synthetic.
+id: control_profile:course_draft_instructional_lab_baseline
+kind: control_profile
+version: 0.1.0
+title: Course Draft instructional-lab baseline (candidate)
+owner: authoring
+profile_kind: child
+lifecycle: active
+validation_scope: synthetic_fixture_only
+candidate_of: decisions/authoring/course_draft_instructional_lab_v01_proposal.yml
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-COURSE-DRAFT-LAB-PRODUCTION-V01-001 (Matt Hester's instruction of 2026-09-25, recorded
+    verbatim in that mission's DISPOSITION.md) authorized a bounded candidate for public, ungraded
+    instructional labs with synthetic evidence. The obligations below follow the mission's CONTROL.md 3B:
+    purpose and outcomes, prerequisites and setup, required inputs, a worked demonstration where
+    appropriate, a task sequence, checkpoints or self-checks, interpretation and reflection, and a clear
+    learning artifact. The ranges are proposed for review, not ratified.
+summary: >
+  The candidate baseline a plan selects explicitly for its instructional labs. It states the structural
+  obligations of a public instructional lab and the lab production-scope ranges an approved plan covers:
+  about 500-4,000 words of lab guidance in at least three substantial sections, an ordered task sequence of
+  at least three steps, at least one checkpoint (normally two), and a worked demonstration unless the plan
+  records why not. Figures are optional and advisory.
+inherits:
+  - control_profile:base_invariant
+selected_controls:
+  - ref: control:worked_examples_cognitive_load@0.1.0
+    required: true
+    invariant: false
+    profile_role: >
+      the worked-demonstration obligation of a lab — the student sees the method carried through once
+      before practicing it, unless the plan records why a lab plans none
+    applies_to: course_draft_lab_page
+    reason_selected: >
+      A lab's demonstration plays the part a worked example plays in a note: it lowers the load of the
+      first attempt. The obligation is structural here (a located demonstration section), never a claim
+      that the demonstration is correct or well chosen.
+    trace_required: true
+resolution_rules:
+  cannot_remove_invariants: true
+  cannot_lower_human_reserved: true
+  cannot_weaken_boundary: true
+  profile_settings_do_not_override_controls: true
+  versions_must_be_pinned: true
+
+settings:
+  lab_production_scope:
+    posture: advisory
+    prose_words_floor: 500
+    prose_words_target: [500, 4000]
+    h2_sections_floor: 3
+    task_steps_floor: 3
+    checkpoints_floor: 1
+    checkpoints_target: 2
+    demonstration_expected: true
+    visuals_target: [0, 4]
+    evidence: >
+      Lab production-scope targets the approved plan covers, measured at the Course Draft production seam
+      against the staged bytes: words of lab guidance (fenced code, math and link targets excluded, the same
+      count the notes use), substantial top-level sections, ordered task steps of at least three words inside
+      the task-sequence section, located checkpoint anchors, and a located demonstration anchor when one is
+      expected. Output below a floor is repaired before promotion or refused; above a ceiling it is an
+      advisory. A per-lab adjustment may move the prose range or the step and checkpoint floors only with a
+      recorded reason, visible in the approval summary. These measure mechanical completeness, never whether
+      a lab teaches well or whether its code is correct.
+
+  lab_obligations:
+    posture: advisory
+    required: [purpose_outcomes, prerequisites_setup, required_inputs, task_sequence, checkpoints,
+               interpretation_reflection, learning_artifact]
+    conditional: [worked_demonstration]
+    evidence: >
+      Each obligation is evidenced by an anchor the bundle manifest declares, located in the page's prose
+      (never only inside a code fence) in a section with a substantive body; anchors are pairwise distinct.
+      Beyond the anchors: the task sequence carries ordered steps, and a lab with student downloads links
+      every one of them, at least one from its required-inputs section. A heading inventory alone is not
+      evidence that a lab is usable, and none of this judges pedagogy.
+
+trace_obligations:
+  profile_id_must_appear_in_selected_set: true
+  selected_controls_must_appear_in_run_report: true
+  settings_must_appear_in_observed_evidence_records: true
+
+limitations: >
+  A candidate production-scope baseline for proposed lab pages, validated only on synthetic fixtures. It
+  grants no authorization and activates nothing; a lab plan still needs an admitting authority and its own
+  human approval. It selects no page anatomy and is not evaluable for ordinary weekly production.
+  Pedagogical adequacy, code and mathematical correctness, rendered accessibility, source rights, and release
+  remain with the humans this path reserves them for.

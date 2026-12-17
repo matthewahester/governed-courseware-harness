@@ -1,0 +1,75 @@
+# SYNTHETIC instructor-input record - wholly invented; the named humans are fixture people.
+# Instructor input controls ONLY human teaching judgments. It binds ONE course, term, course
+# version, and OFFERING exactly - a sibling offering's decisions are a different instructor's
+# decisions. Each decision carries a closed kind (teaching_control with a governed control, or
+# accessibility_planning for course-level access preparation), a TYPED value validated against the
+# control it cites, its selection scope, and - for a MEETING-scoped control - the exact week and
+# the exact schedule-derived meeting it binds. A selected claim in a guide reproduces a statement
+# EXACTLY after one narrow whitespace normalization. No student-identifying, accommodation, or
+# performance material; the screens and the attestation REDUCE RISK and never prove absence.
+schema_type: weekly_instructor_guide_instructor_input
+record_id: teaching-decisions-f2099-02-week02
+course_label: STAT 20100
+term: Fall 2099
+course_version: course-version-2099
+offering: "02"
+input_version: "2"
+privacy_attestation:
+  attested_by: Casey Quill
+  attested_on: "2099-08-20"
+  statement: I attest this record carries no student-identifying information, no individual accommodation detail, and no student performance data.
+decisions:
+  # --- term-scoped controls: no week, no meeting ---
+  - decision_id: term-interaction
+    kind: teaching_control
+    scope: term
+    control_ref: interaction_model
+    value: quiet_class_fallback
+    decided_by: Casey Quill
+    decided_on: "2099-08-20"
+    statement: Plan for a quiet room; structure tasks around individual work first.
+  - decision_id: term-access-prep
+    kind: accessibility_planning
+    scope: term
+    decided_by: Casey Quill
+    decided_on: "2099-08-20"
+    statement: Bring large-print copies of any handout and read every display aloud when it first appears.
+  # --- meeting-scoped controls: each binds ONE week and ONE schedule-derived meeting ---
+  - decision_id: wk05-mon-emphasis
+    kind: teaching_control
+    scope: meeting
+    week: 2
+    meeting_scope: monday
+    control_ref: meeting_emphasis
+    value: A comparison starts with both groups on the same scale, or it is not yet a comparison.
+    decided_by: Casey Quill
+    decided_on: "2099-09-18"
+    statement: A comparison starts with both groups on the same scale, or it is not yet a comparison.
+  - decision_id: wk05-wed-confusion
+    kind: teaching_control
+    scope: meeting
+    week: 2
+    meeting_scope: wednesday
+    control_ref: named_confusion
+    value:
+      - confusion: Reading a difference in middles as a difference in individuals.
+        one_line_fix: Re-read one dot before any comparison.
+    decided_by: Casey Quill
+    decided_on: "2099-09-18"
+    statement: Expect the middles-versus-individuals confusion; fix it by re-reading one dot before any comparison.
+  - decision_id: wk05-fri-scope
+    kind: teaching_control
+    scope: meeting
+    week: 2
+    meeting_scope: friday
+    control_ref: scope_boundary
+    value:
+      in_scope:
+        - Honest language about a difference.
+        - The claim-to-evidence ladder.
+      explicitly_out:
+        - Naming formal designs.
+        - Uncertainty machinery.
+    decided_by: Casey Quill
+    decided_on: "2099-09-18"
+    statement: Honest language and the ladder are in; naming formal designs or uncertainty machinery is next week's material.

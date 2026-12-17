@@ -1,0 +1,24 @@
+# SYNTHETIC bad fixture — INERT. Tranche-5C2a AUDIT LOCK: a computationally REPRODUCED record
+# (computed_and_reproduced) is claimed `verification_status: passing` while the human correctness sign-off is
+# still only `ready_for_human_review` — i.e. reproduction is being treated as human correctness ACCEPTANCE.
+# Reproduction evidence is distinct from the human sign-off; only a human decision finalizes correctness.
+# Expected: BLOCK (overstated status).
+schema_type: verification_set
+bad_for: [verification_record_integrity]
+expect_error_contains: "overstated status"
+records:
+  - record_id: r1
+    target_ref: "_state/verification/w6/q1"
+    verification_method: recompute_and_compare
+    script_provenance: {script_ref: "scripts/verify_q1.py", tool: python, version: "3.14"}
+    inputs: {data_ref: "_state/assessment/w6/q1/data.csv"}
+    environment: {runtime: python, version: "3.14.0"}
+    captured_output: "the statistic was recomputed and reproduced across two independent runs"
+    captured_values:
+      - {name: statistic, value: "synthetic-reproduced-value-A"}
+    faithfulness_review: "the captured output faithfully reflects the reproduced computation with no edits"
+    computed_evidence_status: computed_and_reproduced
+    verification_status: passing
+    correctness_signoff_status: ready_for_human_review
+    boundary_statement: "private; off every public render/export surface"
+    surface: private

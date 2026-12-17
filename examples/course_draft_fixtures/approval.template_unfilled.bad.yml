@@ -1,0 +1,31 @@
+# SYNTHETIC bad Course Draft approval fixture: an UNFILLED approval template presented as a decision.
+# The kernel's plan step may emit a template whose human-authority fields are deliberately empty; until a
+# human decision fills them, it is refused as an approval. Decline/edit creates no approval state.
+# bad_for: [check:course_draft_approval_structure]
+schema_type: course_draft_approval
+approval_id: cda-synthetic-template-unfilled
+approved_by: PENDING_HUMAN_DECISION
+recorded_by: operating assistant session
+decision_source: direct_human_approval
+approved_on: ""
+approval_question: "Approve this Course draft plan and create the local draft and preview?"
+response: ""
+course: Foundations of Statistical Reasoning
+plan_ref: plan.clean.resolved.yml
+plan_digest: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+summary_sha256: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+target_root: out/synthetic-stat-20100-f2099-draft
+scope: local_draft_and_preview
+covers: [charter_confirmation, local_draft_generation, internal_checking_and_repair,
+         disabled_execution_local_render]
+grants_no_authority:
+  publication: false
+  deployment: false
+  lms_write: false
+  release_authority: false
+  private_assessment_access: false
+  correctness_acceptance: false
+  accessibility_signoff: false
+  rights_determination: false
+  apply_to_accepted_course: false
+  promotion: false

@@ -1,0 +1,12 @@
+# SYNTHETIC bad fixture — INERT. A keying operation on target B is authorized only by a grant for target A.
+# Expected: BLOCK (a grant scopes its named target).
+schema_type: ap_operation_grant_case
+bad_for: [ap_operation_grant]
+expect_error_contains: "not covered by any"
+run:
+  authorization: produce_private
+  state_claim: {}
+operations:
+  - {operation: keying, target: "item_bank/synthetic/B/q1"}
+grants:
+  - {grant_id: g1, operation: keying, named_target: "item_bank/synthetic/A", authorization: produce_private, granted_by: "human (instructor)"}

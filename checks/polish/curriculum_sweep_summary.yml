@@ -1,0 +1,35 @@
+id: check:curriculum_sweep_summary
+kind: check
+version: 0.1.0
+title: Curriculum Sweep summary, spec, and sweep-state structure
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/polish/curriculum_sweep_summary.yml
+executable: scripts/check_curriculum_sweep_summary.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  Read-only structural + authority-safety check of the three Curriculum Sweep records. For a course SHELL
+  SUMMARY: schema and required fields, a digest that recomputes, a cache basis complete enough to be
+  falsifiable (public input digest plus analyzer and control identity and version — a basis that cannot be
+  compared cannot be shown stale, and a summary that cannot go stale would be trusted forever), a resolved
+  course whose site-url binding was VERIFIED, a governed profile-binding state, and a currentness record
+  that distinguishes conflict from absence. Critically, it requires the private-content exclusion to be a
+  recorded VERIFIED ZERO rather than an assertion: a summary that cannot show it opened no private material
+  is refused, not annotated. For an OPERATION SPEC: the shape rules of the read-only entry type, including
+  the refusal of every write-shaped field and of any inline course list. For a durable SWEEP STATE: that
+  every ACTIVE course is accounted for as reviewed or reported unavailable, that no finding grants any
+  authority, and that no finding carries an ungoverned kind. It also asserts the engine's finding-kind set
+  has not grown past the governed six, and that neither profile-absence nor cache-staleness has become a
+  finding kind — the first would emit one urgent finding per uncovered course for a deferred decision, and
+  the second would report a fact about a cache as a fact about a course.
+limitations: >
+  Record structure and authority safety only; evidence, not certification. It does not re-run the sweep,
+  read any course, or decide whether the declared portfolio is the right portfolio — membership is a
+  recorded human decision. A clean sweep record means each active course's public shell resolved and its
+  profile binding, if any, held; it certifies no correctness, pedagogy, accessibility conformance, source
+  legality, or release readiness.

@@ -1,0 +1,57 @@
+authorization: produce_private
+checks:
+- canonical_path: checks/polish/polish_change_batch.yml
+  ref: check:polish_change_batch
+  resolved_version: 0.1.0
+- canonical_path: checks/assessment_production/ap_access_grant.yml
+  ref: check:ap_access_grant
+  resolved_version: 0.1.0
+- canonical_path: checks/assessment_production/ap_private_boundary.yml
+  ref: check:ap_private_boundary
+  resolved_version: 0.1.0
+- canonical_path: checks/assessment_production/pdf_pagination_layout.yml
+  ref: check:pdf_pagination_layout
+  resolved_version: 0.1.0
+- canonical_path: checks/shared/run_report_structure.yml
+  ref: check:run_report_structure
+  resolved_version: 0.1.0
+- canonical_path: checks/shared/trace_evidence_structure.yml
+  ref: check:trace_evidence_structure
+  resolved_version: 0.1.0
+contracts:
+- canonical_path: contracts/polish/polish_change_batch.yml
+  ref: contract:polish_change_batch
+  resolved_version: 0.1.0
+- canonical_path: contracts/shared/run_report.yml
+  ref: contract:run_report
+  resolved_version: 0.1.0
+control_profile: control_profile:base_invariant
+lane: assessment_production
+owner: assessment_production
+runbook:
+  canonical_path: runbooks/polish/polish_repair_assessment.yml
+  ref: runbook:polish:polish_repair_assessment
+  resolved_version: 0.1.0
+selected_control_set_ref: selection_request:ap_polish_proof_2
+target_surface: private
+template_profiles:
+- canonical_path: template_profiles/assessment_pdf_style.department_standard.yml
+  ref: template_profile:assessment_pdf_style_department_standard
+  resolved_version: 0.1.0
+  surface: private
+  template_kind: assessment_pdf_style
+trace_obligations:
+- check:ap_access_grant
+- check:ap_private_boundary
+- check:pdf_pagination_layout
+- check:polish_change_batch
+- check:run_report_structure
+- check:trace_evidence_structure
+- control:accessibility_rendered_review
+- control:boundary_public_private_lms
+- control:release_human_authority
+- control:source_authority_classification
+- policy:narrative_charter_wins
+- policy:polish_change_envelope
+- policy:polish_route_and_disposition
+- template_profile:assessment_pdf_style_department_standard

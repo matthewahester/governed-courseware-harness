@@ -1,0 +1,18 @@
+# SYNTHETIC BAD visual plan — a MEANING-BEARING visual with only short_alt (no essential_message, no nonvisual
+# equivalent). MUST be rejected: a meaning-bearing visual requires an essential message + a nonvisual path.
+schema_type: visual_plan
+fixture_kind: bad
+bad_for: [visual_plan_structure]
+visual_id: VP_week5_scatter
+visual_role: "show the linear relationship"
+meaning_bearing: true
+teaching_purpose: "students see the trend and translate scatter <-> fitted line"
+provenance_posture: synthetic
+artifact_relationship:
+  linked_example_ids: [EX_week5_1]
+  representation_translation: "scatter <-> regression line"
+  page_placement: "after the derivation"
+accessibility_strategy:
+  short_alt: "a scatter plot with a fitted line"   # BAD: no essential_message and no nonvisual equivalent
+generation_engine: quarto_python
+caption: "Scatter with fitted line (synthetic)"

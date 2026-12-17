@@ -1,0 +1,91 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape). v3-native.
+# The record shape of ONE closed assessment metadata projection: the output of the TRUSTED SELECTIVE READER
+# (scripts/_ap_projection.py), which is the ONLY permitted runtime path from an Instructor Guide operation to a
+# private assessment manifest.
+#
+# THE FIELD SET IS CLOSED AND THIS RECORD DOES NOT OWN IT. The nine fields are declared by
+# policy:instructor_guide and by the active instructor_guide_profile's `assessment_projection`. This contract
+# states the SHAPE the reader emits and the properties that make the read safe; adding a tenth field is a wider
+# claim about what may be carried out of a private artifact and belongs in the CONTROL first, never here.
+id: contract:instructor_guide_assessment_projection
+kind: artifact_contract
+version: 0.1.0
+title: Instructor Guide closed assessment metadata projection (selective-reader output)
+owner: polish
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  One record per graded artifact belonging to the guide's meeting, carrying EXACTLY the nine projected fields
+  and nothing else. It records THAT an assessment exists, WHERE its recipe lives, in WHAT declared role and
+  slot, at WHAT declared length where a STRUCTURED declaration exists, whether instructor-only companion
+  material exists (a boolean), and at WHAT workflow status. It carries no part of any assessment's content.
+schema_type: instructor_guide_assessment_projection
+record_fields:
+  - schema_type
+  - projection_id
+  - reader                      # the trusted selective reader's module identity + the frozen field tuple it built from
+  - source_manifest_paths       # the manifests read, by path only
+  - projected                   # the list of per-assessment projection records (fields below)
+  - absent_fields               # projected fields reported ABSENT, each with the reason it is unobtainable
+  - non_claim
+projected_fields:               # CLOSED — exactly these nine, in this order
+  - assessment_ref              # the assessment's declared identifier
+  - manifest_path               # where the recipe lives in the private workspace
+  - assessment_type             # the declared role of the artifact
+  - slot                        # which meeting of the week it belongs to
+  - week                        # placement in the term
+  - declared_minutes            # the minutes the manifest itself declares, as a STRUCTURED field
+  - declared_band               # the band the manifest itself declares, as a STRUCTURED field
+  - companion_exists            # a BOOLEAN — that instructor-only material exists, never any part of it
+  - workflow_status             # the existing gate_status vocabulary; no new ladder
+the_reader_is_CONSTRUCTIVE_not_FILTRATIVE: >
+  The distinguishing property, and the reason this record can be trusted. The reader builds a FRESH record
+  keyed by the frozen projected-field tuple and copies scalar values in ONE AT A TIME through a frozen
+  source-key map. It never returns the parsed source mapping, never spreads or updates from it, and never
+  iterates its keys. A field outside the projection therefore has NO CODE PATH to this record. A FILTER would
+  answer "we removed the private fields we knew about"; construction answers "the private fields were never in
+  the object" — and only the second survives a new key appearing upstream in a manifest nobody re-read.
+scalar_only: >
+  Every copied value must be a string, integer, float, boolean, or null. A list or mapping is REFUSED, not
+  flattened. This is what stops an `items` sequence or a nested block from arriving even if a source-key map
+  were widened by accident.
+the_deny_side_is_the_SHARED_CORE: >
+  Not a second lexicon. Before returning, the reader re-checks its own output against PRIVATE_FIELDS from
+  scripts/_boundary_terms.py and against the shared private-path scan, and raises rather than returning on a
+  hit. The one narrow, DELIBERATE exemption is `manifest_path`, whose entire purpose is to carry a
+  private-workspace path on a private-surface document — the sanctioned by-path-role-and-status form
+  (OPERATING_RULES section 7). The exemption is scoped to that ONE field name and is stated here rather than
+  achieved by weakening the scan, because a scan quietly relaxed for convenience protects nothing.
+absence_is_data: >
+  A projected field the source does not carry as a STRUCTURED declaration is reported ABSENT with its reason,
+  never estimated and never parsed out of prose. Today `declared_minutes` and `declared_band` are absent for
+  the corpus this family reads: the pacing figures live only inside manifest free-text notes, which the
+  projection excludes as CONTENT, and the band thresholds are defined nowhere authoritative. Lifting a number
+  out of that prose because a projection field exists for it would be worse than reporting nothing, because
+  the field name would make a parsed sentence look declared. Making them obtainable is an UPSTREAM change to
+  the manifest schema, never a widening of what a guide may read.
+required_negative_test: >
+  A selective reader without a POISON-FIELD TEST proves only that it returns the right fields, never that it
+  withholds the wrong ones. The fixture is a synthetic manifest whose UNPROJECTED fields carry conspicuous
+  answer-adjacent content at several depths; the assertion is that the projection contains no trace of it AND
+  projects cleanly rather than crashing. A GUARD-LIVENESS negative accompanies it, so the containment
+  assertion cannot pass against a guard that has become dead code.
+forbidden:
+  - a tenth field, or any field not in projected_fields
+  - a manifest's free-text `notes`, in whole, in part, quoted, summarized, or reasoned over — it describes what
+    an item does and is therefore CONTENT; a notes value may never reach a finding, a guide, a question, a log
+    line, or this record
+  - any `items`, scenario, key, worked-solution, rubric, secure-variant, point-value, dated-deadline,
+    submission-mechanic, LMS-identifier, or student-data material
+  - a value inferred, estimated, defaulted, or parsed out of prose
+non_claim: >
+  A projection does not prove the assessment is correct, appropriate, accepted, or that the meeting will fit
+  any declared band. A declared band is what a manifest declares; reporting it is not predicting it.
+checked_by: check:instructor_guide_projection
+limitations: >
+  Metadata about a private graded artifact, at the closed field set above. It confers no private-content
+  access, authorizes no read beyond the nine keys, certifies nothing about the assessment it names, and is
+  itself PRIVATE — it has no public render path.

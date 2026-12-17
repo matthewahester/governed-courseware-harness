@@ -1,0 +1,44 @@
+bad_for:
+- ap_coverage_binding
+cards:
+- artifact_spec:
+    blueprint_ref: bp_s1
+    boundary_flags:
+      contains_key: true
+      contains_rubric_text: false
+      contains_solution: false
+      due_date: false
+      lms_submission: false
+      points: false
+      secure_variant: false
+    deferred_body: '{{PLACEHOLDER}}'
+    renders_to: assessment_production/specs/s1.spec.yml
+    schema_type_marker: artifact_spec_scaffold
+    spec_id: s1
+  card_id: hw1
+expect_error_contains: boundary_flag
+manifest:
+  coverage_ledger:
+    coverage_rows:
+    - assessment_family: homework
+      blueprint_ref: bp_s1
+      coverage_status: covered
+      evidence_role: primary
+      outcome_id: O1
+    families_accounted:
+    - homework
+    ledger_id: L1
+    orphans:
+      assessments_without_outcome: []
+      outcomes_without_assessment: []
+    outcomes:
+    - label: Outcome 1
+      outcome_id: O1
+  member_binding:
+  - blueprint_or_plan_ref: bp_s1
+    card_ref: hw1
+    coverage_entry_ref: O1:homework
+    spec_ref: s1
+  produced:
+  - hw1
+schema_type: ap_coverage

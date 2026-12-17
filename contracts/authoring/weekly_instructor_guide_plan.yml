@@ -1,0 +1,198 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (shape + obligations).
+# CANDIDATE record of the Weekly Instructor Guide kernel v0.1 (operating-session proposal, mission
+# CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-001).
+# Product-reconciled under CURR-WEEKLY-INSTRUCTOR-GUIDE-PRODUCT-RECONCILIATION-V01-003
+# (2026-08-23): the product is ONE private Weekly Instructor Guide for ONE ACTUAL COURSE
+# OFFERING. Nothing here is ratified or activated.
+id: contract:weekly_instructor_guide_plan
+kind: artifact_contract
+version: 0.8.0   # 0.7.0 -> 0.8.0 (CURR-ASSESSMENT-GUIDE-METADATA-V01-002): the derived assessment_workload
+                 #   block (out-of-class and undeclared export entries, in words), the setting rule for
+                 #   allocations (in-class only; WORKLOAD, NOT CLASS TIME / SETTING UNDECLARED), and the
+                 #   in-process synthetic evaluation seam through which alone an export is consumed today.
+                 # 0.6.0 -> 0.7.0 (CURR-ASSESSMENT-GUIDE-METADATA-V01-001): the OPTIONAL assessment
+                 # timing pair below; every plan that declares neither resolves exactly as before
+title: Weekly Instructor Guide plan (request and resolved forms)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Operating-session proposal, mission CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-001 (2026-08-21);
+    doctrine in controls/policy/weekly_instructor_guide.yml and docs/weekly-instructor-guide-model.md.
+    The plan/approval/produce architecture mirrors contract:course_draft_plan and
+    contract:assessment_draft_plan; the canonical-digest identity primitive is reused, never
+    reimplemented.
+summary: >
+  The governed plan of ONE Weekly Instructor Guide: one course version, one term, one instructional
+  week, five field-level source authorities bound by path and digest, the proposed weekly profile
+  pinned by exact id, version, path, and digest, the schedule-derived ordered meeting instances, the
+  disclosed conflicts and omissions, one private target root, the private-only ceiling, and any
+  unresolved blockers. A request plan is session-authored; the resolver validates it against the bound
+  world, derives the meeting inventory and the carried-decision index, and emits the digest-scoped
+  immutable resolved plan whose CANONICAL DIGEST is the plan's material identity.
+what_it_does_not_do: >
+  It authorizes nothing (only a recorded human approval does); it opens no Assessment Program package,
+  private manifest, item, key, rubric, or companion material; it reads no LMS or student data; it
+  selects no profile lifecycle (the pinned profile stays proposed); and it can neither create nor
+  imply a public, LMS, or release surface.
+required_fields:
+  - schema_type              # weekly_instructor_guide_plan
+  - plan_id                  # wigp-<slug>; lowercase [a-z0-9.-]
+  - kernel_version           # must equal the imported runtime-records authority (KERNEL_VERSION);
+                             #   no concrete number is restated here, because a restated literal
+                             #   went stale THREE times (V01-005 wrote 0.4.0; V01-009 wrote 0.7.0;
+                             #   both outlived the runtime they described)
+                             #   rather than restated, so the plan gate and the runtime-record gate
+                             #   cannot drift apart silently (V01-005). THE NUMBER HERE WAS STALE
+                             #   FROM V01-005 UNTIL V01-009: the runtime imported the constant and
+                             #   moved it three times while this comment kept saying 0.4.0. A
+                             #   contract that names a version the runtime does not write is not a
+                             #   specification of that runtime, which is exactly why the value is
+                             #   imported and not restated in the checker.
+  - course                   # {label, title, term, version, offering}: the ACTUAL course
+                             #   OFFERING this guide is for, plus the OPTIONAL, explicitly carried
+                             #   `instructor` (a named human; never inferred, and the only person
+                             #   the guide may print)
+  - week                     # {number, start_date, end_date, theme?}: the selected instructional week
+  - sources                  # the five-authority block; see the_source_authority_split
+  - meeting_instances        # RESOLVED: derived, ordered [{scope_id, weekday, date, order_index, label}]
+  - dropped_meetings         # RESOLVED: [{weekday, date?, reason}] from the schedule's own row; may be []
+  - instructor_decisions     # RESOLVED: index of carried decisions [{decision_id, scope, control_ref?, decided_by, statement}]
+  - conflicts                # [{between: [source, source], statement, disposition: disclosed_unresolved}]; may be []
+  - omissions                # [{what, reason}]; may be []; a missing optional projection is recorded here
+  - extra_problem_reserve    # {min_per_meeting}: the plan DECLARES its reserve target; the
+                             #   pinned content profile carries the floor it is verified against,
+                             #   and a plan may RAISE that floor and never lower it
+  - delivery                 # {clean_pdf_path}: the private clean-PDF target, DISTINCT from the
+                             #   internal governed package root; a .pdf file outside the package,
+                             #   never a public, LMS, assessment-bank, key, rubric, secure, or
+                             #   student-data path
+  - print_profile            # the PROPOSED print-presentation profile pinned EXACTLY — identity,
+                             #   its OWN closed kind (weekly_instructor_guide_print_profile),
+                             #   version, path, digest; the content and print authorities are
+                             #   separate records and neither can satisfy the other's pin
+  - profile                  # {ref, template_kind, version, record_path, record_sha256}: the
+                             #   PROPOSED weekly profile pinned EXACTLY — identity, closed kind
+                             #   (weekly_instructor_guide_profile; a legacy instructor_guide_profile
+                             #   can never satisfy this kernel), version, path, digest — with
+                             #   lifecycle and surface verified on the record at resolution
+  - target_root              # one absolute private target root outside every repository
+  - ceiling                  # closed all-true privacy ceiling: {private_only, draft_only, no_publication, no_lms, no_release}
+  - unresolved_blockers      # list; must be EMPTY before an approval may be recorded
+  - resolution               # RESOLVED ONLY: {resolved: true, profile_lifecycle: proposed, activation: none_recorded, kernel: synthetic_validation_only}
+optional_fields:
+  - notes_for_reviewer       # request-side plain prose; carried verbatim; never machine vocabulary
+  - assessment_time_allocations   # request OR resolved: [{assessment_ref, meeting_scope, sitting_minutes,
+                                  #   transition_minutes?}] — see assessment_timing_is_derived
+  - meeting_time_plans            # RESOLVED ONLY, derived: [{scope_id, meeting_minutes, allocations: [{assessment_ref,
+                                  #   public_label, family, planned_duration_minutes, sitting_minutes,
+                                  #   transition_minutes}], allocated_minutes, remaining_minutes}]
+assessment_timing_is_derived: >
+  Added at 0.7.0 (mission CURR-ASSESSMENT-GUIDE-METADATA-V01-001). When the bound projection is a
+  grammar 0.2.0 Assessment Production planning export, every entry the calendar places at a meeting
+  carries a PLANNED duration, and the request MUST set class time aside for it in
+  assessment_time_allocations. Resolution derives meeting_time_plans through ONE shared derivation
+  (check_weekly_instructor_guide_plan_structure.derive_meeting_time_plans) from the allocations, the
+  export's planned durations, and the schedule's stated meeting spans; every disagreement is a
+  NAMED refusal and never an adjustment to either plan: TIMING CONFLICT (sitting_minutes differs
+  from planned_duration_minutes — 12 set aside for a planned 15 refuses, and so does 20; a wider
+  setting-aside lives only in transition_minutes, 0..15, for handing out and collecting),
+  OVERFILLED MEETING (the meeting's allocations exceed the schedule's stated span), UNMEASURABLE
+  MEETING (an allocation at a meeting whose span the schedule does not state — fail closed, never
+  "unchecked"), UNALLOCATED ASSESSMENT (an in-meeting export entry with no allocation), and an
+  allocation naming an entry the export lacks, a meeting other than the entry's placement, a
+  duplicate, an `unscheduled` entry, or an allocation against a grammar 0.1.0 or absent projection.
+  A plan that declares no allocation and binds no in-meeting 0.2.0 entry derives nothing and gains
+  neither key, so every historical plan, approval, and package re-measures to exactly the record it
+  always was. The derived block is part of the plan's canonical digest; the approval summary
+  discloses each time plan in plain words as a PLANNED length, not a measured time; and the guide
+  record must carry the block unchanged so the page can display it.
+the_source_authority_split: >
+  sources.official_syllabus: {path, sha256, facts: [{fact_id, kind (obligation | assessment_inventory
+  | commitment), statement, evidence}]} — every relied-on fact carries a verbatim evidence passage
+  verified whitespace-normalized against the bound syllabus bytes; a fact the syllabus does not say
+  refuses by name. sources.schedule_calendar: {path, sha256} — the ONLY authority for dates, meeting
+  instances, breaks and no-class days, week boundaries, and meeting order; the resolver derives
+  meeting_instances and dropped_meetings from its declared row for the selected week and from nothing
+  else. sources.public_course: {members: [{path, sha256, role (week_page | index | support)}]} — the
+  instructional sequence and available public material; it can neither add nor remove an obligation
+  or an assessment. sources.assessment_projection: {status: available, path, sha256} OR {status:
+  not_applicable, reason} OR {status: absent, reason, essential: <bool>} — the closed projection
+  artifact (contract:weekly_instructor_guide_assessment_projection) consumed as an input; when
+  essential is true, absence is an unresolved blocker. sources.instructor_input: {path, sha256} —
+  the named human's teaching-judgment record (contract:weekly_instructor_guide_instructor_input,
+  with its required human privacy attestation); the resolver verifies its exact course/term
+  identity and indexes its decisions into instructor_decisions and may not invent, default, or
+  carry one across weeks. The schedule source is likewise the canonical
+  contract:weekly_instructor_guide_schedule record, bound to the same course and term exactly.
+the_source_authority_hierarchy: >
+  ONE ORDER, ENFORCED DOWNWARD, recorded in the resolved plan's own resolution block: (1) the
+  official syllabus — course obligations, course identity, public learning outcomes, the official
+  assessment inventory; (2) the canonical schedule/calendar — actual dates, meetings,
+  cancellations, holidays, breaks, slots, times, and week boundaries; (3) the live public course —
+  instructional sequence, available student material, examples, and public figures; (4) the
+  optional Assessment Program projection — closed public metadata only; (5) named instructor
+  input — pedagogy, pacing, examples selected, misconceptions, classroom decisions, general
+  accessibility strategy, and changes made during the term. A LOWER AUTHORITY MAY SUPPLEMENT BUT
+  MAY NEVER SILENTLY OVERRIDE A HIGHER ONE: a public page that declares an assessment obligation
+  refuses by name, an instructor decision that declares one refuses by name, a projected family
+  that the syllabus inventory does not carry refuses, and a meeting hint the schedule week does not
+  meet refuses. A contradiction the harness cannot mechanically refuse is DISCLOSED as an
+  unresolved conflict and resolved by nobody. The legacy shared-instructional-spine conflict is NOT
+  imported as authority: the public course may govern sequence and available material, and it can
+  never override an official syllabus obligation — structurally, no profile role grounds a
+  site_role claim at all.
+meeting_inventory_is_derived_never_assumed: >
+  meeting_instances is derived from the bound schedule's own declared meetings for the selected week,
+  in schedule order, with scope_id taken from the schedule's own meeting labels and the
+  schedule's own dates, weekdays, and — where it declares them — slots and times carried exactly.
+  Nothing hard-codes Monday/Wednesday/Friday, three meetings, any rhythm, or any time. A no-class, break, or moved meeting is a
+  dropped_meetings entry with its reason. A plan whose meeting_instances disagree with what the
+  schedule declares — an invented meeting, a silently missing one, a reordered one — refuses.
+identity_is_the_canonical_digest: >
+  The resolved plan's identity is the SINGLE canonical-digest primitive over every non-underscore
+  field (polish_workbench.canonical_digest; no second digest implementation exists). Resolution is
+  idempotent: re-resolving a resolved plan reproduces it byte-for-byte. The emitted artifacts are
+  digest-scoped and immutable: <stem>.resolved.<12hex>.yml, approval_summary.<12hex>.md,
+  approval_template.<12hex>.yml. Source, profile, week, meeting-inventory, instructor-decision,
+  projection, privacy, or target drift changes the digest and is MATERIAL DRIFT: it refuses at every
+  seam and takes a revised plan and a fresh approval.
+conflicts_are_disclosed_never_resolved: >
+  Where two sources disagree inside their own authorities' seam — a public page implying an
+  assessment the syllabus does not declare, an instructor decision touching something a syllabus
+  commitment fixes — the plan records the conflict, the summary shows it, and the harness resolves
+  it in neither direction. No source may override another outside its assigned authority.
+two_places_one_approval: >
+  The plan distinguishes the INTERNAL GOVERNED PACKAGE ROOT (target_root — the writing, the
+  composed page markup, the finished PDF, the render evidence, the receipt, and the governed
+  records) from the PRIVATE CLEAN-PDF TARGET (delivery.clean_pdf_path). The delivery surface
+  receives the clean PDF and NOTHING else: internal Markdown, HTML, evidence, receipts, and ledgers
+  are never copied there, and an internal file standing beside the delivered PDF is a stop-and-flag
+  event. Producing a private PDF does not send, email, publish, post, release, or accept it; those
+  acts remain human-reserved and the approval's denial block says so.
+target_is_private_and_owned: >
+  target_root is absolute, outside this repository and every repository lineage, never inside the
+  session input root, never on a publication, LMS, or render surface, and never a private ASSESSMENT
+  path — an Authoring artifact does not live beside items, keys, banks, or companion material. Every
+  ancestor is link-swept; a link-backed lineage refuses.
+checked_by: check:weekly_instructor_guide_plan_structure
+executable: scripts/_weekly_instructor_guide.py
+validator: scripts/validate_v3_weekly_instructor_guide.py
+reuses: >
+  polish_workbench.canonical_digest as the SINGLE canonical-digest primitive;
+  authoring_draft_grant.file_digest for byte binding; the shared boundary core scripts/_boundary_terms.py
+  and the key-free lexicon scripts/_key_free_draft_safety.py for every screen. No second digest, no
+  second lexicon, no parallel scanner is introduced.
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+human_reserved: >
+  Approving any plan; activating this kernel; selecting the proposed profile; every real-course use.
+limitations: >
+  An EVIDENCE substrate for one candidate kernel. A resolved plan asserts only that its bindings
+  verified at resolution time; it certifies no pedagogy, no correctness, no accessibility, and no
+  release readiness, and nothing produced under it is release-ready until a human, outside this path,
+  says so.

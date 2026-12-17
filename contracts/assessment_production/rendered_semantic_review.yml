@@ -1,0 +1,57 @@
+# v3 record — Assessment Production artifact contract. NON-EXECUTABLE (a PRIVATE post-generation review-evidence
+# artifact). Distinct lifecycle from the plan/card/manifest (authored AFTER generation), so it is homed standalone
+# rather than consolidated. Evidence about the rendered assessment's MEANING and COMPLETENESS — NOT pagination,
+# correctness, accessibility, LMS readiness, or release.
+id: contract:rendered_semantic_review
+kind: artifact_contract
+version: 0.1.0
+title: Rendered-Semantic-Integrity Review
+owner: assessment_production
+target_surface: private
+provenance:
+  v2_source: curriculum-agent-v2/contracts/assessment/rendered_semantic_review.yml
+  disposition: port_with_rewrite
+summary: >
+  The required adversarial-review lens focused on the RENDERED student artifact (prompt + figure + caption +
+  non-visual description together), distinct from recompute / convention audit / source-boundary / pagination.
+  A recorded EVIDENCE artifact authored POST-generation: the checker verifies PRESENCE/coverage (a review row for
+  every produced artifact) — it never judges whether the recorded answers are correct, and it may NEVER be
+  inferred from successful compilation or pagination alone. One review record per package, one row per produced
+  artifact. PRIVATE; no item/key/rubric content.
+required_fields:
+  - review_id                              # synthetic id
+  - covers_produced                        # the produced artifact refs this review must cover (every produced member)
+  - reviews                                # LIST, one row per produced artifact (see review_row_fields)
+  - boundary_statement                     # private; off the render allow-list
+review_row_fields:                         # per produced artifact (declared-fact review answers + an evidence note)
+  - artifact_ref                           # the produced artifact reviewed
+  - answerable_from_givens                 # is the item answerable from the stated givens? (+ brief note)
+  - figure_domain_matches_prompt           # does the figure represent the same domain/object as the prompt?
+  - counts_labels_boundaries_agree         # do counts, labels, boundaries, and qualitative relationships agree?
+  - stimulus_reveals_a_derive_fact         # does the stimulus reveal a fact the student is asked to derive?
+  - prompt_references_absent_content        # does the prompt reference anything absent from the rendered page?
+  - claim_meaningful_on_domain             # is the requested claim meaningful on the stated domain?
+  - delivery_instructions_consistent       # are the delivery instructions internally consistent?
+  - workload_plausible                     # is the required workload plausible for the declared time + response medium?
+  - testing_intended_construct             # is the item testing the intended construct, not an accidental reading of a flawed diagram?
+  - evidence_note                          # a brief evidence record (NOT merely "PASS") — what was inspected and why it passed / what was fixed
+coverage_rule: >
+  In assessment_validity mode required, a rendered-semantic-review record must exist and its `covers_produced`
+  must cover every produced artifact; a missing record, or a produced artifact with no review row, is a config
+  ERROR (check:ap_assessment_validity). Presence/coverage ONLY — the ANSWERS are human/agent judgment.
+checked_by: check:ap_assessment_validity
+also_checked_by: []
+control_traces:
+  - control:assessment_validity
+  - control:boundary_public_private_lms
+private_public_boundary: >
+  PRIVATE review-evidence — off every public render/export surface, never under _site/. It references produced
+  artifacts by ref; it copies no item/key/rubric content.
+gate_effect: >
+  PRESENCE/coverage evidence only — a review record covering every produced artifact. It certifies nothing about
+  whether the recorded answers are correct, and is never inferred from compilation or pagination.
+human_reserved: whether the review was performed correctly; every difficulty/validity/correctness/accessibility/release call.
+limitations: >
+  EVIDENCE, not authority or certification. It records the rendered-semantic-integrity review as required
+  evidence; the checker reconciles its PRESENCE/coverage only. It reads no prose, opens no image, recomputes no
+  mathematics, and certifies nothing about correctness, accessibility, LMS readiness, or release.

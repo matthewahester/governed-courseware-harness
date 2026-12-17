@@ -1,0 +1,59 @@
+# v3-native input for the deliberately narrow synthetic Assessment private-review renderer.
+id: contract:assessment_private_review_render_request
+kind: artifact_contract
+version: 0.1.0
+title: Synthetic Assessment Private-Review Render Request
+owner: assessment_production
+target_surface: private
+provenance:
+  v3_native: true
+  disposition: v3_native
+summary: >
+  A bounded request for one local private-review PDF rendered only from the repository's canonical, wholly
+  synthetic, key-free assessment fixture. It resolves exactly one active private assessment_pdf_style through
+  the ordinary resolver chain. It accepts no assessment package, item bank, source root, private read, body
+  override, student-final, delivery, LMS, or release input.
+required_fields:
+  - schema_type                    # assessment_private_review_render_request
+  - request_id
+  - human_authorization            # exact named-human produce_private grant; a write grant, never a content-read grant
+  - resolution                     # v3 selection request for the dedicated runbook
+  - synthetic_fixture              # exact identity/path/hash of the canonical v3 synthetic body
+  - output.render_id
+synthetic_fixture_rules:
+  canonical_fixture_id: fixture:assessment_pdf_constant_synthetic_key_free_v1
+  canonical_path: examples/assessment_pdf_fixtures/body.tex
+  content_class: wholly_synthetic_key_free_constant
+  only_body_accepted: true
+  external_or_private_input_roots: forbidden
+  body_override_or_inline_content: forbidden
+profile_binding_rules:
+  required_template_profile:
+    template_kind: assessment_pdf_style
+    surface: private
+  selection: >
+    The request selects the profile id; the runbook requires the generic kind/surface slot and the resolver
+    pins the exact version and canonical path. A literal profile filesystem path is never accepted as input.
+  application_evidence: contract:template_profile_application
+produces:
+  - contract:assessment_private_review_render_receipt
+  - contract:assessment_pdf_layout_evidence
+  - contract:template_profile_application
+runtime_rules:
+  output_root_is_cli_supplied: true
+  final_render_path: assessment_private_review/<safe-render-id>
+  transactional_write: true
+  private_review_only: true
+  requires_local_pdflatex_and_pdftotext: true
+  rejects:
+    - non-synthetic or future caller-supplied assessment input
+    - a literal template-profile path or a resolver/profile mismatch
+    - missing, duplicate, wrong-kind, wrong-surface, retired, or authority-unsafe template profiles
+    - public/render/export/LMS-like target roots, traversal, symlink escape, or overwrite
+    - delivery, LMS, release, student-final, key, solution, rubric, score, or private-content-read claims
+checked_by: check:assessment_private_review_render
+limitations: >
+  This is not a general or real-course PDF renderer. It proves only that the fixed synthetic fixture can be
+  rendered through one selected canonical private page style with bounded runtime and evidence. It certifies no
+  assessment correctness, pedagogical quality, accessibility conformance, source rights, acceptance, delivery,
+  LMS readiness, student-final suitability, or release.

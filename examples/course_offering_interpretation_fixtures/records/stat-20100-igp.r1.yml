@@ -1,0 +1,183 @@
+# SYNTHETIC course offering interpretation record (fixture), mission CURR-OFFERING-INTERPRETATION-RECORD-V01-001.
+# One reading of the COMMITTED Instructor Guide Program fixture syllabus and schedule (STAT 20100, Fall 2099,
+# offering 02), both bound by repository-relative path and digest and not copied (input root: the repository
+# root). Wholly synthetic. Purpose: reproduce the supported fields of
+# examples/instructor_guide_program_fixtures/program.request.yml. The quiz-weight sentence that request carries
+# as a guide fact is read here as PRIVATE, so no guide derivation carries it; everything else it relies on is
+# reproduced. The offering and course version are read from the bound schedule record's own fields.
+schema_type: course_offering_interpretation
+grammar_version: "0.1.0"
+record_id: coi-stat-20100-f2099-02-guide
+revision: 1
+supersedes: null
+scope: synthetic_fixture
+sources:
+  syllabus:
+    role: official
+    path: examples/instructor_guide_program_fixtures/course_sources/syllabus.md
+    sha256: 2926c82ad8b9090d7fc1cb31a513b89241eee400e1e667069f1bd590c14e01cc
+    encoding: utf-8
+  schedule_calendar:
+    path: examples/instructor_guide_program_fixtures/course_sources/schedule.yml
+    sha256: 76cf04d045d5ee1a9910c79203dd3bd6f9b464041461b8fd7f5223fcbcb09449
+facts:
+  - fact_id: F-label
+    field: course.label
+    value: STAT 20100
+    evidence: ["Course: STAT 20100 - Foundations of Statistical Reasoning"]
+    classification: public_eligible
+  - fact_id: F-title
+    field: course.title
+    value: Foundations of Statistical Reasoning
+    evidence: ["Course: STAT 20100 - Foundations of Statistical Reasoning"]
+    classification: public_eligible
+  - fact_id: F-term
+    field: offering.term
+    value: Fall 2099
+    evidence: ["Term: Fall 2099"]
+    classification: public_eligible
+  - fact_id: F-version
+    field: offering.course_version
+    value: course-version-2099
+    record_field: {source: schedule_calendar, field: course_version}
+    classification: public_eligible
+  - fact_id: F-section
+    field: offering.section
+    value: "02"
+    record_field: {source: schedule_calendar, field: offering}
+    classification: public_eligible
+  - fact_id: F-credits
+    field: offering.credit_hours
+    value: 3
+    evidence: ["Credits: 3 (three meeting hours per week)"]
+    classification: public_eligible
+  - fact_id: F-delivery
+    field: syllabus.statement
+    value: "Delivery: in-person workshops"
+    evidence: ["Delivery: in-person workshops"]
+    classification: public_eligible
+  - fact_id: grading-quizzes
+    field: syllabus.assessment_inventory
+    value: Graded work includes short quizzes in most weeks.
+    evidence: ["Graded work includes short quizzes in most weeks."]
+    classification: public_eligible
+  - fact_id: exit-tickets
+    field: syllabus.assessment_inventory
+    value: Brief exit tickets close many workshop meetings and are read for participation.
+    evidence: ["Brief exit tickets close many workshop meetings and are read for participation."]
+    classification: public_eligible
+  - fact_id: weights-quizzes
+    field: syllabus.assessment_inventory
+    value: Quizzes together count for twenty percent of the course grade.
+    evidence: ["Quizzes together count for twenty percent of the course grade."]
+    classification: private_lms
+    note: a weight is grading-scheme material; the more restrictive rule treats it as private
+  - fact_id: outcome-describe
+    field: course.outcome
+    value: Describe variability in a dataset and choose an appropriate summary.
+    evidence: ["Describe variability in a dataset and choose an appropriate summary."]
+    classification: public_eligible
+  - fact_id: outcome-compare
+    field: course.outcome
+    value: Compare two groups with appropriate displays and honest language.
+    evidence: ["Compare two groups with appropriate displays and honest language."]
+    classification: public_eligible
+  - fact_id: outcome-interpret
+    field: course.outcome
+    value: Interpret an interval estimate in context without overclaiming.
+    evidence: ["Interpret an interval estimate in context without overclaiming."]
+    classification: public_eligible
+  - fact_id: materials-open
+    field: syllabus.commitment
+    value: All course materials are provided on the public course site at no cost.
+    evidence: ["All course materials are provided on the public course site at no cost."]
+    classification: public_eligible
+  - fact_id: term-week-count
+    field: calendar.week_count
+    value: 5
+    evidence: ["The term runs five instructional weeks"]
+    classification: public_eligible
+interpretations:
+  - interpretation_id: I-statement-grading-quizzes
+    field: guide.fact_statement
+    about: grading-quizzes
+    value: Short quizzes are part of the graded work in most weeks.
+    basis: [grading-quizzes]
+    mode: restatement
+    classification: public_eligible
+  - interpretation_id: I-statement-exit-tickets
+    field: guide.fact_statement
+    about: exit-tickets
+    value: Brief exit tickets close many workshop meetings.
+    basis: [exit-tickets]
+    mode: restatement
+    classification: public_eligible
+  - interpretation_id: I-statement-materials
+    field: guide.fact_statement
+    about: materials-open
+    value: All course materials are provided at no cost.
+    basis: [materials-open]
+    mode: restatement
+    classification: public_eligible
+  - interpretation_id: I-statement-weeks
+    field: guide.fact_statement
+    about: term-week-count
+    value: The term runs five instructional weeks.
+    basis: [term-week-count]
+    mode: restatement
+    classification: public_eligible
+  - interpretation_id: I-family-quizzes
+    field: guide.assessment_family
+    about: grading-quizzes
+    value: quiz
+    basis: [grading-quizzes]
+    mode: reading
+    classification: public_eligible
+  - interpretation_id: I-family-exit-tickets
+    field: guide.assessment_family
+    about: exit-tickets
+    value: exit_ticket
+    basis: [exit-tickets]
+    mode: reading
+    classification: public_eligible
+  - interpretation_id: I-delivery-mode
+    field: offering.delivery_mode
+    value: in_person
+    basis: [F-delivery]
+    mode: reading
+    classification: public_eligible
+defaults:
+  - default_id: D-reserve
+    field: guide.extra_problem_reserve_min
+    value: 2
+    source:
+      path: template_profiles/instructor_guide.weekly_guide.yml
+      sha256: 4e0d5b41614c8be2bb15aaa497fb7f6004a42bef164604590066e43811e971c1
+      key: extra_problem_reserve.min_per_meeting
+    classification: public_eligible
+decisions: []
+questions:
+  - question_id: Q-dates
+    question: The syllabus leaves every date to the separate calendar. Which dates bound the term for the Course Draft and the Assessment Program?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {fields: [calendar.term_start, calendar.term_end]}
+  - question_id: Q-course-draft-shape
+    question: The syllabus states no meeting pattern, contact pattern, or Course Draft delivery pattern. What are they?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {fields: [offering.meeting_pattern, offering.contact_pattern, course_draft.delivery_pattern]}
+  - question_id: Q-grading
+    question: The syllabus declares one weight (quizzes) and no complete grading scheme. Where does the rest of the grade come from?
+    triage: blocker
+    status: ready_for_human_review
+    concerns: {fields: [assessment_program.grading_scheme]}
+capability_gaps: []
+grants_no_authority:
+  approval: false
+  write_authorization: false
+  private_content_access: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  declassification: false

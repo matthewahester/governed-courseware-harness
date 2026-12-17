@@ -1,0 +1,15 @@
+# SYNTHETIC bad fixture — INERT. An access grant that names material but carries a weak/generic purpose.
+# Expected: BLOCK (a grant naming the wrong material OR purpose is refused; the purpose must be substantive).
+schema_type: ap_access_grant_case
+bad_for: [ap_access_grant]
+expect_error_contains: "substantive purpose"
+run:
+  authorization: produce_private
+  state_claim: {}
+grant:
+  named_material:
+    - {path: item_bank/synthetic, role: seed_bank, status: referenced}
+  purpose: "stuff"
+  read_permission: granted
+  granted_by: "human (instructor)"
+ap_content_refs: [item_bank/synthetic/q1]

@@ -1,0 +1,117 @@
+# v3 foundation record — runbook. NON-EXECUTABLE specification (procedure).
+# The reusable CURRICULUM SWEEP operation: the portfolio scope of the Format and Course Consistency
+# family. Proof-neutral — it carries no proof_pilot, it is not a scenario, and it adds no operational proof.
+id: runbook:polish:polish_curriculum_sweep
+kind: runbook
+version: 0.1.0
+title: Polish — curriculum sweep (read-only course shell and profile health)
+owner: polish
+run_attributes:
+  purpose: polish
+  lane: authoring
+  authorization: diagnose
+  target_surface: public
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  ONE bounded, READ-ONLY pass over the courses a NAMED authoritative portfolio registry marks active. For
+  each, it resolves a machine-local checkout, verifies that checkout really is that course, observes the
+  TOP-LEVEL public shell, records a typed course summary with an explicit cache basis, and evaluates
+  portfolio-native findings. It writes no course artifact, assembles no change batch, opens no repair, and
+  walks no lesson page.
+lane_note: >
+  The lane binds the OWNER and SURFACE the observed shells belong to (Authoring / public), which is how the
+  resolver pins the surface; it does NOT make this run a writer. `diagnose` is the read-only ceiling. A
+  repair of anything this pass surfaces is a SEPARATE, separately-authorized owner-scoped operation with
+  its own preview, preview-bound approval, and recheck — reached, if at all, through a Course Review.
+assembled_from:
+  - portfolio_registry          # the NAMED authoritative course list; never a directory scan
+  - checkout_bindings           # per-machine course_id -> path; explicit, fail-closed, never canonical
+  - shell_scope                 # the TOP-LEVEL public shell globs, minus the excluded paths
+  - sweep_depth                 # normal | detailed | audit
+# A LIST, like every other runbook. Written as a bare scalar this silently enforced NOTHING: the
+# resolver iterates `governed_by`, and iterating a string yields single characters, none of which carries
+# a `policy:`/`control:` prefix — so the required-control gate matched nothing and a sweep could resolve
+# without selecting either policy. Both are named because the sweep is the portfolio-scope sibling of
+# Course Review (runbooks/polish/polish_format_consistency.yml), which requires the same pair, and the
+# sweep's own selection request already selects both.
+governed_by:
+  - policy:polish_format_consistency
+  - policy:polish_route_and_disposition
+produces:
+  # ONLY contract ids belong here — the resolver pins each `contract:` entry and SKIPS anything else, so a
+  # prose line in this field reads as a produced artifact while binding nothing. The two portfolio-native
+  # outputs that used to sit here are carried INSIDE the two contracts below, and are noted as such.
+  - contract:course_shell_summary            # one per resolved course, with its cache basis
+  - contract:run_report                      # the honest six-section report; carries the portfolio-native
+                                             #   findings (the governed six kinds and no others) and the
+                                             #   aggregated profile coverage (ONE figure, not one finding
+                                             #   per uncovered course)
+checks:
+  - check:curriculum_sweep_summary
+steps:
+  - id: sweep.registry
+    description: >
+      Load the NAMED portfolio registry and fail closed if it is absent, of the wrong type, or carries a
+      duplicate course identity. A sweep does not guess a portfolio: absent a registry it reports the
+      registry absent and stops.
+  - id: sweep.bind
+    description: >
+      Resolve each active course to a machine-local checkout from the explicit binding file. No directory
+      is scanned for anything that looks like a course. An unbound, missing, or unreadable checkout is
+      REPORTED, never skipped.
+  - id: sweep.verify_identity
+    description: >
+      Cross-check the resolved checkout's declared site-url against the registry's. A mis-aimed binding
+      that passed unnoticed would review one course under another's identity and name the wrong course in
+      every finding it produced.
+  - id: sweep.exclusions
+    description: >
+      Prove behaviourally that the declared exclusions actually reject known private shapes. Textual
+      inspection is not enough: a decoy pattern containing the right word would satisfy a string check
+      while excluding nothing.
+  - id: sweep.observe_shell
+    description: >
+      Observe the TOP-LEVEL public shell only — landing and navigation resolution, syllabus and schedule
+      discoverability, instructor/contact presentation, top-level local links, and currentness signals.
+      Records what exists; judges nothing.
+  - id: sweep.profile_health
+    description: >
+      Resolve each course's profile binding, if it has one, against the canonical registry at the pinned
+      version. Absence is the ordinary state and is aggregated as coverage; only a binding that is PRESENT
+      and broken is a finding.
+  - id: sweep.summarize
+    description: >
+      Write the typed course summary with its exact cache basis and its verified zero private-path
+      exclusion. Reuse a prior summary only when every basis field matches; otherwise RECOMPUTE.
+  - id: sweep.evaluate
+    description: >
+      Emit portfolio-native findings of the governed kinds only, each optionally RECOMMENDING a named
+      Course Review. A recommendation creates nothing.
+  - id: sweep.report
+    description: >
+      Assemble the honest six-section run report from ONE durable state, at the requested depth.
+stop_conditions:
+  - the named portfolio registry is absent, of the wrong type, or internally inconsistent
+  - the declared exclusions do not behaviourally reject a known private shape
+  - a spec carries any write-shaped field, an inline course list, or a proof_id
+  - a readable_scope pattern descends into a course rather than naming a top-level shell file
+  - the resolved runbook is a proof-gated pilot, or its authorization/surface disagrees with the spec
+human_reserved:
+  - portfolio membership, and what the authoritative registry IS
+  - whether to open a Course Review for any routed course
+  - whether and when to author course-family profiles
+  - every release, deploy, publication, and certification decision
+forbidden_actions:
+  - writing any course file, in any lane, under any authorization
+  - opening a repair, a preview, an approval, or a change batch
+  - reading private assessment, key, rubric, secure, or LMS material
+  - walking every lesson page of every course (a deep all-course scan)
+  - asserting a course-native finding from portfolio-level evidence
+  - inferring portfolio membership from a directory scan, an inline list, or frequency
+limitations: >
+  Public shell structure and profile-binding health only. EVIDENCE, NOT CERTIFICATION. A clean sweep means
+  each active course's shell resolved and its profile binding, if any, held — nothing about whether any
+  course is correct, current, accessible, licensed, pedagogically sound, or releasable.

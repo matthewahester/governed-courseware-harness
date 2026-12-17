@@ -1,0 +1,48 @@
+# BAD fixture — ONE intended defect: private field name
+#
+# a PRIVATE_FIELDS key in the projection
+# The deny side is the shared boundary core, and no teaching or convenience need relaxes it.
+#
+# Mutated by exactly one change from a projection the real trusted selective reader produced,
+# so the fixture is a record the reader could plausibly have emitted had its guarantees failed.
+# `expect_error_contains` makes it prove WHICH defect it exists for.
+absent_fields:
+- field: declared_band
+  reason: the manifest declares no structured band field, and the band thresholds themselves are defined nowhere authoritative. A parsed sentence must not be made to look declared by wearing a projection field's name.
+- field: declared_minutes
+  reason: the manifest declares no structured minutes field; the only pacing figures live in free-text prose the projection excludes as CONTENT, so a number is not lifted out of it. Making this obtainable is an UPSTREAM change to the manifest schema.
+- field: workflow_status
+  reason: the manifest declares no structured workflow_status field; the gate_status of this artifact is not recorded in the recipe.
+expect_error_contains: carries a PRIVATE field name
+non_claim: A projection records THAT an artifact exists, WHERE, in WHAT role and slot, at WHAT declared length where a structured declaration exists, and at WHAT workflow status. It does not prove the artifact is correct, appropriate, or accepted, and a declared band is what a manifest declares — reporting it is not predicting it.
+projected:
+- assessment_ref: synthetic_wednesday_exit_ticket
+  assessment_type: exit_ticket
+  companion_exists: true
+  declared_band: not_declared
+  declared_minutes: not_declared
+  manifest_path: bank/manifests/synthetic_wednesday_exit_ticket.yml
+  rubric: a marking scheme has no business here
+  slot: wednesday_application
+  week: 4
+  workflow_status: not_declared
+projection_id: projection:fixture
+reader:
+  closed_field_set:
+  - assessment_ref
+  - manifest_path
+  - assessment_type
+  - slot
+  - week
+  - declared_minutes
+  - declared_band
+  - companion_exists
+  - workflow_status
+  construction: constructive (fresh record keyed by the frozen field tuple), never filtrative
+  deny_side: PRIVATE_FIELDS + the private-path scan from the ONE shared boundary core
+  module: scripts/_ap_projection.py
+  path_bearing_field_exempt_from_the_path_scan: manifest_path
+  scalar_only: true
+schema_type: instructor_guide_assessment_projection
+source_manifest_paths:
+- bank/manifests/synthetic_wednesday_exit_ticket.yml

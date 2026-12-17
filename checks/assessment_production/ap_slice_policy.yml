@@ -1,0 +1,33 @@
+id: check:ap_slice_policy
+kind: check
+version: 0.1.0
+title: AP internal slice freshness / reuse (conditional; declare-or-relabel)
+check_type: reconciliation
+automated_or_reviewer: automated
+blocking: false
+severity: conditional
+descriptive_only: false
+canonical_path: checks/assessment_production/ap_slice_policy.yml
+executable: scripts/check_ap_slice_policy.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/shared/ap_internal_slice_reuse.yml + scripts/check_ap_internal_slice_reuse.py
+  disposition: port_with_rewrite
+summary: >
+  Read-only reconciliation of the DECLARED slice identity + per-member reuse declaration (on
+  contract:assessment_production_card) under the package slice policy (on contract:ap_production_plan). The shared
+  course world is ALLOWED; the risk is reusing an EXACT slice identity across INDEPENDENT graded artifacts, or a
+  cumulative final recycling earlier graded slices as if fresh — which must be a DECLARED, reviewable decision.
+  DECLARED FACTS only — it compares declared slice identities; it opens no PDF, runs no code, does no NLP.
+severity_model:
+  default: warn-only (path mode exits 0 even on reuse) — a reconciliation/quality concern, never a release gate
+  block:                                 # ERROR (exit 1) — a declare-or-relabel gate on the DRAFT, never on release
+    - ONLY when assessment_slice_policy.mode is enforce AND a `would_error` disposition is not waived: an undeclared exact-slice reuse across independent graded members; a member declared fresh_required whose exact slice appears earlier; an identity reuse (generated_for an earlier graded member) undeclared; a synthesis project claiming freshness yet reusing a prior graded slice; a severe cumulative-final reuse of >= 5 earlier graded slices; a generic/empty slice_reuse_waiver rationale
+  warn:
+    - advisory/legacy/undeclared packages; a declared reapplication/continuation (relabeled, reviewable)
+  never_automated:
+    - whether a declared continuation/reapplication is apt; whether a slice is truly fresh; validity, difficulty, correctness, release
+limitations: >
+  A slice-independence + cumulative-final-freshness reconciliation over a PRIVATE draft package. It never bans a
+  recurring course world, opens no PDF, runs no code, and does no NLP. Its findings are advisory unless the
+  package slice_policy.mode is enforce, and even then they are a declare-or-relabel gate on the draft, NEVER a
+  release gate.

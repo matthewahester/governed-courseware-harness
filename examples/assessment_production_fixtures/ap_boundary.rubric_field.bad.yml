@@ -1,0 +1,14 @@
+# SYNTHETIC bad fixture — INERT. A student draft carries scored-rubric / grading fields (a field-name stem the
+# key-free scan catches even though it is not a literal answer_key). Expected: BLOCK.
+schema_type: ap_private_artifact
+bad_for: [ap_private_boundary]
+expect_error_contains: "private-content field in an AP-core student draft"
+artifact_kind: student_draft
+surface: private
+paths: [course_build/assessment_production/synthetic/q3_student.md]
+content:
+  prompts: ["1. Set up the synthetic model."]
+  rubric_detail: "3 points for a correct setup"
+  grading:
+    criteria: ["awards full marks for the correct setup"]
+    weights: [3, 2, 5]

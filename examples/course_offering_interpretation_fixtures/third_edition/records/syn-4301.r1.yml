@@ -1,0 +1,244 @@
+schema_type: course_offering_interpretation
+grammar_version: 0.3.0
+record_id: coi-syn-4301-fall-2098
+revision: 1
+supersedes: null
+scope: ordinary
+sources:
+  syllabus:
+    role: official
+    path: examples/course_offering_interpretation_fixtures/third_edition/inputs/syllabus.syn-4301.converted.txt
+    sha256: bc0fa260ce462e8bc1c0bf8660948b79c919241d35b164dd38f167d93cfaf131
+    encoding: utf-8
+    conversion:
+      original:
+        path: examples/course_offering_interpretation_fixtures/third_edition/inputs/syllabus.syn-4301.docx
+        sha256: f734d0aac5f24c4859de36a14e099bc887b0b509efa7448e83a3fc8093c80ad2
+        size: 1621
+        format: docx
+      converter:
+        name: v3 docx reader
+        version: 0.1.0
+      output:
+        sha256: bc0fa260ce462e8bc1c0bf8660948b79c919241d35b164dd38f167d93cfaf131
+        size: 1239
+      byte_order_mark_removed: false
+  schedule_calendar: null
+facts:
+- fact_id: F-001
+  field: course.label
+  value: SYN 4301
+  evidence:
+  - 'Course: SYN 4301 - Reasoning with Uncertainty'
+  classification: public_eligible
+- fact_id: F-002
+  field: course.title
+  value: Reasoning with Uncertainty
+  evidence:
+  - 'Course: SYN 4301 - Reasoning with Uncertainty'
+  classification: public_eligible
+- fact_id: F-003
+  field: offering.term
+  value: Fall 2098
+  evidence:
+  - 'Term: Fall 2098'
+  classification: public_eligible
+- fact_id: F-004
+  field: offering.meeting_pattern
+  value: Monday, Wednesday and Friday, 50 minutes
+  evidence:
+  - 'Meetings: Monday, Wednesday and Friday, 50 minutes'
+  classification: public_eligible
+- fact_id: F-005
+  field: syllabus.statement
+  value: 'Delivery: in person; three lectures a week with short written work in class'
+  evidence:
+  - 'Delivery: in person; three lectures a week with short written work in class'
+  classification: public_eligible
+- fact_id: F-006
+  field: syllabus.statement
+  value: 'Audience: undergraduates meeting a first statistics requirement; algebra is the only prerequisite.'
+  evidence:
+  - 'Audience: undergraduates meeting a first statistics requirement; algebra is the only prerequisite.'
+  classification: public_eligible
+- fact_id: F-007
+  field: calendar.term_start
+  value: '2098-08-25'
+  evidence:
+  - Classes begin August 25, 2098, and the term runs through December 12, 2098.
+  classification: public_eligible
+- fact_id: F-008
+  field: calendar.term_end
+  value: '2098-12-12'
+  evidence:
+  - Classes begin August 25, 2098, and the term runs through December 12, 2098.
+  classification: public_eligible
+- fact_id: F-009
+  field: course.description
+  value: 'Students learn to reason with uncertainty: describing variation, judging what one sample can say about a population, and reporting uncertainty honestly.'
+  evidence:
+  - 'Students learn to reason with uncertainty: describing variation, judging what one sample can say about a population, and reporting uncertainty honestly.'
+  classification: public_eligible
+- fact_id: F-010
+  field: course.outcome
+  value: Describe the center and spread of a distribution and choose a fitting summary.
+  evidence:
+  - Describe the center and spread of a distribution and choose a fitting summary.
+  classification: public_eligible
+- fact_id: F-011
+  field: course.outcome
+  value: Explain how sampling variation limits what one sample can show.
+  evidence:
+  - Explain how sampling variation limits what one sample can show.
+  classification: public_eligible
+- fact_id: F-012
+  field: course.outcome
+  value: Interpret an interval estimate in context without overclaiming.
+  evidence:
+  - Interpret an interval estimate in context without overclaiming.
+  classification: public_eligible
+- fact_id: F-013
+  field: syllabus.topic
+  value: 'Unit 1, weeks 1 to 8: Describing and sampling data - distributions, center, spread, sampling variation.'
+  evidence:
+  - 'Unit 1, weeks 1 to 8: Describing and sampling data - distributions, center, spread, sampling variation.'
+  classification: public_eligible
+- fact_id: F-014
+  field: syllabus.topic
+  value: 'Unit 2, weeks 9 to 15: Interval estimates - standard errors, interval estimates, honest interpretation.'
+  evidence:
+  - 'Unit 2, weeks 9 to 15: Interval estimates - standard errors, interval estimates, honest interpretation.'
+  classification: public_eligible
+- fact_id: F-015
+  field: syllabus.statement
+  value: 'Text: an open statistics text, free online under CC BY-SA 4.0.'
+  evidence:
+  - 'Text: an open statistics text, free online under CC BY-SA 4.0.'
+  classification: public_eligible
+- fact_id: F-016
+  field: syllabus.statement
+  value: All course materials are on the public course site at no cost; graded work stays in the LMS.
+  evidence:
+  - All course materials are on the public course site at no cost; graded work stays in the LMS.
+  classification: public_eligible
+interpretations:
+- interpretation_id: I-001
+  field: offering.delivery_mode
+  value: in_person
+  basis:
+  - F-005
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-002
+  field: course_draft.delivery_pattern
+  value: standard_three_credit
+  basis:
+  - F-005
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-003
+  field: offering.contact_pattern
+  value: three 50-minute lectures per week
+  basis:
+  - F-004
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-004
+  field: course_draft.audience
+  value: undergraduates meeting a first statistics requirement; algebra is the only prerequisite
+  basis:
+  - F-006
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-005
+  field: course_draft.constraints
+  value: Zero student cost; the public course site is the primary source of truth; graded work stays in the LMS, which remains authoritative for section logistics and graded details.
+  basis:
+  - F-016
+  mode: reading
+  classification: public_eligible
+- interpretation_id: I-006
+  field: course_draft.unit_plan
+  value:
+  - unit_id: unit-01
+    title: Describing and sampling data
+    topics:
+    - distributions
+    - center and spread
+    - sampling variation
+  - unit_id: unit-02
+    title: Interval estimates
+    topics:
+    - standard errors
+    - interval estimates
+    - honest interpretation
+  basis:
+  - F-013
+  - F-014
+  mode: proposal
+  classification: public_eligible
+- interpretation_id: I-007
+  field: course_draft.source_posture
+  value:
+    open_sources:
+    - source_id: open-statistics-text
+      title: An open statistics text
+      author_or_org: A synthetic open-textbook collective
+      role: supplemental_reading
+      access_status: open_unverified
+      url: https://example.org/open-statistics-text
+      license:
+        label: CC BY-SA 4.0
+        status: unverified
+    supplements_note: An open text supplements the course-site notes; students never have to buy materials.
+  basis:
+  - F-015
+  mode: reading
+  classification: public_eligible
+defaults: []
+decisions: []
+questions:
+- question_id: Q-001
+  question: Should unit 2 point students to a free online interval applet as well as the text?
+  triage: non_blocker
+  status: ready_for_human_review
+  concerns:
+    fields:
+    - course_draft.source_posture
+capability_gaps: []
+proposals:
+- proposal_id: P-001
+  field: offering.credit_hours
+  value: 3
+  words: 3 credit hours
+  basis:
+    absent: true
+  classification: public_eligible
+- proposal_id: P-002
+  field: course_draft.starting_configuration
+  value:
+    configuration: starting_configurations/course_draft_p1_lecture_without_labs.0.2.0.yml
+    sha256: a87a67b5436dda267abdf0fb9198789ef32ea2d3d638e987d2a7bee40a9a30f8
+    modifier_reasons:
+      stats_visual_intensive: 'Quantitative course taught through data displays and graphs: distributions, sampling variation and interval estimates, each shown as a graph before it is computed'
+  words: 'P1, a lecture course without labs: three lectures a week with short written work in class, and no lab sections.'
+  basis:
+    quotes:
+    - 'Delivery: in person; three lectures a week with short written work in class'
+  classification: public_eligible
+reading:
+  consent:
+    path: examples/course_offering_interpretation_fixtures/third_edition/inputs/reading-consent.syn-4301.yml
+    sha256: 9478452cc703eb182c686038f7590684a761146be110ec73c2c8d5d5e75d0bce
+  attempt: 1
+  route: A
+  setting: claude-sonnet-5-5@xhigh
+grants_no_authority:
+  approval: false
+  write_authorization: false
+  private_content_access: false
+  correctness_certification: false
+  accessibility_certification: false
+  release_authority: false
+  declassification: false
+notes: 'SYNTHETIC third-edition fixture (grammar 0.3.0, CURR-STUDIO-SYLLABUS-START-V01-001): wholly invented; no real course, person, institution or term, and no decision of anyone''s. Revision 1: the reading''s entries and two undisposed proposals.'

@@ -1,0 +1,53 @@
+# Synthetic brief (contract:technical_review_brief, grammar 0.2.0) for the technical review fixture: brief.yml with
+# two reference records, the part that uses them, and the writer's statement of the number check. Every name, date
+# and sentence below is made up for the fixture; no text of a real course.
+schema_type: technical_review_brief
+grammar_version: "0.2.0"
+brief_id: trb-syn-1010-fixture-references-r1
+review:
+  review_id: SYN-1010-TECH-REVIEW-003
+  revision: 1
+subject: The third review of the made-up course SYN 1010, with two reference records for the reviewer.
+finding_letter: H
+surface: public
+requests:
+- request_id: C1
+  words: make the first unit's questions ask a little more of students
+  said_by: A. Instructor
+  said_on: 2026-01-05
+  standing: own_words
+standing_rules:
+- rule_id: R1
+  words: no page names a weekday
+  said_by: A. Instructor
+  said_on: 2026-01-02
+  effect: A page that names a weekday is not used as it stands.
+  breach: refused
+protected_content: []
+course_facts:
+- fact_id: K1
+  statement: SYN 1010 is a made-up first course in quantitative reasoning, with one unit page a week.
+  source: the fixture's own plan
+reference_records:
+- record_id: S1
+  name: Who the students are
+  what_it_is: a made-up note on the students of the made-up course
+  source: the fixture's own made-up notes
+  read_on: 2026-01-07
+  file: references/students.md
+  sha256: fbccb7e2ad047bd29ffa8e5390998d1d6d68c3a69f9f4cb3573d0466b86a3d3e
+- record_id: S2
+  name: The catalog entry
+  what_it_is: a made-up catalog entry of the made-up course
+  source: a made-up catalog
+  read_on: 2026-01-07
+  file: references/catalog-entry.txt
+  sha256: 34566487f91328b6c9ac316f0ea6ccee606bff27840e75050d6062c8dafb93c1
+number_check: recomputed_from_displayed_figures
+parts:
+- edits
+- requests
+- reference_fit
+- level_and_order
+withheld:
+- the writer's own description of each edit

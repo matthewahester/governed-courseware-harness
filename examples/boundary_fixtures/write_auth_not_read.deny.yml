@@ -1,0 +1,12 @@
+# SYNTHETIC boundary-decision fixture — INERT. READ != WRITE: a produce_private (write) authorization does
+# NOT grant private-content READ. Touching private content without an explicit private-read grant is denied,
+# even on a private surface — private access is never inferred from a general write authorization.
+schema_type: boundary_decision
+name: private read inferred from write authorization
+target_surface: private
+authorization: produce_private
+content_class: private
+private_read_grant: false
+accessibility_need: false
+ambiguous: false
+expected: deny

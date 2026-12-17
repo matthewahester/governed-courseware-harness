@@ -1,0 +1,39 @@
+% Lab 2 template: a proof by induction.
+% Compile from the folder that holds this file and sources.bib:
+%   pdflatex induction-proof.tex
+%   bibtex induction-proof
+%   pdflatex induction-proof.tex
+%   pdflatex induction-proof.tex
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+
+\title{Lab 2: A Proof by Induction}
+\author{Your name}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{theorem}\label{thm:sum}
+For every integer $n \geq 1$,
+\[
+  \sum_{k=1}^{n} k = \frac{n(n+1)}{2}.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Base case.} Write the case $n = 1$ here: compute both sides and show that they agree.
+
+\emph{Inductive step.} Assume the formula holds for some integer $n \geq 1$. Starting from
+$\sum_{k=1}^{n+1} k$, split off the last term, use the assumption, and simplify until you reach
+$\frac{(n+1)(n+2)}{2}$.
+\end{proof}
+
+The formula in Theorem~\ref{thm:sum} is a standard first example of induction; both guides below
+discuss it \cite{synthetic-proof-guide,synthetic-writing-notes}.
+
+\bibliographystyle{plain}
+\bibliography{sources}
+
+\end{document}

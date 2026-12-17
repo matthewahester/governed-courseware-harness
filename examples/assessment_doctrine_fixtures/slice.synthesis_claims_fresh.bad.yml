@@ -1,0 +1,21 @@
+assessment_slice_policy:
+  mode: enforce
+bad_for:
+- ap_slice_policy
+expect_error_contains: synthesis_reuse_but_claims_fresh
+members:
+- assessment_role: project
+  card_ref: proj
+  is_cumulative_final: false
+  is_graded: true
+  slice_inventory:
+  - family: G
+    slice_id: S9
+    source_role: prompt_data
+    variant_id: S9_v
+  slice_reuse:
+    claims_freshness: true
+    reuses_from:
+    - hw1
+    variant: synthesis_reuse
+schema_type: ap_slice

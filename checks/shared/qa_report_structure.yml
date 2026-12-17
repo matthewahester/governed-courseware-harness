@@ -1,0 +1,28 @@
+id: check:qa_report_structure
+kind: check
+version: 0.1.0
+title: QA report structure (required evidence families separate; no human-reserved verdict from automated evidence)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/shared/qa_report_structure.yml
+executable: scripts/check_qa_report_structure.py
+provenance:
+  v2_source: curriculum-agent-v2/checks/shared/qa_report_structure.py + contracts/shared/qa_report.yml
+  disposition: port_with_rewrite
+summary: >
+  Read-only structural check that the release-bar QA report carries every required evidence family in a SEPARATE
+  stream and never infers a human-reserved verdict from automated evidence. Evidence only; certifies nothing.
+severity_model:
+  block:
+    - a required evidence family omitted (boundary / source-provenance / structural-render / correctness / pedagogy / accessibility / assessment-security / unresolved)
+    - a human-reserved gate marked passed_automated
+    - source legality/public-use inferred from citation / public availability / an unknown-or-unverified license
+    - math/stat correctness inferred from render / lint / generation / computational reproduction
+    - verification evidence treated as pedagogical/rubric acceptance
+    - a QA report claiming is_release; a collapsed/hidden unresolved stream
+  never_automated:
+    - the four sign-offs (pedagogy; math/stat correctness; source legality/IP + public-use; accessibility conformance); the release decision
+limitations: >
+  Evidence, not authority. A green QA report is not a release; it certifies no correctness, accessibility, security, or release.

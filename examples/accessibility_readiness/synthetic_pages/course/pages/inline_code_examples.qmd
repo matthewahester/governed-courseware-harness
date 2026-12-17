@@ -1,0 +1,35 @@
+---
+title: "Inline code examples are not page content"
+lang: en
+---
+
+This synthetic page TEACHES the markup, so it shows image and link syntax as literal examples in running
+prose. None of it is an embedded figure or a real link, and none of it may be observed as page content —
+otherwise a page that documents `![](figure.png)` is reported as carrying a meaning-bearing figure with no
+text alternative, and a page that documents `[click here](target.qmd)` is reported as carrying generic link
+text. Both would be defects the rendered artifact does not have.
+
+## Image syntax, shown as an example
+
+Write an image as `![alt text](path/to/figure.png)`. An empty alternative — `![](decorative.png)` — is what
+you write for a purely decorative image. A Quarto attribute block looks like `{#fig-id fig-alt="..."}`.
+
+## Link syntax, shown as an example
+
+Write a link as `[descriptive text](target.qmd)`. Avoid `[click here](target.qmd)` and avoid pasting a bare
+`<https://example.org/some/long/path>` as the link text.
+
+## Media syntax, shown as an example
+
+An embedded video is written `<video src="lecture.mp4" controls></video>`; add a caption track with
+`<track kind="captions" src="lecture.vtt">`.
+
+## A fenced block, for completeness
+
+```markdown
+![](fenced-example.png)
+[click here](fenced-target.qmd)
+<video src="fenced.mp4" controls></video>
+```
+
+The page itself is conforming and produces zero findings.

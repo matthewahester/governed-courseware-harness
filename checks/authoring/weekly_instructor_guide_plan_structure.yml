@@ -1,0 +1,38 @@
+# v3 record — check declaration. CANDIDATE record of the Weekly Instructor Guide kernel v0.1
+# (operating-session proposal, mission CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-001).
+id: check:weekly_instructor_guide_plan_structure
+kind: check
+version: 0.7.0
+title: Weekly Instructor Guide plan structure
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/authoring/weekly_instructor_guide_plan_structure.yml
+executable: scripts/check_weekly_instructor_guide_plan_structure.py
+contract: contract:weekly_instructor_guide_plan
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Operating-session proposal, mission CURR-WEEKLY-INSTRUCTOR-GUIDE-KERNEL-V01-001 (2026-08-21);
+    contract:weekly_instructor_guide_plan and policy:weekly_instructor_guide.
+summary: >
+  Since 0.6.0 (CURR-ASSESSMENT-GUIDE-METADATA-V01-001) it also validates the OPTIONAL assessment
+  timing pair: the closed allocation grammar, and the derived meeting time plans' internal
+  arithmetic (allocated equals the sum, remaining equals span minus allocated, no overfill, sitting
+  equals planned, meeting minutes equal the schedule's stated span parsed from the meeting
+  instance) and their exact coverage of the declared allocations; the module also hosts the ONE
+  shared derivation the kernel runs at resolution and re-measurement.
+  Validates one Weekly Instructor Guide plan record against its closed grammar: identity and closed
+  key set; the five-authority sources block with byte-binding shapes and per-fact evidence passages;
+  schedule-derived meeting instances and drops; the digest-bound proposed-profile pin; disclosed
+  conflicts and omissions; the private target-root text rules; the all-true privacy ceiling; and the
+  resolved-form resolution block. Its --self-test validates the clean fixture plan, refuses every
+  *.bad.yml plan fixture for the exact declared defect (expect_error_contains), and exercises focused
+  in-memory mutations. BLOCKING for the run that consumes a plan, never for release.
+limitations: >
+  Structure only. Byte verification against the world (source digests, evidence passages against
+  syllabus bytes, schedule agreement, profile record digests) is the kernel's plan-resolution seam in
+  scripts/_weekly_instructor_guide.py; this check proves the record's shape and text rules.

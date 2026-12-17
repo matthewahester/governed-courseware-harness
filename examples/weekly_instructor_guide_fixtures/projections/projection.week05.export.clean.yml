@@ -1,0 +1,44 @@
+# SYNTHETIC grammar 0.3.0 assessment metadata projection - the shape an Assessment Production
+# PLANNING EXPORT takes (mission CURR-ASSESSMENT-GUIDE-METADATA-V01-001, corrected at V01-002:
+# execution_scope on the record, a source-declared setting on every entry). Wholly invented; no
+# real program stands behind it. The two 64-hex anchors are PLACEHOLDERS that keep the record
+# grammar-valid for the structural self-tests; a validator that binds this record into a plan
+# PATCHES schedule_sha256 to the exact calendar bytes the plan binds, because the kernel refuses
+# an export placed against any other calendar. Only identity, family, placement, and PLANNED
+# duration are carried: no free-text list field, no date, no production state.
+schema_type: weekly_instructor_guide_assessment_projection
+record_version: '0.3.0'
+projection_id: wigproj-stat20100-fall2099-week05-000000000000
+course_label: STAT 20100
+term: Fall 2099
+week: 5
+status: available
+authority: assessment_program_planning_export
+execution_scope: synthetic_evaluation
+produced_on: '2099-09-15'
+provenance:
+  produced_by: Robin Vale
+  method: assessment_program_planning_export
+  source_scope: planned assessments read from the approved program plan and placed on the
+    course calendar; no produced draft, item, answer material, or private record was opened
+  program_plan_digest: '0000000000000000000000000000000000000000000000000000000000000000'
+  program_approval_id: apa-stat20100-fall2099-00000000
+  schedule_sha256: '0000000000000000000000000000000000000000000000000000000000000000'
+  exporter_version: 0.2.0
+entries:
+- assessment_ref: exit-tickets-w05-mon
+  public_label: Exit ticket
+  family: exit_ticket
+  week: 5
+  meeting_hint: monday
+  sequence: 1
+  planned_duration_minutes: 10
+  setting: in_class
+- assessment_ref: weekly-quizzes-w05-fri
+  public_label: Quiz 2
+  family: quiz
+  week: 5
+  meeting_hint: friday
+  sequence: 2
+  planned_duration_minutes: 15
+  setting: in_class

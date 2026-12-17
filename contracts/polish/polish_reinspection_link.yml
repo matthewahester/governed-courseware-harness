@@ -1,0 +1,100 @@
+# v3 foundation record — artifact contract. NON-EXECUTABLE specification (record shape). v3-native.
+id: contract:polish_reinspection_link
+kind: artifact_contract
+version: 0.1.0
+title: Reinspection link (a superseded operation carried forward)
+owner: polish
+target_surface: public
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+summary: >
+  The durable record that binds a NEW read-only inspection to the HISTORICAL one it carries forward, after
+  the historical operation's governing controls were revised
+  (policy:polish_format_consistency §superseded_plan_reinspection). It states which operation was carried
+  forward, what moved between the two, that the historical operation was left unchanged, that the live
+  artifact basis was re-established rather than inherited, and — decision by decision — which prior human
+  answers still bind and which were preserved as historical context with the question reopened. It is a
+  BINDING between two operations and confers no authority of any kind.
+schema_type: polish_reinspection_link
+written_to: <new run>/reinspection_link.yml
+record_fields:
+  - schema_type                 # polish_reinspection_link
+  - protocol_version
+  - link_id                     # derived from the two runs and the generation; never typed by a human
+  - generation                  # the original operation is generation 1; a first reinspection is 2
+  - date
+  - historical                  # run · operation_id · workspace_id · entry_type · operation_spec_ref ·
+                                # generation · authorization_recorded (HISTORY, never inherited) · pins ·
+                                # evidence_digest · outcome
+  - current                     # run · operation_id · workspace_id · entry_type · pins · outcome
+  - supersession                # the typed state, the reasons, and the version movements that caused it
+  - artifact_basis              # historical vs current corpus digest, and how the live basis was re-read
+  - decision_carry              # one row per recorded human answer: carried_as · reopened · basis_failures
+  - grants                      # five keys, EVERY ONE false
+  - prev_link_digest            # null at generation 2; the predecessor link's digest beyond it
+  - link_digest                 # over every other field; a hand-edited record stops recomputing
+forbidden:
+  # A link that carried any of these would be granting rather than binding, or re-aiming history.
+  - write_authorization_ref
+  - writable_scope
+  - write_authorized
+  - private_content_grants
+  - proof_id                    # a reinspection is never a proof; the ceiling stays frozen at three
+  - authorization_inherited     # authorization is re-read from the operation spec, never inherited
+  - control_overrides
+  - repin                       # a historical plan is never repinned
+  - reactivate                  # a superseded control is never made current or executable
+plan_states:
+  # The five typed states a persisted plan is classified into. Only the second may be carried forward.
+  # They are a reading of durable state: not a readiness ladder, never a gate_status, never a control level.
+  - current                     # the persisted plan re-derives exactly; ordinary resumption applies
+  - superseded                  # historically valid; the governing controls have since been revised
+  - tampered                    # the persisted record fails its OWN integrity, or diverges unexplained
+  - malformed                   # missing, empty, corrupt, or not the shape of a plan at all
+  - unsupported                 # a real divergence this seam may not honestly call the same operation
+carry_modes:
+  binding: >
+    The prior human answer's COMPLETE authority basis is still exactly valid, so it is replayed through the
+    ordinary human-answer route — the same route a fresh answer takes, with the same refusals — and grounds
+    what it grounded before.
+  historical_context: >
+    Something in that basis moved. The answer is preserved verbatim, with the exact reasons it no longer
+    binds, and the question it answered is REOPENED by the ordinary analyzer. Nothing is deleted and
+    nothing is silently reused.
+authority_basis: >
+  What a prior human answer is measured against, in full: the course identity; the profile ref, the profile
+  VERSION, and the profile record's own artifact digest; a scope and option the CURRENT profile still
+  declares; a human answerer, a governed decision source, a non-broadening scope that names its finding,
+  and no claim of operating, proof, or write authority; EVERY control the run exercised, at the same ref
+  AND the same version, because posture grounding is computed from the exercised set; and a finding the
+  current inspection still reports. All of it, or the answer is context only.
+invariants:
+  binds_never_grants: >
+    `grants` is present with all five keys false, and the forbidden fields above are REFUSED rather than
+    ignored. A link creates no write authority, no private-content access, no release authority, no
+    operating authorization, and inherits none.
+  historical_operation_unchanged: >
+    The link records a digest over the historical run's durable EVIDENCE, re-verified on every read: a link
+    whose historical operation has changed since it was written does not verify. The reinspection that
+    produced it additionally compared every byte of that directory before and after itself.
+  new_identity: >
+    The two sides name different runs and different operation identities. A reinspection is a new internal
+    operation, not a second run of the old one — two operations sharing an identity would let the later
+    one's records be read as the earlier one's.
+  same_entry_type: >
+    A reinspection carries an operation forward; it never converts one. Only the two READ-ONLY inspection
+    entry types are carried at all.
+  append_only_chain: >
+    Generations chain by digest, and the NAMED index that maps a historical run to its reinspection is
+    append-only and re-walked unconditionally, including for an index of one — an index truncated to its
+    final entry would otherwise make the truncation permanent and undetectable. The index is a LOOKUP,
+    never an authority: every entry is re-verified against the canonical link record before it is believed.
+checked_by: check:polish_reinspection_link
+governed_by: policy:polish_format_consistency
+limitations: >
+  A binding between two operations and the stated reasons for it. EVIDENCE, NOT CERTIFICATION. It certifies
+  no correctness, pedagogy, accessibility conformance, source legality, or release readiness; it does not
+  make the new inspection right, and it does not make the historical one wrong. It says only what was
+  carried forward, what was not, and why.

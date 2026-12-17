@@ -1,0 +1,33 @@
+id: check:assessment_draft_approval_structure
+kind: check
+version: 0.1.0
+title: Assessment Draft approval structure (human-decided, plan-bound, interface-recorded)
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/assessment_production/assessment_draft_approval_structure.yml
+executable: scripts/check_assessment_draft_approval_structure.py
+contract: contract:assessment_draft_approval
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Mission CURR-ASSESSMENT-DRAFT-KERNEL-V01-001 (authorized by Matt Hester, 2026-08-10): the first
+    normal Assessment Draft workflow — one plain-language intake, one human approval, one private
+    key-free XeLaTeX/Times PDF preview, additive beside the existing Assessment Production paths.
+summary: >
+  Read-only structural check of one contract:assessment_draft_approval record: every required field
+  present and non-empty (an unfilled template is not a decision, and the template's own marker
+  refuses); the approval id inside the safe filename vocabulary; the summary reference digest-scoped
+  to the SAME plan the approval binds; approved_by passing the repository's union human-authorship
+  gate and never a placeholder; recorded_by distinct from approved_by; the recorded question exactly
+  the one approval question; the response exactly the affirmative; the covers list exactly the nine
+  recorded lifecycle acts; grants_no_authority asserting all ten denial keys explicitly false with
+  no extra truthy key hidden inside; every forbidden readiness claim absent; and a well-formed
+  optional revocation block. Its --self-test rejects sixteen structured mutations.
+limitations: >
+  Structure only: it authenticates no identity (policy attribution, not cryptography), verifies no
+  summary bytes on disk (the kernel's world verification owns that), and certifies nothing about
+  the plan the approval binds.

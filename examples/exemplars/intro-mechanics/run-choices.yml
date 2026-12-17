@@ -1,0 +1,37 @@
+# SYNTHETIC run choices for SYN-PHYS-1410, Spring 2027 (written by Claude Code, Opus 5.5, 2026-12-14): the plan id,
+# the local folder the Course Draft is built into, and each companion lab's per-run fields. Not record content;
+# nothing here is a human decision. The target sits outside the harness clone and outside this input root.
+schema_type: course_draft_offering_run_choices
+plan_id: cdp-syn-phys-1410-spring-2027
+target_root: D:/gcs-exemplars/intro-mechanics/course-draft
+labs:
+  unit-01:
+    title: 'Lab 1: Cart on an Inclined Track'
+    purpose: Estimate a cart's acceleration down a low-friction inclined track from a small synthetic motion-sensor
+      dataset, by reading position-time and velocity-time graphs and comparing the slope with g sin(theta).
+    workload: about an hour, in class or at home
+    setup:
+    - spreadsheet
+    demonstration: expected
+    downloads:
+    - name: cart_incline_motion.csv
+      role: dataset
+      purpose: About twenty-five synthetic time, position and velocity readings from a motion sensor watching a cart
+        roll down an inclined track, the data every task uses.
+  unit-03:
+    title: 'Lab 2: Spring Stretch and Energy Conservation'
+    purpose: Find a spring's constant from synthetic force-stretch measurements, then follow kinetic, spring
+      potential and total energy through a synthetic oscillation record and describe the small loss that friction
+      causes.
+    workload: about an hour, in class or at home
+    setup:
+    - spreadsheet
+    demonstration: expected
+    downloads:
+    - name: spring_force_stretch.csv
+      role: dataset
+      purpose: About ten synthetic force and stretch measurements for one spring, used to estimate its spring constant.
+    - name: spring_oscillation.csv
+      role: dataset
+      purpose: About twenty-five synthetic time, position and velocity readings from a cart oscillating on that spring,
+        used to follow its energy.

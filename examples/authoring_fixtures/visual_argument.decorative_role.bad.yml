@@ -1,0 +1,29 @@
+# SYNTHETIC bad fixture — INERT. A required visual role carried ONLY by a decorative_image. Expected: BLOCK
+# (a decorative_image never counts and cannot satisfy a required role).
+# SELECTION IS THE DISCRIMINATOR (rebound 2026-07-30; owner-ratified decision
+# `family_binding_by_discipline_name` = option B). This fixture's composition SELECTED
+# control:statistics_visual_argument_standard, which is why the standard binds here. `course_family`
+# below is metadata only and is NOT what activates it — the same fixture with any other course name
+# would still be bound, and a statistics-named course that did not select would not be.
+schema_type: visual_argument_plan
+bad_for: [visual_argument_plan]
+warn_for: []
+visual_argument_standard_selection: selected
+course_family: biostatistics
+visual_need_decision: required
+visual_argument_plan:
+  visual_intensity: medium
+  page_profile: standard_note
+  minimum_visible_artifacts: 1
+  minimum_example_visuals: 0
+  required_visual_roles: [anchor]
+  code_scaffolds_count: paired_only
+  worked_examples:
+    - example_id: e1
+      no_visual_rationale: "the derivation is algebraic; recorded per-example rationale"
+visual_artifacts:
+  - id: deco1
+    evidence_category: decorative_image
+    visual_role: anchor
+    public_or_private: public
+    caption: "A stock photo of a laboratory (purely decorative)."

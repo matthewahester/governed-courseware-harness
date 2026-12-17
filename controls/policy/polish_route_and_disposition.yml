@@ -1,0 +1,24 @@
+# v3 foundation record — policy control. NON-EXECUTABLE specification (shape + doctrine).
+id: policy:polish_route_and_disposition
+kind: policy_control
+version: 0.1.0
+title: Polish routing and disposition
+owner: polish
+default_control_level: required_trace
+decision_authority: reviewer
+provenance:
+  v2_source: controls/policy/refinement_route_back_required.yml
+  disposition: port_with_rewrite
+summary: >
+  Every finding is routed to exactly one disposition using the non-ordinal workflow enum (not gate_status
+  and not a readiness ladder). The v2 safe-polish route now leads to an owner-scoped change batch rather
+  than a dead-end queue; deferral loses nothing.
+finding_disposition_enum: [open, answered, selected, deferred, suppressed, resolved, rejected, routed]
+rules:
+  - each finding carries exactly one disposition; suppressed, deferred, rejected, and routed carry a reason
+  - a finding is resolved only when an applied change batch rechecks clean
+  - deferred and suppressed findings are retained and resumable; nothing is silently lost
+  - routed means handed to owner groundwork (foundational greenfield scope), out of Polish scope
+distinct_from_gate_status: >
+  The disposition tracks PROCESS position; gate_status tracks a check readiness. They are never conflated,
+  and no second readiness ladder is introduced.

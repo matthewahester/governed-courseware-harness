@@ -1,0 +1,59 @@
+# v3 record - VERIFICATION check. Prepared under mission CURR-PDF-TOOLS-AND-SCRATCH-V01-001 revision 1 and its addendum 1
+# (2026-11-14), on Matt Hester's lines "PDF tools mission: FX1–FX6 as recommended, go, subagent approved" and "PDF tools
+# addendum 1: AD1–AD3 as recommended, go". It keeps two repairs of that mission from coming undone.
+id: check:pdf_programs_and_scratch
+kind: check
+version: 0.1.0
+title: One stated way to find pdftotext and pdfinfo, and one scratch folder name, across every script
+check_type: structural
+automated_or_reviewer: automated
+blocking: true
+descriptive_only: false
+canonical_path: checks/verification/pdf_programs_and_scratch.yml
+executable: scripts/check_pdf_programs_and_scratch.py
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  discharges: >
+    two findings of the orchestrating session's review of CURR-TECHNICAL-REVIEW-V01-002, Part B (REVIEW_B.md, findings 1
+    and 2): a validator's verdict depended on which pdftotext came first on PATH (weekly_teaching_guide WT85 failed with
+    MiKTeX's Poppler 24.04.0 and passed with Git's Xpdf 4.00), and the runner gave each tool its own
+    CURRICULUM_AGENT_V3_SCRATCH but not the CURRICULUM_V3_SCRATCH that scripts/_page_benchmarks.py read.
+summary: >
+  Read-only guard over two invariants of scripts/. (1) Every start of pdftotext or pdfinfo, and every question whether
+  one is present, goes through scripts/_pdf_programs.py, whose one stated rule is: the file CURRICULUM_AGENT_V3_PDFTOTEXT
+  or CURRICULUM_AGENT_V3_PDFINFO names, if set (a set name that names no program that runs is refused), otherwise the
+  first program on PATH; the runner finds both once and gives every tool the same ones by those names. (2) No script
+  reads an environment name for a scratch folder other than CURRICULUM_AGENT_V3_SCRATCH, the name scripts/_scratch.py
+  resolves and the runner gives each tool its own value of. Every file of scripts/*.py is parsed (ast). Rule codes:
+  PDF01 a start by name (an argument list or tuple whose first element is a program's name, or a command string that
+  begins with one); PDF02 a lookup by name (a call whose first argument is a program's name, except a call into the
+  module and a record's or string's own methods); PDF03 a loop over a literal list of names holding a program's name
+  that passes the loop variable to such a call; SCR01 a read (get, pop, setdefault, a subscript, a membership test, or
+  getenv) of an environment name holding SCRATCH, or TEMP, TMP, TMPDIR or TEMPDIR, other than
+  CURRICULUM_AGENT_V3_SCRATCH. A name may be a string, a name the same file binds to a string, or MODULE.NAME of another
+  file of scripts/. scripts/_pdf_programs.py itself is exempt from PDF01 to PDF03, and held to SCR01.
+
+  --self-test plants scripts in one world of its own, allocated through scripts/_scratch.py off this repository, each
+  case in a folder of its own: every rule code fails on its planted script (PSC01 to PSC12, PSC15, PSC16), the clean
+  twin passes (PSC13), the exemption holds for the module's own name only (PSC14, PSC15), every rule code is covered
+  (PSC17), and the repository's scripts/ passes (PSC18).
+inputs:
+  - scripts/*.py   # every file of scripts/, read and parsed; nothing else
+writes: >
+  Nothing in the repository. The plain mode reads scripts/ and writes nothing. The self-test writes its planted scripts
+  into one world it allocates through scripts/_scratch.py and discards that world at the end through the same
+  allocator, printing what the discard returned; that discard is its only removal. It never reads or writes under this
+  repository's `_state` or any other.
+what_it_does_not_see: >
+  A program's name or an environment name built at run time (joined, formatted, or read from a record or another
+  variable); a start through a helper of another file that receives the name as an argument; a lookup function taken
+  from a table and called on a name; an environment read through a copy (env = dict(os.environ); env.get(...)); a
+  program started by a non-Python child (a shell, a TeX engine, a browser); any file outside scripts/ (handbook/tools/,
+  system-map/); and pdffonts or any other program but the two.
+governed_surface: scripts/
+limitations: >
+  Evidence, not certification. A clean result means the scripts' own code starts and looks up the two programs, and reads
+  a scratch folder's name, in the stated ways, as far as a static reading can see. It says nothing about which program
+  a machine has, or whether any extracted text is right.

@@ -1,0 +1,153 @@
+# v3 record — Authoring artifact contract. NON-EXECUTABLE specification (Course Draft kernel v0.2: the plan).
+id: contract:course_draft_plan
+kind: artifact_contract
+version: 0.2.0
+title: Course Draft plan (syllabus-derived, resolver-completed, approval-bound)
+owner: authoring
+target_surface: private
+provenance:
+  v2_source: none
+  v3_native: true
+  disposition: v3_native
+  doctrine_source: >
+    Course Draft kernel v0.2 was decided by Matt Hester in-session on 2026-08-05 (decision_source:
+    explicit_decision_in_session; recorded at decisions/authoring/course_draft_kernel_v02.yml). The plan
+    is the governed record of what one Course Draft would produce, derived from a syllabus, completed by
+    the bounded resolver, and bound — by canonical digest — to the one human approval that lets it run.
+summary: >
+  ONE governed plan for ONE Course Draft: the syllabus it derives from (by identity and digest), the
+  course the syllabus describes, the resolved unit inventory and calendar, the selected site
+  presentation and instructional baseline (standing defaults for the ordinary base case, both
+  overridable here and only here), the resolved production-scope ranges with every adjustment visible,
+  the source and student-access posture, the target root, the local-preview intent, and the explicit
+  draft-only ceiling. The kernel produces a plain-language approval summary from this record; internal
+  profile ids, hashes, ledger terminology, and grant terminology are never shown in that ordinary
+  summary.
+what_it_does_not_do: >
+  A plan is not an authorization: resolving one writes no approval and no production state, and a plan
+  that CLAIMS approval is still not runnable. It publishes nothing, deploys nothing, writes no LMS,
+  releases nothing, accepts no correctness, signs off no accessibility, and determines no rights.
+
+required_fields:
+  - schema_type                      # course_draft_plan
+  - plan_id
+  - kernel_version                   # "0.2.0"
+  - course                           # {title, course_id, credits, contact_pattern, delivery_mode}
+  - syllabus                         # {path (input-root relative), sha256, status: syllabus|syllabus_like}
+  - syllabus_facts                   # {credit_hours, delivery_pattern, meeting_pattern, term,
+                                     #  calendar: {start_date, end_date, unit_count}}
+  - course_intent                    # purpose, in plain language
+  - audience
+  - outcomes                         # [{id, outcome}]
+  - constraints
+  - units                            # [{unit_id (slug), title, topics, families, exception|null}]
+  - artifact_families                # [{family_id, basis}] — families the course ACTUALLY has
+  - site_presentation                # {profile, version, resolution: standing_default|plan_override;
+                                     #  resolver adds record_path + record_sha256, binding the selected
+                                     #  record by digest — profile drift becomes plan drift}
+  - instructional_baseline           # {profile, version, resolution, modifiers: [{modifier_id, reason}];
+                                     #  resolver adds record_path + record_sha256}
+  - production_scope                 # resolver-computed: default ranges + per-unit exceptions (below);
+                                     #  every range numeric, ordered, nonnegative, and bounded
+  - source_posture                   # {student_cost: zero_cost_required, primary_source_of_truth:
+                                     #  course_site, open_sources (STRUCTURED evidence: source_id,
+                                     #  title, author_or_org, role, access_status
+                                     #  open_verified|open_unverified|local_only, https url for open
+                                     #  sources, license {label, status verified|unverified|declared,
+                                     #  verified_on when verified}), supplements_note}
+  - target_root                      # the ONE new path the draft and its preview are confined to
+  - local_preview                    # {intent: true, mode: disabled_execution_quarto}
+  - ceiling                          # {draft_only: true, no_publish: true, no_lms: true, no_release: true}
+  - unresolved_blockers              # [] when approvable; a plan with blockers is never summarized for approval
+optional_fields:
+  - resolution                       # resolver provenance: standing-defaults source, base-case verdict, notes
+  - calendar_notes
+  - logo_note                        # presentation-only; never a rights determination
+  - instructional_labs               # present iff artifact_families declares the instructional_labs family (proposed
+                                     #  2026-09-25; activated for ordinary plans on 2026-09-26 by Matt Hester's owner
+                                     #  record); its closed grammar, the authority gate that must admit it, and the
+                                     #  resolver-bound fields are contract:course_draft_instructional_lab. With it,
+                                     #  weekly_notes stops being a mandatory family (a lab-led course). A plan without
+                                     #  it resolves exactly as before.
+  - offering_binding                 # (CURR-SYLLABUS-TO-PLAN-V01-001; the route is active since its owner
+                                     #  activation of 2026-09-27) the saved syllabus reading the plan derives from:
+                                     #  {record: {path relative to the input root, sha256}, configuration: {path under
+                                     #  starting_configurations/, sha256}}, plus the resolver's record_identity,
+                                     #  authority, capability and plain-language provenance. The kernel re-derives the
+                                     #  record-backed fields at resolution, production, revision and rerender and
+                                     #  refuses any disagreement or drift: before any write when it is present as the
+                                     #  operation starts, and under the per-approval lock, after only the lock file's
+                                     #  own transient write, when it lands during the operation (contract:
+                                     #  course_offering_interpretation, plan_binding). A plan without it resolves
+                                     #  exactly as before, and its summary is unchanged.
+
+# --- the syllabus determines the course -------------------------------------------------------------------
+syllabus_determines_the_course: >
+  The ordinary base case begins with a syllabus, normally for a three-credit college course. The
+  syllabus determines unit count, calendar, topics, outcomes, delivery pattern, labs/projects, source
+  needs, and appropriate adjustments; the plan records that determination, and the syllabus is bound by
+  sha256 over its bytes so a plan cannot silently drift from the syllabus it claims to derive from. The
+  harness does not parse arbitrary syllabus documents: the operating session derives syllabus_facts and
+  the unit inventory, and the human sees both in the plan and the approval summary before anything runs.
+
+# --- standing defaults resolve for the base case; nothing else inherits them ------------------------------
+standing_default_resolution: >
+  When syllabus_facts support the ordinary base case recorded at
+  decisions/authoring/course_draft_kernel_v02.yml (three-credit, standard delivery), the resolver fills
+  site_presentation and instructional_baseline from that record's standing defaults — exact id AND exact
+  version — without the user choosing profile ids. Both remain overridable through this plan, every
+  resolution says whether it was a standing default or a plan override, and the scoped supersession of
+  the C_no_default posture extends exactly this far and no further.
+
+# --- adjustments are visible or they are refusals ---------------------------------------------------------
+no_silent_weakening: >
+  production_scope carries the resolved ranges the approval will cover: substantive prose words,
+  meaning-bearing visuals, and worked examples per ordinary instructional unit, plus transfer-example
+  expectation. A material reduction below the selected baseline is recorded ONLY through a recognized
+  baseline modifier (with its reason) or a per-unit exception (with its kind and reason) — orientation,
+  exam, review, bridge, and capstone units may differ when the plan records why. A plan whose scope sits
+  below the baseline with no recorded modifier or exception is refused at resolution, never quietly
+  accepted; the ranges are production-scope targets, not correctness or release claims, and nothing here
+  invites filler prose to satisfy length.
+
+# --- profiles a real-course plan may never select ---------------------------------------------------------
+synthetic_profiles_are_refused: >
+  A Course Draft plan may not select control_profile:authoring_weekly_course_page_v3_generated_draft
+  (the generated-draft control profile) or template_profile:page_anatomy_rich_course_notes_labs (the
+  synthetic parity-fixture anatomy). Those compositions exist for the old flat compiler's synthetic
+  regression fixtures, and a real-course run under either is refused before any target or
+  lifecycle-state mutation.
+
+# --- typed, digest-bound profile resolution ---------------------------------------------------------------
+typed_profile_resolution: >
+  Every selection resolves TYPED: the site slot takes exactly a template_profile of template_kind
+  site_layout on the public surface, the baseline slot exactly a control_profile owned by authoring;
+  the record must be lifecycle active or supported and carry every field the kernel consumes (a
+  chrome-only or wrong-kind record cannot serve); and the resolver binds the selected record's file
+  digest into the plan, so editing a selected profile after approval is MATERIAL DRIFT, measured
+  rather than assumed. There are no fallback ranges anywhere: a baseline record missing its recorded
+  production_scope refuses by name. Modifier composition is deterministic and ORDER-FREE — a range
+  field declared by several modifiers resolves to the intersection of their ranges, identical in
+  every declaration order, and a genuinely conflicting (empty) intersection refuses visibly.
+  course.credits and syllabus_facts.credit_hours must agree numerically end to end; a genuinely
+  two-credit hybrid course explicitly selects control_profile:course_draft_baseline_two_credit_hybrid
+  rather than being quietly re-credited to three.
+
+checked_by: check:course_draft_plan_structure
+executable: scripts/_course_draft.py
+validator: scripts/validate_v3_course_draft.py
+reuses: >
+  scripts/polish_workbench.canonical_digest (the SINGLE canonical-digest primitive) for the plan digest
+  the approval binds, and authoring_draft_grant.file_digest for the syllabus byte digest. No second
+  digest implementation is introduced.
+control_traces:
+  - control:boundary_public_private_lms
+  - control:release_human_authority
+
+human_reserved: >
+  approving the plan; every publication, deployment, LMS, release, correctness, accessibility, and
+  rights decision; evaluating the draft the plan describes.
+limitations: >
+  EVIDENCE substrate. A resolved plan is evidence of what one Course Draft would produce and on what
+  terms; it authorizes nothing until a human approves it, and nothing produced under it is release-ready
+  until a human, outside this path, says so.

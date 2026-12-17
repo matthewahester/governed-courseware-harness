@@ -1,0 +1,238 @@
+# C29 CLOSURE-SHED LEAKAGE — read-only classification and deletion manifest.
+#
+# WHAT THIS IS. Between 2026-07-18 and 2026-08-01, closure case C29 left one empty workspace husk under
+# `_state/polish/` every time it ran. This record classifies all 171 of them from evidence and states an
+# exact deletion manifest. IT DELETES NOTHING: `_state/` is durable evidence by default, and a directory is
+# not disposable because its name looks like a test's.
+#
+# THE LEAK, AND WHY IT WAS INVISIBLE. C29 allocates `tempfile.mkdtemp(prefix="closure_shed_", dir=_state/polish)`
+# and performs a REAL external write into it. The probe must live inside the repository because the
+# operation spec carries a REPO-RELATIVE `artifact_root`, so it cannot move to the unsynced scratch sandbox
+# (scripts/_scratch.py) the way other validators' work did. Inside the repository it sits on the Google
+# Drive mirror, which sets the READ-ONLY attribute on directories it is syncing. Teardown was
+# `shutil.rmtree(probe_root, ignore_errors=True)`: it removed every FILE, then hit
+# `PermissionError: [WinError 5]` on the read-only directories and silently gave up. Files gone, husk left,
+# nothing reported. Repaired 2026-08-01; C45 is the regression.
+schema_type: leaked_workspace_classification
+id: record:c29_closure_shed_leakage
+version: 0.1.0
+generated: "2026-08-01"
+generated_by: read-only inspection; nothing was deleted or modified
+leaking_case: C29
+leaking_allocator: 'scripts/validate_v3_closure.py: tempfile.mkdtemp(prefix="closure_shed_", dir=_state/polish)'
+repaired_by: "_rmtree_hard(probe_root), with a failed cleanup reported rather than swallowed"
+regression_case: C45
+
+# --- the evidence each classification rests on ---------------------------------------------------------
+evidence:
+  file_count: >
+    ZERO files across all 171 directories. Verified twice — os.walk, and PowerShell `-Get-ChildItem -Force
+    -Recurse -File` which counts hidden and system entries. They hold no data, no evidence, no records.
+  tree_shapes: >
+    Three shapes, every one a subset of C29's own workspace layout: 167 x ['run', 'run/course'];
+    2 x + 'run/working'; 2 x + 'run/preimages'. Those are precisely the directories C29's external
+    operation creates.
+  prefix_ownership: >
+    `closure_shed_` is used by exactly one allocator in the repository — C29's mkdtemp. No other test,
+    operation, runbook, or human procedure writes that prefix, so no directory here is attributable to
+    another producer.
+  read_only_attribute: >
+    EVERY subdirectory of EVERY one of the 171 carries the Windows READ-ONLY attribute — the exact condition
+    that made `rmtree(ignore_errors=True)` fail. The husks are physical evidence of the diagnosed failure
+    mode, not merely consistent with it.
+  date_span: >
+    2026-07-18 to 2026-08-01 across 14 distinct days, matching the window between the case's introduction and its repair.
+
+# --- classification ------------------------------------------------------------------------------------
+classification:
+  synthetic_c29_leakage_safe_to_remove: 171
+  durable_or_historically_meaningful: 0
+  ambiguous_must_be_preserved: 0
+  attributable_to_another_test_or_operation: 0
+conclusion: >
+  All 171 are conclusively synthetic C29 leakage. Each is an empty husk whose only content is the directory
+  skeleton of a synthetic workspace, produced by a single identified allocator, bearing the attribute that
+  caused the leak. Removing them destroys no evidence because they contain none.
+
+# --- the manifest. EXACT paths, relative to the repository root. NOT executed by anything. --------------
+deletion_manifest_note: >
+  Prepared, not applied. Deletion is a human act and was explicitly out of scope for the repair that
+  produced this record. Any future removal should re-verify the file count is still zero immediately
+  before acting, because this record describes the tree as it was on 2026-08-01.
+deletion_manifest:
+  - _state/polish/closure_shed_0580ou2r
+  - _state/polish/closure_shed_0qdjoef2
+  - _state/polish/closure_shed_0yzrj8_3
+  - _state/polish/closure_shed_11ux5j9a
+  - _state/polish/closure_shed_16vy4c6a
+  - _state/polish/closure_shed_1h6h_cjz
+  - _state/polish/closure_shed_1vzmx02w
+  - _state/polish/closure_shed_1wdhixiz
+  - _state/polish/closure_shed_264s5ys9
+  - _state/polish/closure_shed_2jt_996q
+  - _state/polish/closure_shed_2jtp1oj3
+  - _state/polish/closure_shed_2z73p3na
+  - _state/polish/closure_shed_32b5djty
+  - _state/polish/closure_shed_467h88mc
+  - _state/polish/closure_shed_4s062x40
+  - _state/polish/closure_shed_50e_axqq
+  - _state/polish/closure_shed_51sanmtt
+  - _state/polish/closure_shed_5aii1_wt
+  - _state/polish/closure_shed_5l8eqapr
+  - _state/polish/closure_shed_5njsst29
+  - _state/polish/closure_shed_62updkca
+  - _state/polish/closure_shed_63oq42ge
+  - _state/polish/closure_shed_63tuqf2c
+  - _state/polish/closure_shed_6mx45yrj
+  - _state/polish/closure_shed_717v4iev
+  - _state/polish/closure_shed_749eblt5
+  - _state/polish/closure_shed_74r4mp00
+  - _state/polish/closure_shed_7fo42l3y
+  - _state/polish/closure_shed_7lhuzqu3
+  - _state/polish/closure_shed_7nisdv38
+  - _state/polish/closure_shed_7p436t06
+  - _state/polish/closure_shed_834spstw
+  - _state/polish/closure_shed_8did9t6o
+  - _state/polish/closure_shed_8m58mycp
+  - _state/polish/closure_shed_97pln7mt
+  - _state/polish/closure_shed_9f161vzv
+  - _state/polish/closure_shed_9ij21xhc
+  - _state/polish/closure_shed_9z0m3zwe
+  - _state/polish/closure_shed__nu2wyt8
+  - _state/polish/closure_shed__s7ew8om
+  - _state/polish/closure_shed_aaauxz6k
+  - _state/polish/closure_shed_aebgsyn_
+  - _state/polish/closure_shed_anbncryu
+  - _state/polish/closure_shed_aophhx34
+  - _state/polish/closure_shed_aw0rur0s
+  - _state/polish/closure_shed_b_pj7zcq
+  - _state/polish/closure_shed_bom21jun
+  - _state/polish/closure_shed_bt4feq9j
+  - _state/polish/closure_shed_btgure0a
+  - _state/polish/closure_shed_c365qs1c
+  - _state/polish/closure_shed_c59enpk3
+  - _state/polish/closure_shed_cc1s5kx4
+  - _state/polish/closure_shed_cl56spax
+  - _state/polish/closure_shed_clvtousi
+  - _state/polish/closure_shed_csxbv6px
+  - _state/polish/closure_shed_daginr36
+  - _state/polish/closure_shed_dkwjlqmx
+  - _state/polish/closure_shed_dnp9_rqr
+  - _state/polish/closure_shed_dwuhtjij
+  - _state/polish/closure_shed_e80_ghvq
+  - _state/polish/closure_shed_e__znth5
+  - _state/polish/closure_shed_egnv6sda
+  - _state/polish/closure_shed_ezs3vjuy
+  - _state/polish/closure_shed_f7cz6bd6
+  - _state/polish/closure_shed_fbk_1a1n
+  - _state/polish/closure_shed_fg2_4cuf
+  - _state/polish/closure_shed_fm4kvm5j
+  - _state/polish/closure_shed_fq884sbw
+  - _state/polish/closure_shed_g4id888o
+  - _state/polish/closure_shed_goe1wxe1
+  - _state/polish/closure_shed_gpmxuelg
+  - _state/polish/closure_shed_h4h0hy89
+  - _state/polish/closure_shed_h4z_pc4o
+  - _state/polish/closure_shed_hgkmbzz1
+  - _state/polish/closure_shed_i202zqlm
+  - _state/polish/closure_shed_i2d0bx3t
+  - _state/polish/closure_shed_ihbc_3xw
+  - _state/polish/closure_shed_ijynngew
+  - _state/polish/closure_shed_j96b9tlx
+  - _state/polish/closure_shed_ja469ctq
+  - _state/polish/closure_shed_jhj15cp9
+  - _state/polish/closure_shed_ji1stz95
+  - _state/polish/closure_shed_jt1cy2bm
+  - _state/polish/closure_shed_k57dtvqa
+  - _state/polish/closure_shed_k5e49nhk
+  - _state/polish/closure_shed_kcw3bbhr
+  - _state/polish/closure_shed_knzipfkm
+  - _state/polish/closure_shed_ko_dcqvd
+  - _state/polish/closure_shed_kukqlxmm
+  - _state/polish/closure_shed_kvx_knkq
+  - _state/polish/closure_shed_kwq8n7rp
+  - _state/polish/closure_shed_l35ubp65
+  - _state/polish/closure_shed_lrhdm0fv
+  - _state/polish/closure_shed_lybqa81i
+  - _state/polish/closure_shed_m11qxlus
+  - _state/polish/closure_shed_m1p0_3pf
+  - _state/polish/closure_shed_md605q4n
+  - _state/polish/closure_shed_migipiih
+  - _state/polish/closure_shed_mlxqzgbp
+  - _state/polish/closure_shed_mqglttql
+  - _state/polish/closure_shed_mwz89tpv
+  - _state/polish/closure_shed_ncph2vn4
+  - _state/polish/closure_shed_nep8p2d7
+  - _state/polish/closure_shed_nlw15l2q
+  - _state/polish/closure_shed_nma5xm0k
+  - _state/polish/closure_shed_o7xzhtpc
+  - _state/polish/closure_shed_og3_4s1v
+  - _state/polish/closure_shed_omfoc4nz
+  - _state/polish/closure_shed_omgvvyic
+  - _state/polish/closure_shed_otnnkn8k
+  - _state/polish/closure_shed_oz8q_0z2
+  - _state/polish/closure_shed_p3ne564v
+  - _state/polish/closure_shed_p62amo0a
+  - _state/polish/closure_shed_p8amjs57
+  - _state/polish/closure_shed_pg2p_xgx
+  - _state/polish/closure_shed_phgqzgzq
+  - _state/polish/closure_shed_pvj3iu3g
+  - _state/polish/closure_shed_pwjq7w9a
+  - _state/polish/closure_shed_q25xcve2
+  - _state/polish/closure_shed_q4ciblb0
+  - _state/polish/closure_shed_q70uukvm
+  - _state/polish/closure_shed_q99422tj
+  - _state/polish/closure_shed_qa93er2t
+  - _state/polish/closure_shed_r4w5iema
+  - _state/polish/closure_shed_r9077bpf
+  - _state/polish/closure_shed_r9gbnzk9
+  - _state/polish/closure_shed_rmltueou
+  - _state/polish/closure_shed_ryeeyq5r
+  - _state/polish/closure_shed_s2s03uzp
+  - _state/polish/closure_shed_saxa7bfu
+  - _state/polish/closure_shed_sdkycjni
+  - _state/polish/closure_shed_sdqks4cz
+  - _state/polish/closure_shed_sk2pfrsu
+  - _state/polish/closure_shed_st229bad
+  - _state/polish/closure_shed_tbiuyuhc
+  - _state/polish/closure_shed_ttqjuvx9
+  - _state/polish/closure_shed_ty2i36rl
+  - _state/polish/closure_shed_u03or1pg
+  - _state/polish/closure_shed_u310_7z8
+  - _state/polish/closure_shed_u43ljffg
+  - _state/polish/closure_shed_ucn7u2ns
+  - _state/polish/closure_shed_uv5ukp3t
+  - _state/polish/closure_shed_v0natl3d
+  - _state/polish/closure_shed_v1q1jdx2
+  - _state/polish/closure_shed_vaypj15e
+  - _state/polish/closure_shed_vjb6ljti
+  - _state/polish/closure_shed_vkw90u_4
+  - _state/polish/closure_shed_w6qctfu6
+  - _state/polish/closure_shed_w_g4ttvz
+  - _state/polish/closure_shed_wdcyrfei
+  - _state/polish/closure_shed_wtlq3uya
+  - _state/polish/closure_shed_wto5puzl
+  - _state/polish/closure_shed_wvcw56pr
+  - _state/polish/closure_shed_ww2qep86
+  - _state/polish/closure_shed_x0g08qnv
+  - _state/polish/closure_shed_x41on5eb
+  - _state/polish/closure_shed_xb5_s0xj
+  - _state/polish/closure_shed_xlr_5ehu
+  - _state/polish/closure_shed_xs9vb9oc
+  - _state/polish/closure_shed_y9ss8aew
+  - _state/polish/closure_shed_yhv99gok
+  - _state/polish/closure_shed_yofb7nuv
+  - _state/polish/closure_shed_z39cb40z
+  - _state/polish/closure_shed_zgocdhu4
+  - _state/polish/closure_shed_zmmbi05p
+  - _state/polish/closure_shed_zn_4fsog
+  - _state/polish/closure_shed_zpip9bhu
+  - _state/polish/closure_shed_zqyk_95d
+  - _state/polish/closure_shed_zr9pg6t_
+  - _state/polish/closure_shed_zuy3uyiv
+  - _state/polish/closure_shed_zx77vnrt
+
+limitations: >
+  A classification of disposable synthetic state. It certifies nothing about any course, grants no
+  authority, and deletes nothing. `_state/` remains durable evidence by default; this record is the
+  argument for an exception to that default in one bounded, fully evidenced case.

@@ -1,0 +1,44 @@
+findings:
+- artifact_ref: working/assessment_review.tex
+  baseline_ref: 8fe85763a51448cdd8e9b298fe24ffeb5aa4895adbe4aee94a529ead4a2b0973
+  change_batch_refs:
+  - B2
+  decision_authority: automated
+  disposition: resolved
+  evidence: 'the response block is UNGUARDED: the response label (SENTRLABEL) and response area (SENTRAREA) are a raw label + \vspace, not wrapped in the canonical minipage + \responsearea structure, so a page break can separate the label from its response area'
+  finding_class: mechanical
+  finding_id: F1
+  human_answers: []
+  priority: medium
+  recheck_history:
+  - batch_ref: B2
+    check_id: check:pdf_pagination_layout
+    date: 2026-07-16 (synthetic)
+    gate_status: passed_automated
+  tool_family: T6_assessment_repair
+- artifact_ref: working/assessment_review.tex
+  baseline_ref: 8fe85763a51448cdd8e9b298fe24ffeb5aa4895adbe4aee94a529ead4a2b0973
+  change_batch_refs: []
+  decision_authority: human_reserved
+  disposition: deferred
+  disposition_reason: the intended scoring scope is a rubric/scoring decision reserved for the instructor; Polish guards layout, not scoring intent — deferred without loss, resumable
+  evidence: the item prompt does not state whether a full-credit response must address BOTH the center and the spread of the sampling distribution — a scoring-scope ambiguity
+  finding_class: interpretive
+  finding_id: F2
+  human_answers: []
+  priority: high
+  recheck_history: []
+  tool_family: T6_assessment_repair
+inspected_artifact_set:
+- artifact_ref: working/assessment_review.tex
+  baseline_ref: 8fe85763a51448cdd8e9b298fe24ffeb5aa4895adbe4aee94a529ead4a2b0973
+ledger_id: L2
+linked_change_groups: []
+no_change_ledger:
+- artifact_ref: working/assessment_review.tex
+  what_was_not_changed: the item prompt, its scoring scope, and any key/solution
+  why: Polish guards the response-block LAYOUT only; scoring intent is human-reserved
+original_finding_ids:
+- F1
+- F2
+workspace_ref: W2

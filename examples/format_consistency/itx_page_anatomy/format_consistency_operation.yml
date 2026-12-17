@@ -1,0 +1,57 @@
+# REAL, READ-ONLY Format and Course Consistency operation over the Integral Transforms public lesson
+# notes. This is the first real acceptance case for the tool family — not the architecture.
+#
+# It is proof-neutral (no proof_id; the runbook carries no proof_pilot) and structurally incapable of
+# writing: this entry type has no writable_scope field, no write_authorization_ref, and no write path, so
+# no edit to this spec can turn the inspection into a writer. Repairing anything it finds is a SEPARATE,
+# separately-authorized owner-scoped Polish operation with its own preview, preview-bound approval, apply,
+# and recheck.
+schema_type: polish_format_consistency_operation
+entry_type: format_consistency_operation
+operation_id: fc_integral_transforms_page_anatomy_01
+title: Integral Transforms public notes — page-anatomy inspection
+human_authorization:
+  authorized_by: "Matt Hester"
+  authorization_kind: read_only_inspection
+  authorization_ref: >
+    Standing authorization to inspect the Integral Transforms public lesson notes read-only, continuing the
+    completed page-anatomy analysis recorded under _state/polish/integral_transforms_page_anatomy_01/.
+  date: "2026-07-18"
+  scope_statement: >
+    Read-only inspection of the 15 PUBLIC lesson notes (notes/week-01-*.qmd .. notes/week-15-*.qmd) against
+    the Integral Transforms course-family page-anatomy profile. No course file may be written, rendered,
+    published, or committed. assessment_production/ and every other private path are out of scope and are
+    never opened. This authorization grants no private-content access and no write authority.
+# The course tree is a sibling of the harness root (Teaching/courses/...). It is bound by path, role, and
+# status — never absorbed, never modified.
+artifact_root: ../courses/integral-transforms-build-2026-07-10
+readable_scope:
+  - "notes/week-*.qmd"
+excluded_paths:
+  - "assessment_production/"
+  - "_state/"
+  - "holds/"
+  - "*_key.*"
+  - "*secure*"
+  - "*lms*"
+  - "*rubric*"
+operation:
+  purpose: polish
+  owner_lane: authoring
+  authorization_ceiling: diagnose
+  target_surface: public
+analyzers:
+  - page_anatomy
+course_family_profile: template_profile:course_family_page_anatomy_reading_guide_unit_note
+resolver_selection_request: selection_request.yml
+workspace_location: .
+permitted_checks:
+  - check:course_family_page_profile
+  - check:polish_workspace_structure
+  - check:polish_findings_ledger
+  - check:run_report_structure
+inspection_depth: audit
+scope_notes: >
+  notes/index.qmd is the public navigation landing page, not one of the 15 lesson notes; the readable
+  scope deliberately matches only the week-numbered unit notes. The prior read-only analysis established
+  that there are exactly 15 of them.

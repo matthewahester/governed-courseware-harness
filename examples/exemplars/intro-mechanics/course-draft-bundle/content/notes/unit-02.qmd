@@ -1,0 +1,182 @@
+# Unit 2: Forces and Newton's Laws
+
+::: {.callout-note}
+These notes belong to a synthetic demonstration course. An AI model wrote them, and every number and example in them is made up for teaching. No text is copied from a published book or website.
+:::
+
+## Where this unit starts
+
+Unit 1 described motion without asking what causes it. This unit asks. Why does a crate dragged across a floor speed up only if you pull hard enough? Why does a block on a steep ramp slide while the same block on a gentle ramp stays put? Why can a car take a curve at one speed but skid out at a higher one? Newton's three laws answer all of these with one idea: the acceleration of an object is set by the net force on it, divided by its mass.
+
+### Why forces deserve a careful method
+
+The laws themselves fit on an index card. Almost every mistake students make in using them comes from bookkeeping: a force left out, a force counted twice, a force put on the wrong object, or a component taken with the wrong sign. The free-body diagram is the tool that prevents those mistakes. Much of this unit is about drawing one well and turning it, step by step, into equations you can solve. Time spent on clean diagrams now saves far more time in every later unit, because energy and momentum problems also start from knowing which forces act.
+
+## What you will be able to do
+
+By the end of this unit you should be able to:
+
+- state Newton's three laws and say which object each force in a situation acts on;
+- identify the weight, normal, tension and friction forces on an object and give each a direction;
+- draw a clean free-body diagram for one object, and for each object of a connected system;
+- write Newton's second law along chosen axes, including axes tilted along an incline, and solve for an acceleration or an unknown force;
+- decide whether static friction can hold an object at rest, and use kinetic friction once it slides;
+- explain circular motion at constant speed as motion with an inward net force, and find the largest speed friction allows on a flat curve.
+
+## Words we will use carefully
+
+- A **force** is a push or a pull exerted on one object by another. Every force has an agent, the object doing the pushing or pulling, and a receiver. If you cannot name the agent, the force is probably not there.
+- The **net force** $\vec F_{\text{net}} = \sum \vec F$ is the vector sum of all the forces on one object.
+- **Mass** $m$, in kilograms, measures inertia, an object's resistance to changes in its velocity. **Weight** is the gravitational force on an object, $mg$ downward, in newtons. A 20 kg crate has a weight of about 196 N on Earth.
+- The **normal force** is the push a surface exerts on an object pressed against it, perpendicular to the surface. It is not always equal to the weight.
+- **Tension** is the pull exerted by a rope, string or cable, along its own length and away from the object it is attached to.
+- **Friction** is the force a surface exerts parallel to itself. **Static friction** opposes the tendency to slide and can take any size up to a largest value; **kinetic friction** opposes actual sliding and has a nearly fixed size.
+- A **free-body diagram** shows one object, drawn as a box or a dot, with an arrow for every force on it and nothing else: no velocity arrows and no forces the object exerts on others.
+
+One newton is the force that gives a 1 kg mass an acceleration of 1 m/s², so 1 N = 1 kg·m/s².
+
+## Newton's three laws
+
+### The first law: inertia
+
+An object with zero net force on it keeps its velocity. If it is at rest it stays at rest, and if it is moving it keeps moving in a straight line at constant speed. Motion does not need a force to keep it going; a change in motion does. A puck on smooth ice glides a long way, and it slows only because of the small friction and air drag that remain. This law also tells us that when an object moves at constant velocity, the forces on it must balance, which is often the quickest way to find an unknown force.
+
+### The second law: net force and acceleration
+
+The acceleration of an object is proportional to the net force on it and inversely proportional to its mass:
+
+$$
+\vec F_{\text{net}} = \sum \vec F = m \vec a .
+$$
+
+This is a vector equation, so in practice we use it one component at a time:
+
+$$
+\sum F_x = m a_x, \qquad \sum F_y = m a_y .
+$$
+
+Three habits make it work. First, the sum runs over the forces on one object only. Second, the acceleration points along the net force, which need not be the direction of motion: a car that is braking moves forward while its acceleration points backward. Third, when you know the acceleration along some axis is zero, as it is perpendicular to the floor for a crate that stays on the floor, the forces along that axis must balance, and that is usually how the normal force is found.
+
+### The third law: interaction pairs
+
+Forces come in pairs. If object A pushes on object B, then B pushes on A with a force of the same size in the opposite direction. The two forces of a pair always act on different objects, so they never appear on the same free-body diagram and never cancel each other. When you lean on a wall, the wall pushes back on you; when a horse pulls a cart, the cart pulls back on the horse. The horse moves forward because the ground pushes forward on its hooves harder than the cart pulls back, a fact about the forces on the horse alone.
+
+## Drawing a free-body diagram
+
+### A procedure that works every time
+
+1. Choose one object and draw it as a simple box or dot, away from everything else.
+2. Go around the object and list everything that touches it. Each contact can exert a normal force, a friction force, or, for a rope, a tension.
+3. Add the non-contact forces. In this course that is the weight, $mg$ straight down.
+4. Draw each force as an arrow starting on the object, pointing the way the force acts, and label it.
+5. Choose axes. Put one axis along the direction the object accelerates, or along the surface it moves on, so that the acceleration has only one component.
+6. Split any force that is not along an axis into components, and then write $\sum F = ma$ along each axis.
+
+The diagram below follows these steps for a 20 kg crate dragged across a level floor by a rope that pulls at 30° above the horizontal.
+
+![Free-body diagram of a crate dragged by a rope at 30 degrees above the horizontal](../assets/figures/unit-02/crate-rope-fbd.svg){fig-alt="A crate on a level floor with weight 196 N down, normal force 156 N up, friction 46.8 N to the left, and an 80 N rope pull at 30 degrees above the horizontal."}
+
+Notice that the normal force, 156 N, is smaller than the weight. The rope lifts a little on the crate, so the floor does not have to push as hard. That one detail changes the friction force too.
+
+### Tension in a rope
+
+An ideal rope, light and unstretchable, pulls along its length with the same tension at both ends. If you lift a 2.0 kg bucket with a rope and the bucket speeds up upward at 1.5 m/s², the bucket's free-body diagram has the tension $T$ up and the weight $mg$ down. Taking up as positive, $T - mg = ma$, so $T = m(g + a) = 2.0 \times 11.3 = 22.6$ N. The tension is larger than the bucket's 19.6 N weight because the rope must both hold the bucket up and speed it up. If the bucket moved up at constant speed instead, the tension would equal the weight exactly.
+
+## Friction
+
+### Static friction adjusts; kinetic friction does not
+
+Push gently on a heavy box on the floor and it does not move. The floor's static friction pushes back with exactly the force needed to keep the box at rest. Push harder and static friction grows to match, but only up to a largest value,
+
+$$
+f_{s,\max} = \mu_s N ,
+$$
+
+where $\mu_s$ is the coefficient of static friction for the two surfaces and $N$ is the normal force. Once your push exceeds that value, the box breaks free and slides. From then on the floor exerts kinetic friction, whose size is nearly constant,
+
+$$
+f_k = \mu_k N ,
+$$
+
+with a coefficient of kinetic friction $\mu_k$ that is usually smaller than $\mu_s$. That is why a box is harder to start than to keep moving.
+
+![Friction force on a 12 kg box as a horizontal push grows](../assets/figures/unit-02/friction-static-kinetic.svg){fig-alt="Friction against horizontal push for a 12 kg box: friction equals the push up to 52.9 N, then drops to a constant 41.2 N once the box slides."}
+
+Read the graph from left to right. Along the rising line, friction equals the push and the box stays put. At 52.9 N the box starts to slide, and friction drops to 41.2 N and stays there no matter how hard you push. The extra push beyond 41.2 N is what accelerates the box.
+
+### Friction depends on the normal force, not on the weight
+
+The formulas use the normal force $N$, not the weight $mg$. On a level floor with only horizontal pushes, the two are equal. But a rope that pulls upward, a push that presses downward, or a tilted surface all change the normal force, and friction changes with it. Always find $N$ from the forces perpendicular to the surface before you compute friction.
+
+## Inclined planes
+
+On a ramp, tilt the axes so that one runs along the slope and the other is perpendicular to it. The normal force and friction then lie along the axes, and only the weight needs splitting. For a ramp at angle $\theta$, the weight has a component $mg\sin\theta$ down the slope and $mg\cos\theta$ into the surface. Because the block does not sink into the ramp or lift off it, the forces perpendicular to the slope balance, so $N = mg\cos\theta$.
+
+![Free-body diagram of a 4.0 kg block on a 30 degree ramp](../assets/figures/unit-02/incline-block-fbd.svg){fig-alt="A 4.0 kg block on a 30 degree ramp with its weight straight down, the normal force perpendicular to the ramp, kinetic friction up the slope, and dashed weight components along and into the slope."}
+
+## Circular motion
+
+An object moving in a circle at constant speed is accelerating, because the direction of its velocity keeps changing. The acceleration points toward the centre of the circle and has size $a_c = v^2/r$ for a circle of radius $r$. By the second law, something must supply a net inward force of $m v^2/r$. That force is not a new kind of force; it is whichever real force points inward. For a ball on a string it is the tension, for a satellite it is gravity, and for a car on a flat curve it is static friction from the road on the tyres.
+
+## Worked example 1: dragging a crate with a rope
+
+The 20 kg crate in the first diagram is pulled by a rope with tension 80 N at 30° above the horizontal. The coefficient of kinetic friction between crate and floor is 0.30. Find the crate's acceleration.
+
+**Forces.** Weight $mg = 20 \times 9.8 = 196$ N down; normal force $N$ up; kinetic friction $f_k$ opposite the motion; tension 80 N at 30°.
+
+**Components of the tension.** Horizontal: $80\cos 30^\circ = 69.3$ N. Vertical: $80\sin 30^\circ = 40.0$ N.
+
+**Vertical axis.** The crate does not leave the floor, so $a_y = 0$: $N + 40.0 - 196 = 0$, which gives $N = 156$ N.
+
+**Friction.** $f_k = \mu_k N = 0.30 \times 156 = 46.8$ N.
+
+**Horizontal axis.** $69.3 - 46.8 = 20 \, a_x$, so $a_x = 22.5/20 = 1.12$ m/s².
+
+**Check.** If the rope were horizontal, the normal force would be the full 196 N, friction would be 58.8 N, and the 80 N pull would give $(80 - 58.8)/20 = 1.06$ m/s². Tilting the rope gives up some forward pull but reduces friction by more, so the tilted rope wins slightly here.
+
+## Worked example 2: will the block slide down the ramp?
+
+A 4.0 kg block is placed at rest on a ramp tilted at 30°. The coefficients of friction are $\mu_s = 0.40$ and $\mu_k = 0.25$. Does it slide, and if so, with what acceleration?
+
+**Components of the weight.** $mg = 39.2$ N. Down the slope: $39.2\sin 30^\circ = 19.6$ N. Into the surface: $39.2\cos 30^\circ = 33.9$ N, so $N = 33.9$ N.
+
+**Can static friction hold it?** The most static friction can provide is $0.40 \times 33.9 = 13.6$ N up the slope. The block needs 19.6 N of support along the slope to stay at rest, which is more than 13.6 N, so it slides.
+
+**Sliding.** Kinetic friction is $0.25 \times 33.9 = 8.48$ N up the slope. Taking down the slope as positive, $19.6 - 8.48 = 4.0\,a$, so $a = 2.78$ m/s² down the slope.
+
+**A shortcut worth knowing.** The mass cancels throughout. A block at rest on a ramp starts to slide when $\tan\theta > \mu_s$, and once sliding its acceleration is $g(\sin\theta - \mu_k\cos\theta)$. Here $\tan 30^\circ = 0.577$, which exceeds 0.40, and $9.8(0.500 - 0.25 \times 0.866) = 2.78$ m/s², as before.
+
+### The same reasoning in a new setting: a car on a flat curve
+
+A car rounds a flat curve of radius 40 m. The coefficient of static friction between tyres and dry road is 0.60. What is the largest speed at which the car can take the curve without skidding?
+
+The free-body diagram has the weight down, the normal force up, and static friction pointing toward the centre of the curve. Vertically the forces balance, so $N = mg$. The inward force must be $mv^2/r$, and static friction can supply at most $\mu_s N = \mu_s m g$. Setting them equal at the largest speed gives $m v^2/r = \mu_s m g$, so
+
+$$
+v_{\max} = \sqrt{\mu_s g r} = \sqrt{0.60 \times 9.8 \times 40} = 15.3 \text{ m/s},
+$$
+
+about 55 km/h. What carried over from the ramp example is the procedure: list the forces, choose axes along the acceleration, balance the forces on the axis with no acceleration, and compare what static friction would have to supply with the most it can supply. What changed is the direction of the acceleration, which now points toward the centre of a circle. As on the ramp, the mass cancels, so a heavy truck and a light car on the same tyres have the same limit.
+
+## The misreading to avoid
+
+The commonest misreading in this unit is that a moving object must have a force pushing it along in the direction of motion. Students draw a forward arrow on a ball in flight, or on a puck gliding across ice, and label it the force of the throw. Once the ball leaves the hand, the hand no longer touches it and exerts no force on it. The ball keeps moving forward because of the first law, not because of a remembered push. On a free-body diagram, every arrow needs an agent touching the object now, or gravity.
+
+A second misreading is that the normal force always equals the weight. It does on a level floor with nothing else pushing up or down, and nowhere else. On a ramp it is $mg\cos\theta$. With a rope pulling up at an angle it is less than $mg$. With someone pressing down on a box it is more. Find it from the perpendicular forces every time.
+
+## Try it yourself
+
+1. An 8.0 kg box is pushed across a level floor by a horizontal force of 40 N. The coefficient of kinetic friction is 0.20. Draw its free-body diagram and find its acceleration.
+2. For the 12 kg box in the friction graph, what horizontal push is needed to start it moving? If the push is then held at that value, what is the box's acceleration once it slides?
+3. What is the steepest ramp angle at which the 4.0 kg block of the second worked example can rest without sliding?
+4. A horse pulls a cart forward. Name the third-law partner of the force the horse exerts on the cart, and say which object that partner acts on.
+
+To check your work: the box accelerates at about 3.04 m/s²; the 12 kg box starts at 52.9 N and then accelerates at about 0.98 m/s²; the steepest angle has $\tan\theta = 0.40$, about 21.8°; and the partner is the cart pulling backward on the horse.
+
+## Where to read more
+
+This course has no required textbook: these notes are the reading. The constant-acceleration equations used in the worked examples are in the [Unit 1 notes](unit-01.qmd), and the free-fall section there is worth rereading now that you know why every object falls with the same acceleration. Redraw each free-body diagram on this page from memory before you check it against the figure.
+
+## Where this goes next
+
+[Unit 3](unit-03.qmd) looks at the same forces from a different angle. Instead of asking what acceleration a force produces at each instant, it asks how much a force changes an object's speed over a distance, which leads to work and energy, and how much it changes an object's motion over a short time, which leads to impulse and momentum. Problems like the ramp, which took a free-body diagram and two steps here, often take one line there. The [course home](../index.qmd) lists every unit and lab.

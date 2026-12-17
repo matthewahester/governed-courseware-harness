@@ -1,0 +1,14 @@
+# SYNTHETIC clean fixture — INERT. The four Tranche-5C2a operations each carry a matching human-granted grant
+# under the produce_private ceiling (REUSING the one grant model; no new ladder). Expected 0 errors.
+schema_type: ap_operation_grant_case
+bad_for: []
+run:
+  authorization: produce_private
+  state_claim: {}
+  prior_outputs: []
+operations: [secure_variant_preparation, student_final_preparation, instructor_companion_assembly, delivery_preparation]
+grants:
+  - {grant_id: g1, operation: secure_variant_preparation, named_target: "_state/assessment/secure", authorization: produce_private, granted_by: "human (instructor)", security_sensitive: true}
+  - {grant_id: g2, operation: student_final_preparation, named_target: "_state/assessment/student_final", authorization: produce_private, granted_by: "human (instructor)"}
+  - {grant_id: g3, operation: instructor_companion_assembly, named_target: "_state/assessment/instructor", authorization: produce_private, granted_by: "human (instructor)"}
+  - {grant_id: g4, operation: delivery_preparation, named_target: "_state/delivery/w6", authorization: produce_private, granted_by: "human (instructor)"}

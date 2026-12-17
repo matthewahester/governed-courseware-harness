@@ -1,0 +1,174 @@
+# SYNTHETIC Assessment Draft fixture — wholly invented, key-free, no real course content.
+# CURR-ASSESSMENT-FORMULAS-WORDING-V01-001: the tagged end-to-end source under the v0.5 structure and
+# the tagged v0.3 appearance. Question 2 reproduces the shape of Homework 8 Question 2's formula
+# table (Fall 2026, revision 4) in the course notes' own notation, with words inside the formulas
+# where the notes write them. Question 1 carries the course abbreviations, a table wide enough to
+# wrap, and a stem paragraph after that table; Question 3 a callout with a formula and a stem
+# paragraph after it, and (since addendum 01) two parts whose formulas carry a hyphen, p-value, and
+# a thousands separator, rate per 100,000. Part (c) of Question 1 asks for three things on purpose,
+# so the run report carries one wording warning. Separate-paper practice: no response_space blocks.
+schema_type: assessment_draft_source
+source_id: ads-synthetic-formulas-wording
+plan_ref: PATCHED-AT-RUN-TIME
+plan_digest: PATCHED-AT-RUN-TIME
+figures_root: figures
+document:
+  document_language: en-US
+  directions:
+  - Show your work for each part. All data are hypothetical.
+  sections:
+  - items:
+    - id: item-1
+      intro:
+      - kind: text
+        text: A hypothetical trial compared a new treatment with usual care. The table gives each
+          group's outcomes over one year.
+      - kind: table
+        columns:
+        - Group
+        - Had the outcome during the year of follow-up
+        - Did not have the outcome during follow-up
+        - Total enrolled
+        rows:
+        - - Treatment
+          - 18 of the 200 patients
+          - 182 of the 200 patients
+          - '200'
+        - - Usual care
+          - 30 of the 200 patients
+          - 170 of the 200 patients
+          - '200'
+        caption: Hypothetical outcomes by group.
+      - kind: text
+        text: Use the risk-based measures from the notes, with the treatment group first.
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          runs:
+          - text: 'Compute '
+          - math: RD
+          - text: ', the risk difference, treatment minus usual care.'
+      - id: part-2
+        blocks:
+        - kind: text
+          runs:
+          - text: 'Compute '
+          - math: NNT = frac(1, text(risk difference))
+          - text: ' and say what it means for this trial.'
+      - id: part-3
+        blocks:
+        - kind: text
+          runs:
+          - text: 'Compute '
+          - math: RR
+          - text: ' and '
+          - math: OR
+          - text: ', compare them, and explain which one is closer to 1.'
+    - id: item-2
+      intro:
+      - kind: text
+        text: Three hypothetical randomized trials tested a 12-week exercise program for knee pain.
+          Each reported the difference in mean pain, program minus usual care, with a 95 percent
+          confidence interval.
+      - kind: table
+        columns:
+        - Study
+        - Difference in mean pain
+        - 95 percent confidence interval
+        rows:
+        - - A
+          - '-1.2'
+          - -2.3 to -0.1
+        - - B
+          - '-0.6'
+          - -1.3 to 0.1
+        - - C
+          - '-0.9'
+          - -1.6 to -0.2
+        caption: Negative values mean less pain with the program.
+      - kind: formulas
+        rows:
+        - name: Standard error of one study, from its 95 percent interval
+          notation: SE = frac(text(upper) - text(lower), 3.92)
+        - name: Weight of study i
+          notation: w_(i) = frac(1, SE_(i)^(2))
+        - name: Pooled estimate, the weighted average of the estimates
+          notation: text(pooled) = frac(sum w_(i) text(estimate)_(i), sum w_(i))
+        - name: Standard error of the pooled estimate
+          notation: SE_(text(pooled)) = frac(1, sqrt(sum w_(i)))
+        - name: 95 percent confidence interval for the pooled effect
+          notation: text(pooled) pm 1.96 SE_(text(pooled))
+        - name: Heterogeneity statistic Q
+          notation: Q = sum w_(i) (text(estimate)_(i) - text(pooled))^(2)
+        - name: I-squared, set to 0 when Q is below df
+          notation: I^(2) = frac(Q - df, Q)
+        caption: Fixed-effect formulas from the notes. Each sum runs over the studies, and df is the
+          number of studies minus 1.
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          text: Recover each study's standard error from its interval.
+      - id: part-2
+        blocks:
+        - kind: text
+          text: Compute each study's weight and its share of the total weight.
+      - id: part-3
+        blocks:
+        - kind: text
+          text: Compute the pooled estimate, its standard error and its 95 percent confidence
+            interval.
+      - id: part-4
+        blocks:
+        - kind: text
+          runs:
+          - text: 'Compute Q and '
+          - math: I^(2)
+          - text: '. What do they say about agreement among the trials?'
+    - id: item-3
+      intro:
+      - kind: text
+        text: Two hypothetical clinics report how many patients came back for a second visit.
+      - kind: callout
+        callout_kind: note
+        title: From the notes
+        body:
+        - kind: text
+          runs:
+          - text: 'The pooled proportion is '
+          - math: phat_(text(pool)) = frac(x_(1) + x_(2), n_(1) + n_(2))
+          - text: .
+      - kind: text
+        text: Clinic 1 saw 40 returns among 120 patients, and Clinic 2 saw 45 among 150.
+      parts:
+      - id: part-1
+        blocks:
+        - kind: text
+          runs:
+          - text: 'Compute '
+          - math: phat_(text(pool))
+          - text: ' for the two clinics.'
+      - id: part-2
+        blocks:
+        - kind: text
+          text: Use the formula below to find the expected count of returns at Clinic 1 if both
+            clinics had the same return rate.
+        - kind: formulas
+          rows:
+          - name: Expected count
+            text: row total times column total, divided by the grand total
+      - id: part-3
+        blocks:
+        - kind: text
+          runs:
+          - text: 'Suppose a comparison of the two return rates reports '
+          - math: text(p-value) approx frac(16, 1000)
+          - text: '. Explain what this value means in context.'
+      - id: part-4
+        blocks:
+        - kind: text
+          runs:
+          - text: 'Compute '
+          - math: text(rate per 100,000) = frac(text(returns), text(patients)) times text(100,000)
+          - text: ' for Clinic 1.'
