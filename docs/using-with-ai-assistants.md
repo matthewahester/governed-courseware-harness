@@ -27,7 +27,7 @@ of having read them, start your first message with one sentence:
 > Read `AGENTS.md` and `OPERATING_RULES.md` first, then run `gch doctor`.
 
 `gch doctor` reports the Python, the PyYAML pin, Git, the tool settings, whether Quarto is on `PATH`, and whether
-the `pdftotext` the harness will use is Poppler's (the calm-layout weekly guide needs it). It does not look for TeX
+the `pdftotext` the harness will use is Poppler's (the default weekly guide layout needs it). It does not look for TeX
 or Edge.
 
 ## 2. Permission mode: keep the assistant asking before it runs commands
@@ -126,13 +126,13 @@ You do not need to know the record formats or the command flags. With `AGENTS.md
 > anything missing or unclear, including which starting configuration fits, before you make the Course Draft plan.
 > Stop at the approval summary so I can read it.
 
-**A key-free problem set PDF:**
-> Using our course folder `C:\courses\stat-210`, help me plan a key-free problem set PDF on Units 1 to 3 with a short
+**A student problem set PDF:**
+> Using our course folder `C:\courses\stat-210`, help me plan a student problem set PDF (no answer keys or rubrics) on Units 1 to 3 with a short
 > formula table. Tell me whether the pinned tagged TeX Live tree is available for `--tex-toolchain-root` or whether
 > we should plan the untagged appearance, and stop at the approval summary before writing any problems.
 
 **A weekly teaching guide PDF:**
-> Let's make a private Week 6 teaching guide in the calm layout for the course in `C:\courses\stat-210`. Show me
+> Let's make a private Week 6 teaching guide in the default layout for the course in `C:\courses\stat-210`. Show me
 > the privacy statement in the instructor-input record so I can give it in my own name, then the plan summary, and
 > wait for my approval before writing the guide.
 

@@ -43,7 +43,7 @@ A fourth workflow, Technical Review, sits in the tree as an inactive proposed ca
 
 Each run resolves its plan against versioned contracts and profiles, stops for one recorded approval, refuses on any hash or input drift, and writes a provenance receipt. The harness calls no model: all content is written outside it, by hand or through whatever AI assistant or local server you choose. Individual contracts and profiles keep their own internal format revisions apart from release `1.0.0` ([`docs/naming.md`](docs/naming.md#release-version-and-internal-format-revisions) explains why; [`docs/production-profiles.md`](docs/production-profiles.md) lists them).
 
-**Pedagogical defaults and instructor sovereignty.** GCH treats pedagogy patterns as advisory background and mechanical production defaults, never as an override of an instructor's chosen classroom format or teaching style. No control in `1.0.0` cites research or claims a learning effect; [`docs/production-profiles.md`](docs/production-profiles.md) (section 10) records the exact evidence scope and boundaries.
+**Pedagogical defaults and instructor sovereignty.** GCH treats pedagogy patterns as advisory background and mechanical production defaults, never as an override of an instructor's chosen classroom format or teaching style. Both the default course website and default teaching guide layouts are ready-to-use baselines in plain open-source files (Quarto Markdown, LaTeX, HTML, and SVG) that instructors can adjust before building or transform into their own slides, templates, or house style after production. No control in `1.0.0` cites research or claims a learning effect; [`docs/production-profiles.md`](docs/production-profiles.md) (section 10) records the exact evidence scope and boundaries.
 
 **Validation scope.** Automated validators exercise every workflow on synthetic fixtures under `examples/`, and GCH 1.0 has been tested on **Windows 11 only**. Course Draft, Assessment Draft, and Assessment Program have also been run on real courses; the run register in [`migration/operational-migration-status.yml`](migration/operational-migration-status.yml) logs each run and its approval, and listing a run is not a review of what it produced. Weekly Instructor Guide and Instructor Guide Program records declare `validation_scope: synthetic_fixture_only`, and listing runs in the register does not widen that scope.
 
@@ -58,9 +58,9 @@ Each run resolves its plan against versioned contracts and profiles, stops for o
 **Requirements** (details and tested versions in [`docs/requirements.md`](docs/requirements.md)):
 
 - **Platform and Python:** Windows 11 (only platform tested), Git, and Python 3.12+ (tested on 3.12.5 and 3.14.3) with `PyYAML==6.0.3` ([`requirements.txt`](requirements.txt)). Clone into a path of at most 112 characters, or enable Git long paths.
-- **External renderers:** Quarto (for course websites), a TeX distribution (for assessment PDFs), Poppler `pdftotext` / `pdfinfo` / `pdffonts` (required for calm-layout weekly guides and recommended for assessments; Xpdf lacks `-bbox` word positions), and Microsoft Edge (for printing weekly teaching guides).
+- **External renderers:** Quarto (for course websites), a TeX distribution (for assessment PDFs), Poppler `pdftotext` / `pdfinfo` / `pdffonts` (required for the default weekly guide layout and recommended for assessments; Xpdf lacks `-bbox` word positions), and Microsoft Edge (for printing weekly teaching guides).
 - **Tagged vs. untagged assessment PDFs:** The standing default tagged appearance requires the SHA-256-pinned TeX Live 2026 Windows tree named in [`docs/requirements.md`](docs/requirements.md) with no silent untagged fallback. Anyone can still plan and render an Assessment Draft on a standard XeLaTeX install by choosing the documented untagged override in [`docs/production-profiles.md`](docs/production-profiles.md).
-- **Standing defaults:** New plans inherit the neutral Course Draft presentation ([2026-12-12 epoch](decisions/authoring/course_draft_default_epoch.2026-12-12.yml)), the current problem-set structure ([2026-12-09 epoch](decisions/assessment_production/assessment_draft_default_epoch.2026-12-09.yml)), and the second-edition calm weekly guide layout ([2026-12-09 epoch](decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-12-09.yml)).
+- **Standing defaults:** New plans inherit the neutral Course Draft presentation ([2026-12-12 epoch](decisions/authoring/course_draft_default_epoch.2026-12-12.yml)), the current problem-set structure ([2026-12-09 epoch](decisions/assessment_production/assessment_draft_default_epoch.2026-12-09.yml)), and the default weekly guide layout ([2026-12-09 epoch](decisions/instructor_guide/weekly_instructor_guide_default_epoch.2026-12-09.yml)).
 
 **Install and check** from a fresh clone in PowerShell:
 
@@ -76,7 +76,7 @@ py -3.12 -m venv .venv
 
 Without the optional editable install, run `.venv\Scripts\python scripts\validate_v3_bootstrap.py` directly (and `scripts\authoring_cli.py`, `scripts\assessment_production_cli.py`, `scripts\polish_cli.py` in place of `gch authoring`, `gch assessment`, `gch polish`). The full validation suite (`.venv\Scripts\python scripts\run_validators.py`) takes about an hour on the tested desktop.
 
-**Try the walkthrough:** [`docs/instructor-walkthrough.md`](docs/instructor-walkthrough.md) walks you step by step through copying a synthetic course (`SYN-BIOL-1400`) into a folder outside the clone and producing a Course Draft site preview, an untagged Assessment Draft PDF, and a calm-layout Weekly Instructor Guide. Keep course inputs, plans, approvals, and drafts outside the clone; untracked files left inside the clone fail `gch check` (the harness keeps approval attempt history inside `_state/`, which Git ignores).
+**Try the walkthrough:** [`docs/instructor-walkthrough.md`](docs/instructor-walkthrough.md) walks you step by step through copying a synthetic course (`SYN-BIOL-1400`) into a folder outside the clone and producing a Course Draft site preview, an untagged Assessment Draft PDF, and a default-layout Weekly Instructor Guide. Keep course inputs, plans, approvals, and drafts outside the clone; untracked files left inside the clone fail `gch check` (the harness keeps approval attempt history inside `_state/`, which Git ignores).
 
 ## Example courses
 
@@ -90,17 +90,17 @@ Three full-semester public course sites built with GCH are hosted on [`matthewhe
 
 ### Sample assessments and weekly guides
 
-Because the hosted sites above show only public student-facing pages, sample assessment PDFs and calm-layout weekly instructor guides for Physics and Chemistry are included directly in this repository (click any link below to open the full PDF):
+Because the hosted sites above show only public student-facing pages, sample assessment PDFs and default-layout weekly instructor guides from the 15-week Physics and Chemistry builds are included directly in this repository (click any link below to open the full PDF):
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/exemplar-snippets-dark.png">
-  <img src="docs/assets/exemplar-snippets-light.png" alt="Three unedited pages rendered from the Physics and Chemistry sample PDFs in this repository: Introductory Physics I Midterm 1 page 1 showing the mechanics formula table and question 1, General Chemistry I Cumulative Midterm page 3 showing an embedded vector calorimetry cooling-curve figure and four-part problem, and Introductory Physics I Week 6 Instructor Guide page 7 showing a calm-layout causal diagram with a questioned misconception link above a worked board example.">
+  <img src="docs/assets/exemplar-snippets-light.png" alt="Three unedited pages rendered from the 15-week Physics and Chemistry sample PDFs in this repository: Introductory Physics I Midterm 1 page 1 showing the mechanics formula table and question 1, General Chemistry I Midterm 2 page 3 showing an embedded vector Maxwell-Boltzmann speed distribution plot and four-part problem, and Introductory Physics I Week 6 Instructor Guide page 1 showing the Page-1 Week Map and instructor review banner.">
 </picture>
 
 | Course | Assessment PDF | Weekly teaching guide PDF |
 |---|---|---|
-| **Introductory Physics I: Mechanics** (`SYN-PHYS-1410`) | [Midterm 1 PDF](examples/exemplars/intro-mechanics/assessment-draft/midterm-1.v07.pdf) (tagged, formula table) | [Week 6 Instructor Guide PDF](examples/exemplars/intro-mechanics/weekly-guide/weekly-guide-week06.pdf) (calm layout, causal diagram) |
-| **General Chemistry I** (`SYN-CHEM-1402`) | [Cumulative Midterm PDF](examples/exemplars/general-chemistry/assessment-draft/cumulative-midterm.v07.pdf) (tagged, calorimetry plot) | [Week 12 Instructor Guide PDF](examples/exemplars/general-chemistry/weekly-guide/weekly-guide-week12.pdf) (calm layout) |
+| **Introductory Physics I: Mechanics** (`SYN-PHYS-1410`) | [Midterm 1 PDF](docs/assets/samples/intro-physics-midterm-1.pdf) (tagged, formula table) | [Week 6 Instructor Guide PDF](docs/assets/samples/intro-physics-week06-guide.pdf) (default layout, Week Map) |
+| **General Chemistry I** (`SYN-CHEM-1402`) | [Midterm 2 PDF](docs/assets/samples/general-chemistry-midterm-2.pdf) (tagged, Maxwell-Boltzmann plot) | [Week 12 Instructor Guide PDF](docs/assets/samples/general-chemistry-week12-guide.pdf) (default layout) |
 
 ## Repository map
 
